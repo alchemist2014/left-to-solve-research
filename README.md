@@ -6,7 +6,7 @@ This repository records written arguments, reproducible calculations, and the sc
 | --- | --- |
 | [Sun’s coefficient classification, A272979](additive/A272979.md) | Proves the sharp cutoff 824 for the necessary list and shows all 49 surviving forms represent every residue modulo every modulus. Global sufficiency remains open. |
 | [Pentagonal representation counts, A270705](additive/A270705.md) | Gives all four admissible triples at n = 2 and identifies why the published table gives five. |
-| [Three-square spread records, A395008](number/A395008.md) | From some point onward the strict records satisfy a(j+h) = 4a(j) for a fixed positive h. The conjectured h = 5 and its starting index remain open here. |
+| [Three-square spread records, A395008](number/A395008.md) | Writes out an earlier desk argument. From some point onward the strict records satisfy a(j+h) = 4a(j) for a fixed positive h. The conjectured h = 5 and its starting index remain open here. |
 | [Arithmetic derivative, A400171](number/A400171.md) | Classifies every qualifying integer with at most eight prime factors counted with multiplicity. |
 | [Binomial congruence, A005810](number/A005810.md) | Excludes every composite input of the form m times a positive prime power for 2 ≤ m ≤ 40. |
 | [Greedy divisibility, A211384](number/A211384.md) | An infinite residue-class exclusion and a check through index 100,000. |
