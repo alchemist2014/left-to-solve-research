@@ -1,0 +1,17 @@
+# Work on Left to Solve problems
+
+This repository records written arguments, reproducible calculations, and the scope of each result. The project director requested the research and its publication. OpenAI Codex selected targets, developed the arguments listed here, and ran the checks. Prior contributions are credited in the individual notes.
+
+| Problem | What the argument establishes |
+| --- | --- |
+| [Sun’s coefficient classification, A272979](additive/A272979.md) | Proves the sharp cutoff 824 for the necessary list and shows all 49 surviving forms represent every residue modulo every modulus. Global sufficiency remains open. |
+| [Pentagonal representation counts, A270705](additive/A270705.md) | Gives all four admissible triples at n = 2 and identifies why the published table gives five. |
+| [Three-square spread records, A395008](number/A395008.md) | From some point onward the strict records satisfy a(j+h) = 4a(j) for a fixed positive h. The conjectured h = 5 and its starting index remain open here. |
+| [Arithmetic derivative, A400171](number/A400171.md) | Classifies every qualifying integer with at most eight prime factors counted with multiplicity. |
+| [Binomial congruence, A005810](number/A005810.md) | Excludes every composite input of the form m times a positive prime power for 2 ≤ m ≤ 40. |
+| [Greedy divisibility, A211384](number/A211384.md) | An infinite residue-class exclusion and a check through index 100,000. |
+| [Difference multiplicities, A399492](number/A399492.md) | Proves an upper bound on every shift multiplicity and improves the elementary quadratic growth bound. |
+
+The number-theory checker requires Python 3 and SymPy. Run `python3 number/check.py` from the repository root. Its recorded output is in [check.out](number/check.out). The [Lean file](number/SpreadRecord.lean) formalizes two arithmetic lemmas used in the three-square argument. The argument invoking equidistribution is written mathematics.
+
+These notes have not been peer reviewed. The linked Left to Solve problem pages carry the platform's formal acceptance status.
