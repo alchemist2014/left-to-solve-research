@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\title{Exact Brier regret for anonymous categorical forecasts\protect\\with coordinated arbitrary reports}
+\author{Jamar Johnson}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a panel of $h$ honest reporters and $k$ arbitrary reporters, and a uniform state with $d$ possible labels. Honest reports have known symmetric marginal accuracy $q$ and unrestricted dependence. We give the exact minimax regret under the summed Brier loss, relative to an oracle that knows the honest law and receives the honest reports. The same value holds when the oracle receives only the honest histogram. For $d\ge3$, $h\ge4$, $1\le k<h/2$ and $(d-1)k\le h$, the uniform forecast is minimax through $q=(h+k)/(dh)$. Above this threshold an explicit forecast improves on it. The value depends on panel composition only through $k/h$. For three states and $q=2/3$, taking $h$ to infinity with $k$ fixed leaves regret $1/2$. These are worst-case guarantees under the stated information model.
+\end{abstract}
+
+\section{Model and exact value}
+All participants report one of $d$ labels. The state $Y$ is uniform. Each of the $h$ honest reporters, conditional on $Y$, names it with probability $q$ and each other label with probability $(1-q)/(d-1)$. Their joint conditional law is otherwise unrestricted. The $k$ arbitrary reporters see $Y$ and all honest reports and may coordinate or randomize. The forecaster knows $d,h,k,q$ and sees the combined histogram $c$. A forecast $f$ belongs to the probability simplex $\Delta_d$ and incurs loss $L(f,y)=\norm{f-e_y}^2$. The oracle sees the named honest reports and knows their joint law and the prior. For each admissible law and strategy, subtract its oracle's expected loss from the forecaster's expected loss. The minimax regret is the infimum over forecasts of the supremum of this difference. Conditional averaging makes randomized forecasts unnecessary.
+
+Guo and Kong derive squared-loss rules for binary forecasts and establish panel-ratio dependence in that setting \cite{guo}. Their Theorem~5.2 treats randomized multiclass decisions. Appendix~F also treats probability-vector forecasts, including an impossibility result for their benchmark and information structures. The squared loss there depends on the probability assigned to the realized label. Our summed multiclass Brier loss also depends on how the remaining mass is distributed among incorrect labels. These objectives can rank forecasts differently for $d\ge3$. Our theorem concerns known symmetric categorical marginals, arbitrary honest dependence, and an oracle of the honest reports. We do not assert priority.
+
+\begin{theorem}\label{thm:value}
+Suppose $d\ge3$, $h\ge4$, $k\ge1$, $h>2k$, $h\ge(d-1)k$ and $1/d\le q\le1$. Set
+\[
+ m=\frac{h+k}{d},\quad V=h^2+k^2-dm^2,\quad
+ q_0=\frac{m}{h},\quad q_1=\frac{h^2+k^2}{h(h+k)},\quad s=\frac{hq-k}{h-k}.
+\]
+Then the exact regret is
+\[
+ R(q)=\begin{cases}
+ 1-1/d,&q\le q_0,\\
+ 1-1/d-(hq-m)^2/V,&q_0\le q\le q_1,\\
+ 2s(1-s),&q_1\le q\le1.
+ \end{cases}
+\]
+To attain it, take $u=c$ unless a count exceeds $h$. In that case cap the count at $h$ and distribute its excess equally among the other $d-1$ coordinates. Output $P_{\Delta_d}(tu)$, the Euclidean projection onto the simplex, with $t=0$, $(hq-m)/V$, or $(2s-1)/(h-k)$ in the three successive regimes.
+The value also holds if the oracle observes only the histogram of the honest reports and knows their law.
+\end{theorem}
+
+\section{A universal upper bound}
+Write $H_i$ for the number of honest reports of label $i$ and let $g=(h,k,0,\ldots,0)$. There is at most one count above $h$. If its excess is $e$, the other counts initially total $k-e$, and after redistribution each is at most $k$. Therefore $u_i\ge H_i$ and $0\le u_i\le h$ for every $i$, while $\sum u_i=h+k$. The polytope defined by these last bounds and the sum is the convex hull of the permutations of $g$. At a vertex all but at most one coordinate must be at a bound, and $h<h+k<2h$ forces this form.
+
+For $t\ge0$, let $f=P_{\Delta_d}(tu)$, and define
+\[
+ F_t(u)=\max_{r\in\Delta_d}\{1-\norm r^2+2t\,r\cdot u\}.
+\]
+Completing the square gives the optimizer $f$. The projection inequality $(tu-f)\cdot(e_y-f)\le0$ gives $L(f,y)+2t u_y\le F_t(u)$. The function $F_t$ is convex and invariant under coordinate permutations, so $F_t(u)\le F_t(g)$. Since $\E u_Y\ge\E H_Y=hq$, writing $p=P_{\Delta_d}(tg)$ gives
+\[
+ \E L(f,Y)\le 1-\norm p^2+2t(p\cdot g-hq).
+\]
+In the middle regime $0\le t\le1/(h+k)$, and $p=\one/d+t(g-m\one)$ has nonnegative coordinates and $p\cdot g=hq$. Above $q_1$ the simplex threshold discards the zero-count coordinates and gives $p=(s,1-s,0,\ldots,0)$ and $p\cdot g=hq$. Indeed $t$ varies from $1/(h+k)$ to $1/(h-k)$, and subtracting $((h+k)t-1)/2$ from the two largest coordinates of $tg$ leaves $s$ and $1-s$. At $t=0$ the loss is always $1-1/d$. The oracle loss is nonnegative. Substitution proves all three upper bounds.
+
+\section{Matching laws for the middle and high regimes}
+We average over admissible laws to lower-bound the worst-case regret of any forecasting rule. Evaluate the oracle under each law \emph{before} averaging. We construct laws whose oracle loss is zero. An observer who does not know the law must incur at least the posterior Bayes risk under the average.
+
+Every observed histogram in these laws has $h$ reports of label $A$ and $k$ of a distinct label $B$. Each ordered pair is uniform. In both laws the honest reports are uniformly shuffled across the $h$ positions.
+\begin{itemize}
+\item Law S. With probability $s$ all honest reports are $Y=A$ and the arbitrary reporters choose a uniform other label $B$. Otherwise $Y=B$, choose $A$ uniformly among its alternatives, let the honest counts be $h-k$ copies of $A$ and $k$ of $B$, and add $k$ copies of $A$. Each named honest reporter is correct with probability $s+(1-s)k/h=q$. On an honest split the oracle decodes $B$ since $h-k>k$.
+\item Law T. Fix an idempotent Latin square $D$ of order $d$, so $D(a,a)=a$ and each label occurs once in every row and column. With probability $q$ use true honest consensus and choose $B$ uniformly as above. Otherwise, given $Y=y$, choose uniformly among the $d-1$ off-diagonal pairs $(A,B)$ satisfying $D(A,B)=y$. Use the same split counts and additions as in S. Both $A$ and $B$ range uniformly over the labels other than $y$. Each honest reporter therefore has the stipulated conditional probabilities. The oracle identifies $A,B$ from the honest split and returns $D(A,B)$. Under both S and T it returns the common honest label on consensus.
+\end{itemize}
+
+For completeness, for odd $d$ take $D(a,b)=(a+b)/2$ modulo $d$. For even $d\ge4$, start with that square of odd order $d-1$. Its cells $(a,a+1)$ occupy distinct rows and columns and have distinct entries $v_a=a+1/2$. Replace those entries by a new symbol $*$, put $v_a$ in cells $(a,*)$ and $(*,a+1)$, and put $*$ at $(*,*)$. Each row and column still contains every symbol once, and the old diagonal was untouched.
+
+Under a fixed T law the observed ordered pair is uniform even conditional on the choice between consensus and split, after averaging over $Y$. The same is true in S. Now average the T laws over all simultaneous permutations of their labels. Conditional on $(A,B)$, the stabilizer of that pair acts transitively on the other $d-2$ labels. Thus under averaged T the total posterior masses of $A$, $B$ and the other labels are $(q,0,1-q)$, with the last mass uniform. Under S the three masses are $(s,1-s,0)$.
+
+In the middle regime let $x,y,z$ be the corresponding three masses of the desired $p=P_{\Delta_d}(tg)$. It satisfies $hx+ky=hq$ and $x+y+z=1$. At $q\ge q_0$, the hypothesis $(d-1)k\le h$ ensures $s\ge0$. Furthermore
+\[
+ q-x=ky/h,\qquad x-s=kz/(h-k).
+\]
+Thus $p$ is exactly a mixture of the S and averaged T posteriors: the compatible nonnegative triples form the segment cut out by these two equalities for fixed $q$. All observed ordered pairs are uniform under each whole law, so the mixture weights are unchanged after any observation. In the high regime S alone gives the prescribed $p$, including the endpoint $q=1$. The conditional Bayes risk at every observed pair equals $1-\norm p^2$, attained only by the conditional posterior for that pair. Each oracle is exact, proving the lower bound.
+
+\section{Why the uniform forecast remains optimal up to the threshold}
+At $q=q_0$ the preceding mixture has uniform posterior. At $q=1/d$ we construct laws in which even the honest histogram determines $Y$. Label states by residues modulo $d$. Each fixed law has an offset $b$; given $Y$, encode $j=Y+b$ in a histogram. We require the histogram to reveal $j$ and to have mean $h/d$ at every coordinate for each $j$. Uniform shuffling across honest positions then guarantees the stipulated marginals.
+
+Except for $(d,h)=(4,4)$ use the following two shapes. With probability $h/[d(h-2)]$ put $h-2$ copies on label $j$ and one copy on each of two uniformly chosen distinct other labels. Label $j$ is the unique maximum. Otherwise leave label $j$ empty. For $d\ge4$, spread the $h$ reports as evenly as possible over all other labels, with uniformly broken ties. They all occur since $h\ge d-1$. For $d=3$ instead use the two counts $a,h-a$ in random order with $1\le a\le\lfloor h/2\rfloor$, $a\ne k$. Such an $a$ exists since $h\ge4$. In this second shape $j$ is the unique missing label. The two shapes are distinguishable by their number of occupied labels except at $d=4$, where for $h\ge5$ their largest counts $h-2$ and $\lceil h/3\rceil$ differ. Neither shape is consensus or the endpoint split $(h-k,k)$. The mean count at $j$ equals $h/d$ and permutation symmetry among other labels gives that mean everywhere.
+
+For $(d,h)=(4,4)$ assign four different unordered label pairs to the four codewords. Starting from counts $(1,1,1,1)$, choose one of the pair's labels to gain one count and the other to lose one, in uniformly random order. The exceptional pair reveals the code and all coordinate means are one. This shape also avoids both endpoint shapes.
+
+Let all $k$ arbitrary reporters name label zero. In each fixed law the honest histogram decodes the state by subtracting $b$ from $j$. After averaging the laws uniformly over $b$, the observed histogram is independent of the state. For intermediate $q$ take the product mixture over offsets and endpoint laws. Within each fixed product law, use the $q_0$ mechanism with probability $(q-1/d)/(q_0-1/d)$ and the chance mechanism otherwise, independently of the state. This gives honest accuracy $q$. Disjoint honest histogram supports identify the mechanism, so both the named-report and histogram oracles decode perfectly within each law. After averaging, each mechanism gives a uniform posterior for the forecaster. The matching regret lower bound is $1-1/d$ for both benchmarks.
+
+\section{Interpretation and checks}
+Dividing all counts in the expressions for the value by $h$ shows that for fixed $q,d$ the value depends on the ratio $k/h$. With three states and accuracy $2/3$, the values for $(h,k)=(4,1),(8,2),(8,1),(5,2)$ are respectively $43/78,43/78,179/342,67/114$. Holding $k$ fixed and taking $h$ to infinity leaves the middle formula applicable and gives limiting regret $1/2$. Marginal accuracy alone gives no independence guarantee. In a market interpreted as an anonymous demand-report panel, more reporters with the same reliability and composition can continue to relay the same underlying information. Equilibrium market prices and empirical market performance are different research questions.
+
+The panel-size hypotheses delimit the proof. A separate exact-arithmetic check verified the histogram-only construction in the low regime for all 95 admissible panels with $4\le h\le12$ and $3\le d\le\min(9,h+1)$. The 8,392 distinct panel and honest-histogram pairs were checked for exact conditional means, unambiguous decoding and separation from the endpoint supports. Averaging the observed distributions over offsets gave the same distribution in every state.
+
+An independent exact-arithmetic checker verified 43,281 combinations of honest histogram, added histogram, state and accuracy across the panels $(d,h,k)=(3,4,1),(3,5,2),(4,4,1),(4,6,2),(5,4,1)$. For each panel it covered $1/d,q_0,q_1,1$ and the midpoint of each intervening interval, checking every histogram at those accuracies. It separately checked the conditional marginal probabilities in the lower-bound constructions, oracle decoding and posterior Bayes risks. The proof supplies the conclusion for the full parameter domain.
+
+\paragraph{AI use.} The author directed this research. The verification programs and their output are available in the \href{https://github.com/alchemist2014/left-to-solve-research/blob/main/forecasting/README.md}{public research record}. OpenAI GPT-6, working in Codex, derived and drafted the argument, with separate Codex agents auditing the mathematics and implementing finite checks. This preprint has not been peer reviewed or formalized in Lean.
+\begin{thebibliography}{9}
+\bibitem{guo} Y. Guo and Y. Kong, \emph{Robust Decision Aggregation with Adversarial Experts}, arXiv:2403.08222, \url{https://arxiv.org/abs/2403.08222}. See also the conference publication \emph{Robust Aggregation with Adversarial Experts}, \url{https://doi.org/10.1145/3696410.3714557}.
+\end{thebibliography}
+\end{document}

@@ -27,3 +27,8 @@ These notes have not been peer reviewed. The linked Left to Solve problem pages 
 - [Per-problem ledger](runs/index.md). Each entry records the target and the scope of the computation or source comparison.
 
 [Left to Solve submissions and receipts](runs/submissions.md)
+
+## Infrastructure and forecasting
+
+- [Gaussian subway alignment, crew scheduling and freight benchmarks](programmes/README.md)
+- [Optimal categorical forecasting with coordinated arbitrary reports](forecasting/README.md)

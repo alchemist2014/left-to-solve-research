@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H^1}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\,\mathrm d}
+\title{Straight segments in the planar Gaussian average-distance problem}
+\author{Jamar Johnson}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the minimum expected distance from a standard planar Gaussian point
+to a connected network of length at most \(L\). We show that every straight
+segment of positive length admits a strictly improving competitor of the same
+length. Nevertheless the centered segment gives the first two corrections to
+the optimal value as \(L\downarrow0\). The coefficients of \(L\) and \(L^2\)
+are \(-1/\pi\) and \(\sqrt{\pi/2}/16\). Every network whose error from
+optimality is \(o(L^2)\) converges, after rescaling and rotation, to a
+centered unit segment.
+\end{abstract}
+
+\section{The problem}
+Let \(X\) have density \(\rho(x,y)=(2\pi)^{-1}\exp(-(x^2+y^2)/2)\).
+For a nonempty compact connected \(K\subset\R^2\), put
+\[
+ F(K)=\E\dist(X,K),\qquad D(L)=\inf_{\HH(K)\le L}F(K).
+\]
+This admissible class includes finite connected networks of rectifiable edges.
+Both the upper bounds and the strict improvements below use single arcs, so
+the value expansion also holds if the infimum is restricted to finite networks.
+For such networks one may take the length budget to be exactly \(L\): extend
+an exposed point along an outward supporting ray to spend any unused length.
+
+Aldous and Barthelemy \cite[p.~4]{ab} discuss a straight segment as a possible
+optimizer at very short lengths. Their numerical comparison selects a C-shaped
+family in the small-length range. Aldous's subsequent question \cite{mo} asks
+about approximate optimality and explicitly allows a subway line to curve.
+Our first result settles the exact straight-segment question. The second gives
+a quantitative sense in which the centered segment is a good approximation.
+
+\begin{theorem}\label{th:instability}
+For every \(L>0\), there is a simple \(C^2\) arc of length \(L\) with
+strictly smaller Gaussian average distance than every straight segment of
+length \(L\).
+\end{theorem}
+
+\begin{theorem}\label{th:expansion}
+Let \(\mu=\sqrt{\pi/2}\). As \(L\downarrow0\),
+\[
+ D(L)=\mu-\frac{L}{\pi}+\frac{\mu}{16}L^2+o(L^2).
+\]
+The centered segment has the same expansion. If \(L_n\downarrow0\) and
+\(\HH(K_n)\le L_n\) with \(F(K_n)=D(L_n)+o(L_n^2)\), then
+\[
+ \inf_{|e|=1}d_H\big(L_n^{-1}K_n,[-e/2,e/2]\big)\longrightarrow0,
+\]
+where \(d_H\) is Hausdorff distance. The rescaling is about the Gaussian center.
+\end{theorem}
+
+For uniform area measure on a disk, Buttazzo, Oudet, and Stepanov
+\cite[Prop.~3.7 and App.~A]{bos} obtained a strict improvement on sufficiently
+short centered segments by bending them into a broken line. Lemenant
+\cite[Prop.~21]{lem} discusses the local second variation along a straight
+piece for the average-distance functional. Kirov and Slep\v cev
+\cite[Sec.~3.1]{ks} studied bending stability for length-penalized principal
+curves with squared-distance loss. Here the cost is ordinary Euclidean
+distance, the Gaussian has unbounded support, and the comparison preserves length.
+
+\section{A length-preserving improvement at every scale}
+Write \(a=L/2\), \(S_a=[-a,a]\times\{0\}\) and \(G(a)=F(S_a)\).
+For every translate \(S_a+m\), the function \(m\mapsto F(S_a+m)\) is convex
+by convexity of distance to a convex set and even by central symmetry.
+It therefore has its minimum at \(m=0\). Rotational invariance reduces the
+comparison to \(S_a\).
+
+For \(a>0\), differentiating the explicit segment distance under the
+integral gives \(G'(a)=-2B(a)\), where
+\[
+ B(a)=\int_{0}^{\infty}\int_{\R}
+       \frac{s}{\sqrt{s^2+y^2}}\,\rho(s+a,y)\dd y\dd s
+       \le e^{-a^2/2}B(0)=\frac{e^{-a^2/2}}{\pi}.
+\]
+Indeed the distance is \(\sqrt{(|x|-a)_+^2+y^2}\), which is
+1-Lipschitz in \(a\). The bound follows by comparing
+\(\rho(s+a,y)\) with \(\rho(s,y)\), and the last evaluation integrates
+the positive part of the cosine over the uniform angular law.
+
+Fix \(m=\min(a,1)\), \(b=m/8\), and \(f(x)=(1-x^2/b^2)_+^3\).
+This compactly supported function is \(C^2\). Define
+\[
+ I_0=\int_{\R}f^2,\qquad I_1=\int_{\R}(f')^2,\qquad
+ H(t)=\int_{\R}\big(\sqrt{1+t^2f'(x)^2}-1\big)\dd x,\qquad
+ a_t=a-H(t)/2 .
+\]
+For small \(t\), \(a_t>b\), and the graph \(K_t\) of \(tf\) on
+\([-a_t,a_t]\) is simple and has length \(2a_t+H(t)=L\).
+Also \(H(t)=t^2I_1/2+O(t^4)\), so
+\[
+ F(S_{a_t})-F(S_a)=B(a)H(t)+o(t^2).
+\]
+
+We bound \(F(K_t)-F(S_{a_t})\) using two trial projections. For
+\(|x|>a_t\), an endpoint gives the straight-segment distance. For
+\(|x|\le a_t\), first use \((x,tf(x))\). With
+\(\phi(y)=e^{-y^2/2}/\sqrt{2\pi}\), the even function
+\(J(v)=\int|y-v|\phi(y)\dd y\) satisfies \(J''(v)=2\phi(v)\le2\phi(0)\).
+Thus the increase in the integrated cost of this trial is at most
+\[
+ t^2\int_{\R}\rho(x,0)f(x)^2\dd x .
+\]
+This estimate includes the region where \(y-tf(x)\) changes sign.
+
+Fix \(0<d<M<\infty\). On \(d\le |y|\le M,\ |x|\le b\), replace the vertical
+trial by \((s,tf(s))\), where \(s=x+tyf'(x)\). This lies on \(K_t\)
+for all sufficiently small \(|t|\). Uniformly on this band,
+\[
+ tf(s)=tf(x)+t^2y f'(x)^2+O(t^3).
+\]
+Expanding the norm of \((s-x,tf(s)-y)\) gives the difference from
+the vertical trial as \(-t^2|y|f'(x)^2/2+O(t^3)\).
+For example, the squared distance is
+\((y-tf(x))^2-t^2 y^2 f'(x)^2+O(t^3)\), and \(|y-tf(x)|\) stays
+bounded away from zero. We retain the first trial everywhere else.
+Taking the upper limit after division by \(t^2\), then exhausting
+\(\R\setminus\{0\}\) by the bands, yields
+\begin{align*}
+ \limsup_{t\to0}\frac{F(K_t)-F(S_a)}{t^2}
+ &\le \int\rho(x,0)f(x)^2\dd x
+    +\frac12\int\left(B(a)-\int_{\R}|y|\rho(x,y)\dd y\right) f'(x)^2\dd x\\
+ &\le \frac{1}{2\pi}
+       \left[I_0-\left(e^{-b^2/2}-e^{-a^2/2}\right)I_1\right].
+\end{align*}
+The band integrals increase to the full integral by monotone convergence,
+and \(\int |y|\rho(x,y)\dd y=e^{-x^2/2}/\pi\).
+
+By Cauchy--Schwarz applied to \(f(x)=\int_{-b}^x f'(s)\dd s\),
+\(I_0\le4b^2 I_1\). On \([b^2/2,m^2/2]\), \(e^{-s}\ge1/2\).
+Consequently
+\[
+ e^{-b^2/2}-e^{-a^2/2}\ge (m^2-b^2)/4=63b^2/4>4b^2.
+\]
+Since \(I_1>0\), every sufficiently small nonzero \(t\) improves on \(S_a\).
+This proves Theorem~\ref{th:instability}.
+
+\section{The small-length value and the limiting shape}
+Write \(X=RU\), where \(U\) is uniform on the unit circle and independent
+of \(R\), whose density is \(r e^{-r^2/2}\) on \(r>0\). In particular
+\(\E R=\E R^{-1}=\mu\). For unit \(u=(u_1,u_2)\), put
+\(u^\perp=(-u_2,u_1)\) and \(h_K(u)=\max_{q\in K}u\cdot q\).
+
+\begin{lemma}\label{lem:width}
+For each finite-length continuum \(K\subset\R^2\),
+\(\E h_K(U)\le\HH(K)/\pi\). Equality holds precisely for segments,
+including a singleton.
+\end{lemma}
+\begin{proof}
+The projection of \(K\) on the axis \(u\) is an interval of width
+\(w_K(u)=h_K(u)+h_K(-u)\). Finite-length continua are rectifiable and
+any two of their points are joined by an injective arc \cite[Prop.~3.4,
+Thm.~4.4]{ao}. For an approximate unit tangent \(\tau\) defined
+\(\HH\)-almost everywhere on \(K\), the one-dimensional area formula
+for orthogonal projection gives
+\[
+ w_K(u)\le \int_{\R}\#\{q\in K:u\cdot q=s\}\dd s
+          = \int_K|u\cdot\tau(q)|\dd\HH(q).
+\]
+Averaging uses \(\E|U\cdot\tau|=2/\pi\) and \(\E w_K(U)=2\E h_K(U)\).
+If \(K\) is noncollinear, some injective arc in \(K\) contains three ordered
+noncollinear points \(A,B,C\). Otherwise every joining arc is a straight
+segment and \(K\) is convex, so it contains a triangle of positive area,
+contradicting finite length. There is an open set of directions \(u\) with
+\(u\cdot B>\max(u\cdot A,u\cdot C)\). Each level strictly between these
+quantities meets both subarcs \(AB\) and \(BC\) in distinct points.
+The integrated width inequality is then strict. A collinear continuum is a
+segment, and its projections give equality directly.
+\end{proof}
+
+For \(r>0\), every nearest \(q\in K\) to \(ru\) satisfies
+\begin{equation}\label{eq:remainder}
+ \dist(ru,K)-r+h_K(u)
+ \ \ge\ \frac{|u^\perp\cdot q|^2}{2(r+|q|)} .
+\end{equation}
+Indeed \(|ru-q|^2-(r-u\cdot q)^2=|u^\perp\cdot q|^2\), and
+\(0\le |ru-q|+r-u\cdot q\le2(r+|q|)\). If this factor vanishes,
+the right side of \eqref{eq:remainder} is zero and the inequality follows
+from \(|ru-q|\ge r-u\cdot q\).
+
+\paragraph{Upper bound.}
+Fix a unit \(e\). Use the endpoint \(\tfrac L2\operatorname{sgn}(u\cdot e)e\)
+of the centered segment as a trial point, choosing either endpoint at zero.
+Its distance is \(V_L=\sqrt{r^2-rL|u\cdot e|+L^2/4}\). The supporting-line
+inequality for the norm and concavity of the square root give
+\[
+ 0\le V_L-r+\tfrac L2|u\cdot e|\le L^2/(8r).
+\]
+For fixed \(r,u\), the middle expression divided by \(L^2\) converges to
+\((1-(u\cdot e)^2)/(8r)\). Dominated convergence, \(\E|U\cdot e|=2/\pi\)
+and \(\E(U\cdot e)^2=1/2\) give
+\begin{equation}\label{eq:upper}
+ D(L)\le F([-Le/2,Le/2])\le \mu-L/\pi+\mu L^2/16+o(L^2).
+\end{equation}
+
+\paragraph{Compactness at scale \(L\).}
+Take \(L_n\downarrow0\) and admissible \(K_n\) within \(o(L_n^2)\) of the
+infimum, which exist by its definition. Write \(L=L_n,\ K=K_n\) temporarily.
+By Lemma~\ref{lem:width} and \eqref{eq:remainder},
+\[
+ F(K)-\mu+L/\pi
+ =\E[\dist(X,K)-R+h_K(U)]+\big(L/\pi-\E h_K(U)\big)
+\]
+is a sum of nonnegative terms, each \(O(L^2)\) by \eqref{eq:upper}.
+Fix \(p\in K\). Since \(\operatorname{diam} K\le\HH(K)\le L\),
+we have \(|q-p|\le L\). On the event
+\(1\le R\le2,\ |U^\perp\cdot p|\ge |p|/2\), which has uniformly positive
+probability, \eqref{eq:remainder} gives
+\[
+ c\,\frac{(|p|/2-L)_+^2}{2+|p|+L}\le O(L^2)
+\]
+with an absolute \(c>0\). This first bounds \(|p|\) uniformly (the
+fraction grows linearly for large \(|p|\)), and then gives \(|p|=O(L)\).
+Thus \(K_n/L_n\) lie in a fixed ball.
+
+By compactness in the Hausdorff metric, pass to a subsequence converging
+to a nonempty compact connected \(K_0\). Go\l\k{a}b's lower
+semicontinuity theorem \cite{ao} gives \(\HH(K_0)\le1\).
+Support functions converge uniformly under Hausdorff convergence.
+The bound \(L/\pi-\E h_K(U)=O(L^2)\) therefore yields
+\(\E h_{K_0}(U)=1/\pi\). Lemma~\ref{lem:width} forces \(K_0\) to be a
+unit segment. Write it as \(v+[-e/2,e/2]\).
+
+\paragraph{Second-order lower bound.}
+For fixed \(r>0,\ u\cdot e\ne0\), let \(q_n\) be a nearest point of \(K_n\)
+to \(ru\). Its rescaling \(z_n=q_n/L_n\) maximizes
+\(u\cdot z-L_n|z|^2/(2r)\) on \(K_n/L_n\). This objective converges
+uniformly on the bounding ball to \(u\cdot z\). Every accumulation point
+of \(z_n\) lies in \(K_0\) and maximizes that linear functional there,
+by approximating each point of \(K_0\) with points in \(K_n/L_n\).
+The support point is unique, hence
+\[
+ z_n\longrightarrow z(u)=v+\tfrac12\operatorname{sgn}(u\cdot e)e .
+\]
+This applies for almost every Gaussian point. Fatou's lemma for the
+nonnegative left side of \eqref{eq:remainder} divided by \(L_n^2\) gives
+\begin{align*}
+ \liminf_n\frac{F(K_n)-\mu+L_n/\pi}{L_n^2}
+ &\ge \E\frac{(U^\perp\cdot z(U))^2}{2R}\\
+ &=\frac{\mu |v|^2}{4}+\frac{\mu}{16}.
+\end{align*}
+In the angular average the mixed term is odd under \(U\mapsto-U\),
+and squared projection onto a uniform unit direction has mean half the
+squared norm. Comparison with \eqref{eq:upper} gives \(v=0\).
+Every sequence admits the preceding subsequence argument, including a
+sequence attaining the lower limit of the normalized value. This proves
+the expansion for \(D(L)\), and \eqref{eq:upper} then gives the same
+expansion for the segment. Every subsequential Hausdorff limit is a
+centered unit segment, giving the asserted convergence to that family.
+
+\section*{Verification and AI use}
+The project checker
+\href{https://github.com/alchemist2014/left-to-solve-research/blob/main/programmes/subway_bend.py}{\texttt{subway\_bend.py}}
+uses rational arithmetic to integrate the polynomial bump and bound the
+exponential difference. It exhaustively certifies a negative upper endpoint
+for the bending bracket at every \(a=j/64\), \(1\le j\le256\).
+Its largest certified upper endpoint is
+\(-2555220007/15744368640\), at \(a=1/64\).
+The analytic sign estimate covers all real \(a>0\).
+The value expansion and limiting shape have written proofs above and
+have not been formalized in Lean. The research project's AI search
+identified the question. The author directed the project. This preprint has not been peer reviewed. OpenAI's GPT-6 model, working in Codex, developed the
+arguments and drafted this note.
+
+\begin{thebibliography}{9}
+\bibitem{ab} D.~Aldous and M.~Barthelemy, Optimal geometry of transportation
+networks, \emph{Phys. Rev. E} \textbf{99} (2019), 052303.
+\href{https://www.stat.berkeley.edu/~aldous/Papers/bart1.pdf}{Author PDF}.
+\bibitem{mo} D.~Aldous, Optimal subway network (toy model), MathOverflow,
+question 510391 (2026).
+\href{https://mathoverflow.net/questions/510391/optimal-subway-network-toy-model}{Question}.
+\bibitem{bos} G.~Buttazzo, E.~Oudet, and E.~Stepanov, Optimal transportation
+problems with free Dirichlet regions, in \emph{Variational Methods for
+Discontinuous Structures}, Birkh\"auser, 2002, 41--65.
+\href{https://cvgmt.sns.it/media/doc/paper/494/butoudste02.pdf}{Author PDF}.
+\bibitem{lem} A.~Lemenant, A presentation of the average distance minimizing problem,
+\emph{J. Math. Sci.} \textbf{181} (2012), 820--836.
+\href{https://cvgmt.sns.it/media/doc/paper/1393/average_dist_overview.pdf}{Author PDF}.
+\bibitem{ks} S.~Kirov and D.~Slep\v cev, Multiple penalized principal curves:
+analysis and computation, \emph{J. Math. Imaging Vision} \textbf{59} (2017), 234--256.
+\href{https://arxiv.org/abs/1512.05010}{Preprint}.
+\bibitem{ao} G.~Alberti and M.~Ottolini, On the structure of continua with finite
+length and Go\l\k{a}b's semicontinuity theorem, \emph{Nonlinear Analysis}
+\textbf{153} (2017), 35--55.
+\href{https://cvgmt.sns.it/media/doc/paper/3362/alberti-ottolini-Golab-v4.4.pdf}{Author PDF}.
+\end{thebibliography}
+\end{document}
