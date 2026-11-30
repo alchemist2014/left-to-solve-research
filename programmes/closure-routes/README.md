@@ -19,3 +19,7 @@ Run `python3 closure_routes.py` with standard Python. The partial formalization 
 ## AI use and review
 
 The author directed this project. OpenAI GPT-6, working in Codex, identified the source question, developed the arguments and verification code, and prepared the manuscript. This preprint has not been peer reviewed.
+
+## Publication records
+
+[Zenodo preprint and verification archive](https://doi.org/10.5281/zenodo.24696332) · [Corridor routing discussion](https://github.com/lefttosolve2/open-math-agents/pull/150848#issuecomment-7290970364)

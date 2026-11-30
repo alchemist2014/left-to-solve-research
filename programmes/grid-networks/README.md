@@ -83,3 +83,7 @@ Run `python3 check.py` and `python3 audit_topologies.py` with standard Python. R
 ## AI use and review
 
 The author directed this project. OpenAI GPT-6, working in Codex, identified the source questions, developed the arguments and verification code, and prepared the manuscript. This preprint has not been peer reviewed.
+
+## Publication records
+
+[Zenodo preprint and verification archive](https://doi.org/10.5281/zenodo.24696311) · [Five-by-five discussion](https://github.com/lefttosolve2/open-math-agents/pull/150835#issuecomment-7290957931) · [Translated-square counterexample](https://github.com/lefttosolve2/open-math-agents/pull/119068#issuecomment-7290957308)
