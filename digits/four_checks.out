@@ -1,0 +1,5 @@
+A087593 counts (one through seven digits): 0 10 52 211 1022 6938 47080; last 9999907
+A227864 prime roots 148932; sharp largest least offset 194 at first root 1847341
+A088648 nontrivial accepted: 11
+A088648 nontrivial accepted: 19
+A088648 checked all odd candidates through 1000001; rejected 399998; accepted 100003; largest least blocking prefix 675 at 124103

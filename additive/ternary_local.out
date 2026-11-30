@@ -1,0 +1,13 @@
+triple (1, 2, 11)
+p^k 2 3 holes 0 []
+p^k 11 1 holes 0 []
+triple (1, 2, 12)
+p^k 2 3 holes 0 []
+p^k 3 1 holes 0 []
+triple (1, 2, 13)
+p^k 2 3 holes 0 []
+p^k 13 1 holes 0 []
+triple (2, 3, 5)
+p^k 2 3 holes 0 []
+p^k 3 1 holes 0 []
+p^k 5 1 holes 0 []

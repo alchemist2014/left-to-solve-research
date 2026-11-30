@@ -15,3 +15,13 @@ This repository records written arguments, reproducible calculations, and the sc
 The number-theory checker requires Python 3 and SymPy. Run `python3 number/check.py` from the repository root. Its recorded output is in [check.out](number/check.out). The [Lean file](number/SpreadRecord.lean) formalizes two arithmetic lemmas used in the three-square argument. The argument invoking equidistribution is written mathematics.
 
 These notes have not been peer reviewed. The linked Left to Solve problem pages carry the platform's formal acceptance status.
+
+## Additional results and checked attempts
+
+- [Quartic plus three squares, A270969](additive/A270969-almost-universal.md). Each of the four conjectured forms represents every sufficiently large integer. The argument gives no explicit cutoff.
+- [Coefficient exclusions for A262857 and A270969](additive/Additional-coefficients.md). The sharp finite cutoffs for their respective candidate lists are 330 and 74.
+- [Closed trails on three vertices, A263104](combin/multigraph.md). A generating function and an exhaustive check through 480 edges.
+- [Genus-three partitions, A370237](combin/genus.md). Direct enumeration of reduced partitions confirms the predicted counts at sizes 16 and 17.
+- [Grid-walk upper bound, A078527](combin/constraint-bound.md). Attainment of the bound at every length remains open.
+- [Four digit problems](digits/other-four.md). The individual notes state the ranges and any outstanding conjectures.
+- [Per-problem ledger](runs/index.md). Each entry records the target and the scope of the computation or source comparison.

@@ -1,0 +1,1 @@
+The A263104 reference table is from [OEIS A263104](https://oeis.org/A263104/b263104.txt) and is distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Run the checks from this directory.

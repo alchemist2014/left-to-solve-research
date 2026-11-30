@@ -1,0 +1,326 @@
+OEIS	Left to Solve	lane	attempt or range	finding
+A000170	https://lefttosolve.com/p/oeis-a000170	combinatorics	All n! permutations and both diagonal-injectivity tests	All permutations on each n=1..8 tested, giving 92 placements on 8×8. This does not settle the asymptotic equivalent (the strong target).
+A000769	https://lefttosolve.com/p/oeis-a000769	combinatorics	Every two-per-row configuration, column and exact collinearity rejection, quotient by D4	All D4 orbits n=2..5 enumerated: 1,1,4,5. No threshold established for eventual nonexistence.
+A001668	https://lefttosolve.com/p/oeis-a001668	combinatorics	Exhaustive self-avoiding walk DFS on explicit infinite graph	Honeycomb SAW count through 16, a(16)=56,268. The power-law exponent remains open.
+A007618	https://lefttosolve.com/p/oeis-a007618	digits	first 20,000 greedy iterations	powers of ten at one-based indices [2, 590]
+A011754	https://lefttosolve.com/p/oeis-a011754	digits	all exponents 0..2000	weight/exponent at 2000 = 1574/2000
+A030469	https://lefttosolve.com/p/oeis-a030469	digits	all triples starting with the first 500 primes	83 computed values; 20 prefix terms matched; last available values [345734613463, 346734693491, 351135173527].
+A030701	https://lefttosolve.com/p/oeis-a030701	digits	all exponents 0..5000	16 computed values; 16 prefix terms matched; last available values [36, 38, 43].
+A032594	https://lefttosolve.com/p/oeis-a032594	digits	all adjacent palindromes up to 2,000,000	51 computed values; 33 prefix terms matched; last available values [1970791, 1982891, 1988891].
+A057655	https://lefttosolve.com/p/oeis-a057655	combinatorics	Exact integer-square-root row sums and the signed Gauss discrepancy	Exact row-by-row counts at radii squared 10,100,1000,10000,1000000. The biggest check counts 3,141,549 points. This does not prove the conjectured exponent.
+A060897	https://lefttosolve.com/p/oeis-a060897	combinatorics	Lattice walk endpoint-state dynamic programming, including unrestricted vertex revisits	Endpoint DP through 60. Howroyd supplied the exact generating function on OEIS in 2023.
+A060898	https://lefttosolve.com/p/oeis-a060898	combinatorics	Lattice walk endpoint-state dynamic programming, including unrestricted vertex revisits	Endpoint DP through 60. Bousquet-Mélou, Theorem 1 and Appendix A.1, already gives a parametrized full generating function. The paper explicitly identifies A060898.
+A067864	https://lefttosolve.com/p/oeis-a067864	digits	all k in 1..4000	5 computed values; 5 prefix terms matched; last available values [9, 18, 90].
+A068890	https://lefttosolve.com/p/oeis-a068890	digits	exponents 2..20, all roots 2..1000; recorded least power where witnessed	exponents with witnesses: [2, 3, 4, 5, 6, 7, 8]
+A072567	https://lefttosolve.com/p/oeis-a072567	combinatorics	All 0/1 matrices, implementing the row-pair intersection bound; general and symmetric maxima	For all binary matrices up to 4×4 the unrestricted and symmetric maxima coincide at 1,3,6,9. All-size equality remains open.
+A074100	https://lefttosolve.com/p/oeis-a074100	digits	all positive roots through 100000	26 computed values; 24 prefix terms matched; last available values [125112533753375, 127757532377125, 321531752152512].
+A077361	https://lefttosolve.com/p/oeis-a077361	digits	all primes through 2,000,000; least solutions for represented lengths	7 computed values; 7 prefix terms matched; last available values [10037, 100057, 1000033].
+A077371	https://lefttosolve.com/p/oeis-a077371	digits	Fibonacci indices 0..6000	15 computed values; 15 prefix terms matched; last available values [233, 610, 987].
+A077391	https://lefttosolve.com/p/oeis-a077391	digits	all primes through 2,000,000; least solutions for represented lengths	7 computed values; 7 prefix terms matched; last available values [10313, 100237, 1002931].
+A078527	https://lefttosolve.com/p/oeis-a078527	combinatorics	DFS of all walks with prescribed first step; trap	Proved the conjectured formula as an all-length upper bound by grid edge counts. Exhaustive attainment test n=8..13 and reflection conventions are in constraint-bound.md. No all-length construction.
+A078605	https://lefttosolve.com/p/oeis-a078605	combinatorics	DFS of all walks with prescribed first step; sq	First-step-fixed cubic walks through 9, sum of square displacements at 9 equals 4,566,917. No asymptotic proof.
+A078797	https://lefttosolve.com/p/oeis-a078797	combinatorics	DFS of all walks with prescribed first step; sq	First-step-fixed square walks through 13, square displacements at 13 sum to 8,441,319. No asymptotic proof.
+A078798	https://lefttosolve.com/p/oeis-a078798	combinatorics	DFS of all walks with prescribed first step; taxi	First-step-fixed square walks through 13, Manhattan displacements at 13 sum to 1,635,331. Limiting constant remains open.
+A083183	https://lefttosolve.com/p/oeis-a083183	digits	palindromes with half-prefix 1..49999; certified witnesses for 15 prime digit sums	largest witnessed digit sum 47
+A083184	https://lefttosolve.com/p/oeis-a083184	digits	palindromes with half-prefix 1..49999; certified witnesses for 18 prime digit sums	largest witnessed digit sum 61
+A085774	https://lefttosolve.com/p/oeis-a085774	digits	all k in 1..200000	225 computed values; 38 prefix terms matched; last available values [196595, 198024, 199616].
+A086097	https://lefttosolve.com/p/oeis-a086097	digits	all k in 1..200000	1770 computed values; 45 prefix terms matched; last available values [199573, 199802, 199981].
+A086920	https://lefttosolve.com/p/oeis-a086920	digits	all repeat counts 1..9, tested all smaller blocks at each witnessed count	9 computed values; 9 prefix terms matched; last available values [3, 30, 6].
+A087594	https://lefttosolve.com/p/oeis-a087594	digits	all multi-digit primes through 2,000,000	529 computed values; 52 prefix terms matched; last available values [1870403, 1922663, 1928869].
+A088104	https://lefttosolve.com/p/oeis-a088104	digits	all n in 1..18, tested every earlier eligible prime prefix candidate	Earlier desk note gives a written full proof from Dusart. This target is not counted toward the 65 additional unsolved research attempts.
+A088112	https://lefttosolve.com/p/oeis-a088112	digits	all powers in 2..2000000	161 computed values; 38 prefix terms matched; last available values [1974025, 1976836, 1985281].
+A088260	https://lefttosolve.com/p/oeis-a088260	digits	first 1000 prime factors, plus empty primorial	6 computed values; 6 prefix terms matched; last available values [30, 30030, 9699690].
+A088288	https://lefttosolve.com/p/oeis-a088288	digits	all palindromes of up to 9 digits	8 computed values; 8 prefix terms matched; last available values [131333131, 313111313, 331333133].
+A089392	https://lefttosolve.com/p/oeis-a089392	digits	all primes through 2,000,000	71 computed values; 51 prefix terms matched; last available values [800483, 806483, 864883].
+A089395	https://lefttosolve.com/p/oeis-a089395	digits	all positive integers through 200000	107 computed values; 52 prefix terms matched; last available values [119758, 138052, 161626].
+A089771	https://lefttosolve.com/p/oeis-a089771	digits	all lengths 1..8, scanning downward until first witness	8 computed values; 8 prefix terms matched; last available values [996649, 9999481, 99990091].
+A090534	https://lefttosolve.com/p/oeis-a090534	digits	all primes through 2,000,000; least solutions for represented lengths	7 computed values; 7 prefix terms matched; last available values [11113, 111119, 1111379].
+A096291	https://lefttosolve.com/p/oeis-a096291	digits	indices 1..1000, all adjacent equalities tested	largest equality index in range: 955
+A096301	https://lefttosolve.com/p/oeis-a096301	digits	indices 1..1000, all adjacent equalities tested	largest equality index in range: 982
+A096343	https://lefttosolve.com/p/oeis-a096343	digits	indices 1..1000, all adjacent equalities tested	largest equality index in range: 936; published offset 0 disagrees with formula/table starting at 1
+A097386	https://lefttosolve.com/p/oeis-a097386	digits	all n in 1..200000, including consecutive-input prime test	pair count 236, first [60, 460, 640, 820, 1360], last 188860
+A109862	https://lefttosolve.com/p/oeis-a109862	digits	all palindromic primes up to 9 digits	597 computed values; 39 prefix terms matched; last available values [996818699, 997111799, 998979899].
+A113575	https://lefttosolve.com/p/oeis-a113575	digits	all n in 1..9; checked halves increasingly	9 computed values; 9 prefix terms matched; last available values [1000024200001, 100000323000001, 10000005750000001].
+A113576	https://lefttosolve.com/p/oeis-a113576	digits	all n in 1..9; checked halves increasingly	9 computed values; 9 prefix terms matched; last available values [1000605060001, 100000323000001, 10000007070000001].
+A123689	https://lefttosolve.com/p/oeis-a123689	combinatorics	Compared all 20 numbers in the original conjecture with Martin Fuller’s later exact lattice-circle arc enumeration and attributed b-file.	All twenty conjectured terms, diameters 21..40, agree with Martin Fuller’s 2026 certified exact enumeration. Refer to the previous algorithm and its table.
+A129809	https://lefttosolve.com/p/oeis-a129809	digits	all consecutive prime pairs with both primes below 2000000	40554 computed values; 40 prefix terms matched; last available values [1999817, 1999859, 1999957].
+A129811	https://lefttosolve.com/p/oeis-a129811	digits	all consecutive prime pairs with both primes below 2000000	21314 computed values; 49 prefix terms matched; last available values [1999513, 1999567, 1999603].
+A129812	https://lefttosolve.com/p/oeis-a129812	digits	all consecutive prime pairs with both primes below 2000000	43914 computed values; 55 prefix terms matched; last available values [1999867, 1999891, 1999979].
+A129813	https://lefttosolve.com/p/oeis-a129813	digits	all consecutive prime pairs with both primes below 2000000	20091 computed values; 46 prefix terms matched; last available values [1999771, 1999871, 1999889].
+A133832	https://lefttosolve.com/p/oeis-a133832	digits	every exponent pair 1≤n<k≤62 with n≤49	No witness in tested window for n=[16, 24, 32, 37, 44, 48, 49]
+A136958	https://lefttosolve.com/p/oeis-a136958	digits	all allowed root strings of lengths up to eight	Root digit 4 occurrences: 0
+A137582	https://lefttosolve.com/p/oeis-a137582	digits	all factorial indices 0..2000	13 computed values; 13 prefix terms matched; last available values [14, 31, 40].
+A138572	https://lefttosolve.com/p/oeis-a138572	digits	all k in 1..4000	4 computed values; 4 prefix terms matched; last available values [6, 122, 2126].
+A155214	https://lefttosolve.com/p/oeis-a155214	digits	all primes p≤100000; tested p + p-th prime	15 computed values; 15 prefix terms matched; last available values [255552, 617716, 624426].
+A157795	https://lefttosolve.com/p/oeis-a157795	combinatorics	All subsets of the triangular point grid tested for every upward equilateral triple	All upward triangles, including nonunit side lengths, excluded: extrema at n=0..4 are 1,2,4,6,9. Desk description mentions the density Hales-Jewett connection without specifying a sharper equality.
+A168327	https://lefttosolve.com/p/oeis-a168327	digits	all positive cube roots through 100000	1746 computed values; 27 prefix terms matched; last available values [199387960734161, 199503870056219, 199813402082603].
+A168417	https://lefttosolve.com/p/oeis-a168417	digits	all positive cube roots through 100000	314 computed values; 45 prefix terms matched; last available values [45823, 46261, 46279].
+A168545	https://lefttosolve.com/p/oeis-a168545	digits	all input primes through 2000000	145 computed values; 39 prefix terms matched; last available values [1925711, 1938499, 1981619].
+A168568	https://lefttosolve.com/p/oeis-a168568	digits	all input primes through 2000000	40 computed values; 33 prefix terms matched; last available values [1843349, 1883207, 1925711].
+A174034	https://lefttosolve.com/p/oeis-a174034	digits	all first 500 prime indices, exact smallest final prime	value 3 seen 28 times
+A182049	https://lefttosolve.com/p/oeis-a182049	digits	all factorial indices 0..2000	32 computed values; 32 prefix terms matched; last available values [32, 38, 41].
+A182663	https://lefttosolve.com/p/oeis-a182663	inequality	a(n) > 0 for all n > 5 tested at indices 6 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A187757	https://lefttosolve.com/p/oeis-a187757	inequality	a(n)>0 for all n>1 tested at indices 2 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A187758	https://lefttosolve.com/p/oeis-a187758	inequality	a(n)>0 for all n>4 tested at indices 5 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A187808	https://lefttosolve.com/p/oeis-a187808	inequality	a(n)>0 for all n>1 tested at indices 2 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A199800	https://lefttosolve.com/p/oeis-a199800	inequality	a(n)>0 for all n>11 tested at indices 12 through 180	Minimum 2, matched 100 OEIS prefix terms. Finite test.
+A199920	https://lefttosolve.com/p/oeis-a199920	inequality	a(n)>0 for all n>11 tested at indices 12 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A202650	https://lefttosolve.com/p/oeis-a202650	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 85	Minimum 1, matched 85 OEIS prefix terms. Finite test.
+A205510	https://lefttosolve.com/p/oeis-a205510	digits	all consecutive prime pairs below 2000000	distance 1 pairs: 23177
+A214852	https://lefttosolve.com/p/oeis-a214852	digits	all Fibonacci indices 0..6000	79 computed values; 48 prefix terms matched; last available values [5711, 5722, 5777].
+A214853	https://lefttosolve.com/p/oeis-a214853	digits	all Fibonacci indices 0..6000	This target already has a written finiteness theorem in the desk, and prior purported full proof PRs #123674 and #144519; excluded from the open tally.
+A214923	https://lefttosolve.com/p/oeis-a214923	digits	all Fibonacci indices 0..6000	positive count 5253, negative count 743
+A215343	https://lefttosolve.com/p/oeis-a215343	digits	all pseudoprimes p through 200000, exact tests at p and p(2p−1)	29 computed values; 23 prefix terms matched; last available values [54276393601, 59223569041, 71034908581].
+A218465	https://lefttosolve.com/p/oeis-a218465	digits	all n=1..7, increasing base search bounded to 64-bit values	7 computed values; 7 prefix terms matched; last available values [54, 21, 56].
+A218825	https://lefttosolve.com/p/oeis-a218825	inequality	a(n)>0 for all n>8 tested at indices 9 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A218829	https://lefttosolve.com/p/oeis-a218829	inequality	a(n) > 0 for all n > 2 tested at indices 3 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A219052	https://lefttosolve.com/p/oeis-a219052	inequality	a(n) > 0 for all n > 784 tested at indices 785 through 875	Minimum 2, matched 100 OEIS prefix terms. Finite test.
+A219842	https://lefttosolve.com/p/oeis-a219842	inequality	a(n)>0 for all n>1 tested at indices 2 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A219864	https://lefttosolve.com/p/oeis-a219864	inequality	a(n)>0 for all n>7 tested at indices 8 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A219923	https://lefttosolve.com/p/oeis-a219923	inequality	a(n)>0 for all n>623 tested at indices 624 through 714	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A219966	https://lefttosolve.com/p/oeis-a219966	inequality	a(n)>0 for all n>11 tested at indices 12 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A220272	https://lefttosolve.com/p/oeis-a220272	inequality	a(n)>0 for all n>2 tested at indices 3 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A220419	https://lefttosolve.com/p/oeis-a220419	inequality	a(n)>0 for all n>527 tested at indices 528 through 618	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A220431	https://lefttosolve.com/p/oeis-a220431	inequality	a(n)>0 for all n>3 tested at indices 4 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A220455	https://lefttosolve.com/p/oeis-a220455	inequality	a(n)>0 for all n>7 tested at indices 8 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A220554	https://lefttosolve.com/p/oeis-a220554	inequality	a(n)>0 for all n>1 tested at indices 2 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A224030	https://lefttosolve.com/p/oeis-a224030	inequality	a(n)>0 for all n>4 tested at indices 5 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A225551	https://lefttosolve.com/p/oeis-a225551	combinatorics	Exact retrograde minimax with legal moves, escape to draws upon capture, amounts [longest mate in strong-side moves, count of forced-mate states]	Exact full tablebases on n=3..6: longest queen mates 1,4,6,7. Proposed formula begins at n=9.
+A225552	https://lefttosolve.com/p/oeis-a225552	combinatorics	Exact retrograde minimax with legal moves, escape to draws upon capture, amounts [longest mate in strong-side moves, count of forced-mate states]	Exact full tablebases on n=3..6: longest rook mates 3,7,10,12. Proposed formula begins at n=25.
+A225553	https://lefttosolve.com/p/oeis-a225553	combinatorics	Exact retrograde minimax with legal moves, escape to draws upon capture, amounts [longest mate in strong-side moves, count of forced-mate states]	Exact full tablebases on n=3..6: longest amazon mates 0,1,2,3. Proposed formula begins at n=11.
+A225554	https://lefttosolve.com/p/oeis-a225554	combinatorics	Exact retrograde minimax with legal moves, escape to draws upon capture, amounts [longest mate in strong-side moves, count of forced-mate states]	Exact full tablebases on n=3..6: longest empress mates 3,5,7,8. These finite values do not establish slope 7/4.
+A225556	https://lefttosolve.com/p/oeis-a225556	combinatorics	Full legal retrograde minimax including lower-material subgames; checkmate duration in winning-side moves	Full minimax including subsidiary endings gives 7 and 14 on 3×3 and 4×4. Quadratic asymptotic open.
+A225557	https://lefttosolve.com/p/oeis-a225557	combinatorics	Full legal retrograde minimax including lower-material subgames; checkmate duration in winning-side moves	Full minimax including subsidiary endings gives 1 and 9 on 3×3 and 4×4 with opposite-color bishops. Linear asymptotic open.
+A227437	https://lefttosolve.com/p/oeis-a227437	combinatorics	Full legal retrograde minimax including lower-material subgames; checkmate duration in winning-side moves	Full 4×4 minimax including captures and all subsidiary endings gives ten moves. Eventual draw question open.
+A227898	https://lefttosolve.com/p/oeis-a227898	inequality	a(n) > 0 for all n > 5 tested at indices 6 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A227899	https://lefttosolve.com/p/oeis-a227899	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A227909	https://lefttosolve.com/p/oeis-a227909	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A228428	https://lefttosolve.com/p/oeis-a228428	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A228429	https://lefttosolve.com/p/oeis-a228429	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A228431	https://lefttosolve.com/p/oeis-a228431	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A229166	https://lefttosolve.com/p/oeis-a229166	inequality	a(n) > 0 for all n > 0 tested at indices 1 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A229974	https://lefttosolve.com/p/oeis-a229974	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A230040	https://lefttosolve.com/p/oeis-a230040	inequality	a(n) > 0 for all n > 2 tested at indices 3 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A230140	https://lefttosolve.com/p/oeis-a230140	inequality	a(n) > 0 for all n > 2 tested at indices 3 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A230141	https://lefttosolve.com/p/oeis-a230141	inequality	a(n) > 0 for all n > 2 tested at indices 3 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A230194	https://lefttosolve.com/p/oeis-a230194	inequality	a(n) > 0 for all n > 5 tested at indices 6 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A230219	https://lefttosolve.com/p/oeis-a230219	inequality	a(n) > 0 for all n > 6 tested at indices 7 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A230230	https://lefttosolve.com/p/oeis-a230230	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A230243	https://lefttosolve.com/p/oeis-a230243	inequality	a(n) > 0 for all n > 4 tested at indices 5 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A230252	https://lefttosolve.com/p/oeis-a230252	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A230254	https://lefttosolve.com/p/oeis-a230254	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A230261	https://lefttosolve.com/p/oeis-a230261	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A230351	https://lefttosolve.com/p/oeis-a230351	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A230494	https://lefttosolve.com/p/oeis-a230494	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A230514	https://lefttosolve.com/p/oeis-a230514	inequality	a(n) > 0 for all n > 5 tested at indices 6 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A230516	https://lefttosolve.com/p/oeis-a230516	inequality	a(n) > 0 for all n > 5 tested at indices 6 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A231168	https://lefttosolve.com/p/oeis-a231168	inequality	a(n) > 0 for all n > 5 tested at indices 6 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A231516	https://lefttosolve.com/p/oeis-a231516	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A231561	https://lefttosolve.com/p/oeis-a231561	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A231635	https://lefttosolve.com/p/oeis-a231635	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A231883	https://lefttosolve.com/p/oeis-a231883	inequality	a(n) > 0 for all n > 2 tested at indices 3 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A232186	https://lefttosolve.com/p/oeis-a232186	inequality	a(n) > 0 for all n > 2 tested at indices 3 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A232269	https://lefttosolve.com/p/oeis-a232269	inequality	a(n) > 0 for all n > 0 tested at indices 1 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A232270	https://lefttosolve.com/p/oeis-a232270	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A232353	https://lefttosolve.com/p/oeis-a232353	inequality	a(n) > 0 for all n > 7 tested at indices 8 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A232442	https://lefttosolve.com/p/oeis-a232442	inequality	a(n) > 0 for all n > 214 tested at indices 215 through 305	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A232443	https://lefttosolve.com/p/oeis-a232443	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A232463	https://lefttosolve.com/p/oeis-a232463	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A232502	https://lefttosolve.com/p/oeis-a232502	inequality	a(n) > 0 for all n > 4 tested at indices 5 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A233296	https://lefttosolve.com/p/oeis-a233296	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A233439	https://lefttosolve.com/p/oeis-a233439	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A233539	https://lefttosolve.com/p/oeis-a233539	inequality	a(n) > 0 for all n > 794 tested at indices 795 through 885	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A233542	https://lefttosolve.com/p/oeis-a233542	inequality	a(n) > 0 for all n > 5 tested at indices 6 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A233547	https://lefttosolve.com/p/oeis-a233547	inequality	a(n) > 0 for all n > 5 tested at indices 6 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A233867	https://lefttosolve.com/p/oeis-a233867	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A233918	https://lefttosolve.com/p/oeis-a233918	inequality	a(n) > 0 for all n > 5 tested at indices 6 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A234200	https://lefttosolve.com/p/oeis-a234200	inequality	a(n) > 0 for all n > 4 tested at indices 5 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A234308	https://lefttosolve.com/p/oeis-a234308	inequality	a(n) > 0 for all n > 4 tested at indices 5 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A234567	https://lefttosolve.com/p/oeis-a234567	inequality	a(n) > 0 for all n > 727 tested at indices 728 through 775	Minimum 2, matched 100 OEIS prefix terms. Finite test.
+A235061	https://lefttosolve.com/p/oeis-a235061	inequality	a(n) > 0 for all n > 8 tested at indices 9 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A235187	https://lefttosolve.com/p/oeis-a235187	inequality	a(n) > 0 for all n > 2 tested at indices 3 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A235189	https://lefttosolve.com/p/oeis-a235189	inequality	a(n) > 0 for all n > 6 tested at indices 7 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A235330	https://lefttosolve.com/p/oeis-a235330	inequality	a(n) > 0 for all n >= 2480 tested at indices 2480 through 2570	Minimum 1, matched 87 OEIS prefix terms. Finite test.
+A235508	https://lefttosolve.com/p/oeis-a235508	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 87 OEIS prefix terms. Finite test.
+A235613	https://lefttosolve.com/p/oeis-a235613	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A235614	https://lefttosolve.com/p/oeis-a235614	inequality	a(n) > 0 for all n > 2 tested at indices 3 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A235682	https://lefttosolve.com/p/oeis-a235682	inequality	a(n) > 0 for all n > 84 tested at indices 85 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A235703	https://lefttosolve.com/p/oeis-a235703	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A235728	https://lefttosolve.com/p/oeis-a235728	inequality	a(n) > 0 for all n > 5 tested at indices 6 through 180	Minimum 2, matched 100 OEIS prefix terms. Finite test.
+A235805	https://lefttosolve.com/p/oeis-a235805	inequality	a(n) > 0 for all n > 5 tested at indices 6 through 180	Minimum 2, matched 100 OEIS prefix terms. Finite test.
+A235912	https://lefttosolve.com/p/oeis-a235912	inequality	a(n) > 0 for all n > 11 tested at indices 12 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A235917	https://lefttosolve.com/p/oeis-a235917	inequality	a(n) > 0 for all n > 14 tested at indices 15 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A235919	https://lefttosolve.com/p/oeis-a235919	inequality	a(n) > 0 for all n > 24 tested at indices 25 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A235924	https://lefttosolve.com/p/oeis-a235924	inequality	a(n) > 0 for all n > 37 tested at indices 38 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A236074	https://lefttosolve.com/p/oeis-a236074	inequality	a(n) > 0 for all n > 116 tested at indices 117 through 207	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A236138	https://lefttosolve.com/p/oeis-a236138	inequality	a(n) > 0 for all n > 73 tested at indices 74 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A236192	https://lefttosolve.com/p/oeis-a236192	inequality	a(n) > 0 for all n > 370 tested at indices 371 through 461	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A236358	https://lefttosolve.com/p/oeis-a236358	inequality	a(n) > 0 for all n > 26 tested at indices 27 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A236374	https://lefttosolve.com/p/oeis-a236374	inequality	a(n) > 0 for all n > 31 tested at indices 32 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A236389	https://lefttosolve.com/p/oeis-a236389	inequality	a(n) > 0 for all n > 56 tested at indices 57 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A236456	https://lefttosolve.com/p/oeis-a236456	inequality	a(n) > 0 for all n > 357 tested at indices 358 through 448	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A236460	https://lefttosolve.com/p/oeis-a236460	inequality	a(n) > 0 for all n > 211 tested at indices 212 through 302	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A236470	https://lefttosolve.com/p/oeis-a236470	inequality	a(n) > 0 for all n > 948 tested at indices 949 through 1039	Minimum 2, matched 100 OEIS prefix terms. Finite test.
+A236483	https://lefttosolve.com/p/oeis-a236483	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A236508	https://lefttosolve.com/p/oeis-a236508	inequality	a(n) > 0 for all n > 146 tested at indices 147 through 237	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A236531	https://lefttosolve.com/p/oeis-a236531	inequality	a(n) > 0 for all n > 2 tested at indices 3 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A236541	https://lefttosolve.com/p/oeis-a236541	inequality	a(n) > 0 for all n > 31 tested at indices 32 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A236548	https://lefttosolve.com/p/oeis-a236548	inequality	a(n) > 0 for all n > 100 tested at indices 101 through 191	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A236552	https://lefttosolve.com/p/oeis-a236552	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A236567	https://lefttosolve.com/p/oeis-a236567	inequality	a(n) > 0 for all n > 5 tested at indices 6 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A236573	https://lefttosolve.com/p/oeis-a236573	inequality	a(n) > 0 for all n > 712 tested at indices 713 through 803	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A236831	https://lefttosolve.com/p/oeis-a236831	inequality	a(n) > 0 for all n > 13 tested at indices 14 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A236968	https://lefttosolve.com/p/oeis-a236968	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A237127	https://lefttosolve.com/p/oeis-a237127	inequality	a(n) > 0 for all n > 11 tested at indices 12 through 180	Minimum 1, matched 70 OEIS prefix terms. Finite test.
+A237130	https://lefttosolve.com/p/oeis-a237130	inequality	a(n) > 0 for all n > 8 tested at indices 9 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A237168	https://lefttosolve.com/p/oeis-a237168	inequality	a(n) > 0 for all n > 12 tested at indices 13 through 180	Minimum 1, matched 70 OEIS prefix terms. Finite test.
+A237184	https://lefttosolve.com/p/oeis-a237184	inequality	a(n) > 0 for all n > 23 tested at indices 24 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A237253	https://lefttosolve.com/p/oeis-a237253	inequality	a(n) > 0 for all n > 7 tested at indices 8 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A237284	https://lefttosolve.com/p/oeis-a237284	inequality	a(n) > 0 for all n > 2 tested at indices 3 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A237367	https://lefttosolve.com/p/oeis-a237367	inequality	a(n) > 0 for all n > 2 tested at indices 3 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A237453	https://lefttosolve.com/p/oeis-a237453	inequality	a(n) > 0 for all n > 4 tested at indices 5 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A237496	https://lefttosolve.com/p/oeis-a237496	inequality	a(n) > 0 for all n > 5 tested at indices 6 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A237497	https://lefttosolve.com/p/oeis-a237497	inequality	a(n) > 0 for all n > 10 tested at indices 11 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A237523	https://lefttosolve.com/p/oeis-a237523	inequality	a(n) > 0 for all n > 7 tested at indices 8 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A237531	https://lefttosolve.com/p/oeis-a237531	inequality	a(n) > 0 for all n > 5 tested at indices 6 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A237595	https://lefttosolve.com/p/oeis-a237595	inequality	a(n) > 0 for all n > 4 tested at indices 5 through 180	Minimum 1, matched 70 OEIS prefix terms. Finite test.
+A237597	https://lefttosolve.com/p/oeis-a237597	inequality	a(n) > 0 for all n > 0 tested at indices 1 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A237615	https://lefttosolve.com/p/oeis-a237615	inequality	a(n) > 0 for all n > 5 tested at indices 6 through 180	Minimum 1, matched 70 OEIS prefix terms. Finite test.
+A237657	https://lefttosolve.com/p/oeis-a237657	inequality	a(n) > 0 for all n > 8 tested at indices 9 through 180	Minimum 1, matched 70 OEIS prefix terms. Finite test.
+A237705	https://lefttosolve.com/p/oeis-a237705	inequality	a(n) > 0 for all n > 4 tested at indices 5 through 180	Minimum 1, matched 70 OEIS prefix terms. Finite test.
+A237706	https://lefttosolve.com/p/oeis-a237706	inequality	a(n) > 0 for all n > 2 tested at indices 3 through 180	Minimum 1, matched 70 OEIS prefix terms. Finite test.
+A237712	https://lefttosolve.com/p/oeis-a237712	inequality	a(n) > 0 for all n > 5 tested at indices 6 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A237715	https://lefttosolve.com/p/oeis-a237715	inequality	a(n) > 0 for all n > 2 tested at indices 3 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A237721	https://lefttosolve.com/p/oeis-a237721	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 70 OEIS prefix terms. Finite test.
+A237768	https://lefttosolve.com/p/oeis-a237768	inequality	a(n) > 0 for all n > 4 tested at indices 5 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A237769	https://lefttosolve.com/p/oeis-a237769	inequality	a(n) > 0 for all n > 8 tested at indices 9 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A237815	https://lefttosolve.com/p/oeis-a237815	inequality	a(n) > 0 for all n > 4 tested at indices 5 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A237817	https://lefttosolve.com/p/oeis-a237817	inequality	a(n) > 0 for all n > 12 tested at indices 13 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A237819	https://lefttosolve.com/p/oeis-a237819	inequality	a(n) > 0 for all n > 5 tested at indices 6 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A237838	https://lefttosolve.com/p/oeis-a237838	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A237839	https://lefttosolve.com/p/oeis-a237839	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A238165	https://lefttosolve.com/p/oeis-a238165	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 70 OEIS prefix terms. Finite test.
+A238277	https://lefttosolve.com/p/oeis-a238277	inequality	a(n) > 0 for all n > 0 tested at indices 1 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A238278	https://lefttosolve.com/p/oeis-a238278	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A238386	https://lefttosolve.com/p/oeis-a238386	inequality	a(n) > 0 for all n > 10 tested at indices 11 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A238405	https://lefttosolve.com/p/oeis-a238405	inequality	a(n) > 0 for all n > 6 tested at indices 7 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A238457	https://lefttosolve.com/p/oeis-a238457	inequality	a(n) > 0 for all n > 0 tested at indices 1 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A238458	https://lefttosolve.com/p/oeis-a238458	inequality	a(n) > 0 for all n > 2 tested at indices 3 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A238504	https://lefttosolve.com/p/oeis-a238504	inequality	a(n) > 0 for all n > 2 tested at indices 3 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A238509	https://lefttosolve.com/p/oeis-a238509	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 100 OEIS prefix terms. Finite test.
+A238570	https://lefttosolve.com/p/oeis-a238570	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A238573	https://lefttosolve.com/p/oeis-a238573	inequality	a(n) > 0 for all n > 6 tested at indices 7 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A238576	https://lefttosolve.com/p/oeis-a238576	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A238597	https://lefttosolve.com/p/oeis-a238597	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A238645	https://lefttosolve.com/p/oeis-a238645	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 166	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A238756	https://lefttosolve.com/p/oeis-a238756	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A238766	https://lefttosolve.com/p/oeis-a238766	inequality	a(n) > 0 for all n > 1 tested at indices 2 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A238878	https://lefttosolve.com/p/oeis-a238878	inequality	a(n) > 0 for all n > 0 tested at indices 1 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A238881	https://lefttosolve.com/p/oeis-a238881	inequality	a(n) > 0 for all n > 5 tested at indices 6 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A238890	https://lefttosolve.com/p/oeis-a238890	inequality	a(n) > 0 for all n > 0 tested at indices 1 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A238936	https://lefttosolve.com/p/oeis-a238936	digits	all exponents 0..5000	14 computed values; 14 prefix terms matched; last available values [4738381338321616896, 36845653286788892983296, 17324272922341479351919144385642496].
+A238939	https://lefttosolve.com/p/oeis-a238939	digits	all exponents 0..5000	23 computed values; 23 prefix terms matched; last available values [617673396283947, 16677181699666569, 278128389443693511257285776231761].
+A239232	https://lefttosolve.com/p/oeis-a239232	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A239328	https://lefttosolve.com/p/oeis-a239328	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A239330	https://lefttosolve.com/p/oeis-a239330	inequality	a(n) > 0 for all n > 3 tested at indices 4 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A239428	https://lefttosolve.com/p/oeis-a239428	inequality	a(n) > 0 for all n > 9 tested at indices 10 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A239430	https://lefttosolve.com/p/oeis-a239430	inequality	a(n) > 0 for all n > 4 tested at indices 5 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A239579	https://lefttosolve.com/p/oeis-a239579	inequality	a(n) > 0 for all n > 9 tested at indices 10 through 79	Minimum 1, matched 79 OEIS prefix terms. Finite test.
+A239617	https://lefttosolve.com/p/oeis-a239617	inequality	a(n) > 0 for all n > 4 tested at indices 5 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A240886	https://lefttosolve.com/p/oeis-a240886	digits	all primes through 2000000	16 computed values; 16 prefix terms matched; last available values [1326511, 1327289, 1766291].
+A242950	https://lefttosolve.com/p/oeis-a242950	inequality	a(n) > 0 for all n > 7 tested at indices 8 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A242976	https://lefttosolve.com/p/oeis-a242976	inequality	a(n) > 0 for all n > 2 tested at indices 3 through 180	Minimum 1, matched 80 OEIS prefix terms. Finite test.
+A246488	https://lefttosolve.com/p/oeis-a246488	digits	all palindromic candidate pairs through nine digits	1128 computed values; 41 prefix terms matched; last available values [998121899, 999676999, 999686999].
+A249565	https://lefttosolve.com/p/oeis-a249565	combinatorics	Exhaustive self-avoiding walk DFS on explicit infinite graph	Truncating each square-grid vertex to a four-cycle gives 39,952 length-16 self-avoiding walks. Checked every length through 16. No limiting exponent proof.
+A252593	https://lefttosolve.com/p/oeis-a252593	combinatorics	Eight nonattacking queens below n=8 impossible by rows; on n=8 all 8! rook permutations	Rows force zero below board size 8 and 8×8 has 92 placements. These base data do not establish a recurrence of order 477.
+A254130	https://lefttosolve.com/p/oeis-a254130	digits	all factorial indices 0..2000	9 computed values; 9 prefix terms matched; last available values [9, 13, 16].
+A254629	https://lefttosolve.com/p/oeis-a254629	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A257109	https://lefttosolve.com/p/oeis-a257109	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A260418	https://lefttosolve.com/p/oeis-a260418	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A262815	https://lefttosolve.com/p/oeis-a262815	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A262816	https://lefttosolve.com/p/oeis-a262816	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A262827	https://lefttosolve.com/p/oeis-a262827	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A262857	https://lefttosolve.com/p/oeis-a262857	additive	63 form(s) tested through 32768	128 b-file terms compared.
+A262979	https://lefttosolve.com/p/oeis-a262979	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A262982	https://lefttosolve.com/p/oeis-a262982	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A262985	https://lefttosolve.com/p/oeis-a262985	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A263998	https://lefttosolve.com/p/oeis-a263998	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A264025	https://lefttosolve.com/p/oeis-a264025	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A265211	https://lefttosolve.com/p/oeis-a265211	digits	all positive square roots through 100000	2985 computed values; 39 prefix terms matched; last available values [9988803136, 9994800676, 9998800036].
+A266968	https://lefttosolve.com/p/oeis-a266968	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A267861	https://lefttosolve.com/p/oeis-a267861	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A270469	https://lefttosolve.com/p/oeis-a270469	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A270488	https://lefttosolve.com/p/oeis-a270488	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A270516	https://lefttosolve.com/p/oeis-a270516	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A270533	https://lefttosolve.com/p/oeis-a270533	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A270559	https://lefttosolve.com/p/oeis-a270559	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A270566	https://lefttosolve.com/p/oeis-a270566	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A270705	https://lefttosolve.com/p/oeis-a270705	additive	11 form(s) tested through 32768	128 b-file terms compared. Disagreement recorded.
+A270706	https://lefttosolve.com/p/oeis-a270706	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A270969	https://lefttosolve.com/p/oeis-a270969	additive	4 form(s) tested through 32768	128 b-file terms compared.
+A271026	https://lefttosolve.com/p/oeis-a271026	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A271076	https://lefttosolve.com/p/oeis-a271076	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A271099	https://lefttosolve.com/p/oeis-a271099	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A271106	https://lefttosolve.com/p/oeis-a271106	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A271365	https://lefttosolve.com/p/oeis-a271365	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A272979	https://lefttosolve.com/p/oeis-a272979	additive	49 form(s) tested through 32768	128 b-file terms compared.
+A273045	https://lefttosolve.com/p/oeis-a273045	digits	all Fibonacci indices 0..6000	14 computed values; 14 prefix terms matched; last available values [144, 233, 377].
+A273917	https://lefttosolve.com/p/oeis-a273917	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A275815	https://lefttosolve.com/p/oeis-a275815	combinatorics	Exact enumeration through n=3; perimeter placement has 8(n-2)^2 legal moves for every n>=3 (eight rays to each interior cell)	Perimeter construction realizes 8(n−2)² for every n≥3. Desk records an earlier locally checked all-n proof of optimality for n≥6, including the difficult upper bound.
+A278833	https://lefttosolve.com/p/oeis-a278833	digits	all Fibonacci indices 0..6000	13 computed values; 13 prefix terms matched; last available values [989, 2477, 2619].
+A286885	https://lefttosolve.com/p/oeis-a286885	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A288247	https://lefttosolve.com/p/oeis-a288247	combinatorics	All lattice-point permutations and cyclic orders fixing x=0 and orientation; exact segment intersection and reduced-slope comparisons	All point permutations and simple cyclic polygon orders n=3..7: minimum doubled areas 3,2,3,8,9. The assertion begins only at n=16.
+A288249	https://lefttosolve.com/p/oeis-a288249	combinatorics	Same exhaustive lattice polygon enumeration; maximum doubled area	All admissible polygon orders n=3..7: maximum doubled areas 3,8,18,28,44. Desk already records an upper-bound proof attempt for all n≥23. Lower bound not independently established.
+A288250	https://lefttosolve.com/p/oeis-a288250	combinatorics	All maximizing simple polygons canonicalized by D4 and cyclic/dihedral labeling	Exact maximizing orbit counts n=3..7: 1,1,1,2,1. The conjectured continuation starts at 22 and remains unchecked here.
+A306606	https://lefttosolve.com/p/oeis-a306606	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A306614	https://lefttosolve.com/p/oeis-a306614	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A306690	https://lefttosolve.com/p/oeis-a306690	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A307981	https://lefttosolve.com/p/oeis-a307981	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A308566	https://lefttosolve.com/p/oeis-a308566	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A308641	https://lefttosolve.com/p/oeis-a308641	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A308644	https://lefttosolve.com/p/oeis-a308644	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A308661	https://lefttosolve.com/p/oeis-a308661	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A308662	https://lefttosolve.com/p/oeis-a308662	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A317688	https://lefttosolve.com/p/oeis-a317688	digits	all primes through 2000000	21 computed values; 21 prefix terms matched; last available values [733, 919, 991].
+A319476	https://lefttosolve.com/p/oeis-a319476	combinatorics	All n! rook permutations, squared distances	Enumerated all permutations n=1..8; minima 0,1,2,2,3,5,5,6. Desk records an earlier general upper bound. Lower bound remains open.
+A320574	https://lefttosolve.com/p/oeis-a320574	combinatorics	All rook permutations, [max distances, number of optimal arrangements, D4 orbits]	All maximizing placements have free D4 action at n=4..8. Exhaustive orbit counts are 1,1,3,6,4. Previous desk work went through n=10.
+A338686	https://lefttosolve.com/p/oeis-a338686	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A338687	https://lefttosolve.com/p/oeis-a338687	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A338696	https://lefttosolve.com/p/oeis-a338696	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A343384	https://lefttosolve.com/p/oeis-a343384	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A343387	https://lefttosolve.com/p/oeis-a343387	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A343391	https://lefttosolve.com/p/oeis-a343391	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A343397	https://lefttosolve.com/p/oeis-a343397	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A343411	https://lefttosolve.com/p/oeis-a343411	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A343460	https://lefttosolve.com/p/oeis-a343460	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A343528	https://lefttosolve.com/p/oeis-a343528	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A346643	https://lefttosolve.com/p/oeis-a346643	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A347344	https://lefttosolve.com/p/oeis-a347344	digits	all n in 1..200000, including paired-prime condition	twin-pair witnesses count 28, first [659, 3329, 3767, 6359, 6569]
+A347865	https://lefttosolve.com/p/oeis-a347865	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A348890	https://lefttosolve.com/p/oeis-a348890	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A349246	https://lefttosolve.com/p/oeis-a349246	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A349661	https://lefttosolve.com/p/oeis-a349661	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A349942	https://lefttosolve.com/p/oeis-a349942	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A349943	https://lefttosolve.com/p/oeis-a349943	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A349945	https://lefttosolve.com/p/oeis-a349945	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A349956	https://lefttosolve.com/p/oeis-a349956	additive	3 form(s) tested through 32768	128 b-file terms compared.
+A349957	https://lefttosolve.com/p/oeis-a349957	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A349992	https://lefttosolve.com/p/oeis-a349992	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A350012	https://lefttosolve.com/p/oeis-a350012	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A350088	https://lefttosolve.com/p/oeis-a350088	additive	6 form(s) tested through 32768	128 b-file terms compared.
+A350860	https://lefttosolve.com/p/oeis-a350860	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A352057	https://lefttosolve.com/p/oeis-a352057	digits	all triangular indices 0..100000	largest with nonzero digit different from 5: 600060
+A352503	https://lefttosolve.com/p/oeis-a352503	additive	1 form(s) tested through 32768	128 b-file terms compared.
+A353071	https://lefttosolve.com/p/oeis-a353071	combinatorics	Every click subset over GF(2), [worst shortest solution, nullity]	Every click subset on n=1..4 enumerated; worst costs 1,4,9,7 and nullities 0,0,0,4. The desk records an earlier written proof covering all five conjectures.
+A360917	https://lefttosolve.com/p/oeis-a360917	combinatorics	All induced grid subgraphs tested for connectedness, degrees and acyclicity	Exhaustive induced paths on nine small rectangular grids. Blondin Massé and Goupil, Theorem 2, proves all widths up to 5. Its width-four residue formulas yield the quoted OEIS identity.
+A366410	https://lefttosolve.com/p/oeis-a366410	combinatorics	For each n, fully enumerate path-mode pairs modulo p=1 mod 6n via a certified primitive (6n)-th root. Actual equalities survive reduction, giving an upper bound on the number of triples. [p,root,upper bound,listed exact-mode count]	Theorem 29 of the revised original paper proves the support criterion. Independently certifies no extra modes for each n≤60 using cyclotomic reduction in finite fields.
+A369692	https://lefttosolve.com/p/oeis-a369692	combinatorics	All vertex subsets tested for connected domination	Exhaustive connected dominating sets through 4×4. Goto and Kobayashi, Theorem 1.1, already gives the three square-grid formulas, as the desk notes.
+A369857	https://lefttosolve.com/p/oeis-a369857	digits	all exponents 0..2000	weight/exponent at 2000 = 2787/2000
+A375965	https://lefttosolve.com/p/oeis-a375965	digits	all primes through 2000000	107570 computed values; 54 prefix terms matched; last available values [1999889, 1999891, 1999979].
+A385175	https://lefttosolve.com/p/oeis-a385175	digits	all positive cube roots up to 100000	23 computed values; 23 prefix terms matched; last available values [1003003001, 44474744007, 1000300030001].
+A389835	https://lefttosolve.com/p/oeis-a389835	digits	all Fibonacci indices 0..6000, rational enclosure for e	214 computed values; 63 prefix terms matched; last available values [2849, 2962, 4366].
+A394227	https://lefttosolve.com/p/oeis-a394227	digits	all 2/3/6 words up to 11 digits	9 computed values; 9 prefix terms matched; last available values [63623232, 3222623232, 22662623232].
+A395338	https://lefttosolve.com/p/oeis-a395338	digits	all primes through 2000000	13 computed values; 13 prefix terms matched; last available values [110237, 282001, 1039681].
+A397153	https://lefttosolve.com/p/oeis-a397153	combinatorics	All 4096 subsets of 12 × 1; all 2^12 subsets of 6 × 2 used separately for snake geometry	Width-12 × 1 gives 12; Tong Niu, Theorem 1, proves the precise full generating function. Prior report already on desk.
+A397501	https://lefttosolve.com/p/oeis-a397501	combinatorics	Exact subset DP for partitions into power-of-two bins, collisions of half-row subsets by pairs and excess multiplicity	Exact subset DP for every odd n=1..13, with counts 2,3,5,9,17,33,73. First nonzero correction is 8 at n=13. Prior active proof work is visible on desk.
+A398270	https://lefttosolve.com/p/oeis-a398270	combinatorics	Exhaustive [max induced tree,max induced forest] by union and edge counts	Maximal induced forests and trees have equal orders on all nine tested grids through 4×4. The desk records stronger bounded-width computations. No universal equivalence proved.
