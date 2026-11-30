@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Almost universality for four sums of a fourth power and three weighted squares}
+\author{Jamar Johnson}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each of the four coefficient triples $(1,2,11),(1,2,12),(1,2,13),(2,3,5)$,
+every sufficiently large integer is a sum $w^4+ax^2+by^2+cz^2$ of nonnegative
+terms. The variable $w$ can be bounded independently of the integer.
+These four cases occur in a conjecture of Zhi-Wei Sun asking for representation
+of every nonnegative integer. The proof uses local congruences and the theorem
+of Duke and Schulze-Pillot on positive ternary quadratic forms. It gives no
+numerical bound for the possible finite exceptional set.
+\end{abstract}
+
+Sun records in OEIS A270969 a conjecture for the four triples above
+\cite{oeis}. Write $Q(x,y,z)=ax^2+by^2+cz^2$. Our aim is to make one of a
+bounded number of differences $n-w^4$ representable by $Q$.
+\begin{theorem}
+For each of the four triples there are constants $B,N$ such that for every
+integer $n\ge N$ there are nonnegative integers $w,x,y,z$ with $w\le B$ and
+$n=w^4+Q(x,y,z)$.
+\end{theorem}
+\begin{proof}
+We use the following consequence of Duke and Schulze-Pillot \cite{dsp},
+in the formulation in Section 6 of Hanke \cite{hanke}. For a fixed positive
+definite integral ternary quadratic form, all sufficiently large, locally
+represented integers with bounded divisibility at the anisotropic primes
+are represented integrally outside a finite union of squareclasses. We
+will arrange that the candidate integers are coprime to $2abc$.
+
+At $2$, every odd integer is represented locally. The table gives, for each
+triple, all nonzero residues of $Q$ modulo $8$ attained with at least one odd
+coordinate having odd coefficient. Its entries follow by substituting
+$x,y,z\in\{0,1,2,3\}$, since squares modulo $8$ depend only on the input
+modulo $4$.
+\[
+\begin{array}{c|l}
+(a,b,c)&\text{residues obtained}\\\hline
+(1,2,11)&1,3,4,5,6,7\\
+(1,2,12)&1,3,5,7\\
+(1,2,13)&1,3,5,6,7\\
+(2,3,5)&1,2,3,5,7
+\end{array}
+\]
+If $u$ is such an odd coordinate with coefficient $k$, replacing $u$ by
+$u+2^{e-1}$ changes $Q$ by $2^eku$ modulo $2^{e+1}$ for $e\ge3$. We can
+therefore lift the representation one bit at a time without changing the parity of $u$.
+
+At an odd prime $p\mid abc$, at least two coefficients are units for each
+of the four triples. A unit multiple of the squares including zero has
+$(p+1)/2$ distinct elements in $\mathbb F_p$. Any two such sets, with one
+subtracted from a target residue, must intersect. Thus the binary subform
+represents every residue. For a nonzero target at least one coordinate is
+nonzero and its partial derivative is a unit, so the solution lifts.
+At $p\nmid 2abc$ this also works for target zero: fix the third coordinate
+at $1$ and solve the binary equation for the resulting nonzero target.
+This supplies a nonsingular zero and proves isotropy at every such prime.
+
+Let $M$ be twice the product of the odd primes dividing $abc$. Choose $w$ of
+parity opposite to $n$. For each odd $p\mid abc$, choose $w\equiv0\pmod p$
+when $p\nmid n$ and $w\equiv1\pmod p$ otherwise. By the Chinese remainder
+theorem these choices give a residue $w_0\in[0,M)$. Every $w\equiv w_0\pmod M$
+makes $n-w^4$ coprime to $2abc$, so the local conditions just verified
+hold for all these differences. A positive difference is represented over
+the reals as well.
+
+Let $s$ denote the number of exceptional squareclasses for $Q$. The numbers
+$n-(w_0+jM)^4$, $0\le j\le s$, are distinct and lie in an interval of
+length at most $((s+1)M)^4$, uniformly in $n$. The positive integers in
+each rational squareclass have the form $t r^2$ with $t$ fixed and
+squarefree and $r$ a positive integer. Consecutive such integers are
+$t(2r+1)$ apart. For sufficiently large $n$, each of the $s$ exceptional
+classes thus contains at most one of the $s+1$ candidates. All candidates
+then exceed the ternary theorem's threshold. A candidate outside the
+exceptional classes is integrally represented by $Q$. Taking absolute
+values yields the desired nonnegative coordinates, with $w<(s+1)M$.
+\end{proof}
+
+\paragraph{Computation and scope.} Independent finite enumeration in the project
+checked representations through $262144$ for all four forms. This finite check
+does not determine the ineffective threshold in the proof. Sun's assertion
+for every nonnegative integer remains open here. The scripts and run outputs
+accompany the public \href{https://github.com/alchemist2014/left-to-solve-research/tree/9f446da6c805aadaa9f3c094448276fcbde318cb/additive}{research record}.
+\paragraph{AI use.} The author directed the project. OpenAI Codex identified the
+problem, developed the argument, drafted the manuscript and produced the
+computational checks. The proof is written mathematics and has not been peer reviewed.
+\begin{thebibliography}{9}
+\bibitem{oeis} Z.-W. Sun, OEIS A270969, comments and conjecture for weighted triples,
+\url{https://oeis.org/A270969}.
+\bibitem{dsp} W. Duke and R. Schulze-Pillot, Representation of integers by positive ternary
+quadratic forms and equidistribution of lattice points on ellipsoids,
+\emph{Invent. Math.} \textbf{99} (1990), 49--57. \href{https://doi.org/10.1007/BF01234411}{doi:10.1007/BF01234411}.
+\bibitem{hanke} J. Hanke, Some recent results about (ternary) quadratic forms,
+Section 6, \url{https://personal.math.ubc.ca/~cass/siegel/hanke-ternary.pdf}.
+\end{thebibliography}
+\end{document}

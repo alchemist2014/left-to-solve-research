@@ -18,7 +18,7 @@ These notes have not been peer reviewed. The linked Left to Solve problem pages 
 
 ## Additional results and checked attempts
 
-- [Quartic plus three squares, A270969](additive/A270969-almost-universal.md). Each of the four conjectured forms represents every sufficiently large integer. The argument gives no explicit cutoff.
+- [Quartic plus three squares, A270969](additive/A270969-almost-universal.md). Each of the four conjectured forms represents every sufficiently large integer. The argument gives no explicit cutoff. [Preprint (PDF)](additive/weighted-squares.pdf) · [LaTeX source](additive/weighted-squares.tex) · [Zenodo archive and 325-problem ledger](https://doi.org/10.5281/zenodo.24688933).
 - [Coefficient exclusions for A262857 and A270969](additive/Additional-coefficients.md). The sharp finite cutoffs for their respective candidate lists are 330 and 74.
 - [Closed trails on three vertices, A263104](combin/multigraph.md). A generating function and an exhaustive check through 480 edges.
 - [Genus-three partitions, A370237](combin/genus.md). Direct enumeration of reduced partitions confirms the predicted counts at sizes 16 and 17.
