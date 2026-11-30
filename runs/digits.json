@@ -1,0 +1,1471 @@
+{
+  "A011754": {
+    "target": "Conjecture: a(n)/n tends to log(3)/(2*log(2)) = 0.792481250... (A094148). \u00b7 Ed Pegg's conjecture means that about half of the bits of 3^n are nonzero. It appears that the same is true for 5^n (A000351, cf. A118738) and 7^n (A000420).",
+    "source_name": "Number of ones in the binary expansion of 3^n.",
+    "scope": "all exponents 0..2000",
+    "count": 2001,
+    "first": [
+      1,
+      2,
+      2,
+      4,
+      3
+    ],
+    "last": [
+      1581,
+      1606,
+      1574
+    ],
+    "matched_reference_terms": 73,
+    "observation": "weight/exponent at 2000 = 1574/2000",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a011754 \u00b7 live data refreshes every minute."
+  },
+  "A369857": {
+    "target": "Conjecture: a(n)/n -> log_4(7) = 1.403677461..., i.e., about half of the bits of 7^n are nonzero.",
+    "source_name": "Number of nonzero bits (a.k.a. binary or Hamming weight) of 7^n.",
+    "scope": "all exponents 0..2000",
+    "count": 2001,
+    "first": [
+      1,
+      3,
+      3,
+      6,
+      5
+    ],
+    "last": [
+      2812,
+      2808,
+      2787
+    ],
+    "matched_reference_terms": 72,
+    "observation": "weight/exponent at 2000 = 2787/2000",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a369857 \u00b7 live data refreshes every minute."
+  },
+  "A007618": {
+    "target": "a(2) = 10 and a(590) = 10000 are the first two powers of 10 in this sequence; there are no others below a(19017393928) = 1000000000093. Conjecture: the sequence contains infinitely many powers of 10.",
+    "source_name": "a(n) = a(n-1) + sum of digits of a(n-1), a(1) = 5.",
+    "scope": "first 20,000 greedy iterations",
+    "count": 20000,
+    "first": [
+      5,
+      10,
+      11,
+      13,
+      17
+    ],
+    "last": [
+      454201,
+      454217,
+      454240
+    ],
+    "matched_reference_terms": 55,
+    "observation": "powers of ten at one-based indices [2, 590]",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a007618 \u00b7 live data refreshes every minute."
+  },
+  "A030469": {
+    "target": "It is conjectured that sequence is infinite. - from Eva-Maria Zschorn (e-m.zschorn(AT)zaschendorf.km3.de), Nov 09 2009",
+    "source_name": "Primes which are concatenations of three consecutive primes.",
+    "scope": "all triples starting with the first 500 primes",
+    "count": 83,
+    "first": [
+      5711,
+      111317,
+      171923,
+      313741,
+      414347
+    ],
+    "last": [
+      345734613463,
+      346734693491,
+      351135173527
+    ],
+    "matched_reference_terms": 20,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a030469 \u00b7 live data refreshes every minute."
+  },
+  "A030701": {
+    "target": "Integers in A007377 / 2. Conjectured to be finite, and probably complete.",
+    "source_name": "Decimal expansion of 4^n contains no zeros (probably finite).",
+    "scope": "all exponents 0..5000",
+    "count": 16,
+    "first": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "last": [
+      36,
+      38,
+      43
+    ],
+    "matched_reference_terms": 16,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a030701 \u00b7 live data refreshes every minute."
+  },
+  "A238936": {
+    "target": "Conjectured to be finite and complete. See the OEIS wiki page for further information, references and links.",
+    "source_name": "Powers of 6 without the digit '0' in their decimal expansion.",
+    "scope": "all exponents 0..5000",
+    "count": 14,
+    "first": [
+      1,
+      6,
+      36,
+      216,
+      1296
+    ],
+    "last": [
+      4738381338321616896,
+      36845653286788892983296,
+      17324272922341479351919144385642496
+    ],
+    "matched_reference_terms": 14,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a238936 \u00b7 live data refreshes every minute."
+  },
+  "A238939": {
+    "target": "Conjectured to be finite and complete. See the OEIS wiki page for further information, references and links.",
+    "source_name": "Powers of 3 without the digit '0' in their decimal expansion.",
+    "scope": "all exponents 0..5000",
+    "count": 23,
+    "first": [
+      1,
+      3,
+      9,
+      27,
+      81
+    ],
+    "last": [
+      617673396283947,
+      16677181699666569,
+      278128389443693511257285776231761
+    ],
+    "matched_reference_terms": 23,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a238939 \u00b7 live data refreshes every minute."
+  },
+  "A032594": {
+    "target": "Conjecture: sequence is finite.",
+    "source_name": "Greater of two consecutive palindromes, both of which are prime.",
+    "scope": "all adjacent palindromes up to 2,000,000",
+    "count": 51,
+    "first": [
+      3,
+      191,
+      383,
+      797,
+      929
+    ],
+    "last": [
+      1970791,
+      1982891,
+      1988891
+    ],
+    "matched_reference_terms": 33,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a032594 \u00b7 live data refreshes every minute."
+  },
+  "A089392": {
+    "target": "Partition the digits of n into two groups by placing a '+' sign anywhere inside; the result of the expression is prime in every case. Conjecture: sequence is infinite. 11 is the largest term with all odd digits. 2 is the only member with all even digits. Observation: all two-digit primes with the most significant digit even are members. \u00b7 In contradiction to the above conjecture, it is rather expected that this sequence is finite, cf. the link to C. Rivera's \"Puzzle 401\", and G. Resta's web page. Concerning the statement about 2 and 11, one can say that all terms except 2, 11 and 101 consist of even digits followed by a final odd digit.",
+    "source_name": "Magnanimous primes: primes with the property that inserting a \"+\" in any place between two digits yields a sum which is prime.",
+    "scope": "all primes through 2,000,000",
+    "count": 71,
+    "first": [
+      2,
+      3,
+      5,
+      7,
+      11
+    ],
+    "last": [
+      800483,
+      806483,
+      864883
+    ],
+    "matched_reference_terms": 51,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a089392 \u00b7 live data refreshes every minute."
+  },
+  "A067864": {
+    "target": "Conjecture: the sequence is finite, since (sum of the digits of 6^k)/k -> log_10(6)*4.5 ~ 3.50168 as k->infinity (this is also a conjecture).",
+    "source_name": "Numbers k such that k divides the sum of digits of 6^k.",
+    "scope": "all k in 1..4000",
+    "count": 5,
+    "first": [
+      1,
+      3,
+      9,
+      18,
+      90
+    ],
+    "last": [
+      9,
+      18,
+      90
+    ],
+    "matched_reference_terms": 5,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a067864 \u00b7 live data refreshes every minute."
+  },
+  "A068890": {
+    "target": "Conjecture: the sequence is finite.",
+    "source_name": "a(1) = 1; a(n) = smallest nontrivial n-th power with property that digits alternate in parity.",
+    "scope": "exponents 2..20, all roots 2..1000; recorded least power where witnessed",
+    "count": 8,
+    "first": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ],
+    "last": [
+      729,
+      2187,
+      256
+    ],
+    "matched_reference_terms": 8,
+    "observation": "exponents with witnesses: [2, 3, 4, 5, 6, 7, 8]",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a068890 \u00b7 live data refreshes every minute."
+  },
+  "A074100": {
+    "target": "Conjecture: the sequence is finite. \u00b7 Opposite conjecture: the sequence is infinite. The frequency of terms with k digits is 4, 3, 5, 5, 9, 11, 12, 13, 22, 29, 33, 37, 49, 49, 78 for k = 1..15 respectively.",
+    "source_name": "Cubes using only digits 1, 2, 3, 5 and 7.",
+    "scope": "all positive roots through 100000",
+    "count": 26,
+    "first": [
+      1,
+      27,
+      125,
+      512,
+      1331
+    ],
+    "last": [
+      125112533753375,
+      127757532377125,
+      321531752152512
+    ],
+    "matched_reference_terms": 24,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a074100 \u00b7 live data refreshes every minute."
+  },
+  "A077361": {
+    "target": "Conjecture: no entry is zero for n>2.",
+    "source_name": "Smallest n-digit prime whose external digits as well as internal digits form a prime, or 0 if no such number exists.",
+    "scope": "all primes through 2,000,000; least solutions for represented lengths",
+    "count": 7,
+    "first": [
+      0,
+      0,
+      127,
+      1021,
+      10037
+    ],
+    "last": [
+      10037,
+      100057,
+      1000033
+    ],
+    "matched_reference_terms": 7,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a077361 \u00b7 live data refreshes every minute."
+  },
+  "A077391": {
+    "target": "Conjecture: No term is zero.",
+    "source_name": "Smallest n-digit prime which leaves a prime at every step if most significant digit and least significant digit are deleted until a one digit or two digit prime is obtained, or 0 if no such prime exists.",
+    "scope": "all primes through 2,000,000; least solutions for represented lengths",
+    "count": 7,
+    "first": [
+      2,
+      11,
+      127,
+      1021,
+      10313
+    ],
+    "last": [
+      10313,
+      100237,
+      1002931
+    ],
+    "matched_reference_terms": 7,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a077391 \u00b7 live data refreshes every minute."
+  },
+  "A090534": {
+    "target": "Conjecture: sequence is infinite. Notes: (1) If n==1 (mod 3) then in most cases a(n) is a permutation of (n-1), 1's and a 7, else a(n) is a digit permutation of (n-1) ones and a 3; (2) Obviously all the digits except the most significant one must be odd.",
+    "source_name": "Least n-digit prime in which every two-digit string is also a prime, or 0 if no such number exists. (n-1 two-digit string primes occur.)",
+    "scope": "all primes through 2,000,000; least solutions for represented lengths",
+    "count": 7,
+    "first": [
+      2,
+      11,
+      113,
+      1117,
+      11113
+    ],
+    "last": [
+      11113,
+      111119,
+      1111379
+    ],
+    "matched_reference_terms": 7,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a090534 \u00b7 live data refreshes every minute."
+  },
+  "A077371": {
+    "target": "Conjecture: The sequence is finite.",
+    "source_name": "Fibonacci numbers whose internal digits form a Fibonacci number. Equivalently, Fibonacci numbers from which deleting the MSD and LSD leaves a Fibonacci number.",
+    "scope": "Fibonacci indices 0..6000",
+    "count": 15,
+    "first": [
+      0,
+      1,
+      1,
+      2,
+      3
+    ],
+    "last": [
+      233,
+      610,
+      987
+    ],
+    "matched_reference_terms": 15,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a077371 \u00b7 live data refreshes every minute."
+  },
+  "A083183": {
+    "target": "Conjecture: no entry is zero.",
+    "source_name": "Smallest palindromic prime using only prime digits (2,3,5,7) and having a sum of digits = prime(n), or 0 if no such number exists.",
+    "scope": "palindromes with half-prefix 1..49999; certified witnesses for 15 prime digit sums",
+    "count": 15,
+    "first": [
+      2,
+      3,
+      5,
+      7,
+      353
+    ],
+    "last": [
+      325777523,
+      327757723,
+      357575753
+    ],
+    "matched_reference_terms": 15,
+    "observation": "largest witnessed digit sum 47",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a083183 \u00b7 live data refreshes every minute."
+  },
+  "A083184": {
+    "target": "Conjecture: no entry is zero.",
+    "source_name": "Smallest palindromic prime having a sum of digits = prime(n), or 0 if no such number exists.",
+    "scope": "palindromes with half-prefix 1..49999; certified witnesses for 18 prime digit sums",
+    "count": 18,
+    "first": [
+      2,
+      3,
+      5,
+      7,
+      191
+    ],
+    "last": [
+      7977797,
+      9889889,
+      9989899
+    ],
+    "matched_reference_terms": 18,
+    "observation": "largest witnessed digit sum 61",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a083184 \u00b7 live data refreshes every minute."
+  },
+  "A085774": {
+    "target": "Note the quadruple: 12255,12256,12257,12258 and the triple: 20174,20175,20176. Conjecture: sequence is infinite.",
+    "source_name": "Numbers k such that (k / sum of digits of k) and (k+1 / sum of digits of k+1) are both semiprime.",
+    "scope": "all k in 1..200000",
+    "count": 225,
+    "first": [
+      80,
+      440,
+      735,
+      1014,
+      1160
+    ],
+    "last": [
+      196595,
+      198024,
+      199616
+    ],
+    "matched_reference_terms": 38,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a085774 \u00b7 live data refreshes every minute."
+  },
+  "A086097": {
+    "target": "3721 is the first square entry. Conjecture: sequence is infinite.",
+    "source_name": "Numbers n such that n and n+1 are semiprimes with a semiprime number of 1's in their binary representation.",
+    "scope": "all k in 1..200000",
+    "count": 1770,
+    "first": [
+      57,
+      85,
+      141,
+      177,
+      201
+    ],
+    "last": [
+      199573,
+      199802,
+      199981
+    ],
+    "matched_reference_terms": 45,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a086097 \u00b7 live data refreshes every minute."
+  },
+  "A087594": {
+    "target": "Conjecture: Sequence is infinite. Subsidiary sequence: number of n-digit members.",
+    "source_name": "Define dd(n) = the number formed by concatenating the absolute difference of successive digits. Sequence contains primes p such that dd(p)=q is a prime, dd(q) is also a prime = r and so on until a single-digit prime (2,3,5,7) arises. (Primes in which the number formed by successive digit differences are primes at every step until a single-digit prime is obtained.).",
+    "scope": "all multi-digit primes through 2,000,000",
+    "count": 529,
+    "first": [
+      13,
+      29,
+      31,
+      41,
+      47
+    ],
+    "last": [
+      1870403,
+      1922663,
+      1928869
+    ],
+    "matched_reference_terms": 52,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a087594 \u00b7 live data refreshes every minute."
+  },
+  "A088104": {
+    "target": "Conjecture: No term is zero. Subsidiary sequences: (1) A088754 = number of n-digit primes beginning with prime(n). (2) A088755 = number of n-digit primes beginning with n. \u00b7 If Legendre's conjecture is true, then no term is zero.",
+    "source_name": "Smallest n-digit prime beginning with prime(n), or 0 if no such prime exists.",
+    "scope": "all n in 1..18, tested every earlier eligible prime prefix candidate",
+    "count": 18,
+    "first": [
+      2,
+      31,
+      503,
+      7001,
+      11003
+    ],
+    "last": [
+      5300000000000129,
+      59000000000000011,
+      610000000000000031
+    ],
+    "matched_reference_terms": 18,
+    "observation": "Earlier desk note gives a written full proof from Dusart. This target is not counted toward the 65 additional unsolved research attempts.",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a088104 \u00b7 live data refreshes every minute."
+  },
+  "A088112": {
+    "target": "Conjectures: (1) Sequence is infinite. (2) For every n there are infinitely many members of the form k^n.",
+    "source_name": "Perfect powers whose digit reversal is prime.",
+    "scope": "all powers in 2..2000000",
+    "count": 161,
+    "first": [
+      16,
+      32,
+      125,
+      128,
+      196
+    ],
+    "last": [
+      1974025,
+      1976836,
+      1985281
+    ],
+    "matched_reference_terms": 38,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a088112 \u00b7 live data refreshes every minute."
+  },
+  "A088260": {
+    "target": "Conjecture: sequence is finite.",
+    "source_name": "Primorials which yield palindromes if the trailing zeros are deleted.",
+    "scope": "first 1000 prime factors, plus empty primorial",
+    "count": 6,
+    "first": [
+      1,
+      2,
+      6,
+      30,
+      30030
+    ],
+    "last": [
+      30,
+      30030,
+      9699690
+    ],
+    "matched_reference_terms": 6,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a088260 \u00b7 live data refreshes every minute."
+  },
+  "A088288": {
+    "target": "Conjecture: Sequence is finite.",
+    "source_name": "Palindromic primes made of only two digits say a and b such that replacing a with b and vice versa one gets another prime.",
+    "scope": "all palindromes of up to 9 digits",
+    "count": 8,
+    "first": [
+      131,
+      191,
+      313,
+      919,
+      113111311
+    ],
+    "last": [
+      131333131,
+      313111313,
+      331333133
+    ],
+    "matched_reference_terms": 8,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a088288 \u00b7 live data refreshes every minute."
+  },
+  "A089771": {
+    "target": "Conjecture: No term is zero.",
+    "source_name": "Largest n-digit prime containing no prime substrings, or 0 if no such prime exists.",
+    "scope": "all lengths 1..8, scanning downward until first witness",
+    "count": 8,
+    "first": [
+      7,
+      89,
+      991,
+      9949,
+      99469
+    ],
+    "last": [
+      996649,
+      9999481,
+      99990091
+    ],
+    "matched_reference_terms": 8,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a089771 \u00b7 live data refreshes every minute."
+  },
+  "A096291": {
+    "target": "Conjecture: a(n) = a(n+1) for infinitely many positive integers. Largest found is n=2577, i.e. sd(pnd(2577^2577)) = sd(pnd(2578^2578)) = 18315.",
+    "source_name": "Sum of digits(product of nonzero digits(n^n)).",
+    "scope": "indices 1..1000, all adjacent equalities tested",
+    "count": 1000,
+    "first": [
+      1,
+      4,
+      5,
+      6,
+      3
+    ],
+    "last": [
+      6183,
+      6030,
+      1
+    ],
+    "matched_reference_terms": 64,
+    "observation": "largest equality index in range: 955",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a096291 \u00b7 live data refreshes every minute."
+  },
+  "A096301": {
+    "target": "Conjecture: a(n) = a(n+1) for infinitely many positive integers. Largest found is n=4462, i.e. pnd(sd(4462^4462)) = pnd(sd(4463^4463)) = 126.",
+    "source_name": "Product of nonzero digits(sum of digits(n^n)).",
+    "scope": "indices 1..1000, all adjacent equalities tested",
+    "count": 1000,
+    "first": [
+      1,
+      4,
+      9,
+      3,
+      1
+    ],
+    "last": [
+      24,
+      270,
+      1
+    ],
+    "matched_reference_terms": 73,
+    "observation": "largest equality index in range: 982",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a096301 \u00b7 live data refreshes every minute."
+  },
+  "A096343": {
+    "target": "Conjecture: a(n) = a(n+1) for infinitely many positive integers. Largest found is n=1091, i.e. n1b(pnd(1091^1091)) = n1b(pnd(1092^1092)) = 1892.",
+    "source_name": "Number of 1's in binary expansion(product of nonzero digits(n^n)).",
+    "scope": "indices 1..1000, all adjacent equalities tested",
+    "count": 1000,
+    "first": [
+      1,
+      1,
+      3,
+      4,
+      4
+    ],
+    "last": [
+      1661,
+      1808,
+      1
+    ],
+    "matched_reference_terms": 75,
+    "observation": "largest equality index in range: 936; published offset 0 disagrees with formula/table starting at 1",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a096343 \u00b7 live data refreshes every minute."
+  },
+  "A109862": {
+    "target": "Conjecture: Sequence is infinite.",
+    "source_name": "Palindromic primes p such that p's 10's complement is also a prime.",
+    "scope": "all palindromic primes up to 9 digits",
+    "count": 597,
+    "first": [
+      3,
+      5,
+      7,
+      11,
+      191
+    ],
+    "last": [
+      996818699,
+      997111799,
+      998979899
+    ],
+    "matched_reference_terms": 39,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a109862 \u00b7 live data refreshes every minute."
+  },
+  "A113575": {
+    "target": "Conjecture: No term is zero.",
+    "source_name": "Least (2n-1)-digit palindromic prime == 1 (mod n), or 0 if no such prime exists.",
+    "scope": "all n in 1..9; checked halves increasingly",
+    "count": 9,
+    "first": [
+      2,
+      101,
+      10501,
+      1003001,
+      100030001
+    ],
+    "last": [
+      1000024200001,
+      100000323000001,
+      10000005750000001
+    ],
+    "matched_reference_terms": 9,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a113575 \u00b7 live data refreshes every minute."
+  },
+  "A113576": {
+    "target": "Conjecture: No term is zero.",
+    "source_name": "Least (2n-1)-digit palindromic prime == 1 (mod 2n-1), or 0 if no such prime exists.",
+    "scope": "all n in 1..9; checked halves increasingly",
+    "count": 9,
+    "first": [
+      2,
+      151,
+      10301,
+      1008001,
+      100161001
+    ],
+    "last": [
+      1000605060001,
+      100000323000001,
+      10000007070000001
+    ],
+    "matched_reference_terms": 9,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a113576 \u00b7 live data refreshes every minute."
+  },
+  "A129809": {
+    "target": "Conjecture: The number of terms in this sequence is infinite. \u00b7 This follows from Dickson's conjecture. \u00b7 I conjecture that a(n) ~ 4n log n.",
+    "source_name": "Lesser of consecutive prime pairs whose last digits differ by 2.",
+    "scope": "all consecutive prime pairs with both primes below 2000000",
+    "count": 40554,
+    "first": [
+      3,
+      5,
+      11,
+      17,
+      41
+    ],
+    "last": [
+      1999817,
+      1999859,
+      1999957
+    ],
+    "matched_reference_terms": 40,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a129809 \u00b7 live data refreshes every minute."
+  },
+  "A129811": {
+    "target": "Conjecture: The number of terms in this sequence is infinite.",
+    "source_name": "Lesser of consecutive prime pairs whose last digits differ by 4.",
+    "scope": "all consecutive prime pairs with both primes below 2000000",
+    "count": 21314,
+    "first": [
+      13,
+      43,
+      47,
+      103,
+      113
+    ],
+    "last": [
+      1999513,
+      1999567,
+      1999603
+    ],
+    "matched_reference_terms": 49,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a129811 \u00b7 live data refreshes every minute."
+  },
+  "A129812": {
+    "target": "Conjecture: The number of terms in this sequence is infinite.",
+    "source_name": "Lesser of consecutive prime pairs whose last digits differ by 6.",
+    "scope": "all consecutive prime pairs with both primes below 2000000",
+    "count": 43914,
+    "first": [
+      7,
+      19,
+      23,
+      31,
+      37
+    ],
+    "last": [
+      1999867,
+      1999891,
+      1999979
+    ],
+    "matched_reference_terms": 55,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a129812 \u00b7 live data refreshes every minute."
+  },
+  "A129813": {
+    "target": "Conjecture: The number of terms in this sequence is infinite.",
+    "source_name": "Lesser of consecutive prime pairs whose last digits differ by 8.",
+    "scope": "all consecutive prime pairs with both primes below 2000000",
+    "count": 20091,
+    "first": [
+      29,
+      59,
+      149,
+      179,
+      199
+    ],
+    "last": [
+      1999771,
+      1999871,
+      1999889
+    ],
+    "matched_reference_terms": 46,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a129813 \u00b7 live data refreshes every minute."
+  },
+  "A133832": {
+    "target": "Conjecture: a(n) is nonzero for all n. These binary trinomials can also be written as f*2^n+1, where f=2^m+1 for some m, which is reminiscent of the Sierpinski problem (see A076336). The conjecture is equivalent to no Sierpinski numbers of the form 2^m+1 existing.",
+    "source_name": "Least number k > n such that the binary trinomial 1 + 2^n + 2^k is prime, or 0 if there is no such k.",
+    "scope": "every exponent pair 1\u2264n<k\u226462 with n\u226449",
+    "count": 15,
+    "first": [
+      2,
+      3,
+      5,
+      13,
+      6
+    ],
+    "last": [
+      15,
+      17,
+      17
+    ],
+    "matched_reference_terms": 15,
+    "observation": "No witness in tested window for n=[16, 24, 32, 37, 44, 48, 49]",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a133832 \u00b7 live data refreshes every minute."
+  },
+  "A136958": {
+    "target": "Conjectures: (1) the digit 4 never appears in the terms of the sequence (although it does appear in the digits of the squares of the terms of the sequence), and (2) all nonzero terms are of the form 88 * 10^m or 878 * 10^m.",
+    "source_name": "Numbers k such that k and k^2 use only the digits 0, 4, 7 and 8.",
+    "scope": "all allowed root strings of lengths up to eight",
+    "count": 14,
+    "first": [
+      0,
+      88,
+      878,
+      880,
+      8780
+    ],
+    "last": [
+      8800000,
+      87800000,
+      88000000
+    ],
+    "matched_reference_terms": 14,
+    "observation": "Root digit 4 occurrences: 0",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a136958 \u00b7 live data refreshes every minute."
+  },
+  "A137582": {
+    "target": "Conjecture: the sequence is finite.",
+    "source_name": "Numbers having no inner zeros in decimal representation of their factorial.",
+    "scope": "all factorial indices 0..2000",
+    "count": 13,
+    "first": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "last": [
+      14,
+      31,
+      40
+    ],
+    "matched_reference_terms": 13,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a137582 \u00b7 live data refreshes every minute."
+  },
+  "A182049": {
+    "target": "Conjecture: sequence is finite and a(32) = 41 is the last term.",
+    "source_name": "Numbers m such that m! is not pandigital in decimal representation.",
+    "scope": "all factorial indices 0..2000",
+    "count": 32,
+    "first": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "last": [
+      32,
+      38,
+      41
+    ],
+    "matched_reference_terms": 32,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a182049 \u00b7 live data refreshes every minute."
+  },
+  "A254130": {
+    "target": "Conjecture: The sequence is finite, with 16 being the last term. \u00b7 If A182049 is finite, then this sequence is finite. If 41 is the largest term in A182049 (as is conjectured), then 16 is the largest term of this sequence.",
+    "source_name": "Numbers whose factorials are exclusionary: numbers n such that n and n! have no digits in common.",
+    "scope": "all factorial indices 0..2000",
+    "count": 9,
+    "first": [
+      0,
+      3,
+      5,
+      6,
+      7
+    ],
+    "last": [
+      9,
+      13,
+      16
+    ],
+    "matched_reference_terms": 9,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a254130 \u00b7 live data refreshes every minute."
+  },
+  "A138572": {
+    "target": "Conjecture: the sequence is infinite.",
+    "source_name": "Numbers k that divide the sum of the digits of k^k in base 2.",
+    "scope": "all k in 1..4000",
+    "count": 4,
+    "first": [
+      1,
+      6,
+      122,
+      2126
+    ],
+    "last": [
+      6,
+      122,
+      2126
+    ],
+    "matched_reference_terms": 4,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T08:29Z from https://lefttosolve.com/p/oeis-a138572 \u00b7 live data refreshes every minute."
+  },
+  "A155214": {
+    "target": "It is conjectured that the sequence is infinite.",
+    "source_name": "Palindromes n with the property that for some prime p, n = p + prime(p).",
+    "scope": "all primes p\u2264100000; tested p + p-th prime",
+    "count": 15,
+    "first": [
+      5,
+      8,
+      424,
+      606,
+      666
+    ],
+    "last": [
+      255552,
+      617716,
+      624426
+    ],
+    "matched_reference_terms": 15,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a155214 \u00b7 live data refreshes every minute."
+  },
+  "A168327": {
+    "target": "(1) It is conjectured that sequence is infinite.",
+    "source_name": "Primes of concatenated form \"1 n^3\".",
+    "scope": "all positive cube roots through 100000",
+    "count": 1746,
+    "first": [
+      11,
+      127,
+      12197,
+      135937,
+      159319
+    ],
+    "last": [
+      199387960734161,
+      199503870056219,
+      199813402082603
+    ],
+    "matched_reference_terms": 27,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a168327 \u00b7 live data refreshes every minute."
+  },
+  "A168417": {
+    "target": "It is conjectured that this sequence is infinite.",
+    "source_name": "Primes q for which 1 concatenated with q^3 (A168327) is prime.",
+    "scope": "all positive cube roots through 100000",
+    "count": 314,
+    "first": [
+      3,
+      13,
+      103,
+      109,
+      139
+    ],
+    "last": [
+      45823,
+      46261,
+      46279
+    ],
+    "matched_reference_terms": 45,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a168417 \u00b7 live data refreshes every minute."
+  },
+  "A168545": {
+    "target": "(1) It is conjectured that the sequence is infinite.",
+    "source_name": "Primes p such that the concatenation of p and 29 is a square number: \"p 29\" = N = m^2.",
+    "scope": "all input primes through 2000000",
+    "count": 145,
+    "first": [
+      5,
+      7,
+      53,
+      59,
+      151
+    ],
+    "last": [
+      1925711,
+      1938499,
+      1981619
+    ],
+    "matched_reference_terms": 39,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a168545 \u00b7 live data refreshes every minute."
+  },
+  "A168568": {
+    "target": "(1) Conjecture: the sequence is infinite.",
+    "source_name": "Primes p such that the concatenation p//29 is a squared prime.",
+    "scope": "all input primes through 2000000",
+    "count": 40,
+    "first": [
+      5,
+      53,
+      3329,
+      4583,
+      7691
+    ],
+    "last": [
+      1843349,
+      1883207,
+      1925711
+    ],
+    "matched_reference_terms": 33,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a168568 \u00b7 live data refreshes every minute."
+  },
+  "A174034": {
+    "target": "It is conjectured that a(n) = 3 for infinitely many n.",
+    "source_name": "The smallest prime p such that the double-concatenation prime(n) // prime(n+1) // p is a prime number.",
+    "scope": "all first 500 prime indices, exact smallest final prime",
+    "count": 500,
+    "first": [
+      3,
+      3,
+      7,
+      19,
+      17
+    ],
+    "last": [
+      11,
+      29,
+      11
+    ],
+    "matched_reference_terms": 70,
+    "observation": "value 3 seen 28 times",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a174034 \u00b7 live data refreshes every minute."
+  },
+  "A205510": {
+    "target": "We call \"Hamming's twin primes\" the pairs of consecutive primes (p,q) with Hamming distance 1. They are (2,3), (5,7), (17,19), (19,23), (29,31), (41,43), (43,47), (67,71), (97,101), ..., (A205511,A205302). As in Twin Primes Conjecture, we conjecture that there exist infinitely many Hamming's twin pairs.",
+    "source_name": "Binary Hamming distance between prime(n) and prime(n+1).",
+    "scope": "all consecutive prime pairs below 2000000",
+    "count": 148932,
+    "first": [
+      1,
+      2,
+      1,
+      2,
+      2
+    ],
+    "last": [
+      3,
+      2,
+      2
+    ],
+    "matched_reference_terms": 100,
+    "observation": "distance 1 pairs: 23177",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a205510 \u00b7 live data refreshes every minute."
+  },
+  "A214852": {
+    "target": "Conjecture: the sequence is infinite.",
+    "source_name": "Indices of Fibonacci numbers with the same number of 1's and 0's in their binary representation.",
+    "scope": "all Fibonacci indices 0..6000",
+    "count": 79,
+    "first": [
+      3,
+      36,
+      42,
+      59,
+      116
+    ],
+    "last": [
+      5711,
+      5722,
+      5777
+    ],
+    "matched_reference_terms": 48,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a214852 \u00b7 live data refreshes every minute."
+  },
+  "A214853": {
+    "target": "Conjecture: the sequence is finite.",
+    "source_name": "Fibonacci numbers with only one 0 in the binary representation.",
+    "scope": "all Fibonacci indices 0..6000",
+    "count": 5,
+    "first": [
+      0,
+      2,
+      5,
+      13,
+      55
+    ],
+    "last": [
+      5,
+      13,
+      55
+    ],
+    "matched_reference_terms": 5,
+    "observation": "This target already has a written finiteness theorem in the desk, and prior purported full proof PRs #123674 and #144519; excluded from the open tally.",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a214853 \u00b7 live data refreshes every minute."
+  },
+  "A214923": {
+    "target": "Conjecture: a(n) contains infinitely many positive and infinitely many negative terms.",
+    "source_name": "Total count of 1's in binary representation of Fibonacci(n) and previous Fibonacci numbers, minus total count of 0's. That is, partial sums of b(n) = -A037861(Fibonacci(n)).",
+    "scope": "all Fibonacci indices 0..6000",
+    "count": 6001,
+    "first": [
+      -1,
+      0,
+      1,
+      1,
+      3
+    ],
+    "last": [
+      2827,
+      2727,
+      2688
+    ],
+    "matched_reference_terms": 70,
+    "observation": "positive count 5253, negative count 743",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a214923 \u00b7 live data refreshes every minute."
+  },
+  "A240886": {
+    "target": "Conjecture: this sequence is finite and all terms are shown.",
+    "source_name": "Primes p equal to the sum in base-3 of the digits of all primes < p.",
+    "scope": "all primes through 2000000",
+    "count": 16,
+    "first": [
+      23,
+      31,
+      47,
+      59,
+      695689
+    ],
+    "last": [
+      1326511,
+      1327289,
+      1766291
+    ],
+    "matched_reference_terms": 16,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a240886 \u00b7 live data refreshes every minute."
+  },
+  "A246488": {
+    "target": "It has been conjectured by Norman T. Gridgeman that infinitely many pairs of such primes exist (see second ref.)",
+    "source_name": "Gridgeman pairs in increasing order: pairs of palindromic primes which differ only in their middle digits whose difference is equal to 1.",
+    "scope": "all palindromic candidate pairs through nine digits",
+    "count": 1128,
+    "first": [
+      2,
+      3,
+      181,
+      191,
+      373
+    ],
+    "last": [
+      998121899,
+      999676999,
+      999686999
+    ],
+    "matched_reference_terms": 41,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a246488 \u00b7 live data refreshes every minute."
+  },
+  "A265211": {
+    "target": "All terms except a(1) are of the form 10*p+6 where p is a prime of the form 10*x^2 + 8*x + 1 or 10*x^2 + 12*x + 3. The Bunyakovsky conjecture implies that there are infinitely many of both of these types.",
+    "source_name": "Squares that become prime when their rightmost digit is removed.",
+    "scope": "all positive square roots through 100000",
+    "count": 2985,
+    "first": [
+      25,
+      36,
+      196,
+      676,
+      1936
+    ],
+    "last": [
+      9988803136,
+      9994800676,
+      9998800036
+    ],
+    "matched_reference_terms": 39,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a265211 \u00b7 live data refreshes every minute."
+  },
+  "A273045": {
+    "target": "Conjecture: The sequence is finite, with 377 being the last term. I have verified the conjecture up to A000045(10^5). \u00b7 Conjecture verified up to Fibonacci(10^8).",
+    "source_name": "Fibonacci numbers with digits in nondecreasing order.",
+    "scope": "all Fibonacci indices 0..6000",
+    "count": 14,
+    "first": [
+      0,
+      1,
+      1,
+      2,
+      3
+    ],
+    "last": [
+      144,
+      233,
+      377
+    ],
+    "matched_reference_terms": 14,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a273045 \u00b7 live data refreshes every minute."
+  },
+  "A278833": {
+    "target": "Conjectured to be finite and complete. Indeed it appears that 0.9*n < A004090(n) < n for all sufficiently large n.",
+    "source_name": "Indices of records of A004090(n) - n, where A004090 is the sum of digits of the Fibonacci numbers A000045.",
+    "scope": "all Fibonacci indices 0..6000",
+    "count": 13,
+    "first": [
+      0,
+      6,
+      11,
+      16,
+      58
+    ],
+    "last": [
+      989,
+      2477,
+      2619
+    ],
+    "matched_reference_terms": 13,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a278833 \u00b7 live data refreshes every minute."
+  },
+  "A317688": {
+    "target": "Conjecture: The sequence is finite, with 991 being the last term.",
+    "source_name": "Absolute primes that are not repunits: primes where the number resulting from any permutation of the digits is also prime, excluding repunit primes.",
+    "scope": "all primes through 2000000",
+    "count": 21,
+    "first": [
+      2,
+      3,
+      5,
+      7,
+      13
+    ],
+    "last": [
+      733,
+      919,
+      991
+    ],
+    "matched_reference_terms": 21,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a317688 \u00b7 live data refreshes every minute."
+  },
+  "A347344": {
+    "target": "Conjecture: the sequence contains infinitely many twin prime pairs (k, k+2) such that (D(k), D(k+2)) is a twin prime pair, where D(x) = x with the most significant digit repeated. The first such k is 659: both (659, 661) and (6659, 6661) are twin prime pairs. All these k begin with either 3, 6, or 9.",
+    "source_name": "Positive integers k such that k with the first (most significant) digit repeated is prime.",
+    "scope": "all n in 1..200000, including paired-prime condition",
+    "count": 15076,
+    "first": [
+      1,
+      13,
+      23,
+      27,
+      29
+    ],
+    "last": [
+      199969,
+      199993,
+      199999
+    ],
+    "matched_reference_terms": 55,
+    "observation": "twin-pair witnesses count 28, first [659, 3329, 3767, 6359, 6569]",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a347344 \u00b7 live data refreshes every minute."
+  },
+  "A352057": {
+    "target": "Conjecture: the largest term in this sequence whose nonzero digits are not 5 is 600060.",
+    "source_name": "Triangular numbers whose nonzero digits are all the same.",
+    "scope": "all triangular indices 0..100000",
+    "count": 18,
+    "first": [
+      0,
+      1,
+      3,
+      6,
+      10
+    ],
+    "last": [
+      600060,
+      50005000,
+      5000050000
+    ],
+    "matched_reference_terms": 18,
+    "observation": "largest with nonzero digit different from 5: 600060",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a352057 \u00b7 live data refreshes every minute."
+  },
+  "A375965": {
+    "target": "Dickson's conjecture implies it is infinite, e.g. it implies that there are infinitely many primes ending in 13 for which changing the last two digits to 31 produces a prime.",
+    "source_name": "Primes which can be turned into a different prime by exchanging two consecutive digits.",
+    "scope": "all primes through 2000000",
+    "count": 107570,
+    "first": [
+      13,
+      17,
+      31,
+      37,
+      71
+    ],
+    "last": [
+      1999889,
+      1999891,
+      1999979
+    ],
+    "matched_reference_terms": 54,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a375965 \u00b7 live data refreshes every minute."
+  },
+  "A385175": {
+    "target": "Conjecture: a(26) = 3163316636166336 is the largest term with nonzero digits (See comments of A030294 and the data of A155146, where a(26) = A155146(47)^3).",
+    "source_name": "Cubes using at most three distinct digits, not ending in 0.",
+    "scope": "all positive cube roots up to 100000",
+    "count": 23,
+    "first": [
+      1,
+      8,
+      27,
+      64,
+      125
+    ],
+    "last": [
+      1003003001,
+      44474744007,
+      1000300030001
+    ],
+    "matched_reference_terms": 23,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a385175 \u00b7 live data refreshes every minute."
+  },
+  "A389835": {
+    "target": "Conjecture: the sequence is finite, and 4366 is the last term. Finiteness is likely since binary weight grows only as a factor log2(phi)/2 which is smaller than 1/e, where phi is the golden ratio.",
+    "source_name": "Numbers k such that wt(Fibonacci(k)) * e > k, where wt(x) is the binary weight of x (A000120), and e is the natural logarithm base.",
+    "scope": "all Fibonacci indices 0..6000, rational enclosure for e",
+    "count": 214,
+    "first": [
+      1,
+      2,
+      4,
+      5,
+      7
+    ],
+    "last": [
+      2849,
+      2962,
+      4366
+    ],
+    "matched_reference_terms": 63,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a389835 \u00b7 live data refreshes every minute."
+  },
+  "A394227": {
+    "target": "Conjecture: The sequence is infinite. Idea: If one assumes the heuristic that a \"decimal with digits 2, 3, 6 is divisible by P, the product of its digits, with probability 1/P\", then the expected number of terms with M digits is exactly 1 using 1/2 + 1/3 + 1/6 = 1 and the trinomial expansion formula (see Alkauskas link).",
+    "source_name": "Positive integers whose decimal digits are 2, 3, or 6, and that are divisible by the product of their digits.",
+    "scope": "all 2/3/6 words up to 11 digits",
+    "count": 9,
+    "first": [
+      2,
+      3,
+      6,
+      36,
+      2232
+    ],
+    "last": [
+      63623232,
+      3222623232,
+      22662623232
+    ],
+    "matched_reference_terms": 9,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a394227 \u00b7 live data refreshes every minute."
+  },
+  "A395338": {
+    "target": "Conjecture: sequence is infinite.",
+    "source_name": "Primes whose square is a concatenation of exactly 2 distinct nonzero squares.",
+    "scope": "all primes through 2000000",
+    "count": 13,
+    "first": [
+      7,
+      13,
+      19,
+      41,
+      223
+    ],
+    "last": [
+      110237,
+      282001,
+      1039681
+    ],
+    "matched_reference_terms": 13,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a395338 \u00b7 live data refreshes every minute."
+  },
+  "A097386": {
+    "target": "No term ends in 9. Conjecture: Let f(x)=(largest digit of x)^(smallest digit of x) + x. There are infinitely many positive integers n such that f(n) and f(n+1) are both prime; see A097387.",
+    "source_name": "Numbers n such that (largest digit of n)^(smallest digit of n) + n is prime.",
+    "scope": "all n in 1..200000, including consecutive-input prime test",
+    "count": 17325,
+    "first": [
+      1,
+      10,
+      21,
+      30,
+      32
+    ],
+    "last": [
+      199958,
+      199960,
+      199994
+    ],
+    "matched_reference_terms": 55,
+    "observation": "pair count 236, first [60, 460, 640, 820, 1360], last 188860",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a097386 \u00b7 live data refreshes every minute."
+  },
+  "A089395": {
+    "target": "Conjecture: Sequence is infinite.",
+    "source_name": "Prime productive numbers m: Let the digits of m be abcd. Then the numbers bcd*a+1, cd*ab+1, d*abc+1, abcd+1 etc. are all primes. If m is a k-digit number it produces k such primes.",
+    "scope": "all positive integers through 200000",
+    "count": 107,
+    "first": [
+      1,
+      2,
+      4,
+      6,
+      12
+    ],
+    "last": [
+      119758,
+      138052,
+      161626
+    ],
+    "matched_reference_terms": 52,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a089395 \u00b7 live data refreshes every minute."
+  },
+  "A086920": {
+    "target": "Conjecture: no term is zero.",
+    "source_name": "Smallest k such that n times concatenation of k with itself followed by a 1 is a prime, or 0 if no such number exists.",
+    "scope": "all repeat counts 1..9, tested all smaller blocks at each witnessed count",
+    "count": 9,
+    "first": [
+      1,
+      3,
+      2,
+      3,
+      3
+    ],
+    "last": [
+      3,
+      30,
+      6
+    ],
+    "matched_reference_terms": 9,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:01Z from https://lefttosolve.com/p/oeis-a086920 \u00b7 live data refreshes every minute."
+  },
+  "A218465": {
+    "target": "Conjecture: Let n be any positive integer. Then a(n) exists, moreover there are infinitely many integers b > 2n+1 such that [1,3,...,2n-1,2n+1] and [2n+1,2n-1,...,3,1] in base b are both prime. Also, the polynomial Sn(x) = sum{k=0}^n (2k+1)*x^{n-k} is irreducible modulo some prime p < (n+1)(n+2), and the Galois group of Sn(x) over the field of rational numbers is isomorphic to the symmetric group Sn. \u00b7 This conjecture can be extended by replacing 2k+1 by (2k+1)^m. For example, [1^2,3^2,5^2,...,61^2,63^2] and [63^2,61^2,...,3^2,1^2] in base b=241784 are both prime.",
+    "source_name": "Least integer b>2n+1 such that the numbers written as [1,3,...,2n-1,2n+1] and [2n+1,2n-1,...,3,1] in base b are both prime.",
+    "scope": "all n=1..7, increasing base search bounded to 64-bit values",
+    "count": 7,
+    "first": [
+      4,
+      6,
+      8,
+      13,
+      54
+    ],
+    "last": [
+      54,
+      21,
+      56
+    ],
+    "matched_reference_terms": 7,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a218465 \u00b7 live data refreshes every minute."
+  },
+  "A215343": {
+    "target": "Conjecture: there are infinitely many Poulet numbers that can be written as (n + 1)*p^2 - n*p, where n is natural, n > 0, and p is another Poulet number. \u00b7 Finally, considering, e.g., that for the Poulet number 645, Poulet numbers were obtained for n = 1, 2, 4 (i.e., 831405, 1246785, 2077545), yet another conjecture: For any Poulet number p, there are infinitely many Poulet numbers that can be written as (n + 1)*p^2 - n*p, where n is natural, n > 0.",
+    "source_name": "Fermat pseudoprimes to base 2 that can be written as 2*p^2 - p, where p is also a Fermat pseudoprime to base 2.",
+    "scope": "all pseudoprimes p through 200000, exact tests at p and p(2p\u22121)",
+    "count": 29,
+    "first": [
+      831405,
+      5977153,
+      15913261,
+      21474181,
+      38171953
+    ],
+    "last": [
+      54276393601,
+      59223569041,
+      71034908581
+    ],
+    "matched_reference_terms": 23,
+    "observation": "",
+    "desk_generated": "Generated 2026-11-30T14:02Z from https://lefttosolve.com/p/oeis-a215343 \u00b7 live data refreshes every minute."
+  }
+}

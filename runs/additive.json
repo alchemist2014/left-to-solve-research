@@ -1,0 +1,3281 @@
+[
+  {
+    "id": "oeis-a286885",
+    "name": "Number of ways to write 6*n+1 as x^2 + 3*y^2 + 54*z^2 with x,y,z nonnegative integers.",
+    "source": "https://oeis.org/A286885",
+    "desk": "https://lefttosolve.com/p/oeis-a286885",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 71,
+    "exact_source_terms_examined": 71,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a254629",
+    "name": "Number of ways to write n as x^2 + y*(y+1) + z*(4*z+1) with x,y,z nonnegative integers.",
+    "source": "https://oeis.org/A254629",
+    "desk": "https://lefttosolve.com/p/oeis-a254629",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a257109",
+    "name": "Number of ways to write n = 3*x^2 + y^2 + z^2, where x,y,z are nonnegative integers with gcd(3,x) = 1 and y <= z.",
+    "source": "https://oeis.org/A257109",
+    "desk": "https://lefttosolve.com/p/oeis-a257109",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": {
+          "count": 7293,
+          "first": [
+            0,
+            1,
+            2,
+            6,
+            9,
+            10,
+            15,
+            18,
+            24,
+            26,
+            27,
+            31,
+            33,
+            34,
+            36,
+            42
+          ],
+          "last": [
+            32757,
+            32760,
+            32766
+          ]
+        },
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a260418",
+    "name": "Number of ways to write 12*n+5 as 4*x^4 + 4*y^2 + z^2, where x is a nonnegative integer, and y and z are positive integers.",
+    "source": "https://oeis.org/A260418",
+    "desk": "https://lefttosolve.com/p/oeis-a260418",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a262815",
+    "name": "Number of ordered ways to write n as x^3 + y*(y+1)/2 + z*(3*z+1)/2, where x, y and z are nonnegative integers.",
+    "source": "https://oeis.org/A262815",
+    "desk": "https://lefttosolve.com/p/oeis-a262815",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a262816",
+    "name": "Number of ordered ways to write n as x^3 + y^2 + z*(3*z-1)/2, where x and y are nonnegative integers, and z is a nonzero integer.",
+    "source": "https://oeis.org/A262816",
+    "desk": "https://lefttosolve.com/p/oeis-a262816",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a262827",
+    "name": "Number of ordered ways to write n as w^2 + x^3 + y^4 + 2*z^4, where w, x, y and z are nonnegative integers.",
+    "source": "https://oeis.org/A262827",
+    "desk": "https://lefttosolve.com/p/oeis-a262827",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a262857",
+    "name": "Number of ordered ways to write n as w^3 + 2*x^3 + y^2 + 2*z^2, where w, x, y and z are nonnegative integers.",
+    "source": "https://oeis.org/A262857",
+    "desk": "https://lefttosolve.com/p/oeis-a262857",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 63,
+    "checks": [
+      {
+        "form": "(1, 1, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 1, 2, 4)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 1, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 1, 3)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 1, 4)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 1, 6)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 1, 13)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 2, 3)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 2, 4)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 2, 5)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 3, 1, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 3, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 3, 1, 3)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 3, 1, 5)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 3, 1, 6)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 3, 2, 3)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 3, 2, 4)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 3, 2, 5)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 4, 1, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 4, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 4, 1, 3)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 4, 2, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 4, 2, 3)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 4, 2, 5)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 5, 1, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 5, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 6, 1, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 6, 1, 3)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 7, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 8, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 9, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 9, 2, 4)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 10, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 11, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 11, 2, 4)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 12, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 14, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 15, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 3, 1, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 3, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 3, 1, 3)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 3, 1, 4)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 4, 1, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 4, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 4, 1, 6)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 4, 1, 8)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 4, 1, 10)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 5, 1, 3)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 6, 1, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 7, 1, 3)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 8, 1, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 8, 1, 4)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 10, 1, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 13, 1, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(3, 4, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(3, 5, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(3, 7, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(3, 9, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(4, 5, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(4, 6, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(4, 8, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(4, 11, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a262979",
+    "name": "Number of ordered ways to write n as x^4 + phi(y^2) + z*(3*z-1)/2 with x >= 0 and y > 0, where phi(.) is Euler's totient function given by A000010.",
+    "source": "https://oeis.org/A262979",
+    "desk": "https://lefttosolve.com/p/oeis-a262979",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 92,
+    "exact_source_terms_examined": 92,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a262982",
+    "name": "Number of ordered ways to write n as x^4 + phi(y^2) + z*(z+1)/2 with x >= 0, y > 0 and z > 0, where phi(.) is Euler's totient function given by A000010.",
+    "source": "https://oeis.org/A262982",
+    "desk": "https://lefttosolve.com/p/oeis-a262982",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0,
+          1
+        ],
+        "domain_start": 2,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a262985",
+    "name": "Number of ordered ways to write n as 2^x + phi(y^2) + z*(z+1)/2 with x, y and z positive integers, where phi(.) is Euler's totient function given by A000010.",
+    "source": "https://oeis.org/A262985",
+    "desk": "https://lefttosolve.com/p/oeis-a262985",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "domain_start": 4,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a263998",
+    "name": "Number of ordered ways to write n as x^2 + 2*y^2 + p*(p+d)/2, where x and y are nonnegative integers, d is 1 or -1, and p is prime.",
+    "source": "https://oeis.org/A263998",
+    "desk": "https://lefttosolve.com/p/oeis-a263998",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a264025",
+    "name": "Number of ways to write n as x^2 + y*(2*y+1) + z*(z+1)/2 where x, y and z are nonnegative integers with z or z+1 prime.",
+    "source": "https://oeis.org/A264025",
+    "desk": "https://lefttosolve.com/p/oeis-a264025",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a266968",
+    "name": "Number of ordered ways to write n as x^5+y^4+z^3+w*(w+1)/2, where x, y, z and w are nonnegative integers with z > 0 and w > 0.",
+    "source": "https://oeis.org/A266968",
+    "desk": "https://lefttosolve.com/p/oeis-a266968",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 81,
+    "exact_source_terms_examined": 81,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0,
+          1
+        ],
+        "domain_start": 2,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a267861",
+    "name": "Number of ways to write n as 2*t + u^4 + v^4 + 2*w^4 + 3*x^4 + 4*y^4 + 6*z^4, where t is 0 or 1,  and u, v, w, x, y, z are nonnegative integers with u <= v and v > 0.",
+    "source": "https://oeis.org/A267861",
+    "desk": "https://lefttosolve.com/p/oeis-a267861",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 70,
+    "exact_source_terms_examined": 70,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a270469",
+    "name": "Number of ordered ways to write n = x^3 + y*(y+1) + z*(3*z+2), where x and y are nonnegative integers and z is a nonzero integer.",
+    "source": "https://oeis.org/A270469",
+    "desk": "https://lefttosolve.com/p/oeis-a270469",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 80,
+    "exact_source_terms_examined": 80,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a270488",
+    "name": "Number of ordered ways to write n = x^2 + y*(y+1) + z*(z^2+1), where x, y and z are nonnegative integers.",
+    "source": "https://oeis.org/A270488",
+    "desk": "https://lefttosolve.com/p/oeis-a270488",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 81,
+    "exact_source_terms_examined": 81,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a270516",
+    "name": "Number of ordered ways to write n = x^3*(x+1) + y*(y+1)/2 + z*(3z+2), where x and y are nonnegative integers, and z is an integer.",
+    "source": "https://oeis.org/A270516",
+    "desk": "https://lefttosolve.com/p/oeis-a270516",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 81,
+    "exact_source_terms_examined": 81,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a270533",
+    "name": "Number of ordered ways to write n = x^4 + x^3 + y^2 + z*(3z-1)/2, where x and y are nonnegative integers, and z is an integer.",
+    "source": "https://oeis.org/A270533",
+    "desk": "https://lefttosolve.com/p/oeis-a270533",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 91,
+    "exact_source_terms_examined": 91,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a270559",
+    "name": "Number of ordered ways to write n as x^4 + x^3 + y^2 + z*(z+1)/2, where x, y and z are integers with x nonzero, y nonnegative and z positive.",
+    "source": "https://oeis.org/A270559",
+    "desk": "https://lefttosolve.com/p/oeis-a270559",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 70,
+    "exact_source_terms_examined": 70,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a270566",
+    "name": "Number of ordered ways to write n as x^4 + y*(3y+1)/2 + z*(7z+1)/2, where x, y and z are integers with x nonnegative.",
+    "source": "https://oeis.org/A270566",
+    "desk": "https://lefttosolve.com/p/oeis-a270566",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 81,
+    "exact_source_terms_examined": 81,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a270705",
+    "name": "Number of ordered ways to write n as x^2*pen(x) + pen(y) + pen(z) with pen(x) = x*(3x+1)/2 and pen(y) <= pen(z), where x, y and z are integers (\"pen\" stands for \"pentagonal\").",
+    "source": "https://oeis.org/A270705",
+    "desk": "https://lefttosolve.com/p/oeis-a270705",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 31,
+    "exact_source_terms_examined": 91,
+    "source_count_disagreements": [
+      [
+        2,
+        4,
+        5
+      ],
+      [
+        3,
+        4,
+        5
+      ],
+      [
+        4,
+        4,
+        6
+      ],
+      [
+        5,
+        3,
+        4
+      ],
+      [
+        14,
+        5,
+        6
+      ],
+      [
+        21,
+        3,
+        4
+      ],
+      [
+        22,
+        5,
+        6
+      ],
+      [
+        23,
+        4,
+        5
+      ],
+      [
+        25,
+        4,
+        5
+      ],
+      [
+        26,
+        4,
+        5
+      ],
+      [
+        27,
+        6,
+        8
+      ],
+      [
+        28,
+        7,
+        8
+      ],
+      [
+        29,
+        7,
+        9
+      ],
+      [
+        30,
+        6,
+        7
+      ],
+      [
+        31,
+        4,
+        5
+      ],
+      [
+        32,
+        5,
+        7
+      ],
+      [
+        33,
+        4,
+        6
+      ],
+      [
+        34,
+        5,
+        7
+      ],
+      [
+        35,
+        6,
+        9
+      ],
+      [
+        36,
+        5,
+        7
+      ],
+      [
+        37,
+        7,
+        10
+      ],
+      [
+        39,
+        4,
+        5
+      ],
+      [
+        40,
+        6,
+        9
+      ],
+      [
+        41,
+        5,
+        6
+      ],
+      [
+        42,
+        10,
+        12
+      ],
+      [
+        43,
+        6,
+        7
+      ],
+      [
+        44,
+        6,
+        8
+      ],
+      [
+        45,
+        4,
+        6
+      ],
+      [
+        47,
+        7,
+        10
+      ],
+      [
+        48,
+        5,
+        6
+      ],
+      [
+        49,
+        4,
+        5
+      ],
+      [
+        50,
+        5,
+        7
+      ],
+      [
+        51,
+        4,
+        5
+      ],
+      [
+        52,
+        7,
+        8
+      ],
+      [
+        53,
+        6,
+        7
+      ],
+      [
+        54,
+        6,
+        8
+      ],
+      [
+        55,
+        6,
+        9
+      ],
+      [
+        56,
+        4,
+        5
+      ],
+      [
+        57,
+        7,
+        9
+      ],
+      [
+        58,
+        7,
+        8
+      ],
+      [
+        59,
+        6,
+        7
+      ],
+      [
+        61,
+        5,
+        7
+      ],
+      [
+        62,
+        6,
+        7
+      ],
+      [
+        65,
+        5,
+        6
+      ],
+      [
+        66,
+        4,
+        5
+      ],
+      [
+        68,
+        5,
+        6
+      ],
+      [
+        69,
+        3,
+        4
+      ],
+      [
+        70,
+        6,
+        8
+      ],
+      [
+        75,
+        6,
+        7
+      ],
+      [
+        76,
+        4,
+        5
+      ],
+      [
+        77,
+        7,
+        8
+      ],
+      [
+        78,
+        7,
+        8
+      ],
+      [
+        80,
+        7,
+        8
+      ],
+      [
+        81,
+        5,
+        6
+      ],
+      [
+        82,
+        5,
+        6
+      ],
+      [
+        83,
+        5,
+        6
+      ],
+      [
+        85,
+        5,
+        6
+      ],
+      [
+        86,
+        7,
+        8
+      ],
+      [
+        89,
+        3,
+        4
+      ],
+      [
+        90,
+        5,
+        6
+      ]
+    ],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [
+      [
+        2,
+        4,
+        5
+      ],
+      [
+        3,
+        4,
+        5
+      ],
+      [
+        4,
+        4,
+        6
+      ],
+      [
+        5,
+        3,
+        4
+      ],
+      [
+        14,
+        5,
+        6
+      ],
+      [
+        21,
+        3,
+        4
+      ],
+      [
+        22,
+        5,
+        6
+      ],
+      [
+        23,
+        4,
+        5
+      ],
+      [
+        25,
+        4,
+        5
+      ],
+      [
+        26,
+        4,
+        5
+      ],
+      [
+        27,
+        6,
+        8
+      ],
+      [
+        28,
+        7,
+        8
+      ],
+      [
+        29,
+        7,
+        9
+      ],
+      [
+        30,
+        6,
+        7
+      ],
+      [
+        31,
+        4,
+        5
+      ],
+      [
+        32,
+        5,
+        7
+      ],
+      [
+        33,
+        4,
+        6
+      ],
+      [
+        34,
+        5,
+        7
+      ],
+      [
+        35,
+        6,
+        9
+      ],
+      [
+        36,
+        5,
+        7
+      ],
+      [
+        37,
+        7,
+        10
+      ],
+      [
+        39,
+        4,
+        5
+      ],
+      [
+        40,
+        6,
+        9
+      ],
+      [
+        41,
+        5,
+        6
+      ],
+      [
+        42,
+        10,
+        12
+      ],
+      [
+        43,
+        6,
+        7
+      ],
+      [
+        44,
+        6,
+        8
+      ],
+      [
+        45,
+        4,
+        6
+      ],
+      [
+        47,
+        7,
+        10
+      ],
+      [
+        48,
+        5,
+        6
+      ],
+      [
+        49,
+        4,
+        5
+      ],
+      [
+        50,
+        5,
+        7
+      ],
+      [
+        51,
+        4,
+        5
+      ],
+      [
+        52,
+        7,
+        8
+      ],
+      [
+        53,
+        6,
+        7
+      ],
+      [
+        54,
+        6,
+        8
+      ],
+      [
+        55,
+        6,
+        9
+      ],
+      [
+        56,
+        4,
+        5
+      ],
+      [
+        57,
+        7,
+        9
+      ],
+      [
+        58,
+        7,
+        8
+      ],
+      [
+        59,
+        6,
+        7
+      ],
+      [
+        61,
+        5,
+        7
+      ],
+      [
+        62,
+        6,
+        7
+      ],
+      [
+        65,
+        5,
+        6
+      ],
+      [
+        66,
+        4,
+        5
+      ],
+      [
+        68,
+        5,
+        6
+      ],
+      [
+        69,
+        3,
+        4
+      ],
+      [
+        70,
+        6,
+        8
+      ],
+      [
+        75,
+        6,
+        7
+      ],
+      [
+        76,
+        4,
+        5
+      ],
+      [
+        77,
+        7,
+        8
+      ],
+      [
+        78,
+        7,
+        8
+      ],
+      [
+        80,
+        7,
+        8
+      ],
+      [
+        81,
+        5,
+        6
+      ],
+      [
+        82,
+        5,
+        6
+      ],
+      [
+        83,
+        5,
+        6
+      ],
+      [
+        85,
+        5,
+        6
+      ],
+      [
+        86,
+        7,
+        8
+      ],
+      [
+        89,
+        3,
+        4
+      ],
+      [
+        90,
+        5,
+        6
+      ],
+      [
+        94,
+        8,
+        9
+      ],
+      [
+        95,
+        4,
+        5
+      ],
+      [
+        103,
+        7,
+        8
+      ],
+      [
+        105,
+        8,
+        9
+      ],
+      [
+        106,
+        5,
+        6
+      ],
+      [
+        109,
+        5,
+        6
+      ],
+      [
+        110,
+        6,
+        7
+      ],
+      [
+        111,
+        4,
+        6
+      ],
+      [
+        113,
+        5,
+        6
+      ],
+      [
+        114,
+        7,
+        9
+      ],
+      [
+        115,
+        5,
+        7
+      ],
+      [
+        116,
+        5,
+        6
+      ],
+      [
+        117,
+        7,
+        9
+      ],
+      [
+        119,
+        8,
+        9
+      ],
+      [
+        120,
+        10,
+        13
+      ],
+      [
+        121,
+        5,
+        6
+      ],
+      [
+        122,
+        8,
+        9
+      ],
+      [
+        123,
+        5,
+        6
+      ],
+      [
+        124,
+        6,
+        7
+      ],
+      [
+        125,
+        7,
+        10
+      ],
+      [
+        127,
+        10,
+        11
+      ]
+    ],
+    "variants_tested": 11,
+    "checks": [
+      {
+        "form": "(1, 1, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 1, 3)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 1, 4)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 1, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 1, 3)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 1, 4)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 3)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(3, 1, 4)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(4, 1, 3)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a270706",
+    "name": "Number of ordered ways to write n as x^2*T(x) + y^2 + T(z), where x, y and z are integers with x nonzero, y positive and z nonnegative, and T(m) denotes the triangular number m*(m+1)/2.",
+    "source": "https://oeis.org/A270706",
+    "desk": "https://lefttosolve.com/p/oeis-a270706",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 90,
+    "exact_source_terms_examined": 90,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a270969",
+    "name": "Number of ways to write n as w^4 + x^2 + y^2 + z^2, where w, x, y and z are nonnegative integers with x <= y <= z.",
+    "source": "https://oeis.org/A270969",
+    "desk": "https://lefttosolve.com/p/oeis-a270969",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 81,
+    "exact_source_terms_examined": 81,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 4,
+    "checks": [
+      {
+        "form": "(1, 2, 11)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 12)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 13)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 3, 5)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a271026",
+    "name": "Number of ordered ways to write n as x^7 + y^4 + z^3 + w*(3w+1)/2, where x, y, z are nonnegative integers, and w is an integer.",
+    "source": "https://oeis.org/A271026",
+    "desk": "https://lefttosolve.com/p/oeis-a271026",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 81,
+    "exact_source_terms_examined": 81,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a271076",
+    "name": "Number of ordered ways to write n as u^5 + v^4 + x^3 + 2*y^3 + 3*z^3, where u, v , x, y and z are nonnegative integers with v > 0.",
+    "source": "https://oeis.org/A271076",
+    "desk": "https://lefttosolve.com/p/oeis-a271076",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 80,
+    "exact_source_terms_examined": 80,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a271099",
+    "name": "Number of ordered ways to write n as u^3 + v^3 + 2*x^3 + 2*y^3 + 3*z^3, where u, v, x, y and z are nonnegative integers with u <= v and x <= y.",
+    "source": "https://oeis.org/A271099",
+    "desk": "https://lefttosolve.com/p/oeis-a271099",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 71,
+    "exact_source_terms_examined": 71,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a271106",
+    "name": "Number of ordered ways to write n as x^6 + 3*y^3 + z^3 + w*(w+1)/2, where x and y are nonnegative integers, and z and w are positive integers.",
+    "source": "https://oeis.org/A271106",
+    "desk": "https://lefttosolve.com/p/oeis-a271106",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 71,
+    "exact_source_terms_examined": 71,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0,
+          1
+        ],
+        "domain_start": 2,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a271365",
+    "name": "Number of ordered ways to write n as u^2 + v^3 + x^4 + y^5 + z^6, where u is a positive integer, and v, x, y, z are nonnegative integers.",
+    "source": "https://oeis.org/A271365",
+    "desk": "https://lefttosolve.com/p/oeis-a271365",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 70,
+    "exact_source_terms_examined": 70,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a272979",
+    "name": "Number of ways to write n as x^2 + 2*y^2 + 3*z^3 + 4*w^4 with x,y,z,w nonnegative integers.",
+    "source": "https://oeis.org/A272979",
+    "desk": "https://lefttosolve.com/p/oeis-a272979",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 71,
+    "exact_source_terms_examined": 71,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 49,
+    "checks": [
+      {
+        "form": "(1, 1, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 1, 1, 3)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 1, 1, 5)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 1, 1, 6)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 1, 2, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 1, 2, 4)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 1, 2, 6)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 1, 2, 10)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 1, 2, 13)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 1, 4, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 1, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 1, 3)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 1, 4)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 1, 5)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 1, 8)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 1, 10)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 1, 11)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 1, 12)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 1, 14)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 1, 15)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 2, 4)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 3, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 3, 4)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 4, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 4, 3)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 4, 8)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 2, 12, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 3, 1, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 3, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 3, 1, 3)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 3, 1, 4)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 3, 1, 6)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 3, 2, 5)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 4, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 4, 2, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 5, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 6, 1, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 8, 2, 4)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 11, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(1, 12, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 3, 1, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 3, 1, 4)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 3, 1, 5)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 4, 1, 1)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 4, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 4, 1, 5)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 4, 1, 11)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(3, 5, 1, 2)",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a273917",
+    "name": "Number of ordered ways to write n as w^2 + 3*x^2 + y^4 + z^5, where w is a positive integer and x,y,z are nonnegative integers.",
+    "source": "https://oeis.org/A273917",
+    "desk": "https://lefttosolve.com/p/oeis-a273917",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 80,
+    "exact_source_terms_examined": 80,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a338686",
+    "name": "Number of ways to write n as x^5 + y^2 + [z^2/7], where x,y,z are integers with x >= 0, y >= 1 and z >= 2, and [.] is the floor function.",
+    "source": "https://oeis.org/A338686",
+    "desk": "https://lefttosolve.com/p/oeis-a338686",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a338687",
+    "name": "Number of ways to write n as x^4 + y^2 + floor(z^2/7), where x,y,z are integers with x >= 0, y >= 1 and z >= 2.",
+    "source": "https://oeis.org/A338687",
+    "desk": "https://lefttosolve.com/p/oeis-a338687",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a338696",
+    "name": "Number of ways to write n as x^3 + y^2 + z*(3*z+2), where x and y are nonnegative integers, and z is an integer.",
+    "source": "https://oeis.org/A338696",
+    "desk": "https://lefttosolve.com/p/oeis-a338696",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          19
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a343384",
+    "name": "Number of ways to write n as [a^3/3] + [b^3/4] + [c^3/5] + [d^6/6] with a,b,c,d positive integers, where [.] is the floor function.",
+    "source": "https://oeis.org/A343384",
+    "desk": "https://lefttosolve.com/p/oeis-a343384",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a343387",
+    "name": "Number of ways to write n as x^2 + [y^2/2] + [z^4/8], where [.] is the floor function, x is a nonnegative integer, and y and z are positive integers.",
+    "source": "https://oeis.org/A343387",
+    "desk": "https://lefttosolve.com/p/oeis-a343387",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a343391",
+    "name": "Number of ways to write n as x^2 + [y^2/4] + [z^4/6] with x,y,z positive integers, where [.] is the floor function.",
+    "source": "https://oeis.org/A343391",
+    "desk": "https://lefttosolve.com/p/oeis-a343391",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a343397",
+    "name": "Number of ways to write n as 2^x + [y^2/3] + [z^2/4] with x,y,z positive integers, where [.] is the floor function.",
+    "source": "https://oeis.org/A343397",
+    "desk": "https://lefttosolve.com/p/oeis-a343397",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 80,
+    "exact_source_terms_examined": 80,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0,
+          1
+        ],
+        "domain_start": 2,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a343411",
+    "name": "Number of ways to write n as x^3 + [y^3/2] + [z^3/3] + 2^w, where [.] is the floor function, x,y,z are positive integers, and w is a nonnegative integer.",
+    "source": "https://oeis.org/A343411",
+    "desk": "https://lefttosolve.com/p/oeis-a343411",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0,
+          1
+        ],
+        "domain_start": 2,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a343460",
+    "name": "Number of ways to write n as x^6 + y^3 + z*(3*z+1)/2 + 2^k, where x and y are nonnegative integers, z is an integer and k is a positive integer.",
+    "source": "https://oeis.org/A343460",
+    "desk": "https://lefttosolve.com/p/oeis-a343460",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 80,
+    "exact_source_terms_examined": 80,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0,
+          1
+        ],
+        "domain_start": 2,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a343528",
+    "name": "Number of ways to write n as x^4 + T(y)^2 + T(z) + 2^w, where x,y,z are nonnegative integers, w is a positive integer, and T(m) denotes the triangular number m*(m+1)/2.",
+    "source": "https://oeis.org/A343528",
+    "desk": "https://lefttosolve.com/p/oeis-a343528",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 90,
+    "exact_source_terms_examined": 90,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0,
+          1
+        ],
+        "domain_start": 2,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a346643",
+    "name": "Number of ways to write n as w^2 + 2*x^2 + 3*y^4 + 4*z^4, where w,x,y,z are nonnegative integers.",
+    "source": "https://oeis.org/A346643",
+    "desk": "https://lefttosolve.com/p/oeis-a346643",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          158
+        ],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a347865",
+    "name": "Number of ways to write n as w^2 + 2*x^2 + y^4 + 3*z^4, where w,x,y,z are nonnegative integers.",
+    "source": "https://oeis.org/A347865",
+    "desk": "https://lefttosolve.com/p/oeis-a347865",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          744
+        ],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a348890",
+    "name": "Number of ways to write n as 5*w^4 + x^4 + y^2 + z^2, where w,x,y,z are nonnegative integers with y <= z.",
+    "source": "https://oeis.org/A348890",
+    "desk": "https://lefttosolve.com/p/oeis-a348890",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": {
+          "count": 2048,
+          "first": [
+            12,
+            28,
+            44,
+            60,
+            76,
+            92,
+            108,
+            124,
+            140,
+            156,
+            172,
+            188,
+            204,
+            220,
+            236,
+            252
+          ],
+          "last": [
+            32732,
+            32748,
+            32764
+          ]
+        },
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a349246",
+    "name": "Number of ways to write n as w^8 + x^4 + 2*y^4 + 4*z^4 + t*(t+1), where w, x, y, z, and t are nonnegative integers.",
+    "source": "https://oeis.org/A349246",
+    "desk": "https://lefttosolve.com/p/oeis-a349246",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a349661",
+    "name": "Number of ways to write n as x^4 + y^2 + (z^2 + 4^w)/2 with x,y,z,w nonnegative integers.",
+    "source": "https://oeis.org/A349661",
+    "desk": "https://lefttosolve.com/p/oeis-a349661",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a349942",
+    "name": "Number of ways to write n as a^4 + b^2 + (c^4 + d^2)/25 with a,b,c,d nonnegative integers.",
+    "source": "https://oeis.org/A349942",
+    "desk": "https://lefttosolve.com/p/oeis-a349942",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a349943",
+    "name": "Number of ways to write n as a^4 + (b^4 + c^2 + d^2)/9, where a,b,c,d are nonnegative integers with c <= d.",
+    "source": "https://oeis.org/A349943",
+    "desk": "https://lefttosolve.com/p/oeis-a349943",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a349945",
+    "name": "Number of ways to write n as a^4 + b^2 + (c^4 + d^2)/5 with a,b,c,d nonnegative integers.",
+    "source": "https://oeis.org/A349945",
+    "desk": "https://lefttosolve.com/p/oeis-a349945",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a349956",
+    "name": "Number of ways to write n as x^2 + 2*y^2 + (z^4 + 4*w^4)/5 with x,y,z,w nonnegative integers.",
+    "source": "https://oeis.org/A349956",
+    "desk": "https://lefttosolve.com/p/oeis-a349956",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 3,
+    "checks": [
+      {
+        "form": "m=5",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "m=65",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "m=85",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a349957",
+    "name": "Number of ways to write n as x^4 + y^2 + (z^2 + 11*16^w)/60, where x,y,z are nonnegative integers, and w is 0 or 1.",
+    "source": "https://oeis.org/A349957",
+    "desk": "https://lefttosolve.com/p/oeis-a349957",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a349992",
+    "name": "Number of ways to write n as x^4 + y^2 + (z^2 + 2*4^w)/3, where x, y, z are nonnegative integers, and w is 0 or 1.",
+    "source": "https://oeis.org/A349992",
+    "desk": "https://lefttosolve.com/p/oeis-a349992",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a350012",
+    "name": "Number of ways to write n as 4*x^4 + y^2 + (z^2 + 4^w)/2 with x,y,z,w nonnegative integers.",
+    "source": "https://oeis.org/A350012",
+    "desk": "https://lefttosolve.com/p/oeis-a350012",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a350088",
+    "name": "Number of ways to write n as t^2 + w^4 + 2*x^4 + 4*y^4 + 8*z^4, where t is a positive integer, and w,x,y,z are nonnegative integers.",
+    "source": "https://oeis.org/A350088",
+    "desk": "https://lefttosolve.com/p/oeis-a350088",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 6,
+    "checks": [
+      {
+        "form": "(2, 3, 4)",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 3, 8)",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 4, 6)",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 4, 7)",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 4, 8)",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      },
+      {
+        "form": "(2, 4, 11)",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a350860",
+    "name": "Number of ways to write n as w^4 + (x^4 + y^2 + z^2)/81, where w,x,y,z are nonnegative integers with y <= z.",
+    "source": "https://oeis.org/A350860",
+    "desk": "https://lefttosolve.com/p/oeis-a350860",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 91,
+    "exact_source_terms_examined": 91,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a352503",
+    "name": "Number of ways to write n as w^3 + 2*x^3 + 4*y^3 + 5*z^3 + t^6, where w is a positive integer, and x,y,z,t are nonnegative integers.",
+    "source": "https://oeis.org/A352503",
+    "desk": "https://lefttosolve.com/p/oeis-a352503",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a308566",
+    "name": "Number of ways to write n as w^2 + x*(x+1) + 4^y*5^z with w,x,y,z nonnegative integers.",
+    "source": "https://oeis.org/A308566",
+    "desk": "https://lefttosolve.com/p/oeis-a308566",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a308641",
+    "name": "Number of ways to write n as (2^a*5^b)^2 + c*(3*c+1)/2 + d*(3*d+1)/2, where a and b are nonnegative integers, and c and d are integers with c*(3*c+1)/2 <= d*(3*d+1)/2.",
+    "source": "https://oeis.org/A308641",
+    "desk": "https://lefttosolve.com/p/oeis-a308641",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a308644",
+    "name": "Number of ways to write n as (3^a*5^b)^2 + c*(3c+1)/2 + d*(7d+1)/2, where a and b are nonnegative integers, and c and d are integers.",
+    "source": "https://oeis.org/A308644",
+    "desk": "https://lefttosolve.com/p/oeis-a308644",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a308661",
+    "name": "Number of ways to write 12*n+5 as (2^a*5^b)^2 + c^2 + d^2, where a,b,c,d are nonnegative integers with a > 0 and c <= d.",
+    "source": "https://oeis.org/A308661",
+    "desk": "https://lefttosolve.com/p/oeis-a308661",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a308662",
+    "name": "Number of ways to write n as (2^a*5^b)^2 + c*(3c+1) + d*(3d+2), where a and b are nonnegative integers, and c and d are integers.",
+    "source": "https://oeis.org/A308662",
+    "desk": "https://lefttosolve.com/p/oeis-a308662",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a307981",
+    "name": "Number of ways to write n as x^3 + 2*y^3 + 3*z^3 + w*(w+1)*(w+2)/6, where x,y,z,w are nonnegative integers.",
+    "source": "https://oeis.org/A307981",
+    "desk": "https://lefttosolve.com/p/oeis-a307981",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a306606",
+    "name": "Number of ways to write n as w^2 + T(x)^2 + Pen(y)^2 + 2*Pen(z)^2, where w,x,y,z are integers with w > 0 and x >= 0, and T(m) = m*(m+1)/2 and Pen(m) = m*(3m-1)/2.",
+    "source": "https://oeis.org/A306606",
+    "desk": "https://lefttosolve.com/p/oeis-a306606",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [
+          0
+        ],
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a306614",
+    "name": "Number of ways to write n as w^2 + (x*(x+1)/2)^2 + (y*(3y+1)/2)^2 + (z*(5z+1)/2)^2, where w,x,y,z are integers with w > 0 and x >= 0.",
+    "source": "https://oeis.org/A306614",
+    "desk": "https://lefttosolve.com/p/oeis-a306614",
+    "source_count_offset": 1,
+    "exact_source_terms_matched": 100,
+    "exact_source_terms_examined": 100,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": {
+          "count": 390,
+          "first": [
+            0,
+            32,
+            88,
+            96,
+            128,
+            176,
+            192,
+            224,
+            272,
+            320,
+            336,
+            352,
+            384,
+            416,
+            448,
+            456
+          ],
+          "last": [
+            32512,
+            32704,
+            32768
+          ]
+        },
+        "domain_start": 1,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  },
+  {
+    "id": "oeis-a306690",
+    "name": "Number of ways to write n as u^4 + (v*(v+1)/2)^2 + (x*(3x+1)/2)^2 + (y*(5y+1)/2)^2 + (z*(9z+1)/2)^2, where u and v are nonnegative integers and x,y,z are integers.",
+    "source": "https://oeis.org/A306690",
+    "desk": "https://lefttosolve.com/p/oeis-a306690",
+    "source_count_offset": 0,
+    "exact_source_terms_matched": 101,
+    "exact_source_terms_examined": 101,
+    "source_count_disagreements": [],
+    "bfile_terms_checked": 128,
+    "bfile_mismatches": [],
+    "variants_tested": 1,
+    "checks": [
+      {
+        "form": "OEIS defining form",
+        "through": 32768,
+        "missing_all": [],
+        "domain_start": 0,
+        "missing_in_target_domain": []
+      }
+    ],
+    "scope": "Finite representation-positivity search; uniqueness and other separate components require separate proof."
+  }
+]

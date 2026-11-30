@@ -25,3 +25,5 @@ These notes have not been peer reviewed. The linked Left to Solve problem pages 
 - [Grid-walk upper bound, A078527](combin/constraint-bound.md). Attainment of the bound at every length remains open.
 - [Four digit problems](digits/other-four.md). The individual notes state the ranges and any outstanding conjectures.
 - [Per-problem ledger](runs/index.md). Each entry records the target and the scope of the computation or source comparison.
+
+[Left to Solve submissions and receipts](runs/submissions.md)

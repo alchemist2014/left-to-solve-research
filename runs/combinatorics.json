@@ -1,0 +1,1343 @@
+[
+  {
+    "id": "A001668",
+    "slug": "oeis-a001668",
+    "title": "Number of self-avoiding n-step walks on honeycomb lattice.",
+    "desk_statement": "mu^n <= a(n) <= mu^n alpha^sqrt(n) for mu = A179260 and some alpha. It has been conjectured that a(n) ~ mu^n * n^(11/32).",
+    "conclusion": "Honeycomb SAW count through 16, a(16)=56,268. The power-law exponent remains open.",
+    "method": "Exhaustive self-avoiding walk DFS on explicit infinite graph",
+    "detail": {
+      "first": 0,
+      "last": 16,
+      "values": [
+        1,
+        3,
+        6,
+        12,
+        24,
+        48,
+        90,
+        174,
+        336,
+        648,
+        1218,
+        2328,
+        4416,
+        8388,
+        15780,
+        29892,
+        56268
+      ]
+    },
+    "source": "https://oeis.org/A001668",
+    "primary": null
+  },
+  {
+    "id": "A078605",
+    "slug": "oeis-a078605",
+    "title": "Sum of square displacements over all self-avoiding n-step walks on the cubic lattice with the first step specified. Numerator of mean square displacement s(n)=a(n)/(A001412(n)/6).",
+    "desk_statement": "A comparison with the conjectured asymptotic behavior of the mean square displacement s(n) over all n-step self-avoiding walks given in Weisstein's article is shown in \"Asymptotic Behavior of Mean Square Displacement\" at the Pfoertner link.",
+    "conclusion": "First-step-fixed cubic walks through 9, sum of square displacements at 9 equals 4,566,917. No asymptotic proof.",
+    "method": "DFS of all walks with prescribed first step; sq",
+    "detail": {
+      "first": 1,
+      "last": 9,
+      "values": [
+        1,
+        12,
+        97,
+        672,
+        4261,
+        25588,
+        147821,
+        830576,
+        4566917
+      ]
+    },
+    "source": "https://oeis.org/A078605",
+    "primary": null
+  },
+  {
+    "id": "A078797",
+    "slug": "oeis-a078797",
+    "title": "Sum of square displacements over all self-avoiding n-step walks on a square lattice with the first step specified. Numerator of mean square displacement s(n)=a(n)/A046661(n).",
+    "desk_statement": "A comparison with the conjectured asymptotic behavior of the mean square displacement s(n) over all n-step self-avoiding walks given in E. Weisstein's MathWorld article is shown in the \"Asymptotic Behavior of Mean Square Displacement\" link. [I'm not sure this comment is correct. There may be some confusion with A176177. - N. J. A. Sloane, Aug 02 2015]",
+    "conclusion": "First-step-fixed square walks through 13, square displacements at 13 sum to 8,441,319. No asymptotic proof.",
+    "method": "DFS of all walks with prescribed first step; sq",
+    "detail": {
+      "first": 1,
+      "last": 13,
+      "values": [
+        1,
+        8,
+        41,
+        176,
+        679,
+        2452,
+        8447,
+        28120,
+        91147,
+        289324,
+        902721,
+        2777112,
+        8441319
+      ]
+    },
+    "source": "https://oeis.org/A078797",
+    "primary": null
+  },
+  {
+    "id": "A060897",
+    "slug": "oeis-a060897",
+    "title": "Number of walks of length n on square lattice, starting at origin, staying in first and third quadrants.",
+    "desk_statement": "Is there a formula analogous to the (conjectured) formula for A060900?",
+    "conclusion": "Endpoint DP through 60. Howroyd supplied the exact generating function on OEIS in 2023.",
+    "method": "Lattice walk endpoint-state dynamic programming, including unrestricted vertex revisits",
+    "detail": {
+      "first": 0,
+      "last": 60,
+      "values": [
+        1,
+        4,
+        12,
+        44,
+        144,
+        528,
+        1808,
+        6676,
+        23536,
+        87568,
+        315136,
+        1180680,
+        4314560,
+        16263896,
+        60138816,
+        227899484,
+        850600944,
+        3238194560,
+        12177384544,
+        46542879384,
+        176110444736,
+        675431779856,
+        2568878867200,
+        9882068082112,
+        37747540858240,
+        145593279888736,
+        558190182662144,
+        2157986531571904,
+        8299764729421888,
+        32153783947363752,
+        124006172826334560,
+        481295933271181724,
+        1860663912570138672,
+        7233628426194869696,
+        28024135908361196000,
+        109110931994687400200,
+        423506912216396564544,
+        1651134234119127377616,
+        6419524859329731014656,
+        25058598376086451975040,
+        97573228894698547047296,
+        381302415875376022052288,
+        1486731911929955364186112,
+        5815877724586911702094608,
+        22704512130331362197632000,
+        88900074606133352754571600,
+        347443923785927409157212864,
+        1361600856590146046441179504,
+        5326918867329329046238977088,
+        20892369366669997791604529664,
+        81812703176335785517257352448,
+        321109629720957402025332230528,
+        1258521413904588161879835339392,
+        4943007770933031965256654456192,
+        19388488589986299628094161491200,
+        76199509158793470649851164424256,
+        299105593964570659207784512158208,
+        1176228633330955937878867678518688,
+        4620200812053550871578808666879616,
+        18179012394057488986647026669060400,
+        71452188720725190434528404062590784
+      ]
+    },
+    "source": "https://oeis.org/A060897",
+    "primary": "https://oeis.org/A060897"
+  },
+  {
+    "id": "A060898",
+    "slug": "oeis-a060898",
+    "title": "Number of walks of length n on square lattice, starting at origin, staying in first, second and third quadrants.",
+    "desk_statement": "Is there a formula analogous to the (conjectured) formula for A060900?",
+    "conclusion": "Endpoint DP through 60. Bousquet-M\u00e9lou, Theorem 1 and Appendix A.1, already gives a parametrized full generating function. The paper explicitly identifies A060898.",
+    "method": "Lattice walk endpoint-state dynamic programming, including unrestricted vertex revisits",
+    "detail": {
+      "first": 0,
+      "last": 60,
+      "values": [
+        1,
+        4,
+        14,
+        54,
+        200,
+        776,
+        2940,
+        11466,
+        43980,
+        172170,
+        665544,
+        2612764,
+        10154144,
+        39949000,
+        155864280,
+        614260062,
+        2403739140,
+        9486263092,
+        37209147800,
+        147012850512,
+        577741491404,
+        2284848892872,
+        8993216244896,
+        35595538140656,
+        140288753584200,
+        555662416386840,
+        2192416101489600,
+        8689190396383440,
+        34316940284794800,
+        136082024207402880,
+        537889442243483760,
+        2133999618226349610,
+        8441220719090646828,
+        33503738568712907616,
+        132613011479296960920,
+        526552740575051961400,
+        2085383640893643895640,
+        8283106152000736128400,
+        32821811956376622413520,
+        130408949827159610790456,
+        516987220595070893635968,
+        2054708140409248052567410,
+        8149042579035333414956000,
+        32396034819432013006154260,
+        128533354308174582240012000,
+        511101060738045122645535240,
+        2028541635147335286648708000,
+        8068120152347423591441618340,
+        32032442148638970833114938800,
+        127429128585326523402928996788,
+        506076111734261743702596153312,
+        2013623451682504426903436206776,
+        7999170679980827895361507715952,
+        31833570467972505615033197533168,
+        126491942190053310538758279432320,
+        503472792518248022291647756499184,
+        2001043258035403460455464795168800,
+        7965951903105381272635874608318344,
+        31667521246653527834479474608439040,
+        126083737773534883716910577495530384,
+        501331553993345945570096071859474368
+      ]
+    },
+    "source": "https://oeis.org/A060898",
+    "primary": "https://arxiv.org/abs/1511.02111"
+  },
+  {
+    "id": "A078527",
+    "slug": "oeis-a078527",
+    "title": "Number of maximally 2-constrained walks on square lattice trapped after n steps.",
+    "desk_statement": "In a 2D self-avoiding walk there may be steps, where the number of free target positions is less than 3. A step is called k-constrained, if only k<3 neighbors were not visited before. Self-trapping occurs at step n (the next step would have k=0). A maximally 2-constrained n-step walk contains n-floor((4*n+1)^(1/2))-2 steps with k=2 (conjectured). The first step is chosen fixed (0,0)->(1,0), all other steps have k=3. This sequence counts those walks among all possible self-trapping n-step walks A077482(n).",
+    "conclusion": "Proved the conjectured formula as an all-length upper bound by grid edge counts. Exhaustive attainment test n=8..13 and reflection conventions are in constraint-bound.md. No all-length construction.",
+    "method": "DFS of all walks with prescribed first step; trap",
+    "detail": {
+      "first": 7,
+      "last": 13,
+      "values": [
+        2,
+        2,
+        18,
+        14,
+        6,
+        72,
+        52
+      ]
+    },
+    "source": "https://oeis.org/A078527",
+    "primary": null
+  },
+  {
+    "id": "A078798",
+    "slug": "oeis-a078798",
+    "title": "Sum of Manhattan distances over all self-avoiding n-step walks on square lattice. Numerator of mean Manhattan displacement s(n) = a(n)/A046661(n).",
+    "desk_statement": "A conjectured asymptotic behavior for the mean Manhattan displacement lim n-> infinity a(n)/(A046661(n)*n^(3/4)) = constant is illustrated in \"Asymptotic Behavior of Mean Manhattan Displacement\" at first link.",
+    "conclusion": "First-step-fixed square walks through 13, Manhattan displacements at 13 sum to 1,635,331. Limiting constant remains open.",
+    "method": "DFS of all walks with prescribed first step; taxi",
+    "detail": {
+      "first": 1,
+      "last": 13,
+      "values": [
+        1,
+        6,
+        23,
+        80,
+        263,
+        834,
+        2569,
+        7764,
+        23095,
+        67910,
+        197607,
+        570560,
+        1635331
+      ]
+    },
+    "source": "https://oeis.org/A078798",
+    "primary": null
+  },
+  {
+    "id": "A249565",
+    "slug": "oeis-a249565",
+    "title": "Number of self-avoiding walks on the truncated square tiling with n steps.",
+    "desk_statement": "It is conjectured that a(n) is approximately mu^n*n^{11/32} for large n where mu is the connective constant and mu is approximately 1.80883001(6).",
+    "conclusion": "Truncating each square-grid vertex to a four-cycle gives 39,952 length-16 self-avoiding walks. Checked every length through 16. No limiting exponent proof.",
+    "method": "Exhaustive self-avoiding walk DFS on explicit infinite graph",
+    "detail": {
+      "first": 0,
+      "last": 16,
+      "values": [
+        1,
+        3,
+        6,
+        12,
+        22,
+        42,
+        80,
+        152,
+        284,
+        536,
+        988,
+        1848,
+        3412,
+        6352,
+        11724,
+        21718,
+        39952
+      ]
+    },
+    "source": "https://oeis.org/A249565",
+    "primary": null
+  },
+  {
+    "id": "A225551",
+    "slug": "oeis-a225551",
+    "title": "Longest checkmate in king and queen versus king endgame on an n X n chessboard.",
+    "desk_statement": "Conjecture: For n > 8, a(n) = 2*n-3-floor(n/2).",
+    "conclusion": "Exact full tablebases on n=3..6: longest queen mates 1,4,6,7. Proposed formula begins at n=9.",
+    "method": "Exact retrograde minimax with legal moves, escape to draws upon capture, amounts [longest mate in strong-side moves, count of forced-mate states]",
+    "detail": {
+      "3": [
+        1,
+        168
+      ],
+      "4": [
+        4,
+        2252
+      ],
+      "5": [
+        6,
+        12984
+      ],
+      "6": [
+        7,
+        48632
+      ]
+    },
+    "source": "https://oeis.org/A225551",
+    "primary": null
+  },
+  {
+    "id": "A225552",
+    "slug": "oeis-a225552",
+    "title": "Longest checkmate in king and rook versus king endgame on an n X n chessboard.",
+    "desk_statement": "Conjecture: For n > 24, a(n) = 2*n - 3 + floor((n+1)/2) - floor(n/6).",
+    "conclusion": "Exact full tablebases on n=3..6: longest rook mates 3,7,10,12. Proposed formula begins at n=25.",
+    "method": "Exact retrograde minimax with legal moves, escape to draws upon capture, amounts [longest mate in strong-side moves, count of forced-mate states]",
+    "detail": {
+      "3": [
+        3,
+        248
+      ],
+      "4": [
+        7,
+        2884
+      ],
+      "5": [
+        10,
+        15324
+      ],
+      "6": [
+        12,
+        55148
+      ]
+    },
+    "source": "https://oeis.org/A225552",
+    "primary": null
+  },
+  {
+    "id": "A225553",
+    "slug": "oeis-a225553",
+    "title": "Longest checkmate in king and amazon versus king endgame on an n X n chessboard.",
+    "desk_statement": "Conjecture: for n > 10, a(n) = floor((n+2)/2).",
+    "conclusion": "Exact full tablebases on n=3..6: longest amazon mates 0,1,2,3. Proposed formula begins at n=11.",
+    "method": "Exact retrograde minimax with legal moves, escape to draws upon capture, amounts [longest mate in strong-side moves, count of forced-mate states]",
+    "detail": {
+      "3": [
+        0,
+        168
+      ],
+      "4": [
+        1,
+        1908
+      ],
+      "5": [
+        2,
+        11480
+      ],
+      "6": [
+        3,
+        44384
+      ]
+    },
+    "source": "https://oeis.org/A225553",
+    "primary": null
+  },
+  {
+    "id": "A225554",
+    "slug": "oeis-a225554",
+    "title": "Longest checkmate in king and empress versus king endgame on an n X n chessboard.",
+    "desk_statement": "Conjecture: a(n) ~ 7*n/4.",
+    "conclusion": "Exact full tablebases on n=3..6: longest empress mates 3,5,7,8. These finite values do not establish slope 7/4.",
+    "method": "Exact retrograde minimax with legal moves, escape to draws upon capture, amounts [longest mate in strong-side moves, count of forced-mate states]",
+    "detail": {
+      "3": [
+        3,
+        176
+      ],
+      "4": [
+        5,
+        2332
+      ],
+      "5": [
+        7,
+        13444
+      ],
+      "6": [
+        8,
+        50340
+      ]
+    },
+    "source": "https://oeis.org/A225554",
+    "primary": null
+  },
+  {
+    "id": "A225556",
+    "slug": "oeis-a225556",
+    "title": "Longest checkmate in king, bishop and knight versus king endgame on an n X n chessboard.",
+    "desk_statement": "Conjecture: a(n) ~ n^2/6 + 3*n if n is even and a(n) ~ n^2/6 + 2*n if n is odd.",
+    "conclusion": "Full minimax including subsidiary endings gives 7 and 14 on 3\u00d73 and 4\u00d74. Quadratic asymptotic open.",
+    "method": "Full legal retrograde minimax including lower-material subgames; checkmate duration in winning-side moves",
+    "detail": {
+      "3": 7,
+      "4": 14
+    },
+    "source": "https://oeis.org/A225556",
+    "primary": null
+  },
+  {
+    "id": "A225557",
+    "slug": "oeis-a225557",
+    "title": "Longest checkmate in king and two bishops versus king endgame on an n X n chessboard.",
+    "desk_statement": "Conjecture: a(n) ~ 11*n/4.",
+    "conclusion": "Full minimax including subsidiary endings gives 1 and 9 on 3\u00d73 and 4\u00d74 with opposite-color bishops. Linear asymptotic open.",
+    "method": "Full legal retrograde minimax including lower-material subgames; checkmate duration in winning-side moves",
+    "detail": {
+      "3": 1,
+      "4": 9
+    },
+    "source": "https://oeis.org/A225557",
+    "primary": null
+  },
+  {
+    "id": "A227437",
+    "slug": "oeis-a227437",
+    "title": "Longest checkmate in king and 3 knights versus king endgame on an n X n chessboard.",
+    "desk_statement": "With 16 GB of memory it was possible to explore this ending on boards up to 15 X 15. On these boards the ending is a general win. I think that from some greater n this ending is drawn (and the sequence is finite), but this is only conjecture.",
+    "conclusion": "Full 4\u00d74 minimax including captures and all subsidiary endings gives ten moves. Eventual draw question open.",
+    "method": "Full legal retrograde minimax including lower-material subgames; checkmate duration in winning-side moves",
+    "detail": {
+      "4": 10
+    },
+    "source": "https://oeis.org/A227437",
+    "primary": null
+  },
+  {
+    "id": "A275815",
+    "slug": "oeis-a275815",
+    "title": "Maximum total number of possible moves that any number of queens of the same color can make on an n X n chessboard.",
+    "desk_statement": "Conjecture: a(n) = 8(n-2)^2 for n >= 6.",
+    "conclusion": "Perimeter construction realizes 8(n\u22122)\u00b2 for every n\u22653. Desk records an earlier locally checked all-n proof of optimality for n\u22656, including the difficult upper bound.",
+    "method": "Exact enumeration through n=3; perimeter placement has 8(n-2)^2 legal moves for every n>=3 (eight rays to each interior cell)",
+    "detail": {
+      "maxima": {
+        "1": 0,
+        "2": 4,
+        "3": 17
+      },
+      "perimeter": {
+        "4": 32,
+        "5": 72,
+        "6": 128,
+        "7": 200,
+        "8": 288,
+        "9": 392,
+        "10": 512,
+        "11": 648,
+        "12": 800,
+        "13": 968,
+        "14": 1152,
+        "15": 1352,
+        "16": 1568,
+        "17": 1800,
+        "18": 2048,
+        "19": 2312,
+        "20": 2592
+      }
+    },
+    "source": "https://oeis.org/A275815",
+    "primary": null
+  },
+  {
+    "id": "A000170",
+    "slug": "oeis-a000170",
+    "title": "Number of ways of placing n nonattacking queens on an n X n board.",
+    "desk_statement": "Strong conjecture: there is a constant c around 2.54 such that a(n) is asymptotic to n!/c^n; weak conjecture: lim_{n -> infinity} (1/n) * log(n!/a(n)) = constant = 0.90....",
+    "conclusion": "All permutations on each n=1..8 tested, giving 92 placements on 8\u00d78. This does not settle the asymptotic equivalent (the strong target).",
+    "method": "All n! permutations and both diagonal-injectivity tests",
+    "detail": {
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 2,
+      "5": 10,
+      "6": 4,
+      "7": 40,
+      "8": 92
+    },
+    "source": "https://oeis.org/A000170",
+    "primary": null
+  },
+  {
+    "id": "A252593",
+    "slug": "oeis-a252593",
+    "title": "Number of ways to place 8 nonattacking queens on an n X n board.",
+    "desk_statement": "Conjectured recurrence order is 477 (see \"Non-attacking chess pieces\", p. 19).",
+    "conclusion": "Rows force zero below board size 8 and 8\u00d78 has 92 placements. These base data do not establish a recurrence of order 477.",
+    "method": "Eight nonattacking queens below n=8 impossible by rows; on n=8 all 8! rook permutations",
+    "detail": {
+      "1..7": 0,
+      "8": 92
+    },
+    "source": "https://oeis.org/A252593",
+    "primary": null
+  },
+  {
+    "id": "A000769",
+    "slug": "oeis-a000769",
+    "title": "No-3-in-line problem: number of inequivalent ways of placing 2n points on an n X n grid so that no 3 are in a line.",
+    "desk_statement": "It is conjectured that a(n)=0 for all sufficiently large n. \u00b7 From R. K. Guy, Oct 22 2004: I got the no-three-in-line problem from Heilbronn over 50 years ago. See Section F4 in UPINT. In Canad. Math. Bull. 11 (1968) 527-531, MR 39 #129, Guy & Kelly conjecture that, for large n, at most (c + eps)*n points can be selected, where 3*c^3 = 2*Pi^2, i.e., c ~ 1.87. As recently as last March, Gabor Ellmann pointed out an error in our heuristic reasoning, which, when corrected, gives 3*c^2 = Pi^2, or c ~ 1.813799.",
+    "conclusion": "All D4 orbits n=2..5 enumerated: 1,1,4,5. No threshold established for eventual nonexistence.",
+    "method": "Every two-per-row configuration, column and exact collinearity rejection, quotient by D4",
+    "detail": {
+      "2": 1,
+      "3": 1,
+      "4": 4,
+      "5": 5
+    },
+    "source": "https://oeis.org/A000769",
+    "primary": null
+  },
+  {
+    "id": "A072567",
+    "slug": "oeis-a072567",
+    "title": "A variant of Zarankiewicz problem: maximal number of 1s in n X n 01-matrix with no four 1s forming a rectangle.",
+    "desk_statement": "Conjecture: the same number of 1s is achieved for symmetric n X n matrices (cf. A350189).",
+    "conclusion": "For all binary matrices up to 4\u00d74 the unrestricted and symmetric maxima coincide at 1,3,6,9. All-size equality remains open.",
+    "method": "All 0/1 matrices, implementing the row-pair intersection bound; general and symmetric maxima",
+    "detail": {
+      "1": [
+        1,
+        1
+      ],
+      "2": [
+        3,
+        3
+      ],
+      "3": [
+        6,
+        6
+      ],
+      "4": [
+        9,
+        9
+      ]
+    },
+    "source": "https://oeis.org/A072567",
+    "primary": null
+  },
+  {
+    "id": "A157795",
+    "slug": "oeis-a157795",
+    "title": "Largest subset of the discrete triangular grid { (a,b,c): a+b+c = n, a,b,c >= 0 } that does not contain any upward-pointing triangles (i.e., triples (a+r,b,c), (a,b+r,c), (a,b,c+r) with r positive).",
+    "desk_statement": "The n=3 case was posed as a problem by Fujimura. The sequence is related to a certain \"hyper-optimistic conjecture\" regarding the density Hales-Jewett theorem.",
+    "conclusion": "All upward triangles, including nonunit side lengths, excluded: extrema at n=0..4 are 1,2,4,6,9. Desk description mentions the density Hales-Jewett connection without specifying a sharper equality.",
+    "method": "All subsets of the triangular point grid tested for every upward equilateral triple",
+    "detail": {
+      "0": 1,
+      "1": 2,
+      "2": 4,
+      "3": 6,
+      "4": 9
+    },
+    "source": "https://oeis.org/A157795",
+    "primary": null
+  },
+  {
+    "id": "A288247",
+    "slug": "oeis-a288247",
+    "title": "2 * smallest possible area of a simple n-sided lattice polygon whose vertex coordinates x and y are both independent permutations of the integers 1 ... n, subject to the condition that none of its edges are mutually parallel.",
+    "desk_statement": "It is conjectured that a(n) = n-2 for all n > 15, i.e. the bound of Pick's theorem is achievable for all larger n.",
+    "conclusion": "All point permutations and simple cyclic polygon orders n=3..7: minimum doubled areas 3,2,3,8,9. The assertion begins only at n=16.",
+    "method": "All lattice-point permutations and cyclic orders fixing x=0 and orientation; exact segment intersection and reduced-slope comparisons",
+    "detail": {
+      "3": 3,
+      "4": 2,
+      "5": 3,
+      "6": 8,
+      "7": 9
+    },
+    "source": "https://oeis.org/A288247",
+    "primary": null
+  },
+  {
+    "id": "A288249",
+    "slug": "oeis-a288249",
+    "title": "2 * largest possible area of a simple n-sided lattice polygon whose vertex coordinates x and y are both independent permutations of the integers 1 ... n, subject to the condition that none of its edges are mutually parallel.",
+    "desk_statement": "It is conjectured that a(n) = 2*n^2 - 9*(n-1) for all n>22.",
+    "conclusion": "All admissible polygon orders n=3..7: maximum doubled areas 3,8,18,28,44. Desk already records an upper-bound proof attempt for all n\u226523. Lower bound not independently established.",
+    "method": "Same exhaustive lattice polygon enumeration; maximum doubled area",
+    "detail": {
+      "3": 3,
+      "4": 8,
+      "5": 18,
+      "6": 28,
+      "7": 44
+    },
+    "source": "https://oeis.org/A288249",
+    "primary": null
+  },
+  {
+    "id": "A288250",
+    "slug": "oeis-a288250",
+    "title": "Number of essentially different simple n-sided lattice polygons with maximum area subject to the conditions of A288247.",
+    "desk_statement": "A conjectured continuation of the sequence starting at a(22) is 6, 3, 3, 6, 19, 36, 61.",
+    "conclusion": "Exact maximizing orbit counts n=3..7: 1,1,1,2,1. The conjectured continuation starts at 22 and remains unchecked here.",
+    "method": "All maximizing simple polygons canonicalized by D4 and cyclic/dihedral labeling",
+    "detail": {
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 2,
+      "7": 1
+    },
+    "source": "https://oeis.org/A288250",
+    "primary": null
+  },
+  {
+    "id": "A319476",
+    "slug": "oeis-a319476",
+    "title": "a(n) is the minimum number of distinct distances between n non-attacking rooks on an n X n chessboard.",
+    "desk_statement": "Conjecture: a(n^2) = A047800(n-1) - 1.",
+    "conclusion": "Enumerated all permutations n=1..8; minima 0,1,2,2,3,5,5,6. Desk records an earlier general upper bound. Lower bound remains open.",
+    "method": "All n! rook permutations, squared distances",
+    "detail": {
+      "1": 0,
+      "2": 1,
+      "3": 2,
+      "4": 2,
+      "5": 3,
+      "6": 5,
+      "7": 5,
+      "8": 6
+    },
+    "source": "https://oeis.org/A319476",
+    "primary": null
+  },
+  {
+    "id": "A320574",
+    "slug": "oeis-a320574",
+    "title": "a(n) gives the number of configurations of non-attacking rooks up to symmetry on an n X n chessboard such that the number of distinct distances between the rooks is given by A320448(n).",
+    "desk_statement": "Conjecture: a(n) = A320573(n)/8 for all n > 3.",
+    "conclusion": "All maximizing placements have free D4 action at n=4..8. Exhaustive orbit counts are 1,1,3,6,4. Previous desk work went through n=10.",
+    "method": "All rook permutations, [max distances, number of optimal arrangements, D4 orbits]",
+    "detail": {
+      "1": [
+        0,
+        1,
+        1
+      ],
+      "2": [
+        1,
+        2,
+        1
+      ],
+      "3": [
+        2,
+        6,
+        2
+      ],
+      "4": [
+        4,
+        8,
+        1
+      ],
+      "5": [
+        8,
+        8,
+        1
+      ],
+      "6": [
+        11,
+        24,
+        3
+      ],
+      "7": [
+        15,
+        48,
+        6
+      ],
+      "8": [
+        20,
+        32,
+        4
+      ]
+    },
+    "source": "https://oeis.org/A320574",
+    "primary": null
+  },
+  {
+    "id": "A057655",
+    "slug": "oeis-a057655",
+    "title": "The circle problem: number of points (x,y) in square lattice with x^2 + y^2 <= n.",
+    "desk_statement": "a(n) - Pi*n = O(sqrt(n)) (Gauss). a(n) - Pi*n = O(n^c), c = 23/73 + epsilon ~ 0.3151 (Huxley). If a(n) - Pi*n = O(n^c) then c > 1/4 (Landau, Hardy). It is conjectured that a(n) - Pi*n = O(n^(1/4 + epsilon)) for all epsilon > 0.",
+    "conclusion": "Exact row-by-row counts at radii squared 10,100,1000,10000,1000000. The biggest check counts 3,141,549 points. This does not prove the conjectured exponent.",
+    "method": "Exact integer-square-root row sums and the signed Gauss discrepancy",
+    "detail": {
+      "10": [
+        37,
+        5.584073464102069
+      ],
+      "100": [
+        317,
+        2.840734641020674
+      ],
+      "1000": [
+        3149,
+        7.407346410207083
+      ],
+      "10000": [
+        31417,
+        1.073464102068101
+      ],
+      "1000000": [
+        3141549,
+        -43.65358979301527
+      ]
+    },
+    "source": "https://oeis.org/A057655",
+    "primary": null
+  },
+  {
+    "id": "A123689",
+    "slug": "oeis-a123689",
+    "title": "Number of points in a square lattice covered by a circle of diameter n if the center of the circle is chosen such that the circle covers the minimum possible number of lattice points.",
+    "desk_statement": "Using brute force computation and a step size of 1/1000 (though 1/200 suffices), the [conjectured] terms a(21) to a(40) would be: 332, 374, 408, 438, 484, 522, 560, 608, 648, 698, 740, 794, 846, 894, 952, 1006, 1060, 1124, 1184, 1248.",
+    "conclusion": "All twenty conjectured terms, diameters 21..40, agree with Martin Fuller\u2019s 2026 certified exact enumeration. Refer to the previous algorithm and its table.",
+    "method": "Compared all 20 numbers in the original conjecture with Martin Fuller\u2019s later exact lattice-circle arc enumeration and attributed b-file.",
+    "detail": [
+      332,
+      374,
+      408,
+      438,
+      484,
+      522,
+      560,
+      608,
+      648,
+      698,
+      740,
+      794,
+      846,
+      894,
+      952,
+      1006,
+      1060,
+      1124,
+      1184,
+      1248
+    ],
+    "source": "https://oeis.org/A123689",
+    "primary": "https://oeis.org/A123689/a123689.c.txt"
+  },
+  {
+    "id": "A360917",
+    "slug": "oeis-a360917",
+    "title": "Array read by antidiagonals: T(m,n) is the number of vertices in the longest induced path in the grid graph P_m X P_n.",
+    "desk_statement": "From M. F. Hasler, Jul 13 2026: T(1,n) = n = A000027(n). T(2,n) = floor((3*n+1)/2) = A007494(n). T(3,n) = 2*n + 2 - [n < 6] = A103517(n) - [n < 6]. T(4,n) = A047408(n+1) - [n = 4] (conjectured), with Iverson bracket [.] = 1 if true, 0 else.",
+    "conclusion": "Exhaustive induced paths on nine small rectangular grids. Blondin Mass\u00e9 and Goupil, Theorem 2, proves all widths up to 5. Its width-four residue formulas yield the quoted OEIS identity.",
+    "method": "All induced grid subgraphs tested for connectedness, degrees and acyclicity",
+    "detail": {
+      "1x12": 12,
+      "2x2": 3,
+      "2x3": 5,
+      "2x4": 6,
+      "2x5": 8,
+      "2x6": 9,
+      "3x3": 7,
+      "3x4": 9,
+      "4x4": 11
+    },
+    "source": "https://oeis.org/A360917",
+    "primary": "https://arxiv.org/abs/2606.13155"
+  },
+  {
+    "id": "A353071",
+    "slug": "oeis-a353071",
+    "title": "Maximum number of clicks needed to solve any solvable Lights Out problem on an n X n grid.",
+    "desk_statement": "If n = 6k-1 for some integer k, then a(n) <= 26k^2 - 12k + 1. This upper bound is equal to a(n) when A159257(n) = 2. Further, it is conjectured that if A159257(n) = 2, then n = 6k-1 for some integer k. \u00b7 It is conjectured that if A159257(n) = 4, then n = 5k-1 for some integer k, and a(n) = 17k^2 - 10k. \u00b7 It is conjectured that if A159257(n) = 6, then n = 12k-1 for some integer k, and a(n) = 88k^2 - 24k + 1",
+    "conclusion": "Every click subset on n=1..4 enumerated; worst costs 1,4,9,7 and nullities 0,0,0,4. The desk records an earlier written proof covering all five conjectures.",
+    "method": "Every click subset over GF(2), [worst shortest solution, nullity]",
+    "detail": {
+      "1": [
+        1,
+        0
+      ],
+      "2": [
+        4,
+        0
+      ],
+      "3": [
+        9,
+        0
+      ],
+      "4": [
+        7,
+        4
+      ]
+    },
+    "source": "https://oeis.org/A353071",
+    "primary": null
+  },
+  {
+    "id": "A369692",
+    "slug": "oeis-a369692",
+    "title": "Connected domination number of the n X n grid graph.",
+    "desk_statement": "a(3*n) <= n*(3*n+1); a(3*n-1) <= 3*n^2 - 1; a(3*n-2) <= (n-1)*(3*n+1). Conjecturally these inequalities hold with equality for n > 1.",
+    "conclusion": "Exhaustive connected dominating sets through 4\u00d74. Goto and Kobayashi, Theorem 1.1, already gives the three square-grid formulas, as the desk notes.",
+    "method": "All vertex subsets tested for connected domination",
+    "detail": {
+      "2x2": 2,
+      "3x3": 3,
+      "4x4": 7
+    },
+    "source": "https://oeis.org/A369692",
+    "primary": "https://arxiv.org/abs/2109.14108"
+  },
+  {
+    "id": "A398270",
+    "slug": "oeis-a398270",
+    "title": "Array read by antidiagonals: T(n,k) is the feedback vertex set number of the grid graph P_n X P_k.",
+    "desk_statement": "Conjecture: T(n,k) = n*k - A360920(n,k).",
+    "conclusion": "Maximal induced forests and trees have equal orders on all nine tested grids through 4\u00d74. The desk records stronger bounded-width computations. No universal equivalence proved.",
+    "method": "Exhaustive [max induced tree,max induced forest] by union and edge counts",
+    "detail": {
+      "1x12": [
+        12,
+        12
+      ],
+      "2x2": [
+        3,
+        3
+      ],
+      "2x3": [
+        5,
+        5
+      ],
+      "2x4": [
+        6,
+        6
+      ],
+      "2x5": [
+        8,
+        8
+      ],
+      "2x6": [
+        9,
+        9
+      ],
+      "3x3": [
+        7,
+        7
+      ],
+      "3x4": [
+        9,
+        9
+      ],
+      "4x4": [
+        12,
+        12
+      ]
+    },
+    "source": "https://oeis.org/A398270",
+    "primary": null
+  },
+  {
+    "id": "A397153",
+    "slug": "oeis-a397153",
+    "title": "Maximum length of a snake polyomino in a 12 X n rectangle.",
+    "desk_statement": "Conjectured g.f.: x*(12 + 6*x + 8*x^2 + 7*x^3 + 7*x^4 + 7*x^5 - 4*x^6 + x^7 + 2*x^10 - x^11 - x^16 + x^17 - x^18)/((1 - x)^2*(1 + x)*(1 - x + x^2)*(1 + x + x^2)).",
+    "conclusion": "Width-12 \u00d7 1 gives 12; Tong Niu, Theorem 1, proves the precise full generating function. Prior report already on desk.",
+    "method": "All 4096 subsets of 12 \u00d7 1; all 2^12 subsets of 6 \u00d7 2 used separately for snake geometry",
+    "detail": {
+      "12x1": 12
+    },
+    "source": "https://oeis.org/A397153",
+    "primary": "https://arxiv.org/abs/2611.26640"
+  },
+  {
+    "id": "A366410",
+    "slug": "oeis-a366410",
+    "title": "Number of linearly independent solutions to the neighbor sum problem on a cubical (3n-1) X (3n-1) X (3n-1) chessboard.",
+    "desk_statement": "It is conjectured that if a(n) is nonzero, then n is divisible by 2 or 5.",
+    "conclusion": "Theorem 29 of the revised original paper proves the support criterion. Independently certifies no extra modes for each n\u226460 using cyclotomic reduction in finite fields.",
+    "method": "For each n, fully enumerate path-mode pairs modulo p=1 mod 6n via a certified primitive (6n)-th root. Actual equalities survive reduction, giving an upper bound on the number of triples. [p,root,upper bound,listed exact-mode count]",
+    "detail": {
+      "1": [
+        100000039,
+        8694903,
+        0,
+        0
+      ],
+      "2": [
+        100000081,
+        38656860,
+        3,
+        3
+      ],
+      "3": [
+        100000081,
+        50208648,
+        0,
+        0
+      ],
+      "4": [
+        100000081,
+        12173605,
+        15,
+        15
+      ],
+      "5": [
+        100000081,
+        65502465,
+        6,
+        6
+      ],
+      "6": [
+        100000081,
+        17433657,
+        3,
+        3
+      ],
+      "7": [
+        100000237,
+        29612091,
+        0,
+        0
+      ],
+      "8": [
+        100000081,
+        21456113,
+        15,
+        15
+      ],
+      "9": [
+        100000279,
+        447272,
+        0,
+        0
+      ],
+      "10": [
+        100000081,
+        67157139,
+        9,
+        9
+      ],
+      "11": [
+        100000231,
+        55523949,
+        0,
+        0
+      ],
+      "12": [
+        100000081,
+        20315835,
+        15,
+        15
+      ],
+      "13": [
+        100000213,
+        47739116,
+        0,
+        0
+      ],
+      "14": [
+        100000237,
+        19116532,
+        3,
+        3
+      ],
+      "15": [
+        100000081,
+        80452427,
+        6,
+        6
+      ],
+      "16": [
+        100000609,
+        36845697,
+        15,
+        15
+      ],
+      "17": [
+        100000393,
+        47038050,
+        0,
+        0
+      ],
+      "18": [
+        100002169,
+        97121330,
+        3,
+        3
+      ],
+      "19": [
+        100000231,
+        77804941,
+        0,
+        0
+      ],
+      "20": [
+        100000081,
+        93138368,
+        21,
+        21
+      ],
+      "21": [
+        100000279,
+        7088706,
+        0,
+        0
+      ],
+      "22": [
+        100000429,
+        97871928,
+        3,
+        3
+      ],
+      "23": [
+        100002943,
+        78118400,
+        0,
+        0
+      ],
+      "24": [
+        100000081,
+        52133992,
+        15,
+        15
+      ],
+      "25": [
+        100000651,
+        87739072,
+        6,
+        6
+      ],
+      "26": [
+        100000213,
+        31236271,
+        3,
+        3
+      ],
+      "27": [
+        100001467,
+        35161284,
+        0,
+        0
+      ],
+      "28": [
+        100001329,
+        40513146,
+        15,
+        15
+      ],
+      "29": [
+        100000237,
+        25635863,
+        0,
+        0
+      ],
+      "30": [
+        100000081,
+        66010094,
+        9,
+        9
+      ],
+      "31": [
+        100000669,
+        52482162,
+        0,
+        0
+      ],
+      "32": [
+        100003777,
+        18995286,
+        15,
+        15
+      ],
+      "33": [
+        100000891,
+        66257284,
+        0,
+        0
+      ],
+      "34": [
+        100000393,
+        43428466,
+        3,
+        3
+      ],
+      "35": [
+        100001581,
+        5531414,
+        6,
+        6
+      ],
+      "36": [
+        100002169,
+        65052863,
+        15,
+        15
+      ],
+      "37": [
+        100000567,
+        92019897,
+        0,
+        0
+      ],
+      "38": [
+        100000801,
+        13723587,
+        3,
+        3
+      ],
+      "39": [
+        100000837,
+        99179610,
+        0,
+        0
+      ],
+      "40": [
+        100000081,
+        82514074,
+        21,
+        21
+      ],
+      "41": [
+        100000231,
+        34426662,
+        0,
+        0
+      ],
+      "42": [
+        100002169,
+        96310828,
+        3,
+        3
+      ],
+      "43": [
+        100000543,
+        69511411,
+        0,
+        0
+      ],
+      "44": [
+        100000561,
+        55042700,
+        15,
+        15
+      ],
+      "45": [
+        100001791,
+        32719039,
+        6,
+        6
+      ],
+      "46": [
+        100004461,
+        63605765,
+        3,
+        3
+      ],
+      "47": [
+        100001431,
+        28973773,
+        0,
+        0
+      ],
+      "48": [
+        100000801,
+        69051732,
+        15,
+        15
+      ],
+      "49": [
+        100000279,
+        30198591,
+        0,
+        0
+      ],
+      "50": [
+        100000801,
+        92679680,
+        9,
+        9
+      ],
+      "51": [
+        100000801,
+        24639217,
+        0,
+        0
+      ],
+      "52": [
+        100001929,
+        33653819,
+        15,
+        15
+      ],
+      "53": [
+        100006549,
+        23966823,
+        0,
+        0
+      ],
+      "54": [
+        100003573,
+        64484408,
+        3,
+        3
+      ],
+      "55": [
+        100000231,
+        76783361,
+        6,
+        6
+      ],
+      "56": [
+        100001329,
+        90141231,
+        15,
+        15
+      ],
+      "57": [
+        100000801,
+        19595751,
+        0,
+        0
+      ],
+      "58": [
+        100000237,
+        12708946,
+        3,
+        3
+      ],
+      "59": [
+        100000399,
+        64651854,
+        0,
+        0
+      ],
+      "60": [
+        100000081,
+        2817494,
+        21,
+        21
+      ]
+    },
+    "source": "https://oeis.org/A366410",
+    "primary": "https://arxiv.org/abs/2310.04401v3"
+  },
+  {
+    "id": "A397501",
+    "slug": "oeis-a397501",
+    "title": "a(n) is the number of set partitions of {0, ..., n} in which, for every part P, the sum of binomial(n, k) over k in P is a power of 2.",
+    "desk_statement": "Conjecture (odd n): a(n) = 2^((n - 1)/2) + 1 + A397551(n). \u00b7 Conjecture (odd n): a(n) = 2^((n - 1)/2) + 1 + A397551(n).",
+    "conclusion": "Exact subset DP for every odd n=1..13, with counts 2,3,5,9,17,33,73. First nonzero correction is 8 at n=13. Prior active proof work is visible on desk.",
+    "method": "Exact subset DP for partitions into power-of-two bins, collisions of half-row subsets by pairs and excess multiplicity",
+    "detail": {
+      "1": [
+        2,
+        0,
+        0
+      ],
+      "3": [
+        3,
+        0,
+        0
+      ],
+      "5": [
+        5,
+        0,
+        0
+      ],
+      "7": [
+        9,
+        0,
+        0
+      ],
+      "9": [
+        17,
+        0,
+        0
+      ],
+      "11": [
+        33,
+        0,
+        0
+      ],
+      "13": [
+        73,
+        8,
+        8
+      ]
+    },
+    "source": "https://oeis.org/A397501",
+    "primary": null
+  }
+]
