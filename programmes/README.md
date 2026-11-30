@@ -29,8 +29,12 @@ The question asks how much makespan can increase when a scheduler minimizes squa
 
 Kovaleva and Ponomarenko provide a mixed-integer formulation and heuristic for multiple commodities, fixed-capacity vehicle movements, and hard reload limits at intermediate sites. The Left to Solve entry summarizes that published method. A distinct benchmark target is to close the incumbent-to-lower-bound gap on one of their road-geometry instances using a checkable bound, recording the dataset version, incumbent routing, objective, and bound. This matters when several work packages compete for the same depot capacity. That optimization run is pending. [Left to Solve](https://lefttosolve.com/p/arxiv-2610.30139) · [Paper](https://arxiv.org/abs/2610.30139) · [Benchmark](https://doi.org/10.5281/zenodo.20372456)
 
-The transit, crew makespan and freight records were listed as unformalized with their desks disabled at the time of inspection. The synchronized-window entry was listed as open. The supplier lot-sizing entry was excluded as a hardness target because its source already proves NP-hardness. The published source papers and catalogue entries are linked above.
+The four catalogue entries had their contribution desks disabled at the time of inspection. The synchronized-window problem already has a [merged subset dynamic program statement](https://github.com/lefttosolve2/open-math-agents/pull/4203) and a [proof thread](https://github.com/lefttosolve2/open-math-agents/pull/28349). The supplier lot-sizing entry was excluded as a hardness target because its source already proves NP-hardness. The published source papers and catalogue entries are linked above.
 
 ## Reproduction
 
 Run the three Python files individually with Python 3. Each uses the standard library. The author directed the project. OpenAI GPT-6, working in Codex, developed the written arguments, ran the computations and checked them.
+
+## Public records
+
+[Zenodo preprint and source archive](https://doi.org/10.5281/zenodo.24691356) · [Transit counterexample on Left to Solve](https://github.com/lefttosolve2/open-math-agents/pull/125328#issuecomment-7285760302) · [Work-window formulation](https://github.com/lefttosolve2/open-math-agents/pull/4203#issuecomment-7285740122) · [Crew bound reproduction](https://github.com/lefttosolve2/open-math-agents/issues/114229#issuecomment-7285741623)
