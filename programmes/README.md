@@ -1,6 +1,6 @@
 # Left to Solve problems for infrastructure programmes
 
-[Noisy audit design for electricity portfolios](noisy-site-audits/README.md) gives the finite maximum for full-record accuracy and the best worst-site detection probability at that optimum.
+[Noisy audit design for electricity portfolios](noisy-site-audits/README.md) gives the finite maximum for full-record accuracy and the best worst-site detection probability at that optimum. [Archived paper and checker](https://doi.org/10.5281/zenodo.24723714)
 
 
 [Development infrastructure in Africa and the Caribbean](development-verification/README.md) covers pooled audits, disaster triggers and fleet scheduling. The [companion regional note](development-verification/regional-operations.md) covers water monitoring, reservoir commitments and electric-bus charging. [Archived paper and source files](https://doi.org/10.5281/zenodo.24723265)
