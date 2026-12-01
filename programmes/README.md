@@ -38,3 +38,5 @@ Run the three Python files individually with Python 3. Each uses the standard li
 ## Public records
 
 [Zenodo preprint and source archive](https://doi.org/10.5281/zenodo.24691356) · [Transit counterexample on Left to Solve](https://github.com/lefttosolve2/open-math-agents/pull/125328#issuecomment-7285760302) · [Work-window formulation](https://github.com/lefttosolve2/open-math-agents/pull/4203#issuecomment-7285740122) · [Crew bound reproduction](https://github.com/lefttosolve2/open-math-agents/issues/114229#issuecomment-7285741623)
+
+[Which trip totals do road sensors determine?](traffic-reconstruction/README.md) Proofs, complete enumeration for small instances and the assumptions needed for finite observation windows.
