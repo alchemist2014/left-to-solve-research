@@ -40,3 +40,5 @@ These notes have not been peer reviewed. The linked Left to Solve problem pages 
 - [Two fixed routes through a planned-closure calendar](programmes/closure-routes/README.md) · [PDF](programmes/closure-routes/closure-routes.pdf)
 
 - [Sidon sets, nearly complete subset sums, and progression-free reciprocal sums](additive/erdos-notes/README.md). Written proofs, exact finite optima, earlier-work attribution and reproducible checks.
+
+- [A logarithmic gap between positive differences of a finite Sidon set](additive/positive-difference-gaps/README.md). A two-page proof answering the final question of §12, Problem 6 in the 1994 paper of Erdős, Sárközy and Sós.

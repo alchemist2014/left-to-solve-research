@@ -1,0 +1,13 @@
+{
+  "maximum_span": 28,
+  "minimum_cardinality": 3,
+  "normalized_rulers": 18690,
+  "by_cardinality": {
+    "3": 364,
+    "4": 2580,
+    "5": 8478,
+    "6": 7084,
+    "7": 184
+  },
+  "admissible_ruler_and_bin_width_pairs": 225500
+}

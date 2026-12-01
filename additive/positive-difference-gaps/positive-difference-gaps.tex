@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+\hypersetup{pdftitle={A logarithmic gap between consecutive positive differences of a finite Sidon set},pdfauthor={Jamar Johnson}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Dplus}{\mathcal{D}^{+}}
+\title{A logarithmic gap between consecutive positive differences of a finite Sidon set}
+\author{Jamar Johnson}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite integer Sidon set of cardinality $n$, write its positive differences in increasing order. We prove that the largest gap between successive entries is at least $(1/4-o(1))\log n$, uniformly as $n\to\infty$. This gives an affirmative answer to the final question in Section 12, Problem 6, of Erd\H{o}s, S\'ark\"ozy and S\'os, \emph{On Sum Sets of Sidon Sets, I} (1994). The proof counts the pairs producing differences close to the diameter and bounds the number of short differences available to disjoint bins at both endpoints.
+\end{abstract}
+
+A Sidon set of integers has distinct unordered pair sums, allowing both summands to be equal. Equivalently, each positive difference is represented by at most one ordered pair. For such a set $A$ put
+\[
+\Dplus(A)=\{y-x:x,y\in A,\ x<y\}=\{d_1<\cdots<d_s\},
+\qquad G(A)=\max_{i<s}(d_{i+1}-d_i).
+\]
+We assume $n=|A|\ge3$. The last question of Problem 6 on page 346 of \cite{ess} asks whether $G(A)$ must tend to infinity with $n$. The authors' Theorem 5 treats the largest gap between consecutive \emph{sums}. Their section 12 distinguishes the finite positive-difference question from its infinite analogue. The following proof uses both endpoints of a finite set. Their proof of Theorem 5, pp. 343--344, uses a sparsely occupied prefix in the spirit of Erd\H{o}s's Sidon counting argument. For positive differences we instead bound the product of two endpoint occupancies and charge short differences from both ends to a single budget. All logarithms are natural.
+
+\begin{theorem}\label{thm}
+Write $D=\max A-\min A$. For every integer $h\ge1$ such that $m=\lfloor D/(2h)\rfloor\ge1$, let $H_m=\sum_{j=1}^m 1/j$. Then
+\[
+G(A)\ \ge\ \frac{h(H_m+1)^2}{2(n+2h-2)H_m}.
+\]
+\end{theorem}
+
+\begin{proof}
+Translate $A$ to have minimum $0$ and maximum $D$. Some consecutive pair of marks has distance at most $D/(n-1)$, so $d_1\le D/2$. Fix $1\le j\le m$, and let $r$ be the number of positive differences in $(D-jh,D]$. There is a preceding difference $d_{s-r}\le D-jh$. The last $r$ gaps have sum $D-d_{s-r}\ge jh$. Consequently $r\ge jh/G(A)$.
+
+Every such difference $y-x>D-jh$ uses $x\in[0,jh)$ and $y\in(D-jh,D]$. Denote the two numbers of marks by $U_j$ and $V_j$. There are at most $U_jV_j$ endpoint pairs, whence
+\begin{equation}\label{prefix}
+B_j:=U_j+V_j\ \ge\ 2\sqrt{U_jV_j}\ \ge\ 2\sqrt{jh/G(A)}.
+\end{equation}
+
+Divide the left interval $[0,mh)$ and the right interval $(D-mh,D]$ into integer bins of $h$ sites each, numbered from the respective endpoints inward. These $2m$ bins are disjoint, including when $2mh=D$. Let $b_i$ be the total occupancy of the two bins numbered $i$. Thus $B_j=\sum_{i\le j}b_i$. For an individual bin with occupancy $c$, its $\binom{c}{2}$ pairs have differences in $\{1,\ldots,h-1\}$. Across all bins these positive differences are distinct. Since each mark is used in at most one bin, we obtain
+\[
+\sum_{\rm bins}\binom{c}{2}\le h-1,\qquad
+\sum_{\rm bins}c\le n,\qquad
+\sum_{i=1}^m b_i^2\le 2\sum_{\rm bins}c^2\le 2(n+2h-2).
+\]
+Cauchy--Schwarz gives
+\begin{equation}\label{upper}
+\sum_{i=1}^m b_i/\sqrt i\ \le\ \sqrt{2(n+2h-2)H_m}.
+\end{equation}
+On the other hand, partial summation and \eqref{prefix} give
+\begin{align*}
+\sum_{i=1}^m \frac{b_i}{\sqrt i}
+ &=\frac{B_m}{\sqrt m}+\sum_{i=1}^{m-1}B_i\left(\frac1{\sqrt i}-\frac1{\sqrt{i+1}}\right)\\
+ &\ge 2\sqrt{h/G(A)}
+ \left(1+\sum_{i=1}^{m-1}\left(1-\sqrt{\frac{i}{i+1}}\right)\right)
+ \ \ge\ \sqrt{h/G(A)}(H_m+1).
+\end{align*}
+The last step follows from $1-\sqrt{i/(i+1)}\ge 1/(2(i+1))$. Squaring and comparing with \eqref{upper} proves the theorem.
+\end{proof}
+
+\begin{corollary}
+Uniformly over integer Sidon sets of cardinality $n$, one has
+\[
+G(A)\ge \bigl(\tfrac14-o(1)\bigr)\log n.
+\]
+\end{corollary}
+\begin{proof}
+The $\binom{n}{2}$ distinct positive differences lie in $[1,D]$, so $D\ge n(n-1)/2$. Take $h=\lceil n\log n\rceil$. For large $n$, $m\ge c n/\log n$ for an absolute $c>0$, hence $H_m\ge\log n-\log\log n-O(1)$. Now $h/[2(n+2h-2)]\to1/4$, and $(H_m+1)^2/H_m\ge H_m$. Apply Theorem~\ref{thm}.
+\end{proof}
+
+\paragraph{Scope and verification.} This is a largest-gap result for finite positive differences. The mean squared gap between consecutive pair sums in Erd\H{o}s Problem 153 is a separate question. The accompanying exact checker enumerated all 18,690 Sidon sets with minimum zero, cardinality at least three, and diameter at most 28. It checked the finite inequality for all 225,500 admissible choices of the set and bin width. A separate adversarial AI review checked the source statement and the proof and independently recomputed the inequality through diameter 23. The proof is written mathematics awaiting peer review. It has not been formalized in Lean. Priority remains unestablished.
+
+\paragraph{AI-use disclosure.} OpenAI Codex (GPT-6) identified the question, developed the argument, and prepared the verification code under the author's direction.
+
+\begin{thebibliography}{9}
+\bibitem{ess} P. Erd\H{o}s, A. S\'ark\"ozy and V. T. S\'os, On sum sets of Sidon sets, I, \emph{Journal of Number Theory} \textbf{47} (1994), 329--347. \href{https://doi.org/10.1006/jnth.1994.1040}{doi:10.1006/jnth.1994.1040}. \href{https://real.mtak.hu/110604/1/1-s2.0-S0022314X84710407-main.pdf\#page=18}{Original scan, Problem 6, p. 346}.
+\end{thebibliography}
+\end{document}
