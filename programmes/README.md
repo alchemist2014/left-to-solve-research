@@ -1,6 +1,6 @@
 # Left to Solve problems for infrastructure programmes
 
-[Zambia and Zimbabwe’s Kariba water budgets](kariba-water-budgets/README.md) compares bank-level allocations with operating plans over four years.
+[Zambia and Zimbabwe’s Kariba water budgets](kariba-water-budgets/README.md) compares bank-level allocations with operating plans over four years. [Archived analysis and replication package](https://doi.org/10.5281/zenodo.24725213)
 
 
 [Water-point inventories in Liberia and Sierra Leone](west-africa-water/README.md) compares repeated site IDs and tests how district rankings respond to paying for year-round water. [Archived paper and replication files](https://doi.org/10.5281/zenodo.24723963)
