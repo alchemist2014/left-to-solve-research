@@ -1,0 +1,14 @@
+# Each row is three disjoint role-separation pairs on offices A through G.
+AD BF CE
+AF BC EG
+AD BG CF
+AB DE FG
+BD CG EF
+AE CF DG
+BF CD EG
+AE BC DF
+AB DG EF
+AC BD FG
+AG BE CD
+AG CE DF
+AC BG DE
