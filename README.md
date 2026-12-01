@@ -28,6 +28,10 @@ These notes have not been peer reviewed. The linked Left to Solve problem pages 
 
 [Left to Solve submissions and receipts](runs/submissions.md)
 
+## Selection and voting
+
+[Picking the best of twenty offers and choosing among three proposals](choice/README.md). Includes the sharp worst-case guarantee for a fixed cutoff under pairwise independence, a majority cycle, and runnable checks for both results.
+
 ## Infrastructure and forecasting
 
 - [Gaussian subway alignment, crew scheduling and freight benchmarks](programmes/README.md)
