@@ -1,6 +1,6 @@
 # Left to Solve problems for infrastructure programmes
 
-[Electricity access in eight East African countries](east-africa-electricity/README.md) compares regional and country-level headcount targets over 2015 to 2024.
+[Electricity access in eight East African countries](east-africa-electricity/README.md) compares regional and country-level headcount targets over 2015 to 2024. [Paper and replication files](https://doi.org/10.5281/zenodo.24725756)
 
 [Zambia and Zimbabwe’s Kariba water budgets](kariba-water-budgets/README.md) compares bank-level allocations with operating plans over four years. [Archived analysis and replication package](https://doi.org/10.5281/zenodo.24725213)
 
