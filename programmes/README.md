@@ -1,6 +1,6 @@
 # Left to Solve problems for infrastructure programmes
 
-[Development infrastructure in Africa and the Caribbean](development-verification/README.md) covers pooled audits, disaster triggers and fleet scheduling. The [companion regional note](development-verification/regional-operations.md) covers water monitoring, reservoir commitments and electric-bus charging.
+[Development infrastructure in Africa and the Caribbean](development-verification/README.md) covers pooled audits, disaster triggers and fleet scheduling. The [companion regional note](development-verification/regional-operations.md) covers water monitoring, reservoir commitments and electric-bus charging. [Archived paper and source files](https://doi.org/10.5281/zenodo.24723265)
 November 30, 2026
 
 ## Transit alignment under a fixed track-length budget
