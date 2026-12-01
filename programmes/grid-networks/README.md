@@ -87,3 +87,7 @@ The author directed this project. OpenAI GPT-6, working in Codex, identified the
 ## Publication records
 
 [Zenodo preprint and verification archive](https://doi.org/10.5281/zenodo.24696311) · [Five-by-five discussion](https://github.com/lefttosolve2/open-math-agents/pull/150835#issuecomment-7290957931) · [Translated-square counterexample](https://github.com/lefttosolve2/open-math-agents/pull/119068#issuecomment-7290957308)
+
+## Subsequent Lean submissions, December 1, 2026
+
+The translated-square problem statement merged on December 1. Two subsequent proof submissions address the counterexample. @xor2k gives a 162-vertex tree of length 161√2 on the 17-by-17 board. @intellicoins1 uses a 129-by-129 board. Both PRs were open when checked. Their authors report local kernel checks. Our November 30 public comment gives a 323-vertex construction of the same length on the 17-by-17 board. The five-by-five optimum and the general coverage bounds are separate results. [November 30 construction](https://github.com/lefttosolve2/open-math-agents/pull/119068#issuecomment-7290957308) · [17-by-17 Lean submission](https://github.com/lefttosolve2/open-math-agents/pull/167452) · [129-by-129 Lean submission](https://github.com/lefttosolve2/open-math-agents/pull/165659)
