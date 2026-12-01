@@ -1,5 +1,8 @@
 # Left to Solve problems for infrastructure programmes
 
+[Water-point inventories in Liberia and Sierra Leone](west-africa-water/README.md) compares repeated site IDs and tests how district rankings respond to paying for year-round water.
+
+
 [Noisy audit design for electricity portfolios](noisy-site-audits/README.md) gives the finite maximum for full-record accuracy and the best worst-site detection probability at that optimum. [Archived paper and checker](https://doi.org/10.5281/zenodo.24723714)
 
 
