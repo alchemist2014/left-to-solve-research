@@ -1,6 +1,6 @@
 # Left to Solve problems for infrastructure programmes
 
-[Auditing megaproject procurement](megaproject-integrity/README.md) covers award sequencing, quantity changes, funding allocations and consortium payments, with an Iowa highway bid replay and four runnable checks.
+[Auditing megaproject procurement](megaproject-integrity/README.md) covers award sequencing, quantity changes, funding allocations and consortium payments, with an Iowa highway bid replay and four runnable checks. [Archived paper and source files](https://doi.org/10.5281/zenodo.24726732)
 
 [Electricity access in eight East African countries](east-africa-electricity/README.md) compares regional and country-level headcount targets over 2015 to 2024. [Paper and replication files](https://doi.org/10.5281/zenodo.24725756)
 
