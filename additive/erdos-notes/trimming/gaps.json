@@ -1,0 +1,10 @@
+{
+  "moduli": [
+    7,
+    35
+  ],
+  "sets_with_zero": 53166,
+  "marked_cuts": 232566,
+  "largest_terminal_gap": 16,
+  "ordinary_window_checks": 14040
+}
