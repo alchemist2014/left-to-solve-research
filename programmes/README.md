@@ -1,6 +1,6 @@
 # Left to Solve problems for infrastructure programmes
 
-[When safeguards make a compliant decision impossible](safeguards/README.md) gives sharp staffing thresholds, a routing audit and restricted Erdős product bounds.
+[When safeguards make a compliant decision impossible](safeguards/README.md) gives sharp staffing thresholds, a routing audit and restricted Erdős product bounds. [Archived paper and source files](https://doi.org/10.5281/zenodo.24732202)
 
 [Auditing megaproject procurement](megaproject-integrity/README.md) covers award sequencing, quantity changes, funding allocations and consortium payments, with an Iowa highway bid replay and four runnable checks. [Archived paper and source files](https://doi.org/10.5281/zenodo.24726732)
 
