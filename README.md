@@ -38,3 +38,5 @@ These notes have not been peer reviewed. The linked Left to Solve problem pages 
 - [Optimal categorical forecasting with coordinated arbitrary reports](forecasting/README.md)
 - [Grid network lengths and the translated-square counterexample](programmes/grid-networks/README.md) · [PDF](programmes/grid-networks/grid-networks.pdf)
 - [Two fixed routes through a planned-closure calendar](programmes/closure-routes/README.md) · [PDF](programmes/closure-routes/closure-routes.pdf)
+
+- [Sidon sets, nearly complete subset sums, and progression-free reciprocal sums](additive/erdos-notes/README.md). Written proofs, exact finite optima, earlier-work attribution and reproducible checks.
