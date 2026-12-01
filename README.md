@@ -30,7 +30,7 @@ These notes have not been peer reviewed. The linked Left to Solve problem pages 
 
 ## Selection and voting
 
-[Picking the best of twenty offers and choosing among three proposals](choice/README.md). Includes the sharp worst-case guarantee for a fixed cutoff under pairwise independence, a majority cycle, and runnable checks for both results.
+[Picking the best of twenty offers and choosing among three proposals](choice/README.md). Includes the sharp worst-case guarantee for a fixed cutoff under pairwise independence, a majority cycle, and runnable checks for both results. [Archived preprint](https://doi.org/10.5281/zenodo.24726207) · [Release summary](https://github.com/alchemist2014/left-to-solve-research/releases/tag/selection-and-voting-v1).
 
 ## Infrastructure and forecasting
 
