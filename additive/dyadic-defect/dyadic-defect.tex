@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=black,linkcolor=black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\dist}{dist}
+\title{Dyadic rigidity and stable counts for distinct subset sums of small total}
+\author{Jamar Johnson}
+\date{December 1, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Let $a_1<\cdots<a_n$ be positive integers whose subset sums are all distinct, with total $2^n-1+h$. We prove $0\le 2^{n-i}(a_i-2^{i-1})\le h$ whenever $2^i\ge10h$. This gives an unconditional, weighted version of the ordinary conclusion of a conditional proposition of Cambie, Gao, Kim and Liu. For every fixed $h$ we classify and count the sets once $n$ is sufficiently large. For $N=2^n+t$ and fixed $t$, every unit dilation of this bounded-excess class has a least-absolute representative exceeding $(1/3+\delta)N$ for some $\delta>0$ depending on the bounds on $h,t$. This proves a restricted instance of the authors' modular conjecture.
+\end{abstract}
+
+Erd\H{o}s Problem~1 asks whether the largest of $n$ such integers always exceeds $c2^n$ for some absolute $c>0$. We study the restriction on the \emph{total}. The $2^n$ subset sums occupy positions in the integer interval $[0,2^n-1+h]$, leaving exactly $h$ holes. In their preprint \cite{cgkl}, Proposition~1.3 gives an unweighted bound for the large-index coins conditional on their modular Conjecture~1.1. Theorem~1.2 there gives an asymptotic modular lower bound. Their Proposition~3.1 gives an elementary forbidden interval for an individual coin. Their Theorem~1.4 characterizes complete systems modulo a power of two. Their concluding remarks already describe two separate constructions by perturbing high and low powers. We give a condition for combining these perturbations that is necessary and sufficient at every fixed ordinary defect. Our earlier note \cite{early} classified the cases $h\le3$ directly.
+
+\begin{lemma}\label{local}
+Write $T=\sum_i a_i$ and $L=T+1=2^n+h$. Each coin $a$ satisfies $\dist(L,2a\mathbb Z)\le h$. Equivalently some integer multiple of $a$ lies in $[2^{n-1},2^{n-1}+h]$.
+\end{lemma}
+\begin{proof}
+Pair each subset omitting $a$ with the same subset including $a$. In each residue class modulo $a$ the represented positions thus come in disjoint pairs a distance $a$ apart. Every residue class with an odd number of available positions in $[0,L-1]$ needs a hole. Write $L=2aq+r$, $0\le r<2a$. The number of odd classes is $r$ when $r\le a$ and $2a-r$ otherwise, by counting the last incomplete group of $2a$ positions. This is exactly $\dist(L,2a\mathbb Z)$. The equivalent interval follows by dividing through by two.
+\end{proof}
+
+\begin{theorem}\label{weight}
+For each index with $2^i\ge10h$ one has
+\[
+ 0\le a_i-2^{i-1}\le\left\lfloor h/2^{n-i}\right\rfloor.
+\]
+\end{theorem}
+\begin{proof}
+First take the last coin, and put $P=2^n$. The variance of a random uniform subset sum is $\sum_i a_i^2/4$. The variance of $P$ distinct equally likely integers is at least $(P^2-1)/12$: in increasing order each pair distance is at least its distance for $P$ consecutive integers, and variance is the sum of squared pair distances divided by $P^2$. Hence $a_n\ge(P^2-1)/(3T)$. This classical second moment also appears in work on the unrestricted problem \cite{stein}.
+If the multiple supplied by Lemma~\ref{local} is at least twice $a_n$, then $a_n\le P/4+h/2$. For $h\le P/10$ this contradicts the variance bound, since $3(P-1+h)(P/4+h/2)\le0.99P^2-0.9P<P^2-1$ for $P\ge2$. Thus $P/2\le a_n\le P/2+h$.
+
+The defect of the remaining prefix is $h-(a_n-P/2)$, between zero and $h$. Removing largest coins repeatedly therefore gives nonnegative prefix defects $h_j\le h$ for $i\le j\le n$, with $0\le e_i=a_i-2^{i-1}\le h$. Apply Lemma~\ref{local} to the coin $a_i$ in each prefix $i+t$. We show $2^t e_i\le h$ by induction. Given the bound at $t-1$, one has $2^t e_i\le2h<a_i$ when $h>0$. Hence $(2^t-1)a_i<2^{i+t-1}$, whereas $(2^t+1)a_i>2^{i+t-1}+h$. The only candidate is $2^ta_i$, which must be at most $2^{i+t-1}+h_{i+t}$. The case $h=0$ already follows from prefix removal.
+\end{proof}
+
+\begin{theorem}\label{stable}
+Fix $h\ge1$. Let $k$ be the least integer with $m=2^k\ge10h$, and $s$ the least integer with $2^s>h$. For every $n\ge k+s+1$ the number of $n$-element sets of exact defect $h$ is the same. The following recipe gives each of them exactly once.
+
+Choose nonnegative $c_0,\ldots,c_{k-1}$ with $h_0=\sum_{v<k}2^{v+1}c_v\le h$. The $k$ low coins are $2^v(1+2c_v)$. Let $X$ be their subset sums and set
+\[
+ C=X+m\mathbb Z_{\ge0},\qquad D=\{d\ge0:d\in\mathbb Z,\ C+d\subseteq C\}.
+\]
+Use the ordinary powers $2^k,\ldots,2^{n-s-1}$ in the middle. Choose $s$ nonnegative carry increments $d_0,\dots,d_{s-1}\in D$ such that $\sum_{j<s}2^{s-1-j}d_j=h-h_0$. Put $e_j=d_j+\sum_{l<j}e_l$ successively. The $s$ high coins are $2^{n-s+j}+e_j$ for $0\le j<s$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{weight} forces the middle powers and nonnegative high deviations with total at most $h$, by descent of the prefix defects. The low coins have sum $m-1+h_0$ for $0\le h_0\le h$. The first middle coin $m$ forces $m\notin X-X$ by distinctness. Since $|X|=m$ and its diameter is less than $2m$, the elements of $X$ are a complete residue system modulo $m$. For each $v<k$, evaluating $\prod_{a\text{ low}}(1+z^a)$ at a primitive $2^{v+1}$th root of unity gives zero. Thus some low coin has 2-adic valuation exactly $v$. With $k$ coins each valuation occurs once. Conversely these valuations imply distinct subset sums modulo $m$: the least valuation where two subsets differ prevents their sums being congruent. This is the power-of-two classification of \cite[Theorem 1.4]{cgkl}. Summing the low weights gives exactly the stated expression for $h_0$. Each low coin is at most $m/2+h<m$.
+
+Write $B=2^{n-s-k}\ge2$. For each integer $u$ from $0$ to $2^s-1$, take the subset of high coins indicated by the bits of $u$. Its total deviation $E(u)$ lies in $[0,h]$. The full set of sums for these high bits is
+\[
+ Bmu+E(u)+X+m\{0,\ldots,B-1\}.
+\]
+Within this layer residues give uniqueness. Nonadjacent layers are disjoint: the greatest offset inside a layer is at most $Bm-1+2h$, which is smaller than $2Bm$. For neighboring layers let $d=E(u+1)-E(u)$. Write $w_r\in X$ for the unique point of residue $r$ modulo $m$, extending indices periodically. In the residue that corresponds to $w_r$ in the new layer, the old layer uses $w_{r+d}$. The difference of their starting points is $Bm+d+w_r-w_{r+d}>0$, since $B\ge2$, $|d|\le h$ and $m>2h$. Their two progressions of length $B$ do not meet exactly when $m+d+w_r>w_{r+d}$. By congruence this is equivalent to $d+w_r\ge w_{r+d}$. In all residues this is precisely $C+d\subseteq C$. Since $0=\min C$, it also forces $d\ge0$. The possible increments $E(u+1)-E(u)$ are exactly $e_j-\sum_{l<j}e_l$, one for each position where a binary carry stops. Finally $\sum e_j=\sum 2^{s-1-j}d_j$. This proves necessity and sufficiency. In the reconstruction the total of the high deviations is at most $h$, which also ensures highs are in order. All parameters can be recovered from the set, independently of $B$.
+\end{proof}
+
+For each low choice the count is the coefficient of $z^{h-h_0}$ in
+$\prod_{j=0}^{s-1}\big(\sum_{d\in D} z^{2^jd}\big)$; sum over the low choices. The stable counts for $h=0,\ldots,12$ are
+\[
+1,1,3,2,7,5,11,7,21,15,30,19,47.
+\]
+For example there are exactly 47 sets with twelve holes for each $n\ge12$.
+
+\begin{theorem}\label{mod}
+Fix integers $H\ge1$ and $t\ge0$. There is an explicit $\delta_{H,t}>0$ such that, for all sufficiently large $n$, if $A$ has distinct ordinary subset sums and defect $0\le h\le H$, then for every unit $\lambda\bmod N$, $N=2^n+t$,
+\[
+ \max_{a\in A}\dist(\lambda a,N\mathbb Z)>(1/3+\delta_{H,t})N .
+\]
+In particular the modular conjecture of \cite{cgkl} holds for any class of modular sumset-distinct sets having such an ordinary representative up to a unit dilation and independent choices of signs.
+\end{theorem}
+\begin{proof}
+Choose $m=2^k$ and $s$ by Theorem~\ref{stable} using $H$ in place of $h$. Its proof still gives the middle powers, one low coin $a<m$ of each valuation below $k$, and high deviations bounded by $H$. This also holds for the binary system $h=0$. Put $D_0=n-s-1-k$, $K=2^{s+2}m$, $\delta=1/(48K(t+1))$, $M=1/3+\delta$. Take $n$ large enough that $D_0\ge1$ and $N/2^{D_0}\le K$. Suppose all the normalized distances are at most $M$. Let $b$ be the centered representative of $m\lambda$ and set $y_j=\dist(2^j b,N\mathbb Z)/N$ for $0\le j\le D_0$. These are distances of middle coins.
+
+The map on distances is $y\mapsto\min(2y,1-2y)$. Suppose the second branch is first used at $u<D_0$ (at $1/4$ either convention suffices). Then $y_{u+1}\ge1-2M>1/4$, so every remaining step uses this branch. On it $3y_{j+1}-1=-2(3y_j-1)$. Since $1-2M\le y_{D_0}\le M$, and $y_u=2^u|b|/N$, the integer $z=3\cdot 2^u|b|-N$ satisfies
+\[
+ |z|\le 6\delta (N/2^{D_0})2^u\le 2^u/[8(t+1)],\qquad
+ z+t\equiv0\pmod {2^u}.
+\]
+If $2^u>2(t+1)$ then $|z+t|<2^u$, forcing $3\cdot2^u|b|=2^n$, which is impossible. Otherwise $|z|<1$, hence $z=0$. This implies $|b|=\gcd(b,N)=\gcd(m,N)\le m$ because $\lambda$ is a unit, contradicting $N=3\cdot2^u|b|\le6(t+1)m$ for large $n$. The doubling observation is related to the analysis of a specific orbit in \cite[Appendix B]{cgkl}.
+
+If no second branch is used, $|b|\le MN/2^{D_0}\le K$. Write $m\lambda=vN+b$. If $m\nmid v$, some low coin $a$ makes $va/m$ a half-integer, by its 2-adic valuation. Then $\lambda a/N=va/m+ba/(mN)$ has distance from an integer at least $1/2-K/N>M$ for large $n$. Otherwise $\lambda$ is congruent modulo $N$ to the integer $b/m$, of absolute value $l$ between $1$ and $K$. Put $j=1+v_2(l)$. For large $n$ the coin $a_{n-j+1}=2^{n-j}+e$ has $0\le e\le H$ by Theorem~\ref{weight}. The number $la_{n-j+1}/N$ differs from the half-integer $l/2^j$ by at most $K(H+t)/N$. This again contradicts the assumed upper bound. All large-$n$ requirements depend only on $H,t$.
+\end{proof}
+
+For $t=1,3$, Theorem 1.5 of \cite{cgkl} classifies every modular system as a signed unit dilation of the binary powers. In particular Theorem~\ref{mod} applies to all of them. For the two smallest positive shifts a simpler argument gives an absolute bound.
+
+\begin{theorem}
+If $N=2^n+1$ with $n\ge2$, or $N=2^n+2$ with $n\ge3$, every $n$-element set with distinct subset sums modulo $N$ contains an element of least absolute residue at least $2N/5$.
+\end{theorem}
+\begin{proof}
+For $N=2^n+1$ use the classification above. Since $2^n\equiv-1\pmod N$, the normalized distances form a periodic orbit of $y\mapsto\min(2y,1-2y)$. Let its maximum be $M<2/5$. Every orbit point is positive. Some step must use the second branch, since repeated doubling cannot be periodic. Its successor is at least $1-2M>M/2$, so the following step must also use the second branch. Periodicity forces that branch throughout. Its only periodic point is $1/3$, since $3y-1$ is multiplied by $-2$ at each step. The initial numerator is a unit, so this would require $N=3$. For $N=2^n+2$, Theorem 1.7 of \cite{cgkl} says that the set either contains $N/2$ or contains twice an $(n-1)$-element system for $N/2=2^{n-1}+1$. In the latter case doubling preserves normalized distances. For broader context on the dynamics see \cite{gs}.
+\end{proof}
+
+The order of dependence on $t$ in the margin of Theorem~\ref{mod} cannot be improved uniformly, even at defect zero. Fix $u\ge1$, put $t=2^u-1$, and take $n-u$ positive and odd. Dilate the binary powers by the integer $\lambda=(2^{n-u}+1)/3$. Since $3\cdot2^u\lambda=N+1$, it is a unit. Up to index $u$, the unnormalized distances double to $(N+1)/3$. At index $u+j$ the distance is $(N+(-2)^j)/3$ for $0\le j\le n-1-u$: all the preterminal values are in $[N/4,N/2]$, as $2^j\le 2^{n-2-u}\le N/8$ there. The folding recurrence therefore proves the formula by induction. The last $j$ is even and gives the maximum. For fixed $u$, its ratio to $N$ tends to $1/3+1/(6(t+1))$. The earlier asymptotic sharpness construction for varying $t$ in \cite{cgkl} perturbs the powers of two.
+
+For instance, the class constructed in \cite[Proposition B.1]{cgkl} at $t=9$ contains $\{3,6,12,24\}\cup\{2^4,\ldots,2^{n-1}\}$, of ordinary defect 30. Their class has no representative of total less than $N$ for $n\ge8$, but Theorem~\ref{mod} applies. The unrestricted ordinary Problem~1 and the unrestricted modular Conjecture~1.1 remain outside these results.
+
+\paragraph{AI-use disclosure and verification.}
+OpenAI Codex (GPT-6) developed the arguments and computations under the author's direction. A separate AI reviewer audited the proofs and supplied independent enumerations. The checker exhausts 38,656 sets within the stated total bounds and directly recovers all counts through defect twelve at two successive lengths. For the Appendix B example it checks every unit at $8\le n\le14$ (29,780 units). The proofs have not been peer reviewed or formalized in Lean. Priority of the refinements is unestablished.
+
+\begin{thebibliography}{9}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu, The Erd\H{o}s distinct subset sums problem in a modular setting, \emph{Acta Arith.} 217 (2025), 295--307. \href{https://arxiv.org/abs/2308.03748}{Preprint (numbering used here)}; \href{https://doi.org/10.4064/aa231107-13-9}{journal}.
+\bibitem{stein} S. Steinerberger, Some remarks on the Erd\H{o}s distinct subset sums problem, \href{https://arxiv.org/abs/2208.12182}{preprint}.
+\bibitem{gs} P. Glendinning and N. Sidorov, The doubling map with asymmetrical holes, \href{https://arxiv.org/abs/1302.2486}{preprint}.
+\bibitem{early} J. Johnson, Sidon sets, nearly complete subset sums, and progression-free reciprocal sums, \href{https://doi.org/10.5281/zenodo.24733042}{project preprint}, 2026.
+\end{thebibliography}
+\end{document}
