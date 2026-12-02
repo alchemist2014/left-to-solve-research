@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\val}{\operatorname{val}}
+\title{The first exceptions to a digit rule for binary cyclotomic coset leaders}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the first failure of a base-four digit rule in the ordered list of binary cyclotomic coset leaders modulo $N=2^d+1$, for every odd $d\ge5$.
+Immediately below the largest leader, exactly $2^{\lfloor(d-1)/3\rfloor}$ consecutive leaders are the second leader minus twice the successive Moser--de Bruijn numbers.
+We give the next leader in closed form. Its distance from the second leader has order $N^{2/3}$, with three different asymptotic constants according to $d$ modulo six.
+The proof records the distances between consecutive occurrences of equal adjacent bits in an antiperiodic binary expansion. This reduces the extremal comparison to nineteen cyclic arrangements, uniformly in $d$.
+\end{abstract}
+
+\section{The ordered list}
+
+Let $d=2h+1\ge5$ and $N=2^d+1$. The binary cyclotomic coset of a nonzero residue $a$ modulo $N$ is its orbit under multiplication by two. Its \emph{leader} is its least positive ordinary representative. Let $\Delta_1>\Delta_2>\cdots$ be the positive leaders in descending order, and put $B=(N-3)/6$.
+Liu, Li, Fu, Lu and Rao determined the first five leaders for odd $d\ge11$ \cite[Lemma 3.2 and Theorem 3.5]{liu}. In particular, after $\Delta_1=N/3$ come $B,B-2,B-8,B-10$.
+The classical Moser--de Bruijn numbers are
+\[
+ M(r)=\sum_{j\ge0}r_j4^j,\qquad r=\sum_{j\ge0}r_j2^j,\quad r_j\in\{0,1\},
+\]
+beginning $0,1,4,5,16,17,20,21$ \cite{oeis}. We call $c=2M(r)$ a \emph{digit-selected offset}. The finite physical family uses $0\le r<2^{h-1}$.
+
+\begin{theorem}\label{main}
+Every $B-2M(r)$ with $0\le r<2^{h-1}$ is a positive leader. Let $E_d$ be the smallest $c\ge0$ such that $B-c>0$ is a leader and $c$ is not a digit-selected offset. Its value is
+\[
+\begin{array}{c|c|c}
+d&E_d&\text{base-four digits of }E_d/2\\\hline
+6k+1 & 4^k(2\cdot4^k+1)/3 & 1^k\,2\,0^{k-1}\\
+6k+3 & (2^{4k+2}-2^{2k+1})/2 & 3^k\,2\,0^{k-1}\\
+6k+5 & (8\cdot16^k+4\cdot4^k)/3 & 1^k\,2\,0^k
+\end{array}
+\]
+Exponents in the word column mean repetitions. Write $L=\lfloor(d-1)/3\rfloor$. Then
+\[
+ \Delta_{r+2}=B-2M(r)\quad(0\le r<2^L),\qquad
+ \Delta_{2+2^L}=B-E_d .
+\]
+\end{theorem}
+Thus, for example, $d=13$ gives sixteen consecutive digit-selected leaders starting at $B=1365$, followed by the first exception at $B-176$. The limits of $E_d/N^{2/3}$ on $d\equiv1,3,5\pmod6$ are respectively $(8/3)/16^{2/3}$, $1/2$ and $(2/3)/4^{2/3}$. The known first five values are recovered whenever the stated block contains them.
+
+\section{Equal adjacent bits in antiperiodic words}
+
+The binary expansion of $a/N$ for $1\le a<N$ is the periodic word $w\bar w$, where $w$ is the $d$-bit expansion of $a-1$, with leading zeroes, and $\bar w$ complements each bit. Indeed the integer in the two blocks is $(a-1)2^d+(2^d-a)=a(2^d-1)$.
+Multiplication by two rotates the expansion. Numerical order is lexicographic order, so the least rotation of the repeated word gives the leader. Conversely every choice of $w$ gives such a residue.
+
+Write the bits as $e_i$, with $e_{i+d}=1-e_i$. Mark an index $i$ when $e_i=e_{i+1}$, calling this equal pair a doublet. The mark set is periodic modulo $d$. The number of bit changes in $d$ steps is odd, as the last bit is the complement of the first. Hence the number of marks in a $d$-block is even. If it is zero the word is alternating and its leader is $N/3$. Otherwise list the cyclic distances between marks as $g_1,\ldots,g_t$ (positive integers, allowing adjacent marks). Their sum is $d$. The doublet at distance $g$ from its predecessor has the same bit as its predecessor for odd $g$ and the other bit for even $g$. In particular there are an odd number of odd gaps and an odd number of even gaps. Conversely a cyclic list with sum $d$ and an odd number of even gaps reconstructs an antiperiodic word: choose the bit of the first doublet, alternate except at the marks, and the bit after $d$ steps is its complement. Initial sign and starting mark do not change its orbit.
+
+\begin{lemma}\label{order}
+For a nonalternating orbit its least rotation begins with $00$ at the start of a shortest odd gap. Among two such orbits, a larger shortest odd gap gives a larger leader.
+\end{lemma}
+\begin{proof}
+Any minimum starts with $00$, available after complementation at each mark. Compare a rotation starting there against the reference $00101010\ldots$. Up through index $g$ it agrees with the reference, taking initial index zero. At index $g+1$ the word repeats the bit at $g$ while the reference alternates. An odd $g$ gives a repeated zero so the word falls below the reference; an even $g$ gives a repeated one so it goes above. Some gap is odd. Among the starts preceding odd gaps, a shorter gap gives the earlier downward departure. This proves both assertions.
+\end{proof}
+
+\begin{lemma}\label{mask}
+A nonalternating orbit gives a digit-selected leader if and only if it has exactly one odd gap in a $d$-block.
+\end{lemma}
+\begin{proof}
+When the odd gap is unique start at its mark with bits $00$. By Lemma~\ref{order} this is the least rotation. All subsequent marks within that $d$-block are at odd indices, since the first gap is odd and all remaining gaps are even. The leader $a$ is odd, because an even representative has the smaller predecessor $a/2$. Hence the final bit of $w$, which encodes $a-1$, is zero. We have
+\[
+             w=00\;u_1u_2\cdots u_{h-1}\;0,
+            \qquad u_i\in\{01,10\}.
+\]
+Conversely choose any word in this form. The mark at zero is followed only by marks at odd positions up to $d-1$, since the interior even-position pairs are unequal and the last bit differs from its successor, the first bit of $\bar w$. There is another mark within the block by evenness of their number. Thus there is just one odd gap, and this is the least rotation. The all-$10$ choice gives $a=B$. Changing such a pair to $01$ decreases $a$ by $2\cdot4^j$ at its own position $j$, numbered from the right. A digit-selected offset using a higher position is at least $2\cdot 4^{h-1}>B$, so it cannot give a positive leader. This proves the lemma and the full construction.
+\end{proof}
+The exceptional leaders have at least three odd gaps. Since they also have an even gap, they are smaller than $B$: the word at $B$ has odd gap $d-2$, whereas their shortest odd gap is at most $(d-2)/3$. Thus the alternating leader and the all-$10$ leader really are the first two, including the smaller ranks.
+
+\section{The extremal configurations}
+
+Let $H$ denote the largest odd integer with $3H+2\le d$, and write $d=3H+2+s$, where $s=0,2,4$. The largest possible shortest odd gap for an exceptional orbit is at most $H$. It is attained, for example, with gap list $(H,H,H,2+s)$, which is admissible by the converse above. Thus only lists with shortest odd gap exactly $H$ can furnish the first exception.
+
+Assume first $H\ge7$. Five odd gaps would require $5H+2>d$. There are exactly three odd gaps $H+2a_i$, with $a_i\ge0$ and some $a_i=0$. The other gaps consist of one of $2,4,6$, or of three copies of $2$; their number must be odd. After the three copies of $H$ and the minimal even gap are accounted for, only $s$ further units of length are available.
+
+Here is a finite comparison valid for all $H\ge7$. At each mark compare the two gap lists beginning at a $00$ as binary words. Following a shared gap $g$, the sign of the next doublet flips precisely for even $g$. At the first unequal gap, say $g<g'$, the words agree until index $g+1$ relative to that mark, where the shorter gap repeats the new doublet bit and the other word takes its opposite. This determines their order from the parity of $g$ and the common starting bit at that mark. If all the gaps agree cyclically the two words coincide. Thus replacing $H$ by seven changes no comparisons: the relative order of all possible lengths is always
+\[
+               2<4<6<H<H+2<H+4
+\]
+and their parities are fixed. This comparison applies both to choosing the least rotation within a gap list and to comparing leaders from distinct lists.
+
+Table~\ref{comp} gives the exhaustive comparison, using cyclic rotations only. For each partition of $s$ among the odd-gap increments and even gaps, permute the resulting lengths and take one representative of each cyclic order. For each such representative take the least word obtained by starting with $00$ at an odd gap. Select the greatest of these minima. To reproduce the entries without comparing infinite strings, the block of length $g$ from a zero doublet is $00$ followed by alternating bits starting with one, truncated to $g$ digits; for $g=1$ this is just $0$. Complement the block when starting at a one doublet. Concatenate through length $d$. These finite words determine the order because the next block of $d$ bits is their complement. The accompanying 19-row certificate records every canonical word at $H=7$.
+\begin{table}[h]
+\centering
+\begin{tabular}{ccll}
+\toprule
+$s$ & cyclic orders & winning list at its least rotation & possible multisets of even gaps\\
+\midrule
+0 & 1 & $(H,H,H,2)$ & $\{2\}$\\
+2 & 4 & $(H,H+2,H,2)$ & $\{2\},\{4\}$\\
+4 &14 & $(H,2,H,2,H,2)$ & $\{2\},\{4\},\{6\},\{2,2,2\}$\\
+\bottomrule
+\end{tabular}
+\caption{Comparison of all gap lists whose shortest odd gap is maximal.}\label{comp}
+\end{table}
+
+For odd $5\le d\le21$ a direct calculation in the ordinary residues gives
+\[
+\begin{array}{c|rrrrrrrrr}d&5&7&9&11&13&15&17&19&21\\\hline
+ E_d&4&12&28&48&176&496&704&2752&8128 .
+\end{array}
+\]
+The short calculation tests the offsets $0\le c\le E_d$ by checking $(B-c)2^j\bmod N\ge B-c$ for $1\le j<2d$ and rejecting digit-selected offsets. It appears in the certificate.
+
+To evaluate the three general rows, put $U=2^H$. The block starting at a zero doublet has binary value $(2^{g-1}-1)/3$ for odd $g$, and $(2^{g-1}-2)/3$ for even $g$. Starting at a one doublet subtracts this value from $2^g-1$. Concatenating and subtracting $1+\val_2(w)$ from $B$ gives respectively
+\[
+\begin{array}{c|ccc}
+s&0&2&4\\\hline
+E_d&2U(U+1)/3&2U(4U+1)/3&8U^2-2U .
+\end{array}
+\]
+In the third row the orbit also repeats the shorter antiperiod $H+2$.
+Rewriting the entries by $d\bmod6$ gives the formulas in Theorem~\ref{main}. In each case $E_d/2$ has $L=\lfloor(d-1)/3\rfloor$ base-four digits. The displayed digit strings show that every string of $L$ zeroes and ones (including leading zeroes) is smaller, whereas a longer such string with leading one is larger. Since digit spreading preserves order, precisely $2^L$ digit-selected leaders occur from $B$ down to but excluding $B-E_d$. This proves the claimed ranks.
+
+\section*{Verification}
+The finite comparison is reproducible using integer arithmetic and finite words. An additional modular multiplication check tested 208,949 candidate offsets in a sufficient $N^{2/3}$-scale window and all 32,767 digit-selected constructions at odd $3\le d\le31$. An independent comparison of all rotations confirmed the extremal gap lists at $H=7,9,11,13,15,17$. A separate count of surviving orbits by a finite automaton and Burnside averaging checked that the proposed offset is the first exception at all 44 odd degrees from 5 to 91. These checks supplement the all-rank argument.
+\section*{AI-use disclosure}
+The author directed the investigation. OpenAI Codex (GPT-6) developed the proofs, computations and manuscript and carried out separate checks. A prior analytic argument obtained the sharp exponent before the exact gap comparison. The sequence and five previously ranked leaders are credited above. The results have not been independently peer reviewed.
+\begin{thebibliography}{9}
+\bibitem{liu} Y. Liu, R. Li, Q. Fu, L. Lu and Y. Rao, Some binary BCH codes with length $n=2^m+1$, \emph{Finite Fields and Their Applications} \textbf{55} (2019), 109--133. \href{https://doi.org/10.1016/j.ffa.2018.09.005}{Journal article}; \href{https://arxiv.org/abs/1803.02731}{author preprint}.
+\bibitem{oeis} The OEIS Foundation Inc., \href{https://oeis.org/A000695}{A000695}, the Moser--de Bruijn sequence.
+\end{thebibliography}
+\end{document}
