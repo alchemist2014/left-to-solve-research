@@ -1,0 +1,83 @@
+[
+  {
+    "n": 2,
+    "modulus": 11,
+    "tested": 10,
+    "exact_signed": 10,
+    "actual_subsets": 40,
+    "signed_unit_classes": 2,
+    "known_classes": 2,
+    "other_representatives": [],
+    "orbit_size_histogram": {
+      "5": 2
+    }
+  },
+  {
+    "n": 3,
+    "modulus": 15,
+    "tested": 35,
+    "exact_signed": 23,
+    "actual_subsets": 184,
+    "signed_unit_classes": 7,
+    "known_classes": 6,
+    "other_representatives": [
+      [
+        3,
+        5,
+        6
+      ]
+    ],
+    "orbit_size_histogram": {
+      "4": 5,
+      "2": 1,
+      "1": 1
+    }
+  },
+  {
+    "n": 4,
+    "modulus": 23,
+    "tested": 330,
+    "exact_signed": 55,
+    "actual_subsets": 880,
+    "signed_unit_classes": 5,
+    "known_classes": 5,
+    "other_representatives": [],
+    "orbit_size_histogram": {
+      "11": 5
+    }
+  },
+  {
+    "n": 5,
+    "modulus": 39,
+    "tested": 11628,
+    "exact_signed": 96,
+    "actual_subsets": 3072,
+    "signed_unit_classes": 8,
+    "known_classes": 7,
+    "other_representatives": [
+      [
+        1,
+        4,
+        9,
+        15,
+        17
+      ]
+    ],
+    "orbit_size_histogram": {
+      "12": 8
+    }
+  },
+  {
+    "n": 6,
+    "modulus": 71,
+    "tested": 1623160,
+    "exact_signed": 245,
+    "actual_subsets": 15680,
+    "signed_unit_classes": 7,
+    "known_classes": 7,
+    "other_representatives": [],
+    "orbit_size_histogram": {
+      "35": 7
+    }
+  }
+]

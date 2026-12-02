@@ -1,0 +1,412 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\FS}{\operatorname{FS}}
+\newcommand{\mm}{\mathfrak m}
+\title{Exact binary subset sums modulo $2^n+7$}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\hypersetup{pdftitle={Exact binary subset sums modulo powers of two plus seven},pdfauthor={Jamar Johnson}}
+\begin{document}\maketitle
+\begin{abstract}
+We prove that, for every fixed $h$ and all sufficiently large $n$, any
+$n$-coin system with distinct subset sums modulo $2^n+7$ contains a
+signed doubling run of length $h$. The resulting classification consists
+of the seven binary perturbations suggested by Cambie, Gao, Kim and Liu.
+The proof uses the symmetric seven-term polynomial of the missing
+residues. Its limiting torus is forced to be a connected circle by a
+prime-power cyclotomic factor and reduction of roots of unity at a prime
+in the component group. A reconstruction theorem converts the one-variable
+factorization into a bound on the number of breaks in the doubling runs.
+\end{abstract}
+
+\section{The assertion}
+Let $P=2^n$, $N=P+7$, and call $A\subset\Z/N\Z$ \emph{exact} if it
+has size $n$ and its $P$ subset sums are distinct. Set $[a]=\{a,-a\}$.
+A signed doubling run of length $h$ consists of distinct coin classes
+$[a],[2a],\ldots,[2^{h-1}a]$. Equivalence allows independent sign
+changes and a common unit dilation. Write $\varphi$ for Euler's totient.
+\begin{theorem}\label{main}
+For every fixed positive integer $h$, every sufficiently large exact
+system contains a signed doubling run of length $h$. For all sufficiently
+large $n$ there are precisely seven equivalence classes and
+$7\cdot2^{n-1}\varphi(N)$ ordinary residue subsets. Their representatives
+are obtained by adding one of
+\[
+ (0,0,0),\ (0,0,1),\ (0,0,2),\ (0,1,1),\ (0,1,2),\ (0,2,2),\ (1,1,2)
+\]
+to the three largest binary powers $2^{n-3},2^{n-2},2^{n-1}$,
+respectively, leaving the smaller powers unchanged.
+\end{theorem}
+These are the candidate examples of Cambie, Gao, Kim and Liu
+\cite[Appendix A.1]{cgkl}. The theorem establishes their exhaustiveness
+at shift seven. Section and theorem numbers for the original problem
+refer to the authors' public preprint. Our proof gives no explicit
+starting order for the asymptotic classification.
+
+\section{Uniform integrability of the hole polynomial}
+Complementing subsets shows that the seven missing residues are
+$c+\{0,\pm u_1,\pm u_2,\pm u_3\}$, with $2c=\sum A$. Define
+\[
+ F(X)=1+\sum_{i=1}^3(X_i+X_i^{-1}),\qquad
+ \Gamma=\langle(\zeta^{u_1},\zeta^{u_2},\zeta^{u_3})\rangle,
+ \quad \zeta=e^{2\pi i/N}.
+\]
+For a nontrivial character $k\pmod N$,
+\begin{equation}\label{fourier}
+ \left|F(\zeta^{k u_1},\zeta^{k u_2},\zeta^{k u_3})\right|
+ =\prod_{a\in A}|1+\zeta^{ka}|.
+\end{equation}
+If some prime $p\mid N$ divided all three offsets, the product over the
+nontrivial characters of order $p$ on the left would be $7^{p-1}$,
+while each coin contributes either $2^{p-1}$ or $\Phi_p(-1)=1$ on the
+right. Thus $|\Gamma|=N$. For a coin $a$ the $g=\gcd(a,N)$ residue
+classes mod $g$ each have odd size and an even occupied count (toggle
+$a$), hence $g\le7$. The only nonunit possibilities are $3,5$.
+There are at most two coins divisible by either fixed prime $p\mid N$:
+otherwise all $p$ hole counts would be congruent modulo eight, hence
+equal since they are at most seven, forcing $p\mid7$. Thus
+\[
+ \prod_{x\in\Gamma}|F(x)|=7\cdot 2^{\sum_a(\gcd(a,N)-1)}\le7\cdot2^{12}.
+\]
+Here the product formula follows from factoring $X^{N/g}-1$ at $-1$.
+Also $|F(x)|\ge(2/N)^n$ on the grid by \eqref{fourier} and oddness of $N$.
+
+\begin{lemma}\label{sub}
+There is an absolute constant $C$ such that, for every $0<\epsilon<1$,
+\[
+ \frac{\#\{x\in\Gamma:|F(x)|<\epsilon\}}{N}
+ \le C\epsilon^{1/7}+C N^{-1/3}.
+\]
+\end{lemma}
+\begin{proof}
+Partition the coordinate box $[0,N)^3$ into $J^3<N$ equal boxes with
+$J\asymp N^{1/3}$. Subtract two grid points in one box. This gives a
+nonidentity power $m$ of the generator with integer coordinate
+representatives $r_i\equiv m u_i\pmod N$ bounded by $C N^{2/3}$.
+Set $g=\gcd(m,N)$. Each $r_i$ is divisible by $g$. The subgroup from
+this power has order $N/g$. On each of its $g$ cosets the restriction
+of $F$ is sampled along $N/g$ equally spaced parameters on a circle,
+with signed integer frequencies $r_i/g$ of absolute value at most
+$D=C N^{2/3}/g$. The parametrization need not be primitive;
+this does not affect the parameter-space grid.
+
+If no frequency is zero, the constant coefficient is one. With just
+one moving coordinate its leading coefficient has modulus one. With
+two moving coordinates of differing absolute frequencies the same
+coefficient bound holds. The only remaining case has one stationary
+coordinate and two matching nonzero absolute frequencies. The
+coefficient at that positive frequency has magnitude $|1+\chi|$,
+where $\chi$ is a quotient or product of the two coordinate characters;
+it is constant on each grid coset by the frequency equality. On the
+odd cyclic quotient, $\chi$ is uniform on the roots of unity of its
+odd order. The proportion with $|1+\chi|<\delta$ is $O(\delta)$ for
+$0<\delta<1$: for order $l$, the closest root to $-1$ is at chordal
+distance at least $2/l$, and an arc of length $O(\delta)$ contains at
+most $O(l\delta+1)$ roots. Trivial characters cause no exception.
+Consequently, apart from $O(\delta)$ of the cosets the supremum on the
+parameter circle is at least $\delta$, by the corresponding Fourier
+coefficient bound.
+
+On each remaining coset the measurable Tur\'an--Nazarov inequality
+\cite[Theorem I]{naz}, applied to at most seven purely imaginary
+exponential frequencies on one period, bounds the normalized sublevel
+length by $C(\epsilon/\delta)^{1/6}$. The restriction is real and the
+sublevel set has $O(D)$ intervals, by counting zeros at the levels
+$\pm\epsilon$; constant restrictions obey the same estimate directly.
+The grid error is $O(Dg/N)=O(N^{-1/3})$. Take $\delta=\epsilon^{1/7}$.
+\end{proof}
+
+Suppose $n\to\infty$ along a sequence of exact sets. Extract a
+subsequence so that for every integer character the condition of
+annihilating $\Gamma$ is eventually constant. The eventually
+annihilating characters form a subgroup of $\Z^3$ whose annihilator
+in $\T^3$ is a closed subgroup $K$. Character integrals give convergence
+of grid measures to normalized Haar measure on $K$. A finite basis of
+the relation subgroup shows $\Gamma\subseteq K$ eventually. The finite
+component group $K/K^0$ is eventually covered by every grid by weak
+convergence. It is cyclic of odd order $d$ coprime to seven. The
+dimension of $K^0$ is positive since the grids have unbounded order.
+By Lemma~\ref{sub}, the grid average error in truncating $\log|F|$ at
+$-T$ is at most $O(e^{-T/7})+O(N^{-1/3}n\log N)$. The truncated function
+is continuous. Letting $n$, then $T$, tend to infinity gives
+\begin{equation}\label{zero}
+ \int_K\log|F|\,dm_K=0
+\end{equation}
+by the bounded product above. Monotone convergence applies to
+$\log7$ minus the truncated function.
+
+\section{Dimension and connectedness}
+The Smith normal form gives a monomial change of coordinates on $\T^3$
+that writes $K$ as a product of a torus $\T^s$ and a finite diagonal
+group. Its component polynomials $F_\eta$ on $\T^s$ have algebraic
+integer coefficients, obtained by substituting roots of unity and
+Laurent monomials into $F$. The identity-component polynomial $F_1$
+has integer coefficients. The product of all other component polynomials
+also has integer coefficients since Galois permutes their torsion
+parameters. None is identically zero by \eqref{zero}. The logarithmic
+Mahler measure of any nonzero integer Laurent polynomial is nonnegative
+by iterating Jensen's formula. Additivity and \eqref{zero} therefore
+imply $\mm(F_1)=0$.
+
+Boyd's multivariable Kronecker theorem \cite{boyd} makes $F_1$ a Laurent
+monomial times a product of cyclotomic polynomials in monomials, up to
+sign. Since $F_1(1,\ldots,1)=7$, at least one of its factors is
+$\Phi_{7^e}(Z^v)$ with $e\ge1$ and $v$ primitive. To take $v$ primitive,
+first split any cyclotomic polynomial in a power into ordinary
+cyclotomic factors in the primitive monomial and evaluate at 1.
+Make this monomial the first coordinate by an integral change of
+basis. Specializing it to a primitive $7^e$th root annihilates the
+whole polynomial. Group the original seven monomials by transverse
+exponent vector. Each nonempty group is a vanishing sum of positive
+roots of unity of orders dividing $7^e$; its number of terms
+is a multiple of seven, by reduction at the prime above seven (all
+such roots reduce to one). Thus all seven exponents lie in one group.
+The zero exponent belongs to it. The three coordinate characters of
+$\T^3$ restricted to $K^0$ generate its character group (or read this
+in Smith coordinates); hence their transverse span cannot vanish if
+$s>1$. We conclude $s=1$.
+
+Write the identity circle as $(z^{a_1},z^{a_2},z^{a_3})$ for primitive
+$(a_1,a_2,a_3)$. We need a property of odd torsion. Any vanishing sum of
+seven odd-order roots of unity containing 1 is a regular heptagon.
+Indeed the lower bound theorem of Lam and Leung \cite[Theorem 4.8]{ll}
+gives weight at least $(p_1-1)(p_2-1)+(p_3-1)\ge14$ for any
+minimal nonpolygonal relation of odd order. A minimal polygon has prime
+weight. Seven cannot split as a sum of two or more odd primes.
+The polygon containing 1 therefore consists of all seventh roots.
+
+In particular, a $7^e$th zero of $F_1$ gives precisely those seven
+distinct roots as its seven monomial values. The input root must have
+order seven by primitivity of the direction. The integers
+$0,\pm a_1,\pm a_2,\pm a_3$ are distinct modulo seven. Put
+$b=\max |a_i|$. Every $z^bF_\eta(z)$ is now an ordinary polynomial
+of degree $2b$ with leading and constant coefficients roots of unity.
+Jensen hence gives $\mm(F_\eta)\ge0$ separately. By \eqref{zero}, every
+component measure is zero and all its roots have modulus one. Making
+the polynomials monic preserves integrality of the coefficients over
+the ring of algebraic integers. Since coefficient embeddings permute
+the components, every conjugate of every root has modulus one. Thus
+all roots are roots of unity by the univariate Kronecker theorem.
+
+Suppose the component group has a prime divisor $p$. Then $p$ is odd
+and different from seven. The product description of $K$ gives a
+$p$-torsion representative $\eta$ of a component of order $p$.
+In a cyclotomic field containing its coordinates, the roots of the
+polynomials, and a primitive seventh root $\xi$, reduce at any prime
+above $p$. All coordinates of $\eta$ reduce to one. The component
+polynomials, made monic, therefore satisfy $f_\eta\equiv f_1$ in the
+residue field. As $f_1(\xi)=0$, factoring $f_\eta$ gives some root
+$\rho$ with $\bar\rho=\bar\xi$. Reduction of roots of unity preserves
+their prime-to-$p$ order: for an $m$th root with $p\nmid m$, distinct
+$m$th roots stay distinct since $X^m-1$ is separable after reduction.
+It kills the $p$-power part. Hence $\rho$ has order $7p^j$ for some
+$j\ge0$. The coordinates $(\eta_i\rho^{a_i})_{i=1}^3$ have odd order
+and form a zero of $F$. The heptagon property puts every coordinate
+in $\mu_7$. Such a point has order dividing seven and cannot project
+to a component of order $p$. This contradiction proves $K=K^0$.
+
+\section{A circle profile forces a binary run}
+For the extracted sequence the grids lie eventually in this single fixed
+circle $K$. Write its primitive direction as $(a_1,a_2,a_3)$.
+The generator of each grid has the form
+$(\zeta^{w a_1},\zeta^{w a_2},\zeta^{w a_3})$ with $w$ a unit mod $N$:
+the circle parametrization is an isomorphism and the generator has order
+$N$. Apply a common unit dilation to the coins to make $w=1$.
+The centered holes now have Laurent polynomial
+$f(Z)=1+\sum_i(Z^{a_i}+Z^{-a_i})$, fixed along this subsequence.
+As proved above, it is a monomial times a product of cyclotomic
+polynomials. Hence there are finitely many integers $e_j$ and an integer $b_0$
+such that
+\begin{equation}\label{binom}
+ f(Z^2)/f(Z)=Z^{b_0}\prod_{j\ge1}(1+Z^j)^{e_j}.
+\end{equation}
+Indeed express each cyclotomic polynomial by M\"obius inversion as a
+product of integral powers of $1-Z^j$. In the doubling ratio each such
+factor becomes $1+Z^j$. Evaluating at 1 gives $\sum_j e_j=0$.
+
+At every nontrivial character $Z^N=1$, the (uncentered) subset-sum
+generating function $G_A(Z)=\prod_{a\in A}(1+Z^a)$ equals $-Z^cf(Z)$.
+The factors never vanish since $N$ is odd. As squaring permutes the
+nontrivial characters, \eqref{binom} gives
+\[
+ G_{2A}(Z)/G_A(Z)=Z^{c+b_0}\prod_j(1+Z^j)^{e_j}.
+\]
+It holds at $Z=1$ as well. Move the positive and negative powers to
+opposite sides and use discrete Fourier inversion. The subset-sum
+multisets of the two augmented coin multisets are translates. Glaudo
+and Kravitz \cite[Theorem 1.5, Definition 1.4]{gk} show that the
+difference of signed coin multiplicities for any such pair is constant
+on every signed doubling orbit. Consequently, if $m([x])$ is the
+indicator that $[x]$ is a class of $A$, then
+\begin{equation}\label{jump}
+ m([x/2])-m([x])-e([x])=k_O\quad([x]\in O)
+\end{equation}
+for some integer $k_O$ on each orbit, with $e$ the signed-class sum of
+the exceptional exponents $e_j$. Its $\ell^1$ norm is at most the fixed
+$E=\sum_j|e_j|$. For large $N$ none of the exceptional $j$ is zero
+modulo $N$. Exactness makes $m$ an indicator because zero, repeated
+coins or opposite coin pairs would cause a collision.
+
+Summing \eqref{jump} around an orbit gives $|O|\,|k_O|\le E$.
+On orbits longer than $E$ the total number of jumps of $m$ is at most
+$E$ across all those orbits together. For any fixed $L$, the number
+of residues on signed orbits of length at most $L$ is bounded independently
+of $N$: their additive orders divide $2^j-1$ or $2^j+1$ for some
+$1\le j\le L$, and a cyclic group contains at most $s$ solutions of
+$sx=0$. Take $L=\max(h,E)$. A full occupied orbit longer than $L$
+already gives an $h$-run. Without such a run the longer orbits
+contain at most $E(h-1)$ occupied classes, since every occupied interval
+has a starting jump. Together with the bounded contribution of shorter
+orbits this contradicts $|A|=n\to\infty$. Starting with any sequence
+of run-free exceptions proves the first assertion of Theorem~\ref{main}.
+
+\section{Counting the run-qualified classes at shift seven}
+We include the fixed-shift specialization of the rank and carry argument of \cite{run}
+to establish the remaining assertions. Take a three-coin run
+$\lambda,2\lambda,4\lambda$ up to signs. Its start is a unit: if
+$g=\gcd(N,\lambda)>1$, the occupancy in each class mod $g$ is a multiple
+of eight. All its hole counts are equal mod eight, and each lies
+between zero and seven, forcing $g\mid7$ contrary to $\gcd(N,7)=1$.
+
+Let $Q=2^{n-3}$, $q=n-3$. Divide by $\lambda$ and flip the signs of
+the run to make its subset sums $0,\ldots,7$. The subset sums of the
+other bits, in increasing cyclic order, start $Q$ disjoint eight-point
+intervals, with first start zero. Write the successive gaps as
+$8+d_j$, $\sum d_j=7$, and the starts as $X_j=8j+s_j$, where $s_j$
+is the preceding cumulative slack. A tail coin $X_r$ moves every
+subset lacking its bit through exactly $r$ gaps: any such directed
+arc has length $8r'+D'$ with $0\le D'\le7$, and the length always equals
+$X_r$ as a representative in $[0,N)$. Thus the ranks of the tail coins
+generate all ranks by subset addition modulo $Q$, without repetition.
+Their 2-adic valuations are precisely $0,\ldots,q-1$, by evaluating
+the subset-sum product at roots of orders $2,4,\ldots,Q$
+\cite[Theorem 1.4]{cgkl}.
+
+If rank $r$ has valuation $i$, the ranks of subsets omitting its bit
+form a set $J$ periodic modulo $2^{i+1}$ and occupying half of every
+period. The higher-valuation bits fill exactly the subgroup of multiples
+of $2^{i+1}$; the lower bits fill every residue mod $2^i$ once, by
+their valuations. A block of $r$ sites therefore contains
+$r/2\pm2^{i-1}$ members of $J$ (the remainder after full periods is
+a half-period). Each arc of $r$ gaps from a rank in $J$ has slack
+$s_r$. Summing over the $Q/2$ arcs, the multiplicity at each gap is
+the count of $J$ in $r$ consecutive sites. Therefore
+$|Qs_r-7r|\le 7\cdot2^i$. The quotient by $2^i$ is odd.
+As $QX_r=Nr+Qs_r-7r$, scaling by $Q$ and changing signs puts the low
+coins in the form $2^i w_i$ with $w_i\in\{1,3,5,7\}$ for $0\le i<q$.
+The upper coins are $Q,2Q,4Q$. For a given signed unit start, these
+normalized words are in bijection with exact signed systems at that
+start: the positive low coins are below $N/2$ and their distinct
+2-adic valuations identify the positions.
+
+The $q$ low bits give one sum in each class mod $Q$. For a low sum $x$,
+decode $x+7$ modulo $Q$ as a new low sum $x'$. A carry $c$ starts at
+7. At a letter $w$, an even carry becomes $c/2$ on either input bit;
+an odd carry becomes either $(c+w)/2$ or $(c-w)/2$. At the end
+$c=(x+7-x')/Q$. The total positive sum of all coins is below $2N$,
+and equal ordinary sums are excluded by the distinct valuations. A
+collision modulo $N$ requires a difference $N$, equivalent to the
+difference of two upper digits in $[0,7]$ being $8+c$. All carries have
+magnitude at most seven, so this occurs exactly if some terminal carry is
+negative. An earlier negative carry can always be propagated to a negative
+terminal value. This proves the nonnegativity test.
+
+Keep the multiset of positive carries at each valid step. Their sum is
+seven. Each parent splits into two children of the same total, with zero
+children discarded. A nonstationary transition strictly increases the
+number of parts, so there are at most six. A stationary step is possible
+only when all parents equal the same odd letter. Since seven is prime,
+the only loops are at $(7)$ with label 7 and at $(1,\ldots,1)$ with label 1.
+The loopless paths from $(7)$ to the all-ones state have label strings
+\[
+ 111,\quad1311,\quad13311,\quad3111,\quad3311,\quad35111,\quad5111.
+\]
+These follow by applying the displayed two-child rule recursively to the
+four possible odd letters and dropping negative, stationary and terminal
+branches. Each of the seven complete paths gives $q+O(1)$ words by
+distributing the remaining steps between its initial and terminal loops.
+All paths stopping before the terminal state contribute $O(1)$ words,
+since only the initial loop can then occur. Thus the number of anchored
+words is $7q+O(1)$.
+
+There are $\varphi(N)/2$ signed unit starts. Every qualifying system
+has $n-O(1)$ admissible starts: in a normalization, all but at most six
+transitional low coins lie in the initial run of 7's or the terminal run
+of 1's. The prescribed three high bits and the congruence $2^n=-7\pmod N$
+join these two runs into one signed doubling path (a missing initial or
+terminal loop can be omitted). The path consists of unit classes and
+contains all but $O(1)$ coins. Its component is a path because the signed
+doubling order of a unit exceeds $n$ for $N=2^n+7$. For large $n$ the
+longest path is unique, and a stabilizing unit fixes its initial signed
+unit, so the stabilizer is exactly $\{\pm1\}$. Double counting the
+anchored systems now gives $(7+O(1/n))\varphi(N)/2$ signed systems.
+Division by their common orbit size $\varphi(N)/2$ gives an integer
+tending to seven. The seven listed perturbations are exact and
+inequivalent for large $n$ by \cite[Proposition A.1]{cgkl}. Each signed
+system has $2^n$ ordinary orientations, giving the claimed count.
+
+\begin{theorem}
+For all sufficiently large $n$ some coin of every exact system modulo
+$2^n+7$ has least absolute magnitude at least $N/3$.
+\end{theorem}
+\begin{proof}
+Center the positive dilating unit $w$. If every magnitude is below
+$N/3$, an element of magnitude in $[N/4,N/3)$ cannot have a successor
+in a doubling run. Thus the initial $n-3$ unchanged binary powers
+double normally through their last member, giving $2^{n-4}w<N/3$ and
+$w\le5$ for large $n$. Write $w=2^v w_0$ with $w_0$ odd, $v\le2$.
+The scaled coin based at $2^{n-1-v}$ is congruent to
+$w_0P/2+O(1)$ as an ordinary integer before reduction. Since
+$P=N-7$ and $w_0$ is odd and bounded, its least absolute magnitude
+is $N/2-O(1)$, a contradiction.
+\end{proof}
+
+\section{Evidence and attribution}
+Exhaustive finite counting covers every choice of centered distinct
+coin magnitudes for $2\le n\le6$. At $n=6$ there are 1,623,160 candidates,
+245 exact signed systems, seven equivalence classes and 15,680 ordinary
+sets. At $n=3$ there is one class outside the proposed models, and at
+$n=5$ there are eight classes, including an additional class represented
+by $\{1,4,9,15,17\}$ modulo 39. Thus the large-order qualification
+matters. The computations have no bearing on an explicit threshold
+beyond the enumerated range. Independent programs also checked 745,332 short-point grid fibers,
+26,235 odd torsion triples and 56 signed-orbit identities for the model families.
+
+\section*{AI-use disclosure}
+The author directed the research. OpenAI Codex (GPT-6) developed the
+arguments and wrote the manuscript and verification programs. Separate
+AI-assisted reviews examined the logarithmic limit, prime reduction,
+signed-orbit argument and finite carry enumeration. The candidate
+models are due to Cambie, Gao, Kim and Liu. External peer review and
+scientific priority remain open.
+
+\begin{thebibliography}{9}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu, The Erd\H{o}s distinct
+subset sums problem in a modular setting, \emph{Acta Arith.} \textbf{217}
+(2025), 295--307. \href{https://doi.org/10.4064/aa231107-13-9}{Journal article};
+\href{https://arxiv.org/abs/2308.03748}{author preprint}.
+\bibitem{boyd} D. W. Boyd, Kronecker's theorem and Lehmer's problem for
+polynomials in several variables, \emph{J. Number Theory} \textbf{13}
+(1981), 116--121. \href{https://doi.org/10.1016/0022-314X(81)90033-0}{Journal article}.
+\bibitem{gk} F. Glaudo and N. Kravitz, Reconstructing a set from its subset
+sums: 2-torsion-free groups, \emph{Discrete Anal.} 2024, paper 14.
+\href{https://doi.org/10.19086/da.125856}{Journal article}.
+\bibitem{run} J. Johnson, Structure, radius and enumeration of exact modular
+subset sums with a dyadic chain, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.24753660}{Archived manuscript}.
+\bibitem{ll} T. Y. Lam and K. H. Leung, On vanishing sums of roots of unity,
+\emph{J. Algebra} \textbf{224} (2000), 91--109.
+\href{https://arxiv.org/abs/math/9511209}{Author preprint}.
+\bibitem{naz} F. L. Nazarov, Local estimates for exponential polynomials and
+their applications to inequalities of the uncertainty principle type,
+\emph{St. Petersburg Math. J.} \textbf{5} (1994), 663--717.
+\href{https://www.mathnet.ru/eng/aa397}{Journal record}.
+\end{thebibliography}
+\end{document}
