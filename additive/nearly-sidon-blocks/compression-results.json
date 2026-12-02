@@ -1,0 +1,12 @@
+{
+  "diameter_at_most": 7,
+  "cardinality": [
+    2,
+    7
+  ],
+  "shifts": [
+    1,
+    11
+  ],
+  "set_and_shift_pairs": 1386
+}

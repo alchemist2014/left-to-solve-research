@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=1in,vmargin=0.88in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\DeclareMathOperator{\supp}{supp}
+\title{How many blocks can the sums of a nearly Sidon set form?}
+\author{Jamar Johnson}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite integer set $A$ of size $n$, suppose its number of distinct pair sums is $(1/2+o(1))n^2$. We prove that the number of maximal blocks of sums of common difference $d$ tends to infinity uniformly in the positive integer $d$. Conversely, for every function $f(n)\to\infty$ there is such a sequence with at most $nf(n)$ blocks already at $d=1$. Its shortest block can simultaneously tend to infinity. This answers the qualitative divergence reading of Problem~5 on page 346 of Erd\H{o}s, S\'ark\"ozy and S\'os and disproves their suggested quadratic bound. For every fixed order of summation we also prove uniform divergence and construct examples with arbitrarily long minimum runs. The optimal lower rate remains undetermined.
+\end{abstract}
+
+Write $S=A+A$ (equal summands allowed) and $b_d(S)=|\{s\in S:s-d\notin S\}|$. Each start is counted once, regardless of its residue class. In the exact Sidon case every unordered pair has a different sum, and Erd\H{o}s, S\'ark\"ozy and S\'os give $b_d(S)\gg n^2$ in Theorem~1 of \cite{ess}. Their Problem~5 asks how much survives when $|S|=(1/2+o(1))n^2$. Their later progression-covering theorem concerns sets with uniformly bounded representation counts \cite{essii}. The present hypothesis allows unbounded representation counts. Pikhurko studies the related extremal question for quasi-Sidon subsets of a prescribed ambient interval \cite{pik}.
+
+\begin{theorem}\label{lower}
+For any sequence of such sets with $n\to\infty$ and $|S|/n^2\to1/2$, one has $\min_{d\ge1}b_d(S)\to\infty$.
+\end{theorem}
+
+\begin{lemma}\label{step}
+The convolution square of a compactly supported probability measure on $\RR$ cannot have a density which is constant on each of finitely many intervals partitioning its support and zero outside them.
+\end{lemma}
+\begin{proof}
+Translate the minimum of the support of the measure $\mu$ to zero, and write $L=\max\supp\mu$. Its square has support endpoints $0,2L$ by positivity. A point mass is immediate, so assume $L>0$. A nonzero step density of the stated kind is a positive constant $c$ just to the right of zero and a positive constant $c'$ just to the left of $2L$ (up to null sets). With $F(s)=\int e^{-sx}\,d\mu(x)$, integration of the steps gives
+\[
+ F(s)^2=\frac{c}{s}\left(1+\sum_{j=1}^J a_j e^{-s t_j}\right),\qquad t_j>0 .
+\]
+The $a_j$ are the noninitial jumps divided by $c$, including the jump to zero at $2L$. Choose $s_0>0$ with $\sum_j |a_j|e^{-s_0t_j}<1$. For $s\ge s_0$, expand the positive square root by the binomial series. The transform $e^{-sT}/\sqrt{s}$ is that of the density $\mathbf1_{x>T}/\sqrt{\pi(x-T)}$. Thus $\mu$ has a density given by a signed sum of translates of this kernel, with thresholds $T=\sum_j k_jt_j$ for nonnegative integers $k_j$. Indeed the series of measures converges absolutely after weighting by $e^{-s_0x}$, by the absolute binomial series with argument $\sum_j |a_j|e^{-s_0t_j}$. Uniqueness of Laplace transforms of finite measures after this weighting identifies it with $\mu$. Equivalently, push the weighted measures to $[0,1]$ by $x\mapsto e^{-x}$ and use polynomial approximation and equality of all integer moments.
+
+Only finitely many terms have thresholds in any bounded interval because $\min_jt_j>0$. Hence the density is bounded on some left neighborhood of $L$: terms with thresholds at or above $L$ vanish there, and all earlier thresholds stay a positive distance away. There are no atoms. For small $h>0$ positivity and support give
+\[
+ c'h=(\mu*\mu)([2L-h,2L])\le\mu([L-h,L])^2=O(h^2),
+\]
+a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lower}]
+Suppose on a subsequence some $d=d_n$ leaves at most $B$ blocks for a fixed $B$. Translate so that $\min A=0$, hence $A\subseteq S$. Passing to a subsequence fixes the number of blocks $b\le B$. Write them as $s_i+d\{0,\ldots,\ell_i-1\}$, $1\le i\le b$. Their lengths satisfy $\ell_i\le |S|\le n^2$. The starts and the common difference may be arbitrarily large.
+
+For every triple $i,j,k$ realized by a sum of marks in blocks $i,j$ landing in block $k$, impose
+\[
+ x_i+x_j-x_k=(s_i+s_j-s_k)/d .
+\]
+The right side is an integer of magnitude at most $2n^2$, by writing it as the output index minus the two input indices. The system is consistent, with solution $x_i=s_i/d$. It also has a solution $|x_i|\le C_B n^2$: choose a maximal nonsingular minor, set all nonpivot variables to zero and solve on that minor. There are only finitely many possible coefficient matrices for $b\le B$, and all other equations follow by consistency. Define $\phi(s_i+dt)=x_i+t$. This map preserves every sum from $A\times A$ to $S$; overlapping images are allowed.
+
+Let $\mu_n$ give mass $1/n$ per mark at $\phi(a)/n^2$. Compare its convolution square with the measure giving mass $2/n^2$ per value $s\in S$ at $\phi(s)/n^2$. Before mapping the sums, their total absolute mass discrepancy is bounded by
+\[
+ \frac{2(\binom{n+1}{2}-|S|)+n}{n^2}=o(1).
+\]
+Indeed an unordered representation contributes twice to ordered pairs except on the diagonal, where it contributes once. Merging image points only decreases the discrepancy.
+
+All compressed measures live in fixed compact intervals depending only on $B$. Along a further subsequence $\mu_n$ converges weakly to a probability $\mu$, and $x_i/n^2,\ell_i/n^2$ converge to $z_i,\lambda_i$. Independence of two copies gives weak convergence of the convolution squares. Riemann sums identify their limit with the density $2\sum_{i=1}^b \mathbf1_{[z_i,z_i+\lambda_i]}$ almost everywhere. Intervals of zero length have zero mass. This is a finite step density of mass one, contrary to Lemma~\ref{step}.
+\end{proof}
+
+\begin{theorem}\label{upper}
+For every positive function $f(n)\to\infty$ there are finite integer sets $A$ of sizes $n\to\infty$ with $|A+A|/n^2\to1/2$ and $b_1(A+A)\le nf(n)$. Simultaneously the length of the shortest maximal run of consecutive integers in $A+A$ tends to infinity.
+\end{theorem}
+\begin{proof}
+For each $q\ge2$ choose distinct positive integers $a_1<\cdots<a_q$ such that $b-a$ divides both $a$ and $b$ whenever $a<b$ belong to the list. Start with $H=\{1\}$. With $L=\operatorname{lcm}(H)$ replace $H$ by $\{L\}\cup(L+H)$. Each old difference divides $L$ and its two previous endpoints. Each new difference $a$ divides $L$. This proves the assertion by induction.
+
+Fix $q$, a target run length $r\ge2$, and an integer $m$. Set $K=m+r+1$ and $p_i=K a_i+1$. The base set is the union of $q$ progressions
+\[
+ P_i=T_i+p_i\{0,\ldots,m-1\},\qquad T_i=W3^i .
+\]
+Choose $W>2(mp_q+r)+1$. The base-three color sums distinguish all unordered index pairs, including diagonals; different pair-sum ranges stay more than one unit apart even after the thickening below. For $a=a_i<b=a_j$ put $v=b/(b-a)$ and $u=a/(b-a)$. Then $vp_i-up_j=1$, so the steps are coprime. Since both exceed $m$, the $m^2$ sums from the two different progressions are all distinct. The $i=i$ layer gives $2m-1$ sums. Thus the base set has exactly
+\[
+ \binom q2 m^2 +q(2m-1)
+\]
+distinct sums. Within a cross layer a sum indexed by $(x,y)$ has a predecessor when $x\ge v$ and $y+u<m$, by replacing the indices with $(x-v,y+u)$. At most $m(u+v)$ sums per layer lack this witness. The number of base block starts is therefore $O_q(m)$.
+
+Put $R=r\max_{i<j}v$ and take $m>2R+1$. Replace each of the first and last $R$ marks of every progression by the whole interval from that mark to that mark plus $r-1$. There are at most $2qR(r-1)$ additional marks. For fixed $q,r$ this adds $O_{q,r}(m)$ sums and at most that many block starts, because an old sum with an old predecessor retains it. The new size is $n=qm+O_{q,r}(1)$.
+
+Every sum with a summand in one of the thickened intervals belongs to a consecutive interval of at least $r$ sums. Every same-color base sum has a representation using its first or last mark, since each index in $[0,2m-2]$ is a sum involving $0$ or $m-1$. For the remaining cross sums both indices are away from the boundary. Repeating $(x,y)\mapsto(x-v,y+u)$ up to $r-1$ times gives $r$ consecutive sums. Thus the shortest run has length at least $r$.
+
+Finally take $r=q\to\infty$. For fixed $q,r$, as $m\to\infty$ the normalized sum count tends to $(q-1)/(2q)$ and the number of starts divided by $n$ is bounded by a constant depending only on $q,r$. Choose $m$ successively so that the first ratio is within $1/q$ of this limit, the sizes increase, and $f(n)$ exceeds the latter constant. This gives both asserted properties along one sequence.
+\end{proof}
+
+\paragraph{Relation to isolated sums.}
+An isolated sum is a run of length one. Theorem~\ref{upper} gives nearly Sidon sets with none. The related catalogue Problem~152 for exact Sidon sets has a previously published solution by Tsoukalas et al.\ \cite{apn}. Their theorem and the present construction have different hypotheses.
+
+\section*{Sums of higher order}
+For a fixed integer $h\ge2$ let $hA$ denote the sums of exactly $h$ marks, with repetitions allowed. At most $M=\binom{n+h-1}{h}$ distinct sums are possible.
+
+\begin{theorem}\label{higher}
+If $|hA|=(1/h!+o(1))n^h$, then $\min_{d\ge1} b_d(hA)\to\infty$.
+For every $f(n)\to\infty$ there are examples satisfying this hypothesis with $b_1(hA)\le n^{h-1}f(n)$ and with shortest unit-step block length tending to infinity.
+\end{theorem}
+
+\begin{proof}
+For the first assertion, use the compression in Theorem~\ref{lower}, now with $S=hA$ and $0\in A$. For each realized choice of $h$ input blocks and one output block impose that the sum of the compressed input starts minus the compressed output start equals the output index minus the sum of the input indices. The right sides have magnitude at most $h n^h$, and the true starts divided by $d$ satisfy all the equations. Taking an invertible minor as before gives starts of size $O_{B,h}(n^h)$ for $B$ blocks. Divide coordinates by $n^h$. The ordered-sum measure has total absolute mass discrepancy from weight $h!/n^h$ at each distinct sum at most
+\[
+ \frac{h!(M-|hA|)+(h!M-n^h)}{n^h}=o(1).
+\]
+The first term counts repeated sum values using weight $h!$ per unordered tuple. The second accounts for tuples with repeated marks, which have fewer distinct orderings. Boundedly many blocks would thus give a compactly supported probability whose $h$-fold convolution has a finite step density of mass one.
+
+In Lemma~\ref{step} replace $F(s)^2$ by $F(s)^h$ and take the positive $h$th root. The Laplace kernel for $s^{-1/h}$ is $\mathbf1_{x>0}x^{1/h-1}/\Gamma(1/h)$. The same absolute binomial expansion gives finitely many translated kernels on each bounded interval. In particular the measure has bounded density just to the left of its right endpoint $L$. The mass of its $h$-fold convolution on $[hL-t,hL]$ is at most $\mu([L-t,L])^h=O(t^h)$, in contradiction with a positive constant final step.
+
+For the construction, fix $q\ge h$ and take the divisible-difference slopes $a_1,\ldots,a_q$ of Theorem~\ref{upper}. Put
+\[
+ K=3+hm(\max_i a_i)^{h-1},\qquad
+ p_i=\sum_{j=0}^{h-1}(Ka_i)^j,\qquad
+ T_i=W(h+1)^i.
+\]
+Use $P_i=T_i+p_i\{0,\ldots,m-1\}$. For a desired minimum run length $r$ take $W>h((m-1)\max_i p_i+r)+1$. The tag of a sum records its color multiplicities in base $h+1$. Distinct tags separate layers by more than one. Within a layer let $x_i$ denote the sum of the indices in color $i$. The low $h$ digits in base $K$ of the offset from the tag are $\sum_i x_i a_i^j$, $0\le j<h$; all are at most $K-3$. The Vandermonde matrix on the used colors has full column rank. Hence each vector of index totals gives a different sum.
+
+For $h$ different colors $I$, put
+\[
+ c_i=\prod_{k\in I\setminus\{i\}}\frac{a_k}{a_k-a_i}\quad(i\in I).
+\]
+These are integers by divisibility. Interpolating a polynomial of degree less than $h$ at zero gives $\sum_{i\in I}c_i=1$ and $\sum_{i\in I} c_i a_i^j=0$ for $1\le j<h$. In particular $\sum_i c_i p_i=1$. The $m^h$ sums in this layer have exactly
+\[
+ m^h-\prod_{i\in I}(m-|c_i|)_+,\qquad (x)_+=\max(x,0),
+\]
+block starts. Indeed two consecutive offsets must have identical positive-order digits and lowest digits differing by one; there is no carry. Invertibility shows the index vectors differ by $c$. The product counts the vectors admitting a predecessor. If only $k<h$ colors occur, with multiplicities $e_i$, the layer has exactly $\prod_i(e_i(m-1)+1)$ sums. All are isolated within this layer: equality of the digits of orders $1,\ldots,k$ forces equality of all $k$ index totals by a scaled Vandermonde matrix. For fixed $q,h$ the repeated-color layers together contribute $O_{q,h}(m^{h-1})$ sums and the distinct-color layers contribute $\binom qh m^h$ sums with $O_{q,h}(m^{h-1})$ starts.
+
+Thicken the first and last $R=r\max_{I,i}|c_i|$ marks of each color as in Theorem~\ref{upper}. For large $m$ this adds $O_{q,h,r}(1)$ marks, hence $O_{q,h,r}(m^{h-1})$ sums. A sum with a repeated color admits a representation using an endpoint of that color by re-expressing two of its indices. Sums involving a thickened interval lie in runs of length at least $r$. In the remaining distinct-color representations the indices permit $r-1$ successive moves by $-c$. This proves the minimum run bound. For fixed $q,h,r$, $|hA|/n^h\to\binom qh/q^h$ as $m\to\infty$. Let $r=q\to\infty$ and choose $m$ successively as in Theorem~\ref{upper}; the last ratio tends to $1/h!$.
+\end{proof}
+
+\paragraph{Prescribing the cardinality.}
+The examples in Theorem~\ref{higher} exist for every sufficiently large prescribed $n$. For fixed $q,h,r$ and $m>2R+1$ the thickened size is exactly $qm+C$, with $C=2qR(r-1)$. For a target $n$ take $m=\lfloor(n-C)/q\rfloor$ and $j=n-C-qm$. Extend the interval at the first mark by $j<q$ more integers. Choose $K$ and $W$ large enough that $p_1>r+q$ and the layers remain separated after the adjustment; both radix arguments still apply. The $j$ marks are distinct and lie in an interval of length at least $r$. This adds at most $O_{q,h,r}(m^{h-1})$ sums. For each fixed $q=r$ choose a threshold beyond which all such $n$ satisfy the required construction bounds, $f(n)$ dominates the starts constant, and the normalized size is within $1/q$ of $\binom qh/q^h$. Take increasing unbounded thresholds and use the largest eligible $q$ for each $n$. This proves the claim.
+
+\paragraph{An open quantitative question.}
+For $h=2$, can the factor $f(n)$ in the upper bound be replaced by an absolute constant along some nearly Sidon sequence? More precisely, do there exist $C>0$ and $A_j$ with $n_j=|A_j|\to\infty$, $|A_j+A_j|/n_j^2\to1/2$, and $b_1(A_j+A_j)\le Cn_j$ for all $j$? We impose no minimum run length in this question. Theorem~\ref{upper} allows its construction to depend on a factor that tends to infinity. It leaves the constant-factor endpoint open.
+
+\paragraph{AI-use disclosure and verification.}
+OpenAI Codex (GPT-6) developed the arguments under the author's direction. A separate AI reviewer audited both proofs and recomputed finite cases. The accompanying code enumerates unordered sums directly. All pair sums were enumerated for 30 base and 48 thickened parameter choices. The compression identities were checked for all 1,386 combinations of a normalized subset of $[0,7]$ of size 2 through 7 and a step from 1 through 11; convergence in Theorem~\ref{lower} follows from the written proof. The higher-order calculations were independently checked on 37 constructions of orders 3 through 5 and 360 small set, step and order combinations for compression. Eight more cases tested the exact cardinality adjustment. The proofs have not been peer reviewed or formalized in Lean. Priority is undetermined.
+
+\begin{thebibliography}{9}
+\bibitem{ess} P. Erd\H{o}s, A. S\'ark\"ozy and V. T. S\'os, On Sum Sets of Sidon Sets, I, \emph{J. Number Theory} 47 (1994), 329--347. \href{https://real.mtak.hu/110604/1/1-s2.0-S0022314X84710407-main.pdf\#page=18}{Problem 5, p. 346}.
+\bibitem{essii} P. Erd\H{o}s, A. S\'ark\"ozy and V. T. S\'os, On Sum Sets of Sidon Sets, II, \emph{Israel J. Math.} 90 (1995), 221--233. \href{https://doi.org/10.1007/BF02783214}{Published paper}.
+\bibitem{pik} O. Pikhurko, Dense edge-magic graphs and thin additive bases, \emph{Discrete Math.} 306 (2006), 2097--2107. \href{https://doi.org/10.1016/j.disc.2006.05.003}{Published paper}.
+\bibitem{apn} G. Tsoukalas et al., Advancing mathematics research with AI-driven formal proof search. \href{https://arxiv.org/abs/2605.22763}{Preprint, Appendix B.4}.
+\end{thebibliography}
+\end{document}
