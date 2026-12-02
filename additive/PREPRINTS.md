@@ -1,0 +1,29 @@
+# Additive combinatorics and coding theory preprints
+
+Each source directory contains the paper and its accompanying evidence. The Zenodo links identify the cited versions. The two corrected December 2 versions on background concerning the integer Erdős problem are included here. These are project preprints. Verification ranges, additional checks and prior contributions are documented in each paper.
+
+| Paper | Source and verification | Archived version |
+| --- | --- | --- |
+| The largest antiprimitive coset leaders in even degree | [Files](antiprimitive-coset-leaders/) | [10.5281/zenodo.24756868](https://doi.org/10.5281/zenodo.24756868) |
+| Classification, count and optimal radius for distinct subset sums modulo a power of two plus four | [Files](shift-four-classification/) | [10.5281/zenodo.24756450](https://doi.org/10.5281/zenodo.24756450) |
+| Classification of distinct subset sums modulo a power of two plus six | [Files](shift-six-classification/) | [10.5281/zenodo.24756183](https://doi.org/10.5281/zenodo.24756183) |
+| Exact modular subset sums outside two binary perturbation models at even shifts | [Files](even-shift-outside-two-models/) | [10.5281/zenodo.24755784](https://doi.org/10.5281/zenodo.24755784) |
+| Radius separation for exact modular subset sums and the exact radius at shift nine | [Files](odd-shift-radius-gap/) | [10.5281/zenodo.24755648](https://doi.org/10.5281/zenodo.24755648) |
+| An exact polynomial count for distinct modular subset sums at fixed odd shifts | [Files](odd-shift-exact-counts/) | [10.5281/zenodo.24755584](https://doi.org/10.5281/zenodo.24755584) |
+| Classification and enumeration of distinct subset sums at fixed odd modular shifts | [Files](odd-shift-classification/) | [10.5281/zenodo.24755355](https://doi.org/10.5281/zenodo.24755355) |
+| How small can the largest coin be when almost all modular subset sums are distinct? | [Files](almost-distinct-modular/) | [10.5281/zenodo.24755348](https://doi.org/10.5281/zenodo.24755348) |
+| Exact largest coins for the binary perturbations at modular shifts five and seven | [Files](shift-five-seven-exact-radii/) | [10.5281/zenodo.24754362](https://doi.org/10.5281/zenodo.24754362) |
+| Exact binary subset sums modulo 2^n+7 | [Files](seven-hole-classification/) | [10.5281/zenodo.24754114](https://doi.org/10.5281/zenodo.24754114) |
+| Exact binary subset sums modulo 2^n+5 | [Files](five-hole-classification/) | [10.5281/zenodo.24753738](https://doi.org/10.5281/zenodo.24753738) |
+| Structure, radius and enumeration of exact modular subset sums with a dyadic chain | [Files](exact-modular-dyadic-chains/) | [10.5281/zenodo.24753660](https://doi.org/10.5281/zenodo.24753660) |
+| A negative answer to the modular subset-sum counting question of Cambie, Gao, Kim and Liu | [Files](modular-subset-counting/) | [10.5281/zenodo.24753024](https://doi.org/10.5281/zenodo.24753024) |
+| The first ambiguity in reconstructing distinct modular subset sums | [Files](subset-sum-reconstruction-threshold/) | [10.5281/zenodo.24752844](https://doi.org/10.5281/zenodo.24752844) |
+| Fourier uniformity and biased residue classes for almost distinct pair sums | [Files](sidon-residue-stability/) | [10.5281/zenodo.24752263](https://doi.org/10.5281/zenodo.24752263) |
+| Isolated elements of sumsets with a small collision energy | [Files](isolated-nearly-sidon/) | [10.5281/zenodo.24752158](https://doi.org/10.5281/zenodo.24752158) |
+| Trimming and recutting near-maximum Sidon rulers | [Files](sidon-trimming-and-recutting/) | [10.5281/zenodo.24752114](https://doi.org/10.5281/zenodo.24752114) |
+| Empty windows and a convex comparison law for gaps in dense Sidon sumsets | [Files](sidon-gap-moments/) | [10.5281/zenodo.24751524](https://doi.org/10.5281/zenodo.24751524) |
+| Sharp decay of a binary carry and smaller coins for almost-distinct modular subset sums | [Files](modular-carry-spectrum/) | [10.5281/zenodo.24751406](https://doi.org/10.5281/zenodo.24751406) |
+| Quadratically many arithmetic blocks in low-deficit sumsets | [Files](sidon-quadratic-obstruction/) | [10.5281/zenodo.24751351](https://doi.org/10.5281/zenodo.24751351) |
+| Hereditary gap bounds for Sidon subsets and reflection symmetry in nearly Sidon sumsets | [Files](sidon-endpoints-and-reflections/) | [10.5281/zenodo.24751139](https://doi.org/10.5281/zenodo.24751139) |
+| How many blocks can the sums of a nearly Sidon set form? | [Files](nearly-sidon-blocks/) | [10.5281/zenodo.24734217](https://doi.org/10.5281/zenodo.24734217) |
+| A logarithmic gap between consecutive positive differences of a finite Sidon set | [Files](positive-difference-gaps/) | [10.5281/zenodo.24733174](https://doi.org/10.5281/zenodo.24733174) |

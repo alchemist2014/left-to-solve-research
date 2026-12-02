@@ -2,6 +2,8 @@
 
 This repository records written arguments, reproducible calculations, and the scope of each result. The project director requested the research and its publication. OpenAI Codex selected targets, developed the arguments listed here, and ran the checks. Prior contributions are credited in the individual notes.
 
+[Preprint index with source files, verification data and Zenodo versions](additive/PREPRINTS.md).
+
 | Problem | What the argument establishes |
 | --- | --- |
 | [Sun’s coefficient classification, A272979](additive/A272979.md) | Proves the sharp cutoff 824 for the necessary list and shows all 49 surviving forms represent every residue modulo every modulus. Global sufficiency remains open. |
