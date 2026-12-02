@@ -1,0 +1,454 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\FS}{\mathrm{FS}}
+\newcommand{\T}{\mathbb T}
+\title{Classification of distinct subset sums modulo a power of two plus six}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\hypersetup{pdftitle={Classification of distinct subset sums modulo a power of two plus six},pdfauthor={Jamar Johnson}}
+\begin{document}\maketitle
+\begin{abstract}
+Write $M=2^{n-1}+3$. At every rank $n\ge7$ the number of
+$n$-element residue sets whose subset sums are all distinct modulo $2M$
+is exactly $2^{n-1}M\varphi(M)$. Besides the sets containing $M$ and
+the sets with a single odd coin, there are exactly two sign-and-unit
+classes. They are obtained from the binary powers by increasing the
+largest coin by one, or the two largest coins by one each. This settles
+the shift-six instance of the even-shift structural question of Cambie,
+Gao, Kim and Liu. The least possible largest centered coin is
+$11\cdot2^{n-1}/16+2$ at odd $n$ and $3\cdot2^{n-1}/4+2$ at even $n$.
+The proof uses the three missing residues in each
+parity, a finite integer-matrix classification, and a logarithmic
+integral that excludes additional classes at large rank.
+\end{abstract}
+
+\section{Statement and the two parity classes}
+Let $m=n-1$, $M=2^m+3$ and $N=2M$. Call $A\subset\Z/N$ exact if all
+$2^n$ subset sums of its $n$ members are distinct. Signs may be changed
+independently and all coins may be multiplied by a common unit. The
+binary powers are $1,2,4,\ldots,2^{n-1}$.
+\begin{theorem}\label{main}
+For every $n\ge7$, an exact $A$ that omits $M$ and
+has at least two odd coins belongs to one of the following two classes: the binary powers with their largest coin increased by one,
+or the binary powers with their two largest coins each increased by
+one. These classes have two and three odd coins, respectively.
+The total number of ordinary unordered residue sets is
+$2^{n-1}M\varphi(M)$.
+\end{theorem}
+The two perturbations occur in the first construction of Cambie, Gao,
+Kim and Liu in Section 7 of their author preprint \cite{cgkl}. They ask
+whether the kernel coin, the single odd coin, or a perturbation accounts
+for every large example at fixed even shift. Their Theorem 1.7 answers
+shift two. We classify all sets for shift six; the existence of the two
+perturbations follows already from their construction. The threshold is sharp: at rank six modulo 70, exhaustive enumeration finds 384
+additional ordinary sets having four odd coins.
+
+Use parity and the coordinate $x_a=a/2\bmod M$ on $\Z/2M$, using
+the inverse of 2 modulo $M$. These form additive CRT coordinates.
+Write $k$ for the number of odd coins. At $n\ge7$ one has $k>0$ since
+$2^n>M$. Each parity has $2^{n-1}$ occupied points, so there are
+triples $E,O$ of unoccupied $\Z/M$ coordinates in the even and odd
+parities. Write $E(X),O(X)$ for their group-ring masks and
+$c=\tfrac12\sum_{a\in A}x_a$ in $\Z/M$.
+
+\section{At least four odd coins}
+Assume $k\ge4$. Exactness gives in $\Z[\Z/M]$
+\begin{equation}\label{difference}
+ E(X)-O(X)=-\prod_{a\ {\rm odd}}(1-X^{x_a})
+                  \prod_{a\ {\rm even}}(1+X^{x_a}).
+\end{equation}
+Indeed the fully occupied even and odd parities have identical masks
+and the displayed product attaches the parity sign to each subset.
+For each prime power $p^j\parallel M$, $p\ge5$. Project to
+$\Z/p^j$ and reduce the group ring coefficients modulo $p^j$.
+The right side vanishes through degree three in the Taylor variable
+$X-1$. So does $X^{p^j}-1$ modulo $p^j$, since 2 and 3 are units.
+The first three falling-factorial and hence ordinary power sums
+of the two triples agree modulo $p^j$. Newton identities give the
+same monic cubic for their projected entries.
+
+Modulo $p$ their entries therefore agree as multisets. Evaluating
+\eqref{difference} at a primitive $p$th root shows that some odd coin
+is divisible by $p$. Two coins divisible by $p$ would make each
+occupied count modulo $p$ divisible by four by independent toggles.
+The class size $2M/p$ is twice an odd number, requiring at least
+$2p>6$ holes. The odd coin divisible by $p$ is unique among all coins.
+At primitive $p$th roots the unsigned hole mask is twice the
+common triple mask; its modulus equals that of the full unsigned
+binomial product. Taking products over these roots gives norm one
+for the triple mask: the unique coin divisible by $p$ contributes
+$2^{p-1}$, and each other coin norm is $|\Phi_p(-1)|=1$. A triple
+with all entries equal modulo $p$ would have norm $3^{p-1}$, and
+one with precisely two equal would have norm
+$\Phi_p(-2)=(2^p+1)/3$. Thus the three entries are distinct modulo
+$p$. Equality of the two monic cubics modulo $p^j$ now identifies the
+triples under the same matching modulo $p^j$: at each root of the first
+cubic the other two factors in the second one are units.
+
+Group the prime powers exactly dividing $M$ by their common matching
+of the three labels in $E$ with those in $O$. The triples agree modulo
+the product of each group, so a primitive character of that product
+in \eqref{difference} gives an odd coin divisible by it. Conversely
+for any divisor of the gcd of an odd coin with $M$ the parity masks
+agree at all its characters, hence agree as projected multisets.
+Distinct residues modulo each prime force the same matching throughout
+that divisor. Consequently each nontrivial group product is exactly
+the gcd with $M$ of one distinct odd coin. All remaining coins are
+units modulo $M$. In particular, if only one matching occurs there
+is a kernel coin $M$.
+
+Let $F$ denote the unsigned mask of the six holes, allowing a
+monomial shift. Its determinant on the $M$th roots (or their CRT grid)
+satisfies
+\begin{equation}\label{norm}
+ \prod_{z^M=1}|F(z)|=6\,2^{\sum_{a\in A}(\gcd(a,M)-1)}.
+\end{equation}
+At nonidentity characters the full-residue sum vanishes and $|F|$
+equals the binomial product. Each coin's product over all characters
+is $2^{\gcd(a,M)}$; at the identity replace $2^n$ by six. On the
+entire grid $|F|\ge(2/M)^n$ since the nearest odd-order $M$th root
+to $-1$ is at distance at least $2/M$.
+
+We need only a lower bound in replacing a discrete log mean by its
+circle integral. For a trigonometric polynomial $f(y)=b+2a\cos(y+u)$
+with $|f|\le6$, each sublevel $|f|<s$ is a union of at most two arcs.
+Its normalized measure differs from the count on a rotated $q$-point
+grid by at most $4/q$ (constants cause no discrepancy). Clip
+$\log|f|$ below $-n\log M$. The grid values are unchanged whenever
+they satisfy the lower bound above, while the circle integral can
+only increase. Integration of the level-count discrepancy gives
+\begin{equation}\label{sampling}
+  \frac1q\sum_{y\ {\rm on\ grid}}\log|f(y)|
+    \ge \int_{\T}\log|f(y)|\,dy-\frac{4(n^2+2)}q,
+\end{equation}
+with normalized circle measure, since $n\log M+\log6\le n^2+2$.
+
+When $k$ is even, complementation preserves parity. The two hole
+triples are $c+\{0,\pm u\}$ and $c+\{0,\pm v\}$. Both $u,v$ are
+units by the distinctness modulo each prime. The two possible
+matching types split $M=gh$, with $u=v$ and $u=-v$ on the corresponding
+factors. If the kernel coin is absent, both factors exceed one.
+The centered mask on the independent root grids $x\in\mu_g$,
+$y\in\mu_h$ is
+\[
+  F(x,y)=2+(x+x^{-1})(y+y^{-1}).
+\]
+Take $g\le h$ and write $q=h$. By \eqref{norm} the mean log is
+$(1/g+1/q)\log2+(\log6-2\log2)/M<\log2/g+3/q$.
+For $a=x+x^{-1}$ the circle integral of $\log|2+a(y+y^{-1})|$ is
+$\log|a|$ if $|a|\ge1$ and $\log(1+\sqrt{1-a^2})$ if $|a|\le1$,
+by Jensen's formula. It is nonnegative, with the term at $x=1$
+contributing $\log2/g$. At least $g/8$ of the phases $j/g$ lie in
+$[3/8,5/8]$: use interval length for $g\ge8$ and check $g=5,7$.
+They all have $|a|\ge\sqrt2$. Hence the circle-integrated mean exceeds
+$\log2/g+1/100$. By \eqref{sampling} this contradicts the determinant
+whenever $4(n^2+3)/q<1/100$.
+
+When $k$ is odd the reflected triple is $O=2c-E$. The first-moment
+congruence gives $\sum E=3c\bmod M$, so after centering at $c$ the
+triple is symmetric at each prime power, with three distinct residues
+of the form $0,\pm\mathrm{unit}$. The matching there fixes the index
+of the zero among the three entries and interchanges the other two.
+Group the prime powers into $r,s,q$ according to that index. Their
+product is $M$; a missing group has size one. In a nonkernel system
+at least two groups are nontrivial. The three centered $E$ terms on
+the CRT grid have form $x/y,y/z,z/x$ with independent unit coordinates
+$x\in\mu_r,y\in\mu_s,z\in\mu_q$: in each factor the affected two
+entries are an opposite pair. Reflection adds the reciprocal terms,
+giving
+\[
+                F(x,y,z)=|x+y+z|^2-3 .
+\]
+Take $q$ largest and put $D=rs$. Absent a kernel $D\ge5$.
+Equation \eqref{norm} gives mean log
+\[
+ \frac{\log2}{D}+\frac{(r+s-3)\log2+\log6}{M}
+ <\frac{\log2}{D}+\frac3q .
+\]
+For fixed $x,y$, writing $a=|x+y|$, the mask in the $z$ coordinate is
+a rotation of $a(z+z^{-1})+b$, $b=a^2-2$. Its circle log mean
+$m(a)$ equals $\log2$ at $a=0$; otherwise it is $\log a$ if
+$|b|\le2a$ and $\log((|b|+\sqrt{b^2-4a^2})/2)$ if $|b|>2a$.
+In particular $m(a)\ge\log a$. Here $x/y$ traverses $\mu_D$ and
+the mean of $\log|1+x/y|$ is $\log2/D$. For at least $D/10$ of the
+phases $j/D$ one has $|j/D-1/2|\le1/10$. This follows from interval
+length at $D\ge10$ and the cases $D=5,7$. At these phases
+$a\le2\sin(\pi/10)\le\pi/5<2/3$, and
+$|b|/(2a)>7/6$. Consequently $m(a)-\log a>\log(7/6)>1/10$.
+The integrated mean exceeds $\log2/D+1/100$. The same discrepancy
+test contradicts the determinant when $4(n^2+3)/q<1/100$.
+
+In both cases $q\ge M^{1/3}>2^{(n-1)/3}$. At $n=64$ one has
+$4(n^2+3)/2^{(n-1)/3}<1/100$, and this expression decreases afterwards.
+Thus no kernel-free system of rank $n\ge64$ has at least four odd coins.
+
+For the ranks $7\le n\le63$, the same argument excludes a CRT
+group of size greater than $400(n^2+3)$. The remaining bounded
+instances admit small exact certificates. Factor $M$ into prime powers
+and enumerate their partitions into at most two groups for even $k$
+or three for odd $k$, requiring at least two groups. For primes $a,b$
+in different groups restrict the mask to $\mu_a\times\mu_b$, setting
+the third argument to one in the odd case. All binomial factors except
+the two associated nonunit coins have gcd one with $ab$; the remaining
+two have gcds $a,b$. Thus the signed product of the mask values must
+equal $6\,2^{a+b-2}$ by the projected determinant formula.
+Conjugate grid points pair, and the identity has positive value six,
+so the product is nonnegative over the complex numbers.
+
+Choose a prime $l\ne b$ with $a\mid l-1$, and an element of exact
+order $a$ in its field. For each $a$th root $x$ the second-coordinate
+polynomial is $A y+B+C/y$. In the even case $A=C=x+x^{-1}, B=2$;
+in the odd case $A=1+x^{-1},B=x+x^{-1},C=1+x$. Its product over
+$\mu_b$ is
+\[
+      A^b+C^b-T_b,\qquad
+ T_0=2,\quad T_1=-B,\quad T_j=-B T_{j-1}-AC T_{j-2}.
+\]
+Indeed for $A\ne0$ let $s,t$ be the two roots of
+$z^2+Bz+AC$. The product is
+$A^b+C^b-(s^b+t^b)$ by $\prod_{y^b=1}y=1$ and oddness of $b$;
+the formula extends to $A=0$ by polynomial identity.
+Multiplication over $x$ in this finite field tests the necessary
+integer equality. One unequal residue eliminates the partition.
+The supplied certificate covers all 57 ranks: 33 have an individual
+prime power above the bound, and across the remaining ranks all 73
+feasible partitions have a recorded prime pair, field, and unequal
+residues. An independent verifier factors the moduli, regenerates
+all partitions, and recomputes the products by $2\times2$ matrix
+powers, checking 12,033 slice traces. Together with the large-rank
+bound this proves the exclusion for every $n\ge7$.
+
+\section{Two odd coins}
+Let $a,b$ be the two odd coins and $B$ the set of the $n-2$ even
+coins divided by two modulo $M$. Exactness is equivalent to both
+$u=(a+b)/2$ and $v=(a-b)/2$ being admissible additional coins for
+$B$ modulo $M$: the even lane uses the shifts 0 and $u$, while the
+odd lane uses two shifts differing by $v$. Conversely the unique
+odd lifts of $u+v$ and $u-v$ recover $a,b$. A kernel-free system has
+distinct sign classes $[u],[v]$, where $[a]=\{a,-a\}$.
+
+By the shift-three classification \cite[Theorem 1.5]{cgkl}, each
+extension gives a length-$m$ arc of consecutive signed doubles of
+units modulo $M$. The signed period of doubling on unit classes
+exceeds $m+1$ for $m\ge6$: $2^m=-3$, $2^{m+1}=-6\bmod M$, and
+no earlier signed return is possible. Two distinct such arcs having
+$m-1$ common elements must differ by one start position: on a cycle
+of size $s\ge m+2$ a shift $i$ loses
+$\min(i,s-i,m,s-m)$ elements. Thus after unit normalization
+$B$ consists of the signed classes of $2,4,\ldots,2^{m-1}$ and its
+two missing endpoints are $1,-3=2^m\bmod M$. Up to signs the odd
+classes modulo $2M$ have representatives $M-2,M-4$. The even ones
+are $4,8,\ldots,2^m$. Signs of the endpoints and their interchange
+only change signs or the order of the two recovered physical odd coins.
+Multiplication by $(M-2)^{-1}$, which reduces to $-1/2\bmod M$,
+brings this set up to signs to the binary powers with their last coin
+increased by one. The single even path fixes the starting unit after
+division by two, so the signed stabilizer consists only of $\pm1$.
+There are $2^{n-1}\varphi(M)$ ordinary sets in the class since
+$\varphi(2M)=\varphi(M)$ and every sign choice is distinct.
+
+\section{Three odd coins}
+Let $Y$ be the set of four offsets of even parity obtained from the
+three odd coins, namely 0 and their three pairwise sums in the
+$x_a$ coordinates. These are distinct by exactness. Let $B$ be the
+even coins divided by two. On the even lane $\FS(B)+Y$ represents
+the complement of $E$ exactly once. On the odd lane the offsets are
+$s-Y$, where $s$ is the sum of the three odd $x_a$, and the holes are
+$2c-E$. For a nontrivial character the two Fourier products are the
+negatives of the hole masks. Cross-multiplying to eliminate the
+common $\FS(B)$ factor, then using the equality of masses at the
+identity, shows that the multiset $E-Y$ is centrally symmetric up
+to translation. Subtract their respective means from $E$ and $Y$
+to give a triple $X$ and a quadruple $Z$. The multiset $X-Z$ has
+mean zero and is symmetric about zero, since 12 and 2 are units mod
+$M$. The pair sums of $Z$ are the six entries $\pm x_a$ of the
+three odd coins, as follows by subtracting the mean $s/2$ of $Y$.
+An opposite pair in $Z$ would therefore force a kernel coin.
+
+\begin{lemma}\label{match}
+For $M=2^m+3>7$, the two centered lists in any kernel-free exact
+system with three odd coins satisfy, up to independent permutations,
+\[
+ X=\lambda(-6,2,4),\qquad Z=\lambda(-7,-1,3,5)
+\]
+with a unit $\lambda$ modulo $M$.
+\end{lemma}
+\begin{proof}
+The symmetry of the twelve differences gives a perfect matching
+into opposite pairs; zeros have even multiplicity and can be paired.
+Write $X=(u,v,-u-v)$ and $Z=(a,b,c',-a-b-c')$. Each matching gives
+a $6\times5$ integer matrix on these variables, with each row the
+sum of the two linear forms $X_i-Z_j$ for its edge. The finite
+certificate below is stated in full as an algorithm. It uses only
+elimination on integer matrices.
+\begin{enumerate}
+\item Match the first unpaired position to every other free one
+until all twelve are paired. This gives $11\cdot9\cdot7\cdot5\cdot3
+=10,395$ labeled matchings, or 122 orbits under $S_3\times S_4$.
+\item Compute the Smith invariants of each resulting matrix. At
+rank five the prime-to-six part of the largest invariant is in
+$\{1,5,7\}$. Thus every modular solution has each coordinate of
+order dividing a common $h$ in this list. At deficient rank all
+nonzero invariants have prime factors only 2 and 3, and the modular
+kernel is generated by reductions of its integral kernel.
+\item For each deficient matrix test whether its rational
+kernel forces two $X$ entries equal, two $Z$ entries equal, or
+a pair of $Z$ entries opposite. All but two matching orbits impose
+such a relation. Both remaining orbits have kernel rank one and
+give the displayed primitive vector up to permutations and common
+sign. Without dividing by label symmetries, the same test leaves
+288 matchings and the same single shape.
+\end{enumerate}
+All steps and output are provided in two independent implementations,
+one processing every labeled matrix. A full-rank matching would force
+both centered lists to vanish modulo a prime divisor of
+$M/\gcd(M,h)>1$. Similarly if $\lambda$ were a nonunit, both
+would vanish on a prime quotient. This is impossible: at its
+nontrivial characters the even lane product gives a triple of modulus
+3 equal in modulus to a four-point mask of modulus 4 times the even
+binomials. Multiplication over characters of prime order $l$ would
+give $3^{l-1}=4^{l-1}2^j$ for $j\ge0$. The deficient degenerate
+cases contradict distinctness or the absence of a kernel coin.
+\end{proof}
+
+Centering the pair $\{0,1,5\},\{0,1,3,6\}$ and multiplying by $-2$
+gives the shape in Lemma~\ref{match}. To realize it, choose model
+$B=\{4,8,\ldots,2^{m-1}\}$ and choose the odd lifts modulo $2M$
+of $-2,4,8\bmod M$. Their four offsets are $Y=\{0,1,3,6\}$. Since
+\[
+ \frac{1+z+z^5}{1+z+z^3+z^6}=\frac{1-z^3}{1-z^4}
+\]
+(as seen by the common factor $1-z^2+z^3$), telescoping the binary
+product at nontrivial $M$th roots gives
+$\prod_{b\in B}(1+z^b)=-z^{-3}(1-z^3)/(1-z^4)$.
+Thus its even holes are a translate of $\{0,1,5\}$.
+Equivalently the model's exactness follows from its first-kind
+representative below, which is superincreasing with total less than $2M$.
+
+After aligning the centered shape of another set by a unit, its
+even holes and the four offsets each agree with the model up to
+translation. No sum of four odd-order roots vanishes. In fact,
+normalizing a putative zero as $1+x+y+z=0$ gives
+$(1+x)(1+y)(x+y)=0$ by expanding $|1+x+y|^2=1$, forcing an
+opposite pair. The offset mask therefore cancels at every nontrivial
+character. The two even lists have subset-sum multisets equal up to
+translation by Fourier inversion, with the equality at the identity
+coming from their equal sizes. The necessary condition of Glaudo
+and Kravitz \cite[Definition 1.4 and Theorem 1.5]{gk} says their
+signed multiplicity difference is constant along every doubling
+orbit. On the unit orbit containing all $m-2$ model marks the
+period exceeds $m$, so neither list can occupy the full orbit.
+The constant must therefore be zero, recovering all even marks.
+The pair sums of the four centered offsets recover the signed odd
+coins, using the unique odd lift from each $\Z/M$ sign class.
+
+Finally $(M+4)^{-1}=(M+1)/4\bmod 2M$ at $m\ge3$.
+It sends the even model coins, up to signs, to $2,4,\ldots,2^{m-2}$
+and the odd coins to the classes of $1,2^{m-1}+1,2^m+1$.
+This is the second perturbation in Theorem~\ref{main}. As before the
+even path gives trivial signed stabilizer, hence $2^{n-1}\varphi(M)$
+ordinary sets.
+
+\section{Ordinary count}
+The number of exact $m$-coin parents modulo $M$ is
+$D=2^{m-1}\varphi(M)$: the single signed binary unit path has
+trivial signed stabilizer for $m\ge6$. For systems with $M$,
+delete it and reduce modulo $M$ to obtain such a parent; each parent
+has $2^m$ independent lifts. Systems with one odd coin are obtained
+by doubling a parent and adjoining any of the $M$ odd residues.
+Their overlap uses $M$ as the sole odd coin and has size $D$. The
+two kernel-free perturbation classes are disjoint and contribute
+$4D$ in total. Thus the count is
+$(2^m+M-1+4)D=2MD=2^{n-1}M\varphi(M)$.
+
+\section{The smallest possible largest centered coin}
+Write $P=2^m$, $M=P+3$, and $R(A)=\max_{a\in A}\min_{j\in\Z}|a-2Mj|$.
+\begin{theorem}
+At every $n\ge7$, the minimum of $R(A)$ is $11P/16+2$ when $m=n-1$
+is even and $3P/4+2$ when $m$ is odd.
+\end{theorem}
+\begin{proof}
+A kernel system has radius $M$. At a unit multiplier $u$ modulo $M$
+(uniquely lifted to an odd unit modulo $2M$), put
+$y_j=\min_{r\in\Z}|2^j u-rM|$. For the single-odd branch the least
+radius divided by two is $\max_{0\le j<m}y_j$, since its odd coin may
+be 1. For the two-odd branch use the representative with odd classes
+$[M-2],[M-4]$ and evens $4,8,\ldots,2^m$. For the three-odd branch use
+$[M-2],[M-4],[M-8]$ and evens $8,16,\ldots,2^m$. Thus for these
+two branches, respectively $s=1,2$, the half radius is
+\[
+        \max\left(\max_{s\le j<m}y_j,
+                    \max_{0\le j\le s}(M/2-y_j)\right).
+\]
+
+Put $T=3P/8+1<3M/8$ and consider only candidates of half radius at
+most $T$. Negate $u$ if needed so $a=y_2\equiv4u\pmod M$.
+Write $u=(a+jM)/4$ with $0\le j<4$. If $a<M/8$, then $j=0$ and
+$4\mid a$. Indeed the three-odd branch fails $M/2-a\le T$.
+For odd $j$ one has $y_1=(M-a)/2>T$, excluding both other branches.
+For $j=2$, $y_0=M/2-a/4>T$ excludes the one-odd branch, and
+$y_1=a/2<M/2-T$ excludes the two-odd branch.
+
+The tail $y_2,\ldots,y_{m-1}$ is common to all branches. If no
+quarter crossing occurs before the last member, the tail doubles
+in norm to its end, giving $a\le8T/P<4$ and $4\mid a$, impossible.
+Let $r\le m-4$ be the first crossing, indexed from $a$. The subsequent
+norms remain above the quarter because $M-2T>M/4$. Write
+\[
+ z=3a-2^{m-r},\quad B=2^r z-3,\qquad
+       3y_{2+r+i}-M=(-2)^iB .
+\]
+Here $B\ne0$ since $3\nmid M$. One of the last two displacements
+is positive and at least $2^{m-4-r}|B|$. Since $3T-M=P/8$,
+one has $|z-3/2^r|\le2$. At $r\ge2$ we have $a\le T/4<M/8$,
+so $4\mid a$ and $4\mid z$. The bound forces $z=0$, inconsistent
+with $3a=2^{m-r}$.
+
+At $r=0$, the integrality congruence $2^m+z\equiv0\pmod3$
+leaves $z=2,5$ for even $m$ and $z=1,4$ for odd $m$.
+In all four cases the largest positive displacement is $P/8$
+by the recurrence. At $r=1$ the sole candidate is $z=1$ at even
+$m$, $z=2$ at odd $m$, and the largest positive displacement is
+$P/32$ in either case. The latter odd case gives $a=(P+4)/6$,
+$j=2$, and $u=(13P+40)/24$. But $y_0=(11P+32)/24>T$ and
+$y_1=(P+4)/12<M/2-T$, excluding all three branches.
+The respective lower bounds on the half radius are thus
+$11P/32+1$ for even $m$ and $3P/8+1$ for odd $m$.
+
+For even $m$ take the three-odd branch at $u=(5P+16)/24$. This is
+a unit since $24u-5M=1$. Here $a=(P+2)/6$ and $r=1,B=-1$.
+Among $y_0,y_1,y_2$ the smallest is $a$; one has
+$a\ge M/2-(11P/32+1)$ at $P\ge64$. For odd $m$ take the
+one-odd branch at $u=(P+4)/12$, a unit since $12u-M=1$.
+It has $a=(P+4)/3$, $r=0,B=1$, with the earlier two norms below $T$.
+In these winning rows the predicted post-entry norms are actual:
+they stay in $[M/4,M/2)$ since the displacement magnitudes are at
+most $P/8$. The displayed maxima follow.
+\end{proof}
+
+\section*{Verification and AI-use disclosure}
+The matrix calculation uses finite integer linear algebra and is
+part of the proof. Two independent checkers and their outputs are
+included. A third script directly counts all ordinary exact sets
+by sign folding for $n=2,\ldots,7$; the counts at ranks four through
+seven are $880$, $5,472$, $27,264$ and $283,008$.
+The author directed the research. OpenAI Codex (GPT-6) produced the arguments
+and programs, drafted the manuscript and carried out separate
+AI-assisted reviews. No external peer review or claim of priority
+is made.
+\begin{thebibliography}{9}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu, The Erd\H{o}s distinct
+subset sums problem in a modular setting, \emph{Acta Arith.} \textbf{217}
+(2025), 295--307. \href{https://doi.org/10.4064/aa231107-13-9}{Journal article},
+\href{https://arxiv.org/abs/2308.03748}{author preprint}.
+\bibitem{gk} F. Glaudo and N. Kravitz, Reconstructing a set from its
+subset sums: 2-torsion-free groups, \emph{Discrete Anal.} 2024,
+paper 14. \href{https://doi.org/10.19086/da.125856}{Journal article}.
+\end{thebibliography}
+\end{document}

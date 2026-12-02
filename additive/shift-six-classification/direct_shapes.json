@@ -1,0 +1,105 @@
+{
+  "direct_masks": [
+    {
+      "modulus": 11,
+      "tested_after_moment_filter": 20,
+      "primitive_symmetric_pairs": 10
+    },
+    {
+      "modulus": 13,
+      "tested_after_moment_filter": 60,
+      "primitive_symmetric_pairs": 12
+    },
+    {
+      "modulus": 17,
+      "tested_after_moment_filter": 224,
+      "primitive_symmetric_pairs": 16
+    },
+    {
+      "modulus": 19,
+      "tested_after_moment_filter": 396,
+      "primitive_symmetric_pairs": 18
+    },
+    {
+      "modulus": 25,
+      "tested_after_moment_filter": 2520,
+      "primitive_symmetric_pairs": 20
+    },
+    {
+      "modulus": 35,
+      "tested_after_moment_filter": 14982,
+      "primitive_symmetric_pairs": 24
+    },
+    {
+      "modulus": 49,
+      "tested_after_moment_filter": 43988,
+      "primitive_symmetric_pairs": 42
+    },
+    {
+      "modulus": 55,
+      "tested_after_moment_filter": 95330,
+      "primitive_symmetric_pairs": 40
+    },
+    {
+      "modulus": 65,
+      "tested_after_moment_filter": 187896,
+      "primitive_symmetric_pairs": 48
+    },
+    {
+      "modulus": 67,
+      "tested_after_moment_filter": 112794,
+      "primitive_symmetric_pairs": 66
+    }
+  ],
+  "model_checks": [
+    {
+      "n": 4,
+      "signed_unit_orbits_tested": [
+        5,
+        5
+      ]
+    },
+    {
+      "n": 5,
+      "signed_unit_orbits_tested": [
+        9,
+        9
+      ]
+    },
+    {
+      "n": 6,
+      "signed_unit_orbits_tested": [
+        12,
+        12
+      ]
+    },
+    {
+      "n": 7,
+      "signed_unit_orbits_tested": [
+        33,
+        33
+      ]
+    },
+    {
+      "n": 8,
+      "signed_unit_orbits_tested": [
+        65,
+        65
+      ]
+    },
+    {
+      "n": 9,
+      "signed_unit_orbits_tested": [
+        108,
+        108
+      ]
+    },
+    {
+      "n": 10,
+      "signed_unit_orbits_tested": [
+        204,
+        204
+      ]
+    }
+  ]
+}

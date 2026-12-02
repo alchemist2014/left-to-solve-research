@@ -1,0 +1,29 @@
+{
+  "matchings": 10395,
+  "orbits": 122,
+  "full": [
+    1,
+    5,
+    7
+  ],
+  "deficient": [
+    1
+  ],
+  "surviving_rank_four_orbits": 2,
+  "labeled_survivors": 288,
+  "shape": [
+    [
+      [
+        -6,
+        2,
+        4
+      ],
+      [
+        -7,
+        -1,
+        3,
+        5
+      ]
+    ]
+  ]
+}

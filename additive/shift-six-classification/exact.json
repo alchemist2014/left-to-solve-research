@@ -1,0 +1,75 @@
+[
+  {
+    "rank": 2,
+    "modulus": 10,
+    "ordinary_counts": {
+      "odd_1": 16,
+      "odd_2": 4,
+      "kernel": 8,
+      "odd_0": 4
+    },
+    "total": 32,
+    "eventual": 40
+  },
+  {
+    "rank": 3,
+    "modulus": 14,
+    "ordinary_counts": {
+      "odd_1": 72,
+      "odd_2": 24,
+      "kernel": 48,
+      "odd_3": 8
+    },
+    "total": 152,
+    "eventual": 168
+  },
+  {
+    "rank": 4,
+    "modulus": 22,
+    "ordinary_counts": {
+      "odd_1": 400,
+      "odd_2": 80,
+      "kernel": 320,
+      "odd_3": 80
+    },
+    "total": 880,
+    "eventual": 880
+  },
+  {
+    "rank": 5,
+    "modulus": 38,
+    "ordinary_counts": {
+      "odd_1": 2592,
+      "odd_2": 288,
+      "kernel": 2304,
+      "odd_3": 288
+    },
+    "total": 5472,
+    "eventual": 5472
+  },
+  {
+    "rank": 6,
+    "modulus": 70,
+    "ordinary_counts": {
+      "odd_1": 13056,
+      "odd_2": 768,
+      "kernel": 12288,
+      "odd_3": 768,
+      "odd_4": 384
+    },
+    "total": 27264,
+    "eventual": 26880
+  },
+  {
+    "rank": 7,
+    "modulus": 134,
+    "ordinary_counts": {
+      "odd_1": 139392,
+      "odd_2": 4224,
+      "kernel": 135168,
+      "odd_3": 4224
+    },
+    "total": 283008,
+    "eventual": 283008
+  }
+]
