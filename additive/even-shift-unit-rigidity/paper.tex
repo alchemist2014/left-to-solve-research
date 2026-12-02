@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\title{Short doubling runs in distinct modular subset sums at even shifts}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A$ have $n$ elements and distinct subset sums modulo $N=2^n+2^s$, $s\ge1$. If $N/2$ is absent, any run of $s+1$ successive signed doubles of a unit extends in the same direction through length $n-s$. A run of length $s$ suffices if $A$ contains at least two odd residues. At shifts eight and ten, runs of length three and four, respectively, force either the half-period, a single odd residue, or the first explicit perturbation construction of Cambie, Gao, Kim and Liu. The run hypotheses concern the original cyclic group. Whether every system in the remaining branch has such a run is open here.
+\end{abstract}
+
+\section{The assertions}
+Call $A\subset\Z/N$ exact if its $2^n$ subset sums are distinct, where $n=|A|$. Individual sign changes translate the subset-sum multiset and common unit dilations preserve exactness. A length-$h$ run has the sign classes $[2^i u]=\{2^i u,-2^i u\}$, $0\le i<h$, for a unit $u$ modulo $N$. Normalizing this run makes its coins $1,2,\ldots,2^{h-1}$. Distinctness of the subset sums excludes zero and opposite pairs.
+
+\begin{theorem}\label{pure}
+Let $N=2^n+t$ with $t=2^s$ and $s\ge1$. Suppose $N/2\notin A$. Every length-$(s+1)$ run extends with the same $u$ through length $n-s$. A length-$s$ run suffices if at least two original coins are odd.
+\end{theorem}
+When $n-s\le h$, this asserts only the prefix already present. The hypothesis about odd coins at $h=s$ has content. At $n=8$, $t=8$, take $1,2,4$ and eight times the five entries $5,10,20,40,80$ modulo $264$. The upper quotient is the unit multiple $5$ of the binary system modulo $33$, so the full list is exact by reducing first modulo $8$ and then modulo $33$. It omits $132$, and the class of $8$ is absent since none of the five quotient classes is $[1]$.
+
+Cambie, Gao, Kim and Liu asked about exact systems at even shifts outside the branches with $N/2$ or a unique odd coin \cite[Section 7]{cgkl}. Their first explicit construction consists of $2^i+p_i$ for $0\le i<n$, where $p_i\ge0$, $p_{n-1}<t/2$, and $p_{i+1}\ge\sum_{j\le i}p_j$.
+\begin{theorem}\label{class}
+For $t=8$ assume a length-three unit run. For $t=10$ assume a length-four unit run. In either case an exact $A$ contains $N/2$, has one odd coin, or is equivalent to the first explicit construction under independent signs and a common unit dilation.
+\end{theorem}
+The preceding work \cite{earlier} treated a run of length $n-3$ and constructed counterexamples to both explicit models for every even shift at least twelve at sufficiently large ranks. The question about an informal wider notion of perturbation, and the possible absence of a short run, require separate treatment.
+
+\section{Ranks of the starts}
+Let $M=2^h$, $V=2^{n-h}$. The upper coins have $V$ subset sums, each starting an interval of $M$ occupied residues contributed by the normalized run. These intervals are cyclically disjoint. In order from zero their starts are $a_j=jM+R_j$ with $0=R_0\le\cdots\le R_{V-1}\le t$. Extend by $R_{j+V}=R_j+t$.
+
+\begin{lemma}\label{rank}
+If $M>t$, or if $M=t$ is even and $A$ has at least two odd coins, the rank of each upper subset sum is the sum of its coin ranks modulo $V$.
+\end{lemma}
+\begin{proof}
+Adding a coin of rank $b$ to a subset not containing it takes $a_j$ to $a_{j'}$. Before reduction the sum either does not wrap, in which case $j'\ge\max(j,b)$, or wraps once, in which case $j'\le\min(j,b)$. Writing $w=0,1$ accordingly, $R_j+R_b-R_{j'}-tw$ lies in $[-t,t]$ by monotonicity and is divisible by $M$. For $M>t$ it vanishes, giving rank additivity by induction.
+
+At $M=t$ at least two cyclic gaps between consecutive start intervals must have positive slack. Otherwise the gaps between starts have sizes $M$ and $2M$, so all starts are multiples of the even $M$, leaving the low coin 1 as the only odd coin. Among the blocks of consecutive starts bounded by positive slack choose one of minimum length. It has at most $V/2$ starts. Negating the upper coins in the subset at its first start translates it to zero. Now $R_{V-1}<t$ and every zero-offset index is below $V/2$. With no wrap the preceding multiple lies strictly between $-t$ and $t$. With a wrap the only possible nonzero multiple is $-t$, forcing $R_j=R_b=R_{j'}=0$. Both physical operands would then be below $VM/2$, precluding a wrap. Rank additivity holds in this orientation. On negating any further subset $B$ of coins, the start set translates by minus its sum and the cyclic ranks are shifted by minus its rank. A new subset $S$ corresponds to the old $S\mathbin{\triangle}B$; subtracting the rank of $B$ precisely negates the coefficients on $S\cap B$. Thus additivity holds in every orientation.
+\end{proof}
+
+Center the upper coins to positive residues at most $N/2$. Their ranks represent every residue of $\Z/V$ exactly once by subset sums. Testing the product $\prod_b(1+z^b)$ at a primitive $2^j$-th root, $1\le j\le\log_2 V$, shows that some coin rank has 2-adic valuation $j-1$. There are exactly that many coin ranks in total, one for each valuation.
+
+\section{Interlacing}
+Use the $\ell$ coins of highest rank valuations. Their subset ranks are the subgroup of size $k=2^\ell$. Their starts read $iW+R_i$ with $W=2^{n-\ell}$, using the inherited regularly spaced subsequence of the previous offsets and $R_{i+k}=R_i+t$. On appending the next coin its centered coordinate is $(2q+1)W/2+x$, where $1\le2q+1\le k$ and $0\le x\le t$. Indeed $W/2\ge M\ge t$ and centering excludes larger rank coefficients. The old offsets occupy the even positions of the new row. At an odd position add the new coin to the old index $i-q$, obtaining
+\[
+ R_i\le R_{i-q}+x\le R_{i+1},\qquad
+ R'_{2i}=R_i,\quad R'_{2i+1}=R_{i-q}+x.
+\]
+Conversely these inequalities for all $i$ give disjoint start intervals of the new width, including at the circular boundary.
+
+For each integer $m$ set $J_m=\max\{i:R_i<m\}$. Thus $J_{m+t}=J_m+k$. Taking generalized inverses of the two inequalities gives
+\[
+ q\le J_m-J_{m-x}\le q+1 .
+\]
+The sum of these differences over any $t$ consecutive indices is $kx$ by periodicity. If $t\mid kx$, they all equal $a=kx/t$; inversion yields $R_{i+a}=R_i+x$. Thus $a$ preserves the cyclic gap sequence $R_{i+1}-R_i$.
+
+Suppose $k\ge2$ and no coin is $N/2$. Any nonzero period modulo the power of two $k$ generates a subgroup containing its half-turn. Such a period would give $R_{i+k/2}=R_i+t/2$ for every $i$, since two half-periods use all $t$ slack. Consequently the physical upper start set would be invariant under translation by $N/2$. Its character sum at a primitive $N$-th root $\zeta$ would be zero. This sum equals the product $\prod(1+\zeta^a)$ over the actual $\ell$ coins, and a zero factor would require $a=N/2$. Thus no nonzero period exists. Since $a\in\{q,q+1\}$ and $0\le a\le k/2<k$, divisibility $t\mid kx$ forces $a=x=q=0$. The next coin is exactly $W/2$. A literal step of this form duplicates each $R_i$, giving $J'_m=2J_m+1$. For any following step all $J'_m-J'_{m-x}$ are even and belong to two consecutive integers, hence are constant. The same argument forces the next step literal, and induction applies thereafter.
+
+For $t=2^s$, every stage with $k\ge2^s$ satisfies $t\mid kx$. The remaining coins are therefore the powers from $2^{n-s-1}$ down to $2^h$, proving Theorem~\ref{pure}.
+
+\section{Shifts eight and ten}
+At eight, Theorem~\ref{pure} leaves at most three upper coins. The following finite calculation from \cite{earlier} also handles the three-coin end at ten, once Lemma~\ref{rank} supplies the ordered offset row at the present ranks. Write the three high coins as $bM+x,2M+y,4M+z$, with $b=1,3$ and $z<t/2$. At $b=1$, sorting requires $y\ge x$ and $z\ge x+y$, exactly the first construction. At $b=3$ the inequalities are $y\le x\le z\le x+y$, $x+y+z\ge t$, and $x+z\le t$. With some odd offset, this leaves $(x,y,z)=(3,2,3),(3,3,3)$ at eight and $(3,3,4),(4,3,4)$ at ten. Write $Q=N/2$. At eight the unit $Q-1$ fixes even signed classes, interchanges $[1]$ and $[4M+3]$, and sends $[3M+3]$ to $[M+1]$. The top increments are $(1,2,3)$ or $(1,1,3)$. At ten the unit $Q+2$ sends $2M+3$ to 1, $4M+4$ to $-2$ and $[1]$ to $[4M+3]$, doubling the even coins; the remaining increments are $(1,3)$ or $(2,3)$. With at most two upper coins the rank coefficients are already binary and nondecreasing offsets give the first model directly.
+
+At ten, start at the row $(0)$ and try every admissible odd coefficient $1\le2q+1\le k$ and $0\le x\le10$, requiring $x<5$ when $2q+1=k$. The interlacing test above gives the following finite enumeration. Two included programs derive the rows by interlacing and by direct cyclic subset sums, respectively.
+\[
+\begin{array}{c|rrr}
+\text{upper depth}&\text{all rows}&\text{last step nonliteral}&
+ \text{last nonliteral, some odd offset}\\\hline
+1&5&4&2\\2&15&10&7\\3&26&11&8\\4&32&6&3\\5&35&3&0
+\end{array}
+\]
+A fully even offset row of size $k>5$ has $R_i=R_{i+1}$ somewhere since its even gaps sum to ten. There the interlacing forces $x$ even, so all subsequent offsets stay even. A row from only even upper offsets is fully even since $t$ is even. A literal extension from size at least two propagates forever. Thus every nonkernel row having an odd upper coin has at most four upper exceptions before the literal extensions. At depth four the three remaining lists of $(b,x)$, in descending rank valuation, are
+\[
+\begin{split}
+ &(8,4),(4,2),(2,1),(1,1);\\
+ &(8,4),(4,3),(6,v),(5,3),\qquad v\in\{3,4\}.
+\end{split}
+\]
+The first gives upper increments $(1,1,2,4)$ in ascending order. For the others, with $N=16M+10$, the unit $Q+2$ sends $4M+3$ to $1$, $8M+4$ to $-2$ and $5M+3$ to $2M+1$. The signed image of $6M+v$ has magnitude $4M+1$ or $4M+2$. The image of 1 has magnitude $8M+3$ and the even low coins double. This gives upper increments $(1,1,3)$ or $(1,2,3)$, completing Theorem~\ref{class}.
+
+\section*{Verification and AI-use disclosure}
+The finite calculations use exact integers. An additional program branch enumerates all centered physical completions at twenty choices of parameters and checks 431 systems omitting the half-period, including 328 with several odd coins. These finite checks accompany the written proof. The research director commissioned and directed the project. OpenAI Codex (GPT-6) developed the proof, programs and manuscript. An independent Codex reviewer checked the arguments and implemented the second enumeration. External peer review is pending.
+
+\begin{thebibliography}{9}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu, The Erd\H os distinct subset sums problem in a modular setting, \emph{Acta Arith.} 217 (2025), 295--307. \href{https://doi.org/10.4064/aa231107-13-9}{Article} and \href{https://arxiv.org/abs/2308.03748}{authors' preprint}.
+\bibitem{earlier} J. Johnson, Exact modular subset sums outside two binary perturbation models at even shifts, 2026. \href{https://doi.org/10.5281/zenodo.24755784}{Preprint and verification files}.
+\end{thebibliography}
+\end{document}
