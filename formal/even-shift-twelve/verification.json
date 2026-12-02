@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-12-02T16:27:51.791276+00:00",
+  "source": "proofs/EvenShiftTwelveIntervals.lean",
+  "sha256": "24592c1e3ae7f6439048304ba786b620e7f63ef596e27b3c1c040553832ca7b3",
+  "sandbox": "scripts/leanloop.py sanitize, lint and compile_lean; unshared network and read-only toolchain",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "goals": [
+    "EvenShiftTwelve.residue_eq_start",
+    "EvenShiftTwelve.interval_injective"
+  ],
+  "output": "'EvenShiftTwelve.residue_eq_start' depends on axioms: [propext, Quot.sound]\n'EvenShiftTwelve.interval_injective' depends on axioms: [propext, Quot.sound]\n",
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "scope": "For every positive M: all eight Boolean choices and all low offsets below M give distinct residues modulo 8M+12."
+}
