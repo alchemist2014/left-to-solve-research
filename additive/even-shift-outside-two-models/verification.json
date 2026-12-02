@@ -1,0 +1,24 @@
+{
+  "verified_utc": "2026-12-02T16:22:48.045695+00:00",
+  "sandbox": "network isolated; empty environment; read-only research inputs",
+  "replays": [
+    {
+      "script": "check.py",
+      "source_sha256": "bc4a555aa17e977457594184b0dd9871815e72a967fb8ba6f7d3e377a7e6d320",
+      "output_sha256": "e93299af5db8512b50b4560df7ba682e7bf758b893a0046d18cfe5fc9e5c4e25",
+      "checked_against": "results.json"
+    },
+    {
+      "script": "threshold.py",
+      "source_sha256": "7be55e95f2561bf04afa6b879dffa79a760adfd741928a9ee7760b8162830f92",
+      "output_sha256": "50dcdc82160ef48d1ec3ca79d39006816c5d868d4b12d6c1dbcff0beb8d74450",
+      "checked_against": "threshold.json"
+    },
+    {
+      "script": "check_threshold_orbits.py",
+      "source_sha256": "fdae5b9ee91c3156c7d5b586f8a58c4e38c6cdca99ff8e64668864b285bab6de",
+      "output_sha256": "700ed0966b771f03769ae4a8be0e75d81f3c429f340fbdcc4edaa5345c06e007",
+      "checked_against": "threshold-orbits.json"
+    }
+  ]
+}

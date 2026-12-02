@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\absn}[1]{\lVert#1\rVert_N}
+\title{Exact modular subset sums outside two binary perturbation models at even shifts}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\hypersetup{pdftitle={Exact modular subset sums outside two binary perturbation models at even shifts},pdfauthor={Jamar Johnson}}
+\begin{document}\maketitle
+\begin{abstract}
+For every fixed even $t\ge12$ and all sufficiently large $n$, we give $n$ residues modulo $2^n+t$ whose subset sums are distinct. The set omits the residue of order two, has several odd elements, and lies outside the two explicit perturbation models described by Cambie, Gao, Kim and Liu even after independent sign changes and a common unit dilation. The examples use $n-3$ binary powers and three other coins. Within the class containing a signed unit binary run of length $n-3$, twelve is the smallest even shift supporting such examples at arbitrarily large ranks.
+\end{abstract}
+
+\section{The two explicit models}
+Let $N=2^n+t$, $t>0$ even, and $Q=N/2$. Call an $n$-element residue set \emph{exact} if all its $2^n$ subset sums are distinct in $\Z/N\Z$. Equivalence allows independent sign changes and common multiplication by a unit. Both preserve exactness, parity and membership of $Q$.
+
+Cambie, Gao, Kim and Liu \cite{cgkl} classify the shifts $0,1,2,3$. Their Theorem~1.7 at shift two gives either $Q$ or exactly one odd coin. In Section~7 they ask whether, at larger even shifts and sufficiently large ranks, any system outside those branches is a perturbation of the powers of two. They describe two constructions:
+\begin{enumerate}
+\item coins $2^i+p_i$, $0\le i<n$, with $p_i\ge0$, $p_{n-1}<t/2$ and $p_{i+1}\ge\sum_{j=0}^i p_j$;
+\item a list $a_0,\ldots,a_{k-1},2^k,\ldots,2^{n-1}$ with $v_2(a_j)=j$ for $j<k$.
+\end{enumerate}
+The authors already exhibit a finite exceptional example at $n=5,t=4$. Their broader term \emph{perturbation} has no exhaustive definition in that question. Our examples retain $n-3$ unaltered powers of two and may themselves be regarded as perturbations under a broader definition.
+
+\begin{theorem}\label{main}
+For every fixed even $t\ge12$ and all sufficiently large $n$, there is an exact set omitting $Q$, having at least two odd coins and equivalent to neither displayed model. A signed run means that the sign classes $[2^i u]=\{\pm 2^iu\}$ occur for successive $i$ starting at zero, with $u$ a unit. Our example contains the powers $2^i$ for $0\le i<n-3$. Conversely, fix $t\in\{2,4,6,8,10\}$. For all sufficiently large $n$, every exact set containing $n-3$ consecutive signed doubles of a unit contains $Q$, has exactly one odd coin, or is equivalent to the first model.
+\end{theorem}
+
+\section{Eight disjoint intervals}
+Put $M=2^{n-3}$ and $H=t/2$, so $N=8M+t$ and $Q=4M+H$. Take the binary powers $2^i$, $0\le i<n-3$, and three additional coins
+\[
+                  X=3M+c,\qquad Y=2M+d,\qquad Z=4M+z .
+\]
+The binary powers have subset sums $[0,M-1]$. Their eight translates by the upper subset sums are disjoint if the starts in order are $jM+r_j$ with $0=r_0\le r_1\le\cdots\le r_7\le t$. The last inequality leaves room for the final interval before returning to zero. The offsets obtained by direct addition are
+\[
+            (0,c+d+z-t,d,c,z,c+d,d+z,c+z).
+\]
+Only the sum of all three upper coins wraps. Use the following choices:
+\[
+\begin{array}{c|ccc}
+t&c&d&z\\\hline
+4h,\ h\ge3&c\text{ even},\ h+1\le c\le2h-1&h&2h-1\\
+14&6&5&6\\
+2\bmod4,\ t\ge18&c\text{ even},\ (H+2)/2\le c\le H-2&c&H-2 .
+\end{array}
+\]
+The first range contains an even integer for $h\ge3$, and so does the last for odd $H\ge9$. In the first case the offsets are $0,c-h-1,h,c,2h-1,c+h,3h-1,c+2h-1$. At fourteen they are $0,3,5,6,6,11,11,12$. In the last case they are $0,2c-H-2,c,c,H-2,2c,c+H-2,c+H-2$. In each case they are nondecreasing and at most $t$, proving exactness.
+
+For large $M$ none of the coins equals $Q$. At least two are odd: $1,Z$ in the first and last cases and $1,Y$ at fourteen. Thus the second model, which has exactly one odd coin at positive rank, is impossible. In the first model every $p_j<H$, and $p_0=0$ once $2^{n-2}\ge H$, since a positive $p_0$ would force $p_{n-1}\ge2^{n-2}$. A normalized system must therefore contain 1, and all its centered magnitudes $\absn{a}=\min_{z\in\Z}|a-zN|$ must belong to the intervals $[2^j,2^j+H)$, $0\le j<n$. The only candidate dilations are inverses of unit coins, up to sign.
+
+For $4\mid t$ the unit coins are $1$ and $Z=Q-1$. In particular $Y=N/4$ has order four and cannot be a unit for large $N$. The even coin $X$ retains magnitude $3M+c$ under either normalization, since $(Q-1)^2\equiv1\bmod N$ and $Q-1$ negates even residues. For large $M$ this lies strictly between $2M+H$ and $4M$.
+
+For $t\equiv2\bmod4$ and $t\ge18$, the unit coins are $1$ and $Z=Q-2$, since $Q$ is odd and the others are even. The first normalization again fails on $X$. For the other let $w=Z^{-1}X\bmod N$, which is even. Thus $Zw\equiv-2w\bmod N$, so $\absn{w}$ is either $X/2$ or $Q-X/2$. These are $3M/2+O_t(1)$ and $5M/2+O_t(1)$, both separated from each binary power by a positive multiple of $M$.
+
+At $t=14$ the identity fails on $X$ as above. The only additional candidate is $Y^{-1}$ when $Y$ is a unit. Let $w$ represent $2Y^{-1}$ with $|w|\le Q$. Since $4Y\equiv6\bmod N$, we have $3w=kQ+4$. For large $Q$, $|k|\le3$ and $3\nmid k$. Thus $|w|$ is $4M/3+O(1)$ or $8M/3+O(1)$, again outside the allowed intervals.
+
+\section{The threshold with three additional coins}
+Normalize the unit run by dilation and signs to the powers $2^i$, $0\le i<n-3$. Sign the remaining three coins independently into $[0,Q]$. Their eight subset sums are the starts of disjoint intervals of length $M$. Sorting those starts gives $jM+r_j$ as above, since successive starts have cyclic spacing at least $M$. Each centered coin therefore is $bM+x$ with $0\le x\le t$ and $0\le b\le4$ for $M>t$. For $M>6t$ the index $j$ of each upper subset sum is the sum of its $b$'s modulo eight. Indeed, subtract at most one copy of $8M+t$ from the ordinary sum and compare the result with $jM+r_j$. The error terms differ by at most $4t$, so their coefficients of $M$ agree. All eight indices occur. Consequently the three $b$'s have valuations $0,1,2$ in some order: the full product $\prod_j(1+\zeta^{b_j})$ vanishes for primitive roots $\zeta$ of each of the orders $2,4,8$, forcing those valuations.
+
+After relabeling the upper coins are $bM+x,2M+y,4M+z$, where $b=1$ or $3$. The centered bound gives $z\le t/2$. At equality $Q$ is present. If $x,y,z$ are all even, only 1 is odd. It remains to consider $0\le x,y\le t$, $0\le z<t/2$, with at least one odd entry.
+
+For $b=1$ the offsets are $0,x,y,x+y,z,x+z,y+z,x+y+z$. Their order gives $y\ge x$ and $z\ge x+y$, precisely the first model in these three positions. For $b=3$ the ordering conditions reduce to
+\[
+          y\le x\le z,\qquad z\le x+y,\qquad
+          t\le x+y+z,\qquad x+z\le t.
+\]
+For $t\le10$, run $z$ from $\lceil t/3\rceil$ to $t/2-1$, $x$ from 0 to $z$ and $y$ from 0 to $x$. Retaining triples satisfying the inequalities and having an odd entry gives
+\[
+\begin{array}{c|l}
+t&(x,y,z)\\\hline
+2,4,6&\varnothing\\
+8&(3,2,3),\ (3,3,3)\\
+10&(3,3,4),\ (4,3,4).
+\end{array}
+\]
+At eight the unit $Q-1$ fixes even sign classes, interchanges $[1]$ and $[4M+3]$, and sends $[3M+3]$ to $[M+1]$, where $[a]=\{\pm a\}$. The middle coin becomes $2M+2$ or $2M+1$ up to sign. The top three increments are $(1,2,3)$ or $(1,1,3)$, both allowed. At ten the unit $Q+2$ sends $2M+3$ to 1, $4M+4$ to $-2$ and $[1]$ to $[4M+3]$. It doubles even coins. The remaining original coin, $3M+3$ or $3M+4$, has centered image $2M+1$ or $2M+2$. The top two increments are $(1,3)$ or $(2,3)$, both allowed. This proves Theorem~\ref{main}. At $t=4,6,8,10$ the argument leaves open cases with a shorter unit run.
+
+\section*{Computation and AI use}
+The bundled checker tests the interval examples by direct modular subset sums. At 108 pairs of shift and rank with even $12\le t\le42$, $7\le n\le15$ and $M>2t$, it verifies 240 examples and compares their signed-unit classes with every admissible first-kind class (68,969 classes summed over the pairs). A second program enumerates the small-shift offset inequalities. A third uses cyclic bitsets and normalizes every candidate at a unit coin. At ranks ten and eleven and even shifts two through twelve, it tests 7,196 eligible endpoint triples. Exactly 136 pass injectivity, and exactly four fall outside the first model, all at shift twelve. The proof includes all surviving triples and their normalizing units. The author directed the research. OpenAI Codex (GPT-6) developed the arguments, wrote the computational checks and drafted the manuscript. The original perturbation models and earlier finite example are due to Cambie, Gao, Kim and Liu. Human peer review remains open.
+
+\begin{thebibliography}{9}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu, The Erd\H{o}s distinct subset sums problem in a modular setting, \emph{Acta Arith.} 217 (2025), 295--307. \href{https://doi.org/10.4064/aa231107-13-9}{Journal article}. Section and theorem numbers follow the \href{https://arxiv.org/abs/2308.03748}{authors' preprint}.
+\end{thebibliography}
+\end{document}

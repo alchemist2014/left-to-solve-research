@@ -1,0 +1,86 @@
+[
+  {
+    "n": 10,
+    "t": 2,
+    "eligible": 10,
+    "exact": 0,
+    "outside": 0
+  },
+  {
+    "n": 10,
+    "t": 4,
+    "eligible": 82,
+    "exact": 2,
+    "outside": 0
+  },
+  {
+    "n": 10,
+    "t": 6,
+    "eligible": 230,
+    "exact": 4,
+    "outside": 0
+  },
+  {
+    "n": 10,
+    "t": 8,
+    "eligible": 548,
+    "exact": 12,
+    "outside": 0
+  },
+  {
+    "n": 10,
+    "t": 10,
+    "eligible": 994,
+    "exact": 17,
+    "outside": 0
+  },
+  {
+    "n": 10,
+    "t": 12,
+    "eligible": 1734,
+    "exact": 33,
+    "outside": 2
+  },
+  {
+    "n": 11,
+    "t": 2,
+    "eligible": 10,
+    "exact": 0,
+    "outside": 0
+  },
+  {
+    "n": 11,
+    "t": 4,
+    "eligible": 82,
+    "exact": 2,
+    "outside": 0
+  },
+  {
+    "n": 11,
+    "t": 6,
+    "eligible": 230,
+    "exact": 4,
+    "outside": 0
+  },
+  {
+    "n": 11,
+    "t": 8,
+    "eligible": 548,
+    "exact": 12,
+    "outside": 0
+  },
+  {
+    "n": 11,
+    "t": 10,
+    "eligible": 994,
+    "exact": 17,
+    "outside": 0
+  },
+  {
+    "n": 11,
+    "t": 12,
+    "eligible": 1734,
+    "exact": 33,
+    "outside": 2
+  }
+]

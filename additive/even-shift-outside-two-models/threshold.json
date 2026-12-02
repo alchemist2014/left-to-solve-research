@@ -1,0 +1,89 @@
+{
+  "2": {
+    "already_first_kind": 0,
+    "other_valid_triples": []
+  },
+  "4": {
+    "already_first_kind": 2,
+    "other_valid_triples": []
+  },
+  "6": {
+    "already_first_kind": 4,
+    "other_valid_triples": []
+  },
+  "8": {
+    "already_first_kind": 10,
+    "other_valid_triples": [
+      [
+        3,
+        3,
+        2,
+        3
+      ],
+      [
+        3,
+        3,
+        3,
+        3
+      ]
+    ]
+  },
+  "10": {
+    "already_first_kind": 15,
+    "other_valid_triples": [
+      [
+        3,
+        3,
+        3,
+        4
+      ],
+      [
+        3,
+        4,
+        3,
+        4
+      ]
+    ]
+  },
+  "12": {
+    "already_first_kind": 27,
+    "other_valid_triples": [
+      [
+        3,
+        4,
+        3,
+        5
+      ],
+      [
+        3,
+        4,
+        4,
+        5
+      ],
+      [
+        3,
+        5,
+        2,
+        5
+      ],
+      [
+        3,
+        5,
+        3,
+        5
+      ],
+      [
+        3,
+        5,
+        4,
+        5
+      ],
+      [
+        3,
+        5,
+        5,
+        5
+      ]
+    ]
+  }
+}
