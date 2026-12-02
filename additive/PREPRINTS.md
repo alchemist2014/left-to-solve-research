@@ -4,6 +4,8 @@ Each source directory contains the paper and its accompanying evidence. The Zeno
 
 | Paper | Source and verification | Archived version |
 | --- | --- | --- |
+| Three occurrences of a difference in a quasi-Sidon set | [Files](quasi-sidon-difference-multiplicity/) | [10.5281/zenodo.24760322](https://doi.org/10.5281/zenodo.24760322) |
+| An upper bound for the density of quasi-Sidon sets from autoconvolution | [Files](quasi-sidon-density/) | [10.5281/zenodo.24760300](https://doi.org/10.5281/zenodo.24760300) |
 | Endpoint harmonic mass and gaps in Sidon differences and sums | [Files](hilbert-sidon-gaps/) | [10.5281/zenodo.24759766](https://doi.org/10.5281/zenodo.24759766) |
 | Counting and ranking the exceptions to a digit rule for binary cyclotomic coset leaders | [Files](further-coset-leader-exceptions/) | [10.5281/zenodo.24759597](https://doi.org/10.5281/zenodo.24759597) |
 | Counting antiprimitive cyclotomic cosets subject to interval constraints | [Files](antiprimitive-interval-algorithm/) | [10.5281/zenodo.24759306](https://doi.org/10.5281/zenodo.24759306) |
