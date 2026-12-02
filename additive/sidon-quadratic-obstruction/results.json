@@ -1,0 +1,7 @@
+{
+  "symmetric_parents_in_radius_10": 2046,
+  "bounded_shift_cases": 75782,
+  "geometric_parents": 66,
+  "geometric_shift_cases": 330,
+  "identities": "signed fourth moment, ordered difference, positive energy, weighted Fourier residual and shifted support"
+}

@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,d\theta}
+\DeclareMathOperator{\dist}{dist}
+\title{Quadratically many arithmetic blocks in low-deficit sumsets}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\hypersetup{pdftitle={Quadratically many arithmetic blocks in low-deficit sumsets},pdfauthor={Jamar Johnson}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A$ be a set of $n$ integers and put $D=\binom{n+1}{2}-|A+A|$.
+If $D=o(n^{6/5})$, then for every positive step $d$ the sumset $A+A$ has
+$\Omega(n^2)$ maximal arithmetic blocks of step $d$.
+For sets invariant under reflection the same conclusion holds when $D=o(n^{4/3})$.
+In the symmetric case we compare the fourth moment of the conjugate of a real exponential sum
+with that of the conjugate of a sign-valued function. An earlier reflection estimate then yields the general case.
+These bounds restrict the deficit range of a construction sought in Problem~5 of Erd\H{o}s, S\'ark\"ozy and S\'os.
+Their question allows $D=o(n^2)$ and remains open.
+\end{abstract}
+
+\section{Statements}
+For a finite nonempty $S\subset\Z$ and $d\ge1$ set
+\[
+ b_d(S)=|\{s\in S:s-d\notin S\}|.
+\]
+Every maximal consecutive run at step $d$ has exactly one such first point.
+For $S=A+A$ write $n=|A|$, $b=\min_{d\ge1}b_d(S)$ and
+$D=\binom{n+1}{2}-|S|$. Pairs may have repeated summands.
+Erd\H{o}s, S\'ark\"ozy and S\'os established a quadratic obstruction for Sidon sets
+and asked how few blocks can occur when $D=o(n^2)$ \cite[Problem~5]{ess}.
+The distinction between this condition and a stronger bound on $D$ matters here.
+
+\begin{theorem}\label{thm}
+For any sequence of integer sets $A$ with $n\to\infty$ and $D=o(n^{6/5})$,
+\[
+ \liminf_{n\to\infty} b/n^2\ \ge\ 1.5\cdot10^{-11}.
+\]
+Suppose instead that $A=s_0-A$.  Write $u_s$ for the number of unordered pairs
+with sum $s$. If $C_0=\sum_{s\ne s_0}u_s(u_s-1)=o(n^2)$, then
+\[
+ \liminf_{n\to\infty}b/n^2\ \ge\ \frac{1}{16\cdot578^3}>3\cdot10^{-10}.
+\]
+In this assertion $D=o(n^{4/3})$ suffices.
+\end{theorem}
+
+In particular there are absolute $c,\varepsilon>0$ and $n_0$ such that
+$D\le\varepsilon n^{6/5}$ and $n\ge n_0$ imply $b\ge c n^2$; symmetry permits
+$n^{4/3}$ here. Otherwise one could use $\varepsilon=c=1/j$ and $n_0=j$ to form
+a sequence contradicting the theorem. The constants in the displayed lower bounds
+are convenient conservative choices. The upper bound $b\le |S|\le\binom{n+1}{2}$
+shows that the order is sharp in these regimes.
+
+\section{A symmetric sumset and its Fourier polynomial}
+
+If $A=s_0-A$, the map $a\mapsto2a-s_0$ centers its reflection at zero.
+An original step $d$ becomes $2d$. The uniform bounds for centered sets
+therefore cover odd as well as even $s_0$. Write $A=-A$ throughout this section.
+Use normalized measure on $\T=\mathbb R/\Z$, put $e(t)=\exp(2\pi i t)$ and let
+\[
+ F(\theta)=\sum_{a\in A} e(a\theta),\qquad
+ W(\theta)=\sum_{s\in S} e(s\theta),\qquad
+ x=F/\sqrt n .
+\]
+Then $x$ is real and $\int x^2=1$. The ordered sum multiplicity is
+$h_s=2u_s-e_s$, where $e_s=\ind_{\{s=2a\text{ for some }a\in A\}}$.
+The coefficients of $V=F^2-n-2W$ are $-2$ at zero, since $h_0=n$, and
+$2(u_s-1)-e_s$ at other $s\in S$. Thus Parseval gives
+\[
+ \|V\|_2^2\le 4+8C_0+2n .
+\]
+For any $d\ge1$, the symmetric difference of $S$ and $S+d$ has size $2b_d(S)$.
+It follows that
+\begin{equation}\label{up}
+ K:=\|(1-e(d\theta))(x^2-1)\|_2
+ \le \frac{2\sqrt{2b_d(S)}+2\sqrt{4+8C_0+2n}}{n}.
+\end{equation}
+
+Let $H$ be the circle Hilbert transform, the Fourier multiplier
+$-i\,{\rm sgn}(k)$ (zero at $k=0$). Define $y=Hx$,
+$P=A\cap(0,\infty)$, $m=|P|\le n/2$, and $Z(\theta)=\sum_{a\in P}e(a\theta)$.
+Then $y=2\,{\rm Im}(Z)/\sqrt n$. Since $\int Z^4=0$ and
+$\int Z^3\overline Z$ counts solutions to $a+b+c=e$ in $P$, expansion gives
+\[
+ n^2\int y^4=6\int |Z|^4-8\,{\rm Re}\int Z^3\overline Z
+ \le 6\int |Z|^4 .
+\]
+The unordered multiplicities $v_s$ on $P+P$ satisfy
+$\sum v_s(v_s-1)\le C_0$, since all these sums are strictly positive.
+Squaring $2v_s-\ind_{\{s=2a,\ a\in P\}}$ and summing shows
+$\int |Z|^4\le 2m^2-m+4\sum v_s(v_s-1)$: the diagonal indicators
+sum to $m$ and each occurs where $v_s\ge1$. Consequently
+\begin{equation}\label{momup}
+ \int y^4\le 3+24C_0/n^2.
+\end{equation}
+
+\section{A sign comparison}
+
+Stein and Weiss determined the distribution of the conjugate function of
+an indicator \cite{sw}; see also Colzani, Laeng and Monz\'on \cite{clm}.
+We give the elementary low-order moment calculation needed here.
+
+\begin{lemma}\label{sign}
+If $f:\T\to\{-1,1\}$ has mean $\mu$ and $g=Hf$, then
+\[
+ \int g^4=5-6\mu^2+\mu^4,\qquad
+ \int g^6=61-75\mu^2+15\mu^4-\mu^6\le61.
+\]
+\end{lemma}
+\begin{proof}
+Let $f_r$ be the Poisson smoothing at radius $r<1$ and $g_r=Hf_r$.
+The function $f_r+i g_r$ has absolutely summable nonnegative-frequency
+Fourier series with constant coefficient $\mu$, so $\int(f_r+i g_r)^j=\mu^j$.
+Since $|f_r|\le1$, taking real parts for $j=2,4,6,8$ successively bounds
+$\int |g_r|^j$ uniformly by an absolute constant. Besides the leading term
+$\pm g_r^j$, every real-part term contains at most $j-2$ powers of $g_r$.
+Both smoothings converge in $L^2$ as $r\uparrow1$.
+The eighth-moment bound gives uniform integrability of the terms up to degree six,
+allowing passage to boundary values. Since $f^2=1$, the successive real-part identities are
+\[
+ 1-\int g^2=\mu^2,\qquad
+ 1-6\int g^2+\int g^4=\mu^4,\qquad
+ 1-15\int g^2+15\int g^4-\int g^6=\mu^6 .
+\]
+Solving gives the formulas.
+\end{proof}
+
+Take $f={\rm sgn}(x)$, setting it to $1$ at a zero, and
+$\delta=\|x-f\|_2$. Then $|\mu|\le\delta+n^{-1/2}$ and
+$\|y-g\|_2\le\delta$ by the Hilbert multiplier bound.
+The tangent bound $y^4\ge g^4+4g^3(y-g)$, Cauchy--Schwarz and
+Lemma~\ref{sign} imply
+\[
+ \int y^4\ \ge\ 5-6\mu^2+\mu^4-4\sqrt{61}\,\delta .
+\]
+If $C_0=o(n^2)$, comparison with \eqref{momup} yields
+$6\delta^2+4\sqrt{61}\,\delta\ge2-o(1)$ since $\delta\le2$.
+The left side at $\delta=1/17$ is strictly smaller than $2$,
+so $\liminf\delta\ge1/17$.
+
+Put $t=1-\int|x|=\delta^2/2$. For $t>0$ let $a=t/4$ and
+$w=\dist(d\theta,\Z)$. This distance has density $2$ on $(0,1/2)$ for
+every positive integer $d$. The contribution of $w\le a$ to
+$\int (1-|x|)_+$ is at most $2a$.
+Elsewhere $(1-|x|)_+\le|1-x^2|$ and
+$|1-e(d\theta)|=2\sin(\pi w)\ge4w$. Cauchy--Schwarz gives
+\[
+ t\le \int (1-|x|)_+\le
+ 2a+K\left(2\int_a^{1/2}\frac{dw}{16w^2}\right)^{1/2}
+ \le 2a+\frac{K}{\sqrt{8a}} .
+\]
+It follows that $K\ge t^{3/2}/\sqrt2$.
+Since $\liminf t\ge 1/578$, inequality \eqref{up} at a minimizing $d$ gives
+the claimed $1/(16\cdot578^3)$.
+
+\section{Multiplicity and the reduction to symmetry}
+We give details of the reflection estimate from the companion note \cite{comp},
+so the deduction for arbitrary sets can be checked here.
+For any $t$ write $r_t=|A\cap(A-t)|$. Then for $t\ne0$,
+\begin{equation}\label{diff}
+ \tbinom{r_t}{2}\le D,\qquad M:=\max_{t\ne0}r_t=O(\sqrt{D+1}).
+\end{equation}
+Indeed assume $t>0$. Two starts $a<b$ of $t$-steps give a source
+$\{a,b+t\}$ and a target $\{a+t,b\}$ of the same sum. The source determines
+the two starts, and the minimum mark strictly increases upon moving to the
+target. At each occupied sum at least one representation (that with the largest
+minimum) cannot be a source. This proves \eqref{diff} by summing; $r_{-t}=r_t$.
+For centered symmetric $A$, $h_s=r_s$ and thus $u_s\le(M+1)/2$ away from zero.
+It follows that $C_0=O(D\sqrt{D+1})$, proving the symmetric deficit assertion.
+
+For arbitrary $A$, let $R=\max_s h_s$, let $E=\sum_s h_s^2=\sum_t r_t^2$,
+and put $C=\sum_s u_s(u_s-1)$. Reindexing quadruples gives
+$T_d:=\sum_sh_sh_{s+d}=\sum_t r_t r_{t+d}$.
+The terms at $0,-d$ in $\tfrac12\sum_t(r_t-r_{t+d})^2$
+show $E-T_d\ge(n-r_d)^2$. At two adjacent occupied sums the multiplicities are
+at least $2-e_s$ and $2-e_{s+d}$. Each of the $n$ diagonal indicators
+can occur at most twice, so $4(|S|-b_d(S))\le T_d+4n$. Hence
+\begin{equation}\label{energy}
+ 4b_d(S)\ge 4|S|-E+(n-r_d)^2-4n,\qquad E\le 2n^2-n+4C.
+\end{equation}
+The second inequality follows by expanding $\sum_s(2u_s-e_s)^2$.
+
+For an integer $k\ge1$, choose all sums with $u_s\ge k$. Write $L$ for their
+number and $U$ for the sum of their $h_s$. The cores $A\cap(s-A)$ for
+distinct chosen sums intersect in at most $M$ marks, since each common mark gives
+a distinct ordered pair of fixed nonzero difference. If $v_a$ counts the cores
+containing mark $a$, then $U=\sum_a v_a$, and
+\[
+ U^2\le n\sum_a v_a^2\le n(U+L(L-1)M)
+ \le nU+\frac{nM}{(2k-1)^2}U^2 .
+\]
+Thus $U\le n/(1-nM/(2k-1)^2)$ whenever the denominator is positive.
+With $g=\max_s u_s\le(R+1)/2$, the small fibers contribute at most
+$(k-1)D$ to $C$. In large fibers $u_s(u_s-1)\le g h_s/2$, and therefore
+\[
+ C\le(k-1)D+gU/2.
+\]
+If $D=o(n^{6/5})$ one may choose $\sqrt n(D+1)^{1/4}\ll k\ll n^2/(D+1)$,
+with both scale ratios tending to infinity, by taking the rounded geometric
+mean. Then $U\le(1+o(1))n$ and \eqref{energy} yields, uniformly in $d$,
+\begin{equation}\label{reflection}
+ b_d(S)\ge n(n-R)/4-o(n^2).
+\end{equation}
+
+Pass to a subsequence for which $b/n^2\to\beta$, choosing a minimizing step.
+If $\beta\ge 1/8$ the claimed bound holds. Otherwise \eqref{reflection}
+gives an exactly symmetric core $B=A\cap(s-A)$ with
+$|B|=R\ge(1-4\beta-o(1))n$. Its deficit is at most $D$, since deleting
+representations can only decrease $\sum_s (u_s-1)_+$. At most $n(n-|B|)$
+sum values are lost, and deleting one sum raises the block count by at most one.
+Consequently $b_d(B+B)\le(5\beta+o(1))n^2$. The symmetric bound applies
+to $B$, as $|B|\ge(1/2-o(1))n$. Comparing the two bounds yields
+$5\beta\ge(3\cdot10^{-10})/4$, as claimed.
+
+\paragraph{Verification and authorship.}
+The accompanying Python source uses integer arithmetic to test the signed
+fourth-moment identity by two enumerations, the collision-energy bounds and
+the shifted-support estimates. It covers every symmetric subset of $[-10,10]$
+with at least one positive mark (2,046 sets and 75,782 shifts), and 66 further
+geometric sets at 330 shifts. The bounds above follow from the written proof.
+\paragraph{AI-use disclosure.} The author directed this research and its release. OpenAI Codex (GPT-6) developed the
+proof, manuscript and programs. The work has not been peer reviewed or
+formalized in Lean. Scientific priority remains unestablished.
+
+\begin{thebibliography}{9}
+\bibitem{ess} P. Erd\H{o}s, A. S\'ark\"ozy and V. T. S\'os,
+On sum sets of Sidon sets, I, \emph{J. Number Theory} \textbf{47} (1994),
+329--347. \href{https://doi.org/10.1006/jnth.1994.1040}{doi:10.1006/jnth.1994.1040}.
+\bibitem{comp} J. Johnson, \emph{Hereditary gap bounds for Sidon subsets and
+reflection symmetry in nearly Sidon sumsets}, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.24751139}{doi:10.5281/zenodo.24751139}.
+\bibitem{sw} E. M. Stein and G. Weiss, An extension of a theorem of
+Marcinkiewicz and some of its applications, \emph{J. Math. Mech.}
+\textbf{8} (1959), 263--284. \href{https://doi.org/10.1512/iumj.1959.8.58019}{doi:10.1512/iumj.1959.8.58019}.
+\bibitem{clm} L. Colzani, E. Laeng and L. Monz\'on,
+Variations on a theme of Boole and Stein--Weiss, \emph{J. Math. Anal. Appl.}
+\textbf{363} (2010), 225--229.
+\href{https://doi.org/10.1016/j.jmaa.2009.08.017}{doi:10.1016/j.jmaa.2009.08.017}.
+\end{thebibliography}
+\end{document}
