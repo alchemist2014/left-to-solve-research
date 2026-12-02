@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Almost-distinct subset sums for a varying modulus},pdfauthor={Jamar Johnson}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prob}{\mathbb P}
+\title{Almost-distinct subset sums for a varying modulus}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $P=2^n$. For every $N\ge P$ and every $h\to\infty$ with $h=o(n)$, there are $n$ distinct positive coins modulo $N$, each at most $(2/\pi+o(1))N\sqrt{h/n}$, for which at least $(1-e^{-h})P$ subsets have uniquely represented sums. The estimate is uniform over the choice of modulus. For $N$ slightly below $P$, the construction loses at most $P-N$ additional occupied residues and $2(P-N)$ additional singleton subsets, up to the prescribed error. The latter coefficient is sharp for the short-interval encodings used in the proof. The argument first controls collisions between integer totals, then chooses a nearby invertible modular multiplier. At 2,048 coins a deterministic construction for every modulus $N\ge2^{2048}$ has largest coin below $0.052632N$ and singleton coverage above $99.999964\%$.
+\end{abstract}
+
+\section{Statement}
+For a list of $n$ coins let $D_N$ be the number of residues of its $P=2^n$ subset sums, and let $U_N$ count subsets whose sum has exactly one representation. Cambie, Gao, Kim and Liu ask how the largest coin can change when almost all subset sums are required to be distinct \cite{cgkl}. An earlier construction \cite{base} handles individual fixed shifts. The two-block estimate \cite{carry} treats $N=P+1$. Our aim is to allow the modulus to vary independently of the carry construction. All logarithms are natural unless a base is shown. Put $d=(P-N)_+$ and $\ell=e^{-h}$.
+\begin{theorem}\label{main}
+Let $h=h(n)\to\infty$ and $h=o(n)$. For any sequence of positive integers $N=N(n)$ with $N/P$ bounded below by a positive constant, there are, for all sufficiently large $n$, $n$ distinct positive coins modulo $N$ of largest value at most
+\[
+                (2/\pi+o(1))N\sqrt{h/n}
+\]
+such that $P-D_N\le d+\ell P$ and $P-U_N\le 2d+\ell P$. The estimates hold simultaneously.
+\end{theorem}
+For all $N\ge P$ both penalties $d$ vanish. For a target loss $e^{-g}$ near capacity on the lower side, one may choose $h=\log(1/(e^{-g}-d/P))$ for occupied residues, or $h=\log(1/(e^{-g}-2d/P))$ for singleton subsets, whenever the logarithm is defined and tends to infinity sublinearly in $n$. In particular a fixed fraction of slack in either target preserves the upper constant $2/\pi$ measured against $N\sqrt{g/n}$. The same is true when the remaining fraction of the loss budget is $e^{-o(g)}$.
+
+When $|N/P-1|=O(e^{-g})$ and $D_N\ge(1-e^{-g})P$, the usual frequency-one argument forces radius at least $(\sqrt2/\pi+o(1))N\sqrt{g/n}$ for $g\to\infty$, $g=o(n)$. Indeed the overlap in total variation between the subset distribution and the uniform law is at least $D_N/\max(P,N)$, since each occupied residue carries mass at least $1/P$. Thus the total variation distance is $O(e^{-g})$, including on the lower side of $P$. The normalized Fourier coefficient has magnitude $\prod_i|\cos(\pi a_i/N)|$. If the largest coin $R\le N/2$, then $\cos(\pi R/N)^n\le O(e^{-g})$ and inversion gives the claim. Larger radii already satisfy it. The leading constant remains open.
+
+\section{An interval of integer totals}
+We recall precisely which two input estimates from \cite{carry} are needed. For odd $q$, a phase $p_i=2^ip_0\bmod q$ selects independent uniform odd lifts $u_i\in[-mq,mq]$ with $p_iu_i\equiv1\pmod q$. An even carry halves. An odd carry becomes $(c+\sigma u_i)/2$ with an independent fair sign. For odd $m\sim\sqrt q$, a carry in $[-mq,mq]$ survives $B$ bits with probability at most $\exp[-(\pi^2/4+o(1))B/q^2]$ whenever $q\to\infty$ and $B/q^2\to\infty$. For $M=2^{\lceil5\log_2 q\rceil}$, take $T=3q^2$ further bits with $M$ lifts in place of $m$. Their kernel $K$ obeys $\sum_{k\ne0}\sup_{|v|\le Mq}K(v,k)=O(1)$. Both estimates are uniform in the entering phase. These are estimates on integer carries and do not require $q$ to be coprime to $N$.
+
+Fix $\delta>0$ and take an odd integer $q\sim(\pi/2)\sqrt{n/((1+\delta)h)}$. Use initial phase $p_0=1$. Set aside $H=o(n)$ high bits with $2^H\ge8Mq^2 e^{2h}$. We will specify $H$ more precisely below. Put $L=n-H$ and use narrow lifts in the first $B=L-T$ positions and wide lifts in the next $T$. For each $i<L$ put $w_i=2^iu_i$; in particular $w_i\equiv1\pmod q$. At each high position $i\ge L$ use a raw integer weight $2^i+e_i$ with a deterministic nonnegative edit of size at most $F=q(2nM+2n+4)$. These edits may depend on $N$ but are fixed before sampling the low bits. Write $W_x$ for the total of a binary word before any modular dilation, and $X$ for its $H$-bit upper word. Then
+\[
+     W_x=2^LX+\sum_{i<L}w_ix_i+E_X,\qquad
+     0\le E_X\le HF,\qquad
+     -A_0\le W_x\le P+A_0,
+     \quad A_0=Mq2^L+HF.
+\]
+In particular $A_0/P=o(e^{-h})$.
+
+\paragraph{Integer coincidences.}
+Fix $X$. If a second word of high part $Y$ gives the same ordinary sum, start a carry at $c=E_X-E_Y$. In each low position the parity of $c_i$ uniquely determines whether $y_i=x_i$ or $1-x_i$; its update is $2c_{i+1}=c_i+(x_i-y_i)u_i$. Telescoping the ordinary equality gives $k=c_L=Y-X$. Thus each nonzero endpoint $k$ determines at most one candidate pair $(Y,c)$, and $k=0$ gives identical words. The initial bound $|c|\le HF$ can exceed $mq$. Use the first $b=\lceil\log_2(1+HF)\rceil+1$ narrow bits to enter the required interval deterministically: $|c_b|\le mq+2^{-b}HF<mq+1$. This costs $O(\log n)$ bits. Since $B-b\sim n$, the survival bound on the remaining narrow bits, followed by summation of the wide-bit kernel over $k\ne0$, gives a joint probability of integer nonuniqueness at most
+\[
+               O(1)\exp[-(\pi^2/4+o(1))(B-b)/q^2]=o(e^{-h}).
+\]
+This is uniform in $X$. Future low signs and lifts are independent of the current state. Averaging leaves a fixed list with $P-U_{\mathbb Z}=o(e^{-h}P)$, where $U_{\mathbb Z}$ counts individually unique ordinary subset sums.
+
+\paragraph{Projection.}
+For any occupied set of integers in an interval of $S$ consecutive integers, reducing modulo $N$ merges at most $(S-N)_+$ occupied values, counted with excess over one per occupied residue. This follows first for the whole interval and then for any subset, because deleting an element cannot increase the excess. Each merger of $j\ge2$ previously occupied values destroys at most $j\le2(j-1)$ singleton words. Here $S=P+2A_0+1$, so $P-D_N\le d+o(\ell P)$ and $P-U_N\le2d+o(\ell P)$ before folding.
+
+For $N<P$ and $S\le2N$, the factor two has a converse for this type of encoding. A residue then has at most two distinct occupied integer values above it. If $r$ is its total word multiplicity, $(r-2)_+$ is at most its integer representation excess. Summing and using $P-U_N=2(P-D_N)-\sum(r-2)_+$ gives $P-U_N\ge2d-(P-D_{\mathbb Z})$. Thus the factor two cannot in general be removed from the short-interval transfer, even for an almost-injective integer input. This is a statement about the encoding, and leaves open the optimal tradeoff for arbitrary modular lists.
+
+\section{The unit and the radius}
+For $N\le P^2$ let $s=\omega(N)$ count its distinct prime divisors. There is an integer $\lambda$ coprime to $N$ within $J=2\cdot4^s+2$ of $N/q$. Indeed an interval of $j$ consecutive integers contains at least $j\varphi(N)/N-2^s$ units, by inclusion-exclusion, and $\varphi(N)/N\ge2^{-s}$. Also $N\ge(s+1)!$ and hence $\log J=O(n/\log n)$ uniformly. Take
+\[
+          H=\lceil\log_2(8Mq^2 J)+2h/\log 2\rceil .
+\]
+Then $H=o(n)$ and all previous estimates apply. For a low weight its normalized multiple by $\lambda$ differs from $1/q$ modulo one by at most $J Mq2^L/N=o(1/q)$, uniformly when $P/N$ is bounded. At a high position the $q$ values $\lambda(2^i+e)/N$, $0\le e<q$, differ from a translate of the regular $q$-grid by at most $qJ/N$. Choose the closest one to an integer, breaking ties deterministically. Its centered magnitude is at most $1/(2q)+qJ/N=(1/2+o(1))/q$. We may add a multiple of $q$ to these high edits to ensure distinctness as detailed below. Multiplying by the unit and independently folding signs preserves both representation statistics. Letting $\delta\downarrow0$ by the usual diagonal choice gives the asserted radius bound.
+
+For $N\ge P^2$, take the ordinary powers of two. Their subset sums are distinct modulo $N$ and their largest term $P/2$ is $o(N\sqrt{h/n})$. This completes the estimates across the upper range of moduli.
+
+\paragraph{Distinct positive coins.}
+For the lower side far from capacity, $P-U_N\le2d+o(\ell P)$ may by itself give no singleton guarantee. We therefore justify distinctness directly. For any two low raw weights of different valuations, the difference and the sum are nonzero and have size at most $2Mq2^L=o(N)$, and each weight is nonzero of size $o(N)$. Thus the low folded coins are positive and pairwise distinct. There are at most $nM$ possible low raw weights across all choices of lifts. Before sampling those lifts, process the high positions in order. Starting from the selected grid edit $e_i^0$, consider $e_i=e_i^0+jq$ for $0\le j\le2nM+2n+2$. The candidates are distinct modulo $N$ since $N/\gcd(q,N)\ge N/q$ exceeds this polynomial length for large $n$. Avoid zero and both signs of every possible low weight and every previously chosen high weight. At most $1+2nM+2n$ values are forbidden. The resulting edits satisfy $e_i\le F$. The normalized radius increases by at most $(2nM+2n+2)qJ/N=o(1/q)$ because $\lambda q/N$ differs from one by at most $qJ/N$. These choices complete the proof of Theorem~\ref{main}.
+
+\section{A certificate at 2,048 coins}
+For \emph{every} $N\ge P=2^{2048}$, the supplied recipe gives $2{,}048$ distinct positive coins with largest coin at most $0.052631579N$ and singleton fraction at least $1-0.000000355018$. This improves the earlier finite certificate at $P+1$ \cite{base}. The singleton fraction is a certified lower bound.
+
+For $P\le N\le16P$, use $q=19$, $H=64$, $L=1984$. All low positions use the unique odd $u_i\in[-19,19]$ with $2^iu_i\equiv1\pmod {19}$. Choose the smallest unit $\lambda\ge N/19$; the following elementary sieve gives $|\lambda-N/19|\le J=2^{24}$. There are at most 233 distinct prime factors because the product of the first 234 primes exceeds $16P$. Sieve by the first $k=\min(8,\omega(N))$ prime divisors using inclusion-exclusion. Their surviving density $\rho$ is at least $1/9$. In any interval of $J$ integers the number surviving is $J\rho$ with error at most $2^k$. For each remaining prime $p$, the number of survivors divisible by $p$ is $J\rho/p$ with the same error bound, again by inclusion-exclusion. The reciprocal sum of these primes is at most $\sum_{i=9}^{233}1/p_i<4/5$ for the ordinary primes in increasing order. Hence there is a unit because $J/45>234\cdot256$. Low radii divided by $N$ are bounded by $1/19+19J/2^{64}$, and high radii by $1/38+19J/N$, choosing the nearest of the 19 grid edits. No additional edits are needed in this example.
+
+For any ordinary collision $|c|\le64\cdot18$. After 12 bits its absolute value is at most 19 by the deterministic contraction. For each of the 38 possible nonzero terminal carries $k$, compute the probabilities of ending at $k$ from each of the 39 possible carries after those 12 bits, using the remaining 1,972 fair input bits. Sum the maximum of each endpoint column. The resulting rational number bounds the fraction with an ordinary collision by the endpoint reconstruction above. One implementation starts from endpoint indicators and takes the backward recursion; the second propagates the 39 starting distributions forward. Both give a bound below $3.550170335\times10^{-7}$. Projection destroys at most $4A_0+2$ further singleton words with $A_0=19\cdot2^L+64\cdot18$. The printed bounds include this cost and are rounded outwards. Such high singleton coverage rules out any folded zero coin or duplicated magnitude. For $N>16P$ the ordinary powers of two give exact coverage and largest coin below $N/32$. The archive contains the coin generator and the complete compressed list for $N=P+1$.
+
+\paragraph{Scope and AI-use disclosure.}
+The terminal carry estimates are the results of the version cited below. The new arguments concern ordinary integer collisions, loss under reduction modulo an arbitrary nearby or larger modulus, and the choice of an invertible multiplier with the necessary small radius. The sieve for finding a nearby unit is an elementary Jacobsthal-function estimate; see also R. C. Vaughan, \href{https://doi.org/10.1017/S0013091500026560}{On the order of magnitude of Jacobsthal\textquotesingle s function}. The author directed the project. OpenAI Codex (GPT-6) developed the arguments, programs and manuscript, including separate mathematical reviews. The reproduction package records finite exhaustive tests of the interval projection, edit selection and carry identities. The limiting estimates have written proofs and await external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu, The Erd\H os distinct subset sums problem in a modular setting, \emph{Acta Arith.} 217 (2025), 295--307. \href{https://doi.org/10.4064/aa231107-13-9}{Article}.
+\bibitem{carry} J. Johnson, Sharp decay of a binary carry and smaller coins for almost-distinct modular subset sums, version 2 (2026). \href{https://doi.org/10.5281/zenodo.24760669}{Preprint and code}.
+\bibitem{base} J. Johnson, How small can the largest coin be when almost all modular subset sums are distinct?, version 2 (2026). \href{https://doi.org/10.5281/zenodo.24755348}{Preprint and code}.
+\end{thebibliography}
+\end{document}

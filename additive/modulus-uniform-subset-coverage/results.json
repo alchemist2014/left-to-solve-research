@@ -1,0 +1,27 @@
+{
+  "projection": {
+    "multiset_modulus_cases": 189282,
+    "positive_tight_support": 31428,
+    "positive_tight_singleton": 4102
+  },
+  "small_systems": {
+    "noncoprime_phase_and_modulus": 88,
+    "raw_collision_pairs": 81329,
+    "retained_central_words": 94464,
+    "systems": 384,
+    "words": 229376
+  },
+  "unit_and_grid": {
+    "unit_choices": 22506,
+    "noncoprime_q_and_n": 4557,
+    "high_grid_bounds": 112530,
+    "max_q_times_unit_error": 285
+  },
+  "distinct_high_edits": {
+    "high_edits": 1940,
+    "needed_extra_step": 39,
+    "avoided_zero_nearest_edit": 36,
+    "maximum_j": 1,
+    "systems": 267
+  }
+}
