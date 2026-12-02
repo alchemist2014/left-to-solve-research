@@ -1,0 +1,11 @@
+{
+  "range": "All subsets of [0,13] containing 0, all shifts through 2*diameter+1",
+  "exhaustive": {
+    "positive_denominator_thresholds": 9475,
+    "sets": 8192,
+    "shifts": 204802,
+    "shifts_checked_by_quadruples": 1666,
+    "thresholds": 32354
+  },
+  "symmetric_lacunary_family": "All pairs for all m from 1 through 30"
+}

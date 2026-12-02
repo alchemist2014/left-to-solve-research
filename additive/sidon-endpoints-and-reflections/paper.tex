@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Hereditary gap bounds for Sidon subsets and reflection symmetry in nearly Sidon sumsets},pdfauthor={Jamar Johnson}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\title{Hereditary gap bounds for Sidon subsets and reflection symmetry in nearly Sidon sumsets}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give partial results on two questions of Erd\H{o}s, S\'ark\"ozy and S\'os about gaps and blocks in integer sumsets. Given any $n$-mark Sidon set, choose two distinct marks uniformly as endpoints. The probability that even one subset with these endpoints has mean squared pair-sum gap at most $T$ is $O(T/\log n)$, uniformly in the set. A one-endpoint bound holds also for marked cuts of cyclic Sidon sets of any order. For a general $n$-element set, let $D=\binom{n+1}{2}-|A+A|$. If $D=o(n^{6/5})$ and the sumset has $o(n^2)$ maximal blocks of some common step, reflection about one center matches all but $o(n)$ marks. Both parent questions remain open in their unrestricted forms.
+\end{abstract}
+
+\section{Pair-sum gaps with prescribed endpoints}
+An integer Sidon set has distinct unordered pair sums, with repeated summands allowed. For $B$ of size $s\ge2$ in such a set put $t=\binom{s+1}{2}$. If $z_1<\cdots<z_t$ are its pair sums, define
+\[
+ G(B)=\frac1t\sum_{i=1}^{t-1}(z_{i+1}-z_i)^2.
+\]
+Problem 2 in Section 12 of \cite{ess}, also catalogued as Erd\H{o}s Problem 153, asks whether $G(B)\to\infty$ for every sequence of growing Sidon sets. Endpoint localization for asymptotically maximum sets appears in the manuscript by Liu \cite{liu}. Yu \cite{yu} gives a near-minimal-diameter estimate for the specified set and a tail bound for a uniform residue cut of a modular Sidon set of order $m\le n^2$. Our probability space consists of marks. A good mark controls all possible deletions made after choosing it.
+
+Let $A$ have $n\ge2$ marks. For a marked origin $a$ take the nonnegative offsets $b-a$ in the integer case. In the cyclic case use $A\subset\Z/m\Z$ with all nonzero ordered differences distinct, and take the whole set of least nonnegative representatives of $A-a$. Denote either offset set by $P_a$. An admissible subset at $a$ is any $B\subseteq P_a$ containing zero, with $|B|\ge2$. Its gaps are measured in the integers. Set
+\[
+ k=\lceil n^{3/4}\rceil,\qquad
+ \mathcal L=\{n2^j:j\ge0,\ j\in\Z,\ n2^j\le k(k-1)/2\},\qquad J=|\mathcal L|.
+\]
+Here $J=\frac12\log_2 n+O(1)$. For $J>0$ put
+\[
+ c_n=\left(1+\frac2J\right)\sqrt{\frac{n+1}{n}}+
+            \frac{\sqrt{k(k-1)J/2}}{n}.
+\]
+In particular $c_n\to1$.
+\begin{theorem}\label{anchor}
+For any $T>0$ and $J>0$, the fraction of origins $a\in A$ for which some admissible $B$ has $G(B)\le T$ is at most $\min\{1,c_n\sqrt{T/J}\}$. This holds for arbitrary integer Sidon parents and cyclic parents as defined above.
+\end{theorem}
+\begin{proof}
+For $L\in\mathcal L$ let $F_a(L)=|P_a\cap[0,2L)|$. Summing the positive offsets uses each positive integer distance at most once. In the integer case this follows by rearranging an equality of positive differences into an equality of unordered sums. In the cyclic case $m\ge n(n-1)+1>2L-1$, so all the positive offsets counted lie among distinct nonzero residues. Thus
+\[
+ \sum_{a\in A}(F_a(L)-1)\le 2L-1,\qquad
+ X_a=\frac{1}{J}\sum_{L\in\mathcal L}\frac{n(F_a(L)+1)}L,\qquad
+ \E_a X_a\le 2+4/J,
+\]
+where the last bound uses $\sum_L n/L<2$.
+
+Suppose $B$ is admissible with $s\ge k$. The cyclic representatives are integer Sidon since two different unordered pairs with the same integer sum would give two distinct ordered pairs with the same nonzero modular difference. Thus $\operatorname{diam}(B)\ge s(s-1)/2$ by counting distinct positive differences. Each shell $[L,2L]$ lies in the span of $B+B$, which runs from zero to $2\operatorname{diam}(B)$. A sum strictly inside it uses only marks below $2L$. Split the shell at those sums. With $F=F_a(L)\ge1$ the number of pieces is at most
+\[
+ 1+\frac{F(F+1)}2\le\frac{(F+1)^2}{2}.
+\]
+Cauchy--Schwarz gives total squared piece length at least $2L^2/(F+1)^2$. The shells have disjoint interiors. Subdividing an original gap decreases the sum of squared lengths. Jensen's inequality for $x^{-2}$ gives
+\[
+ tG(B)\ge 2\sum_{L\in\mathcal L}\frac{L^2}{(F_a(L)+1)^2}
+           \ge \frac{2n^2J}{X_a^2}.
+\]
+If $G(B)\le T$ then $X_a\ge 2\sqrt{nJ/((n+1)T)}$, since $t\le n(n+1)/2$. Markov's inequality gives the first term of $c_n\sqrt{T/J}$.
+
+If $2\le s<k$, the first gap of $B+B$ equals the smallest positive element of $B$. It is at least the distance $g_a$ from $a$ to its next parent mark (clockwise on the circle). Take $g_a=+\infty$ at an integer parent's last mark, where there is no admissible subset. The finite $g_a$ are distinct positive integers by the ordered-difference property. An admissible small $B$ with $G(B)\le T$ forces $g_a\le \sqrt{k(k-1)T/2}$. At most that many origins qualify, giving the second term in the theorem after division by $n$.
+\end{proof}
+\begin{corollary}
+Choose a uniform unordered pair of distinct marks of an integer Sidon set. The probability that some subset with precisely these extreme marks satisfies $G(B)\le T$ is at most
+\[
+ \min\left\{1,\frac{2n c_n^2 T}{(n-1)J}\right\}.
+\]
+In particular the probability tends to zero if $T=o(\log n)$.
+\end{corollary}
+\begin{proof}
+At most $nc_n\sqrt{T/J}$ marks can be minima of qualifying sets. Reflection gives the same bound for maxima. Each admissible endpoint pair determines an ordered choice of minimum and maximum. Multiply the two counts and divide by $\binom n2$.
+\end{proof}
+The outermost marks of the prescribed parent can still be exceptional.
+
+\section{Blocks and reflection symmetry}
+For $n=|A|$ and $S=A+A$ put
+\[
+ D=\binom{n+1}{2}-|S|,\qquad b_d=|\{s\in S:s-d\notin S\}|,\qquad
+ R=\max_s |A\cap(s-A)|.
+\]
+Here $b_d$ counts all maximal blocks of step $d$ separately across the residue classes. Erd\H{o}s, S\'ark\"ozy and S\'os proved a quadratic block bound for exact Sidon sets and asked in Problem~5 of \cite{ess} about nearly Sidon sets, for which $D=o(n^2)$. Their sequel \cite{essii} studies covers by progressions. Pikhurko \cite{pik} considered quasi-Sidon sets with an ambient interval constraint. An earlier project note \cite{prior} gives a construction with $b_1\le n f(n)$ for any prescribed $f(n)\to\infty$ along a sequence. The linear endpoint remains open.
+
+\begin{theorem}\label{reflect}
+Let $A$ range over finite sets of integers with $n\to\infty$. If $D=o(n^{6/5})$ then
+\[
+ \min_{d\ge1} b_d\ \ge\ \frac{n(n-R)}4-o(n^2).
+\]
+Consequently, if $b_d=o(n^2)$ for some sequence of positive steps, a unique reflection center covers $n-o(n)$ marks, in the sense that two distinct centers cannot both cover that many. The reflection-invariant core has deficit at most $D$ and $o(n^2)$ blocks at the chosen step.
+\end{theorem}
+
+Let $u_s$ count unordered representations of $s$ and $h_s=|A\cap(s-A)|$ count ordered ones. Write $e_s=1_{s\in\{2a:a\in A\}}$, so $h_s=2u_s-e_s$. Set $r_t=|A\cap(A-t)|$, $M=\max_{t\ne0}r_t$, $g=\max_s u_s$, $C=\sum_s u_s(u_s-1)$ and $E=\sum_s h_s^2=\sum_t r_t^2$. The last identity counts additive quadruples.
+\begin{lemma}\label{energy}
+For each integer $d>0$,
+\[
+ \binom{r_d}{2}\le D,\qquad
+ 4 b_d\ge 4|S|-E+(n-r_d)^2-4n,\qquad
+ E\le 2n^2-n+4C,\quad C\le gD .
+\]
+\end{lemma}
+\begin{proof}
+Given $x<y$ with $x,x+d,y,y+d\in A$, assign an arrow from $\{x,y+d\}$ to $\{x+d,y\}$. The source identifies the ordered starts $x,y$. The smaller summand strictly increases along the arrow. Thus at each fixed sum with $u_s>0$ there are at most $u_s-1$ possible sources. Summation gives the first inequality.
+
+By exchanging summands in the quadruple count, $T_d=\sum_s h_s h_{s+d}=\sum_t r_t r_{t+d}$. In $E-T_d=\frac12\sum_t(r_t-r_{t+d})^2$, the terms at $-d$ and zero cost $(n-r_d)^2$. For each adjacent occupied pair $(s,s+d)$, $h_s h_{s+d}\ge(2-e_s)(2-e_{s+d})\ge4-2e_s-2e_{s+d}$. There are $|S|-b_d$ such pairs and each diagonal participates in at most two. Thus $4(|S|-b_d)\le T_d+4n$. Expanding $\sum_s(2u_s-e_s)^2$ and using $\sum_su_s=n(n+1)/2$, $\sum_su_se_s\ge n$ and $\sum_se_s=n$ gives the energy bound. Finally $\sum_{s\in S}(u_s-1)=D$ gives $C\le gD$.
+\end{proof}
+For the wider range $D=o(n^2)$ the lemma gives $M=o(n)$, since $r_t=r_{-t}$. If $b_d=o(n^2)$ then $E\ge(3-o(1))n^2$ and $gD\ge(1/4-o(1))n^2$.
+
+\begin{proof}[Proof of Theorem~\ref{reflect}]
+The cores at two different sums $s,t$ meet in at most $r_{s-t}\le M$ marks. Each common mark $x$ gives the ordered pair $s-x,t-x$ with a fixed nonzero difference. For an integer $k\ge1$, call a core large if $u_s\ge k$. Let $H$ be their number and $U$ their total cardinality. Each contains at least $2k-1$ marks. If $v_x$ counts the large cores containing $x$, Cauchy--Schwarz and the intersection bound give
+\[
+ U^2\le n\sum_{x\in A}v_x^2
+     \le n(U+H(H-1)M)\le nU+\frac{nM}{(2k-1)^2}U^2.
+\]
+When $nM<(2k-1)^2$ it follows that $U\le n/(1-nM/(2k-1)^2)$. Small fibers contribute at most $(k-1)D$ to $C$. In a large fiber $u_s(u_s-1)\le g h_s/2$, so $C\le(k-1)D+gU/2$.
+
+From Lemma~\ref{energy}, $M\le(1+\sqrt{1+8D})/2$. Choose $k$ strictly between the following scales in the following asymptotic sense.
+\[
+ \sqrt n(D+1)^{1/4}=o(k),\qquad k=o(n^2/(D+1)).
+\]
+The ratio of the two bounding scales is $(D+1)^{5/4}/n^{3/2}\to0$. Rounding their geometric mean up to an integer suffices. We obtain $U\le(1+o(1))n$ and $kD=o(n^2)$. As $2g\le R+1\le n+1$, Lemma~\ref{energy} gives $E\le2n^2+nR+o(n^2)$. Substitute in the block inequality, using $|S|=n^2/2+o(n^2)$ and $r_d=o(n)$ uniformly in $d$.
+
+A subquadratic block count now gives $R=n-o(n)$. Two cores of this size would meet in $n-o(n)$ marks, contrary to their intersection bound $M=o(n)$. The maximizing core $B=A\cap(s-A)$ is invariant under $x\mapsto s-x$. Restriction can only decrease $\sum_t\max(u_t-1,0)$. Removing $m$ marks erases at most $nm$ sums. Each erased sum creates at most one additional block, so $b_d(B+B)\le b_d(A+A)+n|A\setminus B|=o(n^2)$.
+\end{proof}
+
+\section{Verification and scope}
+Direct enumeration tested every zero-containing integer Sidon parent of size at least two in $[0,25]$, every zero-containing cyclic Sidon parent of size at least two for $3\le m\le35$, and selected subfamilies of larger examples. The first two exhaustive runs respectively covered 273,405 and 2,598,622 anchored subsets. A separate implementation generated parents by ordered differences and checked the shell estimates on 48,668 anchored subsets. In the block problem the primary program tested all 8,192 zero-containing subsets of $[0,13]$ and 204,802 set/step combinations. A second program tested 1,055,511 core intersections and 209,779 combined energy bounds. The package contains sources, ranges and exact output. The asymptotic conclusions use the proofs above. The optimal constants in the endpoint estimate, the optimal deficit threshold in Theorem~\ref{reflect}, and the two unrestricted parent questions remain open.
+
+\paragraph{Research and AI use.} The author directed the research project. OpenAI Codex (GPT-6) developed the arguments and programs and prepared the manuscript. Separate AI review passes rederived the inequalities and wrote independent checkers. Human peer review and scientific priority remain unestablished.
+
+\begin{thebibliography}{9}
+\bibitem{ess} P. Erd\H{o}s, A. S\'ark\"ozy and V. T. S\'os, On sum sets of Sidon sets, I, \emph{J. Number Theory} 47 (1994), 329--347. \href{https://doi.org/10.1006/jnth.1994.1040}{Journal article}.
+\bibitem{liu} Y. L. Liu, Erd\H{o}s \#153: asymptotically maximum case. \href{https://leon2k2k2k.github.io/assets/pdf/erdos/erdos153.pdf}{Corrected manuscript}. See also the \href{https://www.erdosproblems.com/153}{problem discussion}.
+\bibitem{yu} Y. Yu, Erd\H{o}s Problem \#153: lower bounds for Sidon sumset gaps and an exponential tail for modular cuts, 2026. \href{https://doi.org/10.5281/zenodo.24701351}{Preprint}.
+\bibitem{essii} P. Erd\H{o}s, A. S\'ark\"ozy and V. T. S\'os, On sum sets of Sidon sets, II, \emph{Israel J. Math.} 90 (1995), 221--233. \href{https://doi.org/10.1007/BF02783214}{Journal article}.
+\bibitem{pik} O. Pikhurko, Dense edge-magic graphs and thin additive bases, \emph{Discrete Math.} 306 (2006), 2097--2107. \href{https://doi.org/10.1016/j.disc.2006.05.003}{Journal article}.
+\bibitem{prior} J. Johnson, How many blocks can the sums of a nearly Sidon set form?, 2026. \href{https://doi.org/10.5281/zenodo.24734217}{Preprint}.
+\end{thebibliography}
+\end{document}

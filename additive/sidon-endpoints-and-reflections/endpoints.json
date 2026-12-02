@@ -1,0 +1,26 @@
+{
+  "cyclic parents containing 0 at moduli 3..35": {
+    "anchored subsets": 2598622,
+    "arc incidence checks": 30150,
+    "endpoint-pair rank checks": 0,
+    "parents": 53744,
+    "pointwise energy certificates": 664062,
+    "rank checks": 233722
+  },
+  "integer parents containing 0 in [0,25]": {
+    "anchored subsets": 273405,
+    "arc incidence checks": 7224,
+    "endpoint-pair rank checks": 92483,
+    "parents": 9013,
+    "pointwise energy certificates": 79062,
+    "rank checks": 35965
+  },
+  "structured parents, sizes 11,23,47,97 in both settings": {
+    "anchored subsets": 35918,
+    "arc incidence checks": 16,
+    "endpoint-pair rank checks": 6045,
+    "parents": 8,
+    "pointwise energy certificates": 21931,
+    "rank checks": 352
+  }
+}

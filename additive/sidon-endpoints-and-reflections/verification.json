@@ -1,0 +1,29 @@
+{
+  "sandbox": "read-only inputs, network isolation and empty environment",
+  "records": [
+    {
+      "script": "check_endpoints.py",
+      "source_sha256": "e9d6b18fd57524a6a69179d00a67201e7383138db6caac2419e669042c6fd017",
+      "output_sha256": "21b9da546797a4900e534faece84e7242adffc71c9349ff4a787696db6fc3478",
+      "checked_against": "endpoints.json"
+    },
+    {
+      "script": "check_reflections.py",
+      "source_sha256": "6cd27c3331e0d6d7ce6450c30622c934a09676c46e670a82dc84f4ccd5d6e6ed",
+      "output_sha256": "c7eb6c8df58d077782c0ae4825c0cacf82562d4e56c35ec5f3590828e028ace3",
+      "checked_against": "reflections.json"
+    },
+    {
+      "script": "audit_endpoints.py",
+      "source_sha256": "c2f9f0f32d1fce6fadc510f9fad78ac3338eb58be708037dc8428c0b7cb355f9",
+      "output_sha256": "631bce2d69a128561af01e46f48378bfd2dc9e505d6dfc44f507fd28e54d2918",
+      "checked_against": "audit_endpoints.json"
+    },
+    {
+      "script": "audit_reflections.py",
+      "source_sha256": "a95da6b3805279a2a9dde3041b1b2819d12c2d5900a60d584c34a522cda8d1a5",
+      "output_sha256": "86224a923504a896fd13a20f22fae8e93d80d8b85e02b539b635aa38edd67286",
+      "checked_against": "audit_reflections.json"
+    }
+  ]
+}
