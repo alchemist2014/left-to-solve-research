@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Radius separation for exact modular subset sums and the exact radius at shift nine},pdfauthor={Jamar Johnson}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\title{Radius separation for exact modular subset sums and the exact radius at shift nine}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Fix an odd integer $t>1$. Every sufficiently large exact system of $n$ coins
+modulo $N=2^n+t$ has a coin of centered absolute value at least
+$(1/3+\delta_t)N$ for some $\delta_t>0$. The previous additive lower
+gap of order $2^{n/\Omega(t)}$ can therefore be replaced by a linear
+gap at every fixed odd composite shift. At $t=9$ the minimum possible
+largest coin is eventually exactly $11\cdot2^n/32+3$, for both parities.
+We use the carry classification for fixed odd shifts and the dynamics
+of doubling on the circle. The rank threshold is ineffective.
+\end{abstract}
+
+\section{Fractional separation}
+An $n$-element residue set is \emph{exact} when its $2^n$ subset sums
+are all distinct. Put $N=2^n+t$, $\|x\|_N=\min_{j\in\Z}|x-jN|$, and
+$R(A)=\max_{a\in A}\|a\|_N$. On $\T$ use $\|x\|$ for distance to the
+nearest integer. Cambie, Gao, Kim and Liu studied the modular version of
+the Erd\H{o}s distinct subset sums question and the one-third lower bound
+\cite{cgkl}. The fixed-odd-shift classification \cite{odd,carry} gives
+$R(A)\ge N/3+C_t2^{n/\Omega(t)}$ for fixed odd $t>1$ and large $n$.
+\begin{theorem}\label{gap}
+For every fixed odd $t>1$ there is $\delta_t>0$ such that all exact sets
+at all sufficiently large ranks satisfy $R(A)\ge(1/3+\delta_t)N$.
+\end{theorem}
+Up to individual signs, the classification expresses the actual coins
+as $\lambda 2^i w_i$ $(0\le i<n)$ for a unit $\lambda\bmod N$.
+Here $w_i$ are bounded positive odd integers. The carry rule starts at
+the partition $(t)$ and ends, after the prescribed high ones, at the
+all-ones partition. An even part $a$ splits into two copies of $a/2$,
+and an odd part $a$ splits into $(a+w_i)/2,(a-w_i)/2$. All children must
+be nonnegative and zeros are discarded. Each nonstationary letter
+strictly increases the number of parts; there are at most $t-1$.
+A stationary state is homogeneous of weight $w\mid t$, and its looping
+letter is $w$. Every positive part at an earlier state is a sum of its
+descendants at a later state. Thus if a homogeneous state of weight $v$
+is reached, $v$ divides all earlier parts and all earlier letters:
+each letter is the difference of the children of an odd part, and at
+least one part is odd since the total is odd.
+
+\begin{proof}[Proof of Theorem~\ref{gap}]
+Otherwise the earlier one-third lower bound gives a sequence of ranks
+tending to infinity with $R(A)/N\to1/3$. Extract one loop-erased path
+and stationary block lengths that are each fixed or tend to infinity.
+Call the latter blocks long. At least one exists. The bridges between
+long blocks have fixed lengths, including the one across the ends of
+the word. Let $w_1,\ldots,w_m$ be the long weights in their temporal
+order and pass to limits of their beginning and ending phases and all
+bridge phases. The phase at position $i$ in a block of weight $w$ is
+$y_i=w2^i\lambda/N\in\T$. It doubles at every step within that block.
+
+If $b$ steps separate one long end from the following long start,
+then on every grid
+\[
+  D y_{\rm start,next}=2^b y_{\rm end,old}\quad(\bmod 1),
+  \qquad D=w_{\rm old}/w_{\rm next}.
+\]
+On the wrapping bridge $D=tw_m/w_1$ with a minus sign on the right,
+because $2^n\equiv-t\bmod N$. The $D$ are odd integers and their
+product is $t$.
+
+The points whose entire forward doubling orbit stays within norm $1/3$
+are $0$ and $\pm1/(3\cdot2^j)$, $j\ge0$. Below a quarter the norm
+doubles. A first quarter crossing with an allowed successor must reach
+exactly a third, and doubling forever below a quarter forces zero.
+Every limiting long start lies in this set. For a bound
+$U=1/3+o(1)$, a nonterminal quarter crossing puts the following
+norm in $[1-2U,U]$. This interval is above a quarter for large $n$
+and traps the subsequent observed norms. In particular, if a start
+tends to a third up to sign, its entire block lies uniformly within
+$o(1)$ of the pair of thirds.
+
+If a limiting endpoint is a third up to sign, the bridge equation
+makes $D y_{\rm start,next}$ a third up to sign. The limiting next
+start must itself be a third: multiplying a survivor with $j>0$ by
+an odd integer does not remove the factor $2$ from its reduced
+denominator. Iterating, the phases of every long block all lie
+uniformly close to the pair of thirds. Take the small real centered
+lifts $e_i$ of $3y_i$. Their doublings within blocks and the finitely
+many bridge relations $D e_{\rm start,next}=\pm2^b e_{\rm end,old}$
+then hold as real equalities. Going around the circle gives
+$t e_{\rm start}=-2^n e_{\rm start}$, so this lift vanishes exactly.
+The stationary coin at the start is a unit, since $w\mid t$, and
+cannot have additive order at most three for $N>3$.
+
+Hence no limiting long endpoint is a third. No such block can have
+a nonterminal quarter crossing infinitely often. Every long block
+therefore doubles in norm through its endpoint, and its start tends to
+zero. On a bridge to a lower homogeneous weight $v$, use the phases
+$z_i=v2^i\lambda/N$. The observed coin at each bridge position and
+its adjacent endpoints is an odd bounded multiple of $z_i$, by the
+divisibility proved above. At the terminal position $z_i$ tends to
+zero. If $2z_i\to0$, the only possible cluster points of $z_i$ are
+zero and the antipode. The odd observed multiple excludes the antipode.
+Working backwards across the fixed bridge, its observations and the
+preceding endpoint all tend to zero.
+
+On the wrapping bridge let the raw phase before wrapping be
+$z_i=((t/w_1)^{-1}2^i\lambda\bmod N)/N$, using the modular inverse.
+Continuing by doubling gives $z_{n+j}=-w_1 2^j\lambda/N\bmod1$.
+Observed multipliers before wrapping are $w_i(t/w_1)$ (with $w_i$ here
+the letter at the position) and afterwards are $-w_j/w_1$, integral
+by the earlier-letter divisibility at the first long state.
+The same backwards argument applies. Each long block doubles in norm
+up to an endpoint tending to zero. Every observation now tends to
+zero uniformly, contradicting $R(A)/N\to1/3$.
+\end{proof}
+
+\section{The exact nine-shift minimum}
+\begin{theorem}\label{nine}
+For all sufficiently large $n$, with $P=2^n$ and $N=P+9$,
+\[
+       \min_{A\ {\rm exact}} R(A)=\frac{11P}{32}+3
+                                   =\frac{N+P/32}{3}.
+\]
+\end{theorem}
+Representatives at the claimed value are specified below. The proof
+from the carry classes works for $n\ge8$ whenever these classes
+exhaust the exact sets. The cited classification gives this exhaustion
+eventually.
+
+The only possible stationary weights are $9,3,1$. By multiplying by
+$2^{-a}$, an initial loop of $a$ digits of weight 9 becomes $a$
+final binary powers up to signs, since $9\equiv-2^n$. The loop-erased
+paths from $(9)$ to all ones are listed by their letters below:
+\[
+\begin{array}{c|l}
+\text{passes through }(3,3,3)&3311\\
+\text{avoids }(3,3,3)&1111,\ 11311,\ 1311,\ 15111,\ 15311,\ 155111,\\
+ &3111,\ 5111,\ 53111,\ 55111,\ 57111,\ 7111 .
+\end{array}
+\]
+This finite list follows by the two-child rule: at each partition try
+each odd letter up to its smallest odd part, discard self-loops and
+recurse. Proper steps increase the number of parts. The companion
+script outputs the displayed list. Thus the sole varying family has
+two blocks $3\cdot2^i$ for $i<k$ and $2^i$ for $i\ge k$.
+Multiplying by $3\,2^{-k}$ interchanges the block lengths up to signs.
+
+\begin{lemma}
+If both block lengths are at least four, every unit scaling in this
+two-block family has radius greater than $11N/32$.
+\end{lemma}
+\begin{proof}
+Suppose the bound holds with $U=11/32$ on circle norms. At both block
+boundaries $3y_{\rm next}=\pm2y_{\rm end}$. A nonterminal quarter
+crossing in the old block puts its endpoint in $[5/16,11/32]$ in norm.
+It would follow that $\|3y_{\rm next}\|\in[5/16,3/8]$.
+But no phase $y$ with four allowed doublings (positions $0,1,2,3$)
+has $\|3y\|$ in that interval. If none of the first three positions
+crosses a quarter, $\|y\|\le11/256$. Otherwise at a first crossing
+$r=0,1,2$ one has $2^r\|y\|\in[21/64,11/32]$ by the next bound.
+Accordingly $\|3y\|$ is at most $1/32$ for $r=0$, at least $31/64$
+for $r=1$, and at most $33/128$ for $r=2$.
+
+Neither block can therefore have a nonterminal quarter crossing.
+Each doubles up to its end and both starts have norm at most $11/256$.
+Both ends have $\|2y_{\rm end}\|\le33/256$. An end above a quarter
+would instead give at least $5/16$. Thus neither block folds and
+the boundary relations between small centered lifts are real
+equalities. They imply $9y_{\rm start}=-2^n y_{\rm start}$, impossible
+for a nonzero coin.
+\end{proof}
+
+In all other cases, after the block interchange if needed, the
+high tail is $8,16,\ldots,2^{n-1}$. From the list of paths and the
+four possible initial blocks of threes of length $0,1,2,3$, the
+three low coins are
+\[
+\begin{array}{llll}
+(1,2,4)&(1,2,12)&(1,6,4)&(1,10,4)\\
+(1,10,12)&(1,10,20)&(3,2,4)&(3,6,4)\\
+(3,6,12)&(5,2,4)&(5,6,4)&(5,10,4)\\
+(5,14,4)&(7,2,4).
+\end{array}
+\]
+
+Put $T=(N+P/32)/3<11N/32$. For contradiction assume that a unit
+$\lambda$ gives radius strictly below $T$, and take its sign so
+$a=\|8\lambda\|_N\equiv8\lambda\pmod N$. Write
+$\lambda=(a+jN)/8$ with $0\le j<8$. If $a<N/20$ then $j=0$.
+Indeed for a nonzero $j$ choose a low coin $d$ of valuation
+$2-v_2(j)$, present in every head. Its norm is at least
+$N/2-20a/8>3N/8>T$. In particular $8\mid a$ in the small case.
+
+The common tail is $y_i=\|2^i a\|_N$, $0\le i\le n-4$. If the
+first quarter crossing is only the last or never occurs, then
+$a<16T/P<6$ at $n\ge8$, contradicting $8\mid a$. Otherwise let $r$
+be the first crossing. All subsequent terms stay above the quarter
+since $N-2T>N/4$. Thus, writing
+\[
+ z=3a-2^{n-r},\qquad B=2^r z-9,\qquad
+ 3y_{r+i}-N=(-2)^i B,
+\]
+one of the last two displacements is positive and at least
+$2^{n-5-r}|B|$. Here $B=0$ is impossible since $3\nmid N$.
+From $3T-N=P/32$ it follows that $|z-9/2^r|<1$.
+If $r\ge3$ then $a<T/2^r<N/20$, which forces $8\mid a$ and
+$8\mid z$ since $n-r\ge5$. The sole candidate $z=0$ is incompatible
+with $3a=2^{n-r}$.
+
+For $r=0$ the strict inequality forces $z=9$, inconsistent with
+$2^n+z\equiv0\pmod3$. For $r=1$, $z=4$ at even $n$ and $z=5$
+at odd $n$, by the same integrality congruence. Thus $B=-1$ and
+$+1$, respectively; the final displacement $(-2)^{n-5}B$ equals
+$P/32$, contradicting strict inequality. For $r=2$ the two candidates
+are 2 and 3, of which only $z=2$ at even $n$ satisfies integrality.
+Now $a=(P+8)/12$, $j=2$ and $\lambda=(25P+224)/96$. The centered
+values of $2\lambda,6\lambda,10\lambda,14\lambda$ are, respectively,
+\[
+ (46P+416)/96,\ (42P+384)/96,\ (38P+352)/96,\ (34P+320)/96.
+\]
+These forms follow by direct reduction for $P\ge256$ and all exceed
+$T=(33P+288)/96$. Every head includes one of these four coins.
+This proves the lower bound.
+
+For even $n$ take the binary head with $\lambda=(P+8)/24$.
+Here $a=(P+8)/3$ and $r=0,B=-1$. For odd $n$ take the head
+$(1,2,12)$ with $\lambda=(7P+64)/48$; here $a=(P/2+5)/3$
+and $r=1,B=1$. These multipliers are integers for their indicated
+parities. Since $3\cdot2^r a-N=B=\pm1$ they are units.
+The heads are below $T$ in norm; for the odd head
+$\|12\lambda\|_N=P/4+2$. In both cases the signed displacement
+recurrence gives maximal positive displacement $P/32$.
+It is the actual orbit: entry occurs at the stipulated $r$, and
+all the indicated post-entry candidates lie within the quarter
+and half thresholds, since their displacements have magnitude at
+most $P/16$. This proves Theorem~\ref{nine}.
+
+\section*{Verification and AI-use disclosure}
+The companion enumeration scanned every signed unit in every short
+head and every two-block split for ranks $6$ through $23$. Independent
+search over arbitrary small sets appears with the data. The finite
+checks support the arguments and do not establish an effective
+classification threshold. The author directed the research. OpenAI Codex (GPT-6) developed the proofs and programs, drafted the manuscript,
+and conducted separate mathematical reviews. External peer review
+and mathematical priority remain open.
+
+\begin{thebibliography}{9}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu, The Erd\H{o}s distinct
+subset sums problem in a modular setting, \emph{Acta Arith.} \textbf{217}
+(2025), 295--307. \href{https://doi.org/10.4064/aa231107-13-9}{Journal article}.
+\bibitem{odd} J. Johnson, Classification and enumeration of distinct
+subset sums at fixed odd modular shifts, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.24754921}{Archived manuscript}.
+\bibitem{carry} J. Johnson, Structure, radius and enumeration of exact modular
+subset sums with a dyadic chain, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.24753660}{Archived manuscript}.
+\end{thebibliography}
+\end{document}

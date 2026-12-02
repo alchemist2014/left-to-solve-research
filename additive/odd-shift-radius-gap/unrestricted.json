@@ -1,0 +1,20 @@
+[
+  {
+    "rank": 5,
+    "candidate": 14,
+    "lower_radius_witness": true,
+    "visited": 211
+  },
+  {
+    "rank": 6,
+    "candidate": 25,
+    "lower_radius_witness": false,
+    "visited": 9914
+  },
+  {
+    "rank": 7,
+    "candidate": 47,
+    "lower_radius_witness": false,
+    "visited": 742765
+  }
+]
