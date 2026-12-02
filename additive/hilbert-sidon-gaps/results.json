@@ -1,0 +1,33 @@
+{
+  "energies": {
+    "sets": 8178,
+    "sidon_sets": 280,
+    "window_tests": 98214,
+    "max_diameter": 13
+  },
+  "regulators": {
+    "cases": 230,
+    "core_sizes": [
+      3,
+      12
+    ],
+    "steps": [
+      1,
+      23
+    ]
+  },
+  "prescribed_sizes": {
+    "instances": 34,
+    "minimum_size": 29,
+    "maximum_size": 139
+  },
+  "even_orders": {
+    "sets_and_orders": 65,
+    "multiset_pairs": 622,
+    "orders": [
+      2,
+      4,
+      6
+    ]
+  }
+}

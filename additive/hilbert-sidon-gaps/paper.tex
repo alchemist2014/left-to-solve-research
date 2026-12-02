@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Endpoint harmonic mass and gaps in Sidon differences and sums}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound the harmonic mass of the extreme positive differences and sums of any finite integer set in terms of its repeated short differences. For an $n$-mark Sidon set this gives lower bounds $(2/\pi-o(1))\log n$ and $(4/\pi-o(1))\log n$ for the largest successive gaps in the positive difference set and the sumset, respectively. Both largest gaps diverge whenever the positive-difference deficit is $o(n^2)$. For every $F(n)\to\infty$ and every sufficiently large $n$ we construct an $n$-element set whose two largest gaps are at most $F(n)$, whose sum and difference deficits are $o(n^2)$, and which has a Sidon subset of size $n-o(n)$. We also obtain finite logarithmic gap bounds for the full sumset of every fixed even-order $B_{2k}$ set.
+\end{abstract}
+
+\section{Finite endpoint bounds}
+
+For a set $A$ of $n\ge3$ distinct integers, let $P$ be its set of positive differences and $Q=A+A$ its set of sums, including doubles. Write $G$ and $\Gamma$ for the largest spacings between successive members of $P$ and $Q$, respectively. A Sidon set has distinct unordered pair sums, equivalently distinct positive differences. Translate $A$ to have minimum $0$ and maximum $D$. For positive integers $t$ define
+\[
+ r_t=\#\{a:a,a+t\in A\},\qquad
+ S=\sum_{t>0}(r_t-1)_+=\binom n2-|P|.
+\]
+For an integer $h\ge1$ put
+\[
+ W_h=\sum_{1\le t<h}(h-t)(r_t-1)_+,\qquad
+ V_h=1+\frac{n-1}{h}+\frac{2W_h}{h^2},\qquad
+ L_h=\log\left(1+\frac{D}{2h}\right).
+\]
+Here and below logarithms are natural.
+
+Erd\H{o}s, S\'ark\"ozy and S\'os proved $\Gamma\ge c\log n$ for finite Sidon sets in Theorem~5 of \cite{ess}. Their last question in Section~12, Problem~6 asks whether $G$ must tend to infinity. The earlier note \cite{prior} proved $G\ge(1/4-o(1))\log n$ by disjoint endpoint bins. We give a larger coefficient and control both gaps under a local repetition hypothesis. Ruzsa \cite{ruzsa} obtained upper constructions for the largest sum gap, including a logarithmic upper bound on a long interior interval. O'Bryant \cite[Corollary~6]{obryant} gave a quantitative sum-gap limsup for infinite $B_h$ sets in a growing ambient region. The bounds here use the cardinality and two endpoints of an arbitrary finite set.
+
+\begin{theorem}\label{t}
+Let $P^*=\{D-d:d\in P,\ d>D/2\}$, and for $B\subset[0,2D]$ write $B_0=B\cap[0,D/2)$. Then
+\begin{align}
+\frac{L_h}{G}&\le \sum_{e\in P^*}\frac1{e+h}
+             \le \frac\pi2 V_h,\label{eq:diff}\\
+\frac{2L_h}{\Gamma}&\le
+ \sum_{s\in Q_0}\frac1{s+h}
+ +\sum_{s\in(2D-Q)_0}\frac1{s+h}
+             \le \frac\pi2 V_h+\frac{n}{2h}.\label{eq:sum}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+The full list $\{D-d:d\in P\}$ starts at zero. It reaches $D/2$ or beyond, because the smallest spacing between consecutive marks is at most $D/(n-1)$. Its successive spacings are at most $G$. Cutting $[0,D/2]$ at its interior members partitions the interval into subintervals of length at most $G$. On each the decreasing integrand $(x+h)^{-1}$ is bounded by its value at the left endpoint. Integration gives the first inequality of \eqref{eq:diff}. The full lists $Q$ and $2D-Q$ both run from zero to $2D$ with spacings at most $\Gamma$. The same argument at each end gives the lower bound in \eqref{eq:sum}.
+
+Put $A_L=\{a\in A:2a<D\}$ and $A_R=\{D-a:a\in A,\ 2a>D\}$. Smooth each coordinate by an interval of length $h$:
+\[
+ f(u)=\frac1h\sum_{a\in A_L}\mathbf1_{[a,a+h]}(u),\qquad
+ g(v)=\frac1h\sum_{b\in A_R}\mathbf1_{[b,b+h]}(v).
+\]
+For $t>0$, the total number of within-side pairs at distance $t$ is at most $r_t$, since they use disjoint classes of original marks. Expanding the two squared norms and counting interval overlaps gives
+\[
+ \|f\|_2^2+\|g\|_2^2
+ \le\frac nh+\frac2{h^2}\sum_{1\le t<h}(h-t)r_t
+ \le V_h .
+\]
+The final bound uses $\sum_{1\le t<h}(h-t)=h(h-1)/2$.
+
+For nonnegative square-integrable functions $u,v$ on the positive half-line the classical Hilbert integral bound gives
+\[
+ H(u,v):=\iint\frac{u(x)v(y)}{x+y}\,dx\,dy
+ \le\frac\pi2(\|u\|_2^2+\|v\|_2^2).
+\]
+Indeed $2u(x)v(y)\le u(x)^2\sqrt{x/y}+v(y)^2\sqrt{y/x}$ and
+$\int_0^\infty y^{-1/2}(x+y)^{-1}dy=\pi/\sqrt{x}$.
+On the smoothing rectangle for a coordinate pair $a,b$, the mean of $x+y$ is $a+b+h$. Convexity therefore makes its kernel average at least $1/(a+b+h)$. The integrable singularity at the corner $x=y=0$ does not change Jensen's inequality.
+
+Every $e\in P^*$ has a representation $e=a+b$ with $a\in A_L$, $b\in A_R$. Thus its harmonic sum is at most $H(f,g)$, proving \eqref{eq:diff}. Each sum $s\in Q_0$ uses two left marks. An off-diagonal representation contributes two ordered rectangles, a diagonal representation one. Writing $a$ for a left coordinate, we obtain
+\[
+ \sum_{s\in Q_0}(s+h)^{-1}\le \tfrac12 H(f,f)
+                       +\tfrac12\sum_{a\in A_L}(2a+h)^{-1}.
+\]
+Reflection gives the same inequality with $g,A_R$ for the other end. The diagonal correction summed over the two sides is at most $n/(2h)$. Applying the Hilbert estimate proves \eqref{eq:sum}.
+\end{proof}
+
+\begin{corollary}\label{asym}
+Put $R=D/(n+2S)$. As $R\to\infty$ one has
+\[
+G\ge \frac2\pi\bigl(\log R-\log\log R-O(1)\bigr),\qquad
+\Gamma\ge \frac4\pi\bigl(\log R-\log\log R-O(1)\bigr).
+\]
+In particular both quantities diverge if $S=o(n^2)$. For Sidon sets take $R\ge(n-1)/2$. If every $r_t\le b$ for a fixed integer $b\ge1$, then the lower bounds are $(2/(\pi b)-o(1))\log n$ and $(4/(\pi b)-o(1))\log n$, respectively.
+\end{corollary}
+
+\begin{proof}
+Since $W_h\le hS$, take $h=\lceil(n+2S)\log R\rceil$ in Theorem~\ref{t}. Then $V_h\le1+1/\log R$, $n/h\le1/\log R$ and $L_h\ge\log R-\log\log R-O(1)$. Also $D\ge|P|=\binom n2-S$. For the last assertion the squared-norm bound before estimating $V_h$ is at most $b+(n-b)/h$, while $D\ge\binom n2/b$. Now take $h=\lceil n\log n\rceil$.
+\end{proof}
+
+\begin{corollary}\label{higher}
+Fix $k\ge1$. If $A$ is any $n$-element $B_{2k}$ set of integers, then as $n\to\infty$ the largest successive gap in the positive differences of $kA$ is at least $(2/\pi-o_k(1))\log n$. The largest successive gap in $2kA$ is at least $(4/\pi-o_k(1))\log n$. Repetition of summands is allowed.
+\end{corollary}
+\begin{proof}
+The $B_{2k}$ property is uniqueness of each $2k$-term sum up to permutation. Padding with fixed marks implies the same uniqueness for $k$-term sums, so $B=kA$ has $\binom{n+k-1}{k}$ elements. An ordered difference of two disjoint $k$-multisets determines both multisets: equality of differences gives equality of two $2k$-sums, so the signed multiplicity vectors agree. For disjoint multisets the positive and negative parts already use $k$ entries each, leaving no entries for cancellation in another pair.
+
+The number of pairs of $k$-multisets sharing an entry is at most $n\binom{n+k-2}{k-1}^2=O_k(n^{2k-1})$, by removing a common entry. Hence the positive-difference deficit of $B$ is at most this quantity. Its diameter $D_B$ satisfies $2D_B+1\ge |2B|=\binom{n+2k-1}{2k}$. The ratio in Corollary~\ref{asym} for $B$ is therefore $\gg_k n$. The conclusion follows since $B+B=2kA$.
+\end{proof}
+
+\section{Simultaneously small gaps after adding few marks}
+
+\begin{theorem}\label{construction}
+For every real function $F(n)\to\infty$ and every sufficiently large integer $n$, there exists an $n$-mark set $A$ of diameter $4n^2\le D\le9n^2$ with $G,\Gamma\le F(n)$. Deleting $O(1+n/\sqrt{F(n)})$ marks recovers a Sidon set. The two deficits of $A$, $\binom n2-|P|$ and $\binom{n+1}2-|Q|$, are each $O(n+n^2/\sqrt{F(n)})$. The implied constants are absolute.
+\end{theorem}
+\begin{proof}
+Let $w=\min(\lfloor F(n)\rfloor,n^2)$, let $l$ be the smallest integer with $wl^2\ge4n^2$, and set $D=wl^2$. For large $n$ we have $l=O(1+n/\sqrt{F(n)})=o(n)$ and $D\le(2n+\sqrt w)^2\le9n^2$. Use the rectangular difference basis
+\[
+ T=w\{0,1,\ldots,l-1\}\ \cup\ wl\{1,\ldots,l\}.
+\]
+It has $2l$ marks. For $1\le j\le l^2$, write $j=ml-i$ with $m=\lceil j/l\rceil$ and $0\le i<l$. Thus $T-T$ covers every multiple of $w$ between $-D$ and $D$. The union of $T$ and $D-T$ has sumset containing $D+(T-T)$ and therefore every multiple of $w$ between $0$ and $2D$. Any superset inside $[0,D]$ still has both largest gaps at most $w$. Restricted difference bases are classical; see, for example, Erd\H{o}s and G\'al \cite{gal}.
+
+Set $m=n-4l$, which tends to infinity. For an $m$-mark Sidon core use the Erd\H{o}s--Tur\'an construction \cite{et,ruzsa}: choose an odd prime $n\le p<2n$ by Bertrand's postulate and take $2pi+(i^2\bmod p)$, $0\le i<m$, with least nonnegative remainders. All these marks are less than $2pn\le4n^2$. For two equal pair sums the quotients on division by $2p$ give equal sums of indices. Reducing the remainders modulo $p$ gives equal sums of squares and hence equal products of indices modulo the odd prime. The two index pairs are roots of the same quadratic over $\mathbb F_p$ and have representatives below $p$, proving the Sidon property.
+
+The union of the core, $T$ and $D-T$ has at most $m+4l=n$ elements. Add unused marks from $[0,D]$ until the prescribed size is reached. The endpoints are already present. The core supplies $\binom m2$ distinct positive differences and $\binom{m+1}2$ distinct sums, giving the asserted deficit bounds. Deleting exactly $4l$ marks from the final set leaves the core.
+\end{proof}
+
+Thus both largest gaps must diverge when the relative positive-difference deficit vanishes. They can diverge arbitrarily slowly even if the relative sum deficit and the proportion of marks outside a Sidon core vanish as well. For any proposed divergent cardinality-only rate one can take its square root as $F$. The construction does not determine the optimal rate at a prescribed numeric deficit. Corollary~\ref{asym} assumes control of repeated positive differences. Divergence under a vanishing relative sum deficit alone remains outside these estimates.
+
+\paragraph{Verification.} The exact checker tested both bounds in Theorem~\ref{t} on all 8,178 integer sets with endpoints $0,D$, at least three marks and $2\le D\le13$, using 98,214 smoothing widths. It also checked the regulator on 230 examples and verified exact cardinality and both gaps on 34 further examples. A separate implementation made 20 prescribed-size checks up to 256 marks. The accompanying data include bounded checks of the multiset argument in Corollary~\ref{higher}. The asymptotic results follow from the written proofs.
+
+\paragraph{AI-use disclosure.} The author directed this research. OpenAI Codex (GPT-6) developed the proofs, programs and manuscript and performed separate verification passes. External peer review is pending.
+
+\begin{thebibliography}{9}
+\bibitem{ess} P. Erd\H{o}s, A. S\'ark\"ozy and V. T. S\'os, On sum sets of Sidon sets, I, \emph{J. Number Theory} \textbf{47} (1994), 329--347. \href{https://doi.org/10.1006/jnth.1994.1040}{Journal article}.
+\bibitem{prior} J. Johnson, A logarithmic gap between consecutive positive differences of a finite Sidon set, preprint, 2026. \href{https://doi.org/10.5281/zenodo.24733174}{Zenodo archive}.
+\bibitem{ruzsa} I. Z. Ruzsa, Sumsets of Sidon sets, \emph{Acta Arith.} \textbf{77} (1996), 353--359. \href{https://doi.org/10.4064/aa-77-4-353-359}{Journal article}.
+\bibitem{obryant} K. O'Bryant, On the thickness of infinite generalized Sidon sets, II: $B_h$-sets in $\mathbb Z^d$, 2026. \href{https://arxiv.org/abs/2607.23795v2}{arXiv:2607.23795v2}.
+\bibitem{et} P. Erd\H{o}s and P. Tur\'an, On a problem of Sidon in additive number theory, and on some related problems, \emph{J. London Math. Soc.} \textbf{16} (1941), 212--215. \href{https://doi.org/10.1112/jlms/s1-16.4.212}{Journal article}.
+\bibitem{gal} P. Erd\H{o}s and I. S. G\'al, On the representation of $1,2,\ldots,N$ by differences (1948). \href{https://combinatorica.hu/~p_erdos/1948-09.pdf}{Original paper}.
+\end{thebibliography}
+\end{document}
