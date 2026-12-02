@@ -1,0 +1,45 @@
+{
+  "models": {
+    "shifts": [
+      9,
+      15,
+      21,
+      25,
+      27,
+      45,
+      81
+    ],
+    "rank_upper": 18,
+    "direct_subset_cases": 5304,
+    "full_graph_cases": 3200
+  },
+  "orbits": {
+    "n": 8,
+    "t": 9,
+    "modulus": 265,
+    "phi": 208,
+    "splits": [
+      1,
+      2,
+      3
+    ],
+    "per_split": [
+      26624,
+      26624,
+      26624
+    ],
+    "total_distinct_signed_dilates": 79872
+  },
+  "even_lifts": [
+    {
+      "parent_modulus": 25,
+      "parents": 2,
+      "children": 32
+    },
+    {
+      "parent_modulus": 50,
+      "parents": 32,
+      "children": 1024
+    }
+  ]
+}

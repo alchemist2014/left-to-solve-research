@@ -1,0 +1,17 @@
+{
+  "environment": "read-only source files, isolated networking, empty process environment",
+  "checks": [
+    {
+      "script": "check.py",
+      "source_sha256": "bcceff1114de5dd7764eeb26291422be798efcaf96c72a8b88cf5b41317d8830",
+      "output_sha256": "a12a571a9a3df1db027290cb386b516bfb453c842bfdb2820f52affefd786722",
+      "checked_against": "results.json"
+    },
+    {
+      "script": "independent_check.py",
+      "source_sha256": "6e5ae24533020ba34e0924e210d57bfd1b5a2a5f9af26f81fdb9a7170c450433",
+      "output_sha256": "7b3f0dc0587268915a3bb024f4a55af1aa36a7804d19371954867727c7b38403",
+      "checked_against": "independent.json"
+    }
+  ]
+}

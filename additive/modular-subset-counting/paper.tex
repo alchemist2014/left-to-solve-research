@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A negative answer to the modular subset-sum counting question of Cambie, Gao, Kim and Liu},pdfauthor={Jamar Johnson}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Om}{\Omega}
+\title{A negative answer to the modular subset-sum counting question of Cambie, Gao, Kim and Liu}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $F_t(n)$ count the $n$-element subsets of $\mathbb Z/(2^n+t)\mathbb Z$ with distinct subset sums. Cambie, Gao, Kim and Liu asked whether $F_t(n)=O_t((2^n+t)^{2+v_2(t)})$. We give a negative answer for every fixed $t$ with composite odd part. For odd composite $t$ we construct $\gg_t n^{\Omega(t)-1}$ inequivalent sets, each giving $2^{n-1}\varphi(2^n+t)$ distinct sets under signs and unit dilation. Here $\Omega$ counts prime factors with multiplicity. The construction extends a fixed shift-nine example of the original authors. The run lengths of a signed doubling graph distinguish the classes. An elementary lift gives the even shifts.
+\end{abstract}
+
+\section{The count}
+Let $F_t(n)$ denote the number of unordered $n$-element subsets $A$ of $\Z/N\Z$, $N=2^n+t$, whose $2^n$ subset sums are distinct. Cambie, Gao, Kim and Liu \cite{cgkl} asked whether $F_t(n)=O_t(N^{2+v_2(t)})$ for each $t\ge1$. We refer to the first bullet in Section~7 of their preprint. The count is of actual subsets, before quotienting by equivalence. Their Corollary~1.6 at shift one explicitly counts the sign variants.
+
+\begin{theorem}\label{main}
+Fix $t=2^a s$ with $s$ odd and composite, and put $L=\Omega(s)$, $M=2^{n-a}+s$ and $N=2^n+t=2^aM$. For every sufficiently large $n$,
+\[
+    F_t(n)\gg_t N^{2+a}\, n^{L-1}\frac{\varphi(M)}{M}.
+\]
+In particular $F_t(n)/N^{2+a}\to\infty$. For odd $t$ there are $\gg_t n^{L-1}$ different equivalence classes under independent signs and common unit dilation, each with exactly $2^{n-1}\varphi(N)$ sets.
+\end{theorem}
+
+At $t=9$ the essential examples have the form
+\[
+ \{3\cdot 2^i:0\le i<j\}\ \cup\ \{2^i:j\le i<n\}.
+\]
+Appendix~B of \cite{cgkl} uses $j=4$ to exhibit a class having no positive representative with total sum smaller than $N$. Our count varies $j$, proves the resulting classes distinguishable, and counts all their signed dilates. The construction remains within the second kind of perturbation discussed by those authors. Their separate questions about the largest element and the structure of arbitrary sets remain open in general.
+
+\section{A construction with no modular collisions}
+\begin{lemma}\label{carry}
+Suppose $s$ is odd and positive, and $s,d_0,\ldots,d_{m-1}$ are positive odd integers satisfying $d_0\mid s$ and $d_{i+1}\mid d_i$. The indexed coins $2^id_i$, $0\le i<m$, have distinct subset sums modulo $2^m+s$.
+\end{lemma}
+\begin{proof}
+A collision gives
+\[
+ \sum_{i=0}^{m-1}2^i d_i\delta_i=z(2^m+s),
+ \qquad \delta_i\in\{-1,0,1\},
+\]
+for some nonzero digit vector. If $z=0$, its lowest nonzero digit gives a unique lowest 2-adic valuation on the left, a contradiction. Reverse the signs to take $z>0$. Set $c_0=zs$ and $c_{i+1}=(c_i-d_i\delta_i)/2$. The displayed equality ensures each $c_i$ is integral, since $2^i c_i=zs-\sum_{j<i}2^j d_j\delta_j$ is divisible by $2^i$. If $c_i\ge0$ and $d_i\mid c_i$, then either $c_i\ge d_i$ or $c_i=0$. In the latter case the oddness of $d_i$ and integrality force $\delta_i=0$. Thus $c_{i+1}\ge0$ and $d_i\mid c_{i+1}$, since $d_i$ is odd. Divisibility by the next coefficient follows. Induction gives $c_m\ge0$, whereas the displayed equality gives $c_m=-z$.
+\end{proof}
+
+\section{Distinguishing and counting the sets}
+For this section take $t=s$ odd composite and use $n$ for the number of coins. Fix a strict chain
+\[
+  s>w_1>w_2>\cdots>w_L=1,\qquad
+  w_1\mid s,\quad w_{j+1}\mid w_j,\quad L=\Omega(s).
+\]
+For example, divide $s$ successively by its prime factors in one fixed order. Partition the indices $0,\dots,n-1$ into $L$ consecutive nonempty runs of lengths $\ell_1<\cdots<\ell_L$, taking coefficient $d_i=w_j$ on run $j$. For fixed $L$ there are asymptotically $n^{L-1}/(L!(L-1)!)$ choices. Indeed the total number of ordered compositions is $\binom{n-1}{L-1}$; a specified pair of equal parts contributes $O_L(n^{L-2})$ choices, and the remaining compositions admit $L!$ orderings per set of lengths. Lemma~\ref{carry} gives exact subset sums for each choice.
+
+Write $[x]=\{x,-x\}$ for a sign class of residues modulo $N$. On the sign classes of the coins keep the directed edge $[x]\to[2x]$ exactly when its endpoint also belongs to the set. Common unit dilation is a graph isomorphism. The induced graph for the construction consists of exactly $L$ directed paths, with numbers of vertices $\ell_1,\ldots,\ell_L$.
+
+Indeed within a run the order of doubling up to sign is greater than $n$, since $1<2^e\le2^n<N-1$ for $1\le e\le n$. Thus the only edges within that run are the consecutive ones. For a pair in different runs, let $w_j,w_l$ be the earlier and later coefficients. A coincidence of vertices or a doubling edge in either direction would give
+\[
+               2^e\equiv\pm w_j/w_l\pmod N,\qquad 0\le e\le n,
+\]
+after cancellation of units. Here $e$ is the difference of the two exponents, adjusted by one in the appropriate direction for an edge. The quotient $w_j/w_l$ is odd and strictly between 1 and $s$. Its negative representative $N-w_j/w_l$ exceeds $2^n$, and its positive representative is not a power of two. Both congruences are impossible.
+
+The path lengths distinguish the choices since they are strictly increasing. Every coin is a unit: its odd multiplier divides $s$ and $\gcd(s,2^n+s)=1$. In particular a stabilizing unit must fix the sign class of the starting vertex of the unique longest path, which forces the unit to be $\pm1$. The no-collision property ensures that two coins cannot share a sign class, and no nonzero residue equals its negative at odd $N$. Each of the $\varphi(N)/2$ dilated sign-class sets therefore yields $2^n$ different residue subsets. All have distinct subset sums, since changing one sign translates the subset-sum multiset and multiplying by a unit permutes residues. This proves the asserted odd-shift count.
+
+\section{Even shifts and the divergence of the ratio}
+Given an exact $k$-coin set in $\Z/m\Z$, lift each coin in either of its two possible ways to $\Z/(2m)\Z$ and adjoin the coin $m$. The resulting $k+1$ coins have distinct subset sums. Equality after projection first forces agreement on the $k$ selected old coins, and the remaining choice toggles $m$. Exactness of the old set excludes the zero coin. Thus removing $m$ and projecting recovers the parent and each of its individual lifts. This gives $2^k$ different children per parent. The construction is the sufficiency mechanism of case (ii) in \cite[Theorem 1.7]{cgkl}, applied repeatedly.
+
+For $t=2^as$, start with rank $n-a$ and modulus $M$, and lift $a$ times. The total factor is $2^{a(n-a)+a(a-1)/2}\asymp_t N^a$. Combining it with the odd-shift bound proves the inequality in Theorem~\ref{main}.
+
+For completeness write $p_1<\cdots<p_d$ for the distinct prime divisors of odd $M>1$. Since $p_j\ge2j+1$,
+\[
+\frac{\varphi(M)}{M}
+\ge\prod_{j=1}^d\frac{2j}{2j+1}
+\ge\prod_{j=1}^d\sqrt{\frac{2j-1}{2j+1}}
+=\frac1{\sqrt{2d+1}} .
+\]
+As $d\le\log_3 M=O_t(n)$ and $L\ge2$, the normalized count grows at least as a constant times $n^{L-3/2}$, which diverges. This disproves the proposed upper bound. The proof gives no optimal order for the full count and leaves open the behavior for shifts with odd part one or prime beyond the cases already covered in \cite{cgkl}.
+
+\section*{Computational verification and AI use}
+A standard-library checker directly tested modular subset-sum injectivity for 5,304 divisor-chain lists at shifts $9,15,21,25,27,45,81$ through rank 18. It recovered the run lengths in 3,200 instances. At $N=265$ it enumerated all signed unit images for three different splits, obtaining three disjoint classes of 26,624 sets each. Two even lifts from two parents at modulus 25 gave 32 distinct sets at modulus 50 and 1,024 at modulus 100. An independent checker verified 3,454 compositions, 100 full sign/unit orbits comprising 1,264,896 literal residue subsets, and 22,230 two-step parity lifts. These checks supplement the proof.
+
+The author directed the research. OpenAI Codex (GPT-6) developed the mathematics, wrote the verification programs and drafted the manuscript. Separate AI reviewers examined the counting convention, orbit stabilizers, carry proof and earlier examples. Human refereeing and independent confirmation of priority remain open.
+
+\begin{thebibliography}{9}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu, The Erd\H{o}s distinct subset sums problem in a modular setting, \emph{Acta Arithmetica} 217 (2025), 295--307. \href{https://doi.org/10.4064/aa231107-13-9}{Journal article}. Section, theorem and appendix numbers in this note use the \href{https://arxiv.org/abs/2308.03748}{authors' preprint}.
+\end{thebibliography}
+\end{document}
