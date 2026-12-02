@@ -1,0 +1,34 @@
+{
+  "onset": [
+    {
+      "marks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "deficit": 3,
+      "excess": 1
+    },
+    {
+      "marks": [
+        0,
+        1,
+        10,
+        11,
+        100,
+        101,
+        1000,
+        1010
+      ],
+      "deficit": 5,
+      "excess": 2
+    }
+  ],
+  "sets": 8178,
+  "maximum_diameter": 13,
+  "thresholds": 24148,
+  "low_triangles": 86397,
+  "high_triangles": 52170,
+  "cover_tests": 51829
+}

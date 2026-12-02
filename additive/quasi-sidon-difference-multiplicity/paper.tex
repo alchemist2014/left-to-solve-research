@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\title{Three occurrences of a difference in a quasi-Sidon set}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $D$ be the number of missing unordered pair sums relative to the maximum $\binom{n+1}{2}$ for an $n$-element integer set. We prove that the total positive-difference multiplicity beyond the second occurrence is at most $2^{-1/4}D^{3/2}+2D$. Hence if $D=o(n^{4/3})$, both the largest successive gap in the positive differences and the largest successive gap in the sums tend to infinity. The condition $D=o(n^{4/3})$ on every growing prefix of an infinite sequence also gives $\limsup a_n/n^2=\infty$, a restricted answer to a question of Cilleruelo. The same gap conclusion holds under $D=o(n^2)$ if a fixed number of reflections sends all but $o(n)$ marks back into the set. The proof uses three parallel difference representations: either two of them produce a collision at a sum with few representations, or all three diagonal sums belong to a triple sum and difference of popular sums.
+\end{abstract}
+
+\section{Multiplicity beyond two}
+
+Let $A$ consist of $n$ distinct integers. Write $u_s$ for the number of unordered representations of $s$ as $a+b$, with $a,b\in A$ and doubles allowed. For positive integers $t$ let $X_t=\{x:x,x+t\in A\}$ and $r_t=|X_t|$. Put
+\[
+ D=\sum_s\pos{u_s-1}=\binom{n+1}2-|A+A|,\qquad
+ S_b=\sum_{t>0}\pos{r_t-b}\quad(b\in\mathbb N).
+\]
+Erd\H{o}s and Freud \cite{ef} studied quasi-Sidon sets, for which $D=o(n^2)$, and gave a reflection construction in which the central sum is repeated. Reflections can duplicate many differences even at small $D$. We bound the number of occurrences beyond multiplicity two.
+
+\begin{theorem}\label{transfer}
+For every positive integer $T$,
+\[
+ S_2\le D+\max\{TD,\ D^3/(2T^3)\}.
+\]
+In particular $S_2\le 2^{-1/4}D^{3/2}+2D$.
+\end{theorem}
+
+\begin{proof}
+When $D=0$ the set is Sidon and $S_2=0$. Otherwise fix $T$. Call $s$ popular if $u_s>T$, write $H$ for the set of popular sums, and put
+\[
+ D_H=\sum_{s\in H}(u_s-1),\qquad
+ V=\{a+b-c:a,b,c\in H\text{ pairwise distinct}\}.
+\]
+Then $|H|\le D_H/T$ and $|V|\le |H|^3/2$, since the two positive terms are unordered.
+
+For each $t$ with $r=r_t\ge3$, take all the triples of distinct starts in $X_t$. Give each triple weight $w=6/[r(r-1)]$. The total weight at this $t$ is $r-2$. For a triple with starts $x_1,x_2,x_3$, write $s_{ij}=x_i+x_j+t$ for its three cross sums. They are pairwise distinct. The sum $s_{ij}$ has two different unordered representations $\{x_i,x_j+t\}$ and $\{x_j,x_i+t\}$. If $x_i<x_j$ the first contains $x_i$ and the second does not. This argument also covers $x_i+t=x_j$.
+
+If a triple has an unpopular cross sum, assign its whole weight to one such pair of starts. At a fixed shift $t$ a given pair of starts receives weight at most $(r-2)w\le1$, since it belongs to $r-2$ triples and $6(r-2)\le r(r-1)$ for integers $r\ge3$. The assigned pair determines an unordered pair of different representations of the cross sum. Each such pair of representations can arise at most twice over all positive shifts. Indeed write them $\{p,s-p\}$ and $\{q,s-q\}$ with $p<q\le s/2$. The smaller start must be $p$, and its own shifted end must be $q$ or $s-q$. Each possibility fixes both $t$ and the other start. Thus the total weight of these triples is at most
+\[
+ 2\sum_{s\notin H}\binom{u_s}2\le T(D-D_H).
+\]
+
+For a triple whose three cross sums are popular, assign a third of its weight to each of the original pairs $\{x_i,x_i+t\}$. Their sums are in $V$, by
+\[
+ 2x_i+t=s_{ij}+s_{ik}-s_{jk}\qquad(\{i,j,k\}=\{1,2,3\}).
+\]
+An unordered pair of distinct marks determines its positive shift and its start. At that shift it belongs to $\binom{r-1}{2}$ triples, and its total charge is at most $w\binom{r-1}{2}/3=(r-2)/r\le1$. This second weight is therefore at most $\sum_{v\in V}u_v\le |V|+D$. Combining gives the more localized estimate
+\[
+ S_2\le T(D-D_H)+|V|+D
+      \le D+T(D-D_H)+\tfrac12(D_H/T)^3 .
+\]
+The last expression is convex as a function of $D_H\in[0,D]$, so its maximum is achieved at an endpoint. This proves the first assertion. Taking $T=\lceil 2^{-1/4}\sqrt D\rceil$ gives the second.
+\end{proof}
+
+
+\begin{lemma}\label{onset}
+The smallest $D$ for which $S_2\ge1$ is $3$. The smallest $D$ for which $S_2\ge2$ is $5$.
+\end{lemma}
+\begin{proof}
+First $\binom{r_t}2\le D$ for any $t>0$. To see this, for each two starts $x<y$ direct the representation $\{x,y+t\}$ towards $\{x+t,y\}$. The source determines the two starts and has strictly larger span than the target. In each sum fiber at most $u_s-1$ representations can therefore be sources. This proves the bound, which gives $D\ge3$ for a triple of starts. The set $\{0,1,2,3\}$ attains $(D,S_2)=(3,1)$.
+
+If $D\le4$, all $r_t\le3$. Suppose two different shifts $t,u$ each have three starts. Each gives three collisions in distinct sum fibers. When collisions from the two shifts occur in one fiber, different pairs of representations require at least three representations there and thus at least two units of deficit. Only identical collision pairs can save one unit. For $x<y$ two $t$-starts, the collision $\{x,y+t\},\{x+t,y\}$ has alternative shift $y-x$, by the nested-pair argument above. Hence a collision shared with $u$ uses two $t$-starts at distance $u$. If two collisions were shared, the three $t$-starts would form $x,x+u,x+2u$. These and their $t$-translates force four distinct $u$-starts $x,x+u,x+t,x+t+u$, since $t\ne u$. This contradicts $r_u\le3$. Thus the six collisions consume at least five units of deficit. The set
+\[
+  \{0,1,10,11,100,101,1000,1010\}
+\]
+has five sums of multiplicity two ($11,101,111,1010,1011$), with every other sum unique. Its only shifts of multiplicity above two are $1$ and $10$, each with three starts. This attains $(D,S_2)=(5,2)$.
+\end{proof}
+\section{Two kinds of successive gaps}
+
+Take $n\ge3$, let $L=\max A-\min A$, and write $G_-$ for the largest spacing between successive distinct positive differences and $G_+$ for the largest spacing between successive distinct elements of $A+A$. Erd\H{o}s, S\'ark\"ozy and S\'os proved logarithmic growth of $G_+$ for finite Sidon sets and asked whether $G_-$ must diverge \cite[Theorem~5 and \S12, Problem~6]{ess}. The endpoint inequalities in \cite{harmonic} give quantitative finite bounds on both gaps under a difference-multiplicity hypothesis. The following form explains how Theorem~\ref{transfer} supplies that hypothesis from the sum deficit.
+
+\begin{lemma}\label{gap}
+For fixed $b\ge1$ and $R=L/(n+2S_b)\to\infty$,
+\[
+ G_-\ge\frac2{\pi b}(\log R-\log\log R-O_b(1)),\qquad
+ G_+\ge\frac4{\pi b}(\log R-\log\log R-O_b(1)).
+\]
+\end{lemma}
+\begin{proof}
+Translate $A$ into $[0,L]$. The proof of \cite[Theorem~1]{harmonic} smooths the coordinates of the marks below $L/2$, and the reflected coordinates of those above $L/2$, with uniform densities on intervals of integer length $h$. For the two resulting functions $f,g$ the overlap count gives
+\[
+ V=\|f\|_2^2+\|g\|_2^2
+ \le n/h+2h^{-2}\sum_{1\le t<h}(h-t)r_t
+ \le b+(n-b)/h+2S_b/h .
+\]
+For completeness the endpoint inequalities are $L_h/G_-\le\pi V/2$ and $2L_h/G_+\le\pi V/2+n/(2h)$, where $L_h=\log(1+L/(2h))$. On $[0,L/2]$ integrate $(x+h)^{-1}$ using the left rectangles formed by the successive complementary differences $L-t$, or by the successive sums at either end of the sum span. Each rectangle has width at most the respective maximum gap. The sum of their left endpoint weights is bounded by Hilbert's integral inequality: on the rectangle for two smoothed marks at $a,c$, the mean of $(x+y)^{-1}$ is at least $(a+c+h)^{-1}$. Cross pairs use $f,g$; unordered same-side sums use half the self-pair count on each side, plus at most $n/(2h)$ for the diagonal. The Hilbert bound is $\iint f(x)g(y)/(x+y)\,dx\,dy\le \pi V/2$. Taking $h=\lceil(n+2S_b)\log R\rceil$ gives the assertion.
+\end{proof}
+
+\begin{corollary}\label{gaps}
+If $D=o(n^{4/3})$, then $G_-\to\infty$ and $G_+\to\infty$. When $D=O(n)$ one has $G_-\ge(1/(2\pi)-o(1))\log n$ and $G_+\ge(1/\pi-o(1))\log n$.
+\end{corollary}
+\begin{proof}
+The sumset has $\binom{n+1}2-D$ elements in $2L+1$ integer positions. Thus $L\gg n^2$ under the stated hypothesis, while $S_2=o(n^2)$ by Theorem~\ref{transfer}. For linear $D$, the same theorem gives $S_2=O(n^{3/2})$, so $R\gg\sqrt n$ in Lemma~\ref{gap}.
+\end{proof}
+
+\section{A reflection-cover criterion}
+
+\begin{theorem}\label{covers}
+Suppose $K\ge1$ centers $c_1,\ldots,c_K$ have the following property: for all but $e$ marks $x\in A$, at least one reflected mark $c_j-x$ is also in $A$. Then
+\[
+ S_{2K}\le 2KD+ne.
+\]
+For fixed $K$, if $D=o(n^2)$ and $e=o(n)$, then both $G_-$ and $G_+$ tend to infinity.
+\end{theorem}
+\begin{proof}
+Assign each covered mark to one eligible center. For fixed $j,t$, every start $x$ assigned to $c_j$ with $x+t\in A$ yields an unordered representation $\{x+t,c_j-x\}$ of $c_j+t$. Each unordered pair has at most two preimages for fixed $j,t$. If $e_t$ counts the uncovered starts at shift $t$, then
+\[
+ r_t\le 2K+2\sum_{j=1}^K\pos{u_{c_j+t}-1}+e_t .
+\]
+Sum the surplus over $t>0$, noting that $\sum_t e_t\le ne$ and that each shifted sum index occurs at most once per center. This proves the bound even when the reflected classes overlap. The divergence assertion follows from Lemma~\ref{gap} and $2L+1\ge\binom{n+1}2-D$.
+\end{proof}
+
+In particular for an exactly symmetric set $A=c-A$, the ordered representations of $c+t$ are in bijection with the starts of difference $t$. Thus $S_2\le2D$ directly. More generally a quasi-Sidon sequence with either largest gap bounded must have $D=\Omega(n^{4/3})$, and for every fixed $K$ a positive fraction of its marks must remain uncovered by any $K$ reflections. Both statements follow by passing to a contrary subsequence. The arithmetic-block question for nearly Sidon sumsets in \cite[\S12, Problem~5]{ess} concerns a different statistic.
+
+Ruzsa \cite{ruzsa} constructed sets with $D=O(n^{2-c})$ and $|A-A|=O(n^{2-c})$ for an absolute $c>0$. For these sets $S_b\ge\binom n2-b|A-A|$ is of quadratic order at every fixed $b$. Hence a fixed-baseline bound $S_b=o(n^2)$ cannot follow throughout the quasi-Sidon range. Their positive-difference gaps grow: the smallest difference is at most $L/(n-1)$, $L\gg n^2$, and the number of occupied differences is subquadratic. Whether either largest gap can stay bounded under the sole hypothesis $D=o(n^2)$ remains unresolved here. The optimality of the exponent in Theorem~\ref{transfer} is also open in this work.
+
+\section{Finite density and Cilleruelo's prefix question}
+
+For $A\subset[1,M]$ write $n=|A|$. If $n\to\infty$ and $D=o(n^{4/3})$, then
+\begin{equation}
+                         n\le(\sqrt2+o(1))\sqrt M .                 \label{finite}
+\end{equation}
+Indeed let $f=h^{-1}\sum_{a\in A}\mathbf1_{[a,a+h]}$ for integral $h\ge1$. The overlap estimate applied to the entire set gives
+\begin{equation}
+ \|f\|_2^2\le 2+(n+2S_2)/h,\qquad
+                  n^2\le(M+h)\|f\|_2^2,                            \label{single}
+\end{equation}
+where the second inequality is Cauchy--Schwarz. Since $2M\ge\binom{n+1}2-D$ and $S_2=o(n^2)$, one can choose $n+2S_2=o(h)$ and $h=o(M)$. This proves \eqref{finite}. Erd\H{o}s and Freud's finite extremal question, also catalogued as Erd\H{o}s problem 840, permits every quasi-Sidon family with $D=o(n^2)$. Pikhurko \cite[Theorem~3]{pikhurko} obtained the upper coefficient $(1/4+1/(\pi+2)^2)^{-1/2}=1.863\ldots$ in that broader problem. Estimate \eqref{finite} concerns a stricter class.
+
+For an increasing infinite sequence of positive integers $a_1,a_2,\ldots$, write $D_n$ for the sum deficit of its first $n$ marks. Cilleruelo \cite[after (1.2)]{cilleruelo} asks if $\limsup a_n/n^2=\infty$ whenever $D_n=o(n^2)$. His Theorem~3.2 treats small difference deficit. He also notes on page~9 that, for any $\omega(n)\to\infty$, his greedy construction can give $a_n\ll\omega(n)n^2$ with both relative deficits tending to zero. The following partial answer transfers density estimates of this kind to small sum deficit. The argument uses the classical weighted counting method for sparse Sidon sequences; explicit constants for bounded difference multiplicity appear in O'Bryant \cite{obryant}.
+
+\begin{theorem}\label{prefix}
+If $D_n=o(n^{4/3})$, then $\limsup_{n\to\infty}a_n/n^2=\infty$. If $D_n=O(n^\alpha)$ for a fixed $0\le\alpha<4/3$, put $\theta=\max\{1/2,3\alpha/4\}$. Then
+\[
+            \limsup_{n\to\infty}\frac{a_n}{n^2\log n}
+                    \ge \frac14\log(1/\theta).
+\]
+\end{theorem}
+\begin{proof}
+Let $N(x)=\#\{i:a_i\le x\}$. From \eqref{finite}, $N(X)=O(\sqrt X)$. For the prefix up to $X$, form $f$ as in \eqref{single} and write $F(t)=\int_0^t f(u)\,du$. Then $F(t)\ge N(t-h)$ for $h\le t\le X$. In the first assertion $N(X)+2S_2=o(X)$ by Theorem~\ref{transfer}. Choose integral $h=o(X)$ with $(N(X)+2S_2)/h=o(1)$ so that $\|f\|_2^2\le2+o(1)$. If $a_n=O(n^2)$, then $N(t)\ge c\sqrt t$ for all sufficiently large $t$, with some $c>0$. Put $T=\sqrt{hX}$ and $w(t)=(\max\{t,T\})^{-1/2}$ on $[0,X]$. Uniformly on $[T,X]$, $F(t)\ge(c-o(1))\sqrt t$, since $h/T\to0$. Integration by parts gives
+\[
+ \int_0^X fw\ge\int_T^X F(t)(-w'(t))\,dt
+       \ge(c/2-o(1))\log(X/T).
+\]
+Since $\int_0^X w^2=1+\log(X/T)$ and $X/T\to\infty$, Cauchy--Schwarz contradicts the bounded squared norm of $f$.
+
+For the second assertion fix $\theta<\beta<1$ and take $h=\lceil X^\beta\rceil$. Now $N(X)+2S_2=O(X^\theta)$ by Theorem~\ref{transfer}, so again $\|f\|_2^2\le2+o(1)$. Suppose $a_n\le c n^2\log n$ eventually. Inverting gives
+\[
+ N(t)\ge(1-o(1))\sqrt{2t/(c\log t)}:
+\]
+indeed $t<a_{N(t)+1}$ and $\log(N(t)+1)\le\tfrac12\log t+O(1)$ by the finite bound. Set $T=h\log X$, $v=\max\{t,T\}$ and $w(t)=(v\log v)^{-1/2}$ on $[0,X]$. Then
+\[
+ \int_0^X w^2=1/\log T+\log(\log X/\log T)=\log(1/\beta)+o(1).
+\]
+On $[T,X]$ the lower estimate for $N(t-h)$ is uniform with $t$ in place of $t-h$, since $h/T\to0$. Here $-w'(t)\ge w(t)/(2t)$. Integrating by parts as before gives
+\[
+  \int_0^X fw\ge(1-o(1))\,\frac{\log(1/\beta)}{\sqrt{2c}}.
+\]
+Cauchy--Schwarz yields $c\ge\log(1/\beta)/4$. Letting $\beta\downarrow\theta$ proves the claimed limsup.
+\end{proof}
+The rates in Theorem~\ref{prefix} assume the stated bound for all sufficiently large prefixes. The question under $D_n=o(n^2)$ alone remains open here.
+
+\paragraph{Verification and AI-use disclosure.}
+The author directed the research. OpenAI Codex (GPT-6) derived the representation and reflection-cover arguments, prepared the manuscript and programs, and performed separate mathematical and computational checks. The verification files enumerate integer sets, test the two possible collision charges including shared vertices, and verify the reflected covers. The results are written proofs with finite computational checks. External peer review is pending.
+
+\begin{thebibliography}{9}
+\bibitem{ef} P. Erd\H{o}s and R. Freud, On sums of a Sidon-sequence, \emph{J. Number Theory} \textbf{38} (1991), 196--205. \href{https://doi.org/10.1016/0022-314X(91)90083-N}{Journal article}.
+\bibitem{ess} P. Erd\H{o}s, A. S\'ark\"ozy and V. T. S\'os, On sum sets of Sidon sets, I, \emph{J. Number Theory} \textbf{47} (1994), 329--347. \href{https://doi.org/10.1006/jnth.1994.1040}{Journal article}.
+\bibitem{harmonic} J. Johnson, Endpoint harmonic mass and gaps in Sidon differences and sums, preprint (2026). \href{https://doi.org/10.5281/zenodo.24759766}{Zenodo archive}.
+\bibitem{ruzsa} I. Z. Ruzsa, On the number of sums and differences, \emph{Acta Math. Hungar.} \textbf{59} (1992), 439--447. \href{https://doi.org/10.1007/BF00050906}{Journal article}.
+\bibitem{cilleruelo} J. Cilleruelo, Quasi Sidon sets, preprint available on the author's website. \href{https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/quasi-Sidon\%20-\%20greedy\%20-\%20solo\%20A-A.pdf}{Manuscript}.
+\bibitem{pikhurko} O. Pikhurko, Dense edge-magic graphs and thin additive bases, \emph{Discrete Math.} \textbf{306} (2006), 2097--2107. \href{https://doi.org/10.1016/j.disc.2006.05.003}{Journal article}.
+\bibitem{obryant} K. O'Bryant, On the thickness of infinite generalized Sidon sets, II: $B_h$-sets in $\mathbb Z^d$, 2026, Section~1.2 and references therein. \href{https://arxiv.org/abs/2607.23795v2}{arXiv:2607.23795v2}.
+\end{thebibliography}
+\end{document}

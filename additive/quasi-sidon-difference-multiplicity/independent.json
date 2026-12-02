@@ -1,0 +1,12 @@
+{
+  "endpoint": 13,
+  "minimum": 0,
+  "counts": {
+    "sets": 8192,
+    "collision_pair_preimages": 250880,
+    "inner_midpoint_collisions": 49152,
+    "weighted_triples": 229888,
+    "positive_excess_sets": 6832,
+    "threshold_cases": 24162
+  }
+}
