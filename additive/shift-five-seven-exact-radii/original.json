@@ -1,0 +1,170 @@
+[
+  {
+    "n": 5,
+    "shift": 5,
+    "tested": 54,
+    "min": 13,
+    "witness_count": 2
+  },
+  {
+    "n": 5,
+    "shift": 7,
+    "tested": 84,
+    "min": 14,
+    "witness_count": 2
+  },
+  {
+    "n": 6,
+    "shift": 5,
+    "tested": 66,
+    "min": 25,
+    "witness_count": 1
+  },
+  {
+    "n": 6,
+    "shift": 7,
+    "tested": 245,
+    "min": 25,
+    "witness_count": 8
+  },
+  {
+    "n": 7,
+    "shift": 5,
+    "tested": 162,
+    "min": 47,
+    "witness_count": 2
+  },
+  {
+    "n": 7,
+    "shift": 7,
+    "tested": 252,
+    "min": 47,
+    "witness_count": 1
+  },
+  {
+    "n": 8,
+    "shift": 5,
+    "tested": 252,
+    "min": 95,
+    "witness_count": 1
+  },
+  {
+    "n": 8,
+    "shift": 7,
+    "tested": 917,
+    "min": 93,
+    "witness_count": 8
+  },
+  {
+    "n": 9,
+    "shift": 5,
+    "tested": 690,
+    "min": 183,
+    "witness_count": 2
+  },
+  {
+    "n": 9,
+    "shift": 7,
+    "tested": 1204,
+    "min": 181,
+    "witness_count": 1
+  },
+  {
+    "n": 10,
+    "shift": 5,
+    "tested": 882,
+    "min": 407,
+    "witness_count": 5
+  },
+  {
+    "n": 10,
+    "shift": 7,
+    "tested": 3605,
+    "min": 365,
+    "witness_count": 8
+  },
+  {
+    "n": 11,
+    "shift": 5,
+    "tested": 3078,
+    "min": 727,
+    "witness_count": 2
+  },
+  {
+    "n": 11,
+    "shift": 7,
+    "tested": 3808,
+    "min": 749,
+    "witness_count": 1
+  },
+  {
+    "n": 12,
+    "shift": 5,
+    "tested": 4098,
+    "min": 1495,
+    "witness_count": 1
+  },
+  {
+    "n": 12,
+    "shift": 7,
+    "tested": 13020,
+    "min": 1453,
+    "witness_count": 8
+  },
+  {
+    "n": 13,
+    "shift": 5,
+    "tested": 10530,
+    "min": 2903,
+    "witness_count": 2
+  },
+  {
+    "n": 13,
+    "shift": 7,
+    "tested": 19110,
+    "min": 2861,
+    "witness_count": 1
+  },
+  {
+    "n": 14,
+    "shift": 5,
+    "tested": 16362,
+    "min": 5975,
+    "witness_count": 1
+  },
+  {
+    "n": 14,
+    "shift": 7,
+    "tested": 55692,
+    "min": 5805,
+    "witness_count": 8
+  },
+  {
+    "n": 15,
+    "shift": 5,
+    "tested": 45360,
+    "min": 11607,
+    "witness_count": 2
+  },
+  {
+    "n": 15,
+    "shift": 7,
+    "tested": 55440,
+    "min": 11437,
+    "witness_count": 1
+  },
+  {
+    "n": 16,
+    "shift": 5,
+    "tested": 56160,
+    "min": 25943,
+    "witness_count": 5
+  },
+  {
+    "n": 16,
+    "shift": 7,
+    "tested": 229397,
+    "min": 23213,
+    "witness_count": 8
+  }
+]

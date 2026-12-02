@@ -1,0 +1,47 @@
+{
+  "environment": "read-only code and data, isolated network, empty environment",
+  "checks": [
+    {
+      "script": "scan_five.py",
+      "source_sha256": "e602164ac4cdb7141044b4023715a04fdfde5964a8737f5fb051cdfcfac13881",
+      "output_sha256": "6860a6c49eec8a9aa80da0ff919dbf9c7bd26fe6558e1b9dd77755520ab3811b",
+      "checked_against": "scan_five.json"
+    },
+    {
+      "script": "scan_seven.py",
+      "source_sha256": "d05e54f4890e4c88b76cb92f7f4c72b29d63e625904f208bf8584eadd7d12e0e",
+      "output_sha256": "cb6c2aece3c772bfddaa4c34a768ba68b5e5cd0e63e5046ed0dc43030c3a71e8",
+      "checked_against": "scan_seven.json"
+    },
+    {
+      "script": "table_five.py",
+      "source_sha256": "e93b2eb0dfa6d8fb28156086544f383c6650a113a5eeaadd056bd73555471fc7",
+      "output_sha256": "4acb5365d3570780c9eee3f806f0f6b8fe8674b2f035883fd2b54effd7bd75ea",
+      "checked_against": "table_five.json"
+    },
+    {
+      "script": "table_seven.py",
+      "source_sha256": "7af2225bd9cba481a2742638a2fa2dbc0095ae14e2f011dba39a1e57c3af0a71",
+      "output_sha256": "02ae4b51d0cd8712d054be0a504d7b0c2fcf613eb76c11209def91f3ed4f3d9f",
+      "checked_against": "table_seven.json"
+    },
+    {
+      "script": "audit_original.py",
+      "source_sha256": "d327942f6e44066002096c99093cbb2fb37406cec7b6a0e82bda50ad538e668e",
+      "output_sha256": "8ec3b188a7db5912d30fba03fac1fff4dd5eb84d076a06518c8d92718789c297",
+      "checked_against": "audit_original.json"
+    },
+    {
+      "script": "check_original.py",
+      "source_sha256": "5bd3970e2927f4149ce1c891671ecdc3c127e31426f444ed6836e91701344bfb",
+      "output_sha256": "2861d0fb5070fed5381535315cd774ee0bd35066658c1e162c0e1782329d9cfc",
+      "checked_against": "original.json"
+    },
+    {
+      "script": "audit_affine.py",
+      "source_sha256": "d88fdfba578f159b6777582ba819e2a1748e204f1807fd6392d581ed709bbcd8",
+      "output_sha256": "7b2b3e9d8c8f9b8e98cd54c8a296a4f41f2d9818267fbe1edd23ca2e6106686f",
+      "checked_against": "audit_affine.json"
+    }
+  ]
+}

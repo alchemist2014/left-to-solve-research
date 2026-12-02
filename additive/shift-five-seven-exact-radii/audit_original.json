@@ -1,0 +1,195 @@
+{
+  "5": [
+    {
+      "rank": 3,
+      "modulus": 13,
+      "radius": 4,
+      "signed_units": 6,
+      "profiles": 3
+    },
+    {
+      "rank": 4,
+      "modulus": 21,
+      "radius": 8,
+      "signed_units": 6,
+      "profiles": 3
+    },
+    {
+      "rank": 5,
+      "modulus": 37,
+      "radius": 13,
+      "signed_units": 18,
+      "profiles": 3
+    },
+    {
+      "rank": 6,
+      "modulus": 69,
+      "radius": 25,
+      "signed_units": 22,
+      "profiles": 3
+    },
+    {
+      "rank": 7,
+      "modulus": 133,
+      "radius": 47,
+      "signed_units": 54,
+      "profiles": 3
+    },
+    {
+      "rank": 8,
+      "modulus": 261,
+      "radius": 95,
+      "signed_units": 84,
+      "profiles": 3
+    },
+    {
+      "rank": 9,
+      "modulus": 517,
+      "radius": 183,
+      "signed_units": 230,
+      "profiles": 3
+    },
+    {
+      "rank": 10,
+      "modulus": 1029,
+      "radius": 407,
+      "signed_units": 294,
+      "profiles": 3
+    },
+    {
+      "rank": 11,
+      "modulus": 2053,
+      "radius": 727,
+      "signed_units": 1026,
+      "profiles": 3
+    },
+    {
+      "rank": 12,
+      "modulus": 4101,
+      "radius": 1495,
+      "signed_units": 1366,
+      "profiles": 3
+    },
+    {
+      "rank": 13,
+      "modulus": 8197,
+      "radius": 2903,
+      "signed_units": 3510,
+      "profiles": 3
+    },
+    {
+      "rank": 14,
+      "modulus": 16389,
+      "radius": 5975,
+      "signed_units": 5454,
+      "profiles": 3
+    },
+    {
+      "rank": 15,
+      "modulus": 32773,
+      "radius": 11607,
+      "signed_units": 15120,
+      "profiles": 3
+    },
+    {
+      "rank": 16,
+      "modulus": 65541,
+      "radius": 25943,
+      "signed_units": 18720,
+      "profiles": 3
+    }
+  ],
+  "7": [
+    {
+      "rank": 4,
+      "modulus": 23,
+      "radius": 7,
+      "signed_units": 11,
+      "profiles": 7
+    },
+    {
+      "rank": 5,
+      "modulus": 39,
+      "radius": 14,
+      "signed_units": 12,
+      "profiles": 7
+    },
+    {
+      "rank": 6,
+      "modulus": 71,
+      "radius": 25,
+      "signed_units": 35,
+      "profiles": 7
+    },
+    {
+      "rank": 7,
+      "modulus": 135,
+      "radius": 47,
+      "signed_units": 36,
+      "profiles": 7
+    },
+    {
+      "rank": 8,
+      "modulus": 263,
+      "radius": 93,
+      "signed_units": 131,
+      "profiles": 7
+    },
+    {
+      "rank": 9,
+      "modulus": 519,
+      "radius": 181,
+      "signed_units": 172,
+      "profiles": 7
+    },
+    {
+      "rank": 10,
+      "modulus": 1031,
+      "radius": 365,
+      "signed_units": 515,
+      "profiles": 7
+    },
+    {
+      "rank": 11,
+      "modulus": 2055,
+      "radius": 749,
+      "signed_units": 544,
+      "profiles": 7
+    },
+    {
+      "rank": 12,
+      "modulus": 4103,
+      "radius": 1453,
+      "signed_units": 1860,
+      "profiles": 7
+    },
+    {
+      "rank": 13,
+      "modulus": 8199,
+      "radius": 2861,
+      "signed_units": 2730,
+      "profiles": 7
+    },
+    {
+      "rank": 14,
+      "modulus": 16391,
+      "radius": 5805,
+      "signed_units": 7956,
+      "profiles": 7
+    },
+    {
+      "rank": 15,
+      "modulus": 32775,
+      "radius": 11437,
+      "signed_units": 7920,
+      "profiles": 7
+    },
+    {
+      "rank": 16,
+      "modulus": 65543,
+      "radius": 23213,
+      "signed_units": 32771,
+      "profiles": 7
+    }
+  ]
+}

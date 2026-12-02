@@ -1,0 +1,184 @@
+[
+  {
+    "shift": 5,
+    "parity": 1,
+    "r": 0,
+    "z": 4,
+    "endpoints": 2
+  },
+  {
+    "shift": 5,
+    "parity": 1,
+    "r": 0,
+    "z": 7,
+    "endpoints": 2
+  },
+  {
+    "shift": 5,
+    "parity": 1,
+    "r": 1,
+    "z": 2,
+    "endpoints": 2
+  },
+  {
+    "shift": 5,
+    "parity": 1,
+    "r": 1,
+    "z": 5,
+    "endpoints": 2
+  },
+  {
+    "shift": 5,
+    "parity": 1,
+    "r": 2,
+    "z": 1,
+    "endpoints": 2
+  },
+  {
+    "shift": 5,
+    "parity": 1,
+    "r": 2,
+    "z": 4,
+    "endpoints": 2
+  },
+  {
+    "shift": 5,
+    "parity": 0,
+    "r": 0,
+    "z": 2,
+    "endpoints": 2
+  },
+  {
+    "shift": 5,
+    "parity": 0,
+    "r": 0,
+    "z": 5,
+    "endpoints": 2
+  },
+  {
+    "shift": 5,
+    "parity": 0,
+    "r": 0,
+    "z": 8,
+    "endpoints": 2
+  },
+  {
+    "shift": 5,
+    "parity": 0,
+    "r": 1,
+    "z": 1,
+    "endpoints": 2
+  },
+  {
+    "shift": 5,
+    "parity": 0,
+    "r": 1,
+    "z": 4,
+    "endpoints": 2
+  },
+  {
+    "shift": 5,
+    "parity": 0,
+    "r": 2,
+    "z": -1,
+    "endpoints": 2
+  },
+  {
+    "shift": 5,
+    "parity": 0,
+    "r": 2,
+    "z": 2,
+    "endpoints": 2
+  },
+  {
+    "shift": 7,
+    "parity": 0,
+    "r": 0,
+    "z": 5,
+    "endpoints": 2
+  },
+  {
+    "shift": 7,
+    "parity": 0,
+    "r": 0,
+    "z": 8,
+    "endpoints": 2
+  },
+  {
+    "shift": 7,
+    "parity": 0,
+    "r": 1,
+    "z": 1,
+    "endpoints": 2
+  },
+  {
+    "shift": 7,
+    "parity": 0,
+    "r": 1,
+    "z": 4,
+    "endpoints": 2
+  },
+  {
+    "shift": 7,
+    "parity": 0,
+    "r": 2,
+    "z": -1,
+    "endpoints": 2
+  },
+  {
+    "shift": 7,
+    "parity": 0,
+    "r": 2,
+    "z": 2,
+    "endpoints": 2
+  },
+  {
+    "shift": 7,
+    "parity": 1,
+    "r": 0,
+    "z": 4,
+    "endpoints": 2
+  },
+  {
+    "shift": 7,
+    "parity": 1,
+    "r": 0,
+    "z": 7,
+    "endpoints": 2
+  },
+  {
+    "shift": 7,
+    "parity": 1,
+    "r": 0,
+    "z": 10,
+    "endpoints": 2
+  },
+  {
+    "shift": 7,
+    "parity": 1,
+    "r": 1,
+    "z": 2,
+    "endpoints": 2
+  },
+  {
+    "shift": 7,
+    "parity": 1,
+    "r": 1,
+    "z": 5,
+    "endpoints": 2
+  },
+  {
+    "shift": 7,
+    "parity": 1,
+    "r": 2,
+    "z": 1,
+    "endpoints": 2
+  },
+  {
+    "shift": 7,
+    "parity": 1,
+    "r": 2,
+    "z": 4,
+    "endpoints": 2
+  }
+]

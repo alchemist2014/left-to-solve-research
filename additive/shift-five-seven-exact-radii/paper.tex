@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact largest coins for the binary perturbations at modular shifts five and seven},pdfauthor={Jamar Johnson}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\lVert#1\rVert_N}
+\title{Exact largest coins for the binary perturbations at modular shifts five and seven}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cambie, Gao, Kim and Liu gave three candidate classes for exact subset sums modulo $2^n+5$ and seven for $2^n+7$. We determine the minimum possible largest coin over their classes at each shift. With $P=2^n$, each optimum has the form $cP+t/3$ with $c$ determined by $n$ modulo six. At shift five the coefficients are $17/48$, $35/96$ and $19/48$; at shift seven they are $17/48$, $67/192$ and $35/96$. A bound below two fifths of the modulus reduces the doubling orbit to thirteen affine cases per shift. The divisibility of one multiplier by three accounts for the exceptional congruence classes.
+\end{abstract}
+
+\section{The two optima}
+Write $P=2^n$, $N=P+t$ for $t=5$ or $7$, and $\norm{x}=\min_{j\in\Z}|x-jN|$. An $n$-element residue set is exact if all $P$ subset sums are distinct. Changing individual signs translates the subset-sum multiset, and common unit dilation permutes it. In a given dilation the smallest positive largest coin obtainable by sign choices equals the maximum centered residue.
+
+Cambie, Gao, Kim and Liu \cite[Appendix~A]{cgkl} constructed the following exact families by adding increments to the last binary powers $1,2,\ldots,2^{n-1}$. The profiles at shift five are $\emptyset,(1),(1,1)$. At shift seven they are $\emptyset,(1),(2),(1,1),(1,2),(2,2),(1,1,2)$. For a profile of $k$ increments, multiplication by $2^k$ sends its altered entries to signed residues $-t2^j+2^kp_j$ for $j=0,\ldots,k-1$. Thus, up to independent signs and a unit, all the lists have the common tail $D,2D,\ldots,2^{n-1}$ and one of these heads:
+\[
+\begin{array}{ccl}
+t&D&\text{heads }\mathcal H_t\\ \hline
+5&4&(1,2),\ (3,2),\ (1,6)\\
+7&8&(1,2,4),\ (1,6,4),\ (1,6,12),\ (3,2,4),\ (3,6,4),\ (3,10,4),\ (5,2,4).
+\end{array}
+\]
+
+\paragraph{Theorem.} Let $R_t(n)$ be the minimum largest positive coin over the union of the indicated classes, including all unit dilations and signs. For $n\ge4$ at shift five and $n\ge5$ at shift seven,
+\[
+             R_t(n)= c\,2^n+t/3 ,
+ \qquad
+ \begin{array}{c|cc}
+ n\bmod 6&c\ (t=5)&c\ (t=7)\\ \hline
+ 0,2&35/96&17/48\\
+ 4&19/48&17/48\\
+ 1,3&17/48&67/192\\
+ 5&17/48&35/96
+ \end{array}
+\]
+In addition $R_5(3)=4$ and $R_7(4)=7$.
+
+Each column gives three different subsequential limits of $R_t(n)/N$. The project obtained a single limit $3/8$ at shift three \cite{three}. The finite-rank assertion here is for the specified classes. For each shift a separate classification \cite{five,seven} identifies the listed classes with all exact systems for sufficiently large $n$. Consequently the table gives the unrestricted optimum at both shifts for sufficiently large $n$. The classifications give no numerical starting rank.
+
+\section{Forcing early entry into the upper interval}
+Write $D=2^d$ and $T=N/3+P/(4D)$. We will exhibit a unit attaining radius at most $T$. Assume $n\ge8$ and consider any unit $\lambda$ and head attaining radius at most $T$. In both cases $T<2N/5$. Choose the sign of $\lambda$ so $D\lambda\equiv a\bmod N$ where $a=\norm{D\lambda}$. Write $\lambda=(a+jN)/D$ modulo $N$, $0\le j<D$. If $a<N/20$, then $j=0$. Indeed, for $j\ne0$ every head has an entry $b$ of valuation $d-1-v_2(j)$, so $bj\equiv D/2\bmod D$. Since $b\le3D/2$ its centered residue is at least $N/2-3a/2>2N/5$.
+
+The tail values are $y_i=\norm{2^ia}$, $0\le i\le n-d-1$. If the first one reaching $N/4$ occurs only at the last index, or if none does, the radii double to the last. Then $a\le2DT/P<D$ for $n\ge8$. As $D<N/20$, the preceding observation gives $D\mid a$, impossible. Let $r\le n-d-2$ be the first index reaching $N/4$; thus $y_r=2^ra$. No subsequent radius can fall below $N/4$ before the final term. Its first such fall would give $N-2y_i>N/5$, and the successor would exceed $2N/5$. Hence all remaining steps obey $y\mapsto N-2y$ and
+\[
+  3y_{r+i}-N=(-2)^i B,\qquad z=3a-2^{n-r},\qquad B=2^rz-t .
+\]
+Zero displacement would force the unit $2^ra$ to equal $N/3$, impossible for $N>3$. One of the last two displacements is positive and at least $2^{n-d-2-r}|B|$. As $3T-N=3P/(4D)$, this gives
+\[
+                     |z-t/2^r|\le3.
+\]
+For $r\ge3$ one has $a\le T/2^r<N/20$, hence $D\mid a$ and $D\mid z$. The bound then forces $z=0$, contradicting $3a=2^{n-r}$. It remains only to consider $0\le r\le2$.
+
+\section{Two finite tables}
+Impose $2^{n-r}+z\equiv0\bmod3$ and $|z-t/2^r|\le3$. The integer $a=(2^{n-r}+z)/3$ determines $j$, namely $j\equiv z\bmod4$ at shift five and $j\equiv3z\bmod8$ at shift seven. Set $\epsilon=1$ if $(-1)^{n-d-1-r}B<0$, and zero otherwise. The common tail contributes its largest positive displacement and the head contributes its largest centered magnitude. The required radius for a row, conditional on the orbit equations, is therefore
+\[
+ \min_{H\in\mathcal H_t}\max\left\{
+  \frac{N+|B|P/2^{d+1+r+\epsilon}}3,\
+  \max_{b\in H}\norm{b(a+jN)/D}
+ \right\}.
+\]
+The tables retain the zero-displacement row to show where coprimality excludes it. An entry $(c,b)$ denotes $cP+b$.
+
+\paragraph{Shift five.}
+\[
+\begin{array}{ccc|c@{\qquad}ccc|c}
+\multicolumn{4}{c}{n\ {\rm odd}}&\multicolumn{4}{c}{n\ {\rm even}}\\
+r&z&B&(c,b)&r&z&B&(c,b)\\ \hline
+0&4&-1&(17/48,5/3)&0&2&-3&(11/24,5/3)\\
+0&7&2&(5/12,5/3)&0&5&0&(1/3,5/3)\\
+1&2&-1&(3/8,2)&0&8&3&(19/48,5/3)\\
+1&5&5&(37/96,5/3)&1&1&-3&(35/96,5/3)\\
+2&1&-1&(3/8,2)&1&4&3&(19/48,5/3)\\
+2&4&11&(43/96,5/3)&2&-1&-9&(41/96,5/3)\\
+&&&&2&2&3&(7/16,2)
+\end{array}
+\]
+For odd $n$ row $(0,4)$ gives $\lambda=(P+4)/12$ and $B=-1$, ensuring a unit. For even $n$ row $(1,1)$ has $\gcd(a,N)\mid3$ and fails precisely when $2^{n-1}+1\equiv0\bmod9$, namely $n\equiv4\bmod6$. Otherwise its unit $\lambda=(7P+32)/24$ attains the bound with head $(1,6)$. For example, $\norm{6\lambda}=P/4+2$ and the larger tail value is $35P/96+5/3$. When $n\equiv4\bmod6$, row $(1,4)$ works: $B=3$ and $a=(2^{n-1}+4)/3$ is nonzero modulo three. Its multiplier is $(P+8)/24$.
+
+\paragraph{Shift seven.}
+\[
+\begin{array}{ccc|c@{\qquad}ccc|c}
+\multicolumn{4}{c}{n\ {\rm even}}&\multicolumn{4}{c}{n\ {\rm odd}}\\
+r&z&B&(c,b)&r&z&B&(c,b)\\ \hline
+0&5&-2&(17/48,7/3)&0&4&-3&(19/48,7/3)\\
+0&8&1&(17/48,7/3)&0&7&0&(1/3,7/3)\\
+1&1&-5&(19/48,8/3)&0&10&3&(35/96,7/3)\\
+1&4&1&(19/48,8/3)&1&2&-3&(67/192,7/3)\\
+2&-1&-11&(3/8,4)&1&5&3&(3/8,3)\\
+2&2&1&(19/48,8/3)&2&1&-3&(37/96,8/3)\\
+&&&&2&4&9&(43/96,8/3)
+\end{array}
+\]
+For even $n$ row $(0,8)$ gives $B=1$ and the binary head attains the bound at $\lambda=(P+8)/24$. For odd $n$ the better row $(1,2)$ has $B=-3$. Its multiplier fails precisely when $3\mid a$, or $2^{n-1}+2\equiv0\bmod9$, namely $n\equiv5\bmod6$. At other odd ranks take head $(3,10,4)$ with centered multiplier $(11P+80)/48$. At $n\equiv5\bmod6$ use $(0,10)$, where $B=3$ and $3\nmid (P+10)/3$ since $P\equiv5\bmod9$. Head $(1,6,4)$ works with centered multiplier $(5P+32)/24$.
+
+For each winning row $y_r=(N+B)/3$ is in $[N/4,N/2)$, and any pre-entry terms double from below $N/4$. In the asserted tail each positive displacement has radius at most $T$ and every preterminal negative displacement has magnitude at most $(3T-N)/2$, since its successor has twice the magnitude and positive sign. Thus the candidates really stay in $[N/4,N/2)$ before the final step, proving attainment. Direct enumeration of all signed units at ranks three through seven gives $4,8,13,25,47$ at shift five; ranks four through seven give $7,14,25,47$ at shift seven.
+
+\section*{Verification and AI use}
+The symbolic checkers express both tail and head values as rational affine functions of $P$ in each row. They certify each choice of nearest multiple of $N$ and the order comparisons for maxima and minima on the entire ray $P\ge256$ by checking the endpoint and slopes. Separate direct programs scan every centered unit through rank 18 at shift five and rank 20 at shift seven. Two independently written implementations start with the original perturbed lists and apply no orbit reduction. One reproduced the minima for both shifts at ranks 5 through 16 in 520,468 profile and unit pairs. The other covered every admissible rank through 16 in 520,581 such pairs. These ranges overlap.
+
+The author directed the research. OpenAI Codex (GPT-6) developed the radius proofs, produced the checkers, and drafted the manuscript. The original perturbation constructions are due to Cambie, Gao, Kim and Liu. These written proofs and bounded computations remain available for independent human scrutiny.
+
+\begin{thebibliography}{9}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu, The Erd\H{o}s distinct subset sums problem in a modular setting, \emph{Acta Arith.} 217 (2025), 295--307. \href{https://doi.org/10.4064/aa231107-13-9}{Article}. Appendix numbers refer to the \href{https://arxiv.org/abs/2308.03748}{authors' preprint}.
+\bibitem{three} J. Johnson, How small can the largest coin be when almost all modular subset sums are distinct?, 2026, section on the exact problem at shift three. \href{https://doi.org/10.5281/zenodo.24734898}{Manuscript and data}.
+\bibitem{five} J. Johnson, Exact binary subset sums modulo $2^n+5$, 2026. \href{https://doi.org/10.5281/zenodo.24753738}{Manuscript and data}.
+\bibitem{seven} J. Johnson, Exact binary subset sums modulo powers of two plus seven, 2026. \href{https://doi.org/10.5281/zenodo.24754114}{Manuscript and data}.
+\end{thebibliography}
+\end{document}
