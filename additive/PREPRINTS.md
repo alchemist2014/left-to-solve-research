@@ -4,6 +4,8 @@ Each source directory contains the paper and its accompanying evidence. The Zeno
 
 | Paper | Source and verification | Archived version |
 | --- | --- | --- |
+| Endpoint harmonic mass and gaps in Sidon differences and sums | [Files](hilbert-sidon-gaps/) | [10.5281/zenodo.24759766](https://doi.org/10.5281/zenodo.24759766) |
+| Counting and ranking the exceptions to a digit rule for binary cyclotomic coset leaders | [Files](further-coset-leader-exceptions/) | [10.5281/zenodo.24759597](https://doi.org/10.5281/zenodo.24759597) |
 | Counting antiprimitive cyclotomic cosets subject to interval constraints | [Files](antiprimitive-interval-algorithm/) | [10.5281/zenodo.24759306](https://doi.org/10.5281/zenodo.24759306) |
 | The first exceptions to a digit rule for binary cyclotomic coset leaders | [Files](cantor-coset-leader-window/) | [10.5281/zenodo.24759263](https://doi.org/10.5281/zenodo.24759263) |
 | The optimal coin radius for subset sums modulo a power of two plus one | [Files](one-hole-radius-spectrum/) | [10.5281/zenodo.24758151](https://doi.org/10.5281/zenodo.24758151) |
