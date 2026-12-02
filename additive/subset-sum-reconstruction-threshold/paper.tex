@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,microtype,lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\FS}{\operatorname{FS}}
+\newcommand{\Z}{\mathbb Z}
+\title{The first ambiguity in reconstructing distinct modular subset sums}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For $n\ge7$, the least odd $N>2^n+1$ for which two distinct $n$-element sets
+have identical sets of $2^n$ subset sums modulo $N$ is
+$(2^{\lfloor n/2\rfloor}+1)(2^{\lceil n/2\rceil}+1)$.
+Below that threshold the missing residues determine the coins exactly.
+At the threshold we give two lists inequivalent even under individual
+signs and common unit dilation. For any odd modulus we give a divisor test
+and count all reconstructions of a specified injective support.
+The proof specializes the reconstruction theorem of Glaudo and Kravitz
+by exploiting injectivity and the space occupied by complete doubling orbits.
+\end{abstract}
+
+Let $A$ be an unordered list of $n\ge1$ residues in $G=\Z/N\Z$.
+Its multiset of subset sums, including the empty sum, is $\FS(A)$.
+Call $A$ injective if all $2^n$ sums differ. In that case the support
+$S(A)$ determines the whole multiset, and $A$ is a set without zero
+or opposite pairs. A signed class records each coin up to negation,
+with multiplicity. Flipping the signs in any subset of coins translates
+$S(A)$ by the negative of their sum.
+The question here concerns reconstruction from the given support in fixed
+coordinates. It is separate from the largest-coin conjecture of Erd\H{o}s
+and its modular analogue, which concern the size of the coins.
+
+\section{The number of reconstructions}
+For $m=2^h+1$ dividing $N$, call $m$ active in $A$ if for some element
+$x\in G$ of order $m$ the signed classes of
+$x,2x,\ldots,2^{h-1}x$ all occur in $A$.
+Write $\varphi$ for Euler's totient function.
+\begin{theorem}\label{fiber}
+For odd $N$ and an injective set $A$, the number of sets with exactly the
+support $S(A)$ is
+\[
+ \prod_{\substack{m=2^h+1\\m\text{ active in }A}}
+       \frac{\varphi(m)}{2h}.
+\]
+The same expression counts signed classes realizing a translate of $S(A)$.
+The empty product is one.
+\end{theorem}
+
+\begin{proof}
+We use Glaudo and Kravitz \cite[Definition~1.3 and Theorem~1.5]{GK}.
+In an odd cyclic group two lists have subset-sum multisets equal up to
+translation precisely when one can pass between them by individual sign
+changes and by replacing a complete doubling orbit with a unit multiple
+inside an embedded cyclic subgroup. All intermediate supports are translations
+of the initial support and remain injective. For a subgroup of order $m\ge3$,
+the orbit, up to signs and the choice of a generator, is
+$1,2,\ldots,2^{h-1}$, where $h$ is least positive with $2^h\equiv\pm1\pmod m$.
+
+The $h$ orbit coins alone have $2^h$ distinct subset sums in the subgroup.
+Thus $2^h\le m$, while $m\mid 2^h\pm1$. These two constraints force
+$m=2^h+1$. Conversely this order has least signed period exactly $h$.
+The orbit sums occupy every element of the subgroup $H$ except one:
+in generator coordinates they are $0,1,\ldots,2^h-1$. Individual sign
+flips translate these sums. Any two such sets translated into the same
+coset of $H$ intersect because $2(m-1)>m$. Consequently the subset sums
+of the remaining coins project injectively to $G/H$. In particular every
+coin outside the chosen orbit lies outside $H$.
+
+Inside $H$ there are exactly $\varphi(m)/(2h)$ signed orbits of generators,
+since $\langle2,-1\rangle$ has order $2h$. Each can replace the occupied one.
+Such a replacement only changes coins of order $m$. The existence of an orbit
+of any different order depends only on coins of that other order, and there
+are no further coins of order $m$. Therefore these choices are independent,
+every choice is available, and the cited theorem permits no additional
+signed classes.
+
+Finally the stabilizer of $S(A)$ under translation is trivial: its order
+divides both $N$ and $2^n$. For any signed class counted above, choose an
+orientation $B$ with $S(B)=S(A)+t$. Since $0\in S(A)$, exactly one subset
+of $B$ sums to $t$. Flipping its signs translates the support back to $S(A)$.
+No other flip does so by the stabilizer assertion and injectivity.
+\end{proof}
+
+\section{When ambiguity is possible}
+\begin{theorem}\label{criterion}
+Given odd $N$ and $n\ge1$, two distinct injective $n$-coin sets with
+the same support exist if and only if, for some $1\le h\le n$,
+\[
+ m=2^h+1\mid N,\qquad \varphi(m)>2h,\qquad N/m\ge 2^{n-h}.
+\]
+\end{theorem}
+\begin{proof}
+Necessity follows from Theorem~\ref{fiber} and the projection argument.
+For sufficiency, take a generator $x=N/m$ of $H$ and the orbit
+$x,2x,\ldots,2^{h-1}x$. Use $1,2,\ldots,2^{n-h-1}$ as the remaining coins
+(the list is empty when $n=h$). Their subset sums are distinct modulo
+$N/m$ and the inner orbit is injective, so the whole list is injective.
+Its active factor is greater than one.
+\end{proof}
+
+\begin{corollary}\label{threshold}
+For $n\ge7$ the least odd shift $t>1$ for which a support of $2^n$
+residues in $\Z/(2^n+t)\Z$ has two different reconstructions is
+\[
+ 1+2^{\lfloor n/2\rfloor}+2^{\lceil n/2\rceil}.
+\]
+For $n=4,5,6$ the least shifts are $35,19,21$, respectively. For $n\le3$
+there are none. In particular, for fixed odd $t>1$ and all sufficiently
+large $n$, the $t$ missing residues determine every injective coin set exactly.
+\end{corollary}
+\begin{proof}
+Put $k=n-h$. The divisor test gives
+$N=(2^h+1)(2^k+j)$ with integer $j\ge0$. Then
+$t=2^k+j(2^h+1)$. If $j=0$ and $t$ is odd, $k=0$ and $t=1$. Thus for
+the shifts under consideration $j\ge1$, and minimizing $2^h+2^k$ for
+$h+k=n$ gives the claimed lower bound. At $h=\lceil n/2\rceil$ and
+$k=\lfloor n/2\rfloor$, taking $j=1$ attains it for $n\ge7$.
+Indeed $h\ge4$ and $\varphi(2^h+1)>2h$: for $4\le h\le7$ the totients
+are $16,20,48,84$, and for $h\ge8$ use $\varphi(m)\ge\sqrt m$ for odd
+$m$ (multiply the prime-power inequalities) and $\sqrt{2^h+1}>2h$.
+For $h=1,2,3$ the totient equals $2h$. Substitution in the divisor test
+gives the small cases, with $j$ even when $k=0$.
+
+For the attaining construction with $k\ge1$, choose two inequivalent
+inner orbits. Only the $k$ outer coins are units modulo $N$, and their
+signed classes are the first $k$ entries of a single signed doubling orbit.
+That orbit has length greater than $k$, since $N>2^k+1$. Any unit
+preserving this proper consecutive block belongs up to sign to the doubling
+subgroup, and its cyclic shift fixing the block must be zero.
+Thus the only such units are $\pm1$, which cannot exchange the inner orbits.
+The witnesses are inequivalent even after a common unit dilation and signs.
+\end{proof}
+
+For example, modulo $51$ the sets $\{1,3,6,12,24\}$ and
+$\{1,15,18,21,42\}$ have exactly the same $32$ subset sums.
+The first inner orbit has generator $3$ in the order-$17$ subgroup.
+The second uses $9$ as generator, with two signs flipped.
+
+\paragraph{Relation to earlier statements.}
+The subgroup moves and the general classification of subset-sum multisets
+are due to Glaudo and Kravitz \cite{GK}, building on Ciprietti and
+Glaudo \cite{CG}. The second bullet following Theorem~2.3 of the
+August 2023 arXiv version of Cambie, Gao, Kim and Liu \cite{CGKL}
+asserts sign uniqueness when $N>2^n+1$. The modulus-$51$ example gives
+a counterexample to that unrestricted formulation. The distinction is that
+an orbit may lie in a proper subgroup. The fixed shift $t=3$ used in
+their classification is in the uniqueness range, by the divisor test.
+The comparison is with the identified preprint version.
+
+\paragraph{Verification and AI use.}
+The author directed the research and publication. OpenAI Codex developed
+the specialization, proof, examples, and checkers. Separate Codex work
+examined the subgroup and orientation arguments. The primary checker compares
+the formula with every signed list of sizes one through five for odd moduli
+through $55$ with $2^n\le N$ and verifies explicit witnesses through $n=13$.
+These are finite checks of the proof. The preprint has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{GK} F. Glaudo and N. Kravitz, Reconstructing a set from its
+subset sums: 2-torsion-free groups, \emph{Discrete Analysis}, 2024:14.
+\href{https://doi.org/10.19086/da.125856}{doi:10.19086/da.125856}.
+\bibitem{CG} A. Ciprietti and F. Glaudo, On the determination of sets by
+their subset sums. \href{https://arxiv.org/abs/2301.04635}{arXiv:2301.04635}.
+\bibitem{CGKL} S. Cambie, J. Gao, Y. Kim and H. Liu,
+The Erd\H{o}s distinct subset sums problem in a modular setting.
+\href{https://arxiv.org/abs/2308.03748v1}{arXiv:2308.03748v1}.
+Journal publication: \emph{Acta Arith.} 217 (2025), 295--307,
+\href{https://doi.org/10.4064/aa231107-13-9}{doi:10.4064/aa231107-13-9}.
+\end{thebibliography}
+\end{document}
