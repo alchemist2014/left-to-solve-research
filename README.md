@@ -46,3 +46,5 @@ These notes have not been peer reviewed. The linked Left to Solve problem pages 
 - [Blocks of sums of nearly Sidon sets](additive/nearly-sidon-blocks/README.md). Uniform divergence, a counterexample to the proposed quadratic bound, and a higher-order extension. [Zenodo archive](https://doi.org/10.5281/zenodo.24734217) · [Left to Solve proposal](https://github.com/lefttosolve2/open-math-agents/pull/176019)
 
 [Dyadic rigidity and stable counts for distinct subset sums](additive/dyadic-defect/) gives an unconditional bounded-total theorem related to Erdős Problem 1 and exact counts for each fixed number of missing sums.
+
+[Almost-distinct modular subset sums](additive/almost-distinct-modular/) gives the sharp order at polynomial loss, an independent 2,048-coin certificate and an exact shift-three optimum.
