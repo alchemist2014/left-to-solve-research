@@ -1,8 +1,10 @@
 # How small can the largest coin be when almost all modular subset sums are distinct?
 
+**Correction to the background, December 2, 2026.** The earlier release described the classical integer distinct-subset-sums conjecture as open. The FrontierMath Erdős benchmark records a Lean disproof. This paper studies the modular question posed by Cambie, Gao, Kim and Liu. [External disproof and provenance](https://github.com/tadamcz/erdos1)
+
 [Manuscript](paper.pdf) · [TeX source](paper.tex) · [Source question, Section 7](https://arxiv.org/abs/2308.03748)
 
-With modulus N = 2ⁿ + 1, the one-third bound fails as soon as the condition is weakened to allow a vanishing fraction of collisions. For each fixed A > 0 and all sufficiently large n, the optimal order of the largest coin at loss at most n⁻ᴬ is N√(log n / n). The constants may depend on A. Our upper bound even counts the subsets whose sum has a unique representation. The lower bound adapts the source paper’s first Fourier coefficient argument. The classical Erdős question requires every subset sum to be distinct and remains open.
+With modulus N = 2ⁿ + 1, the one-third bound fails as soon as the condition is weakened to allow a vanishing fraction of collisions. For each fixed A > 0 and all sufficiently large n, the optimal order of the largest coin at loss at most n⁻ᴬ is N√(log n / n). The constants may depend on A. Our upper bound even counts the subsets whose sum has a unique representation. The lower bound adapts the source paper’s first Fourier coefficient argument.
 
 The proof chooses signed binary weights, adjusts a few high bits, and counts the low-bit carries through which two words could collide. At an odd carry a normalized residue takes a fair random-walk step. Its return time gives the upper bound. Averaging proves that suitable fixed coin sets exist. The source gives an explicit finite witness certified separately from this existence argument. For exactly distinct sums modulo 2ⁿ + 3 the paper gives a second result, including all optimizing multipliers.
 
