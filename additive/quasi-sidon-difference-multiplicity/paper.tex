@@ -9,7 +9,7 @@
 \newcommand{\pos}[1]{\left(#1\right)_+}
 \title{Three occurrences of a difference in a quasi-Sidon set}
 \author{Jamar Johnson}
-\date{December 2, 2026}
+\date{December 2, 2026, version 2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -24,6 +24,9 @@ Let $A$ consist of $n$ distinct integers. Write $u_s$ for the number of unordere
  S_b=\sum_{t>0}\pos{r_t-b}\quad(b\in\mathbb N).
 \]
 Erd\H{o}s and Freud \cite{ef} studied quasi-Sidon sets, for which $D=o(n^2)$, and gave a reflection construction in which the central sum is repeated. Reflections can duplicate many differences even at small $D$. We bound the number of occurrences beyond multiplicity two.
+
+\paragraph{Earlier work and version history.}
+On November 30, 2026, the Left to Solve contributor \texttt{MBimrose} recorded the triple-difference target for Erd\H{o}s problem 840 \cite{desk}. For sets in $[1,M]$ with $n\sim c\sqrt M$ and $D=o(n^2)$, the note asks whether the signed excess $2S_2$ is $o(M)$. It also proposes the stronger finite bound $S_2\le D$, reports an exhaustive search in $[1,18]$ observing $S_2=0$ at $D\le2$, and records the window implication $2S_2=o(M)\Rightarrow c\le\sqrt2$. A subsequent desk note reports a Lean check of the general window implication. Version 1 omitted these contributions. Our theorem below gives a nonlinear bound under which the window implication applies, and our lemma proves exact small-deficit thresholds. The published notes did not claim a proof of the general triple-difference target.
 
 \begin{theorem}\label{transfer}
 For every positive integer $T$,
@@ -122,6 +125,8 @@ In particular for an exactly symmetric set $A=c-A$, the ordered representations 
 
 Ruzsa \cite{ruzsa} constructed sets with $D=O(n^{2-c})$ and $|A-A|=O(n^{2-c})$ for an absolute $c>0$. For these sets $S_b\ge\binom n2-b|A-A|$ is of quadratic order at every fixed $b$. Hence a fixed-baseline bound $S_b=o(n^2)$ cannot follow throughout the quasi-Sidon range. Their positive-difference gaps grow: the smallest difference is at most $L/(n-1)$, $L\gg n^2$, and the number of occupied differences is subquadratic. Whether either largest gap can stay bounded under the sole hypothesis $D=o(n^2)$ remains unresolved here. The optimality of the exponent in Theorem~\ref{transfer} is also open in this work.
 
+The proposed linear inequality $S_2\le D$ also has an explicit finite counterexample. Take Conway's set $B=\{0,2,3,4,7,11,12,14\}$, for which $|B+B|=26$ and $|B-B|=25$ \cite{hegarty}. Let $A=B+32 B+32^2 B$, where the multiplications are dilations. Each digit sum lies in $[0,28]$ and each digit difference lies in $[-14,14]$, so reduction modulo 32 recovers the lowest digit in either representation. Thus $n=512$, $|A+A|=26^3$ and $|A-A|=25^3$. The positive differences absorb at most $|A-A|-1$ occurrences in their first two slots. Consequently $S_2\ge\binom{512}{2}-(25^3-1)=115192>113752=D$. Direct enumeration gives $S_2=115196$. This finite example refutes the proposed inequality for all sets. It does not decide the desk's asymptotic target with $n\sim c\sqrt M$.
+
 \section{Finite density and Cilleruelo's prefix question}
 
 For $A\subset[1,M]$ write $n=|A|$. If $n\to\infty$ and $D=o(n^{4/3})$, then
@@ -133,7 +138,7 @@ Indeed let $f=h^{-1}\sum_{a\in A}\mathbf1_{[a,a+h]}$ for integral $h\ge1$. The o
  \|f\|_2^2\le 2+(n+2S_2)/h,\qquad
                   n^2\le(M+h)\|f\|_2^2,                            \label{single}
 \end{equation}
-where the second inequality is Cauchy--Schwarz. Since $2M\ge\binom{n+1}2-D$ and $S_2=o(n^2)$, one can choose $n+2S_2=o(h)$ and $h=o(M)$. This proves \eqref{finite}. Erd\H{o}s and Freud's finite extremal question, also catalogued as Erd\H{o}s problem 840, permits every quasi-Sidon family with $D=o(n^2)$. Pikhurko \cite[Theorem~3]{pikhurko} obtained the upper coefficient $(1/4+1/(\pi+2)^2)^{-1/2}=1.863\ldots$ in that broader problem. Estimate \eqref{finite} concerns a stricter class.
+where the second inequality is Cauchy--Schwarz. Since $2M\ge\binom{n+1}2-D$ and $S_2=o(n^2)$, one can choose $n+2S_2=o(h)$ and $h=o(M)$. This proves \eqref{finite}. Erd\H{o}s and Freud's finite extremal question, also catalogued as Erd\H{o}s problem 840, permits every quasi-Sidon family with $D=o(n^2)$. Pikhurko \cite[Theorem~3]{pikhurko} obtained the upper coefficient $(1/4+1/(\pi+2)^2)^{-1/2}=1.863\ldots$ in that broader problem. The window implication was recorded earlier in \cite{desk}. Theorem~\ref{transfer} supplies the sufficient hypothesis $D=o(n^{4/3})$.
 
 For an increasing infinite sequence of positive integers $a_1,a_2,\ldots$, write $D_n$ for the sum deficit of its first $n$ marks. Cilleruelo \cite[after (1.2)]{cilleruelo} asks if $\limsup a_n/n^2=\infty$ whenever $D_n=o(n^2)$. His Theorem~3.2 treats small difference deficit. He also notes on page~9 that, for any $\omega(n)\to\infty$, his greedy construction can give $a_n\ll\omega(n)n^2$ with both relative deficits tending to zero. The following partial answer transfers density estimates of this kind to small sum deficit. The argument uses the classical weighted counting method for sparse Sidon sequences; explicit constants for bounded difference multiplicity appear in O'Bryant \cite{obryant}.
 
@@ -171,7 +176,9 @@ The rates in Theorem~\ref{prefix} assume the stated bound for all sufficiently l
 \paragraph{Verification and AI-use disclosure.}
 The author directed the research. OpenAI Codex (GPT-6) derived the representation and reflection-cover arguments, prepared the manuscript and programs, and performed separate mathematical and computational checks. The verification files enumerate integer sets, test the two possible collision charges including shared vertices, and verify the reflected covers. The results are written proofs with finite computational checks. External peer review is pending.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
+\bibitem{desk} MBimrose, Left to Solve desk notes on Erd\H{o}s problem 840, November 30, 2026. \href{https://lefttosolve.com/api/desk/board?problem=Erdos840.erdos_840\&since=726520}{Note 726521, triple-difference target and computations}; \href{https://lefttosolve.com/api/desk/board?problem=Erdos840.erdos_840\&since=731452}{note 731453, general window implication and reported Lean checks}.
+\bibitem{hegarty} P. Hegarty, Some explicit constructions of sets with more sums than differences, \emph{Acta Arith.} \textbf{130} (2007), 61--77. \href{https://doi.org/10.4064/aa130-1-4}{Journal article}.
 \bibitem{ef} P. Erd\H{o}s and R. Freud, On sums of a Sidon-sequence, \emph{J. Number Theory} \textbf{38} (1991), 196--205. \href{https://doi.org/10.1016/0022-314X(91)90083-N}{Journal article}.
 \bibitem{ess} P. Erd\H{o}s, A. S\'ark\"ozy and V. T. S\'os, On sum sets of Sidon sets, I, \emph{J. Number Theory} \textbf{47} (1994), 329--347. \href{https://doi.org/10.1006/jnth.1994.1040}{Journal article}.
 \bibitem{harmonic} J. Johnson, Endpoint harmonic mass and gaps in Sidon differences and sums, preprint (2026). \href{https://doi.org/10.5281/zenodo.24759766}{Zenodo archive}.

@@ -1,5 +1,7 @@
 # Three occurrences of a difference in a quasi-Sidon set
 
+**Correction in version 2, December 2, 2026.** On November 30, @MBimrose proposed controlling the multiplicity beyond two, recorded the density implication from window counts, and reported finite evidence for the first small-deficit threshold. Version 1 omitted these earlier contributions. The manuscript now credits both desk notes and distinguishes their proposed linear inequality from the nonlinear bound proved here. A 512-element example disproves that linear inequality. It does not settle the desk's density-scale asymptotic question. [Triple-difference note 726521](https://lefttosolve.com/api/desk/board?problem=Erdos840.erdos_840&since=726520) · [Window implication, note 731453](https://lefttosolve.com/api/desk/board?problem=Erdos840.erdos_840&since=731452) · [Archived first version](https://doi.org/10.5281/zenodo.24760159)
+
 For a finite integer set A of n marks, let D count how many unordered sums are lost to repetition, namely n(n+1)/2 − |A+A|. Let S₂ count occurrences of positive differences beyond the first two at each distance. The paper proves S₂ ≤ 2^(−1/4) D^(3/2) + 2D. It determines the exact minimum D for the first two positive values of S₂. Three units of deficit are needed for S₂ ≥ 1 and five for S₂ ≥ 2. [Paper](paper.pdf) · [TeX source](paper.tex)
 
 If D = o(n^(4/3)), the largest successive gaps among the positive differences and among the sums both tend to infinity. The same conclusion holds with D = o(n²) if any fixed number of reflections sends all but o(n) marks back into the set. The full bounded-gap question at D = o(n²) and the optimal exponent in the multiplicity estimate remain open in this work.
@@ -17,5 +19,7 @@ Use Python 3 with its standard library. Run the scripts from this directory. Com
 * `python3 -B independent.py | cmp - independent.json` checks every fractional triple charge for 8,192 translated sets through diameter 13 at 24,162 thresholds, including 229,888 triples and 49,152 midpoint collisions. [Independent verifier](independent.py) · [Results](independent.json)
 
 * `python3 -B prefix.py | cmp - prefix.json` checks the finite overlap, energy and Cauchy inequalities for all 4,095 nonempty subsets of [1,12] at 45,057 scales, plus 548,862 cumulative mass bounds. [Prefix checker](prefix.py) · [Results](prefix.json)
+
+* `python3 -B counterexample.py | cmp - counterexample.json` reproduces the sum and difference histograms for the explicit counterexample. [Computation](counterexample.py) · [Exact counts](counterexample.json)
 
 The author directed the research. OpenAI Codex (GPT-6) developed the proofs, text and code and ran separate verification passes. External peer review is pending. [License](LICENSE)
