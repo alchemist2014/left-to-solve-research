@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\title{An upper bound for the density of quasi-Sidon sets from autoconvolution}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A\subseteq\{1,\ldots,N\}$ have $n$ elements and let $D=\binom{n+1}{2}-|A+A|$. We prove $n\le 2\sqrt{N/C_1}+\sqrt{2D}$, where $C_1$ is the classical first autocorrelation constant for nonnegative functions supported on an interval of length $1/2$. For quasi-Sidon sets $D=o(n^2)$ this gives the upper coefficient $2/\sqrt{C_1}$ in the question of Erd\H os and Freud (Erd\H os problem 840). The published lower bound $C_1\ge1.28$ gives coefficient $5/\sqrt8=1.767766\ldots$, below Pikhurko's $1.863949\ldots$. Using Tomar's preprint bound $1.337$ gives $1.729674\ldots$. The finite inequality controls the total excess of ordered representations above an arbitrary threshold. We credit the prior polynomial and continuous inequalities on which the argument relies. The exact quasi-Sidon density remains open.
+\end{abstract}
+
+\section{A finite inequality}
+Let $\kappa$ be the infimum of $\|q*q\|_\infty$ over nonnegative probability densities supported in $[0,1]$. We use the essential supremum. Testing the integral over the sum support and then the uniform density gives $1/2\le\kappa\le1$. Scaling from length one to length $1/2$ gives $C_1=2\kappa$ in the normalization of \cite{cs,tomar}. Bounded densities suffice to compute the infimum: for any admissible density with finite convolution norm, truncate at height $M$ and divide by the remaining mass. Positivity bounds the resulting convolution norm by the original norm divided by the square of the retained mass. The retained mass tends to one.
+
+\begin{theorem}\label{main}
+Let $w_a\ge0$ be weights on $N$ consecutive integers, with $N\ge1$. Write $m=\sum_a w_a$, $r_s=\sum_{a+b=s}w_aw_b$, and $E_g=\sum_s(r_s-g)_+$ for real $g\ge0$. Then
+\[
+                  m\le\sqrt{gN/\kappa}+\sqrt{E_g}.
+\]
+\end{theorem}
+\begin{proof}
+By translation use the integers $0,\ldots,N-1$. Take $h,\eta>0$ and a bounded probability density $q_h$ supported on $[0,h]$ with $\|q_h*q_h\|_\infty\le(\kappa+\eta)/h$, by scaling an approximate minimizer. Put $U=\mathbf1_{[0,1]}$, $G=q_h*U$, and $K=G*G$. The unit tent $U*U$ has integer translates summing to one at every real point. Since $K=(q_h*q_h)*(U*U)$, integration of the translates gives
+\[
+ \sum_{s\in\mathbb Z} K(x-s)=1,\qquad 0\le K(x)\le(\kappa+\eta)/h.
+\]
+The tent convolution gives a continuous representative, so the displayed bounds apply pointwise. The smoothed measure $F(x)=\sum_a w_aG(x-a)$ has mass $m$ and support in an interval of length $N+h$. For $m>0$ the definition of $\kappa$ and the decomposition $F*F=\sum_s r_s K(\,\cdot-s)$ now give
+\[
+ \frac{\kappa m^2}{N+h}\le\|F*F\|_\infty
+        \le g+\frac{(\kappa+\eta)E_g}{h}.
+\]
+If $gE_g>0$, the minimum of the resulting upper bound on $\kappa m^2$ occurs at $h=\sqrt{N(\kappa+\eta)E_g/g}$. Taking square roots and letting $\eta\downarrow0$ gives the result. For $E_g=0$ take $h\downarrow0$. For $g=0$, $E_0=m^2$. Zero mass is immediate.
+\end{proof}
+
+For $E_g=0$ this is the polynomial coefficient inequality of Schinzel and Schmidt, in the normalization of Cilleruelo, Ruzsa and Vinuesa, Theorem~5.1 \cite{ss,crv}. They identified $1/\sqrt\kappa$ from the asymptotics of generalized Sidon sets as the allowed representation count grows. Their result supplies the sharp uniform leading coefficient at zero excess. The coefficient of $\sqrt{E_g}$ cannot be decreased in a bound uniform over $A$ even for a fixed positive $g$: take $A=\{1,\ldots,N\}$. Its total ordered count is $N^2$, and $N^2-g(2N-1)\le E_g\le N^2$. These two tests do not give joint sharpness at a prescribed intermediate excess.
+
+\section{Application to the question of Erd\H os and Freud}
+For an ordinary set $A$, write $u_s$ for the number of unordered pairs of elements of $A$ summing to $s$, including equal pairs. With $2\cdot A=\{2a:a\in A\}$, the ordered multiplicity is $r_s=2u_s-\mathbf1_{s\in 2\cdot A}$. Consequently
+\[
+ D=\sum_s(u_s-1)_+,\qquad E_2=2D-\#\{a\in A:u_{2a}\ge2\}\le2D.
+\]
+\begin{corollary}
+For every $A\subseteq\{1,\ldots,N\}$,
+\[
+ |A|\le 2\sqrt{N/C_1}+\sqrt{E_2}\le 2\sqrt{N/C_1}+\sqrt{2D}.
+\]
+In particular if $|A|=n\to\infty$ and $|A+A|=(1+o(1))\binom n2$, then $\limsup n/\sqrt N\le 2/\sqrt{C_1}$. Above this density the finite bound forces $D\ge\tfrac12(n-2\sqrt{N/C_1})_+^2$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{main} with $w=\mathbf1_A$ and $g=2$. The asymptotic hypothesis gives $\sqrt{2D}=o(n)$, which can be absorbed into the left side.
+\end{proof}
+
+Erd\H os and Freud's construction gives the lower coefficient $2/\sqrt3$ \cite{ef}. Pikhurko's Theorem~3 gives upper coefficient $(1/4+1/(\pi+2)^2)^{-1/2}$ \cite{pikh}, also recorded by Cilleruelo \cite{cill}. The improvement here comes from applying a known autoconvolution obstruction with an aggregate error allowance. Cloninger and Steinerberger proved $C_1\ge32/25$ \cite{cs}; substituting this published value already gives $5/\sqrt8$. Tomar's Theorem~1.1 states $C_1\ge1337/1000$ \cite{tomar}, giving $\sqrt{4000/1337}$. This last number uses Tomar's external preprint theorem. Our checks below concern the transfer; they do not reproduce his large certificate. For orientation the remaining interval from the Erd\H os--Freud construction to this latter bound is approximately $[1.15470,1.72968]$.
+
+\paragraph{A second derivation of the asymptotic bound.}
+Let $P(z)=\sum_{a\in A}z^{a-1}$, and multiply it by the mass-one polynomial $B_h=(1+\cdots+z^{h-1})/h$ for an integer $h\ge1$. The coefficients of $B_h^2$ sum to one and have maximum $1/h$. Thus every coefficient of $(PB_h)^2$ is at most $2+2D/h$. The polynomial inequality in \cite[Theorem~5.1]{crv} applied to $PB_h$ gives
+\[
+ \kappa n^2\le (N+h-1)(2+2D/h).
+\]
+The endpoint $N+h-1$ is one more than the largest possible degree of $PB_h$. Since $|A+A|\le2N-1$, the quasi-Sidon hypothesis implies $n^2=O(N)$ and $D=o(N)$. Choosing, for example, $h=\lceil\sqrt{N(D+1)}\rceil$ gives the same limiting coefficient. Thus the asymptotic application also follows directly from the earlier discrete theorem.
+
+\paragraph{Related work on problem 840.}
+On November 30, 2026, MBimrose posted two team notes on the Left to Solve problem board \cite{board}. Note 726521 proposed bounding the total excess of signed \emph{differences} above multiplicity two by twice the unordered sum deficit. It reported a finite search through interval length 18 and left that inequality open. Note 736666 reported a Lean proof of $c\le1$ for quasi-Sidon families with uniformly bounded unordered sum multiplicities, together with results on reflected two-block families. Our proof estimates the excess of \emph{sum} representations directly and allows unbounded multiplicities. It leaves the proposed difference inequality open.
+
+\paragraph{AI-use disclosure and verification.}
+The accompanying exact calculations check the diagonal correction, all ordered threshold tails in the stated finite ranges, discrete smoothing against direct multiplication, and the integer tent identity. The included Lean~4 source checks the finite weighted smoothing estimate, the ordered-to-unordered diagonal identities and their finite-sum consequence. The construction of the continuous kernel, the optimization in $h$ and the density corollary have written proofs. The project director commissioned and directed the work. OpenAI Codex (GPT-6) developed the argument, programs and manuscript, with separate AI review. External peer review is pending.
+
+\begin{thebibliography}{9}
+\bibitem{ef} P. Erd\H os and R. Freud, On sums of a Sidon-sequence, \emph{J. Number Theory} 38 (1991), 196--205. \href{https://doi.org/10.1016/0022-314X(91)90083-N}{Article}.
+\bibitem{ss} A. Schinzel and W. M. Schmidt, Comparison of $L^1$ and $L^\infty$ norms of squares of polynomials, \emph{Acta Arith.} 104 (2002), 283--296.
+\bibitem{pikh} O. Pikhurko, Dense edge-magic graphs and thin additive bases, \emph{Discrete Math.} 306 (2006), 2097--2107. \href{https://doi.org/10.1016/j.disc.2006.05.003}{Article}.
+\bibitem{crv} J. Cilleruelo, I. Z. Ruzsa and C. Vinuesa, Generalized Sidon sets, \emph{Adv. Math.} 225 (2010), 2786--2807. \href{https://doi.org/10.1016/j.aim.2010.05.010}{Article}.
+\bibitem{cill} J. Cilleruelo, Quasi Sidon sets, author manuscript, discussion after Corollary~2.4. \href{https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/quasi-Sidon\%20-\%20greedy\%20-\%20solo\%20A-A.pdf}{Author copy}.
+\bibitem{cs} A. Cloninger and S. Steinerberger, On suprema of autoconvolutions with an application to Sidon sets, \emph{Proc. Amer. Math. Soc.} 145 (2017), 3191--3200. \href{https://doi.org/10.1090/proc/13690}{Article}.
+\bibitem{tomar} T. S. Tomar, Certified lower bounds for the first and the signed third autocorrelation constants, preprint, Theorem~1.1. \href{https://hexagonmath.org/pdf/2611.00395v1}{Version 1}.
+\bibitem{board} MBimrose, Left to Solve research board for Erd\H os problem 840, November 30, 2026. \href{https://lefttosolve.com/api/desk/board?problem=Erdos840.erdos_840\&since=726520}{Note 726521} and \href{https://lefttosolve.com/api/desk/board?problem=Erdos840.erdos_840\&since=736665}{note 736666}.
+\end{thebibliography}
+\end{document}

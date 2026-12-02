@@ -1,0 +1,34 @@
+{
+  "source": "QuasiSidonDeficitTransfer.lean",
+  "sha256": "93f522767c460f3ebdb68c0b0fdc5d42bb4121c734c73a961ba9abaf0ccc65cd",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "runner": "scripts/leanloop.py compile_lean, bubblewrap",
+  "axioms": {
+    "finite_smoothing_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ordered_add_diagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ordered_excess_diagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sum_ordered_excess_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "convolution_le_of_unordered_deficit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

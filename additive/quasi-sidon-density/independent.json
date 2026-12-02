@@ -1,0 +1,33 @@
+{
+  "cs_bound_interval": [
+    "220970869/125000000",
+    "1767766953/1000000000"
+  ],
+  "periodization": {
+    "kernel": "four-box convolution with an asymmetric rational mixture",
+    "period_pieces": 18,
+    "polynomial_degree": 3,
+    "sample_points": 91,
+    "verification": "four interior points per cubic piece plus all knots"
+  },
+  "threshold": {
+    "breakpoints": 18430,
+    "coverage": "all real g >= 0 for each listed vector",
+    "lengths": [
+      1,
+      7
+    ],
+    "noninteger_g_breakpoints": 8639,
+    "stronger_constant": "11/14",
+    "vectors": 3279,
+    "weight_values": [
+      "0",
+      "1/2",
+      "1"
+    ]
+  },
+  "tomar_bound_interval": [
+    "864837069/500000000",
+    "1729674139/1000000000"
+  ]
+}

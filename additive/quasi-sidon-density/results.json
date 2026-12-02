@@ -1,0 +1,19 @@
+{
+  "census": {
+    "max_interval_positions": 10,
+    "nonempty_sets_with_both_endpoints": 512,
+    "rectangular_smoothing_checks": 5121,
+    "threshold_width_checks": 33793
+  },
+  "periodization_grid": 1159,
+  "density_intervals_in_millionths": {
+    "Cloninger-Steinerberger": [
+      1767766,
+      1767767
+    ],
+    "Tomar": [
+      1729674,
+      1729675
+    ]
+  }
+}
