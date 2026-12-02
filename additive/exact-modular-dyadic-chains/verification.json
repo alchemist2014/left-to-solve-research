@@ -1,0 +1,29 @@
+{
+  "environment": "read-only sources, isolated network, empty environment",
+  "checks": [
+    {
+      "script": "ranks.py",
+      "source_sha256": "39531c88ab4a7ff1ff107e1f559be2302c22d51cf061522349e78cea798b8d02",
+      "output_sha256": "8dbfcb1f0f91ec98880daaf36bcd76fef4d2e5b34541b80741d5e0a35aaba55e",
+      "checked_against": "ranks.json"
+    },
+    {
+      "script": "independent_ranks.py",
+      "source_sha256": "05d2ecb44f2327484b4917f846c78dbd6ce0c7c0e3aba8aafbf3dde66b853acc",
+      "output_sha256": "4091f677f94742079890070cad848e5264aaf22928c4c4f9493c52f131a4bf4e",
+      "checked_against": "independent_ranks.json"
+    },
+    {
+      "script": "carry_words.py",
+      "source_sha256": "dbcd8fecb9fd5a5f71f727287ea56840db71bc168452ab1845f1fdc69aaec449",
+      "output_sha256": "87469cdc31f90a128d465aff915244ea56693893622ee01bb59b25495e68f85c",
+      "checked_against": "carry_words.json"
+    },
+    {
+      "script": "independent_words.py",
+      "source_sha256": "d88cfc9227502c5019f10f007f8d38f4a0d0cd834066513373abb480c65fdb37",
+      "output_sha256": "1e992bfe502d2a6b8fbca2f4376c7c60cca570d4a2e1fa2e45bb7adda0522f61",
+      "checked_against": "independent_words.json"
+    }
+  ]
+}

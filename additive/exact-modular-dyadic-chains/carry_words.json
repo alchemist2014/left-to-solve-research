@@ -1,0 +1,102 @@
+{
+  "words_checked": 15029,
+  "exact_words": 546,
+  "graphs": [
+    {
+      "t": 1,
+      "reachable_states": 1,
+      "most_plateaus": 1,
+      "exact_words_length_128": 1
+    },
+    {
+      "t": 3,
+      "reachable_states": 3,
+      "most_plateaus": 2,
+      "exact_words_length_128": 129
+    },
+    {
+      "t": 5,
+      "reachable_states": 7,
+      "most_plateaus": 2,
+      "exact_words_length_128": 384
+    },
+    {
+      "t": 7,
+      "reachable_states": 14,
+      "most_plateaus": 2,
+      "exact_words_length_128": 892
+    },
+    {
+      "t": 9,
+      "reachable_states": 25,
+      "most_plateaus": 3,
+      "exact_words_length_128": 9654
+    },
+    {
+      "t": 11,
+      "reachable_states": 43,
+      "most_plateaus": 2,
+      "exact_words_length_128": 3170
+    },
+    {
+      "t": 13,
+      "reachable_states": 69,
+      "most_plateaus": 2,
+      "exact_words_length_128": 5441
+    },
+    {
+      "t": 15,
+      "reachable_states": 104,
+      "most_plateaus": 3,
+      "exact_words_length_128": 55343
+    },
+    {
+      "t": 17,
+      "reachable_states": 154,
+      "most_plateaus": 2,
+      "exact_words_length_128": 13124
+    },
+    {
+      "t": 19,
+      "reachable_states": 223,
+      "most_plateaus": 2,
+      "exact_words_length_128": 19413
+    },
+    {
+      "t": 21,
+      "reachable_states": 307,
+      "most_plateaus": 3,
+      "exact_words_length_128": 135836
+    },
+    {
+      "t": 23,
+      "reachable_states": 426,
+      "most_plateaus": 2,
+      "exact_words_length_128": 39495
+    },
+    {
+      "t": 25,
+      "reachable_states": 576,
+      "most_plateaus": 3,
+      "exact_words_length_128": 122681
+    },
+    {
+      "t": 27,
+      "reachable_states": 763,
+      "most_plateaus": 4,
+      "exact_words_length_128": 589247
+    },
+    {
+      "t": 29,
+      "reachable_states": 1010,
+      "most_plateaus": 2,
+      "exact_words_length_128": 95894
+    },
+    {
+      "t": 31,
+      "reachable_states": 1303,
+      "most_plateaus": 2,
+      "exact_words_length_128": 124680
+    }
+  ]
+}

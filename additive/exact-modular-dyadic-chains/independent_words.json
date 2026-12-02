@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "divisor_converse_long_blocks": 180,
+    "exhaustive_polynomial_coefficients": 41,
+    "factored_coefficients": 15,
+    "finite_graph_length_checks": 540,
+    "full_modular_word_tests": 203614,
+    "prime_normalized_orbit_tests": 2089
+  },
+  "leading_coefficients": {
+    "3": "1",
+    "5": "3",
+    "7": "7",
+    "9": "1/2",
+    "11": "25",
+    "13": "43",
+    "15": "3",
+    "17": "104",
+    "19": "154",
+    "21": "7",
+    "23": "314",
+    "25": "9/2",
+    "27": "1/6",
+    "29": "764",
+    "31": "994"
+  }
+}

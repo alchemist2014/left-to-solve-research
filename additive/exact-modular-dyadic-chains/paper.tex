@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Structure, radius and enumeration of exact modular subset sums with a dyadic chain},pdfauthor={Jamar Johnson}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\title{Structure, radius and enumeration of exact modular subset sums with a dyadic chain}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $t\ge1$ be odd and $N=2^n+t$. We study $n$-element residue sets with distinct subset sums containing $h$ consecutive signed doubles. If $2^h>t$, we classify them by a word of odd multipliers bounded by $t$ and a finite carry test. If $2^h>2t$, their largest centered coin is at least $N/3+2^h/(12(t+1))$. For fixed $t,h$ with $2^h>t$, their number is asymptotic to $(c_t/2)2^n\varphi(N)n^{\Omega(t)-1}$, with a computable rational constant. For odd primes $t>1$ the qualifying sign/dilation classes eventually number exactly $c_t$. At shifts five and seven these are exactly the three and seven classes already constructed by Cambie, Gao, Kim and Liu. Any additional class at those shifts must avoid even three consecutive signed doubles.
+\end{abstract}
+
+\section{Setting and results}
+Call a set $A$ of $n$ residues modulo $N=2^n+t$ exact when all $2^n$ subset sums are distinct. For $[a]=\{a,-a\}$ and $\|a\|_N=\min_{z\in\Z}|a-zN|$, put $R(A)=\max_{a\in A}\|a\|_N$. A signed run of length $h$ consists of $h$ distinct sign classes $[\lambda],[2\lambda],\ldots,[2^{h-1}\lambda]$ of coins in $A$. Changing signs translates the subset-sum multiset and multiplying by a unit permutes it. We count actual unordered residue subsets before these equivalences.
+
+Cambie, Gao, Kim and Liu \cite{cgkl} prove an asymptotic lower radius of $N/3$, conjecture the exact lower bound for fixed shift and large $n$, and ask in Section 7 of their preprint about enumeration and perturbations of binary powers. Their Theorem 1.5 classifies the unrestricted shifts one and three. A separate paper \cite{count} gives a negative answer to the proposed upper count when the odd part of the shift is composite. Here one signed run of length depending only on $t$ suffices for all the conclusions below. We do not require a prescribed form for the other coins.
+
+\begin{theorem}\label{structure}
+Let $t\ge1$ be odd, $A$ exact and $1\le h\le n$ the length of a specified signed run. Put $M=2^h$, $k=n-h$ and $Q=2^k$. If $M>t$, its starting coin $\lambda$ is a unit. Scaling by $Q/\lambda$ and choosing signs puts the coins in the form
+\[
+ \{2^iw_i:0\le i<k\}\ \cup\ \{2^k,\ldots,2^{n-1}\},
+ \qquad 1\le w_i\le t,\quad w_i\text{ odd}.
+\]
+If $M\ge2t$, the original radius satisfies $R(A)\ge N/3$. If $M>2t$, it satisfies
+\[
+                 R(A)\ge \frac N3+\frac{M}{12(t+1)} .
+\]
+\end{theorem}
+
+The displayed form is the second kind of perturbation in Section 7 of \cite{cgkl}, with uniform control of its odd coefficients. The coefficient bound alone is insufficient for exactness. The carry test below characterizes the admissible words.
+
+\begin{theorem}\label{count}
+Fix odd $t\ge1$ and $h$ with $2^h>t$. For $L=\Omega(t)$, let $c_t$ be the leading coefficient of the word polynomial defined below, with $c_1=1$. The number of exact $n$-element sets having a signed run of length $h$ is
+\[
+ \frac{c_t}{2}\,2^n\varphi(2^n+t)n^{L-1}\bigl(1+O_{t,h}(1/n)\bigr).
+\]
+For a fixed odd prime $t$, the number of sign/dilation classes of these sets is eventually exactly $c_t$. A finite enumeration of integer partitions of $t$ gives their representatives. For general odd $t$ the constants satisfy
+\[
+        c_t=\prod_{p^e\parallel t}\frac{c_p^e}{e!}.
+\]
+\end{theorem}
+
+\section{Disjoint intervals, ranks and slack}
+If $g=\gcd(\lambda,N)>1$, each residue class modulo $g$ contains a multiple of $M$ occupied residues because the chain bits do not change that class. The missing counts are all congruent to $N/g\bmod M$. Their sum is $t<M$, so they are equal. Then $g\mid t$, impossible since $\gcd(t,N)=1$. Normalize by $\lambda^{-1}$ and choose signs so the chain occupies the interval $[0,M-1]$ in its subset sums. The $Q$ tail sums start disjoint translates of this interval at points
+\[
+                  0=x_0<x_1<\cdots<x_{Q-1}<N .
+\]
+Their circular gaps are $M+d_j$, $d_j\ge0$, $\sum_jd_j=t$. Thus $x_j=Mj+e_j$ with $0\le e_j\le t$. A tail coin $x_s$ advances every tail word omitting that coin along a clockwise arc of the same integer length $x_s$. An arc of $b$ gaps has length $Mb+E$, $0\le E\le t<M$. It therefore advances precisely $s=\lfloor x_s/M\rfloor$ ranks. The ranks of all tail sums add modulo $Q$ and fill every residue once. Their individual coin ranks have valuations $v_2(s)=0,\ldots,k-1$ once each: at every primitive $2^j$-th root of unity, $1\le j\le k$, the product of the factors $1+z^s$ vanishes, forcing one rank of valuation $j-1$. This recovers the power-of-two characterization in \cite[Theorem 1.4]{cgkl}. For $k=0$ there are no tail ranks.
+
+Fix a tail rank $s$ of valuation $v$ and let $J$ be the $Q/2$ ranks of all words omitting this bit. Modulo $2^{v+1}$ the higher bits fill every lift of a lower-bit rank: after division by $2^{v+1}$ their valuations fill all levels of the quotient. The lower bits fill every residue modulo $2^v$ once. Hence $J$ is periodic modulo $2^{v+1}$, with exactly $2^v$ entries in a period. Since $s$ is an odd multiple of $2^v$, any interval of $s$ consecutive ranks has between $(s-2^v)/2$ and $(s+2^v)/2$ entries of $J$. Summing the slack on the arcs from all $j\in J$ to $j+s$ gives $Qe_s/2$. Each particular gap appears once per start in a window of $s$ consecutive ranks. Thus
+\[
+                     |Qe_s-ts|\le t2^v.
+\]
+The left-hand difference before taking absolute value is $2^v$ times an odd integer, since $t$ is odd and $Q/2^v$ is even. Now $Qx_s=Ns+(Qe_s-ts)$ proves the normal form after changing signs. All displayed positive coins are less than $N/2$, and their ordinary valuations recover every index of the word. This gives uniqueness of the word for a designated signed start.
+
+The same argument gives an exact compression. Replace each gap by $u+d_j$ for any integer $u\ge1$ and the modulus by $uQ+t$. The new starts are $uj+e_j$. Every allowed coin addition advances the same $s$ ranks and crosses the same slack, hence carries the new value $us+e_s$. The translates of a $u$-point interval stay disjoint. Taking $u=1$ compresses to a $k$-coin exact set and choosing another binary $u$ changes the chain length.
+
+\section{The original radius}
+Choose the representative $1\le\lambda\le N/2$ of the signed start and let $y_j=\|2^j\lambda\|_N$. If the sequence doubles as ordinary integers up to its last index then $R\ge\lambda M/2$. In that case one also has
+\[
+                    R\ge MN/(2(M+t)).
+\]
+Indeed if $\lambda\ge Q$, the first bound suffices. Otherwise choose the tail rank $s$ with $v_2(s)=k-1-v_2(\lambda)$. Then $\lambda s/Q$ is a half-integer and
+\[
+ \left|\frac{\lambda x_s}{N}-\frac{\lambda s}{Q}\right|
+ \le\frac{\lambda t\,2^{v_2(s)}}{QN}\le\frac{\lambda t}{2N}.
+\]
+As this coin occurs in the original set up to sign, $R\ge N/2-\lambda t/2$. Combining the two affine bounds gives the claim. If $R<N/3$, no preterminal $y_j$ can lie in $[N/4,N/3)$ since its successor would exceed $N/3$. The sequence doubles without folding and $MN/(2(M+t))\ge N/3$ for $M\ge2t$, a contradiction.
+
+Assume now $M>2t$ and $R<N/3+M/(12(t+1))<3N/8$. If the first $y_j$ reaching $N/4$ occurs only at the last index or never occurs, the preceding no-fold bound suffices: since $N\ge M+t$ and $(2t+1)M\ge4t(t+1)$, it is at least the claimed bound. Otherwise take the first such index $r\le h-2$. We have $y_r=2^r\lambda$. Since $R<3N/8$, all subsequent terms stay in $[N/4,3N/8]$ and follow $y\mapsto N-2y$. Thus $3y-N$ alternates sign and doubles in magnitude. The displacement at $r$ is nonzero since $N$ is odd, $\lambda$ is a unit and $N>3$. For $2^r\le t+1$, integrality of the nonzero numerator gives
+\[
+              |3\lambda-2^{n-r}-t/2^r|\ge1/(t+1).
+\]
+For $2^r>t+1$ the same inequality holds since $3\lambda-2^{n-r}$ is an integer nonzero modulo three. One of the last two displacements is positive and at least $2^{h-2-r}|3\cdot2^r\lambda-N|$. Consequently $3R-N\ge M/(4(t+1))$, a contradiction.
+
+\section{The carry test and its word polynomial}
+Consider any word of length $k$ of positive odd letters $\le t$, with the normalized coins of Theorem~\ref{structure}. The low subset sums fill the residues modulo $Q$ once. For each low sum $x$, decode the unique low sum $x'\equiv x+t\bmod Q$ from the lowest bit up. Starting at $c=t$, an even carry gives two children $c/2,c/2$ as the input bit varies. An odd carry at letter $w$ gives $(c-w)/2,(c+w)/2$. Indeed the difference of the two low-bit choices times $w$ is added to the carry before halving. Hence the final carry is $(x+t-x')/Q$. All carries have magnitude at most $t$.
+
+The sum of all coins is at most $t(Q-1)+(M-1)Q<2N$ because $M>t$. Ordinary sums are distinct by their distinct binary valuations, so any modular collision is a difference of $N$. To realize it with the pair of low sums $x',x$, the two upper binary words must differ by $M+c$, where $c$ is their final carry. This is possible exactly for $c<0$ since $|c|\le t<M$. An earlier negative carry always has a negative child, so the word is admissible if and only if every reachable carry stays nonnegative.
+
+Keep the multiset of positive carries after each letter, counting input prefixes with multiplicity and discarding zeros. Its entries sum to $t$. Each positive parent gives two positive children unless it equals the odd letter $w$, in which case it gives just itself and zero. A smaller odd parent would reject the word. Thus every legal nonstationary step strictly increases the number of entries, and there are at most $t-1$ such steps. A stationary step is possible only in the homogeneous state consisting of $t/w$ copies of $w$, and its unique stationary letter is $w$. If distinct homogeneous states $w$ and $v$ occur consecutively along a path, all descendants of a given $w$-entry at the later state have total $w$ and are multiples of $v$, so $v\mid w$. The strict increase of cardinality gives $v<w$.
+
+Delete all stationary loops from this finite graph and keep edges distinguished by their letters. Each resulting directed path from the initial state $(t)$, allowed to stop at any vertex, has $d\le t-1$ edges and visits $l\ge1$ stations admitting loops, since the initial state admits one. For $k\ge t-1$ it contributes
+\[
+                    \binom{k-d+l-1}{l-1}
+\]
+words of length $k$. Summing over all such paths gives a polynomial $a_t(k)$ of degree at most $L=\Omega(t)$, by strict divisibility of the station values. The degree is exactly $L$. To move from a value $w$ to a divisor $v<w$, repeatedly use $v$. Every positive carry stays a multiple of $v$, and no negative child can then arise. Cardinality must eventually stop increasing, and this requires all entries to equal $v$. A saturated divisor chain from $t$ to 1 therefore visits $L+1$ stations.
+
+Write $c_t$ for the leading coefficient. For prime $p$, $c_p$ counts loop-erased paths from $(p)$ to the all-ones state. For general $t$, a path of maximal degree visits every station of some saturated chain, ending at one. Between successive stations $w=pv$ and $v$, every intermediate carry is a multiple of $v$, by conservation applied backwards to its final descendants. At each step there is an odd parent because the total $t$ is odd. Its two children's difference is the letter, so every intervening letter is divisible by $v$. Conversely a loop-erased path from $p$ to one scales by $v$ and repeats identically under each initial $w$-entry, giving precisely such a segment. Thus there are $c_p$ possible segments. For $t=\prod p^{e_p}$ there are $L!/\prod e_p!$ orders of the prime quotients. Dividing the number of maximal paths by $L!$ gives the factorization of $c_t$ in Theorem~\ref{count}.
+
+\section{Counting designated starts and prime-shift classes}
+For fixed $h$ and odd $t$, a folded set is a collection of sign classes of its coins. Giving a qualifying folded set together with a designated signed start is equivalent to giving the start $[\lambda]$ of a unit and an admissible word of length $n-h$. The inverse scales the normalized word by $\lambda/Q$. The normalization is unique for the fixed start, since its positive representatives are below $N/2$ and have different binary valuations. Hence there are exactly $\varphi(N)a_t(n-h)/2$ designated folded sets for all sufficiently large $n$.
+
+Every admissible word has at most $t-1$ nonstationary letters. All other letters belong to at most $L+1$ consecutive stationary runs, each on a divisor of $t$, and the pure high powers form another run. Between these runs and their last $h-1$ positions at most $(t-1)+(L+2)(h-1)$ marks can fail to start a qualifying run. All starts so obtained are distinct sign classes because the set is exact. Every set thus has $n-O_{t,h}(1)$ to $n$ possible designated starts. Each folded set has exactly $2^n$ different sign choices. Substituting the word polynomial proves the asymptotic count.
+
+When $t>1$ is prime, only $t$ and 1 are stationary values. The $t$ loops, if taken, come first. The all-ones state is absorbing. After the word, the actual $h$ high coefficients equal one; these steps take all positive carries to one, since repeating the letter one maps their maximum to at most its ceiling half and $2^h>t$. Therefore the full coefficient list, including those high coefficients, reads $t^b$, a loop-erased path from $t$ to one of length at most $t-1$, then ones. Multiplying the coin set by $2^{-b}$ turns the first $b$ coefficients into final pure binary powers up to signs, since $t\equiv-2^n\bmod N$. We obtain representatives with the path coefficients first and pure binary powers thereafter.
+
+In particular one signed doubling path covers at least $n-(t-1)$ marks. Its unit vertices cannot form a cycle of length at most $n$, since $1<2^e\le2^n<N-1$ for $1\le e\le n$. Doubling acts bijectively on sign classes, so the unique longest component is a directed path for large $n$. A stabilizer under unit dilation fixes its starting vertex and consists of $\pm1$. The number of qualifying classes is then an integer equal to $c_t+O_{t,h}(1/n)$ by Theorem~\ref{count}; it is eventually $c_t$. This also proves that the $c_t$ path representatives just described are inequivalent. Since unit dilation preserves the existence of a run, applying the radius theorem to that long run in the original set gives, uniformly at a fixed odd prime $t$,
+\[
+          \liminf_{n\to\infty}\ \min_A \frac{R(A)}{2^n+t}
+          \ \ge\ \frac13+\frac{2^{1-t}}{12(t+1)},
+\]
+where the minimum ranges over qualifying sets. The case $t=1$ in the set count agrees with \cite[Corollary 1.6]{cgkl}.
+
+For clarity the small prime counts can be verified without asymptotic computation. Write a path by listing its nonstationary letters until all entries equal one. For $t=5$ the three paths are $111,1311,311$. For $t=7$ the seven paths are $111,1311,13311,3111,3311,35111,5111$. These lists follow by applying the two-child rule at each state. At $t=5$ and $7$, Proposition~A.1 of \cite{cgkl} already supplies, respectively, three and seven inequivalent terminal perturbations. In their notation the positive perturbation profiles at shift five are $(1),(1,1)$ and the empty profile. At shift seven add $(2),(1,2),(2,2),(1,1,2)$. All contain arbitrarily long unperturbed binary runs as $n$ grows. Taking $h=3$ proves the last assertion in the abstract. At primes 11 and 13 the graph gives $c_{11}=25$ and $c_{13}=43$. None of these finite counts rules out systems without the specified run.
+
+\section*{Verification and AI use}
+The package contains four Python checkers and exact outputs. One checked 4,403 exact sets in an unrestricted small enumeration and 33,196 signed unit dilations of systems with enumerated tails. An independent implementation checked 237,007 scaled radius instances and 954 labelled compressions. A third compared 15,029 carry words with direct subset sums and computed reachable positive partitions for every odd shift through 31. The fourth independently performed 203,614 full modular word tests, computed the rational leading coefficients, checked their factorizations at all 15 tested shifts, and carried out 2,089 normalized prime-shift orbit tests. These are bounded checks alongside the written proofs.
+
+The author directed the research. OpenAI Codex (GPT-6) developed the proofs and computation, carried out separate AI adversarial reviews and drafted the manuscript. Individual review passes supplied, among other contributions, the sharper finite radius gap, the leading constant and its factorization. Human refereeing and scientific priority remain open.
+
+\begin{thebibliography}{9}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu, The Erd\H{o}s distinct subset sums problem in a modular setting, \emph{Acta Arithmetica} 217 (2025), 295--307. \href{https://doi.org/10.4064/aa231107-13-9}{Article}. Numbering refers to the \href{https://arxiv.org/abs/2308.03748}{authors' preprint}.
+\bibitem{count} J. Johnson, A negative answer to the modular subset-sum counting question of Cambie, Gao, Kim and Liu, 2026. \href{https://doi.org/10.5281/zenodo.24753024}{Manuscript, source and exact data}.
+\end{thebibliography}
+\end{document}
