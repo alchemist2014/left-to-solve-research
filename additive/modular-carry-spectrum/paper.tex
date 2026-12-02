@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp decay of a binary carry and smaller coins for almost-distinct modular subset sums},pdfauthor={Jamar Johnson}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prob}{\mathbb P}
+\title{Sharp decay of a binary carry and smaller coins for almost-distinct modular subset sums}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A modular coin construction at $N=2^n+1$ reduces collisions to the survival of binary carries. For the randomized lifts in this construction we prove that the worst single-carry survival probability after $L$ bits is $\exp[-(\pi^2/4+o(1))L/q^2]$ whenever $q\to\infty$ and $L/q^2\to\infty$. The proof uses a sine potential for the normalized residue, modified at a partially absorbing boundary, together with a valuation factor that measures deterministic halvings. At loss $n^{-A}$ we improve the leading upper bound for the largest coin to $(2/\pi)\sqrt{A+1/2}$ in units of $N\sqrt{\log n/n}$. The estimate concerns the fraction of subsets with a unique sum. We also obtain explicit upper and lower constants at loss $\exp(-h)$ for $\log n=o(h)$ and $h=o(n)$. Sharpness of the carry decay leaves the best coin constant open.
+\end{abstract}
+
+\section{The coin problem}
+For a list of $n$ distinct positive integers modulo $N=2^n+1$, let $D$ be the number of occupied residues among its $2^n$ subset sums, and $U$ the number of subsets whose sum occurs exactly once. Put $P=2^n$. Write $R_{\rm occ}(n,\ell)$ and $R_{\rm uniq}(n,\ell)$ for the least possible largest coin subject, respectively, to $D\ge(1-\ell)P$ and $U\ge(1-\ell)P$. Thus $R_{\rm occ}\le R_{\rm uniq}$. The question of allowing almost-distinct modular sums was posed in the concluding remarks of Cambie, Gao, Kim and Liu \cite{cgkl}. An earlier note \cite{base} proved matching orders at polynomial loss and gave the upper leading constant $\sqrt{(A+1/2)/2}$. We use the same encoding and improve its carry estimate. All unmarked logarithms are natural.
+\begin{theorem}\label{coins}
+For each fixed $A>0$,
+\[
+ \limsup_{n\to\infty}
+ \frac{R_{\rm uniq}(n,n^{-A})}{N\sqrt{\log n/n}}
+ \le \frac{2}{\pi}\sqrt{A+1/2}.
+\]
+For every real sequence $h=h(n)$ with $\log n=o(h)$, $h=o(n)$ and $h>0$ eventually,
+\[
+ \frac{\sqrt2}{\pi}\le
+ \liminf_{n\to\infty}\frac{R_{\rm occ}(n,e^{-h})}{N\sqrt{h/n}}
+ \le \limsup_{n\to\infty}\frac{R_{\rm uniq}(n,e^{-h})}{N\sqrt{h/n}}
+ \le \frac{2}{\pi}.
+\]
+\end{theorem}
+
+\section{Survival of a single carry}
+Let $q$ be an odd integer tending to infinity and let $m$ be odd with $m\sim\sqrt q$. Start from a phase $p_0\in(\Z/q\Z)^\times$, set $p_i=2^ip_0\bmod q$, and take lifts $u_i$ independently and uniformly among odd integers in $[-mq,mq]$ with $p_i u_i\equiv1\pmod q$. There are exactly $m$ choices at each phase, spaced by $2q$. Independently take fair signs $\sigma_i$. For $|c_0|\le mq$ iterate
+\[
+ c_{i+1}=\begin{cases}
+ c_i/2,& c_i\text{ even},\\
+ (c_i+\sigma_i u_i)/2,&c_i\text{ odd}.
+ \end{cases}
+\]
+The interval of allowed carries is invariant and zero is absorbing. Write $r_i\in\{0,\ldots,q-1\}$ for $p_ic_i\bmod q$. An even step fixes the residue and an odd step moves it by $\sigma_i\bmod q$.
+\begin{theorem}\label{sharp}
+If $L/q^2\to\infty$, then
+\[
+ \frac{q^2}{L}\log\sup_{p_0,\,0<|c_0|\le mq}\Prob(c_L\ne0)\longrightarrow-\frac{\pi^2}{4}.
+\]
+The same limit holds for any sequence of starts with $r_0/q$ in a fixed compact subinterval of $(0,1)$.
+\end{theorem}
+
+For a nonzero integer $y$ write $\nu_2(y)$ for the exponent of 2 in $|y|$. After an odd update from $c$ with sign fixed, the possible carries $y=(c+\sigma u)/2$ form a progression of $m$ terms and step $\pm q$. On an arrival at residue zero exactly one of the lifts, $u=-\sigma c$, gives actual absorption. All lifts survive on arrival at any other residue. For a surviving $y$ set $D_y=1+\nu_2(y)$ and $d=1+\lceil\log_2(mq)\rceil$. This duration measures one odd step and all immediately following even steps.
+\begin{lemma}\label{wait}
+Uniformly in the phase and odd starting carry, for either sign,
+\[
+ \E[D_y\mid\sigma,y\ne0]\le 2+o(1),\qquad
+ \E[e^{sD_y}\mid\sigma,y\ne0]\le 1+(2+o(1))s
+\]
+for $0<s=O(q^{-2})$. If the destination residue is nonzero then
+$\E[D_y\mid\sigma]\ge2-o(1)$.
+\end{lemma}
+\begin{proof}
+Among the $m$ terms at most $m/2^j+1$ are nonzero multiples of $2^j$, since the step is odd. At least $m-1$ outcomes survive. Summing for $1\le j\le d$ gives $\E D_y\le 1+(m+d)/(m-1)$. Since $D_y\le d=O(\log q)$, the uniform exponential Taylor remainder is $O(s^2d^2 e^{sd})=o(s)$. At an interior destination all terms are nonzero and for each $j$ there are at least $\lfloor m/2^j\rfloor$ multiples of $2^j$. Thus $\E D_y\ge 1+\sum_{j\ge1}\lfloor m/2^j\rfloor/m=2-s_2(m)/m$, with $s_2(m)$ the number of ones in the binary expansion of $m$.
+\end{proof}
+
+\paragraph{Upper barrier.} Fix $\varepsilon>0$, set $b=\varepsilon q$, $\theta=\pi/(q+2b)$ and $f(j)=\sin(\theta(j+b))$ for $0\le j\le q$. The endpoints have the same value. Set $V(j)=f(j)$ at $1\le j<q$, and define the value at a living zero residue by
+\[
+ V(0)=\frac{f(1)}{\cos\theta}=f(0)+\tan\theta\cos(b\theta).
+\]
+Actual absorption has potential zero. Since $m=o(q)$, we have $(m-1)\tan\theta\le\tan(b\theta)$ eventually. Hence $(1-1/m)V(0)\le f(0)$. The sine addition formula gives $[f(j-1)+f(j+1)]/2=(\cos\theta)f(j)$ for $1\le j<q$. At either boundary edge use the factor $1-1/m$ on a living arrival. From a living zero residue both signs have potential $f(1)=(\cos\theta)V(0)$ and all lifts survive. It follows, averaging signs, that the expected new residue potential restricted to survival is at most $(\cos\theta)V(r)$ from any living odd state. The potential at a surviving destination is determined by the sign.
+
+Take $s=(1-\delta)\pi^2/(4(1+2\varepsilon)^2q^2)$ with fixed $0<\delta<1$, and set $W=e^s$. By Lemma~\ref{wait}, weighting each surviving odd transition by $W^{D_y}$ multiplies the upper bound by at most $1+(2+o(1))s$. The resulting factor $(1+(2+o(1))s)\cos\theta$ is smaller than one for sufficiently large $q$.
+
+To iterate at deterministic bit times define $\Phi_p(0)=0$ and, for $c\ne0$, put
+\[
+              \Phi_p(c)=W^{\nu_2(c)}V(pc\bmod q).
+\]
+On an even carry $W\Phi_{2p}(c/2)=\Phi_p(c)$. For an odd update the preceding estimate is exactly $W\E\Phi_{2p}(y)\le\Phi_p(c)$. Iteration over $L$ bits yields
+\[
+ \Prob(c_L\ne0)\le \frac{\max V}{\min V}\exp(-s(L-d)),
+\]
+where extrema are over the $q$ living residues. For fixed $\varepsilon$ their ratio is $O_\varepsilon(1)$. Taking the upper limit and then $\varepsilon,\delta\downarrow0$ proves the upper half of Theorem~\ref{sharp}.
+
+\paragraph{Lower barrier.} Use $v(j)=\sin(\pi j/q)$ for $0\le j<q$. This potential is zero at a living zero residue as well as at absorption. Fix $s=(1+\delta)\pi^2/(4q^2)$ and again set $W=e^s$. From a nonzero odd carry at a nonzero residue, a nonzero destination has $\E W^{D_y}\ge1+(2-o(1))s$ by Lemma~\ref{wait} and $e^x\ge1+x$. The contribution at a zero-residue destination is zero for either outcome. The expected duration-weighted potential is therefore at least
+\[
+           (1+(2-o(1))s)\cos(\pi/q)\,v(r)\ge v(r)
+\]
+eventually. From a living zero residue the lower inequality follows from nonnegativity. The one-bit potential defined as above with $v$ now obeys the reverse inequality. Its final value is at most $e^{sd}\mathbf1_{c_L\ne0}$, so
+\[
+             \Prob(c_L\ne0)\ge v(r_0)\exp(-s(L+d)).
+\]
+A starting residue in a fixed interior fraction of the interval has $v(r_0)$ bounded below. Such a residue is attainable in each phase and carry range. Since $L/q^2\to\infty$ and $d=O(\log q)$, letting $\delta\downarrow0$ completes the proof of Theorem~\ref{sharp}.
+
+\section{From carry survival to subset coverage}
+Here are the encoding and the union bound, included to specify the loss being estimated. Choose $q$ coprime to $N=P+1$, write $q\lambda=aN+1$ with $1\le\lambda<N$, and take $p_0=a\bmod q$. Use $H=\lceil\log_2(4q^3)\rceil$ high bits and $L=n-H$ low bits. The estimates below concern the regimes in Theorem~\ref{coins}, where $q$ grows and $H<n$. At each low position take $w_i=2^i u_i$ and $e_i=0$. At each high position take $w_i=2^i$ and choose $e_i\in\{0,\ldots,q-1\}$ minimizing the distance of $\lambda(w_i+e_i)$ to $N\Z$. The final coins are the least absolute values of these residues. Each folded sign translates the multiset of subset sums, preserving singleton counts.
+
+For low positions the normalized centered magnitude is at most $1/q+m2^L/N=(1+o(1))/q$ by the lift congruence. At high positions the $q$ shifts before centering differ from a translate of the regular normalized $q$-grid by at most $1/N$, since $\lambda/N=a/q+1/(qN)$ and $a$ is a unit modulo $q$. Thus all coins have radius at most $(1+o(1))N/q$.
+
+For two words $x,y$ let $U_x=\sum_iw_ix_i$, $E_x=\sum_i e_ix_i$ and similarly for $y$. Equality of the edited residues before folding gives
+\[
+ U_y-U_x=zN+E_x-E_y,\qquad c=z+E_x-E_y.
+\]
+The absolute differences on the two sides imply $|z|\le2$ for large $q$, since $\sum_i|w_i|\le P+mq2^L$, $mq2^L=o(P)$, and $\sum_i e_i\le H(q-1)$. There are at most $2H(q-1)+5=O(q\log q)$ possible initial carries $c$, all in $[-mq,mq]$. Modulo $P$, the unedited encoding is bijective because the first differing bit has a uniquely determined 2-adic valuation. Therefore for a given $x,c$, the word $y$ is forced modulo $P$. In the low bits its addition rule is the carry update with $\sigma_i=2x_i-1$. In fact $2c_{i+1}=c_i+(x_i-y_i)u_i$. If the carry vanishes by time $L$, all higher bits agree, the edits agree, and telescoping gives $U_y-U_x=c=z$. The collision equation then gives $zP=0$, hence $z=c=0$ and $y=x$.
+
+Consequently the proportion of potentially nonunique inputs, averaged over the lifts, is at most $O(q\log q)\sup_{p,c}\Prob(c_L\ne0)$. A fixed set of lifts attains at most that proportion. Distinctness and positivity of the folded coins follow as soon as the singleton fraction exceeds $3/4$: a zero coin pairs all words, and two equal ones pair all words containing exactly one of them.
+
+For fixed $A>0$ and $\gamma>0$ choose admissible
+\[
+ q\sim \frac\pi2 \sqrt{\frac{n}{(A+1/2+\gamma)\log n}} .
+\]
+Admissible $q$ may be taken from $\{7^u31^v:u,v\in\Z_{\ge0}\}$. Both primes have odd multiplicative order of 2 and never divide $2^n+1$. The logarithms of these integers come arbitrarily close to every sufficiently large target from below: for fixed tolerance, finitely many nonnegative multiples of the irrational $\log_7 31$ give a net modulo one and a nonnegative integral power of 7 supplies the integer part. Taking arbitrarily small fixed tolerances gives the displayed equivalent. Theorem~\ref{sharp} applies since $L/q^2\asymp\log n$. Its bound is $\exp[-(A+1/2+\gamma+o(1))\log n]$; the union factor is $n^{1/2+o(1)}$. Letting $\gamma\downarrow0$ proves the polynomial-loss claim.
+
+For larger $h$ take $q\sim(\pi/2)\sqrt{n/((1+\gamma)h)}$. Now $L/q^2\asymp h\to\infty$ and the log of the union factor is $o(h)$. The same proof gives the second upper bound. For the converse, if at least $(1-e^{-h})P$ residues are occupied, the fraction of empty residues is $\eta\le e^{-h}+1/N$. The subset-sum law has total variation distance $\eta$ from uniform, since every occupied residue has probability at least $1/P>1/N$. The first Fourier coefficient and the product formula from independent bits, as in \cite{cgkl,base}, give for radius $R\le N/2$
+\[
+                  \cos(\pi R/N)^n\le 2(e^{-h}+1/N).
+\]
+Larger radii already satisfy the lower bound. As $h\to\infty$ and $h=o(n)$, inversion gives $R/N\ge(\sqrt2/\pi+o(1))\sqrt{h/n}$. This proves Theorem~\ref{coins}. A nonzero carry at the horizon is only a necessary condition for the collision it might witness, so the lower survival barrier supplies no converse for optimal coin lists.
+
+\section*{Verification and AI use}
+An exhaustive checker confirmed a positive duration-weighted upper potential at 10,856 odd states across eight small moduli. A second checker uses rational recurrence profiles and the deterministic-time inequalities for both barriers. Across ten moduli it tested 39,908 odd states, 39,504 even states and 503,576 sign/lift outcomes. Exact checks at their indicated rational tilts accompany the asymptotic proofs. The author directed the project. OpenAI Codex (GPT-6) developed the arguments, wrote the programs and prepared the manuscript. A separate AI review derived the deterministic-time argument and the matching lower carry barrier. Both the finite certificates and the proof remain available for independent human review.
+
+\begin{thebibliography}{9}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu, The Erd\H{o}s distinct subset sums problem in a modular setting, \emph{Acta Arith.} 217 (2025), 295--307. \href{https://doi.org/10.4064/aa231107-13-9}{Journal article}. \href{https://arxiv.org/abs/2308.03748}{Preprint}.
+\bibitem{base} J. Johnson, How small can the largest coin be when almost all modular subset sums are distinct?, 2026. \href{https://doi.org/10.5281/zenodo.24734898}{Preprint, code and data}.
+\end{thebibliography}
+\end{document}

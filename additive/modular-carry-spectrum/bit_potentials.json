@@ -1,0 +1,112 @@
+[
+  {
+    "q": 7,
+    "m": 3,
+    "cosine_substitute": "357/361",
+    "one_bit_weight": "362/361",
+    "lower_profile_beta": "44/49",
+    "lower_one_bit_weight": "54/49",
+    "even_equalities": 120,
+    "odd_contractions": 132,
+    "bit_outcomes": 792
+  },
+  {
+    "q": 9,
+    "m": 3,
+    "cosine_substitute": "437/441",
+    "one_bit_weight": "442/441",
+    "lower_profile_beta": "76/81",
+    "lower_one_bit_weight": "86/81",
+    "even_equalities": 156,
+    "odd_contractions": 168,
+    "bit_outcomes": 1008
+  },
+  {
+    "q": 11,
+    "m": 3,
+    "cosine_substitute": "525/529",
+    "one_bit_weight": "530/529",
+    "lower_profile_beta": "116/121",
+    "lower_one_bit_weight": "126/121",
+    "even_equalities": 320,
+    "odd_contractions": 340,
+    "bit_outcomes": 2040
+  },
+  {
+    "q": 15,
+    "m": 3,
+    "cosine_substitute": "725/729",
+    "one_bit_weight": "730/729",
+    "lower_profile_beta": "44/45",
+    "lower_one_bit_weight": "46/45",
+    "even_equalities": 352,
+    "odd_contractions": 368,
+    "bit_outcomes": 2208
+  },
+  {
+    "q": 19,
+    "m": 5,
+    "cosine_substitute": "1517/1521",
+    "one_bit_weight": "1522/1521",
+    "lower_profile_beta": "356/361",
+    "lower_one_bit_weight": "366/361",
+    "even_equalities": 1692,
+    "odd_contractions": 1728,
+    "bit_outcomes": 17280
+  },
+  {
+    "q": 21,
+    "m": 5,
+    "cosine_substitute": "1677/1681",
+    "one_bit_weight": "1682/1681",
+    "lower_profile_beta": "436/441",
+    "lower_one_bit_weight": "446/441",
+    "even_equalities": 1248,
+    "odd_contractions": 1272,
+    "bit_outcomes": 12720
+  },
+  {
+    "q": 29,
+    "m": 5,
+    "cosine_substitute": "2397/2401",
+    "one_bit_weight": "2402/2401",
+    "lower_profile_beta": "836/841",
+    "lower_one_bit_weight": "846/841",
+    "even_equalities": 4032,
+    "odd_contractions": 4088,
+    "bit_outcomes": 40880
+  },
+  {
+    "q": 31,
+    "m": 5,
+    "cosine_substitute": "2597/2601",
+    "one_bit_weight": "2602/2601",
+    "lower_profile_beta": "956/961",
+    "lower_one_bit_weight": "966/961",
+    "even_equalities": 4620,
+    "odd_contractions": 4680,
+    "bit_outcomes": 46800
+  },
+  {
+    "q": 43,
+    "m": 7,
+    "cosine_substitute": "5037/5041",
+    "one_bit_weight": "5042/5041",
+    "lower_profile_beta": "1844/1849",
+    "lower_one_bit_weight": "1854/1849",
+    "even_equalities": 12600,
+    "odd_contractions": 12684,
+    "bit_outcomes": 177576
+  },
+  {
+    "q": 49,
+    "m": 7,
+    "cosine_substitute": "5925/5929",
+    "one_bit_weight": "5930/5929",
+    "lower_profile_beta": "2396/2401",
+    "lower_one_bit_weight": "2406/2401",
+    "even_equalities": 14364,
+    "odd_contractions": 14448,
+    "bit_outcomes": 202272
+  }
+]

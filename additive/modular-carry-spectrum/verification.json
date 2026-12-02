@@ -1,0 +1,17 @@
+{
+  "sandbox": "read-only inputs, isolated network and empty environment",
+  "records": [
+    {
+      "script": "check.py",
+      "source_sha256": "c9f0d1f0ec3bb9d1b6fee4cbacef78a7867053df1312e9cd071d5ff2ce43e65b",
+      "output_sha256": "24de2fcecce650ae5d960100217d7b8b6c4405b0a518c718bcce34c614a0f0b1",
+      "checked_against": "results.json"
+    },
+    {
+      "script": "check_bit_potentials.py",
+      "source_sha256": "cd84a452c22bbf0e59923d6611abbe3e8aa2544375c97b659aa7e446541c8035",
+      "output_sha256": "8c656e445d01faab96f636054c4d79e0e39153c64a98bfcd67c540b836bc0c54",
+      "checked_against": "bit_potentials.json"
+    }
+  ]
+}
