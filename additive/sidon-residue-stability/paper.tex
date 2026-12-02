@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\title{Fourier uniformity and biased residue classes for almost distinct pair sums}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\hypersetup{pdftitle={Fourier uniformity and biased residue classes for almost distinct pair sums},pdfauthor={Jamar Johnson}}
+\begin{document}\maketitle
+\begin{abstract}
+Let $A\subset[1,N]$ have $n$ elements, with $N/n^2\to1$, and let
+$D=\binom{n+1}{2}-|A+A|$. For $D=o(n^{6/5})$, failure of Fourier
+equidistribution forces a reflection $a\mapsto s-a$ carrying a positive
+proportion of $A$ back into $A$. We give a finite Fourier estimate in terms
+of repeated differences and an inverse inequality for joint position and residue
+frequencies. Equidistribution for $D=o(n)$ also follows from the exact Sidon
+theorem by deletion. At $D=n/2-1$ a parity-dependent choice in the
+Erd\H{o}s--Freud construction gives a limiting odd proportion
+$2/\sqrt3-2/3$ among the distinct sums. More generally we realize
+a family of nonuniform sum profiles at each fixed modulus. A two-interval construction gives persistent positional bias at $D/n\to1/3$ and parity bias at deficit ratios arbitrarily close to $1/3$ from above.
+\end{abstract}
+
+\section{Conditions for uniformity}
+Write $e(t)=\exp(2\pi it)$ and $\widehat f(\theta)=\sum_x f(x)e(x\theta)$.
+For $A\subset[N]=\{1,\ldots,N\}$ put $n=|A|$, $T=\binom{n+1}{2}$,
+$D=T-|A+A|$ and
+\[
+ R=\max_s |A\cap(s-A)|,\qquad
+ r_h=|A\cap(A-h)|,\qquad S=\sum_{h>0}(r_h-1)_+ .
+\]
+The letter $S$ measures repeated positive differences.
+The Fourier discrepancy is
+$\Delta=\|\widehat{\one_A}/n-\widehat{\one_{[N]}}/N\|_\infty$
+on the entire circle. For a Sidon set $D=0$.
+Equidistribution in the extremal Sidon case, including the residue question
+of Erd\H{o}s, S\'ark\"ozy and S\'os \cite[Sec.~12, Problem~3]{ESS},
+is classical; see Lindstr\"om \cite{L} and Ortega--Prendiville \cite{OP}.
+We consider what remains after allowing repeated pair sums.
+
+\begin{theorem}\label{main}
+For $n^2\asymp N$,
+\[
+ \Delta\ll\left(\left|1-\frac{n^2}{N}\right|
+                    +\sqrt{\frac{n+S}{N}}\right)^{1/2},
+\]
+where the implicit constant depends only on the two comparability constants.
+If $N/n^2\to1$ and $D=o(n^{6/5})$, then
+$\Delta\ll (R/n)^{1/4}+o(1)$. In particular $\Delta\to0$ whenever
+$R=o(n)$ in that regime. Equidistribution always holds when
+$N/n^2\to1$ and $D=o(n)$.
+\end{theorem}
+
+\begin{proof}
+We adapt the Fej\'er differencing method of \cite{OP}, enlarging the
+reference interval so that both mixed correlations are constant on short shifts.
+For an integer $H\ge1$ put $\nu(h)=(H-|h|)_+/H^2$,
+$J=[1-H,N+H]\cap\Z$, $M=N+2H$ and $f=\one_A-(n/M)\one_J$.
+Averaging $H$ translates of $f(x)e(x\theta)$, then using Cauchy--Schwarz
+over at most $M+H$ locations, gives
+\[
+  |\widehat f(\theta)|^2\le (M+H)
+       \sum_h\nu(h)\left|\sum_x f(x)f(x+h)\right|.
+\]
+Indeed the expansion of the squared local average has difference weights
+$\nu(h)e(\pm h\theta)$, whose absolute values are $\nu(h)$.
+For $|h|<H$ the correlation equals $r_h-n^2/M-n^2|h|/M^2$: each
+mixed correlation of the two indicator functions equals $n$ and the
+self-correlation of $\one_J$ is $M-|h|$. The same translate argument
+at $\theta=0$ for $\one_A$ gives
+$\sum_h\nu(h)r_h\ge n^2/(N+H)$.
+Using $|r-1|=1-r+2(r-1)_+$ for nonnegative integers $r$ and $\nu\le1/H$,
+we obtain
+\begin{align}
+ \Delta&\le\frac{4H}{M}+\frac{\sqrt{(M+H)B}}{n},\label{finite}\\
+ B&=1-\frac{n^2}{N+H}+\left|1-\frac{n^2}{M}\right|
+                 +\frac{2(n-1+2S)}H+\frac{n^2 H}{M^2}.\nonumber
+\end{align}
+The first term is the $\ell^1$ distance of the uniform laws on $[N]$ and $J$.
+When $n+S\le N$, choose $H=\lceil\sqrt{N(n+S)}\rceil$.
+Then $M+H\ll N$ and
+$B\ll|1-n^2/N|+H/N+(n+S)/H$, which proves the stated estimate.
+If $n+S>N$, use $\Delta\le2$. For $S=0$ this recovers the order in
+\cite[Theorem~6.3]{OP}.
+
+Let $E=\sum_h r_h^2$ and let $g$ be the largest unordered sum multiplicity.
+The sum and difference expressions for additive energy yield
+\begin{equation}
+ 4S\le E-(2n^2-n)\le 4gD. \label{eq:energy}
+\end{equation}
+For the left side use
+$E-(2n^2-n)=2\sum_{h>0} r_h(r_h-1)$.
+For the right side let $u_s$ count unordered representations and let $e_s$
+indicate a diagonal sum $s=2a$. Expanding $E=\sum_s(2u_s-e_s)^2$
+gives $E\le2n^2-n+4\sum_su_s(u_s-1)\le2n^2-n+4gD$.
+Under $D=o(n^{6/5})$, the core packing estimate in
+\cite[proof of the reflection theorem]{core} gives $E\le2n^2+nR+o(n^2)$.
+Thus $4S\le nR+o(n^2)$, and the Fourier estimate gives the asserted inverse
+implication. Finally $g\le D+1$ by the definition of deficit, so
+$D=o(n)$ implies $S=o(n^2)$. This last qualitative assertion also follows
+directly from \cite{OP}: designate one representation per sum and delete one
+mark from every other representation. At most $D$ marks are lost and the
+surviving set is Sidon. Removing $o(n)$ marks changes the normalized
+Fourier polynomial by $o(1)$ uniformly.
+\end{proof}
+
+\section{Discrete position and residue data}
+Partition $[N]$ into $j$ consecutive intervals whose lengths differ by at
+most one and split each by residue modulo $m$. Write $K=jm$ and let
+$p$ denote the empirical probability vector of the $K$ cells, allowing
+empty cells. Write $U_K$ for the uniform law on $K$ points and
+$\TV(p,U_K)=\tfrac12\sum_i|p_i-1/K|$.
+
+\begin{theorem}\label{cell}
+Set $L=\lceil\lceil N/j\rceil/m\rceil$ and
+$S_m=\sum_{h>0,\ m\mid h}(r_h-1)_+$. Then
+\[
+ \sum_i(np_i)^2\le (\sqrt L+\sqrt{n+2S_m})^2+1 .
+\]
+For fixed $m,j$, if $D=o(n^{6/5})$ and $N/n^2\to\lambda>0$, then
+\[
+ \frac Rn\ \ge\ \frac2K
+  \pos{\sqrt{1+4\TV(p,U_K)^2}-\sqrt\lambda}^{\!2}-o(1).
+\]
+\end{theorem}
+\begin{proof}
+The elements in each cell lie in an $m$-step progression of at most $L$
+positions. In its rescaled integer coordinates, the translate argument at
+zero frequency bounds the squared population by $L+H$ times the weighted
+sum of correlations. Summing over the disjoint cells, zero shifts contribute
+$n/H$. At positive shift $h$ the combined multiplicity is at most $r_{mh}$.
+The contribution allowing a first occurrence at each signed nonzero shift is
+at most one since $\sum_h\nu(h)=1$. The excess contributes at most $2S_m/H$.
+Thus the squared populations sum to at most $(L+H)(1+(n+2S_m)/H)$.
+Choose $H=\lceil\sqrt{L(n+2S_m)}\rceil$; rounding adds at most one.
+Finally $K\sum_i p_i^2=1+K\sum_i(p_i-1/K)^2\ge1+4\TV(p,U_K)^2$.
+Use $S_m\le S$, \eqref{eq:energy} and the quoted core packing estimate,
+then take square roots and rearrange.
+\end{proof}
+
+If $p_m$ is the residue law of a uniform mark modulo $m$, the residue law
+$Q_m$ of a uniformly chosen \emph{occupied} sum satisfies
+\begin{equation}\label{obs}
+ \TV(Q_m,p_m*p_m)\le D/T+\frac{n-1}{n(n+1)} .
+\end{equation}
+Indeed the laws of the occupied sums and of sums of uniform unordered
+pairs have common mass at least $|A+A|/T$ before projecting to residue
+classes. A uniform ordered pair has diagonal mass $1/n$ versus $2/(n+1)$
+for a uniform unordered pair, and the conditional laws of their sums
+agree separately on and off the diagonal.
+Also $\TV(p_m*p_m,U_m)\le2\TV(p_m,U_m)^2$ by convolution of $p_m-U_m$
+with itself.
+
+\section{A parity obstruction at the linear scale}
+\begin{theorem}\label{example}
+There are sets with $N/n^2\to1$, $D=n/2-1$ and $R=n$ for which the odd
+proportion among distinct sums tends to $2/\sqrt3-2/3<1/2$.
+More generally, for each fixed $\ell\ge2$ and every probability vector
+$p=(p_r)_{r\in\Z/\ell\Z}$ with $p_r=p_{-r}$ and
+$p_r\le2/(\sqrt3\,\ell)$, there is such a sequence with limiting mark
+law $p$ and occupied-sum law $p*p$ modulo $\ell$.
+\end{theorem}
+\begin{proof}
+We use the reflected construction of Erd\H{o}s and Freud \cite[p.~204]{EF},
+choosing its base marks by residue. For odd primes $q$ put $v=q^2+q+1$ and
+take ordinary representatives $P\subset[0,v-1]$ of a Singer difference
+set of size $q+1$ \cite{Singer}. These marks are Sidon since each
+nonzero directed difference occurs once modulo $v$.
+
+For an explicit parity construction take $C=3v+1$, an even integer, and
+$k=\lfloor\sqrt C/2\rfloor$. A cyclic translate of $P$ has equally many odd
+and even marks. Indeed, if $L_t$ is the number of even representatives minus
+the number of odd representatives at shift $t$, then
+$L_{t+1}=-L_t+2w$ with $w\in\{0,1\}$ recording a wrap at $v-1$.
+The $L_t$ are even, and if none were zero their signs would alternate
+around an odd cycle. Take all $(q+1)/2$ even representatives together with
+enough odd ones to form a set $B$ of size $k$. This is possible for
+large $q$, as $k/(q+1)\to\sqrt3/2$.
+
+Set $A_0=B\cup(C-B)$. Its three sum layers have enclosing intervals
+\[
+ [0,2(v-1)],\quad [C-(v-1),C+(v-1)],\quad [2C-2(v-1),2C].
+\]
+They are pairwise disjoint since $C>3(v-1)$. Sidonicity of $B$ gives
+unique unordered sums except at $C$, where there are exactly $k$.
+Thus $n=2k$, $R=n$, $D=k-1$ and $|A_0+A_0|=2k^2+1$.
+Every symmetric set of $2k$ marks has at least $k$ central representations,
+so this is its minimum possible deficit. With $b=(q+1)/2$, $A_0$ has
+$2b$ even and $2(k-b)$ odd marks. All odd sums are unique, giving an odd
+proportion $4b(k-b)/(2k^2+1)\to 2/\sqrt3-2/3$. Translate the set by two,
+preserving parity, to place it in $[1,N]$ with $N=C+2$ and $N/n^2\to1$.
+
+For the general construction let $C=\ell\lceil(3v+1)/\ell\rceil$ and
+$k=\lfloor\sqrt C/2\rfloor$. By exact Sidon equidistribution \cite{L,OP},
+each class of $P$ contains $P_r=(q+1)/\ell+o(q)$ marks. In class $r$ select
+$\min(P_r,\lfloor kp_r\rfloor)$ marks. Since $P_r/k\to2/(\sqrt3\,\ell)$,
+this number is $kp_r+o(k)$ even at equality in the cap. There are fixed
+$\ell$ classes, so their total is $k-o(k)$. Fill to $k$ from unused marks;
+the parent has at least $k$ elements. Denote the resulting set by $B$.
+Its class probabilities still tend to $p$.
+
+Put $A=(B\cup(C-B))+\ell$ and $N=C+\ell$. The reflection interchanges classes
+$r$ and $-r$. The limiting law of the marks is therefore $p$. The three layers
+again separate and give the same deficit. Formula \eqref{obs} gives $p*p$ for
+the occupied-sum law. The construction can also be chosen to have actual
+diameter $(1+o(1))n^2$: in any class with $p_r>0$, choose its smallest mark
+as part of the allocation. Joint position and residue equidistribution of the
+full Singer parent (Theorem~\ref{cell} at any fixed grid) puts such a mark in
+every fixed initial proportion of the interval for all sufficiently large $q$.
+Hence $\min B=o(v)$.
+\end{proof}
+
+The cap in Theorem~\ref{example} supplies a family realizable by this
+construction. For a nonuniform $p$ there is a nonzero nontrivial Fourier
+coefficient, whose square is nonzero for $p*p$ as well. Thus the example
+extends beyond parity. The sufficiency of $D=o(n)$ and failure at $D=n/2-1$
+identify the order at which universal equidistribution can first fail.
+The best coefficient on the linear scale remains undetermined.
+
+\section{A lower deficit using two end intervals}
+\begin{theorem}\label{third}
+There are sets with $N/n^2\to1$, $D/n\to1/3$ and
+$\liminf\Delta\ge 3\sqrt3/(4\pi)$. For each fixed $3/4<b\le1$ there
+are sets with $N/n^2\to1$ and $D/n\to1-1/\sqrt{3b}$ whose fraction of
+odd occupied sums tends to $2p(1-p)<1/2$, where $p=\sqrt{b/3}$.
+\end{theorem}
+\begin{proof}
+Use the same odd-prime Singer parent $P\subset[0,v-1]$ as above. Put
+$L=\lfloor b(v-1)\rfloor$, $H=2L+2$, $C=H+v-1$ and $N=H+L+2$.
+Take $B$ from the parent marks in $[0,L]$ and $T$ from those in
+$[v-1-L,v-1]$. Form $A=(B\cup(C-T))+2$. Before translation its two
+parts lie in $[0,L]$ and $[H,H+L]$. The three enclosing intervals of
+the sums, with left endpoints $0,H,2H$ and width $2L$, are disjoint.
+Sums within either part are unique. A mixed sum is $C+x-y$ for $x\in B$,
+$y\in T$; each nonzero difference occurs at most once in $P$. The only
+possible repeated sum therefore has $|B\cap T|$ representations.
+
+First take $b=3/4$ and retain both end intervals in full. Uniform
+distribution in position gives $n\sim3q/2$, $|B\cap T|\sim q/2$,
+$N\sim 9q^2/4$. The empirical distribution of $a/N$ converges to the
+measure on $[0,1]$ with density $3/2$ on the outer thirds and zero elsewhere:
+the two restrictions of the uniform parent, followed by a reflection of the
+right restriction, converge to these two uniform pieces. At frequency $1/N$
+the comparison interval has Fourier coefficient zero. Integration on the two
+outer thirds gives absolute Fourier coefficient $3\sqrt3/(4\pi)$.
+
+Now fix $b>3/4$. Take $k=\lfloor\sqrt{3L}/2\rfloor$ marks from each
+end interval, deleting only odd marks shared by both intervals. In each end
+interval the number to delete is $(b-\sqrt{3b}/2)q+o(q)>0$ for large $q$.
+The overlap contains $(2b-1)q/2+o(q)$ odd marks by joint position and
+residue equidistribution of the parent. We can choose disjoint deletions
+on the two sides, since $b+1/2<\sqrt{3b}$ for $3/4\le b\le1$.
+Consequently $B\cup T=P$ and $|B\cap T|=n-(q+1)$.
+Thus $n=2k\sim\sqrt{3b}\,q$, $N\sim n^2$, and
+$D=n-(q+1)-1$. Since $C$ is even, the two parts together contribute
+$bq+o(q)$ even marks. Their proportion tends to $p$. Each odd sum has
+one even and one odd summand and is unique because the collision center
+is even. Dividing the number of such pairs by $\binom{n+1}{2}-D$
+proves the formula.
+\end{proof}
+
+Thus parity can remain biased at fixed deficit ratios arbitrarily close
+to $1/3$ from above. The size of that bias in this construction tends to
+zero as $b\downarrow3/4$. At the endpoint the obstruction exhibited here
+is in position.
+
+\paragraph{AI-use disclosure and checks.}
+The author directed the research and its release. OpenAI Codex (GPT-6)
+developed the arguments, finite checks and manuscript. A separate AI
+reviewer audited the proof. The supplied checker enumerates every subset
+of size at least two of $[N]$ for $3\le N\le10$, checks Gaussian-integer
+Fourier evaluations, kernel and cell estimates, and residue probabilities,
+and verifies folded examples from eight prime-field Singer constructions.
+The asymptotic statements follow from the written proofs. Human review,
+scientific priority and Lean formalization remain open.
+
+\begin{thebibliography}{9}
+\bibitem{ESS} P. Erd\H{o}s, A. S\'ark\"ozy and V. T. S\'os, On sum sets of Sidon
+sets, I, \emph{J. Number Theory} \textbf{47} (1994), 329--347.
+\href{https://doi.org/10.1006/jnth.1994.1040}{doi:10.1006/jnth.1994.1040}.
+\bibitem{L} B. Lindstr\"om, Well distribution of Sidon sets in residue classes,
+\emph{J. Number Theory} \textbf{69} (1998), 197--200.
+\href{https://doi.org/10.1006/jnth.1997.2217}{doi:10.1006/jnth.1997.2217}.
+\bibitem{OP} M. Ortega and S. Prendiville, Extremal Sidon sets are Fourier
+uniform, with applications to partition regularity, \emph{J. Th\'eor. Nombres
+Bordeaux} \textbf{35} (2023), 115--134.
+\href{https://doi.org/10.5802/jtnb.1239}{doi:10.5802/jtnb.1239}.
+\bibitem{core} J. Johnson, \emph{Hereditary gap bounds for Sidon subsets and
+reflection symmetry in nearly Sidon sumsets}, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.24751139}{doi:10.5281/zenodo.24751139}.
+\bibitem{EF} P. Erd\H{o}s and R. Freud, On sums of a Sidon-sequence,
+\emph{J. Number Theory} \textbf{38} (1991), 196--205.
+\href{https://doi.org/10.1016/0022-314X(91)90083-N}{doi:10.1016/0022-314X(91)90083-N}.
+\bibitem{Singer} J. Singer, A theorem in finite projective geometry and some
+applications to number theory, \emph{Trans. Amer. Math. Soc.} \textbf{43}
+(1938), 377--385.
+\href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{doi:10.1090/S0002-9947-1938-1501951-4}.
+\end{thebibliography}
+\end{document}

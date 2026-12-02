@@ -1,0 +1,84 @@
+{
+  "tests": {
+    "parent_sets": 1980,
+    "exact_fourier_frequency_checks": 71968,
+    "weighted_kernel_checks": 17992,
+    "localized_cell_scale_tests": 215904,
+    "residue_and_joint_partition_tests": 23760,
+    "profile_family_checks": 20
+  },
+  "examples": [
+    {
+      "prime": 5,
+      "n": 8,
+      "N": 96,
+      "deficit": 3,
+      "even_marks": 6,
+      "odd_sums": 12,
+      "occupied_sums": 33
+    },
+    {
+      "prime": 7,
+      "n": 12,
+      "N": 174,
+      "deficit": 5,
+      "even_marks": 8,
+      "odd_sums": 32,
+      "occupied_sums": 73
+    },
+    {
+      "prime": 13,
+      "n": 22,
+      "N": 552,
+      "deficit": 10,
+      "even_marks": 14,
+      "odd_sums": 112,
+      "occupied_sums": 243
+    },
+    {
+      "prime": 19,
+      "n": 32,
+      "N": 1146,
+      "deficit": 15,
+      "even_marks": 20,
+      "odd_sums": 240,
+      "occupied_sums": 513
+    },
+    {
+      "prime": 43,
+      "n": 74,
+      "N": 5682,
+      "deficit": 36,
+      "even_marks": 44,
+      "odd_sums": 1320,
+      "occupied_sums": 2739
+    },
+    {
+      "prime": 73,
+      "n": 126,
+      "N": 16212,
+      "deficit": 62,
+      "even_marks": 74,
+      "odd_sums": 3848,
+      "occupied_sums": 7939
+    },
+    {
+      "prime": 127,
+      "n": 220,
+      "N": 48774,
+      "deficit": 109,
+      "even_marks": 128,
+      "odd_sums": 11776,
+      "occupied_sums": 24201
+    },
+    {
+      "prime": 251,
+      "n": 434,
+      "N": 189762,
+      "deficit": 216,
+      "even_marks": 252,
+      "odd_sums": 45864,
+      "occupied_sums": 94179
+    }
+  ]
+}

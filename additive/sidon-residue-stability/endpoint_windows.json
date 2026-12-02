@@ -1,0 +1,181 @@
+{
+  "exhaustive_folds": 10354,
+  "examples": [
+    {
+      "prime": 43,
+      "b": "3/4",
+      "move": 0,
+      "n": 62,
+      "N": 4261,
+      "deficit": 17,
+      "even_marks": 31,
+      "occupied": 1936,
+      "odd_occupied": 961
+    },
+    {
+      "prime": 43,
+      "b": "4/5",
+      "move": 0,
+      "n": 66,
+      "N": 4543,
+      "deficit": 21,
+      "even_marks": 36,
+      "occupied": 2190,
+      "odd_occupied": 1080
+    },
+    {
+      "prime": 43,
+      "b": "9/10",
+      "move": 0,
+      "n": 70,
+      "N": 5110,
+      "deficit": 25,
+      "even_marks": 39,
+      "occupied": 2460,
+      "odd_occupied": 1209
+    },
+    {
+      "prime": 43,
+      "b": "1",
+      "move": 0,
+      "n": 74,
+      "N": 5680,
+      "deficit": 29,
+      "even_marks": 44,
+      "occupied": 2746,
+      "odd_occupied": 1320
+    },
+    {
+      "prime": 73,
+      "b": "3/4",
+      "move": 0,
+      "n": 107,
+      "N": 12157,
+      "deficit": 32,
+      "even_marks": 46,
+      "occupied": 5746,
+      "odd_occupied": 2806
+    },
+    {
+      "prime": 73,
+      "b": "4/5",
+      "move": 0,
+      "n": 112,
+      "N": 12967,
+      "deficit": 37,
+      "even_marks": 49,
+      "occupied": 6291,
+      "odd_occupied": 3087
+    },
+    {
+      "prime": 73,
+      "b": "9/10",
+      "move": 0,
+      "n": 120,
+      "N": 14587,
+      "deficit": 45,
+      "even_marks": 57,
+      "occupied": 7215,
+      "odd_occupied": 3591
+    },
+    {
+      "prime": 73,
+      "b": "1",
+      "move": 0,
+      "n": 126,
+      "N": 16210,
+      "deficit": 51,
+      "even_marks": 66,
+      "occupied": 7950,
+      "odd_occupied": 3960
+    },
+    {
+      "prime": 127,
+      "b": "3/4",
+      "move": 0,
+      "n": 182,
+      "N": 36580,
+      "deficit": 53,
+      "even_marks": 103,
+      "occupied": 16600,
+      "odd_occupied": 8137
+    },
+    {
+      "prime": 127,
+      "b": "4/5",
+      "move": 0,
+      "n": 196,
+      "N": 39016,
+      "deficit": 67,
+      "even_marks": 113,
+      "occupied": 19239,
+      "odd_occupied": 9379
+    },
+    {
+      "prime": 127,
+      "b": "9/10",
+      "move": 0,
+      "n": 208,
+      "N": 43894,
+      "deficit": 79,
+      "even_marks": 125,
+      "occupied": 21657,
+      "odd_occupied": 10375
+    },
+    {
+      "prime": 127,
+      "b": "1",
+      "move": 0,
+      "n": 220,
+      "N": 48772,
+      "deficit": 91,
+      "even_marks": 144,
+      "occupied": 24219,
+      "odd_occupied": 10944
+    },
+    {
+      "prime": 251,
+      "b": "3/4",
+      "move": 0,
+      "n": 367,
+      "N": 142321,
+      "deficit": 114,
+      "even_marks": 197,
+      "occupied": 67414,
+      "odd_occupied": 33490
+    },
+    {
+      "prime": 251,
+      "b": "4/5",
+      "move": 323,
+      "n": 388,
+      "N": 151807,
+      "deficit": 135,
+      "even_marks": 178,
+      "occupied": 75331,
+      "odd_occupied": 37380
+    },
+    {
+      "prime": 251,
+      "b": "9/10",
+      "move": 0,
+      "n": 412,
+      "N": 170782,
+      "deficit": 159,
+      "even_marks": 245,
+      "occupied": 84919,
+      "odd_occupied": 40915
+    },
+    {
+      "prime": 251,
+      "b": "1",
+      "move": 0,
+      "n": 434,
+      "N": 189760,
+      "deficit": 181,
+      "even_marks": 272,
+      "occupied": 94214,
+      "odd_occupied": 44064
+    }
+  ]
+}

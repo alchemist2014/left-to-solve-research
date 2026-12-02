@@ -1,0 +1,13 @@
+{
+  "deletion_witness_sets": 8191,
+  "cyclic_parent": [
+    0,
+    1,
+    3,
+    8,
+    12,
+    18
+  ],
+  "projected_folds": 7068,
+  "thinned_cut_subparents": 1767
+}
