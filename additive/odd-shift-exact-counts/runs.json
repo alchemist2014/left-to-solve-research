@@ -1,0 +1,172 @@
+{
+  "all_short_words": [
+    {
+      "shift": 3,
+      "words": 31,
+      "exact": 15
+    },
+    {
+      "shift": 5,
+      "words": 121,
+      "exact": 31
+    },
+    {
+      "shift": 7,
+      "words": 341,
+      "exact": 56
+    },
+    {
+      "shift": 9,
+      "words": 781,
+      "exact": 94
+    },
+    {
+      "shift": 11,
+      "words": 1555,
+      "exact": 143
+    },
+    {
+      "shift": 13,
+      "words": 2801,
+      "exact": 211
+    },
+    {
+      "shift": 15,
+      "words": 585,
+      "exact": 138
+    },
+    {
+      "shift": 21,
+      "words": 1464,
+      "exact": 292
+    },
+    {
+      "shift": 25,
+      "words": 2380,
+      "exact": 440
+    },
+    {
+      "shift": 27,
+      "words": 2955,
+      "exact": 530
+    }
+  ],
+  "balanced_families": [
+    {
+      "shift": 9,
+      "first_rank": 2,
+      "last_rank": 80,
+      "blocks": 2
+    },
+    {
+      "shift": 15,
+      "first_rank": 2,
+      "last_rank": 80,
+      "blocks": 2
+    },
+    {
+      "shift": 21,
+      "first_rank": 2,
+      "last_rank": 80,
+      "blocks": 2
+    },
+    {
+      "shift": 25,
+      "first_rank": 2,
+      "last_rank": 80,
+      "blocks": 2
+    },
+    {
+      "shift": 27,
+      "first_rank": 3,
+      "last_rank": 80,
+      "blocks": 3
+    },
+    {
+      "shift": 45,
+      "first_rank": 3,
+      "last_rank": 80,
+      "blocks": 3
+    },
+    {
+      "shift": 75,
+      "first_rank": 3,
+      "last_rank": 80,
+      "blocks": 3
+    },
+    {
+      "shift": 81,
+      "first_rank": 4,
+      "last_rank": 80,
+      "blocks": 4
+    },
+    {
+      "shift": 105,
+      "first_rank": 3,
+      "last_rank": 80,
+      "blocks": 3
+    },
+    {
+      "shift": 225,
+      "first_rank": 4,
+      "last_rank": 80,
+      "blocks": 4
+    }
+  ],
+  "prime_power_stabilizers": [
+    {
+      "prime": 3,
+      "levels": 2,
+      "block_sizes": [
+        1,
+        12
+      ],
+      "stabilizer": 2
+    },
+    {
+      "prime": 3,
+      "levels": 3,
+      "block_sizes": [
+        1,
+        12
+      ],
+      "stabilizer": 3
+    },
+    {
+      "prime": 3,
+      "levels": 4,
+      "block_sizes": [
+        1,
+        12
+      ],
+      "stabilizer": 4
+    },
+    {
+      "prime": 5,
+      "levels": 2,
+      "block_sizes": [
+        1,
+        12
+      ],
+      "stabilizer": 2
+    },
+    {
+      "prime": 5,
+      "levels": 3,
+      "block_sizes": [
+        1,
+        12
+      ],
+      "stabilizer": 3
+    },
+    {
+      "prime": 7,
+      "levels": 2,
+      "block_sizes": [
+        1,
+        12
+      ],
+      "stabilizer": 2
+    }
+  ]
+}

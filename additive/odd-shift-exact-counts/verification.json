@@ -1,0 +1,24 @@
+{
+  "environment": "read-only programs and data, isolated network, empty environment",
+  "replays": [
+    {
+      "script": "count.py",
+      "source_sha256": "e15be34cf817b9cb068b027d8bfa08983d0de23a0daa898a91d4fc0f15b9b89b",
+      "output_sha256": "e7f6986763451c50164e8aab38555ed8dbdc45722b9425555ef5908270451277",
+      "checked_against": "counts.json"
+    },
+    {
+      "script": "orbits.py",
+      "source_sha256": "49e85d6ac793980d378ef92dd2ef3cbaf049cbcffd123ca4616c3c95c633095d",
+      "output_sha256": "739a30558500834a0da64eea54da89a75e746a1f6878c8dbee1433026206b4d2",
+      "checked_against": "orbits.json"
+    },
+    {
+      "script": "runs.py",
+      "source_sha256": "24dce0b68dc9b3478b4b17c9dce30a4844a135a173e47403ae670f1ef7d8f94f",
+      "output_sha256": "c9c87962e591748e346933c4c27e6d2174294d1e3f7da225f7b869a9de1e7f32",
+      "checked_against": "runs.json"
+    }
+  ],
+  "cross_comparisons": 14
+}

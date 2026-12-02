@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Stab}{\operatorname{Stab}}
+\title{An exact polynomial count for distinct modular subset sums at fixed odd shifts}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\hypersetup{pdftitle={An exact polynomial count for distinct modular subset sums at fixed odd shifts},pdfauthor={Jamar Johnson}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix an odd integer $t>1$ and write $N=2^n+t$. For all sufficiently large $n$, the number of unordered $n$-element residue sets having distinct subset sums is exactly $2^{n-1}\varphi(N)P_t(n)$ for a computable rational polynomial of degree $\Omega(t)-1$. Here prime factors are counted with multiplicity. We obtain $P_9(n)=(n+21)/2$ and $P_{15}(n)=3n+46$. The count with independent signs and unit dilations identified has the same leading coefficient as $P_t$. Some individual orbits have smaller sizes, even at arbitrarily large ranks. A finite decomposition of the carry words counts marked doubling chains, and bounded stabilizers eliminate every pole of the resulting rational function.
+\end{abstract}
+
+\section{Sets, chains and the count}
+Let $F_t(n)$ count unordered $n$-element subsets $A$ of $\Z/N\Z$ such that the sums of the $2^n$ subsets of $A$ are distinct. Call two exact sets equivalent under independent sign changes and common multiplication by a unit. Write $E_t(n)$ for the number of equivalence classes. For a coin $a$ let $[a]=\{a,-a\}$, and call the collection of these sign classes the folded set. A signed run of length $h$ has consecutive vertices $[a],[2a],\ldots,[2^{h-1}a]$.
+
+Cambie, Gao, Kim and Liu \cite{cgkl} asked for upper counts and binary perturbation models in this problem. Their Appendix B contains the fixed four-initial-coin example at shift nine. An earlier construction \cite{split} gave polynomially many inequivalent divisor-chain examples at odd composite shifts. The carry theorem \cite{carry} gives an asymptotic enumeration under a fixed run hypothesis. The odd-shift classification \cite{all} proves that at every fixed odd shift all sufficiently large exact systems satisfy that hypothesis. We retain these prior inputs throughout.
+
+\begin{theorem}\label{thm}
+For each fixed odd $t>1$, put $L=\Omega(t)$. There exists an effectively computable $P_t\in\Q[X]$ of degree $L-1$ such that, for all sufficiently large $n$,
+\[
+ F_t(n)=2^{n-1}\varphi(2^n+t)P_t(n).
+\]
+Its leading coefficient is the previously computed $c_t$ of \cite{carry}. For composite $t$, $E_t(n)=c_t n^{L-1}+O_t(n^{L-2})$. At a prime $p$, the earlier class count gives $P_p=E_p(n)=c_p$ eventually. At shifts nine and fifteen,
+\[
+                  P_9(X)=(X+21)/2,\qquad P_{15}(X)=3X+46.
+\]
+\end{theorem}
+The unrestricted starting rank depends on the external classification and is ineffective. At $t=1$, the earlier exact count \cite[Corollary 1.6]{cgkl} has normalized value $1/n$.
+
+Fix $h$ with $2^h>2t$, put $q=n-h$, and for the moment count only sets admitting a length-$h$ run. A designated start is the signed first vertex of one such run. The carry theorem provides the following bijection. For a choice of signed unit start and an admissible word $w_0,\ldots,w_{q-1}$, normalize the start to $[2^q]$ by a unit dilation. The resulting folded set consists of the sign classes of
+\[
+      2^0w_0,\ldots,2^{q-1}w_{q-1},\,2^q,2^{q+1},\ldots,2^{n-1}.
+\]
+The letters $w_i$ are positive odd integers at most $t$. Conversely each anchored folded set gives exactly one word after this normalization. The finite rule starts with one positive carry $t$. An even carry $c$ gives two children $c/2$; an odd carry gives $(c-w_i)/2,(c+w_i)/2$. Negative children forbid a step, and zeros can be discarded. Positive carries have constant total $t$. A stationary step consists of a homogeneous multiset with value $v$ and its unique loop letter $v$. Every other legal step increases the number of positive carries. There are at most $t-1$ such steps. A later homogeneous value divides each earlier one by conservation among its descendants. Thus the successive distinct values form a strictly descending divisor chain. The initial and final values in the \emph{full} word, including the $h$ letters one, are $t$ and 1, since repeated ones reduce the maximum to its ceiling half at each step.
+
+\section{The exact graph and its stabilizer}
+Form the graph on the folded coins keeping all edges $[a]\to[2a]$ between them. In the displayed coordinates all representatives are below $N/2$. For $i<q$, even the double of the representative is at most $t2^q<N/2$. A double therefore meets the next vertex exactly when successive letters are equal, as binary valuations distinguish all indices. The same observation applies to the high pure powers through the penultimate one. Only the last vertex can cross the cut. Its double gives $[2^n]=[t]$, which belongs to the set exactly when the initial letter is $t$. Thus the directed paths are precisely the constant-letter blocks of the full word, with the last and first blocks joined whenever the initial letter is $t$. For $q=0$ the word is all ones and there is no join. No nonempty directed cycle arises for $t>1$ in this description.
+
+There is a unit run of length at least $(n-t+1)/L$ for $n\ge t-1$. To see this, remove the at most $t-1$ nonstationary coins from consideration. Each visited station contributes a single consecutive block of its loops, possibly empty. Each station weight divides $t$ and is a unit modulo $N$. There are at most $L+1$ station weights, and the initial $t$ and final 1 loop blocks concatenate across the cut when both are nonempty. Hence at most $L$ runs cover at least $n-t+1$ coins, including the cases where one end block is empty.
+
+Let $U=(\Z/N\Z)^\times/\{\pm1\}$. Enlarge the guaranteed long run to a maximal unit path. A unit path cannot close into a cycle of length at most $n$, since $2^j\pm1<N$ for $1\le j\le n$. Any stabilizing element of $U$ fixing this path fixes its starting unit class, hence is the identity. Consequently distinct stabilizers send it to disjoint paths of equal length. The stabilizer of any folded set has order at most $L$ for all sufficiently large $n$, since its order is an integer at most $nL/(n-t+1)$.
+
+\section{A rational function with bounded denominators}
+Let $H$ be the number of length-$h$ starts in a folded set. A path of $\ell$ vertices contributes $\max(0,\ell-h+1)$ starts. Thus the deficit $B=n-H$ is the sum of $\min(\ell,h-1)$ over the paths. The number of paths is bounded at fixed $t$: contracting the stationary blocks leaves at most $t-1$ exceptional positions. Denote by $a_B(n)$ the number of admissible normalized words with this deficit. As each designated word has $|U|$ possible starts before normalization, and every folded set supplies exactly $n-B$ starts, the weighted orbit count is
+\[
+ W(n):=\frac{F_t^{(h)}(n)}{2^{n-1}\varphi(N)}
+       =\sum_B\frac{a_B(n)}{n-B}
+       =\sum_{\mathcal O}\frac1{|\Stab_U(\mathcal O)|}.
+\]
+The superscript denotes the run restriction. Each folded set gives $2^n$ distinct choices of signs by exactness and oddness of $N$. The last sum runs over folded-set orbits and uses the stabilizer of any representative.
+
+Each $a_B(n)$ agrees eventually with a rational polynomial. Enumerate all directed paths from the initial state in the finite carry graph after deleting self-loops, allowing termination at any state. At each visited homogeneous state prescribe a loop length in $\{0,\ldots,h-2\}$ or prescribe at least $h-1$ loops. Append the final $h$ ones. The graph deficit is now fixed: extending a block already of length $h-1$ changes no truncated path length. If $k\ge1$ variables are long and $b$ is the total word length including high ones at their minimum values, there are $\binom{n-b+k-1}{k-1}$ allocations for $n\ge b$. A category with $k=0$ occurs at only one rank. This finite enumeration yields every polynomial $a_B$.
+
+Thus $W(n)$ agrees eventually with a rational function $R(n)$. Divide $R=P+S$ into its polynomial part over $\Q$ and a proper rational remainder, so $S(n)\to0$. The orbit expression shows that $\operatorname{lcm}(1,\ldots,L)W(n)$ is integral at all sufficiently large integer $n$. A fixed denominator clears $P(n)$ as well. Hence $S(n)$ eventually vanishes at every integer, so $S$ is identically zero. In particular $a_B(B)=0$ for each distinct deficit, by taking the residue at its only possible simple pole. This gives an explicit algorithm for $P_t$. By the asymptotic count of \cite{carry} its degree and leading coefficient are $L-1$ and $c_t$. Finally \cite{all} identifies the restricted count with $F_t(n)$ at all sufficiently large ranks.
+
+\section{Counting equivalence classes}
+For composite $t$, the folded sets with nontrivial stabilizers supply only $O_t(n^{L-2})$ orbits. To prove this, fix a contracted path of the underlying low word. With at most $L$ visited stations there are already $O_t(n^{L-1})$ words. Otherwise the $L+1$ stationary loop lengths $b_i\ge0$ have fixed total $n-O_t(1)$. Each entire nonempty block lies in a single graph component. At most $t-1+h$ coins lie outside these blocks. A nontrivial stabilizer gives two distinct maximal unit paths of equal length at least $(n-t+1)/L$. For large $n$ both paths therefore contain stationary coins. Their length equality entails
+\[
+       \sum_{i\in I} b_i-\sum_{i\in J}b_i=e
+\]
+for disjoint nonempty $I,J$ and $|e|\le t-1+h$. There are finitely many choices of $I,J,e$ at fixed $t,h$. For each, this equation is independent of the fixed total as its coefficients include $+1$ and $-1$. Assigning all but one variable from each of $I,J$ leaves at most one solution for that final pair. Thus only $O_t(n^{L-1})$ words are exceptional.
+
+The exceptional folded sets with a designated start number $O_t(\varphi(N)n^{L-1})$. Each such set has $n-O_t(1)$ starts by bounded deficit, and its orbit has at least $|U|/L$ elements. This gives the claimed $O_t(n^{L-2})$ exceptional orbits. Ordinary orbits contribute one apiece to $P_t(n)$, and the exceptional orbits contribute their reciprocal stabilizer sizes. Consequently $E_t(n)=P_t(n)+O_t(n^{L-2})$, proving the class count.
+
+The stabilizer bound is attained infinitely often for $t=p^L$ an odd prime power. Let $n=Lr$ with $r$ sufficiently large and take $L$ successive blocks of length $r$ with coefficients $p^{L-1},p^{L-2},\ldots,1$. The divisor-chain construction \cite{split} makes the set exact, and its signed doubling graph consists of the $L$ blocks. Indeed, comparing an earlier coefficient with a later one, a cross-edge in either direction would force $2^e\equiv\pm d\bmod N$ for $0\le e\le n$ and their odd ratio $1<d<t$. The positive representative $d$ is not a power of two, and $N-d>2^n$. Within each block the signed order of doubling exceeds $n$. The dilation $2^r/p$ cycles the blocks, with its $L$th power equal to $-1\bmod N$. Its order in $U$ is $L$ since the blocks are distinct. A stabilizer is determined by the image of one path start, so the full stabilizer is cyclic of order $L$.
+
+\section{The calculations at nine and fifteen}
+For $h=5$ the polynomial contributions $a_B(n)/(n-B)$ from the contracted path calculation are
+\[
+\begin{array}{c|rrrrrrr}
+B&4&5&6&7&8&9&10\\\hline
+t=9&1&3&6&4&(n-7)/2&0&0\\
+t=15&1&6&21&29&n+4&n-6&n-9 .
+\end{array}
+\]
+For reproducibility, at each graph node try each odd $w$ from 1 through $t$, form its children, and recurse on every legal nonstationary edge. Process the path stopping at the current node as well. For every loop category described above, accumulate the binomial polynomial in the entry for its graph deficit. This visits 49 contracted paths at shift nine and 266 at shift fifteen. The table follows by exact division in $\Q[n]$. Summing the entries proves the two formulas.
+
+The path calculation applies at $n\ge21$ for the length-five restriction at shift nine and $n\ge23$ at shift fifteen. Direct enumeration of admissible words and literal modular doubling edges fills the smaller ranks: the restricted formulas hold at every $n\ge9$ and $n\ge11$, respectively. These numerical starting ranks concern systems with a length-five run.
+
+\section*{AI use and verification}
+The author directed the project. OpenAI Codex (GPT-6) developed the counting argument, wrote the programs and drafted the paper. Separate AI reviewers checked the proof and exceptional-orbit argument. One independent program tested all 319,124 trial words at the two shifts in ranks 5 through 11 using literal subset sums and partitioned the 1,092 exact words into equivalence classes. All fourteen weighted counts matched. Another program computed full stabilizers in 72 prime-power examples. Human peer review remains open.
+
+\begin{thebibliography}{9}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu, The Erd\H{o}s distinct subset sums problem in a modular setting, \emph{Acta Arith.} 217 (2025), 295--307. \href{https://doi.org/10.4064/aa231107-13-9}{Journal article}. Numbering follows the \href{https://arxiv.org/abs/2308.03748}{authors' preprint}.
+\bibitem{split} J. Johnson, A negative answer to the modular subset-sum counting question of Cambie, Gao, Kim and Liu, 2026. \href{https://doi.org/10.5281/zenodo.24753024}{Manuscript and data}.
+\bibitem{carry} J. Johnson, Structure, radius and enumeration of exact modular subset sums with a dyadic chain, 2026. \href{https://doi.org/10.5281/zenodo.24753660}{Manuscript and data}.
+\bibitem{all} J. Johnson, Classification and enumeration of distinct subset sums at fixed odd modular shifts, 2026. \href{https://doi.org/10.5281/zenodo.24754921}{Manuscript and data}.
+\end{thebibliography}
+\end{document}

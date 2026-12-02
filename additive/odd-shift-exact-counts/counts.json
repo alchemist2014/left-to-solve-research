@@ -1,0 +1,282 @@
+[
+  {
+    "t": 9,
+    "h": 5,
+    "contracted_paths": 49,
+    "valid_from": 21,
+    "weighted_polynomial_ascending": [
+      "21/2",
+      "1/2"
+    ],
+    "anchors_by_deficit": {
+      "4": [
+        "-4",
+        "1"
+      ],
+      "5": [
+        "-15",
+        "3"
+      ],
+      "6": [
+        "-36",
+        "6"
+      ],
+      "7": [
+        "-28",
+        "4"
+      ],
+      "8": [
+        "28",
+        "-15/2",
+        "1/2"
+      ]
+    },
+    "direct_checks": [
+      {
+        "n": 5,
+        "words": 1,
+        "orbit_weight": "1"
+      },
+      {
+        "n": 6,
+        "words": 5,
+        "orbit_weight": "4"
+      },
+      {
+        "n": 7,
+        "words": 15,
+        "orbit_weight": "10"
+      },
+      {
+        "n": 8,
+        "words": 29,
+        "orbit_weight": "14"
+      },
+      {
+        "n": 9,
+        "words": 44,
+        "orbit_weight": "15"
+      },
+      {
+        "n": 10,
+        "words": 60,
+        "orbit_weight": "31/2"
+      },
+      {
+        "n": 11,
+        "words": 77,
+        "orbit_weight": "16"
+      },
+      {
+        "n": 12,
+        "words": 95,
+        "orbit_weight": "33/2"
+      },
+      {
+        "n": 13,
+        "words": 114,
+        "orbit_weight": "17"
+      },
+      {
+        "n": 14,
+        "words": 134,
+        "orbit_weight": "35/2"
+      },
+      {
+        "n": 15,
+        "words": 155,
+        "orbit_weight": "18"
+      },
+      {
+        "n": 16,
+        "words": 177,
+        "orbit_weight": "37/2"
+      },
+      {
+        "n": 17,
+        "words": 200,
+        "orbit_weight": "19"
+      },
+      {
+        "n": 18,
+        "words": 224,
+        "orbit_weight": "39/2"
+      },
+      {
+        "n": 19,
+        "words": 249,
+        "orbit_weight": "20"
+      },
+      {
+        "n": 20,
+        "words": 275,
+        "orbit_weight": "41/2"
+      },
+      {
+        "n": 21,
+        "words": 302,
+        "orbit_weight": "21"
+      },
+      {
+        "n": 22,
+        "words": 330,
+        "orbit_weight": "43/2"
+      },
+      {
+        "n": 26,
+        "words": 452,
+        "orbit_weight": "47/2"
+      }
+    ]
+  },
+  {
+    "t": 15,
+    "h": 5,
+    "contracted_paths": 266,
+    "valid_from": 23,
+    "weighted_polynomial_ascending": [
+      "46",
+      "3"
+    ],
+    "anchors_by_deficit": {
+      "4": [
+        "-4",
+        "1"
+      ],
+      "5": [
+        "-30",
+        "6"
+      ],
+      "6": [
+        "-126",
+        "21"
+      ],
+      "7": [
+        "-203",
+        "29"
+      ],
+      "8": [
+        "-32",
+        "-4",
+        "1"
+      ],
+      "9": [
+        "54",
+        "-15",
+        "1"
+      ],
+      "10": [
+        "90",
+        "-19",
+        "1"
+      ]
+    },
+    "direct_checks": [
+      {
+        "n": 5,
+        "words": 1,
+        "orbit_weight": "1"
+      },
+      {
+        "n": 6,
+        "words": 8,
+        "orbit_weight": "7"
+      },
+      {
+        "n": 7,
+        "words": 36,
+        "orbit_weight": "28"
+      },
+      {
+        "n": 8,
+        "words": 93,
+        "orbit_weight": "57"
+      },
+      {
+        "n": 9,
+        "words": 163,
+        "orbit_weight": "70"
+      },
+      {
+        "n": 10,
+        "words": 239,
+        "orbit_weight": "75"
+      },
+      {
+        "n": 11,
+        "words": 321,
+        "orbit_weight": "79"
+      },
+      {
+        "n": 12,
+        "words": 409,
+        "orbit_weight": "82"
+      },
+      {
+        "n": 13,
+        "words": 503,
+        "orbit_weight": "85"
+      },
+      {
+        "n": 14,
+        "words": 603,
+        "orbit_weight": "88"
+      },
+      {
+        "n": 15,
+        "words": 709,
+        "orbit_weight": "91"
+      },
+      {
+        "n": 16,
+        "words": 821,
+        "orbit_weight": "94"
+      },
+      {
+        "n": 17,
+        "words": 939,
+        "orbit_weight": "97"
+      },
+      {
+        "n": 18,
+        "words": 1063,
+        "orbit_weight": "100"
+      },
+      {
+        "n": 19,
+        "words": 1193,
+        "orbit_weight": "103"
+      },
+      {
+        "n": 20,
+        "words": 1329,
+        "orbit_weight": "106"
+      },
+      {
+        "n": 21,
+        "words": 1471,
+        "orbit_weight": "109"
+      },
+      {
+        "n": 22,
+        "words": 1619,
+        "orbit_weight": "112"
+      },
+      {
+        "n": 23,
+        "words": 1773,
+        "orbit_weight": "115"
+      },
+      {
+        "n": 24,
+        "words": 1933,
+        "orbit_weight": "118"
+      },
+      {
+        "n": 28,
+        "words": 2633,
+        "orbit_weight": "130"
+      }
+    ]
+  }
+]

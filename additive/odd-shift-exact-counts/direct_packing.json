@@ -1,0 +1,62 @@
+{
+  "9": {
+    "5": {
+      "words": 1,
+      "weighted_total": "1"
+    },
+    "6": {
+      "words": 5,
+      "weighted_total": "4"
+    },
+    "7": {
+      "words": 15,
+      "weighted_total": "10"
+    },
+    "8": {
+      "words": 29,
+      "weighted_total": "14"
+    },
+    "9": {
+      "words": 44,
+      "weighted_total": "15"
+    },
+    "10": {
+      "words": 60,
+      "weighted_total": "31/2"
+    },
+    "11": {
+      "words": 77,
+      "weighted_total": "16"
+    }
+  },
+  "15": {
+    "5": {
+      "words": 1,
+      "weighted_total": "1"
+    },
+    "6": {
+      "words": 8,
+      "weighted_total": "7"
+    },
+    "7": {
+      "words": 36,
+      "weighted_total": "28"
+    },
+    "8": {
+      "words": 93,
+      "weighted_total": "57"
+    },
+    "9": {
+      "words": 163,
+      "weighted_total": "70"
+    },
+    "10": {
+      "words": 239,
+      "weighted_total": "75"
+    },
+    "11": {
+      "words": 321,
+      "weighted_total": "79"
+    }
+  }
+}

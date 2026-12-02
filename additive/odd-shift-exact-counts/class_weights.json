@@ -1,0 +1,146 @@
+{
+  "9": [
+    {
+      "rank": 12,
+      "classes": 17,
+      "weight": "33/2"
+    },
+    {
+      "rank": 13,
+      "classes": 17,
+      "weight": "17"
+    },
+    {
+      "rank": 14,
+      "classes": 18,
+      "weight": "35/2"
+    },
+    {
+      "rank": 15,
+      "classes": 18,
+      "weight": "18"
+    },
+    {
+      "rank": 16,
+      "classes": 19,
+      "weight": "37/2"
+    },
+    {
+      "rank": 17,
+      "classes": 19,
+      "weight": "19"
+    },
+    {
+      "rank": 18,
+      "classes": 20,
+      "weight": "39/2"
+    },
+    {
+      "rank": 19,
+      "classes": 20,
+      "weight": "20"
+    },
+    {
+      "rank": 24,
+      "classes": 23,
+      "weight": "45/2"
+    },
+    {
+      "rank": 25,
+      "classes": 23,
+      "weight": "23"
+    },
+    {
+      "rank": 30,
+      "classes": 26,
+      "weight": "51/2"
+    },
+    {
+      "rank": 31,
+      "classes": 26,
+      "weight": "26"
+    },
+    {
+      "rank": 42,
+      "classes": 32,
+      "weight": "63/2"
+    },
+    {
+      "rank": 43,
+      "classes": 32,
+      "weight": "32"
+    }
+  ],
+  "15": [
+    {
+      "rank": 12,
+      "classes": 82,
+      "weight": "82"
+    },
+    {
+      "rank": 13,
+      "classes": 85,
+      "weight": "85"
+    },
+    {
+      "rank": 14,
+      "classes": 88,
+      "weight": "88"
+    },
+    {
+      "rank": 15,
+      "classes": 91,
+      "weight": "91"
+    },
+    {
+      "rank": 16,
+      "classes": 94,
+      "weight": "94"
+    },
+    {
+      "rank": 17,
+      "classes": 97,
+      "weight": "97"
+    },
+    {
+      "rank": 18,
+      "classes": 100,
+      "weight": "100"
+    },
+    {
+      "rank": 19,
+      "classes": 103,
+      "weight": "103"
+    },
+    {
+      "rank": 24,
+      "classes": 118,
+      "weight": "118"
+    },
+    {
+      "rank": 25,
+      "classes": 121,
+      "weight": "121"
+    },
+    {
+      "rank": 30,
+      "classes": 136,
+      "weight": "136"
+    },
+    {
+      "rank": 31,
+      "classes": 139,
+      "weight": "139"
+    },
+    {
+      "rank": 42,
+      "classes": 172,
+      "weight": "172"
+    },
+    {
+      "rank": 43,
+      "classes": 175,
+      "weight": "175"
+    }
+  ]
+}
