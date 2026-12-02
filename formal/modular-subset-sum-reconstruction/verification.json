@@ -1,0 +1,10 @@
+{
+  "theorem": "ModularReconstruction.exactCounterexample",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_sha256": "85270ae0aff2d1fb3fd1698432e91875ad8982d7f3323f94fb529b7b5ddb430f",
+  "scope": "Five coins modulo 51. Distinct subset sums for both sets, identical occupied residues, and distinct signed classes."
+}
