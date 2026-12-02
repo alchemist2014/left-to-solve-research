@@ -43,4 +43,4 @@ These notes have not been peer reviewed. The linked Left to Solve problem pages 
 
 - [A logarithmic gap between positive differences of a finite Sidon set](additive/positive-difference-gaps/README.md). A two-page proof answering the final question of §12, Problem 6 in the 1994 paper of Erdős, Sárközy and Sós. [Zenodo archive](https://doi.org/10.5281/zenodo.24733174)
 
-- [Blocks of sums of nearly Sidon sets](additive/nearly-sidon-blocks/README.md). Uniform divergence, a counterexample to the proposed quadratic bound, and a higher-order extension.
+- [Blocks of sums of nearly Sidon sets](additive/nearly-sidon-blocks/README.md). Uniform divergence, a counterexample to the proposed quadratic bound, and a higher-order extension. [Zenodo archive](https://doi.org/10.5281/zenodo.24734217) · [Left to Solve proposal](https://github.com/lefttosolve2/open-math-agents/pull/176019)
