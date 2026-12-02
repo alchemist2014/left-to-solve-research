@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Counting antiprimitive cyclotomic cosets subject to interval constraints}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\hypersetup{pdftitle={Counting antiprimitive cyclotomic cosets subject to interval constraints},pdfauthor={Jamar Johnson}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $N=q^m+1$. Given a union of $r$ intervals of residues modulo $N$, we count both the residues and the multiplication-by-$q$ orbits that avoid it entirely. The algorithm is deterministic and polynomial in $m,r,\log q$. For prime powers $q$ the residue count computes the dimension of a cyclic code given by prescribed intervals of zero exponents. It also gives the Bose distance along a fixed starting-exponent family of BCH codes. Orbit counts permit unranking a positive cyclotomic coset leader. A second theorem transfers both sides of every binary narrow-sense dimension jump to explicitly specified higher ranks and prime-power alphabets. The method counts paths in a finite automaton with a complement boundary condition. We develop the connection with earlier work on ranking necklaces, and give an exact implementation and exhaustive comparisons.
+\end{abstract}
+
+\section{Counting residues}
+Write $q\ge2$, $m\ge1$, and use representatives $0,\dots,N-1$. Multiplication by $q$ permutes them. By a surviving orbit we mean one disjoint from the given forbidden intervals. An interval may wrap around the modulus and can then be split into two ordinary intervals. For the dimension application, the roots of the generator are indexed by the union of the orbits meeting the forbidden intervals. The degree of the generator equals the size of that union because $q$ is relatively prime to $N$. Thus the number of surviving residues is the dimension. The combinatorial counts themselves require no field.
+
+\begin{theorem}
+The two counts are computable in bit complexity polynomial in $r,m,\log q$, given the endpoints of $r$ intervals in binary.
+\end{theorem}
+\begin{proof}
+Treat $0$ separately. For $1\le a<N$, let $w$ be the $m$ digits of $a-1$ in base $q$, including leading zeros. Write $\bar w$ for the digitwise complement $x\mapsto q-1-x$. The repeating block $w\bar w$ represents $a/N$ in base $q$, since the integer represented by the block is $a(q^m-1)$. Multiplication by $q$ acts by a left shift. Subtract one from the positive input endpoints after intersection with $[1,N-1]$. Adjoin their images under complement and merge overlapping or adjacent intervals, forming a symmetric forbidden set $F$ of $m$-letter words. A residue survives exactly when every length-$m$ factor of its periodic string avoids $F$.
+
+Use the empty word and all proper prefixes of the endpoints of $F$ as states. There are $S=O(1+rm)$ states. For a word $p$, its length-$m$ extensions form a contiguous interval $I(p)$. From state $s$ on digit $x$, examine each suffix $v$ of $s$ that is a state, including the empty suffix. Reject when $I(vx)$ is wholly contained in $F$. Otherwise go to the longest suffix of $sx$ that is a state.
+
+To justify this rule, every state suffix of the past is a suffix of the longest such suffix. A forbidden factor has a shortest prefix $p$ whose every extension is forbidden. The preceding prefix is a state because its interval meets both $F$ and the complement of $F$, and therefore contains a forbidden endpoint. The transition that reads the final digit of $p$ rejects. Conversely a rejection forces a forbidden factor in any continuation. The empty and full forbidden sets can be handled directly. On a live walk, reading $m$ letters determines the state from those letters alone, since every stored suffix has length at most $m-1$.
+
+Construct an adjacency matrix $A$ whose entries count allowed letter transitions. It suffices to separate the digits occurring in the endpoints as singleton classes and group the remaining consecutive digits into gaps. In a gap every comparison with an endpoint digit has a fixed outcome. A cylinder inclusion test against the merged intervals compares its left and right endpoints lexicographically, so the rejection test is identical throughout a gap. An extension by a digit absent from the endpoint words cannot end in a nonempty prefix state. Therefore the destination is identical too. There are $O(1+rm)$ groups. Each contributes its length, written in binary, to an edge multiplicity.
+
+Complementation induces an involution $C$ of states. For any $g\ge1$, the number of allowed strings with a marked origin and with shift by $g$ equal to complement is
+\[
+                         T_g=\sum_s(A^g)_{s,Cs}.
+\]
+A valid string gives a walk from its past state to its complement. Conversely any counted labelled walk can be repeated alternately with its complement. This gives a valid bi-infinite periodic string. Its starting state is unique since reading at least $m$ consecutive letters synchronizes the states. This argument also applies for $g<m$ by repeating the closed pair of walks. The surviving positive-residue count is $T_m$. Add one exactly when residue zero is allowed.
+
+For orbit counts apply Burnside's lemma to the $2m$ shifts. At shift $j$, put $p=\gcd(j,2m)$. A fixed string has period dividing $p$. If $p\mid m$, it must be the constant middle digit, which is available precisely for odd $q$ and only when its word is allowed. Otherwise $p=2g$, $g\mid m$ and $m/g$ is odd. Then period dividing $p$ and the prescribed complement at shift $m$ are equivalent to the complement condition at shift $g$. Its contribution is $T_g$. Average the fixed counts over all $j$, and account for orbit $\{0\}$ separately.
+
+The transitions take polynomially many comparisons of words with $O(m\log q)$ bits. Propagating the counts from each initial state over $m$ steps takes $O(mS^3)$ integer arithmetic operations. Each length-$m$ path count from a fixed state is at most $q^m$. The additional shifts and sums use polynomial bit complexity.
+\end{proof}
+
+\section{Two consequences}
+For a fixed starting exponent $b$ consider the BCH defining interval $b,\dots,b+\delta-2$, cyclically, for $1\le\delta\le N$. The interval is empty when $\delta=1$. Increasing $\delta$ gives a nested chain of codes. In this chain equality of dimensions characterizes equality of the codes. Thus a binary search computes the largest $\delta'\le N$ yielding the initial code, using $O(\log N)$ dimension queries. This is the fixed-start Bose distance with the specified range of designed distances. It does not compute the minimum Hamming distance.
+
+A coset leader is the smallest ordinary representative of its orbit. Blocking $[0,B-1]$ for $B\ge1$ counts the positive leaders at least $B$. Binary search for the last $B$ at which this count is at least the requested rank gives the leader itself. Its orbit size is obtainable with at most $2m$ modular multiplications.
+
+\section{Transferring exact dimension jumps}
+Write $K_q(m,\delta)$ for the narrow-sense BCH dimension, with start
+$b=1$ and the convention $K_q(m,1)=q^m+1$. For $d\ge1$, let $a$ be
+any positive binary coset leader modulo $2^d+1$. Begin with the $d$ bits
+of $a-1$ including leading zeros. Apply the following word map $s\ge0$
+times: expand each bit $x$ to $(x,1-x)$, discard the last bit of the
+expanded word, and prepend a zero. Denote the resulting bits by
+$v_1,\dots,v_m$, where $m=2^sd$. Put $v_0=1$. Form an $m$-digit
+base-$q$ word with digit $i$ equal to
+\[
+   \begin{cases}
+   (q-2)/2+v_i,&q\ {\rm even},\\[2pt]
+   (q-1)/2+v_i-v_{i-1},&q\ {\rm odd}.
+   \end{cases}
+\]
+Let $L$ be one plus the integer value of this word.
+\begin{theorem}
+For every prime power $q$, $d\ge1$, $s\ge0$ and binary leader $a$
+as above, $L$ is a positive $q$-cyclotomic leader, and for
+$\epsilon\in\{0,1\}$,
+\[
+ K_q(m,L+\epsilon)=1+(q\bmod2)+2^s\bigl(K_2(d,a+\epsilon)-1\bigr).
+\]
+At $a=1$ this gives $K_q(m,L)=1+(q\bmod2)+2^{d+s}$ and
+$K_q(m,L+1)=K_q(m,L)-2m$.
+\end{theorem}
+\begin{proof}
+The word substitution in \cite[rank-doubling lemma]{leaders} maps the
+source orbits in order onto an initial segment in the doubled binary
+rank. Each orbit period doubles. In fact adjacent distinct parent bits
+produce equal expanded bits at their boundary. All equal pairs have the
+same starting parity, so any period in the expanded orbit is even.
+A period $2p$ descends to a period $p$ of the parent, and doubling a
+parent period always works. The prepended zero and omitted final bit
+choose the rotation of the least representative, as shown in \cite{leaders}.
+The central alphabet and discrete-difference theorems of the same paper
+give exactly the displayed digits. They preserve the relative order
+and periods. In odd characteristic the constant middle-digit orbit,
+of size one, precedes this initial segment.
+At a leader threshold, $K$ counts the zero exponent and all nonzero
+orbits with leader at least the threshold. At threshold plus one it
+counts just the strictly larger orbits together with zero. Summing
+the transferred sizes proves both identities. Finally the binary orbit
+of 1 has size $2d$: $2^j$ for $1\le j<d$ is strictly between 1 and
+$2^d+1$, $2^d\equiv-1$, and the next $d-1$ residues are the negatives
+of $2,\ldots,2^{d-1}$. Its target orbit has size $2^s(2d)=2m$.
+\end{proof}
+For example, at $q=2$ and $s=1$, the source leader 1 maps to
+$L=(2^{2d}+2)/6$. Its word is a zero, followed by $d-1$ copies of
+$01$, then zero. The dimension there is $1+2^{d+1}$.
+For odd $q$ and $s=0$, the corresponding threshold is
+$(q^m+1)/2-q^{m-1}$ and its dimension is $2+2^m$.
+Including exponent zero in the generator root set lowers these
+dimensions by one. A related same-parity central-alphabet consequence,
+at threshold $1+j(q^m-1)/(q-1)$, gives narrow-sense dimension
+$1+(q-2j)^m$ for integers $j\ge0$ with $q-2j\ge2$. Zhang, Kai and Li \cite{zk}
+previously obtained the corresponding $(q-2j)^m$ even-like dimension.
+
+\section{Prior work and verification}
+Kopparty, Kumar and Saks \cite{kks} give a polynomial-time algorithm for indexing ordinary necklaces that uses finite automata. Adamson \cite{adamson} treats binary unlabelled necklaces and counts symmetric necklaces as part of the ranking algorithm. Consequently the binary ranking specialization has substantial antecedents. Here the constraints are arbitrary unions of exponent intervals, the alphabet is represented in binary, and the counted paths close under complement. Earlier explicit formulas for dimensions and Bose distances at these lengths include the families studied in \cite{zk}. The order-preserving word maps in \cite{leaders} supply the structural input to the dimension-transfer theorem. We give the arbitrary-interval construction and its implementation without claiming priority for polynomial-time necklace ranking.
+
+The verification program directly generates modular orbits and computes the BCH dimensions for every starting exponent and designed distance on its listed small grids, covering 18,983 pairs. It checks Bose distances at selected design parameters, all 103 positive-leader queries on its test grids and 210 unions of intervals. A separate implementation tests every forbidden set, including the empty and full sets, on nine small grids by bit-mask orbit enumeration. A modular defining-set check verifies both sides of 835 nonidentity transported jumps across 120 field/rank/depth triples. The code also outputs large-parameter illustrations. Those examples are computed by the algorithm.
+
+\section*{AI-use disclosure}
+The author directed the research. OpenAI Codex (GPT-6) developed the proof and implementation, drafted the manuscript and ran separate exact checks. The algorithm and its proof have not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{kks} S. Kopparty, M. Kumar and M. Saks, Efficient indexing of necklaces and irreducible polynomials over finite fields, \emph{Theory of Computing} 12 (2016). \href{https://theoryofcomputing.org/articles/v012a007/}{Article}.
+\bibitem{adamson} D. Adamson, Ranking binary unlabelled necklaces in polynomial time, \href{https://arxiv.org/abs/2205.13916}{arXiv:2205.13916}.
+\bibitem{zk} J. Zhang, X. Kai and P. Li, Some results on the dimension and Bose distance of the antiprimitive BCH codes, \emph{Discrete Mathematics} 347 (2024), 114104. \href{https://www.sciencedirect.com/science/article/pii/S0012365X24002358}{Article}.
+\bibitem{leaders} J. Johnson, The largest antiprimitive coset leaders in even degree, \href{https://doi.org/10.5281/zenodo.24756868}{project preprint}, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,56 @@
+[
+  {
+    "base": 2,
+    "degree": 1,
+    "modulus": 3,
+    "all_forbidden_sets": 8
+  },
+  {
+    "base": 2,
+    "degree": 2,
+    "modulus": 5,
+    "all_forbidden_sets": 32
+  },
+  {
+    "base": 2,
+    "degree": 3,
+    "modulus": 9,
+    "all_forbidden_sets": 512
+  },
+  {
+    "base": 3,
+    "degree": 1,
+    "modulus": 4,
+    "all_forbidden_sets": 16
+  },
+  {
+    "base": 3,
+    "degree": 2,
+    "modulus": 10,
+    "all_forbidden_sets": 1024
+  },
+  {
+    "base": 4,
+    "degree": 1,
+    "modulus": 5,
+    "all_forbidden_sets": 32
+  },
+  {
+    "base": 5,
+    "degree": 1,
+    "modulus": 6,
+    "all_forbidden_sets": 64
+  },
+  {
+    "base": 7,
+    "degree": 1,
+    "modulus": 8,
+    "all_forbidden_sets": 256
+  },
+  {
+    "base": 11,
+    "degree": 1,
+    "modulus": 12,
+    "all_forbidden_sets": 4096
+  }
+]
