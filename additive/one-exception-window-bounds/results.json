@@ -1,0 +1,24 @@
+{
+  "distinct_widths": 491,
+  "maximum_denominator": 40,
+  "difference_evaluations": 6363,
+  "sum_evaluations": 5387,
+  "rational_example": {
+    "diff_values": [
+      "17/18",
+      "2/3",
+      "0"
+    ],
+    "sum_values": [
+      "0",
+      "8/9",
+      "4/3",
+      "1/2",
+      "0"
+    ],
+    "p": "2/3",
+    "u": "1/2",
+    "total": "7/6",
+    "scalar": "41/36"
+  }
+}
