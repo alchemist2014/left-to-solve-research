@@ -1,0 +1,48 @@
+\section{Odd bases and the corrected fourth leader}
+Put \(c=(q-1)/2\) for an odd integer \(q\ge3\), and retain \(N=q^m+1\).
+The constant digit \(c\) gives the largest leader \(N/2\).
+The following transfer describes the entire block of orbits immediately below it.
+\begin{theorem}\label{odd-transfer}
+For a binary antiperiodic orbit of rank \(m\), let \(w=e_1\cdots e_m\) be the first \(m\) letters of its least rotation. Its corresponding odd-base leader is
+\[
+             \frac{N}{2}-q^{m-1}+\frac{q-1}{q}\val_q(w).
+\]
+These leaders form an initial segment after the constant orbit. Their order and their individual orbit sizes agree with those of the binary orbits.
+\end{theorem}
+\begin{proof}
+Write the odd-base digits as \(c+z_i\), so that \(z_{i+m}=-z_i\).
+An orbit with any \(|z_i|>1\) has a rotation beginning at most at \(-2\).
+Among the remaining nonconstant orbits, first come all those in which the nonzero signs alternate. Indeed every rotation of such an orbit beginning with \(-1\) exceeds the reference string \((-1,0,0,\ldots)\). In any orbit whose nonzeros fail to alternate, two successive nonzeros are both negative somewhere, using complementation when necessary. The rotation at the first of these falls below the reference string.
+
+The alternating orbits are precisely the discrete differences \(z_i=e_{i+1}-e_i\) of the binary antiperiodic orbits. Given the alternating signs, a positive step takes \(0\) to \(1\), a negative step takes \(1\) to \(0\), and intervening zeros leave the bit unchanged. This gives a unique bi-infinite sequence. Negating every step complements its binary sequence by uniqueness, proving antiperiodicity. Thus rotations commute with the bijection and preserve periods.
+A least binary rotation starts immediately after a \(1\), since starting later in the same run of zeros gives a larger rotation. Conversely, among the shifts at negative transitions \(1\to0\), the order of the difference strings is the order of the binary tails starting at the zero. Indeed the first unequal bits have a common preceding bit, giving their two differences the same comparison. With the minimizing indexing \(e_0=1,e_m=0\), the base-\(q\) value of the first \(m\) differences is \(\val_q(w)-q^{m-1}-\val_q(w)/q\). Adding the constant digit contribution and the unit offset proves the formula.
+\end{proof}
+\begin{theorem}\label{odd-main}
+Suppose \(m=hd\) is even, \(h=2^k,\ d\) odd. Then
+\[
+     \D_1=N/2,\qquad
+     \D_2=\frac{q-1}{2}P_k(q)\frac{q^m+1}{q^h+1}.
+\]
+For \(d\ge3\),
+\[
+ G_{23}=(q-1)q^{-h}P_k(q)\frac{q^{m-h}+q^h}{q^h+1},\qquad
+ G_{34}=\begin{cases}(q-1)P_{k+1}(q)&d\ge5,\\
+                   (q-1)q^{h/2}P_k(q)&d=3.
+       \end{cases}
+\]
+At \(m=h\ge8\),
+\[
+       G_{23}=(q-1)P_{k-2}(q),\qquad
+       G_{24}=(q-1)q^{h/4}P_{k-3}(q).
+\]
+At \(m=4\), \(G_{23}=q-1,\ G_{34}=1\). At \(m=2\), \(G_{23}=1\) and \(G_{24}=q-1\) for \(q\ge5\). At \((q,m)=(3,2)\) the positive leaders are \(5,2,1\).
+\end{theorem}
+\begin{proof}
+For ranks \(m\ge6\), the three leading binary orbits exist. Each gap between their word values, evaluated at \(q\), is a polynomial identity from the proof of Theorem~\ref{main}. Theorem~\ref{odd-transfer} multiplies each gap by \((q-1)/q\), giving the displayed expressions. For the leading nonconstant orbit at rank \(h\), use the value \(q(S-T)-q^h\) obtained in the preceding section. The transfer gives \((q-1)P_k(q)/2\), which scales by \(N/(q^h+1)\) because \(d\) is odd.
+At rank four the four greatest ternary orbit minima, shown after subtracting the middle digit, are \(0000,\ {-}0{+}{-},\ {-}000,\ {-}00{-}\).
+At rank two the three ternary minima are \(00,\ {-}0,\ {-}{-}\); the fourth in base five is \((-2,+1)\). These short lists follow by the finite rotation test given above, over respectively \(3^4,3^2,5^2\) words. Theorem~\ref{alphabet} preserves them under central digit embedding. Evaluation gives the two small-rank cases.
+\end{proof}
+
+In odd prime-power bases this proves the corrected Conjecture~1 of
+\href{https://arxiv.org/abs/2305.06508}{H.~Zhang and X.~Cao},
+who explicitly identified the correction at \(m=3\cdot2^k\) in their Remark~1. They proved the ranks \(4,8\) and all \(m\equiv4\pmod8,\ m\ge12\), and also described a fixed-valuation approach in their conclusion. Y.~Zhang proved the \(m\equiv2\pmod4,\ m\ge6\) cases \cite[Lemma~10]{zhang}. In the notation of Conjecture~20 of the 2018 preprint \cite{nonbinary}, the proposed gap \(q(q-1)^2\) at \(m=3\cdot2^k\) agrees with the corrected \(G_{34}\) exactly when \(k=1\). For example, the four leaders at \(q=3,m=12\), a previously proved rank, are \(265721,103696,103664,103376\).

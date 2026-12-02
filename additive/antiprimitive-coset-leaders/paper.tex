@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\D}{\Delta}
+\newcommand{\val}{\operatorname{val}}
+\title{The largest antiprimitive coset leaders in even degree}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the leading cyclotomic coset representatives at every even degree, treating both characteristics. In even characteristic we determine the second and third largest nonzero \(q\)-cyclotomic coset leaders modulo \(q^m+1\) for every even prime power \(q\ge4\) and every even \(m\ge2\). The second-leader formula in Conjecture~25 of the 2018 author preprint of Liu, Li, Guo and Song holds throughout. Its third-leader formula requires a correction precisely when \(m=3\cdot2^k,\ k\ge2\). In that family the gap between the second and third leaders is \(q^{2^{k-1}+1}\prod_{j=0}^{k-1}(q^{2^j}-1)\). In odd characteristic an order-preserving encoding gives the third and fourth leaders and proves the correction to Conjecture~20 previously proposed by H.~Zhang and X.~Cao on the same infinite family. The proof transports the ordered list of orbits from a smaller alphabet and uses binary symbolic renormalization and known odd-rank binary leaders. The transport preserves orbit sizes and applies to every pair of integer bases of the same parity.
+\end{abstract}
+
+\section{Formulas and the conjecture}
+For \(q\ge2\) and \(m\ge1\), put \(N=q^m+1\). Multiplication by \(q\) permutes the nonzero residues modulo \(N\). The \emph{leader} of an orbit is its least positive representative. Write \(\D_1>\D_2>\D_3>\cdots\) for the leaders in decreasing order. Our comparisons refer specifically to Conjectures~20 and 25 and the displays immediately preceding them in Sections~5.1 and 5.2 of arXiv:1712.06842v2 \cite{nonbinary}. Liu, Li, Guo and Song prove the first-leader formula there. Their paper subsequently appeared in \emph{Discrete Mathematics} \cite{journal}.
+
+Write \(m=hd,\ h=2^k,\ d\) odd, and introduce the polynomials
+\[
+ P_0(X)=1,\qquad P_k(X)=\prod_{j=0}^{k-1}(X^{2^j}-1).
+\]
+Set \(G_{ij}=\D_i-\D_j\). We start with even characteristic and give the odd-characteristic result in the final section. The statements below for \(q\ge4\) apply also to even integer bases which are not prime powers.
+
+\begin{theorem}\label{main}
+For every even \(q\ge4\) and \(m\ge2\), the first leader equals
+\[
+                \D_1=\frac{q}{2}\frac{q^m+1}{q^h+1}P_k(q).
+\]
+The following cases give both subsequent leaders.
+\begin{enumerate}
+\item If \(d\ge3\), then
+\[
+ G_{12}=q^{1-h}P_k(q)\frac{q^{m-h}+q^h}{q^h+1}.
+\]
+For \(d\ge5\), one has \(G_{23}=qP_{k+1}(q)\). For \(d=3,\ k\ge1\), one has \(G_{23}=q^{h/2+1}P_k(q)\). At \(m=3\) one has \(G_{23}=(q-1)^2\).
+\item If \(m=2^k\ge8\), then
+\[
+ G_{12}=qP_{k-2}(q),\qquad G_{13}=q^{h/4+1}P_{k-3}(q).
+\]
+\item At \(m=4\), \(G_{12}=q\) and \(G_{13}=(q-1)(q^2-1)\). At \(m=2\), \(G_{12}=q-1\) and \(G_{23}=1\).
+\end{enumerate}
+\end{theorem}
+At rank one the nonzero leaders are simply \(q/2,q/2-1,\ldots,1\). For \(q=2\) the same formulas apply for \(m\ge5\). At \(m=2,3,4\) there are respectively one, two, and two positive binary leaders. The proof below gives the small lists explicitly. For odd \(m\ge5\) the leading binary values come from Liu and coauthors \cite{binary}. Their paper also gives the first five binary leaders in substantial even-rank families, in particular \(m=12\). Y. Zhang \cite[Lemmas 7 and 10]{zhang} determined the corresponding leading cosets in both characteristics for every \(m\equiv2\pmod4,\ m\ge6\). H. Zhang and X. Cao \cite{zhcao} determined the odd-characteristic leaders at \(m=4,8\) and \(m\equiv4\pmod8,\ m\ge12\). They also stated the corrected odd-characteristic formula in general. The results here give one argument across all even degrees.
+
+In the notation of the preprint at an even non-power-of-two rank, \(r=k+1\), \(t=(d-1)/2\), and \(\Phi'(r-1,q)=qP_{k+1}(q)/2\). The preprint's proposed second gap is \(2(\D_1+\Phi'(r-1,q))/q^{2h}\). Substitution of \(\D_1\) gives exactly \(G_{12}\) above. The proposed third gap is \(qP_{k+1}(q)\) for \(t>1\) and \(q^2(q-1)\) for \(t=1\). The latter agrees only when \(k=1\). At pure powers the preprint's formulas coincide with parts 2 and 3. Thus the correction comprises exactly the ranks \(3\cdot2^k,\ k\ge2\) in the stated even-rank conjecture.
+
+For example, the proposed third leader at \(q=4,m=12\) is \(5\,875\,062\). Direct multiplication by \(4^6\) reduces it to \(5\,724\,774\) modulo \(16\,777\,217\), a smaller member of the same orbit. The actual three leaders are \(5\,875\,290,\ 5\,875\,110,\ 5\,872\,230\). A supplied Lean proof checks this witness. The general classification has a written proof.
+
+\section{Changing the digit alphabet}
+The positive fraction \(a/(b^m+1)\), with \(1\le a\le b^m\), has purely periodic base-\(b\) expansion \(0.(w\bar w)^\infty\), where \(w\) is the length-\(m\) digit string of \(a-1\) (including leading zeros) and \(\bar w\) is its digitwise complement in base \(b\). Indeed the numerator of the repeating block is \((a-1)b^m+(b^m-a)=a(b^m-1)\). The expansions are unambiguous, and multiplication by \(b\) modulo one is left shift, denoted by \(\sigma\). The least rotation gives the leader, and the least period gives the size of the orbit.
+
+\begin{theorem}\label{alphabet}
+Let \(2\le b\le q\) be integers of the same parity. In each length-\(m\) base-\(b\) word for \(a-1\), increase every digit by \((q-b)/2\), evaluate in base \(q\), and add one. This sends the entire decreasing list of nonzero base-\(b\) leaders modulo \(b^m+1\) onto an initial segment of the base-\(q\) list modulo \(q^m+1\). Corresponding orbit sizes agree.
+\end{theorem}
+\begin{proof}
+The digit embedding commutes with rotation and complement, preserves lexicographic order, and reflects equality of any two shifted words. Conversely, in an orbit outside the image either a digit is below the central \(b\) letters or the complementary half supplies such a digit. A rotation starts with that low digit. Its leader is below every image leader.
+\end{proof}
+
+\section{Doubling the length of binary words}
+For a binary orbit \(C\) with antiperiod \(m\) (its shift by \(m\) is its complement), write \(Y(C)\) for its largest rotation starting with zero, viewed as a number in \((0,1/2)\). If \(\delta\) is its binary leader, then
+\[
+                        2Y(C)=1-\frac{\delta}{2^m+1}.
+\]
+In fact the least orbit value \(a=\delta/(2^m+1)\) is positive. Its predecessor cannot be \(a/2\). Thus \((1+a)/2\) is a predecessor and its complement \((1-a)/2\) lies in the orbit. Any larger value below \(1/2\) doubles to a point with complement less than \(a\). Consequently increasing order of \(Y\) is decreasing order of leaders.
+
+Let \(\mu(0)=01,\ \mu(1)=10\), acting by concatenation. The following renormalization is closely related to the order-preserving symbolic substitution of Allouche, Clarke and Sidorov \cite[Lemmas 2.12--2.13]{acs}. We spell out the centered version to track digits of the integer leaders.
+\begin{lemma}\label{renorm}
+At rank \(2m\), the binary orbits satisfying \(Y<5/12\) are exactly the images under \(\mu\) of rank-\(m\) orbits, up to rotation. They retain their order, and their values satisfy \(Y(\mu(C))=\mu(Y(C))\) in binary expansions.
+\end{lemma}
+\begin{proof}
+Compare the largest shift starting with zero to \(0.011010101\ldots=5/12\). Three consecutive ones would exceed it at the preceding zero of their run. Three zeros are excluded by complement. After an equal pair \(11\), the next equal pair must be \(00\). A second pair of ones would produce, starting at the preceding zero, the same prefix as \(0110101\ldots\) and then an extra one in place of a zero. Likewise \(00\) is followed by \(11\). Consecutive equal pairs therefore start at positions of the same parity. A word with no equal pair alternates and cannot have even antiperiod. There is consequently a unique alignment in which every block of length two is either \(01\) or \(10\). Since the shift by \(2m\) complements this word, decoding gives antiperiod \(m\), and the uniqueness of alignment identifies different images only when their parents are rotations.
+
+Conversely, in an image word the unaligned rotations starting with zero start with \(00\) or \(010\). Among aligned rotations a prefix \(011\) occurs because the parent contains \(01\). The largest aligned rotation is \(\mu(Y(C))\) by order preservation. It lies strictly below \(\mu(0111\ldots)=0110101\ldots\), since the parent is purely periodic. This proves both assertions.
+\end{proof}
+
+For the binary leader \(\delta\) of \(C\), write \(w\) for the \(m\) digits of \(\delta-1\), and put \(V_m(X)=\val_X(w)\), giving the leftmost digit degree \(m-1\). The leader is odd, since an even leader has a smaller predecessor. Thus the last digit of \(w\) is zero. If \(C'\) is the doubled orbit from Lemma~\ref{renorm}, the word for its leader minus one consists of a zero followed by the first \(2m-1\) digits of \(\mu(w)\). To see this, let \(z\) be the infinite expansion of \(Y(C)\). The least rotation of \(C\) is \(\overline{\sigma z}\), and that of \(C'\) is \(\overline{\sigma\mu(z)}\). Shifting the latter word once gives \(\mu(\overline{\sigma z})\). Its removed first digit is zero, as the least rotation starts with zero. The final discarded digit of \(\mu(w)\) is one.
+
+It follows that a difference \(G(X)=V_i(X)-V_j(X)\) between two such leader words evolves under rank doubling by
+\[
+             G(X)\longmapsto \frac{X-1}{X}\,G(X^2).
+\]
+Indeed occurrence of \(0,1\) contributes the common offset digit evaluating to one in each pair, with an additional \(X-1\) for digit one. Dropping the last digit divides differences by \(X\). After \(s\) steps the difference is
+\begin{equation}\label{gap}
+                X^{1-2^s}P_s(X)\,G(X^{2^s}).
+\end{equation}
+The alphabets in Theorem~\ref{alphabet} add the same positional offset to every word, so their difference is precisely \(G(q)\).
+
+\section{Initial words and evaluation}
+For odd \(d\ge5\), the three largest binary leaders at rank \(d\) are
+\[
+        (2^d+1)/3,\qquad (2^{d-1}-1)/3,\qquad (2^{d-1}-1)/3-2.
+\]
+This is Lemma~3.2 and Theorem~3.5 of \cite{binary} for odd \(d\ge11\). For \(d=5,7,9\) direct cyclic enumeration gives respectively \((11,5,3),(43,21,19),(171,85,83)\). At \(d=3\) the first two leaders are \((3,1)\). For all odd \(d\ge3\) the word for the first leader minus one has ones at positions \(1,3,\ldots,d-2\) counted from the right. The second has ones at positions \(2,4,\ldots,d-3\). Summing gives
+\[
+ G_{12}^{(d)}(X)=\frac{X^{d-1}+X}{X+1}.
+\]
+For \(d\ge5\), the third changes the final \(100\) of the second to \(010\), so \(G_{23}^{(d)}=X(X-1)\). Lemma~\ref{renorm} preserves this entire initial ranking and \eqref{gap} at \(s=k\) gives the stated two gaps for \(d\ge5\), and the first gap at \(d=3\).
+
+For \(d=3,\ k\ge1\), start the third-leader comparison at rank six, where the three binary words are \(001100,001010,000110\). Here \(G_{23}^{(6)}=X^2(X-1)\). Taking \(s=k-1\) in \eqref{gap} gives \(q^{h/2+1}P_k(q)\). This explains why the gap at \(m=6\) does not remain constant when the rank doubles.
+
+For a power-of-two rank, start at \(m=8\). The first three binary words are \(00101100\), \(00101010\), and \(00100100\). Their differences are \(G_{12}^{(8)}=X(X-1)\) and \(G_{13}^{(8)}=X^3\). Formula~\eqref{gap} at \(s=k-3\) gives part~2. The remaining small ranks use the following base-four words, followed by Theorem~\ref{alphabet}. Each is the base-four expansion of the corresponding leader minus one.
+\[
+\begin{array}{c|ccc}
+m&1\text{st}&2\text{nd}&3\text{rd}\\\hline
+2&11&02&01\\
+3&121&111&030\\
+4&1121&1111&0230
+\end{array}
+\]
+The small seed lists can be checked by looping over \(1\le a\le b^m\), retaining \(a\) when \(a\le b^ja\bmod (b^m+1)\) for \(0\le j<2m\), and sorting. The largest modulus used in any required finite seed computation is \(513\). The binary lists at ranks \(2,3,4\) are respectively \((1),(3,1),(3,1)\). Theorem~\ref{alphabet} also lets the stated top-three formulas at ranks \(m\ge5\) include \(q=2\).
+
+For completeness, the first-leader formula follows from the same words. At rank \(h=2^k\), the largest centered rotation of the first orbit is obtained from \(0.(01)^\infty\) by \(k\) substitutions. Write \(T\) for the integer with \(h\) digits \(\mu^k(0)\) in base \(q\), and \(S=(q^h-1)/(q-1)\). The \(h\)-digit complement within the binary letters evaluates to \(S-T\), and \(S-2T=P_k(q)\) by the substitution recursion. The least infinite binary rotation is the complemented left shift of the centered rotation. Its first \(h\) digits therefore consist of the last \(h-1\) digits of the complement of \(\mu^k(0)\), followed by zero. Their base-\(q\) value is \(q(S-T)-q^h\). Increasing each digit by \(q/2-1\) and adding one gives \(qP_k(q)/2\). For general \(m=hd\) the first orbit is the same periodic sequence on the finer grid, since the odd-degree first orbit is alternating and \(d\) is odd. Scaling the numerator by \((q^m+1)/(q^h+1)\) gives \(\D_1\), as claimed.
+
+\input{odd-section}
+
+\section*{Verification and AI use}
+The accompanying code checks the seed lists, the word and polynomial identities, and finite orbits. The Lean file certifies the nonleader at \((q,m)=(4,12)\) and two further nonleaders at \((3,24)\) and \((4,24)\), using the rotation by twenty digits at degree twenty-four. An independent finite-automaton count using Burnside's lemma checks 336 exact leader thresholds in 48 base and degree pairs, reaching degree 96. The author directed the research. OpenAI Codex (GPT-6 family) developed the arguments, wrote the programs and manuscript, and carried out separate AI-assisted mathematical reviews.
+\begin{thebibliography}{9}
+\bibitem{nonbinary} Y. Liu, R. Li, L. Guo and H. Song, \emph{Dimensions of nonbinary antiprimitive BCH codes and some conjectures}, author preprint, version 2, 2018, Sections 5.1 and 5.2, Conjectures 20 and 25. \href{https://arxiv.org/abs/1712.06842v2}{arXiv:1712.06842v2}.
+\bibitem{journal} Y. Liu, R. Li, L. Guo and H. Song, \emph{Dimensions of nonbinary antiprimitive BCH codes and some conjectures}, Discrete Mathematics \textbf{346} (2023), 113496. \href{https://doi.org/10.1016/j.disc.2023.113496}{doi:10.1016/j.disc.2023.113496}.
+\bibitem{binary} Y. Liu, R. Li, Q. Fu, L. Lu and Y. Rao, \emph{Some binary BCH codes with length \(n=2^m+1\)}, \href{https://arxiv.org/abs/1803.02731}{arXiv:1803.02731}.
+\bibitem{zhang} Y. Zhang, \emph{A class of LCD BCH codes of length \(n=(q^m+1)/\lambda\)}, \href{https://arxiv.org/abs/2305.11677}{arXiv:2305.11677}.
+\bibitem{zhcao} H. Zhang and X. Cao, \emph{Dimensions of some LCD BCH codes}, \href{https://doi.org/10.1007/s12095-024-00697-z}{doi:10.1007/s12095-024-00697-z}, \href{https://arxiv.org/abs/2305.06508}{arXiv:2305.06508}.
+\bibitem{acs} J.-P. Allouche, M. Clarke and N. Sidorov, \emph{Periodic unique beta-expansions: the Sharkovski\u{\i} ordering}, Ergodic Theory Dynam. Systems \textbf{29} (2009), 1055--1074. \href{https://arxiv.org/abs/0803.4439}{arXiv:0803.4439}.
+\end{thebibliography}
+\end{document}

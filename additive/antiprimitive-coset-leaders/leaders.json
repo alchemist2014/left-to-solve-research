@@ -1,0 +1,595 @@
+{
+  "word_formula_trials": 2802,
+  "largest_rank": 256,
+  "exhaustive": [
+    {
+      "q": 2,
+      "m": 5,
+      "nonzero_orbits": 4,
+      "leaders": [
+        11,
+        5,
+        3
+      ]
+    },
+    {
+      "q": 2,
+      "m": 6,
+      "nonzero_orbits": 6,
+      "leaders": [
+        13,
+        11,
+        7
+      ]
+    },
+    {
+      "q": 2,
+      "m": 7,
+      "nonzero_orbits": 10,
+      "leaders": [
+        43,
+        21,
+        19
+      ]
+    },
+    {
+      "q": 2,
+      "m": 8,
+      "nonzero_orbits": 16,
+      "leaders": [
+        45,
+        43,
+        37
+      ]
+    },
+    {
+      "q": 2,
+      "m": 9,
+      "nonzero_orbits": 30,
+      "leaders": [
+        171,
+        85,
+        83
+      ]
+    },
+    {
+      "q": 2,
+      "m": 10,
+      "nonzero_orbits": 52,
+      "leaders": [
+        205,
+        179,
+        173
+      ]
+    },
+    {
+      "q": 2,
+      "m": 11,
+      "nonzero_orbits": 94,
+      "leaders": [
+        683,
+        341,
+        339
+      ]
+    },
+    {
+      "q": 2,
+      "m": 12,
+      "nonzero_orbits": 172,
+      "leaders": [
+        723,
+        717,
+        693
+      ]
+    },
+    {
+      "q": 2,
+      "m": 13,
+      "nonzero_orbits": 316,
+      "leaders": [
+        2731,
+        1365,
+        1363
+      ]
+    },
+    {
+      "q": 2,
+      "m": 14,
+      "nonzero_orbits": 586,
+      "leaders": [
+        3277,
+        2867,
+        2861
+      ]
+    },
+    {
+      "q": 2,
+      "m": 15,
+      "nonzero_orbits": 1096,
+      "leaders": [
+        10923,
+        5461,
+        5459
+      ]
+    },
+    {
+      "q": 2,
+      "m": 16,
+      "nonzero_orbits": 2048,
+      "leaders": [
+        11475,
+        11469,
+        11443
+      ]
+    },
+    {
+      "q": 2,
+      "m": 17,
+      "nonzero_orbits": 3856,
+      "leaders": [
+        43691,
+        21845,
+        21843
+      ]
+    },
+    {
+      "q": 2,
+      "m": 18,
+      "nonzero_orbits": 7286,
+      "leaders": [
+        52429,
+        45875,
+        45869
+      ]
+    },
+    {
+      "q": 2,
+      "m": 19,
+      "nonzero_orbits": 13798,
+      "leaders": [
+        174763,
+        87381,
+        87379
+      ]
+    },
+    {
+      "q": 2,
+      "m": 20,
+      "nonzero_orbits": 26216,
+      "leaders": [
+        185043,
+        183597,
+        183507
+      ]
+    },
+    {
+      "q": 4,
+      "m": 2,
+      "nonzero_orbits": 4,
+      "leaders": [
+        6,
+        3,
+        2
+      ]
+    },
+    {
+      "q": 4,
+      "m": 3,
+      "nonzero_orbits": 12,
+      "leaders": [
+        26,
+        22,
+        13
+      ]
+    },
+    {
+      "q": 4,
+      "m": 4,
+      "nonzero_orbits": 32,
+      "leaders": [
+        90,
+        86,
+        45
+      ]
+    },
+    {
+      "q": 4,
+      "m": 5,
+      "nonzero_orbits": 104,
+      "leaders": [
+        410,
+        358,
+        346
+      ]
+    },
+    {
+      "q": 4,
+      "m": 6,
+      "nonzero_orbits": 344,
+      "leaders": [
+        1446,
+        1434,
+        1386
+      ]
+    },
+    {
+      "q": 4,
+      "m": 7,
+      "nonzero_orbits": 1172,
+      "leaders": [
+        6554,
+        5734,
+        5722
+      ]
+    },
+    {
+      "q": 4,
+      "m": 8,
+      "nonzero_orbits": 4096,
+      "leaders": [
+        22950,
+        22938,
+        22886
+      ]
+    },
+    {
+      "q": 4,
+      "m": 9,
+      "nonzero_orbits": 14572,
+      "leaders": [
+        104858,
+        91750,
+        91738
+      ]
+    },
+    {
+      "q": 4,
+      "m": 10,
+      "nonzero_orbits": 52432,
+      "leaders": [
+        370086,
+        367194,
+        367014
+      ]
+    },
+    {
+      "q": 6,
+      "m": 2,
+      "nonzero_orbits": 9,
+      "leaders": [
+        15,
+        10,
+        9
+      ]
+    },
+    {
+      "q": 6,
+      "m": 3,
+      "nonzero_orbits": 38,
+      "leaders": [
+        93,
+        87,
+        62
+      ]
+    },
+    {
+      "q": 6,
+      "m": 4,
+      "nonzero_orbits": 162,
+      "leaders": [
+        525,
+        519,
+        350
+      ]
+    },
+    {
+      "q": 6,
+      "m": 5,
+      "nonzero_orbits": 780,
+      "leaders": [
+        3333,
+        3147,
+        3117
+      ]
+    },
+    {
+      "q": 6,
+      "m": 6,
+      "nonzero_orbits": 3894,
+      "leaders": [
+        18915,
+        18885,
+        18705
+      ]
+    },
+    {
+      "q": 6,
+      "m": 7,
+      "nonzero_orbits": 19998,
+      "leaders": [
+        119973,
+        113307,
+        113277
+      ]
+    },
+    {
+      "q": 8,
+      "m": 2,
+      "nonzero_orbits": 16,
+      "leaders": [
+        28,
+        21,
+        20
+      ]
+    },
+    {
+      "q": 8,
+      "m": 3,
+      "nonzero_orbits": 88,
+      "leaders": [
+        228,
+        220,
+        171
+      ]
+    },
+    {
+      "q": 8,
+      "m": 4,
+      "nonzero_orbits": 512,
+      "leaders": [
+        1764,
+        1756,
+        1323
+      ]
+    },
+    {
+      "q": 8,
+      "m": 5,
+      "nonzero_orbits": 3280,
+      "leaders": [
+        14564,
+        14108,
+        14052
+      ]
+    },
+    {
+      "q": 8,
+      "m": 6,
+      "nonzero_orbits": 21856,
+      "leaders": [
+        112924,
+        112868,
+        112420
+      ]
+    },
+    {
+      "q": 10,
+      "m": 2,
+      "nonzero_orbits": 25,
+      "leaders": [
+        45,
+        36,
+        35
+      ]
+    },
+    {
+      "q": 10,
+      "m": 3,
+      "nonzero_orbits": 170,
+      "leaders": [
+        455,
+        445,
+        364
+      ]
+    },
+    {
+      "q": 10,
+      "m": 4,
+      "nonzero_orbits": 1250,
+      "leaders": [
+        4455,
+        4445,
+        3564
+      ]
+    },
+    {
+      "q": 10,
+      "m": 5,
+      "nonzero_orbits": 10004,
+      "leaders": [
+        45455,
+        44545,
+        44455
+      ]
+    },
+    {
+      "q": 10,
+      "m": 6,
+      "nonzero_orbits": 83350,
+      "leaders": [
+        445545,
+        445455,
+        444555
+      ]
+    },
+    {
+      "q": 12,
+      "m": 2,
+      "nonzero_orbits": 36,
+      "leaders": [
+        66,
+        55,
+        54
+      ]
+    },
+    {
+      "q": 12,
+      "m": 3,
+      "nonzero_orbits": 292,
+      "leaders": [
+        798,
+        786,
+        665
+      ]
+    },
+    {
+      "q": 12,
+      "m": 4,
+      "nonzero_orbits": 2592,
+      "leaders": [
+        9438,
+        9426,
+        7865
+      ]
+    },
+    {
+      "q": 12,
+      "m": 5,
+      "nonzero_orbits": 24888,
+      "leaders": [
+        114846,
+        113250,
+        113118
+      ]
+    },
+    {
+      "q": 16,
+      "m": 2,
+      "nonzero_orbits": 64,
+      "leaders": [
+        120,
+        105,
+        104
+      ]
+    },
+    {
+      "q": 16,
+      "m": 3,
+      "nonzero_orbits": 688,
+      "leaders": [
+        1928,
+        1912,
+        1687
+      ]
+    },
+    {
+      "q": 16,
+      "m": 4,
+      "nonzero_orbits": 8192,
+      "leaders": [
+        30600,
+        30584,
+        26775
+      ]
+    },
+    {
+      "q": 16,
+      "m": 5,
+      "nonzero_orbits": 104864,
+      "leaders": [
+        493448,
+        489592,
+        489352
+      ]
+    },
+    {
+      "q": 24,
+      "m": 2,
+      "nonzero_orbits": 144,
+      "leaders": [
+        276,
+        253,
+        252
+      ]
+    },
+    {
+      "q": 24,
+      "m": 3,
+      "nonzero_orbits": 2312,
+      "leaders": [
+        6636,
+        6612,
+        6083
+      ]
+    },
+    {
+      "q": 24,
+      "m": 4,
+      "nonzero_orbits": 41472,
+      "leaders": [
+        158700,
+        158676,
+        145475
+      ]
+    },
+    {
+      "q": 32,
+      "m": 2,
+      "nonzero_orbits": 256,
+      "leaders": [
+        496,
+        465,
+        464
+      ]
+    },
+    {
+      "q": 32,
+      "m": 3,
+      "nonzero_orbits": 5472,
+      "leaders": [
+        15888,
+        15856,
+        14895
+      ]
+    },
+    {
+      "q": 32,
+      "m": 4,
+      "nonzero_orbits": 131072,
+      "leaders": [
+        507408,
+        507376,
+        475695
+      ]
+    },
+    {
+      "q": 64,
+      "m": 2,
+      "nonzero_orbits": 1024,
+      "leaders": [
+        2016,
+        1953,
+        1952
+      ]
+    },
+    {
+      "q": 64,
+      "m": 3,
+      "nonzero_orbits": 43712,
+      "leaders": [
+        129056,
+        128992,
+        125023
+      ]
+    },
+    {
+      "q": 256,
+      "m": 2,
+      "nonzero_orbits": 16384,
+      "leaders": [
+        32640,
+        32385,
+        32384
+      ]
+    }
+  ],
+  "q4_m12": {
+    "actual": [
+      5875290,
+      5875110,
+      5872230
+    ],
+    "proposed": 5875062,
+    "smaller": 5724774
+  }
+}

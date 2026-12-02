@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-02T17:07:34.620803+00:00",
+  "source": "Counterexample.lean",
+  "sha256": "70ce7ef3796f0d8b138be890d6ef3e6e36745f8586c726737f1123173b0a0919",
+  "scope": "q=4,m=12, and q=3,4 at m=24, finite nonleader witnesses against the displays in Section 5 of arXiv:1712.06842v2",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "sandbox": "scripts/leanloop.py sanitize, lint, compile_lean in bubblewrap; the two #print axioms queries were appended by the verifier",
+  "axiom_output": [
+    "'BCHCosetWitness.proposedThirdIsNotLeader' depends on axioms: [propext]",
+    "'BCHCosetWitness.oddAndEvenDegree24' depends on axioms: [propext]"
+  ]
+}
