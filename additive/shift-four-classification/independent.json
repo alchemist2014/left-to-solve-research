@@ -1,0 +1,76 @@
+{
+  "exhaustive": [
+    {
+      "n": 4,
+      "counts": {
+        "intersection": 160,
+        "kernel only": 96,
+        "one increment": 32,
+        "one odd only": 160,
+        "two increments": 32
+      },
+      "total": 480,
+      "exceptions": []
+    },
+    {
+      "n": 5,
+      "counts": {
+        "exception": 64,
+        "intersection": 1152,
+        "kernel only": 896,
+        "one increment": 96,
+        "one odd only": 1152,
+        "two increments": 96
+      },
+      "total": 3456,
+      "exceptions": [
+        [
+          1,
+          6,
+          11,
+          13,
+          15
+        ],
+        [
+          3,
+          5,
+          6,
+          7,
+          17
+        ]
+      ]
+    },
+    {
+      "n": 6,
+      "counts": {
+        "intersection": 17408,
+        "kernel only": 15360,
+        "one increment": 512,
+        "one odd only": 17408,
+        "two increments": 512
+      },
+      "total": 51200,
+      "exceptions": []
+    },
+    {
+      "n": 7,
+      "counts": {
+        "intersection": 135168,
+        "kernel only": 126976,
+        "one increment": 1280,
+        "one odd only": 135168,
+        "two increments": 1280
+      },
+      "total": 399872,
+      "exceptions": []
+    }
+  ],
+  "carry_indices": {
+    "degrees": [
+      4,
+      36
+    ],
+    "divisors": 250,
+    "witnesses": 6454
+  }
+}

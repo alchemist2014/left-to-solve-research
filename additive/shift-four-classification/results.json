@@ -1,0 +1,91 @@
+[
+  {
+    "n": 1,
+    "modulus": 6,
+    "unrestricted": 5,
+    "least_radius": 1
+  },
+  {
+    "n": 2,
+    "modulus": 8,
+    "unrestricted": 18,
+    "least_radius": 2
+  },
+  {
+    "n": 3,
+    "modulus": 12,
+    "unrestricted": 72,
+    "least_radius": 4
+  },
+  {
+    "n": 4,
+    "modulus": 20,
+    "families": {
+      "kernel_or_one_odd": 416,
+      "two_odd_model": 32,
+      "three_odd_model": 32,
+      "other": 0
+    },
+    "unrestricted": 480,
+    "ordinary_formula": 480,
+    "other_examples": [],
+    "least_radius": 7
+  },
+  {
+    "n": 5,
+    "modulus": 36,
+    "families": {
+      "kernel_or_one_odd": 3200,
+      "two_odd_model": 96,
+      "three_odd_model": 96,
+      "other": 64
+    },
+    "unrestricted": 3456,
+    "ordinary_formula": 3392,
+    "other_examples": [
+      [
+        1,
+        6,
+        11,
+        13,
+        15
+      ],
+      [
+        3,
+        5,
+        6,
+        7,
+        17
+      ]
+    ],
+    "least_radius": 14
+  },
+  {
+    "n": 6,
+    "modulus": 68,
+    "families": {
+      "kernel_or_one_odd": 50176,
+      "two_odd_model": 512,
+      "three_odd_model": 512,
+      "other": 0
+    },
+    "unrestricted": 51200,
+    "ordinary_formula": 51200,
+    "other_examples": [],
+    "least_radius": 24
+  },
+  {
+    "n": 7,
+    "modulus": 132,
+    "families": {
+      "kernel_or_one_odd": 397312,
+      "two_odd_model": 1280,
+      "three_odd_model": 1280,
+      "other": 0
+    },
+    "unrestricted": 399872,
+    "ordinary_formula": 399872,
+    "other_examples": [],
+    "least_radius": 52
+  }
+]

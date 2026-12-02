@@ -1,0 +1,43 @@
+{
+  "checked_utc": "2026-12-02T16:51:55.772546+00:00",
+  "sandbox": "bubblewrap with read-only source, isolated network and empty environment",
+  "checks": [
+    {
+      "script": "check.py",
+      "source_sha256": "edff5ffe4311696a38dad6353d1b6256bf295770c6da1d01991841ec55db11af",
+      "output_sha256": "49dbb8f107c7755c2d311dafb51fe405cd607d989c6733e4a68e0928dde758ff",
+      "checked_against": "results.json"
+    },
+    {
+      "script": "independent.py",
+      "source_sha256": "c3d73c3542c44146a5a52dbc7b55d8b8e67c4d96f2c23e19546f4727ed482423",
+      "output_sha256": "614b95ba289d50574432532aa9b958c4dd8ba1668673f1d160c107a06108ecb4",
+      "checked_against": "independent.json"
+    },
+    {
+      "script": "project_four.py",
+      "source_sha256": "e77637bbea2bdaae197fb23129fc467f482a9e965f2237e469d25cce8b2e344c",
+      "output_sha256": "861534d9479408f048cb04172f37f8f1125d0a9d2cabccd48042fab95387f372",
+      "checked_against": "project_four.json"
+    },
+    {
+      "script": "radius.py",
+      "source_sha256": "ccc4d3e1f50019ff6c1c4f847f89dc00cf32a1bffee6203fa7385554416f1d5f",
+      "output_sha256": "aad85a35eebfc39ee5a46fba2813454cf292adfeb0629abf5239a2f6b20cdade",
+      "checked_against": "radius.json"
+    },
+    {
+      "script": "trial17.py",
+      "source_sha256": "d6880d240ee2b8131eba2e3450eccc8804e9685d909b5617a12f96195ed51f13",
+      "output_sha256": "140f1709712be6b8a467b5742e16e5f7679af81d13a41f5849a8e54ec1d84643",
+      "checked_against": "trial17.json"
+    },
+    {
+      "script": "radius_independent.cpp",
+      "compiler": "g++ -O2 -std=c++17",
+      "source_sha256": "e200181c17b7ce278b0c85ddbdcc5eb573927a43cf647720b87a8a97ae522a8f",
+      "checked_against": "radius_independent.tsv",
+      "output_sha256": "52c43b046a3d12b1f507016b4a4e1d5c062f68d4060cad369be9ca67b75fe4a7"
+    }
+  ]
+}

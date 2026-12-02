@@ -1,0 +1,30 @@
+[
+  {
+    "n": 3,
+    "modulus": 12,
+    "odd_quotient": 3,
+    "exact": 13,
+    "with_full_projected_orbit": 13
+  },
+  {
+    "n": 4,
+    "modulus": 20,
+    "odd_quotient": 5,
+    "exact": 46,
+    "with_full_projected_orbit": 46
+  },
+  {
+    "n": 5,
+    "modulus": 36,
+    "odd_quotient": 9,
+    "exact": 172,
+    "with_full_projected_orbit": 172
+  },
+  {
+    "n": 6,
+    "modulus": 68,
+    "odd_quotient": 17,
+    "exact": 1312,
+    "with_full_projected_orbit": 1312
+  }
+]

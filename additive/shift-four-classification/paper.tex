@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\FS}{\operatorname{FS}}
+\title{Classification, count and optimal radius for distinct subset sums modulo a power of two plus four}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\hypersetup{pdftitle={Classification, count and optimal radius for distinct subset sums modulo a power of two plus four},pdfauthor={Jamar Johnson}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the \(n\)-element subsets of the cyclic group of order \(2^n+4\) whose subset sums are all distinct. At every \(n\ge6\), the systems omitting the element of order two and containing several odd elements form just two signed-unit equivalence classes. Both are explicit perturbations of the powers of two constructed by Cambie, Gao, Kim and Liu. The same statement holds at rank four. At rank five their published exceptional example contributes one further class. We give an exact ordinary count, determine the minimum possible largest centered coin on every rank progression.
+\end{abstract}
+
+\section{Statement}
+Write \(m=n-2,\ H=2^m,\ Q=H+1,\ N=4Q\) when \(n\ge4\). A set of \(n\) residues is \emph{exact} if all \(2^n\) subset sums are distinct modulo \(N\). Two sets are equivalent under independent signs and a common unit dilation. Both operations preserve exactness. Write \([a]=\{a,-a\}\) at the modulus under discussion.
+
+\begin{theorem}\label{main}
+If \(n=4\) or \(n\ge6\), every exact set either contains \(2Q\), has exactly one odd coin, or is equivalent to one of the two lists obtained from \(1,2,\ldots,2^{n-1}\) by adding one to the last coin or by adding one to each of the last two coins. The latter two classes contain respectively two and three odd coins and omit \(2Q\). Put \(D_0=H\varphi(Q)/(2m)\). The number of ordinary exact sets is
+\[
+                     (6H^2+2H)D_0+2^n\varphi(Q).
+\]
+At \(n=5\) the additional signed-unit class of \(\{1,6,11,13,15\}\) increases this count by 64. At ranks one, two and three the counts are \(5,18,72\).
+\end{theorem}
+
+Cambie, Gao, Kim and Liu \cite{cgkl} classify shifts zero through three. In Section~7 of their author preprint they ask for the structure at larger fixed even shifts. They give both terminal models and the five-coin exception. The assertion here is that these examples exhaust the two remaining branches at shift four, with the stated rank cutoff and counts. We use their shift-one theorem that every exact \(m\)-set modulo \(Q\) consists up to signs of a dilate of \(D=(1,2,\ldots,2^{m-1})\), and their shift-two theorem that an exact \((m+1)\)-set modulo \(2Q\) contains \(Q\) or has exactly one odd coin. The signed unit orbit \([D]\) has length \(m\), since \(2^m\equiv-1\pmod Q\) and \(2^j+1<Q\) for \(0<j<m\).
+
+\section{The four-hole projection}
+Count multiplicities when projecting to \(\Z/Q\). Write \(G_B(z)=\prod_{a\in B}(1+z^a)\) for a coin multiset \(B\).
+\begin{lemma}\label{projection}
+The projected holes form a multiset \(s\pm u,s\pm v\). The signed projected coins comprise a full unit-dilated orbit \([D]\) and the two additional classes \([u-v],[u+v]\).
+\end{lemma}
+\begin{proof}
+If \(S\) is the sum of all coins, reflection \(x\mapsto S-x\) permutes the holes. If it has fixed points in the full group, there are two, both holes since a subset and its complement cannot have equal sums. They differ by \(2Q\), hence project to the same point. This proves the first assertion with \(s=S/2\bmod Q\). Put \(B=(u-v,u+v)\); its subset sums translate to the projected holes. Projection of the full group has multiplicity four everywhere. Thus \(G_A(\zeta)=-\zeta^{s-u}G_B(\zeta)\) for every nontrivial \(Q\)th root. For the binary set \(G_D(\zeta)=-\zeta^{-1}\), because its sums omit exactly \(-1\). Fourier inversion, using the equal total sizes at identity, gives equality up to translation of the projected subset-sum multisets of \(A\) and \(D\uplus B\).
+
+The necessary condition in Glaudo and Kravitz \cite[Theorem 1.5]{gk} says that their signed multiplicity difference is constant on each signed doubling orbit. Since \(D\) is a full orbit, the same holds for \(\Delta=m_A-m_B\), where \(m\) here denotes signed multiplicity. On each divisor \(g\mid Q\), the product of the magnitudes of \(1+\zeta^a\) over all nonidentity \(g\)th roots equals \(2^{\gcd(a,g)-1}\). This follows by grouping equal powers and using \(\prod_{\xi^k=1}(1+\xi)=2\) for odd \(k\). The displayed identity for \(G_A,G_B\) and \(\gcd(a,g)=\sum_{d\mid(a,g)}\varphi(d)\) now give, by divisor inversion, equal numbers of coins divisible by \(d\) for every \(d\mid Q,\ d>1\). Thus \(\Delta\) has total zero on each nonunit gcd stratum, including zero, and total \(m\) on units. A negative orbit would be covered by the two coins of \(B\), so has length at most two. Its additive order, unless one, must be three or five since it divides \(2^j\pm1\), \(j=1,2\). Each such order has a single signed doubling orbit, so the stratum totals preclude negativity. The difference therefore vanishes on nonunits, and on units its positive mass \(m\) is exactly one full orbit.
+\end{proof}
+
+In what follows assume the order-two coin \(2Q\) is absent. There is at least one odd coin, since the even subgroup has fewer than \(2^n\) elements. Both terminal models are exact: each coin exceeds the sum of its predecessors and the total is less than \(N\).
+
+\section{Two odd coins}
+Let \(a,b\) be the odd coins and \(B\) the \(m\) halved even coins modulo \(2Q\). The two half-sums \(u=(a+b)/2,\ v=(a-b)/2\bmod 2Q\) have opposite parity. Both \(B\) with \(u\), and \(B\) with \(v\), are exact: separate the original subset sums by parity, translate, and divide by two. The even extension excludes all-even \(B\) by cardinality. If \(B\) had two odd coins, the shift-two theorem would force each extension to be \(Q\), which is absent from \(B\). Thus \(B\) has one odd coin \(b_0\), its odd extension is \(Q\), and we denote its even extension by \(e\).
+
+Deleting the kernel in the first parent gives exact \(B\bmod Q\). In the second parent, dividing its even coins by two gives an exact list modulo \(Q\). Hence both \(B\) and \((B\setminus\{b_0\})\cup\{e\}\) project to full signed unit orbits, since doubling permutes each orbit. They share \(m-1\ge1\) classes and coincide, so \([e]=[b_0]\bmod Q\). There is a unique signed lift of prescribed parity from a nonzero class modulo \(Q\) to modulo \(2Q\). A quotient unit sending the distinguished class to \([1]\) lifts to a unit of \(4Q\). The original two odd coins are determined up to signs by \(\{Q+e,Q-e\}\): a change of lift in a half-sum exchanges and negates their classes. This leaves one equivalence class, represented by the single terminal increment.
+
+\section{An odd coin of order four}
+Such a coin is \(\pm Q\). By Lemma~\ref{projection}, on removing it the remaining coins can be normalized to have projections \(D\) and one additional \(v\). In CRT coordinates \(\Z/Q\times\Z/4\), sign the core coins to have projections \(2^i\) and labels \(l_i\bmod4\). Their subset sums give a graph on \(0\le x\le Q-2\) with label
+\[
+                      f(x)=\sum_i l_i\,\operatorname{bit}_i(x).
+\]
+Denote the label of \(v\) by \(e\). Two subset sums of the remaining coins above the same residue must have labels differing by two: the two adjacent pairs obtained by adjoining \(\pm Q\) must be disjoint in \(\Z/4\). Thus
+\[
+                 f(x+v)-f(x)=c=e+2\pmod4
+                 \quad(x,x+v\ne-1\bmod Q).
+\]
+If \(v=0\), this forces the order-two coin. For \(1<g=\gcd(v,Q)<Q\), a complete \(v\)-cycle of odd length forces \(c=0\). Then \(f\) is constant on each coset modulo \(g\), including that of the punctured cycle. In fact it is constant globally. Take \(j=\lceil\log_2g\rceil\), so \(g\le2^j\le2^{m-1}\), since \(g\le Q/3\). For \(0\le x<2^j\), the increments \(f(x+2^j)-f(x)=l_j\) cover all residues modulo \(g\). Translation by \(2^j\) cycles through this odd group, hence \(l_j=0\); its invariance forces the function constant. As \(f(0)=0\), the only odd coin is the one removed.
+
+Suppose \(v\) is a unit and set \(h=v^{-1}\bmod Q,\ 1\le h<Q\). Write \(\langle a\rangle\) for a residue's least representative. Traversing the punctured cycle gives
+\[
+                  f(x)=c\bigl(\langle h(x+1)\rangle-h\bigr)\pmod4.
+\]
+Even \(c\) permits only one odd coin. When \(c\) is odd, adding one at each even \(x\) gives the same increment \(l_0\). Consequently all the additions of \(h\) starting from \(\langle hr\rangle\), for odd \(1\le r\le Q-2\), have the same wrap behavior: the two increment values differ by the unit \(cQ\bmod4\). Replace \(h\) by \(Q-h\) if necessary so none wraps. This exchanges the behaviors because both endpoints have nonzero residue modulo \(Q\). All crossing indices \(\lfloor jQ/h\rfloor,\ 1\le j<h\), must then be even. When \(h>1\) their differences, counting the initial zero, are either \(\lfloor Q/h\rfloor\) or one greater. The first difference is even, so they all equal the first. On writing \(Q=bh+r\), \(1\le r<h\), this gives \(\lfloor(h-1)r/h\rfloor=0\), hence \(r=1\). It follows also for \(h=1\) that one of the two signs of the original inverse divides \(2^m\).
+
+Thus \(v\) belongs to the signed binary orbit. Redilate and resign so \(v=1\) and the core projects to \(D\). Now \(f(x)=cx\bmod4\), and a unit on the second CRT coordinate normalizes \(c=1\) in the multiple-odd case. The physical core is the binary list. The extras are \([Q]\) and the coin \((1,3)\) in CRT coordinates, of signed class \([2Q-1]\) since \(Q\equiv1\bmod4\). This is the double terminal increment.
+
+\section{The parity obstruction}
+Let \(k\) count the odd coins. Each parity lane has two holes, since toggling an odd coin balances the two occupied counts. For \(k\ge2\) the projected sums of the holes in these two lanes are equal: each coin occurs in equally many even- and odd-parity subsets, and each complete lane projects twice onto \(\Z/Q\).
+If \(k\) is odd and at least three, complementation exchanges the hole pairs. A reflected two-point multiset in \(\Z/Q\) is a translate of itself; its sum determines the translate since \(Q\) is odd. Thus the projected hole pairs are identical. Their character difference, up to sign, is
+\[
+                       \prod_{a\ {\rm odd}}(1-\zeta^a)
+                       \prod_{a\ {\rm even}}(1+\zeta^a).
+\]
+At a primitive \(Q\)th root this vanishes. A plus factor cannot vanish at odd order, so some odd coin is \(\pm Q\). The preceding section applies.
+
+Suppose \(k\) is even and at least four. The two solutions of \(2x=S\bmod4Q\) are holes in one parity and project to the same center \(s\). The two other holes project to \(s\pm v\). By Lemma~\ref{projection}, the two extra signed projections are both \([v]\). If \(v=0\), two distinct nonzero, nonopposite physical coins of zero projection necessarily include \(2Q\). Otherwise normalize the core to \(D\) and sign both extras to \(v\); call their labels \(e_1,e_2\). These operations translate the holes and may interchange the two lanes, preserving the stated shape.
+
+At any prime-power order dividing \(Q\), the preceding parity product has magnitude \(|1-\zeta^v|^2\). If \(p\mid Q,\ p\nmid v\), the product over primitive \(p\)th characters gives \(p^k=p^2\), as all projected coins are \(p\)-units. Consequently \(\operatorname{rad}(Q)\mid v\) and \(1<g=\gcd(v,Q)<Q\). At \(p\mid g\) some odd coin must be divisible by \(p\) because the parity product vanishes. Thus one extra is odd. Choose \(p^j\parallel Q\) with \(e=v_p(v)<j\), which exists since \(v\ne0\bmod Q\). At primitive \(p^j\)th characters a minus factor for an exponent of valuation \(a<j\) has norm \(p^{p^a}\), by \(\Phi_{p^{j-a}}(1)=p\); a plus factor has norm one. If both extras were odd, the norm identity would give
+\(p^{k-2+2p^e}=p^{2p^e}\). This excludes \(k\ge4\). Thus \(e_1,e_2\) have opposite parity.
+
+When \(r,r-v,r-2v\ne-1\), all four choices of the extras lead to distinct labels in the fiber over \(r\), whose sum is two modulo four. Expanding and using \(e_1+e_2\) odd gives
+\[
+                 f(r)-2f(r-v)+f(r-2v)=0\bmod4 .
+\]
+On every complete \(v\)-cycle, \(f\) is an arithmetic progression of odd period, hence constant. This covers every coset modulo \(g\) except \(-1\).
+We have \(g\ge5\) apart from \(m=3\): \(g=3\) would force \(Q=3^a\). For \(m\ge3\), reducing modulo eight makes \(a\) even. The positive even powers of two \(3^{a/2}-1\) and \(3^{a/2}+1\) differ by two, hence are two and four, giving \(m=3\). For \(m=2\) there is no proper admissible \(g\).
+
+For every \(1\le j<m\) when \(m\ge4\), select \(g<L<H\) of valuation \(j\) with neither \(L\) nor \(L+1\) divisible by \(g\). For \(j=m-1\) use \(H/2\), since the two doubled values are \(-1,1\bmod g\). For \(j=m-2\) use \(3H/4\), since after multiplication by four they are \(-3,1\bmod g\). For \(j\le m-3\), choose among three consecutive odd multiples of \(2^j\) in \([3H/8,H)\). Such multiples exist even for \(j=m-3\), and \(3H/8>(H+1)/3\ge g\). Their spacing is coprime to \(g\), so they cannot all fall in \(\{0,-1\}\bmod g\). For this \(L\), constancy on the complete cosets gives
+\[
+                  f(L)-f(L-1)=f(L-g)-f(L-1-g).
+\]
+The right increment is \(l_0\), since \(L-1-g\) is even. Modulo two the left increment is \(\sum_{i=0}^j l_i\) by the binary carry. The identities for every \(j\) force all \(l_i,\ i>0\), even. With only one odd extra we obtain \(k\le2\), a contradiction.
+
+\section{Enumeration and verification}
+There are \(D_0=H\varphi(Q)/(2m)\) exact \(m\)-sets modulo \(Q\), since the signed binary orbit has stabilizer of size \(2m\) and \(H\) sign choices. At \(2Q\), the kernel branch has \(H D_0\) members and the one-odd branch has \(Q D_0\), with intersection \(D_0\) (the unique odd coin is the kernel). Hence there are \(D'=(H+Q-1)D_0=2H D_0\) parents. At \(4Q\) the kernel branch has \(2H D'\) members by arbitrary lifts from the quotient. The one-odd branch has \(2Q D'\) by halving the even coins. Their intersection has \(2Q\,H D_0\), since halving the even physical kernel gives a parent containing \(Q\).
+
+Each remaining signed-unit class has stabilizer
+\(\{\pm1,\pm(1+2Q)\}\) modulo \(4Q\). In the two-odd class the unique even coin of valuation one has half a unit modulo \(2Q\); fixing its sign class requires \(\pm1\bmod2Q\). The unit \(1+2Q\) fixes all even coins and exchanges the two odd classes \([Q\pm e]\). For the three-odd model, \([1]\) is the unique repeated projected unit class and must be fixed. This forces \(\pm1\bmod Q\), admitting precisely the four odd lifts displayed above; \(1+2Q\) swaps the two physical odd coins above \([1]\), fixes \([Q]\), and fixes the even coins. Each class therefore contributes \(2^n(2\varphi(Q))/4\) ordinary sets. This yields Theorem~\ref{main}.
+
+The bundled enumeration takes centered representatives in \([1,N/2]\) and adds their cyclic shifts to the occupied bitset only when disjoint. Each resulting set represents \(2^{n-\mathbf{1}_{N/2\in A}}\) ordinary sign choices. Over ranks one through seven the complete counts are \(5,18,72,480,3456,51200,399872\). At rank five exactly two centered systems lie outside the general families; they are in the published exceptional orbit, and yield 64 ordinary sets. A separate checker using signed difference sets reproduces the counts at ranks four through seven and finds 6,454 valid binary-carry witnesses over 250 divisor instances through $m=36$. These finite checks prove the reported small cases and test the general argument over their range.
+
+\section{The least possible largest centered coin}
+Put \(P=2^n\) and write \(R_n=\min_A\max_{a\in A}\min_{k\in\Z}|a-kN|\), over all exact systems. For \(n\ge4\) we obtain
+\[
+ R_n=
+ \begin{cases}
+ 17P/48+4/3, & n\ \text{even},\\
+ 19P/48+4/3, & n\ \text{odd and }3\nmid n,\\
+(77P+512)/192, & n\equiv3\bmod6.
+ \end{cases}
+\]
+Here is a proof. In the kernel family the radius is \(N/2\). In the one-odd family halving its even coins produces a shift-two parent. If it contains its kernel, one physical coin has magnitude \(N/2\). Otherwise a second halving gives a full signed unit doubling orbit modulo \(Q\). Its largest normalized magnitude is at least \(2/5\) for \(Q>3\). Indeed its periodic tent orbit \(x\mapsto\min(2x,1-2x)\) reaches \(1/4\) or higher. If all values were below \(2/5\), a later visit below \(1/4\) would follow a value in \((3/8,2/5)\) and the next value would exceed \(2/5\). Hence the orbit always uses \(x\mapsto1-2x\) after its entrance. This affine map has just one periodic point, \(1/3\); a unit modulo \(Q>3\) cannot give it. The physical radius of either recursive family is therefore at least \(2N/5\).
+
+Both terminal families include \(2^i\) for \(0\le i\le L=n-3\) and the coin \(N/2-1\). Center the unit multiplier at \(0<u<N/2\) using global sign. Its last coin has magnitude \(N/2-u\). To have radius \(R'<2N/5\) requires \(u>N/10\). Let \(y_i\) be the centered magnitude of \(2^iu\). Its first index \(r\) at or above \(N/4\) is zero or one, since otherwise \(4u>2N/5\) while \(2u<N/4\). At entry \(y_r=2^ru\). Any return below \(N/4\) before index \(L\) would follow a value in \((3N/8,2N/5)\) and force the next magnitude above \(2N/5\). Hence
+\[
+ 3y_i-N=(-2)^{i-r}B,\qquad B=3\cdot2^ru-N,\qquad r\le i\le L .
+\]
+The last two displacements have opposite signs when \(B\ne0\), so \(3R'-N\ge2^{L-1-r}|B|\). For even \(n\), \(3\nmid N\), so \(B\ne0\) and \(2^r\mid B\). For odd \(n\), \(B\) is a multiple of \(3\cdot2^r\); equality to zero would force \(u=N/(3\cdot2^r)>1\) dividing \(N\), against invertibility. This gives \(3R'-N\ge P/16\) or \(3P/16\) respectively. The resulting lower bounds are also valid for \(R'\ge2N/5\), since the displayed bounds on the radius are less than \(2N/5\).
+
+For even \(n\), take \(u=(P+2)/6\) in the three-odd model. This is an odd unit since \(6u-N=-2\). It has \(r=1\) and \(B=-2\), so its largest positive displacement is \(P/16\). For odd \(n\equiv1,5\bmod6\), take \(u=N/3-1\), an odd unit since \(\gcd(u,N)=\gcd(u,3)=1\). Now \(r=0,\ B=-3\), and the largest positive displacement is \(3P/16\). To verify the recurrence here without assuming a radius bound, its candidate displacements before index \(L\) lie between \(-3P/32\) and \(3P/16\), putting the candidate \(y_i\) between \(N/4\) and \(N/2\); the last is positive. The initial \(u\) and the additional magnitudes \(Q,N/2-u\) satisfy the asserted upper bounds by substitution for \(P\ge64\).
+
+\paragraph{Ranks congruent to three modulo six.}
+Suppose \(n\equiv3\bmod6,\ n\ge9\), and set \(W=(77P+512)/192=(77N+204)/192<13N/32\). In the three-odd model take \(u=N/6+17\). Its gcd with \(N\) divides \(102\); it is odd and \(1\bmod3\) as \(N\equiv12\bmod18\), and \(17\nmid N\) since \(2^n\equiv-4\bmod17\) would require \(n\equiv6\bmod8\). For \(1\le j\le L\) put \(d=n-j\). The normalized magnitude \(y_j/N\) is the distance to the nearest integer of
+\[
+                1/3+(-1)^d\,17(P/N)/2^d .
+\]
+At \(d=3,4,5,6\) these distances are, respectively,
+\[
+   5/24+17/(2N),\quad 19/48-17/(4N),\quad
+   19/96-17/(8N),\quad 77/192+17/(16N).
+\]
+Odd \(d\ge7\) gives a value below \(1/3\), and even \(d\ge8\) gives at most \(307/768<77/192\). The remaining coins have normalized magnitudes \(u/N,1/4,1/2-u/N\). All are smaller than the fourth table entry since \(N\ge516\). Consequently the \(d=6\) coin attains the radius \(W\).
+
+For the lower bound suppose that all magnitudes are strictly below \(W\). We first strengthen the exclusion of recursive families. In any periodic normalized tent orbit bounded strictly below \(13/32\), a visit \(y>3/8\) is followed by \(1-2y<1/4\) and then by \(2-4y>3/8\). Subsequent high visits thus iterate \(y\mapsto2-4y\). Periodicity forces \(y=2/5\). If no such visit occurs, after first reaching \(1/4\) the orbit stays at or above it and iterates \(y\mapsto1-2y\), forcing \(y=1/3\). Neither orbit is possible for a unit of modulus \(Q>5\), since the reduced denominators are five and three. Hence it suffices to handle the terminal families.
+
+Use the same \(y_i,L\) as above. Since \(u>N/2-W>3N/32\), the first \(r\) with \(y_r\ge N/4\) belongs to \(\{0,1,2\}\), and if \(r=2\) the visit \(y_2=4u\) already exceeds \(3N/8\). Call visits above \(3N/8\) high. Until the first high visit \(s\), the quarter-entrance formula \(3y_i-N=(-2)^{i-r}B\) holds. It also holds for the immediate next step, when present. Once a high visit occurs, every two steps give the next high visit with
+\[
+                      5y_{s+2j}-2N=(-4)^j(5y_s-2N).
+\]
+If at most one high visit occurs, the quarter-entrance formula holds through \(L\), and \(r\le1\) since \(L\ge6\). The last pair gives
+\[
+   0<|B|/2^r <16(3W-N)/P=13/4+64/P<4.
+\]
+This integer is divisible by three, so it equals three in magnitude. A positive final displacement would be \(3P/8>3W-N\), hence the last displacement is negative. Since \(L\) is even this forces \(u=N/3-1\) for \(r=0\), or \(u=N/6+1\) for \(r=1\), both multiples of three.
+
+It remains to consider at least two high visits. Set \(k=n-s\ge5,\ b=\lfloor(k-3)/2\rfloor\ge1,\ C=5y_s-2N\). The last two high visits yield \(4^{b-1}|C|<5W-2N=(P+1024)/192\). At the first high visit the two formulas meet, giving
+\[
+  3C=2^sz-4,\qquad
+  z=5(-1)^{s-r}B/2^r-2^k\equiv-2^k\pmod {15}.
+\]
+As \(k-2b\in\{3,4\}\), we obtain
+\[
+             |z-4/2^s|<2^{k-2b-4}(1+1024/P)
+                            \le1+1024/P\le3 .
+\]
+The residues of \(-2^k\bmod15\) are \(14,13,11,7\). Any nonnegative \(z\) would therefore be at least seven, contradicting this inequality. For \(z\le-1\) it implies \(4/2^s<1024/P\), so \(k<8\). At \(k=6,7\) the negative candidates are at most \(-4,-8\) respectively. At \(k=5\) only \(z=-2\) survives, which implies \(|B|/2^r=6\). For \(r=0,1\) the number \(B/2^r=3u-N/2^r\) is odd. Thus \(r=2\), but then \(s=2\) and \(n=s+k=7\), contradicting \(n\ge9\). This proves the matching lower bound on the sixth progression.
+
+The bounded enumeration gives radii \(7,14\) at ranks four and five, agreeing with the respective formulas; the exceptional orbit has centered maxima 15 and 17. At ranks one, two and three the radii are 1, 2 and 4. The binary witnesses attain these, and radius three at rank three would force the three sign classes of 1, 2 and 3, which collide by \(1+2=3\). Independent physical unit scans reproduced the three formulas at all ranks six through twenty-two. The explicit last-progression multiplier was also checked at all 167 applicable ranks from nine through 1005.
+
+\paragraph{AI-use disclosure.} The author directed the research. OpenAI Codex (GPT-6) derived the classification, developed and reviewed the proofs, implemented the checks and drafted the manuscript. These are written proofs with bounded exact verification. Human peer review is pending.
+
+\begin{thebibliography}{9}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu, The Erd\H{o}s distinct subset sums problem in a modular setting, \emph{Acta Arith.} 217 (2025), 295--307. \href{https://doi.org/10.4064/aa231107-13-9}{Journal article}. Section numbering follows the \href{https://arxiv.org/abs/2308.03748}{author preprint}.
+\bibitem{gk} F. Glaudo and N. Kravitz, Reconstructing a set from its subset sums: 2-torsion-free groups, \emph{Discrete Analysis} 2024:14. \href{https://doi.org/10.19086/da.125856}{Published paper}.
+\end{thebibliography}
+\end{document}
