@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\vv}{\operatorname{val}}
+\title{The optimal coin radius for subset sums modulo a power of two plus one}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(R(n)\) be the minimum largest positive coin among \(n\)-coin systems whose subset sums are distinct modulo \(2^n+1\). We give an exact algorithm for \(R(n)\) using the odd part of \(n\) and a coprimality test. Write \(\mu(0)=01,\ \mu(1)=10\), and let \(\tau=0.011010011001\ldots_2\) be the Thue-Morse constant. The complete set of accumulation points of \(R(n)/(2^n+1)\) consists of \(\tau\) and \(\lambda_k=\mu^k(5/12)\) for \(k\ge0\), with binary substitution acting on the fractional digits. The normalized radius is below \(\tau\) precisely when \(n\) is a power of two. On each fixed two-adic valuation class the unnormalized radius equals \(\lambda_k(2^n+1)\) plus a computable eventually periodic rational remainder. The search depth is bounded in terms of the number of distinct prime factors of the corresponding Fermat number. At \(v_2(n)=5\) we give an explicit selector at every rank and the sharp worst depth is seven.
+\end{abstract}
+\section{The radius and its arithmetic constraint}
+For positive integers \(a_1,\dots,a_n\), require that the \(2^n\) sums \(\sum_{i\in S}a_i\), including the empty sum, be pairwise distinct modulo \(N=2^n+1\). Put \(R(n)=\min\max_i a_i\) over such choices. Theorem~1.5 of Cambie, Gao, Kim and Liu \cite{cgkl} says that every such system consists, modulo \(N\), of the residues \(\pm u2^i\) for \(0\le i<n\) with \(\gcd(u,N)=1\), and conversely. Choosing each sign for its smaller representative is allowed. Thus \(R(n)\) is the least maximum of a centered doubling orbit with full denominator. The power-of-two ranks begin with \(R(1)=1,R(2)=2,R(4)=7,R(8)=106\).
+
+A \emph{leader} at degree \(l\) is the least positive residue in an orbit under multiplication by two modulo \(2^l+1\). Negation belongs to this action. If \(a\) is the leader, its orbit's largest centered representative is \((2^l+1-a)/2\). Indeed \(a\) is odd, since an even leader would have a smaller predecessor. Its centered predecessor has the indicated magnitude, and any larger centered value would double to a magnitude below \(a\). Consequently the unit restriction on the leader is essential. For example, at every odd degree above one the largest leader, \((2^l+1)/3\), has reduced denominator three.
+
+Write throughout
+\[
+ n=hd,\quad h=2^k,\quad d\ \text{odd},\quad B=2^h,\quad F=B+1,\quad
+ Q=2^d+1,\quad N=B^d+1,\quad J=N/F .
+\]
+For a binary word \(w\) denote by \(\vv_B(w)\) its unsigned value with these digits in base \(B\). Set \(T=\vv_2(\mu^k(0))\), \(P=B-1-2T\), and let \(E_x(X)\) evaluate the \(d\)-digit binary word for \(x-1\) in base \(X\), \(1\le x\le2^d\). Define
+\[
+ U(x)=1+T\frac{B^d-1}{B-1}+P E_x(B),\qquad G_x=1+(B-1)E_x(B).
+\]
+\begin{theorem}\label{reduction}
+Read the degree-\(d\) leaders \(a\) in decreasing order and take the first for which \(\gcd(G_a,N)=1\). Then \(R(n)=U((Q-a)/2)\). The last candidate \(a=1\) always passes.
+\end{theorem}
+
+\begin{proof}
+The binary expansion of \(x/Q\) repeats \(w\bar w\), where \(w\) is the \(d\)-digit expansion of \(x-1\) and the bar complements every digit. This follows by summing a geometric series. Conversely every binary sequence for which shifting by \(d\) complements all digits has this form. For such a rotation class let \(Y\) be its greatest shift starting in zero. This value is the normalized centered maximum.
+
+We recall the symbolic step behind the period-doubling extremals of Allouche, Clarke and Sidorov \cite{acs}. At degree \(2l\), the orbits with \(Y<5/12\) are precisely the images of degree-\(l\) orbits under \(\mu\), up to rotation, in the same order. Here \(5/12=0.011010101\ldots_2\). To see necessity, a triple one would give a shift beginning with 0111, and reflection excludes triple zeros. Starting at 011, the next equal pair after 11 must be 00. Otherwise its first departure from \(011010101\ldots\) is larger. The corresponding assertion starting at 00 follows by complementation. A periodic sequence with no equal pair is alternating and cannot have even antiperiod. Successive equal pairs must therefore alternate between 00 and 11, and begin at positions of the same parity. Pairing the digits on the other parity divides the circle into 01 and 10, in a unique alignment. Decoding yields antiperiod \(l\).
+
+Conversely, the aligned shifts of an image have maximum centered word \(\mu(Y)\), since \(\mu\) preserves lexicographic order and complement. Some aligned shift begins in 011 because the parent contains 01. Every unaligned shift starting in zero starts in 00 or 010. Thus none exceeds the aligned maximum, which is strictly below \(\mu(0111\ldots)=0.011010101\ldots\) by periodicity. Alignment uniqueness also gives injectivity on rotation classes. Iteration yields an initial segment for increasing centered maximum at degree \(n\), indexed by the odd-degree orbits.
+
+Replacing every digit of \(w\) by the block of value \(T\) or \(B-1-T\) gives the numerator \(U(x)\). The block-complement recursion gives \(P=\prod_{i=0}^{k-1}(2^{2^i}-1)\) including the empty product. Each factor divides \(B-1\), which is coprime to \(N\). Multiplying by \(B-1\) gives \((B-1)U(x)\equiv P G_x\pmod N\), so its gcd with \(N\) equals \(\gcd(G_x,N)\). Rotating the parent word rotates the image by a multiple of \(h\) digits and preserves this gcd. Testing at the parent leader therefore tests the centered maximum of the same orbit. As \(G_1=1\), the initial segment contains a unit. The order and radius assertions follow.
+\end{proof}
+
+\section{How far down the list is the first unit?}
+For \(d=1\) the answer is \(U(1)=T+1\). For odd \(d\ge3\), the leading orbit is alternating and lifts to denominator at most \(B+1<N\). Write
+\[
+ a_*=(2^{d-1}-1)/3 .
+\]
+This is the second leader. The third, when \(d\ge5\), is \(a_*-2\). For \(d\ge11\) these rankings are due to Liu, Li, Fu, Lu and Rao \cite{liu}. Direct rotation modulo \(2^d+1\) gives the leading lists \((3,1),(11,5,3),(43,21,19),(171,85,83)\) at odd \(d=3,5,7,9\), respectively, truncated to three.
+
+\begin{theorem}\label{depth}
+Let \(s=\omega(F)\) be the number of distinct prime factors, \(T_0=2^s\), and count the first leader as rank one. The first eligible parent has rank at most
+\[
+              2+(4^{T_0}-4)/12 .
+\]
+For \(d\ge3\), the second passes exactly when \(\gcd(F,d-4)=1\). For \(d\ge5\), the third passes exactly when \(\gcd(F,d-8)=1\). If \(F\) is prime then one of these is sufficient, including the two-parent case at \(d=3\).
+\end{theorem}
+\begin{proof}
+The binary word for \(a_*-1\) has ones at the even positions \(2,4,\ldots,d-3\), indexed from zero at the right. Exchange each of the first \(j\) such ones with the zero immediately to its right. For \(0\le j\le(d-3)/2\), the resulting leader candidate and word are
+\[
+ a(j)=a_*-2(4^j-1)/3,\qquad
+ w_j=00(10)^{(d-3)/2-j}0(10)^j .
+\]
+The word starts at the least rotation of \(w_j\bar w_j\). If the first alternating run has positive length, the only two occurrences of 00 occur in the first half, including one which may end that half. After the initial 00, the next departure from continued alternation is 00. After the other 00 it is 11. This orders the two competing rotations. If the run has zero length, the initial triple zero uniquely gives the least rotation. This also covers \(d=3\).
+
+For \(G_j=1+(B-1)\vv_B(w_j)\), summing the original geometric progression and then subtracting the changes gives
+\[
+ B G_j=J-(B-1)^2\sum_{i=0}^j B^{2i},\qquad
+ G_j\big|_{B=-1}=4(j+1)-d .
+\]
+Here evaluation at \(-1\) refers to the defining polynomial for \(G_j\). If \(j=2^b-1\), the sum factors as \(\prod_{i=1}^b(1+B^{2^i})\). A prime common to one such factor and \(N\) would make the order of \(B\) have two-adic valuation \(i+1\ge2\) while dividing \(2d\). Consequently \(\gcd(G_j,J)=1\) and \(\gcd(G_j,N)=\gcd(F,4\cdot2^b-d)\). In particular \(j=0,1\) yield the two stated tests.
+
+Every \(p\mid F\) has \(\operatorname{ord}_p(2)=2h\), and \(3^s\le F<3^{2h}\), so \(s<2h\). Each such prime divides at most one of the \(s+1\) numbers \(4\cdot2^b-d\) for \(0\le b\le s\). If \(d\ge2T_0+1\), all these protected words exist. At least one passes and the number of odd integers between \(a_*\) and \(a(T_0-1)\), together with the first parent, gives the stated bound. If \(3\le d\le2T_0-1\), all candidates at or below \(a_*\) together with the first parent number at most \(1+(a_*+1)/2\), which is at most the same bound. For \(d=1\) the sole parent passes. Finally a prime \(F\) cannot divide both \(d-4\) and \(d-8\).
+\end{proof}
+At \(k=0\), for instance, \(R(n)=(5N+3)/12+\mathbf1_{n\equiv1\ (6)}\) for odd \(n\ge3\). For each fixed odd \(d\ge3\), the second parent succeeds for every sufficiently large \(k\) because the Fermat numbers \(2^{2^k}+1\) are pairwise coprime and \(d-4\ne0\).
+There is a converse showing that the dependence on the factor count is essential. Put \(L=\lfloor(s-1)/2\rfloor\). Assign distinct prime divisors \(p_0,\ldots,p_{2L}\) of \(F\). Choose arbitrarily large odd \(d\) such that \(d\equiv4+2u\pmod{p_u}\) for every \(0\le u\le2L\), by the Chinese remainder theorem. In decreasing from \(a_*-1\) to \(a(L)-1\), the decrements of any even amount affect only bits \(1,\ldots,2L\): the available initial ones at positions \(2,4,\ldots,2L\) already cover the largest decrement. Each changed bit decreases the radix-\((-1)\) evaluation by one. Every candidate in this range therefore fails at its corresponding prime \(p_u\), where \(u\) counts its changed bits. The \(L+1\) distinct leaders \(a(0),\ldots,a(L)\) and the first leader all fail. Hence the maximum depth at this \(F\) is at least \(L+3\). Together with Theorem~\ref{depth}, unbounded depth over all ranks is equivalent to unboundedness of \(\omega(2^{2^k}+1)\); neither statement is assumed here.
+
+\section{The valuation classes and their limits}
+Write \(\tau=0.0110100110010110\ldots_2\), the fixed point starting in zero of the Thue-Morse substitution. Let \(\lambda_k=\mu^k(5/12)\), using the nonterminating fractional expansion. These numbers begin \(5/12,33/80,\ldots\).
+\begin{theorem}\label{spectrum}
+For every fixed \(k\) there exists an effectively computable periodic function \(r_k\) on the odd integers, with rational values, such that for all sufficiently large odd \(d\)
+\[
+ R(2^kd)=\lambda_k (2^{2^kd}+1)+r_k(d).
+\]
+The accumulation set of \(R(n)/(2^n+1)\) as \(n\to\infty\) is
+\(\{\lambda_k:k\ge0\}\cup\{\tau\}\). The \(\lambda_k\) decrease strictly to \(\tau\). The normalized radius is below \(\tau\) exactly for powers of two. Its empirical distribution on \(1\le n\le X\) converges weakly as \(X\to\infty\) to \(\sum_{k\ge0}2^{-k-1}\delta_{\lambda_k}\).
+\end{theorem}
+\begin{proof}
+Fix \(k\), hence \(B,F,s\). The proof of Theorem~\ref{depth} bounds the winning offset \(c=a_*-a\) for all sufficiently large odd \(d\) by \(C=2(4^{2^s-1}-1)/3\). Only even offsets occur. We show that for each candidate both leadership and eligibility are eventually periodic, with effective periods and cutoffs.
+
+Fix such \(c\), let \(L=2c+1\), and observe \(a=(Q-3L)/6\). For large \(d\) we have \(0<a<Q/2\). To be a leader requires \(\|2^ja/Q\|\ge a/Q\) at \(1\le j<d\), where the norm denotes distance to the nearest integer. We have
+\[
+ 2^ja/Q=2^{j-1}/3-2^{j-1}L/Q.
+\]
+The first term is at distance \(1/3\) from an integer. All \(j\) with \(2^{j-1}L/Q\le1/6\) therefore pass. Only \(j=d-b\) with \(1\le b\le\lceil\log_2(3L)\rceil\) need to be examined. For each such \(b\), the fractional part of the first term depends only on \(b\), since \(d\) is odd. The second term is \(L(1-Q^{-1})/2^{b+1}\). The test is thus a rational piecewise-linear inequality in \(Q^{-1}\) with finitely many explicitly computable breakpoints on \([0,1]\). Its truth stabilizes as \(Q^{-1}\downarrow0\), including when the limiting values coincide.
+
+Next, changing \(a_*-1\) to \(a_*-c-1\) affects only fixed low digits when \(d\) is large. Indeed any fixed low alternating block stabilizes and one can choose such a block of value at least \(C\). Let \(u_c\) count the changed positions and let \(D_c=E_{a_*}(B)-E_{a_*-c}(B)\ge0\) be the fixed difference in radix \(B\). Position zero does not change. On the remaining low digits, an even-position one can only disappear and an odd-position zero can only become one, so each change decreases evaluation at \(-1\) by one. Therefore the two gcd tests against \(F,J\) become
+\[
+ \gcd(F,4+2u_c-d)=1,\qquad
+ \gcd(J,K_c)=1,\qquad K_c=(B-1)^2+B(B-1)D_c .
+\]
+Here the second equality follows by subtracting \(B(B-1)D_c\) from \(BG_{a_*}=J-(B-1)^2\). The first test is periodic modulo \(F\). If \(M_c\) is the odd part of \(K_c\), compute \(J\bmod M_c\) by reducing \(B^d+1\) modulo \(FM_c\) and dividing its least residue by \(F\). The quotient \(J\) is odd, and \(B\) is coprime to \(FM_c\). Thus the second test is periodic on odd \(d\), with \(2\varphi(FM_c)\) one permissible period. Taking a common multiple, including \(2F\), yields an effective period for the least eligible offset \(c(d)\).
+
+Write \(y=(Q-a_*+c)/2\). For odd \(d\ge3\) direct substitution gives
+\[
+ y-1=\lfloor(5/12)2^d\rfloor+c/2.
+\]
+The first \(d\) digits of \(0.01101010\ldots_2\) encode the floor. The infinite word has fractional radix-\(B\) value
+\(A=B^{-2}+[B(B^2-1)]^{-1}\). The continuation after its first odd \(d\ge3\) digits is \(0101\ldots\), with radix-\(B\) value \(1/(B^2-1)\). Thus \(E_y(B)=AB^d-1/(B^2-1)+H_c\), where \(H_c\) accounts for the bounded addition of \(c/2\). For large odd \(d\) that change is confined to a fixed low block with space for this addition and a stable alternating suffix, so \(H_c\) is independent of \(d\). Substitution in \(U(y)\) gives
+\[
+ \lambda_k=\frac{T}{B-1}+P A,\qquad
+ r_k(d)=1-\frac{T}{B-1}-\frac P{B^2-1}+P H_{c(d)}-\lambda_k.
+\]
+The first identity also follows by replacing each digit of \(5/12\) by its length-\(h\) substitution block.
+
+For all odd \(d\), Theorem~\ref{reduction} represents the normalized optimum as \(\mu^k(Y)\) with \(Y\) starting in zero. Its first \(h\) bits agree with \(\tau\), so the absolute difference from \(\tau\) is less than \(2^{-h}\), uniformly in \(d\). The strict inequality \(\mu(5/12)=33/80<5/12\) and strict order preservation imply that the \(\lambda_k\) decrease strictly to \(\tau\). If \(d=1\) the value is \(\mu^k(1/3)<\mu^k(\tau)=\tau\). If \(d>1\), the selected parent has centered maximum at least \((Q-a_*)/(2Q)=5/12+1/(4Q)\), hence its image strictly exceeds \(\lambda_k>\tau\).
+
+Every sequence of ranks tending to infinity has a subsequence along which \(k\) is fixed or tends to infinity. The remainder formula and uniform prefix bound give the asserted list of possible limits. Every fixed \(k\) occurs along infinitely many ranks, and the powers of two give \(\tau\). Finally the ranks with valuation \(k\) have density \(2^{-k-1}\). Test against a bounded continuous function and sum first over \(k<K\). The remaining ranks have density \(2^{-K}\), so letting \(K\to\infty\) gives the weak limit.
+\end{proof}
+
+\section{Two prime factors and an exact composite example}
+For \(s=2\), one of the protected offsets \(c=0,2,42\) succeeds for \(d\ge9\). The next finite lemma identifies every intervening parent.
+\begin{lemma}\label{window}
+For every odd \(d\ge11\), the offsets \(0\le c\le42\) for which \(a_*-c\) is a leader are exactly
+\[
+                 0,\ 2,\ 8,\ 10,\ 32,\ 34,\ 40,\ 42 .
+\]
+\end{lemma}
+\begin{proof}
+Leaders are odd, so take even \(c\). The candidate word is \(00(10)^{(d-9)/2}w_c\), where \(w_c\) is the seven-bit expansion of \(84-c\). Here is a finite certificate by comparisons of signed cyclic rotations. For each even \(c\) at \(d=41\), form the word and its complement in succession, and compare the initial fourteen digits with the least fourteen-digit prefix at any of the other \(2d-1\) starts. No equality occurs. The initial prefix wins precisely for the eight offsets displayed. For \(d\ge41\), each alternating interior has length at least 32. Every length-fourteen window either lies in one such interior or meets one fixed junction neighborhood. Its digits in the latter case use at most thirteen interior letters on either side. Both alternating phases persist when the interior is extended by an even number of digits, so the set of rival prefixes, after removal of the distinguished starting position, stays unchanged. For \(11\le d<41\) compare the full \(d\) digits in the same way. All finite comparisons here are reproduced by the accompanying program \texttt{depth.py}. Alternatively they can be checked by the following complete test, with \(S=ww'\) denoting concatenation of the candidate word and its complement:
+\[
+ \textstyle S[0:l]<\min_{1\le i<2d}(SS)[i:i+l],\qquad
+ l=d\ (11\le d<41),\quad l=14\ (d=41).
+\]
+For the finite full-word comparisons equality would also count as leadership.
+\end{proof}
+\begin{theorem}
+Suppose \(\omega(F)=2\) and \(d>1\) is odd. Use offset zero if \(\gcd(F,d-4)=1\), then offset two if \(\gcd(F,d-8)=1\). If both fail, use offset ten when \(3\nmid d\). Otherwise try, in order, offsets 34 and 40 with respective tests
+\[
+ \gcd(N,1+B^2+B^6)=1,\qquad \gcd(N,1+B^4+B^6)=1 .
+\]
+If both fail, take offset 42. These offsets have respective parent ranks \(2,3,5,7,8,9\). For \(F=2^{32}+1\), rank seven always suffices and is attained.
+\end{theorem}
+\begin{proof}
+When \(d\in\{3,5,7,9\}\), the first test succeeds, since 3 and 5 divide no Fermat number with two distinct prime factors. If both initial tests fail, two distinct primes of \(F\) divide \(d-4\) and \(d-8\), respectively. Neither divides \(d-12\) or \(d-16\): the nonzero differences have prime divisors at most three, and \(3\nmid F\). Every listed offset is a sum of the three possible swap costs \(2,8,32\). For a set of swaps \(S\subseteq\{1,2,3\}\) its gcd against \(F\) is controlled by \(4+4|S|-d\), and its remaining gcd against \(J\) by the mask \(1+\sum_{i\in S}B^{2i}\). Thus the singleton offsets all fail, and the double and triple offsets pass the \(F\)-test. The double masks evaluate to three modulo \(F\) and are coprime to \(F\), so their tests against \(N\) or \(J\) are interchangeable.
+
+The first double mask is \(1+B^2+B^4\). A common prime with \(N\) would have \(\operatorname{ord}(B)\) dividing both \(6\) and \(2d\). For \(3\nmid d\) this reduces to \(B\equiv\pm1\) at that prime, forcing it to be 3. Since \(k\ge2\), \(B\equiv1\pmod3\) and \(3\nmid N\). For \(3\mid d\) the factor \(B^2-B+1>1\) divides this mask and \(J\). The remaining double masks give the stated tests, and the triple mask is protected by Theorem~\ref{depth}.
+
+At \(k=5\), \(F=641\cdot6700417\). For \(M=1+B^2+B^6\), repeated squaring gives \(B^e\equiv1\pmod M\) with
+\[
+            e=63353270009889249252744089045947556332408501036494093 .
+\]
+Its oddness excludes every common prime of \(M\) with \(B^d+1\). Thus rank seven always suffices. At \(d=7028737437\) one has \(d\equiv8\pmod{641}\), \(d\equiv4\pmod{6700417}\) and \(3\mid d\); this forces rank seven. The other three ranks occur at \(d=5,645,1561197169\), respectively. These checks require only modular arithmetic, including at the billion-scale ranks.
+\end{proof}
+
+\section*{Verification and AI use}
+The structural classification of the coin systems is due to Cambie, Gao, Kim and Liu \cite{cgkl}. The Thue-Morse period-doubling mechanism and its extremal orbits have earlier dynamical proofs \cite{acs}. Dubickas also obtained Thue-Morse extremals for distances from rational powers to integers \cite{dub}. Odd-degree leader rankings are due to Liu and collaborators \cite{liu}. Our application concerns the best orbit with the prescribed full denominator, the arithmetic selector, its bounded depth, and the resulting rank distribution. The exact algorithm applies even without knowing the factorization of \(F\). The explicit two-factor simplification presupposes the indicated factor count. The size of the general period need not be computationally manageable.
+
+A direct folded-orbit census agrees with the exact solver at every rank through twenty-three. Another checker compares the complete lifted initial segment with all positive orbits for even ranks through twenty-two. Additional exact computations check 1,932 word and lift cases and 12,285 rational remainder values, and verify the finite rotation data and modular exponent used above. All general statements are proved in the text. The author directed the research. OpenAI Codex (GPT-6 family) developed the arguments, wrote the code and manuscript, and conducted separate AI-assisted mathematical checks.
+\begin{thebibliography}{9}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu, \emph{The Erd\H{o}s distinct subset sums problem in a modular setting}, Acta Arithmetica \textbf{217} (2025), 295 to 307. \href{https://doi.org/10.4064/aa231107-13-9}{doi:10.4064/aa231107-13-9}.
+\bibitem{acs} J.-P. Allouche, M. Clarke and N. Sidorov, \emph{Periodic unique beta-expansions: the Sharkovski\u{\i} ordering}, Ergodic Theory Dynam. Systems \textbf{29} (2009), 1055 to 1074. \href{https://arxiv.org/abs/0803.4439}{arXiv:0803.4439}.
+\bibitem{dub} A. Dubickas, \emph{On the distance from a rational power to the nearest integer}, J. Number Theory \textbf{117} (2006), 222 to 239. \href{https://www.sciencedirect.com/science/article/pii/S0022314X0500168X}{Publisher record}.
+\bibitem{liu} Y. Liu, R. Li, Q. Fu, L. Lu and Y. Rao, \emph{Some binary BCH codes with length \(n=2^m+1\)}. \href{https://arxiv.org/abs/1803.02731}{arXiv:1803.02731}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,92 @@
+{
+  "direct": [
+    {
+      "n": 2,
+      "d": 1,
+      "lifted_orbits": 1,
+      "max_unit_leader": 1
+    },
+    {
+      "n": 4,
+      "d": 1,
+      "lifted_orbits": 1,
+      "max_unit_leader": 3
+    },
+    {
+      "n": 6,
+      "d": 3,
+      "lifted_orbits": 2,
+      "max_unit_leader": 11
+    },
+    {
+      "n": 8,
+      "d": 1,
+      "lifted_orbits": 1,
+      "max_unit_leader": 45
+    },
+    {
+      "n": 10,
+      "d": 5,
+      "lifted_orbits": 4,
+      "max_unit_leader": 179
+    },
+    {
+      "n": 12,
+      "d": 3,
+      "lifted_orbits": 2,
+      "max_unit_leader": 717
+    },
+    {
+      "n": 14,
+      "d": 7,
+      "lifted_orbits": 10,
+      "max_unit_leader": 2867
+    },
+    {
+      "n": 16,
+      "d": 1,
+      "lifted_orbits": 1,
+      "max_unit_leader": 11475
+    },
+    {
+      "n": 18,
+      "d": 9,
+      "lifted_orbits": 30,
+      "max_unit_leader": 45869
+    },
+    {
+      "n": 20,
+      "d": 5,
+      "lifted_orbits": 4,
+      "max_unit_leader": 183597
+    },
+    {
+      "n": 22,
+      "d": 11,
+      "lifted_orbits": 94,
+      "max_unit_leader": 734003
+    }
+  ],
+  "gcd_pairs": 445,
+  "small_odd_leaders": {
+    "3": [
+      3,
+      1
+    ],
+    "5": [
+      11,
+      5,
+      3
+    ],
+    "7": [
+      43,
+      21,
+      19
+    ],
+    "9": [
+      171,
+      85,
+      83
+    ]
+  }
+}
