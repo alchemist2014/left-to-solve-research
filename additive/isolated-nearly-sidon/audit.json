@@ -1,0 +1,6 @@
+{
+  "distinct_subsets": 4095,
+  "finite_step_tests": 49140,
+  "sign_pair_characters": 768,
+  "two_shift_pairs": 270270
+}

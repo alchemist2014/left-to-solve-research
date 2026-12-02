@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{pdftitle={Isolated elements of sumsets with a small collision energy},pdfauthor={Jamar Johnson},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf1}
+\title{Isolated elements of sumsets with a small collision energy}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A$ be a set of $n$ integers and let $u_s$ count its unordered representations of $s$ as a sum of two elements, with repetitions permitted. If $\sum_su_s(u_s-1)=o(n^2)$, then at least $(1/16-o(1))n^2$ elements $s$ of $A+A$ satisfy $s-d,s+d\notin A+A$, uniformly in the positive integer $d$. This extends the leading constant of the AlphaProof Nexus result on Erd\H{o}s problem 152. For sets with at most two representations per sum, subquadratic isolation requires a limiting lower pair-sum deficit of at least $0.00426194\,n^2$, whereas a construction has zero isolation at asymptotic deficit $n^2/8$. A two-shift collision estimate has sharp leading and additive constants. An abstract pair of occupancy processes realizes equality in the full limiting two-point constraints for the Sidon argument.
+\end{abstract}
+
+\section{Pair-sum collisions and isolation}
+Erd\H{o}s, S\'ark\"ozy and S\'os asked about isolated elements of Sidon sumsets \cite{ESS,problem}. The AlphaProof Nexus proof reported by Tsoukalas et al.\ gives $16I_1+100n+16\ge n^2$ for every $n$-element Sidon subset of the natural numbers \cite{DM,formal}. We adapt their two local counting inequalities and their comparison of sums with differences to sets containing repeated sums.
+
+Let $A\subset\Z$ be finite and nonempty, $n=|A|$, $S=A+A$, and $d$ a positive integer. Let $I_d$ count those $s\in S$ for which $s-d,s+d\notin S$. Write $u_s$ for the number of unordered pairs from $A$ summing to $s$, including a pair of equal elements. Set
+\[
+ D=\binom{n+1}{2}-|S|,\qquad C=\sum_su_s(u_s-1),\qquad
+ r_t=|\{a\in A:a+t\in A\}|.
+\]
+Thus $D$ counts excess representations and $C/2$ counts unordered collisions between distinct representations. Put $e_s=\ind_{\{2a:a\in A\}}(s)$, $v_s=(u_s-1)_+$, $B=\sum_s e_s v_s$, $L_d=\sum_s v_s v_{s+2d}$ and $K_d=4r_d+r_{3d}-2r_{2d}$.
+
+\begin{theorem}\label{th:main}
+For every such $A,d$,
+\begin{align}
+16 I_d&\ge n^2-13n-24D-12C-8L_d+12B-2nK_d,\label{eq:local}\\
+16 I_d&\ge n^2-18n-16D-20C-n\sqrt{17(4C+2)}.\label{eq:main}
+\end{align}
+Consequently, along any sequence for which $n\to\infty$ and $C=o(n^2)$,
+\[
+ \inf_{d\ge1} I_d\ge (1/16-o(1))n^2.
+\]
+This conclusion holds if $u_s\le g$ for all $s$ and $gD=o(n^2)$.
+\end{theorem}
+
+In additive energy notation $E(A)=\sum_t r_t^2=2n^2-n+4(C-B)$, as shown below. Since $0\le B\le D\le C/2$, the hypothesis is equivalent to $E(A)=2n^2-n+o(n^2)$. When $g$ grows, a small deficit alone permits much larger collision energy. For $A=\{\pm5^j:0\le j<m\}$, uniqueness of signed base-five digits with coefficients in $[-2,2]$ gives a single repeated sum, zero, so $D=m-1$ and $C=m(m-1)$.
+
+\begin{corollary}\label{cor:two}
+If $u_s\le2$ for every $s$, then
+\[
+ 16 I_d\ge n^2-18n-56D-n\sqrt{17(8D+2)}.
+\]
+If along such a sequence $I_d=o(n^2)$ with $n\to\infty$, then
+\[
+ \liminf D/n^2\ge 4/(\sqrt{136}+\sqrt{360})^2
+ =0.0042619472\ldots.
+\]
+There are examples with $I_d=0$ and $D/n^2\to1/8$.
+\end{corollary}
+Here $C=2D$. The lower bound is the positive solution of $56\delta+2\sqrt{34\delta}=1$. Section~\ref{sec:ex} gives the examples. The sharp threshold between these bounds remains open.
+
+\section{Local counts and shifted energy}
+Let $N_j=|\{s:s,s+jd\in S\}|$, and let $V$ count the elements in $S$ with both $d$-neighbors. The following two inequalities are the local counting steps of the AlphaProof Nexus proof \cite[Appendix B.4]{DM}:
+\[
+ I_d+2N_1=|S|+V,\qquad 2N_2\le N_3+2V+2I_d.
+\]
+For the identity count neighbors of each occupied site. For the inequality, $N_2-V$ counts gaps with occupied endpoints $s,s+2d$ and absent midpoint. Charge the left endpoint to itself if isolated or to $(s-d,s+2d)$ otherwise. Charge the right endpoint to itself if isolated or to $(s,s+3d)$ otherwise. Each isolated site receives at most two charges. Each length-three pair receives at most one since the two possible charges require opposite occupancies at its internal positions. Eliminating $V$ gives
+\begin{equation}
+ 16N_1+4N_3-8N_2\ge8|S|-16I_d. \label{eq:patterns}
+\end{equation}
+
+For any finitely supported real function $f$ on $\Z$ write $R_k(f)=\sum_x f(x)f(x+k)$. Parseval's identity gives $4R_d(f)+R_{3d}(f)\le3R_0(f)+2R_{2d}(f)$ because the multiplier is
+\[
+ 3-4\cos t+2\cos(2t)-\cos(3t)=(1-\cos t)(1+4\cos^2t)\ge0
+\]
+at $t=d\theta$. Set $Q_k=R_k(r)$ and take $f(t)=r_t-n\ind_{\{0\}}(t)$. Using $r_t=r_{-t}$, $r_0=n$ gives
+\begin{equation}
+ 4Q_d+Q_{3d}\le 3(E(A)-n^2)+2Q_{2d}+2nK_d. \label{eq:weighted}
+\end{equation}
+
+The ordered pair-sum counts $h_s=2u_s-e_s$ satisfy $R_k(h)=Q_k$ by regrouping $a+b+k=c+z$ by the difference $a-c$. Consequently
+\[
+ E(A)=\sum_sh_s^2=2n^2-n+4C-4B.
+\]
+On $S$, $h_s\ge2-e_s$. At most $n$ diagonal indicators occur in each slot, giving $Q_{jd}\ge4N_j-4n$. Conversely $h_s\le2(\ind_S(s)+v_s)$ yields
+\[
+ Q_{2d}\le4N_2+8D+4L_d.
+\]
+Insert these estimates in \eqref{eq:weighted}, then apply \eqref{eq:patterns} and $|S|=n(n+1)/2-D$. This gives \eqref{eq:local}. Cauchy--Schwarz gives $L_d\le\sum v_s^2=C-D$, so in particular
+\begin{equation}
+ 16I_d\ge n^2-13n-16D-20C-2nK_d.\label{eq:mid}
+\end{equation}
+If $C=0$, then $r_t\le1$ for $t>0$ and $K_d\le5$, giving $16I_d\ge n^2-23n$. The next proposition handles collisions. Finally $C=\sum_{u_s>0}u_s(u_s-1)\le gD$ whenever all $u_s\le g$.
+
+\section{Two exceptional differences}
+\begin{proposition}\label{prop:shift}
+For every $A,d$ as above,
+\[
+ K_d\le \tfrac52+\sqrt{17(C+1/2)}.
+\]
+There are examples with $u_s\le2$ and $C\to\infty$ for which $K_d-\sqrt{17C}\to5/2$.
+\end{proposition}
+\begin{proof}
+For $a>0$ and two distinct starts $x<y$ of $a$-spaced mark pairs, the outer representation $(x,y+a)$ and the inner representation formed by $x+a,y$ have the same sum. The outer representation determines $x,y$ uniquely once $a$ is fixed. Thus $\binom{r_a}{2}$ distinct collisions arise. Along the resulting directed edges at a given sum, the smaller mark strictly increases, so the representation with largest smaller mark has no outgoing edge. This also proves $\binom{r_a}{2}\le D$.
+
+For distinct positive shifts $a<b$, a collision counted at both shifts has outer marks $x,x+a+b$ and inner marks $x+a,x+b$. Indeed the only two candidates for the shift are the differences from the smallest outer mark to either inner mark. Both the outer and the inner pair determine $x$, so the number of double counts is at most $\min(r_{a+b},r_{b-a})$. Therefore
+\[
+ \binom{r_a}{2}+\binom{r_b}{2}\le C/2+\min(r_{a+b},r_{b-a}).
+\]
+With $x=r_d$, $y=r_{3d}$, $z=r_{2d}$ this gives $(x-1/2)^2+(y-1/2)^2\le C+2z+1/2$, whence
+\[
+ K_d\le 5/2+\sqrt{17(C+2z+1/2)}-2z.
+\]
+For $C\ge4$ the right side decreases with $z\ge0$. For $C=0$, $K_d\le5$. If $C=2$, then $x,y\le2$. If both equal 2 the unique collision is counted twice, forcing $z\ge1$ and $K_d\le8$; otherwise $K_d\le9$. In both cases the stated estimate holds. These cases exhaust the even integers $C\ge0$.
+
+For sharpness choose an integer Sidon base with $5q$ marks and multiply it by $M\ge10d$. Add a twin at distance $d$ to $4q$ bases and a twin at distance $3d$ to the other $q$. Distinct unordered pairs of bases have their sum intervals separated because the base sums differ by at least $M$ and the decorations add at most $6d$. A mixed pair gives four distinct offsets $0,d,3d,4d$. Two distinct bases with equal twin shifts give exactly one duplicate middle sum, and a single base paired with itself has unique unordered sums. Hence $C=4q(4q-1)+q(q-1)=17q^2-5q$. The mark separation gives $(r_d,r_{2d},r_{3d})=(4q,0,q)$, so $K_d=17q$. Rationalizing $17q-\sqrt{17(17q^2-5q)}$ proves the limit.
+\end{proof}
+Combining Proposition~\ref{prop:shift} and \eqref{eq:mid} proves \eqref{eq:main} and Theorem~\ref{th:main}.
+
+\section{Partial thickening}\label{sec:ex}
+Fix $0\le q\le k$ and dilate an integer Sidon base of $k$ marks by $M\ge4d$. Such bases of every size exist, for instance powers of three. Add a twin at distance $d$ to $q$ distinct bases. The sum fibers over distinct unordered base pairs have no $d$-adjacencies between them, as each has width at most $2d$. A fiber over two undecorated bases has a single sum (including a base paired with itself). Every other fiber consists of two or three consecutive $d$-spaced sums. Only distinct decorated base pairs give a doubly represented middle element. It follows that
+\[
+ n=k+q,\qquad D=\binom q2,\qquad C=2D,\qquad I_d=\binom{k-q+1}{2}.
+\]
+Taking $q/n\to\sqrt{2\delta}$ realizes, at every $0\le\delta\le1/8$, the limiting point
+\[
+ (D/n^2,I_d/n^2)\longrightarrow
+ \left(\delta,\tfrac12(1-2\sqrt{2\delta})^2\right).
+\]
+Taking $q=k$ gives zero isolation exactly.
+
+\section{A limitation of two-point information}
+For exact Sidon $A$, let $T=A-A$ and $P_k(X)=|X\cap(X-k)|$. Then $|T|=n^2-n+1$, $|S|=n(n+1)/2$ and $P_k(T)=4P_k(S)+O(n)$ for every $k>0$, uniformly in $k$. This follows because $Q_k=P_k(T)+2(n-1)r_k$ and $4P_k(S)-4n\le Q_k\le4P_k(S)$.
+
+\begin{proposition}
+There exist abstract sets $S_m,T_m\subset[1,m]$ with $|T_m|/m\to1$, $|S_m|/m\to1/2$, and $I_1(S_m)/m\to1/16$, for which\[\max_{1\le k<m}|P_k(T_m)-4P_k(S_m)|=O(\sqrt{m\log m}).\] Here $I_1(X)$ counts isolated sites of the given support $X$.
+\end{proposition}
+\begin{proof}
+Let $(Z_j)_{j\in\Z}$ be independent fair signs. Set $X_{2j}=Z_j$ and $X_{2j+1}=-Z_jZ_{j+1}$. Set $T_m=[1,m]\cap\Z$ and let $S_m$ contain those sites with $X_i=+1$ in $T_m$. Each sign is fair, and pairs are independent because they use distinct nonempty character supports in the independent signs. A triple starting at an even site has product $-1$. A triple starting at an odd site has mean product zero. For three fair pairwise independent signs the probability of $(-,+,-)$ is $(1+\E[X_iX_{i+1}X_{i+2}])/8$. Averaging the two parities gives $1/16$ isolated sites per ambient point. The occupation density is $1/2$ and the two-point density is $1/4$ at every fixed positive lag. At a fixed lag the indicators at each starting parity depend on a bounded window of independent signs. Their averages converge almost surely by splitting indices into finitely many independent arithmetic progressions and applying the strong law. Taking the two parities together gives the asserted occupancy and isolation limits.
+
+For uniform control in $k$, each of the $m-k$ possible pairs has occupation probability $1/4$. Changing one seed sign changes at most three sites and hence at most six summands of $P_k(S_m)$. At most $m+2$ independent seed signs enter. The bounded differences inequality gives
+\[
+ \Pr\{|P_k(S_m)-(m-k)/4|\ge u\}\le2\exp(-2u^2/(36(m+2))).
+\]
+Taking $u=20\sqrt{m\log m}$, a union bound over $k<m$ gives summable exceptional probabilities in $m$. Borel--Cantelli proves the uniform estimate.
+\end{proof}
+Thus the normalized two-point identities, uniformly over all lags at this error scale, admit the coefficient $1/16$. Realizability by the sumset and difference set of a single Sidon parent is a separate constraint. The sharp leading constant for that extremal problem is open.
+
+\paragraph{Verification and AI disclosure.} The author directed the research project. OpenAI Codex (GPT-6) developed the arguments, programs and manuscript. A separate Codex reviewer audited the proofs, sharpened Proposition~\ref{prop:shift} and implemented a second exact checker. The main checker tests 106,483 set-and-step cases on all nonempty subsets of $\{0,\ldots,12\}$, 3,684 decorated constructions and 8,176 cyclic sign assignments. The independent checker tests 49,140 set-and-step cases, 270,270 two-shift pairs and 768 symbolic sign correlations. These are written proofs with bounded computational checks. Independent human review and formalization of the extensions remain outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{ESS} P. Erd\H{o}s, A. S\'ark\"ozy and V. T. S\'os, On sum sets of Sidon sets, I, \emph{J. Number Theory} 47 (1994), 329--347. \href{https://doi.org/10.1006/jnth.1994.1040}{DOI 10.1006/jnth.1994.1040}.
+\bibitem{problem} T. F. Bloom, Erd\H{o}s Problem \#152, \url{https://www.erdosproblems.com/152}.
+\bibitem{DM} G. Tsoukalas et al., Advancing mathematics research with AI-driven formal proof search, \emph{Science} 394 (2026), 234--239. Appendix B.4 of \href{https://arxiv.org/abs/2605.22763}{arXiv:2605.22763}.
+\bibitem{formal} Google DeepMind, AlphaProof Nexus, \href{https://github.com/google-deepmind/alphaproof-nexus-results/blob/main/APNOutputs/ErdosProblems/erdos_152.lean}{Lean proof of Erd\H{o}s problem 152}.
+\end{thebibliography}
+\end{document}
