@@ -1,0 +1,334 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\mm}{\mathfrak m}
+\title{Effective rank bounds for distinct modular subset sums at fixed odd shifts}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\hypersetup{pdftitle={Effective rank bounds for distinct modular subset sums at fixed odd shifts},pdfauthor={Jamar Johnson}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit starting rank for the signed doubling-run theorem for
+$n$ coins with distinct subset sums modulo $2^n+t$, at each fixed positive
+odd shift $t$. The bound depends only on $t$ and the prescribed run length.
+At shift five a quantitative argument for a two-dimensional Fourier mask
+shows that the three previously classified families exhaust every rank
+$n\ge14\,000$. The proof combines a small-value estimate, a finite Fourier
+test for Mahler measure, and sparse-polynomial separation. The optimal
+starting rank is unknown.
+\end{abstract}
+
+\section{Statements}
+Call a set $A$ of $n$ residues \emph{exact} if all its $2^n$ subset sums
+are different in $\Z/N\Z$, $N=2^n+t$. Write $[a]=\{a,-a\}$.
+A signed run of length $h$ consists of distinct occupied classes
+$[a],[2a],\ldots,[2^{h-1}a]$, and is a unit run if $\gcd(a,N)=1$.
+The constructions and modular structural question are due to Cambie, Gao,
+Kim and Liu \cite{cgkl}. The five-hole and all-odd classifications in
+\cite{five,odd} give eventual exhaustiveness. We quantify the starting rank
+using their structural inputs.
+\begin{theorem}\label{five}
+For $t=5$ and every $n\ge14\,000$, every exact system, up to individual
+signs and a common unit multiplier, consists of the powers $1,2,\ldots,2^{n-1}$
+with either no changes, the largest power increased by one, or each of
+the largest two powers increased by one. In particular it contains a
+unit run of length $n-2$.
+\end{theorem}
+\begin{theorem}\label{all}
+For odd $t\ge3$, put $s=(t-1)/2,\ B=2^{t-1}-1$ and define
+\[
+ L(D)=2^{6t^D},\quad W(D)=2t^2\,2^{(2B+1)L(D)},\quad M_0=1.
+\]
+For $0\le i<s$ take $D_i=s!M_i^s,\ M_{i+1}=W(D_i)$, then put
+\[
+ D=s!M_s^s,\quad H=sD^{s+1},\quad C=16sD^6 H^3.
+\]
+Given $h\ge1$, every exact system of rank
+\[
+ n\ge (t+h+D+H+C+M_s+16)^8
+\]
+contains a signed run of length $h$. Using $\max(h,1+\lfloor\log_2 t\rfloor)$
+in this bound ensures a unit run. For $t=1$, $n\ge h$ suffices by the
+one-hole classification \cite{cgkl}.
+\end{theorem}
+This provides a computable upper bound. Testing all smaller ranks by finite
+enumeration could determine the least starting rank, but the tower already
+requires three iterations at $t=7$.
+
+\section{A finite Fourier test}
+Let $c=\tfrac12\sum_{a\in A}a$ modulo $N$. Complementing subsets pairs all
+occupied residues about $c$, so the $t$ missing residues have centered form
+$0,\pm u_1,\ldots,\pm u_s$. Put $\zeta=e^{2\pi i/N}$,
+$g=(\zeta^{u_1},\ldots,\zeta^{u_s})$, $\Gamma=\langle g\rangle$, and
+$F=1+\sum(X_i+X_i^{-1})$. We recall the following exact inputs from
+\cite[Section 2]{odd}. The grid has order $N$, and at $1\le k<N$,
+\[
+ |F(g^k)|=\prod_{a\in A}|1+\zeta^{ak}|.
+\]
+Each $d_a=\gcd(a,N)$ is at most $t$, and at most $\log_2t$ coins are
+divisible by any one prime. In particular $\sum_a(d_a-1)\le t^3$:
+every nonunit coin has a prime divisor at most $t$ and there are at
+most $t\log_2 t$ such coins. The grid product is
+$t\,2^{\sum_a(d_a-1)}$. On each coset of a subgroup of order $Q$,
+the geometric mean is at least
+$\exp(-(tn\log N+n\log2)/Q)$. Indeed each coin contributes a product
+$(1+y^{Q/e})^e$ with $e=\gcd(a,Q)\le t$, for an $N$th root $y$;
+the correction at frequency zero costs at most $n\log2$.
+
+For use below, take $n\ge t+2$, $N\ge4^s$ and
+$2(t+1)(n+1)^2\,2^{-n/s}\le1/2$. Divide the $s$ coordinate circles into
+$J_0=\lfloor(N-1)^{1/s}\rfloor$ arcs each. Two grid points lie in the
+same box. Their nonzero frequency difference $p$ gives integer coordinates
+$v_i\equiv p u_i\bmod N$ with $|v_i|\le N/J_0$. Writing $d'=\gcd(p,N)$,
+the $v_i$ are multiples of $d'$ and at least one is nonzero. Hence
+$Q=N/d'\ge J_0\ge N^{1/s}/2$. On each coset of $\langle p\rangle$ our
+samples lie on a real trigonometric polynomial of degree
+$D'\le Q/J_0$, with at most $t$ surviving terms. By the geometric mean
+bound its supremum exceeds $1/2$. Some coefficient has magnitude at
+least $1/(2t)$.
+
+For a trigonometric sum with $m$ distinct integer frequencies and a
+coefficient of magnitude $c'>0$, a sublevel set of positive measure
+$\alpha$ where $|f|\le\epsilon$ satisfies
+\[
+                \epsilon\ge c'(\alpha/2)^{\,2^{m-1}-1}.
+\]
+For one term this is immediate. For $m>1$ subtract a multiple of $f(x)$
+from $f(x+y)$ that cancels one term other than the distinguished term.
+The translations for which the distinguished coefficient drops below
+$c'\alpha$ have measure $2\arcsin(\alpha/2)/\pi\le\alpha/2$. The average
+measure of the overlap with its translate is $\alpha^2$, and the discarded
+translations contribute at most $\alpha^2/2$. A surviving translation
+has overlap at least $\alpha^2/2$. On it the new sum has magnitude at most
+$2\epsilon$; applying induction proves the claim. A real degree-$D'$
+polynomial has at most $4D'$ boundary points for the interval
+$(-\epsilon,\epsilon)$ unless constant. Counting the equally spaced
+samples thus adds at most $8D'/Q$. Including the constant case gives
+\[
+ \Pr_\Gamma\{|F|<\epsilon\}\le4t\epsilon^{1/B}+16N^{-1/s}
+             \qquad(0<\epsilon\le1).
+\]
+Every grid value is at least $(2/N)^n$ by the Fourier identity. Integrating
+this tail shows that clipping $\log|F|$ below $-BL\log2$ adds at most
+$4tB2^{-L}+16n(n+1)2^{-n/s}$ to its grid mean.
+
+For $L\ge1$ an integer, let $J=t^2 2^{(2B+1)L}$ and on the torus set
+\[
+ P_J=\log t-\tfrac12\sum_{j=1}^{J}(1-|F|^2/t^2)^j/j,\qquad
+ E_n=(t+t^3)2^{-n}+16n(n+1)2^{-n/s}.
+\]
+The logarithmic series shows that $P_J\ge\log|F|$. For $|F|\ge2^{-BL}$
+the omitted tail is at most $t^2 2^{2BL}/(2(J+1))\le2^{-L}$.
+Monotonicity in $|F|$ extends this upper estimate with the clipped log
+to the entire torus. The grid product identity therefore gives
+\begin{equation}\label{test}
+        \int_\Gamma P_J\le (4tB+1)2^{-L}+E_n .
+\end{equation}
+All group integrals here are normalized Haar integrals. All characters of
+$P_J$ have coordinate norm at most $2J$. If a group $K$ containing
+$\Gamma$ has mean $\int_K\log|F|$ above the right side, the two groups
+disagree on the annihilation of one of these characters. This is because
+a character averages to zero or one according to its restriction.
+
+\section{Five holes}
+Here $s=2,B=15$. At $n\ge14\,000$ the preceding hypotheses hold and
+$E_n<2^{-n/4}$: already at $n=128$ the inequalities
+$260<2^{3n/4}$ and $32n(n+1)<2^{n/4}$ hold and their margins grow.
+On $\T^2$ the mean of $\log|F|$ is at least $(\log2)/6>1/10$:
+Jensen in $Y$ is nonnegative everywhere, while for angles
+$|x|\le1/12$ the polynomial $Y^2+(1+2\cos(2\pi x))Y+1$
+has a root of magnitude greater than two. In \eqref{test} take $L=12$.
+Since $301\cdot2^{-12}+2^{-n/4}<1/10$, there is a nonzero relation
+$v$ of norm at most $M=50\cdot2^{372}<2^{378}$. Write $v=a v_0$ with
+$v_0$ primitive. If $d$ is the order of $v_0$ on the grid then
+$d\mid a$, $d\le M$. The group $K=\operatorname{ann}(dv_0)$ consists
+of $d$ circles, each visited by the grid, and the relations of $\Gamma$
+and $K$ agree on the entire rational line through $v_0$.
+
+Write $\nu=\int_K\log|F|$. Up to coordinate signs and permutation let
+$(a,b)$, $0\le a\le b$, be the primitive circle direction.
+If $a=0$, each fiber gives a monic quadratic up to a phase, and the
+identity fiber has a root of magnitude greater than two. If $a=b$, then
+$a=b=1$, and on $Y=\eta X$ the leading coefficient is $1+\eta$.
+The product of its magnitudes over $\eta^d=1$ is two since $d$ is odd.
+In either case $\nu\ge(\log2)/d$.
+
+For $0<a<b$ each fiber has leading coefficient of magnitude one and
+nonnegative logarithmic measure. The identity fiber gives a monic
+integer polynomial of five terms. Dobrowolski's Theorem~1 \cite{dob}
+bounds its ordinary Mahler measure, if above one, below by
+$1+\exp(-.785\,3^{\lfloor(5-2)/4\rfloor}25\log5)$.
+The exponent in magnitude is below $32$. Since $\log(1+x)\ge x/2$
+for $0\le x\le1$ and $\log2>2/3$, its logarithmic measure exceeds
+$2^{-49}$. Thus $\nu>2^{-49}/d$ in this case.
+
+If the identity fiber is cyclotomic, the torsion-pair classification
+in \cite[Section 3]{five} leaves only $(1,2),(1,3),(3,4)$. It enumerates
+the torsion zeros of $1+X+X^{-1}+Y+Y^{-1}$ and uses simplicity along
+these directions. If $d=1$ the required profile has been obtained.
+If $d>1$, use $(e,f)=(0,1),(0,1),(-1,-1)$ respectively, with $af-be=1$.
+Write $(X,Y)=(\eta^e z^a,\eta^f z^b)$, $\eta^d=1$. The fiber polynomial
+normalized to be monic is
+\[
+ z^{2b}+\eta^{e-f}z^{b+a}+\eta^{-f}z^b+
+           \eta^{-e-f}z^{b-a}+\eta^{-2f}.
+\]
+Newton sums $S_j$ of its roots and finite-character orthogonality give
+\[
+\begin{array}{c|c|l|l}
+(a,b)&j&S_j&d^{-1}\sum_{\eta^d=1}|S_j|^2\\ \hline
+(1,2)&5&-\eta^{-5}+5\eta^{-4}-5\eta^{-3}+5\eta^{-2}
+              &66\ (d=3),\ 76\ (d\ge5)\\
+(1,3)&7&-7\eta^{-3}+7\eta^{-2}&98\\
+(3,4)&7&-1+7\eta-7\eta^2&99 .
+\end{array}
+\]
+Each last value exceeds $(2b+1)^2$. On some fiber
+$2b\exp(j\mm(F_\eta))\ge |S_j|>2b+1$ by Jensen. Hence
+$\nu>1/(63d)$ using $\log(1+1/(2b))\ge1/(2b+1)$.
+
+In every case other than the desired three profiles we have
+$\nu>2^{-427}$. Take $L=438$ in \eqref{test}; its right side is
+less than $2^{-428}$. This forces a relation $w$ of norm at most
+$50\cdot2^{31\cdot438}$ that is independent of $v$. Faithfulness implies
+$N\le|\det(v,w)|\le2M\|w\|_\infty$, whose base-two logarithm is below
+$1+378+6+31\cdot438=13\,963$. This contradicts $N>2^{14\,000}$.
+The surviving three centered profiles are unit multiples of
+$\{0,\pm1,\pm2\},\{0,\pm1,\pm3\},\{0,\pm3,\pm4\}$, since their two
+coordinates jointly generate the group. The reconstruction in
+\cite[Section 4]{five} applies once $n\ge4,\ N/3>5$: for a unit the
+signed doubling orbit is longer than $n$; a nonunit coin can only have gcd
+three and cannot supply an entire orbit. Thus the three explicit systems,
+whose holes realize these profiles, exhaust the possibilities. This
+proves Theorem~\ref{five}.
+
+\section{An explicit recursion for a general odd shift}
+For a nonzero integer Laurent polynomial with at most $u\ge2$ terms
+and positive logarithmic Mahler measure, we use
+\begin{equation}\label{sep}
+                       \mm(P)\ge2^{-2^{4u}} .
+\end{equation}
+First remove any monomial factor. The univariate exponent in \cite{dob}
+is at most $.785\,3^{(u-2)/4}u^2\log u$, and the inequality
+follows from $\log(1+x)\ge x/2$ and $\log2>2/3$
+(for example $3^{(u-2)/4}\le2^{u/2}$, $u^2\le2^{2u-1}$,
+$\log u\le2^{u/2}$). An integer monomial of positive measure is immediate.
+For several variables, Lawton's theorem \cite{lawton} gives univariate
+monomial specializations with logarithmic measures converging to
+$\mm(P)$. Eventually these are positive and each has at most $u$ terms.
+
+Suppose $i<s$ independent relations of norm at most $M_i$ have been
+found. Let $V$ be their rational span, $T=\Gamma^\perp\cap V$ and
+$K=\operatorname{ann}(T)$. Relations on $V$ agree for the two groups.
+The grid projects onto all components, since its restriction on the
+component dual $(V\cap\Z^s)/T$ is faithful. This quotient is cyclic
+of odd order $d\le D_i$: its order divides the index of the original rows
+in their saturated lattice, the gcd of their maximal minors. At $i=0$
+take $d=1,K=\T^s$. In split torus coordinates the product $P$ of the
+$d$ component restrictions is a nonzero integer Laurent polynomial with
+at most $t^d$ terms. Each factor is nonzero because its component is
+visited, and the coefficients of the product are rational algebraic
+integers by Galois symmetry. In particular $\mm(P)=d\nu\ge0$, where
+$\nu=\int_K\log|F|$. If positive, \eqref{sep} gives
+$\nu\ge2^{-2^{5t^{D_i}}}$, absorbing the factor $d$.
+
+At $L=L(D_i)$ the right side of \eqref{test} is strictly below this
+last bound. Here are elementary margins: for $n$ as in Theorem~\ref{all},
+$n\ge2^{8s+8}$, $n/(2s)>L(D_i)$, and
+$E_n<2^{-n/(2s)}$. For the last estimate compare
+$2(t+t^3)$ and $32n(n+1)$ with $2^{n/(2s)}$ at $n=2^{8s+8}$,
+after which the exponential-to-polynomial ratios increase. The same
+margin gives the prerequisites for \eqref{test}; also
+$(4tB+2)2^{-L(D_i)}<2^{-2^{5t^{D_i}}}$. The test thus forces a new
+independent relation of norm $\le W(D_i)=M_{i+1}$. After $s$ such
+steps we would have $N\le s!M_s^s=D$, impossible. At an earlier stage
+the mean must therefore vanish.
+
+We give the effective constants for the zero-measure structure from
+\cite[Sections 3--4]{odd}. The torus part has a basis in which every
+ambient coordinate has exponents of magnitude $\le H$. Indeed,
+choose an invertible $i$-column minor with determinant of absolute
+value $\delta\le D$. Project the integral kernel onto the remaining
+$w=s-i$ coordinates. The image contains $\delta\Z^w$ by the adjugate
+formula; its index is $\le\delta^w$. A Hermite basis has entries
+$\le\delta^w$. Lifting by Cramer's rule gives omitted coordinates
+of magnitude at most $wD\delta^w\le H$, and a basis of the entire
+integral kernel. For $i=0$ use the standard basis.
+
+Every coordinate width of $P$ is now at most $2dH$. Boyd's
+multivariate Kronecker theorem \cite{boyd} factors it, up to a monomial
+and sign, as cyclotomic polynomials $\Phi_v(Z^a)$ in primitive
+directions. Widths add under products. At least one coordinate width
+of each factor is at least $\varphi(v)$, so $v\le2(2dH)^2$ using
+$\varphi(v)\ge\sqrt{v/2}$. The sum of the widths bounds the total
+number of split linear binomials, over all components with multiplicity,
+by $2sdH$. Regroup these on a component of order $e$ into Galois
+orbits over $\mathbb Q(\zeta_e)$. The relative cyclotomic product
+in \cite[Section 3]{odd} costs at most $v$ binomials per orbit by
+M\"obius inversion on divisors of $\operatorname{rad}(v)$. Thus the
+sum of absolute exponents at any component is at most $16sd^3H^3$.
+
+For precision, the reconstruction uses
+$L_a(k)=\log|1+\zeta^{ak}|$. A binomial $1-\chi$ in a component factor
+contributes a single $L_a$ to the log ratio under doubling, by
+$(1-X^2)/(1-X)=1+X$. Component scalars cancel on subtracting the
+identity at $uk$ for $u\equiv1\bmod d$. There are at most $d$ component
+order types. Isolating an exact order costs at most $d$ subgroup
+indicators by M\"obius inversion. Removing each indicator along an odd
+prime divisor chain costs at most the product of $(\ell+1)/(\ell-1)$
+along that chain, hence at most $d$ \cite[localization lemma]{odd}.
+The resulting rational coefficient vector has absolute mass at most
+$16sd^6H^3\le C$.
+
+Let $m_A$ indicate the occupied signed classes and $b=(S_2-I)m_A$, with
+$S_v$ denoting multiplication by $v$ on classes. The subset-sum
+reconstruction theorem of Glaudo and Kravitz \cite{gk} applied as in
+\cite[Section 4]{odd} gives $\|(I-S_u)b\|_1\le4C$ for each unit
+$u\equiv1\bmod d$: the difference after coefficient subtraction has
+zero binomial logarithm at every frequency, so is constant on doubling
+orbits; subtract its orbit average. Any supported point of $b$ has
+order at least $N/t$. Its orbit under these units has size at least
+$\sqrt{N/(2t)}/(2d)$ by the totient inequality. The unit average of
+$b$ has pointwise magnitude below $1/2$ on its support, because
+$\|b\|_1\le2n$ and $N>128td^2n^2$ at the stated rank. Integrality
+now gives $\|b\|_1\le8C$. Any full occupied doubling orbit has length
+at least $h$, since otherwise its coin order divides $2^j\pm1$ for
+$j<h$, contrary to $N/t>2^{h-1}+1$. Otherwise there are at most
+$8C$ runs covering $n>8Ch$ coins. This gives the required run.
+Finally any prime common to its starting coin and $N$ divides every
+coin in that run, impossible once its length exceeds $\log_2t$.
+This proves Theorem~\ref{all}.
+
+\paragraph{Computational scope.}
+The proofs are analytic. The independent exact checks in the supplement
+verify the five-hole power sums by Newton recursion and by traces of
+companion matrices, the inequalities consumed by the finite tests, and
+small lattice determinants. At shift three they check
+$(1+z)F(z^2)=z^{-1}(1+z^3)F(z)$ and compare the signed variation with
+direct enumeration through rank six. These tests do not enumerate the
+systems at rank $14\,000$.
+
+\section*{AI-use disclosure}
+The author directed the research. OpenAI Codex (GPT-6) developed and drafted
+the arguments, wrote the programs and conducted separate computational
+and mathematical reviews. The present proof quantifies the earlier
+AI-assisted classification preprints \cite{five,odd}. Independent human
+refereeing is outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu, \emph{The Erd\H{o}s distinct subset sums problem in a modular setting}, Acta Arith. 217 (2025), 295--307, \href{https://doi.org/10.4064/aa231107-13-9}{journal article}.
+\bibitem{five} J. Johnson, \emph{Exact binary subset sums modulo $2^n+5$}, 2026, \href{https://doi.org/10.5281/zenodo.24753738}{archived preprint}.
+\bibitem{odd} J. Johnson, \emph{Classification and enumeration of distinct subset sums at fixed odd modular shifts}, corrected version, 2026, \href{https://doi.org/10.5281/zenodo.24755355}{archived preprint}.
+\bibitem{dob} E. Dobrowolski, \emph{Mahler's measure of a polynomial in terms of the number of its monomials}, Acta Arith. 123 (2006), 201--231, \href{https://www.impan.pl/shop/publication/transaction/download/product/83526}{Theorem 1}.
+\bibitem{lawton} W. M. Lawton, \emph{A problem of Boyd concerning geometric means of polynomials}, J. Number Theory 16 (1983), 356--362, \href{https://doi.org/10.1016/0022-314X(83)90063-X}{journal article}.
+\bibitem{boyd} D. W. Boyd, \emph{Kronecker's theorem and Lehmer's problem for polynomials in several variables}, J. Number Theory 13 (1981), 116--121, \href{https://doi.org/10.1016/0022-314X(81)90033-0}{journal article}.
+\bibitem{gk} F. Glaudo and N. Kravitz, \emph{Reconstructing a set from its subset sums: 2-torsion-free groups}, Discrete Anal. (2024), paper 14, \href{https://doi.org/10.19086/da.125856}{journal article}.
+\end{thebibliography}
+\end{document}

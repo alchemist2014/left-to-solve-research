@@ -1,0 +1,52 @@
+{
+  "first_character_cutoff_bits": 440,
+  "log2_reciprocal_mahler_gap_upper_bound": "2^1326",
+  "elementary_second_clipping_parameter": "2^1328",
+  "elementary_sufficient_rank": "2^1340",
+  "sparse_second_clipping_parameter": 660,
+  "sufficient_rank": 21000,
+  "power_sums": [
+    {
+      "a": 1,
+      "b": 2,
+      "power": 5,
+      "Laurent": {
+        "-5": -1,
+        "-4": 5,
+        "-3": -5,
+        "-2": 5
+      },
+      "energies": {
+        "0": 76,
+        "3": 66
+      }
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "power": 7,
+      "Laurent": {
+        "-3": -7,
+        "-2": 7
+      },
+      "energies": {
+        "0": 98
+      }
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "power": 7,
+      "Laurent": {
+        "0": -1,
+        "1": 7,
+        "2": -7
+      },
+      "energies": {
+        "0": 99
+      }
+    }
+  ],
+  "primitive_line_checks": 9904,
+  "independent_determinants": 8944
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "rank": 1,
+    "tested": 2,
+    "exact": 2,
+    "maximum_signed_variation": 2
+  },
+  {
+    "rank": 2,
+    "tested": 3,
+    "exact": 3,
+    "maximum_signed_variation": 2
+  },
+  {
+    "rank": 3,
+    "tested": 10,
+    "exact": 5,
+    "maximum_signed_variation": 2
+  },
+  {
+    "rank": 4,
+    "tested": 126,
+    "exact": 9,
+    "maximum_signed_variation": 2
+  },
+  {
+    "rank": 5,
+    "tested": 6188,
+    "exact": 12,
+    "maximum_signed_variation": 2
+  },
+  {
+    "rank": 6,
+    "tested": 1107568,
+    "exact": 33,
+    "maximum_signed_variation": 2
+  }
+]
