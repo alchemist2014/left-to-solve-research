@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathcal T}
+\title{Counting and ranking the exceptions to a digit rule for binary cyclotomic coset leaders}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For odd $d$, order the least representatives of the nonzero doubling orbits modulo $N=2^d+1$ from greatest to least. An initial block below the largest follows a base-four digit rule. We count the exceptions by two parameters of their binary expansions and determine the second exception explicitly. The distance between the first two exceptions has order $N^{1/3}$ on two classes of $d$ modulo six and $N^{2/3}$ on the third. On each class every fixed exceptional rank is eventually a computable quadratic in a power of two. Uniformly up to a rank of order $\sqrt N/d$, the $J$th exceptional offset has order $N^{2/3}J^{2/3}/(1+\log J)^{4/3}$.
+\end{abstract}
+\section{Which leaders are counted}
+For odd $d\ge5$, put $N=2^d+1$, $B=(N-3)/6$, and write $d=3H+2+s$ with $H$ odd and $s\in\{0,2,4\}$. A leader is the least positive ordinary residue in a doubling orbit. Order the offsets $0\le c<B$ such that $B-c$ is a leader and $c/2$ is not an integer with only digits 0 and 1 in base four. Call the resulting increasing sequence $c_1,c_2,\ldots$; it enumerates the exceptions to the Moser--de Bruijn digit rule. The largest leader $N/3$ lies above $B$. Liu et al. gave the five largest leaders for odd $d\ge11$ \cite{liu}. Zhu, Liu and Wu gave general representatives and sizes for cyclotomic cosets \cite{zhu}. The preceding note \cite{first} identifies the growing initial digit-selected block and $c_1$. We recall its structural argument because the exceptional rank has a different meaning from the overall rank among all leaders.
+
+For $1\le a<N$, the binary expansion of $a/N$ repeats $w\bar w$, where $w$ consists of the $d$ binary digits of $a-1$, padded on the left. Multiplication by two rotates the expansion. The least rotation gives the leader. In the infinite expansion mark every index at which two consecutive digits coincide. The marks are periodic modulo $d$. If none occur the word alternates. Otherwise record their positive cyclic gaps. Within a gap of odd length the next marked bit equals the starting marked bit; for even length it is its complement. Thus the number of even gaps is odd by antiperiodicity and the number of odd gaps is odd since the sum of the lengths is $d$. Conversely a cyclic list of lengths satisfying these conditions determines one orbit: build the bits by alternating except at the marks. The two choices of starting bit agree up to translation by $d$. Cyclic gaps are taken up to rotation only, including lists with a shorter period.
+
+The least rotation begins at a zero doublet preceding a shortest odd gap. Indeed compare against $0.00101010\ldots=1/6$: after a starting $00$, the first divergence follows the next mark. An odd gap $g$ repeats a zero where the reference has a one, at index $g+1$ counting from zero; an even gap repeats a one. Consequently shorter minimum odd gaps give smaller leaders. There is exactly one odd gap precisely for a digit-selected leader. To see this, start at its unique odd gap. All subsequent marks before position $d$ occur at odd indices. Since the leader is odd (an even leader would have a smaller predecessor), its $d$-digit word ends in 0. It therefore has the form $00\,u_1\cdots u_{(d-3)/2}\,0$ with each $u_i=01$ or $10$. Conversely every such word has its only even-index mark at zero and one odd gap. The all-$10$ choice corresponds to $B$; changing an individual pair to $01$ subtracts twice a power of four. Higher digit positions exceed $B$. Thus an exception has at least three odd gaps.
+
+For an exceptional leader with shortest odd gap $h$, the tail of the reference after its divergent bit is $.010101\ldots=1/3$ in units of that bit, and the actual tail lies in $[0,1]$. Multiplying the difference by $N$ gives
+\begin{equation}
+   \frac{N2^{-h}}{12}\ <\ c+\tfrac12\ <\ \frac{N2^{-h}}{3}.\label{width}
+\end{equation}
+Equality would require an all-zero or all-one tail, impossible since $0<a/N<1$ has odd denominator.
+
+\section{Exact counts throughout the gap range}
+\begin{theorem}\label{inventory}
+Let $p,h$ be positive odd integers and $W=(d-ph)/2$. The number of positive doubling orbits with exactly $p$ odd gaps, each at least $h$, is zero for $W<1$. Otherwise it equals
+\[
+ I_d(p,h)=\frac1p\sum_{r\mid\gcd(p,W)}\!
+ \varphi(r)\binom{W/r+p/r-1}{p/r-1}\,2^{W/r-1}.
+\]
+Summing over odd $p\ge3$ counts all exceptions with shortest odd gap at least $h$. Equivalently this sum counts the ordinary numerical offsets $c+1/2<N/(3\cdot2^h)$. Thus the formula gives exact cumulative exceptional ranks on a geometric sequence of numerical thresholds.
+\end{theorem}
+\begin{proof}
+Read one block from each odd gap to just before the next odd gap. Such a block consists of an odd gap $h+2a$, $a\ge0$, followed by a possibly empty ordered sequence of even gaps $2b$, $b\ge1$. Count excess half-length by $x$ and the number of even gaps by $y$. The ordinary generating function for a block is
+\[
+ A(x,y)=(1-x)^{-1}\left(1-\frac{yx}{1-x}\right)^{-1}=\frac1{1-(1+y)x}.
+\]
+The cyclic group on $p$ block positions acts on ordered configurations. A rotation of order $r$ fixes exactly configurations with $r$ repetitions; $r$ must divide $W$ as well as $p$. There are $\varphi(r)$ such rotations. Because $r$ is odd, the total number of even gaps is odd just when the repeated segment has odd parity. At positive weight $v=W/r$, the parity-filtered coefficient for $b=p/r$ ordered blocks is
+\[
+ [x^v]\frac{A(x,1)^b-A(x,-1)^b}{2}
+ =2^{v-1}\binom{v+b-1}{b-1}.
+\]
+At weight zero this coefficient vanishes. Orbit-counting by averaging fixed points proves the formula. In \eqref{width} the lower endpoint for gap $h-2$ equals the upper endpoint for gap $h$. The strict inequalities give the numerical threshold characterization, also for $h=1$ since every gap is positive.
+\end{proof}
+
+When $5h+2>d$ only $p=3$ can contribute exceptions. Writing $W=(d-3h)/2\ge1$, the exact cumulative rank is
+\begin{equation}
+ T(W)=\frac{\binom{W+2}2 2^{W-1}+\mathbf1_{3\mid W}2^{W/3}}3 .
+ \label{three}
+\end{equation}
+Set $T(W)=0$ for $W\le0$. Write $w_0=1+s/2$, $h=H-2k$, $W=w_0+3k$. For $k\ge0$, the three-gap condition is equivalent to $h\ge W$. Let $K=\lfloor(H-w_0)/5\rfloor$.
+
+\begin{corollary}\label{scale}
+If $K\ge0$, set $J_{\max}=T(w_0+3K)$. For $1\le J\le J_{\max}$ choose the unique $0\le k\le K$ with $T(W-3)<J\le T(W)$, $W=w_0+3k$. The shortest odd gap of the $J$th exceptional leader is $H-2k$. Uniformly on this range,
+\[
+ c_J\asymp N^{2/3}\frac{J^{2/3}}{(1+\log J)^{4/3}},
+ \qquad J_{\max}\asymp d^2N^{1/5}\quad(d\longrightarrow\infty).
+\]
+All comparison constants can be chosen independent of $d,s,J$.
+\end{corollary}
+\begin{proof}
+The shortest-gap comparison and \eqref{three} give the stated integer endpoints. At these ranks $J\asymp(1+W)^2 2^W$ since consecutive admissible $W$ differ by three; the bounded initial cases are absorbed in the constants. Equation \eqref{width} gives $c_J\asymp N2^{-H+2k}\asymp N^{2/3}2^{2W/3}$. Eliminate $2^W$ using $1+W\asymp1+\log J$. Finally $w_0+3K=d/5+O(1)$.
+\end{proof}
+
+
+The same estimate for $c_J$ holds substantially beyond the range where every contributing cycle has three odd gaps. Let $S_d(h)=\sum_{p\ge3,\ p\ {\rm odd}}I_d(p,h)$, with zero terms omitted.
+\begin{corollary}\label{larger}
+Let $h_*$ be the least positive odd integer at least $2\log_2(2(d+1))$. If $h_*\le H$, the estimate for $c_J$ in Corollary~\ref{scale} holds for
+\[
+            1\le J\le S_d(h_*),\qquad
+            S_d(h_*)\asymp \sqrt N/d\quad (d\longrightarrow\infty).
+\]
+\end{corollary}
+\begin{proof}
+At each odd $h_*\le h\le H$, put $W=(d-3h)/2$. The three-gap contribution is $T(W)$. For $p\ge5$ to contribute, $v=W-(p-3)h/2\ge1$, so $W>h$ and $d=2W+3h<5W$. Rooting at one of the $p$ odd gaps bounds the number of orbits above by the number of ordered lists. From the parity-filtered coefficient used in Theorem~\ref{inventory} this gives
+\[
+ I_d(p,h)\le 2^{v}(d+1)^{p-1}.
+\]
+As $T(W)\ge W^2 2^W/12$, the ratio to $T(W)$ is at most an absolute constant times $((d+1)2^{-h/2})^{p-3}$. The expression in parentheses is at most $1/2$. Summing over $p$ gives $T(W)\le S_d(h)\ll T(W)$ throughout the range. For any included $J$, its shortest gap is the unique $h$ with $S_d(h+2)<J\le S_d(h)$, setting $S_d(H+2)=0$. If $h<H$, the lower endpoint is at least $T(W-3)$; if $h=H$, then $1\le W\le3$ and both $J$ and $T(W)$ are absolutely bounded. Thus $J\asymp(1+W)^2 2^W$ on every layer, including the first. The elimination in Corollary~\ref{scale} applies unchanged. Finally $h_*=2\log_2 d+O(1)$ after rounding to odd, so $W=d/2-3\log_2 d+O(1)$ at the last layer. This proves the last estimate.
+\end{proof}
+
+\section{Quadratic formulas at fixed exceptional rank}
+\begin{theorem}\label{poly}
+Fix $J\ge1$ and $s\in\{0,2,4\}$. There exist explicit rational polynomials $P_{1,s},\ldots,P_{J,s}$ of degree two such that $c_j=P_{j,s}(2^H)$ for all $1\le j\le J$ as soon as the following effective bound holds. Take the least $k\ge0$ such that $T(w_0+3k)\ge J$ and require
+\[
+                  H-2k>2(w_0+3k).
+\]
+The resulting sufficient lower bound on $H$ grows at most logarithmically in $J$.
+\end{theorem}
+\begin{proof}
+Put $h=H-2k$ and $W=w_0+3k$. Every candidate among the first $J$ has exactly three odd gaps $h+2a_i$, $a_i\ge0$, with all even gaps at most $2W<h$. These are precisely the cyclic lists counted by \eqref{three}. Their lengths have fixed relative order and parity as $H$ increases. To compare two possible starts with initial $00$, skip equal gaps, complementing the starting bit after each even gap. At the first unequal gap the shorter word repeats the bit at the new mark and the longer word alternates. Thus the decision depends only on relative lengths and parity. Identical cyclic sequences give the same start word, so ties create no ambiguity. It follows that the least rotations and the order among the finitely many cycles stay fixed.
+
+In writing the $d$-bit word, appending a gap of length $g$ multiplies the current value by $2^g$ and adds $(2^{g-1}-1)/3$ for odd $g$ or $(2^{g-1}-2)/3$ for even $g$ at a zero doublet. At a one doublet the appended value is its complement in $2^g-1$. For the three odd gaps $2^g$ is a rational multiple of $2^H$, and the even lengths are constant. Thus $c=B-1-\mathrm{val}(w)$ is polynomial of degree at most three in $2^H$. Equation \eqref{width} bounds each $c$ above and below by positive constant multiples of $2^{2H}$ for large $H$ (all candidate shortest lengths are $H+O_{J}(1)$). Its degree is exactly two with positive leading coefficient. Enumerating the lists at the first admissible $H$ and applying the displayed concatenation gives exact coefficients. The logarithmic bound follows from \eqref{three}.
+\end{proof}
+
+\section{The second exceptional leader}
+Put $U=2^H$. For every odd $d\ge7$ the first two offsets and their difference are as follows:
+\[
+\begin{array}{c|c|c|c}
+s & c_1 & c_2 & c_2-c_1\\\hline
+0 & 2U(U+1)/3 &(6U^2-2U-2)/3 &(4U^2-4U-2)/3\\
+2 & 2U(4U+1)/3 &(8U^2+6U-2)/3 &(4U-2)/3\\
+4 & 8U^2-2U &(24U^2-2U-2)/3 &(4U-2)/3
+\end{array}
+\]
+At $d=5$ there is only one exception, $c_1=4$. The first column of offsets is the result of \cite{first}. In particular the spacing exponent is $2/3$ for $d\equiv5\pmod6$ and $1/3$ for $d\equiv1,3\pmod6$.
+
+For completeness, the finite comparisons determining $c_2$ are:
+\[
+\begin{array}{c|c|c|c|l}
+s& k & W &T(W)&\text{runner-up gaps in canonical order}\\\hline
+0&1&4&40&(H-2,2,H,H+2)\\
+2&0&2&4 &(H,H,2,H+2)\\
+4&0&3&14&(H,2,H+2,H+2)
+\end{array}
+\]
+These rows follow by the following finite enumeration. Choose three ordered nonnegative $a_i$ with $\sum a_i<W$. List all ordered compositions of $W-\sum a_i$ into an odd number of positive parts, double those parts, and interleave them with the three $h+2a_i$ in cyclic order. Identify rotations. For each cycle form the $d$-bit word for each zero-doublet start by the concatenation in Theorem~\ref{poly}. Sort by the least word of each cycle, greatest first, and take the second. This is a certificate on 58 cycles; executing it at $H=11,7,7$ respectively suffices by Theorem~\ref{poly}. Substitution into the concatenation formula gives the displayed quadratics. For the remaining cases the same formulas follow by direct checks modulo $N$: for $s=0$ one needs $d=11,17,23,29$; for $s=2$ one needs $d=7,13,19$; for $s=4$ one needs $d=9,15,21$. The archived interval-count checker handles all of them and further degrees.
+\section*{Verification and contributions}
+The accompanying programs compare every positive orbit and each applicable $(p,h)$ through odd degree 21, compare the total gap inventory to modular fixed-point counts at the 151 odd degrees through 301, and check the two sides of the second-offset boundary at every odd degree 7 through 93. Exact interval counts also check the first sixteen archived quadratics on each progression at degrees 35, 43 and 51. These finite tests supplement the arguments for unbounded $d$.
+\section*{AI-use disclosure}
+The author directed the research. OpenAI Codex (GPT-6) developed the proofs, computed the certificates, wrote the manuscript and carried out separate verification passes. External peer review is pending.
+\begin{thebibliography}{9}
+\bibitem{liu} Y. Liu, R. Li, Q. Fu, L. Lu and Y. Rao, Some binary BCH codes with length $n=2^m+1$, \emph{Finite Fields and Their Applications} \textbf{55} (2019), 109--133. \href{https://doi.org/10.1016/j.ffa.2018.09.005}{Journal article}.
+\bibitem{zhu} L. Zhu, J. Liu and H. Wu, Explicit representatives and sizes of cyclotomic cosets and their application to cyclic codes over finite fields, \emph{Finite Fields and Their Applications} \textbf{111} (2026), 102761. \href{https://doi.org/10.1016/j.ffa.2025.102761}{Journal article}.
+\bibitem{first} J. Johnson, The first exceptions to a digit rule for binary cyclotomic coset leaders, research preprint (2026). \href{https://doi.org/10.5281/zenodo.24759263}{Version 1}.
+\end{thebibliography}
+\end{document}

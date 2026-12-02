@@ -1,0 +1,107 @@
+[
+  {
+    "d": 5,
+    "positive_orbits": 4,
+    "exceptions": 1,
+    "thresholds": 6,
+    "first_four": [
+      4
+    ]
+  },
+  {
+    "d": 7,
+    "positive_orbits": 10,
+    "exceptions": 5,
+    "thresholds": 12,
+    "first_four": [
+      12,
+      14,
+      16,
+      18
+    ]
+  },
+  {
+    "d": 9,
+    "positive_orbits": 30,
+    "exceptions": 21,
+    "thresholds": 20,
+    "first_four": [
+      28,
+      30,
+      44,
+      46
+    ]
+  },
+  {
+    "d": 11,
+    "positive_orbits": 94,
+    "exceptions": 77,
+    "thresholds": 30,
+    "first_four": [
+      48,
+      122,
+      124,
+      126
+    ]
+  },
+  {
+    "d": 13,
+    "positive_orbits": 316,
+    "exceptions": 283,
+    "thresholds": 42,
+    "first_four": [
+      176,
+      186,
+      192,
+      194
+    ]
+  },
+  {
+    "d": 15,
+    "positive_orbits": 1096,
+    "exceptions": 1031,
+    "thresholds": 56,
+    "first_four": [
+      496,
+      506,
+      688,
+      698
+    ]
+  },
+  {
+    "d": 17,
+    "positive_orbits": 3856,
+    "exceptions": 3727,
+    "thresholds": 72,
+    "first_four": [
+      704,
+      2026,
+      2032,
+      2042
+    ]
+  },
+  {
+    "d": 19,
+    "positive_orbits": 13798,
+    "exceptions": 13541,
+    "thresholds": 90,
+    "first_four": [
+      2752,
+      2794,
+      2816,
+      2818
+    ]
+  },
+  {
+    "d": 21,
+    "positive_orbits": 49940,
+    "exceptions": 49427,
+    "thresholds": 110,
+    "first_four": [
+      8128,
+      8170,
+      10944,
+      10986
+    ]
+  }
+]
