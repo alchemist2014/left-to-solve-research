@@ -1,0 +1,36 @@
+{
+  "configurations": 240,
+  "ordered_collisions": 3252,
+  "configurations_with_equal_high_word_collision": 10,
+  "low_odd_lifts": [
+    -3,
+    1,
+    5
+  ],
+  "high_edits": [
+    0,
+    2
+  ],
+  "low_high_lengths": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      2,
+      3
+    ]
+  ]
+}
