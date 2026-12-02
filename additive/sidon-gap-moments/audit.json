@@ -1,0 +1,14 @@
+{
+  "all_modulus_void_tests": 39524,
+  "ambient_subset_cutoffs": 142448,
+  "cyclic_parents": 2158,
+  "embedded_perfect_difference_sets": 12,
+  "exact_mass_and_mean_tails": 4,
+  "exact_unrounded_envelopes": 1536,
+  "hinge_tests": 35,
+  "integer_parents": 192,
+  "law_curvatures": 299,
+  "optimized_all_modulus_tests": 7718,
+  "rational_window_clips": 6144,
+  "sparse_modulus_parents": 1990
+}

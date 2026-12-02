@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\pos}[1]{(#1)_+}
+\title{Empty windows and a convex comparison law for gaps in dense Sidon sumsets}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $g_i$ run over the consecutive gaps of $A+A$ for an $n$-element integer Sidon set $A$ of diameter $d$, and put $h=n^{-1/2}+(d/n^2-1)_+$. For $2\le u\le1/h$, the excess length $H(u)=\sum_i(g_i-u)_+$ satisfies $uH(u)/n^2\ge 2-O(\sqrt{uh})$. This refines the endpoint-counting method behind Yu's square-gap estimate. It gives polynomial growth $\gg_p h^{2-p}$ for each normalized gap moment of order $p>2$. In the regime $h\to0$, all convex statistics admit a common lower comparison with an explicit integer law having mass $1/3$ at 2 and $8/[k(k^2-1)]$ at integers $k\ge3$. For a uniformly cut near-perfect modular Sidon set, the expected excess extends to scales $u=o(n)$ and we give bounds simultaneous over all deletions that retain the first mark. At arbitrary moduli with ratio $m/n^2\to c\ge2$, the maximum possible limiting probability of a single first mark is $1-1/c$. Erd\H{o}s, S\'ark\"ozy and S\'os's square-gap question for arbitrary integer Sidon sets remains open.
+\end{abstract}
+
+\section{The excess above a gap threshold}
+An integer Sidon set $A$ has distinct sums of unordered pairs, including repetitions. Translate its endpoints to $0,d$. Write $t=n(n+1)/2$, with $n=|A|\ge3$, and let $g_i$, $1\le i<t$, be the successive gaps in the increasing ordering of $A+A$. For $u\ge0$ and $p>0$ put
+\[
+ H(u)=\sum_{i<t}(g_i-u)_+,\qquad G_p=t^{-1}\sum_{i<t}g_i^p,\qquad
+ h=n^{-1/2}+(d/n^2-1)_+ .
+\]
+At a positive integer threshold $u$, $H(u)$ counts the empty blocks of $u$ consecutive integers between the two extreme sums. Erd\H{o}s, S\'ark\"ozy and S\'os asked if $G_2\to\infty$ along every growing family \cite{ESS}. Liu proved divergence at asymptotically minimum span via the triangular sum density \cite{Liu}. Yu obtained $G_2\ge8\log(1/h)-O(1)$ and a lower-tail bound for modular cuts \cite{Yu}. We use Yu's sliding-window variance to study the full excess profile. Ruzsa's constructions for the largest gap have different density hypotheses \cite{Ruzsa}.
+
+\begin{theorem}\label{th:ex}
+For an absolute $C$, whenever $2\le u\le1/h$,
+\[
+ \frac{uH(u)}{n^2}\ge 2-C\sqrt{uh}.
+\]
+In particular $G_p\gg_p h^{2-p}$ for fixed $p>2$ as $h\to0$, and $\max g_i\gg1/h$. When $d\le n^2$, these lower bounds have orders $n^{(p-2)/2}$ and $\sqrt n$, respectively.
+\end{theorem}
+\begin{proof}
+Put $D=\max(n^2,d)$, $k=\lceil D/\sqrt n\rceil$ and $a=n/(D+k)$. For the $D+k$ integers $j$ from $1-k$ to $D$, let $c_j=|A\cap[j,j+k)|$. We have $\sum c_j=nk$ and $\sum c_j(c_j-1)\le k(k-1)$. Each ordered pair of distinct offsets occurs in at most one translated window by uniqueness of nonzero differences. The window variance in Yu's proof therefore gives
+\[
+ \sum_j(c_j-ak)^2\le V=nk+k(k-1)-(nk)^2/(D+k).
+\]
+For $0\le z\le x\le d$, set $F(z)=|A\cap[0,z]|$ and $c=ak+\sqrt{(x+k)V}/k$. Every mark counted in $F(z)$ occurs $k$ times in windows starting by $\lfloor z\rfloor$. There are at most $z+k$ such starts. Cauchy--Schwarz on the centered counts gives $F(z)\le az+c$.
+
+The number of ordered pairs at sum at most $x$ is bounded by
+\[
+ \sum_{v\in A,\,v\le x} F(x-v)
+ \le a\int_0^x F(z)\,dz+cF(x)\le (ax)^2/2+2axc+c^2 .
+\]
+There are at most $F(x)$ diagonal pairs. Hence $M(x)=|(A+A)\cap[0,x]|$ satisfies
+\[
+ M(x)\le K(x):=(ax)^2/4+axc+c^2/2+(ax+c)/2 .
+\]
+The same estimate holds for the reflection $d-A$. Split the gaps at the ends of $[0,x]$ and $[2d-x,2d]$. The first interval has at most $M(x)$ positive-length pieces because each piece starts at a sum. Use reflection on the other interval. For pieces of total length at most $g$, their combined excess over $u$ is at most $(g-u)_+$. The two intervals have disjoint interiors. This proves the finite estimate
+\begin{equation}\label{eq:finite}
+ H(u)\ge 2x-u(M_{\rm left}(x)+M_{\rm right}(x))\ge 2x-2uK(x).
+\end{equation}
+For $h>1/6$ the theorem holds trivially on increasing $C$. Suppose $h\le1/6$. Then $D\le2n^2$, $k/D\le2h$. Also $n/k\le n^{-1/2}$ and $V/k^2\le n/k+1-n^2/(D+k)=O(h)$. Take $x=\min(d,2D/u)$. The minimum causes no loss if $u\ge6$, since the $n(n-1)/2$ distinct positive differences give $d\ge n^2/3$ when $d<n^2$. For $2\le u<6$, apply the mark bound with $z=x=d$: its error $c/n$ is $O(\sqrt h)$, whence $1=F(d)/n\le d/(D+k)+O(\sqrt h)$ and $d\ge D(1-O(\sqrt h))$. Thus truncating at $d$ loses only $O(D\sqrt h)$ in $x$ at these bounded thresholds. Now $ax\le2n/u$ and $c/n=O(h+\sqrt{h(1/u+h)})=O(\sqrt{h/u})$. Since $uh\le1$ and $u/n\le\sqrt{uh}$, we obtain $K(x)\le(n/u)^2(1+O(\sqrt{uh}))$. Apply \eqref{eq:finite} and $D\ge n^2$.
+
+For $p>1$,
+\[
+ tG_p=p(p-1)\int_0^\infty u^{p-2}H(u)\,du .
+\]
+For $p>2$ integrate on $[c_0/(2h),c_0/h]$ with $c_0$ a sufficiently small absolute constant. Positive excess at the upper endpoint also yields the largest-gap assertion. For $p=2$ integration from 6 to $1/h$ recovers Yu's coefficient 8 because $\int_6^{1/h}\sqrt{uh}\,du/u\le2$ and $n^2/t=2-O(1/n)$.
+\end{proof}
+
+\section{An integer comparison law}
+Add one zero to the $t-1$ gaps and give all $t$ observations equal weight. Write $X_n$ for this empirical random variable. Its mean is $2d/t$. Define an integer variable $Z$ by
+\[
+ \Prb(Z=2)=1/3,\qquad \Prb(Z=j)=\frac8{j(j^2-1)}\quad(j\ge3).
+\]
+\begin{theorem}\label{th:law}
+Along every sequence of integer Sidon sets with $h\to0$, for every finite-valued convex function $\phi$ on the nonnegative integers,
+\[
+ \liminf_{n\to\infty}\E\phi(X_n)\ge \E\phi(Z).
+\]
+The right side can be infinite. For $1<p<2$ this gives the explicit lower bound
+\[
+ \liminf G_p\ge 2^p/3 + 8\sum_{j=3}^\infty \frac{j^{p-1}}{j^2-1}.
+\]
+Optimality among realizable Sidon sets is open.
+\end{theorem}
+\begin{proof}
+First $d/n^2\to1$. For the lower bound repeat the nonnegative window variance with total width $d+k'$ and $k'=\lceil n^{3/2}\rceil$, yielding $n^2\le(d+k')(1+(n-1)/k')$. The upper bound follows from $h\to0$. Thus $\E X_n\to4$.
+
+For integers $j=0,1,2$, $\E(X_n-j)_+\ge\E X_n-j$. At each fixed $j\ge3$, Theorem~\ref{th:ex} gives $\liminf\E(X_n-j)_+\ge4/j$. These bounds define a sequence $L_j$, equal to $4-j$ for $j\le2$ and to $4/j$ thereafter. Its second differences $L_{j-1}-2L_j+L_{j+1}$ for $j\ge1$ give precisely the displayed probabilities (zero at $j=1$). They sum to one since $L_0-L_1=1$, and telescoping gives $L_j=\E(Z-j)_+$, in particular $\E Z=4$.
+
+Every convex function on the nonnegative integers equals its affine part $\phi(0)+(\phi(1)-\phi(0))x$ plus $\sum_{j\ge1}(\phi(j-1)-2\phi(j)+\phi(j+1))(x-j)_+$. First take a finite partial sum of the nonnegative remainder, pass to the liminf, and then use monotone convergence. Substitution of $\phi(x)=x^p$ gives the series.
+\end{proof}
+
+\section{A uniform cut of a modular Sidon set}
+Let $B\subset\mathbb Z/m\mathbb Z$ have $n\ge3$ marks and all nonzero ordered differences distinct. Suppose $m\le n^2$, so $n(n-1)+1\le m\le n^2$. Subtract a uniform residue $U$ and form $A$ from the ordinary representatives in $[0,m-1]$. Its unordered integer sums are distinct, including in even modulus, since a collision between different pairs would repeat a nonzero ordered modular difference.
+
+\begin{theorem}\label{th:mod}
+For $4\le u\le n$ there is an absolute implied constant in
+\[
+ \frac{u\E H(u)}m \ge 2-O\!\left(\frac un[1+\log(1+n/u)]\right).
+\]
+Consequently $\E G_p\gg_p n^{p-2}$ for each fixed $p>2$ and all sufficiently large $n$.
+\end{theorem}
+\begin{proof}
+Let $x$ be a positive integer at most $\min(m-1,n(n-1))$. Write $O_x$ for the number of pairs $0\le i<j$ with $i+j\le x$, and $B_x=\lfloor x/2\rfloor+1$ for the possible diagonals. A given distinct coordinate pair can be occupied together at at most one cut, and each single coordinate occurs at $n$ cuts. Consequently $\E M(x)\le(O_x+nB_x)/m$, where $O_x=x^2/4+O(x+1)$.
+
+Put $W=\min A$. The mark count $X$ in $[0,k-1]$ has mean $\mu=nk/m$ and $\E X(X-1)\le k(k-1)/m\le\mu^2$ for $1\le k\le m$. Cauchy--Schwarz gives $\Prb(W\ge k)=\Prb(X=0)\le(1+\mu)^{-1}$. The part below the first sum has length $\min(x,2W)$ and its expectation is at most $2\sum_{k=1}^{\lceil x/2\rceil}m/(m+nk)$. Since every cut has ordinary diameter at least $n(n-1)/2$, the sum span reaches the right end of $[0,x]$. Apply the same argument after reflecting around $(m-1)/2$. The endpoint intervals have disjoint interiors, and clipping as in \eqref{eq:finite} yields
+\[
+ \E H(u)\ge 2\left[x-2\sum_{k=1}^{\lceil x/2\rceil}\frac m{m+nk}
+                   -\frac{u(O_x+nB_x)}m\right].
+\]
+Take $x=\lfloor2m/u\rfloor$, which belongs to the stipulated range. The sum is $O((m/n)\log(1+n/u))$ by integration. The diagonal contribution costs $O(n)$ inside the brackets. These estimates and $m\asymp n^2$ prove the inequality. Integrate as before on $[c_1n/2,c_1n]$ with sufficiently small fixed $c_1>0$.
+\end{proof}
+
+\begin{corollary}[Transfer from a marked origin]\label{cor:transfer}
+Let $J$ be the first mark at or clockwise after the uniform ambient origin $U$, in the original cyclic labels. For any $e$-element subset $E$ of the marks, $e\ge1$,
+\[
+ \Prb(J\in E)\le 2\sqrt{e/n}+e/m .
+\]
+For real $u\ge1$, put $e_u=\min(n,\lceil u\rceil-1)$. Except on a set of ambient cuts of probability at most $2\sqrt{e_u/n}+e_u/m$, every retained subset of size at least two containing the first mark has first pair-sum gap at least $u$. Its $p$th moment in the same normalization is at least $2u^p/[n(n+1)]$ for every $p>0$.
+\end{corollary}
+\begin{proof}
+If $W<k$, each mark in $E$ can be reached as the first mark from at most $k$ starting residues. Hence $\Prb(J\in E)\le ek/m+m/(m+nk)$. Set $k=\lceil m/\sqrt{ne}\rceil$, which lies between 1 and $m$. The result is immediate when $e=0$. The clockwise distances from each mark to its successor are distinct positive integers by modular difference uniqueness. At most $e_u$ are below $u$. After deleting arbitrary marks while retaining the first one, the first two sums are twice the first mark and the sum of the first two marks. Their difference is at least the parent mark's clockwise successor distance.
+\end{proof}
+More generally, an exceptional set of marked origins of fraction $\epsilon$ costs at most $2\sqrt\epsilon+n\epsilon/m$ for a uniform ambient cut. For example, if at most $\eta n$ marked origins admit a retained subset with $G_2< T$, then the ambient-cut exceptional probability for that property is at most $2\sqrt\eta+n\eta/m$. Translation preserves the pair-sum gaps. In this implication the retained subset must contain the first mark.
+
+\begin{theorem}[Transfer at arbitrary modulus]\label{th:general}
+For every cyclic Sidon parent of size $n\ge2$ in any modulus $m$, a set $E$ of $1\le e\le n$ marks satisfies
+\[
+ \Prb(J\in E)\le 1-\frac{(n-\sqrt{e(n-1)})^2}{m}+\frac em .
+\]
+For every fixed $c\ge2$ there are sequences with $n\to\infty$, $m/n^2\to c$, for which the largest singleton probability tends to $1-1/c$. Every sequence with this limiting modulus ratio has limsup of the largest singleton probability at most $1-1/c$.
+\end{theorem}
+\begin{proof}
+Retain the exact estimate $\E X^2\le k(n+k-1)/m$ from the proof of Theorem~\ref{th:mod}; it holds without $m\le n^2$. Cauchy--Schwarz and the $ek$ possible nearby cut locations give, for integer $1\le k\le m$,
+\[
+ m\Prb(J\in E)\le m+ek-\frac{n^2 k}{n+k-1}.
+\]
+The continuous minimum of the right side occurs at $k_*=n\sqrt{(n-1)/e}-(n-1)$ and equals $m-(n-\sqrt{e(n-1)})^2$. Here $0<k_*\le n(n-1)-(n-1)\le m$ and $m$ is an integer. Rounding up costs at most $e$, as the subtracted fraction is increasing in $k$.
+
+For $e=1$ the general bound gives the required limsup. For attainability take a Singer cyclic difference set modulo $v=q^2+q+1$, for $q$ running through primes and $n=q+1$ \cite{Singer}. Translate its standard representatives to start at 0; their diameter is at most $v-1=n(n-1)$. Embed them into modulus $m=\lceil c n^2\rceil$. Distinct signed integer differences remain distinct modulo $m$, since $m>2(v-1)$. The clockwise gap preceding the first mark has length at least $m-(v-1)$, so that singleton receives at least $1-(v-1)/m$ of all uniform cuts. This proves the matching limit along these sequences.
+\end{proof}
+
+\paragraph{AI-use disclosure and verification.}
+The author directed the research project. OpenAI Codex (GPT-6) developed the arguments, programs and manuscript. A separate AI reviewer checked the proofs. The supplied exact checker tests the endpoint bound, clipping, a direct count of empty windows, the cyclic averaged inequalities, the transfer and the comparison-law masses. The large finite examples use Singer's construction \cite{Singer}. The asymptotic statements have written proofs. Lean formalization, independent human review and optimality of the lower coefficients remain open.
+\begin{thebibliography}{9}
+\bibitem{ESS} P. Erd\H{o}s, A. S\'ark\"ozy and V. T. S\'os, On sum sets of Sidon sets, I, \emph{J. Number Theory} 47 (1994), 329--347. \href{https://doi.org/10.1006/jnth.1994.1040}{DOI 10.1006/jnth.1994.1040}.
+\bibitem{Liu} Y. L. Liu, Erd\H{o}s \#153: Asymptotically maximum case, preprint (May 2026). \href{https://leon2k2k2k.github.io/assets/pdf/erdos/erdos153.pdf}{Author's corrected manuscript}.
+\bibitem{Yu} Y. Yu, Erd\H{o}s Problem \#153: Lower Bounds for Sidon Sumset Gaps and an Exponential Tail for Modular Cuts, preprint (2026). \href{https://doi.org/10.5281/zenodo.24701351}{DOI 10.5281/zenodo.24701351}.
+\bibitem{Ruzsa} I. Z. Ruzsa, Sumsets of Sidon sets, \emph{Acta Arith.} 77 (1996), 353--359. \href{https://doi.org/10.4064/aa-77-4-353-359}{DOI 10.4064/aa-77-4-353-359}.
+\bibitem{Singer} J. Singer, A theorem in finite projective geometry and some applications to number theory, \emph{Trans. Amer. Math. Soc.} 43 (1938), 377--385. \href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{DOI 10.1090/S0002-9947-1938-1501951-4}.
+\end{thebibliography}
+\end{document}
