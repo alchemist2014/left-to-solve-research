@@ -1,0 +1,327 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\FS}{\operatorname{FS}}
+\newcommand{\ds}{\displaystyle}
+\title{Exact binary subset sums modulo $2^n+5$}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\hypersetup{pdftitle={Exact binary subset sums modulo powers of two plus five},pdfauthor={Jamar Johnson}}
+\begin{document}\maketitle
+\begin{abstract}
+Cambie, Gao, Kim and Liu observed that three perturbations of the binary
+powers appeared to exhaust the equivalence classes of exact subset-sum
+systems modulo $2^n+5$. We prove this for all sufficiently large $n$.
+The number of ordinary $n$-element residue subsets is therefore exactly
+$3\cdot 2^{n-1}\varphi(2^n+5)$. The five missing residues determine a
+symmetric Laurent polynomial on a two-dimensional torus. A lower bound
+at the sampled roots of unity supplied by exactness permits passage to a
+Haar integral of its logarithm. Classification of the possible limiting
+subgroups reduces to the short vanishing sums of roots of unity.
+\end{abstract}
+
+\section{Statement}
+Write $P=2^n$ and $N=P+5$. A system $A\subset\Z/N\Z$ of $n$ coins is
+\emph{exact} if its $P$ subsets, including the empty set, have distinct
+sums. Two systems are equivalent if one can be obtained from the other
+by independently changing signs and multiplying all entries by one unit.
+These operations translate or rescale the subset-sum support.
+\begin{theorem}\label{main}
+For every sufficiently large integer $n$, every exact system is equivalent
+to one of the following three systems. Start from
+$1,2,\ldots,2^{n-1}$, where the entries are successive powers of two.
+\begin{enumerate}
+\item Keep all powers unchanged.
+\item Increase the largest power by one.
+\item Increase each of the two largest powers by one.
+\end{enumerate}
+The three classes are different. Each contributes exactly
+$2^{n-1}\varphi(N)$ ordinary subsets of $\Z/N\Z$. In particular, every
+such system contains a signed, unit-scaled dyadic run of length at least $n-2$.
+\end{theorem}
+Cambie, Gao, Kim and Liu proved exact classifications at shifts one and
+three. Their Appendix A.1 supplies the three constructions above and,
+after its proof, records the apparent exhaustiveness at shifts five and
+seven. We address shift five. The numbering is that of the authors'
+preprint \cite{cgkl}. We do not specify a numerical large-$n$ threshold.
+
+\section{Five missing residues}
+Let $c=(\sum_{a\in A}a)/2$ in $\Z/N\Z$. Complementary subsets show that
+the occupied residues are symmetric about $c$. The five holes therefore
+have the form $c+\{0,\pm u,\pm v\}$ with all five centered terms distinct.
+Put $F(X,Y)=1+X+X^{-1}+Y+Y^{-1}$, $\zeta=e^{2\pi i/N}$, and let
+$\Gamma=\{(\zeta^{ku},\zeta^{kv}):0\le k<N\}$.
+For $0<k<N$, the full group has vanishing character sum, so
+\begin{equation}\label{prod}
+ |F(\zeta^{ku},\zeta^{kv})|=\prod_{a\in A}|1+\zeta^{ka}|.
+\end{equation}
+We have $\gcd(u,v,N)=1$. Otherwise a prime $p\mid \gcd(u,v,N)$ gives
+absolute value 5 at every nontrivial character of order $p$.
+Multiplying \eqref{prod} over those characters gives $5^{p-1}$ on the
+left. On the right a coin divisible by $p$ contributes $2^{p-1}$ and
+every other coin contributes $\Phi_p(-1)=1$. This is impossible.
+Consequently $|\Gamma|=N$.
+
+For a coin $a$, set $g_a=\gcd(a,N)$. In every residue class modulo $g_a$,
+the occupied residues come in pairs by toggling $a$. Each class has odd
+cardinality $N/g_a$ and contains at least one hole. Thus $g_a\le5$, so
+$g_a\in\{1,3\}$ as $5\nmid N$. If $m_3>0$ coins are divisible by 3,
+the three hole counts modulo 3 must be positive odd numbers summing
+to five. They are $3,1,1$. Every occupied count is divisible by $2^{m_3}$
+by toggling these bits, while two such counts differ by two.
+Consequently $m_3\le1$.
+For any coin, $\prod_{k=0}^{N-1}|1+\zeta^{ka}|=2^{g_a}$ by
+factoring $X^{N/g_a}-1$ at $-1$. Write $m_3$ for the number of coins
+with $g_a=3$. Then
+\begin{equation}\label{det}
+ \prod_{z\in\Gamma}|F(z)|=5\,2^{2m_3},\qquad 0\le m_3\le1 .
+\end{equation}
+At the same time, each factor on the right of \eqref{prod} is at least
+$2\sin(\pi/(2N))\ge 2/N$, since $N$ is odd. In particular, at all
+sample points $\log |F|\ge -n\log N$. This quantitative lower bound
+will control the logarithmic singularities.
+
+\section{Passage to limiting subgroups}
+Give each finite subgroup its uniform probability measure. We write
+$\T=\{z\in\mathbb C:|z|=1\}$.
+\begin{lemma}\label{sublevel}
+For $0<\epsilon<1$, there is an absolute $C$ such that
+\[
+ \frac{\#\{z\in\Gamma: |F(z)|<\epsilon\}}{N}
+ \le C\epsilon^{1/4}+\frac{C}{\sqrt N}.
+\]
+\end{lemma}
+\begin{proof}
+There is a nonzero integer relation $r u+s v=0\pmod N$ with
+$\max(|r|,|s|)\le\lceil\sqrt N\rceil$: apply pigeonholing to the values
+of $i u+j v$ with $0\le i,j\le\lceil\sqrt N\rceil$. Take a shortest
+nonzero relation in the maximum norm and write $(r,s)=d(r_0,s_0)$
+with $(r_0,s_0)$ primitive. The character $X^{r_0}Y^{s_0}$ has order
+exactly $d$ on $\Gamma$, since any smaller order shortens the relation.
+Its fibers on $\Gamma$ are $d$ equally spaced grids, each of $N/d$ points,
+on translates of the circle parametrized by
+$(X,Y)=(z^{s_0},z^{-r_0})$. Indeed the kernel on $\T^2$ is this circle,
+and a finite subgroup of a circle consists of equally spaced points.
+
+On each translated circle the restriction is a real-valued exponential
+polynomial with at most five terms, degree
+$D=\max(|r_0|,|s_0|)$, and supremum at least one. If both absolute
+frequencies are nonzero and distinct, there is a coefficient of modulus
+one. If they coincide, the constant coefficient is one. If one vanishes,
+the other frequency has coefficient of modulus one. A Fourier coefficient
+is bounded by the supremum.
+The measurable Tur\'an--Nazarov inequality for purely imaginary
+frequencies \cite[Theorem~I]{naz} therefore gives normalized sublevel
+measure at most $C\epsilon^{1/4}$, uniformly in the circle.
+For a nonconstant restriction the equations $F=\epsilon$ and $F=-\epsilon$
+have at most $4D$ zeros together, so the sublevel set is a union of
+$O(D)$ arcs. Its grid proportion differs from its length by at most
+$O(Dd/N)=O(N^{-1/2})$. A constant restriction has empty sublevel set.
+Averaging over fibers proves the claim.
+\end{proof}
+
+Suppose exact systems exist on a sequence $n\to\infty$. By diagonal
+extraction, for each integer pair $(r,s)$ the relation $ru+sv=0\pmod N$
+eventually holds or eventually fails. The eventually valid pairs form a
+lattice $L\le\Z^2$. Its rank is at most one: two independent fixed
+relations would confine $\Gamma$ to a fixed finite group, contrary to
+$|\Gamma|=N$. The measures on $\Gamma$ converge to Haar probability
+on the annihilator $K$ of $L$, since the integrals of all characters
+converge to its Fourier coefficients. Thus $K=\T^2$, or
+$K=\{X^{r_0}Y^{s_0}\in\mu_d\}$ for a primitive pair $(r_0,s_0)$
+and the group $\mu_d$ of $d$th roots of unity. In the second case $d$
+divides $N$ eventually, since the character has exactly this order for
+large indices. In particular $d$ is odd and $5\nmid d$.
+
+We claim
+\begin{equation}\label{mahler}
+ \int_K\log|F|\,dm_K=0 .
+\end{equation}
+For $T>0$ the cutoff $\max(\log|F|,-T)$ is continuous. The average
+difference from $\log|F|$ on the grid is at most
+$\int_T^{n\log N}(Ce^{-s/4}+C/\sqrt N)\,ds$, by Lemma~\ref{sublevel}
+and the pointwise lower bound. Its upper limit as $n\to\infty$ is
+$O(e^{-T/4})$. The uncut grid average tends to zero by \eqref{det}.
+Taking the limits first in $n$, then in $T$, and using monotone convergence
+of the cutoff subtracted from $\log 5$, proves \eqref{mahler}.
+For $K=\T^2$, Jensen's formula in $Y$ gives a nonnegative average for
+each $X$, since $YF$ is monic with constant term one. Near $X=1$ one of
+its roots lies outside the circle since $1+X+X^{-1}>2$. This contradicts
+\eqref{mahler}. It remains to classify proper $K$.
+
+\section{The circles of zero logarithmic measure}
+Up to interchanging and inverting coordinates, let $(a,b)$ be the
+primitive direction of a connected component of $K$, with $0\le a\le b$.
+On an axial direction $(0,1)$ every fiber gives a monic quadratic after
+multiplying by $Y$, and the component $X=1$ has positive logarithmic
+average. For $(1,1)$ write $Y=\eta X$, $\eta\in\mu_d$. The leading
+coefficient after multiplication by $X$ is $1+\eta$. It never vanishes
+since $d$ is odd. The sum of the logarithmic averages over components
+is at least $\log\prod_{\eta\in\mu_d}|1+\eta|=\log 2$ by Jensen.
+These cases cannot satisfy \eqref{mahler}.
+
+Suppose $1\le a<b$. Write
+$K=\{Y^a/X^b\in\mu_d\}$. Choose integers $e,f$ with $af-be=1$.
+The components are parametrized without repetition by
+$(X,Y)=(\eta^e z^a,\eta^f z^b)$, $\eta\in\mu_d$. After multiplication
+by $z^b$ the restriction of $F$ is a polynomial of degree $2b$ whose
+leading and constant coefficients are roots of unity. Jensen's formula
+makes the logarithmic average on each component nonnegative. By
+\eqref{mahler} they all vanish. Every root has modulus one, using also
+the constant coefficient. After division by its leading coefficient
+the polynomial is monic over the algebraic integers. Conjugates of
+its roots are roots of corresponding component polynomials because
+conjugation of their coefficients permutes $\eta\in\mu_d$. Kronecker's
+theorem now makes each root a root of unity. Thus all zeros in every
+component correspond to torsion pairs $(X,Y)$.
+
+There are only twenty torsion pairs with $F(X,Y)=0$. A minimal vanishing
+sum of five roots of unity is a regular pentagon, and a nonminimal one
+splits as an opposite pair and an equilateral triple \cite[Theorem~4.8]{ll}. Indeed that theorem bounds the weight
+of a minimal nonpolygonal sum below by at least six. A pentagon
+containing 1 gives eight ordered pairs: $X,Y$ traverse the two distinct
+inverse pairs of primitive fifth roots. In the other case a cancellation
+between a signed power of $X$ and a signed power of $Y$ would force the
+conjugate pair to cancel as well, leaving 1. If 1 cancels with $X$ or its
+inverse, then $X=-1$ and $Y$ is a primitive sixth root, or conversely
+(four pairs). If $X$ cancels with its own inverse, then $X$ is a primitive
+fourth root and $Y$ is a primitive third root, or conversely (eight pairs).
+
+All these roots are simple along a component of direction $(a,b)$.
+The angular derivative is $-2(a\sin(\arg X)+b\sin(\arg Y))$. At a
+pentagon the ratio of the two sine magnitudes is the golden ratio or
+its reciprocal. At a third/fourth pair it is $\sqrt3/2$ or its
+reciprocal. In both cases the ratio is irrational. In the sixth-root
+case exactly one sine vanishes.
+
+On the identity component $(z^a,z^b)$ the order of $z$ equals the
+least common multiple of the orders of the two coordinates by
+$\gcd(a,b)=1$. The polynomial here is therefore a product of distinct
+factors drawn from $\Phi_5,\Phi_6,\Phi_{12}$. Its value at 1 is 5,
+so $\Phi_5$ occurs; its degree is at most $4+2+4=10$. Hence $b\le5$
+and $\{\pm a,\pm b\}$ represents all four nonzero residues modulo five.
+Checking the coprime pairs leaves exactly $(1,2),(1,3),(3,4)$.
+
+Across all components simplicity and injectivity of each parametrization
+give $2bd\le20$. If $d>1$, oddness and $5\nmid d$ leave only $d=3$
+and $b=2$ or $3$. For $(1,2)$, among the twenty pairs only the four
+pentagon points with $Y=X^2$ satisfy $(Y/X^2)^3=1$. The sixth-root cases
+give order six for the ratio, and the third/fourth cases order six or
+twelve. This gives four zeros when twelve would be required. For
+$(1,3)$, $(Y/X^3)^3=1$ at four pentagon points and all four sixth-root
+points. The third/fourth cases give order four or twelve. This gives
+eight zeros when eighteen are required. Thus $d=1$.
+
+It follows that on every extracted sequence there is an eventual fixed
+relation $av-bu=0\pmod N$, up to the chosen changes of coordinates,
+with $(a,b)$ one of the three pairs. By B\'ezout there is $w$ modulo $N$
+such that $(u,v)=(aw,bw)$: if $ia+jb=1$, take $w=iu+jv$.
+This $w$ is a unit since $u,v,N$ are coprime together. If arbitrarily
+large exceptional systems existed, starting with them would give this
+same conclusion, a contradiction. Thus eventually all centered hole
+sets have one of the three shapes up to a unit multiplier.
+
+\section{Recovering the coins}
+For large $n$, an exact system is determined up to individual signs by
+its subset-sum support up to translation. Indeed Glaudo and Kravitz
+\cite[Theorem 1.5 and Definition 1.4]{gk} show that for two multisets with
+translated subset-sum multisets, the difference between their multiplicity
+functions, added over a pair $\{x,-x\}$, is constant along doubling
+orbits of signed residues. Exactness makes the support and the subset-sum
+multiset equivalent data. Each signed pair contains at most one member
+of either system. If their signed multiplicities differed, one system
+would contain an entire signed doubling orbit. For a unit $x$ this orbit
+has more than $n$ members, since $2^j\ne\pm1\pmod N$ for $1\le j\le n$.
+A nonunit coin has gcd 3 with $N$, and at most one such coin can occur.
+Its orbit has more than two elements when $N/3>5$, because
+$2^j\ne\pm1\pmod{N/3}$ for $j=1,2$. This proves the assertion.
+
+For the three systems in Theorem~\ref{main}, exactness is seen by
+translating the binary interval of the unchanged lower coins.
+The first system leaves the five consecutive holes $P,\ldots,P+4$.
+The second leaves $P/2,P+1,P+2,P+3,P+4$. The third, writing $Q=P/4$,
+leaves $Q,3Q+1,P+2,P+3,P+4$. After scaling respectively by $1,2,4$
+and centering, the holes are $\{0,\pm a,\pm b\}$ for
+$(a,b)=(1,2),(1,3),(3,4)$. The reconstruction result gives the claimed
+classification. Distinct primitive pairs here cannot become equivalent
+under a unit and signed permutations for all large $N$: proportionality
+would force the corresponding cross product to vanish modulo $N$, hence
+to vanish as a bounded integer. The positive ordered slopes are distinct.
+
+The center of the five holes is unique, since two centers would give a
+translation stabilizing a five-element set, whose order would divide
+both 5 and $N$. For each of the three centered profiles a stabilizing
+unit cannot interchange its two signed pairs for large $N$, since that
+would give $a^2\equiv\pm b^2\pmod N$. If it fixes both pairs then, as
+at least one of $a,b$ is a unit (1 or 4), it equals $\pm1$. A unit
+stabilizing the signed coin system also stabilizes its centered hole set,
+by sign-invariance of that centered set. Thus there are $\varphi(N)/2$
+signed systems per class. Independent sign choices give $2^n$ different
+ordinary sets per signed system. This completes Theorem~\ref{main}.
+
+\begin{theorem}
+For all sufficiently large $n$, every exact system at $N=2^n+5$ contains
+a coin whose least absolute residue is at least $N/3$.
+\end{theorem}
+\begin{proof}
+Write $w$ for the positive centered representative of the unit dilating
+a model from Theorem~\ref{main}. If every centered magnitude is below
+$N/3$, a dyadic magnitude in $[N/4,N/3)$ cannot occur before the last
+member of a run, since its double has centered magnitude above $N/3$.
+Thus the initial $n-2$ unchanged powers double without folding through
+their last member. This gives $2^{n-3}w<N/3$, hence $w=1$ or $2$ for
+large $n$. If $w=1$, the largest power with its possible increment has
+centered magnitude $N/2-O(1)$. If $w=2$, the same is true of the
+doubled next-to-largest coin. Both contradict the assumption.
+\end{proof}
+This gives the large-$n$ case $t=5$ of \cite[Conjecture 1.1]{cgkl}.
+The argument concerns exact subset sums.
+
+\section{Finite verification}
+An exact finite-field checker tested all normalized centered candidate
+hole profiles for $3\le n\le14$. A unit can send the first coordinate
+to its gcd with $N$, and the second can independently be given either
+sign. All primitive profiles are therefore included. For two independently
+chosen primes $p=1\pmod N$ the program verifies the order of its
+primitive $N$th root and multiplies the real-symmetric Fourier values
+over $1\le k\le(N-1)/2$ in $\mathbb F_p$. By \eqref{det} the product
+at these frequencies must be one of $\pm1,\pm2$, and only $\pm1$
+is possible when $3\nmid N$. This is a necessary test. Every candidate
+surviving both tests is one of the three model profiles at $5\le n\le14$.
+At $n=4$, direct enumeration of all 210 signed coin candidates also
+finds only model classes. The separate torsion calculation evaluates the possible pairs using exact
+cyclotomic arithmetic. The asymptotic classification follows from the
+proof above. The finite computations do not certify an effective
+threshold for every larger $n$.
+
+\section*{AI-use disclosure}
+The author directed the research. OpenAI Codex (GPT-6) developed the arguments,
+drafted the manuscript and implemented computational checks. Separate
+AI-assisted verification examined the analytic passage, disconnected
+subgroups and torsion enumeration. The three candidate configurations
+are due to Cambie, Gao, Kim and Liu. This manuscript has not undergone
+external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu, The Erd\H{o}s distinct
+subset sums problem in a modular setting, \emph{Acta Arith.} \textbf{217}
+(2025), 295--307. \href{https://doi.org/10.4064/aa231107-13-9}{Journal article}.
+\href{https://arxiv.org/abs/2308.03748}{Author preprint}.
+\bibitem{gk} F. Glaudo and N. Kravitz, Reconstructing a set from its subset
+sums: 2-torsion-free groups, \emph{Discrete Anal.} 2024, paper 14.
+\href{https://doi.org/10.19086/da.125856}{doi:10.19086/da.125856}.
+\bibitem{ll} T. Y. Lam and K. H. Leung, On vanishing sums of roots of unity,
+\emph{J. Algebra} \textbf{224} (2000), 91--109.
+\href{https://arxiv.org/abs/math/9511209}{Author preprint}.
+\bibitem{naz} F. L. Nazarov, Local estimates for exponential polynomials and
+their applications to inequalities of the uncertainty principle type,
+\emph{St. Petersburg Math. J.} \textbf{5} (1994), 663--717.
+\href{https://www.mathnet.ru/eng/aa397}{Journal record}.
+\end{thebibliography}
+\end{document}

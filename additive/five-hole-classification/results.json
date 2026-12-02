@@ -1,0 +1,16 @@
+{
+  "rows": [
+    {"n":3,"N":13,"candidates":5,"p1":53,"root1":16,"p2":79,"root2":64,"survivors":4,"extra":[]},
+    {"n":4,"N":21,"candidates":25,"p1":43,"root1":9,"p2":127,"root2":94,"survivors":9,"extra":[[1,8]]},
+    {"n":5,"N":37,"candidates":17,"p1":149,"root1":16,"p2":223,"root2":64,"survivors":6,"extra":[]},
+    {"n":6,"N":69,"candidates":89,"p1":139,"root1":4,"p2":277,"root2":81,"survivors":8,"extra":[]},
+    {"n":7,"N":133,"candidates":185,"p1":1597,"root1":902,"p2":2129,"root2":1666,"survivors":6,"extra":[]},
+    {"n":8,"N":261,"candidates":513,"p1":523,"root1":4,"p2":1567,"root2":64,"survivors":10,"extra":[]},
+    {"n":9,"N":517,"candidates":745,"p1":2069,"root1":16,"p2":5171,"root2":1024,"survivors":6,"extra":[]},
+    {"n":10,"N":1029,"candidates":2767,"p1":8233,"root1":256,"p2":14407,"root2":9707,"survivors":8,"extra":[]},
+    {"n":11,"N":2053,"candidates":1025,"p1":94439,"root1":84878,"p2":110863,"root2":45466,"survivors":6,"extra":[]},
+    {"n":12,"N":4101,"candidates":5465,"p1":41011,"root1":1024,"p2":65617,"root2":36733,"survivors":8,"extra":[]},
+    {"n":13,"N":8197,"candidates":11705,"p1":32789,"root1":16,"p2":81971,"root2":1024,"survivors":6,"extra":[]},
+    {"n":14,"N":16389,"candidates":43671,"p1":32779,"root1":9,"p2":65557,"root2":81,"survivors":10,"extra":[]}
+  ]
+}
