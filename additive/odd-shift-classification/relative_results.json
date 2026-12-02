@@ -1,0 +1,6 @@
+{
+  "max_conductor": 60,
+  "max_odd_component_order": 61,
+  "distinct_orbit_products": 1210,
+  "nonzero_rows_checked_before_reduction": 3276
+}

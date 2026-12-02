@@ -1,0 +1,36 @@
+{
+  "cyclotomic_product_identities": 14552,
+  "identities_with_nontrivial_gcd": 600,
+  "mask_checks": {
+    "3": {
+      "signed_subsets": 139,
+      "exact": 17,
+      "with_nonunit": 0
+    },
+    "5": {
+      "signed_subsets": 236,
+      "exact": 36,
+      "with_nonunit": 15
+    },
+    "7": {
+      "signed_subsets": 375,
+      "exact": 88,
+      "with_nonunit": 19
+    },
+    "9": {
+      "signed_subsets": 566,
+      "exact": 165,
+      "with_nonunit": 65
+    },
+    "11": {
+      "signed_subsets": 820,
+      "exact": 252,
+      "with_nonunit": 138
+    },
+    "13": {
+      "signed_subsets": 1149,
+      "exact": 415,
+      "with_nonunit": 75
+    }
+  }
+}

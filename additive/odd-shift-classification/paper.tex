@@ -1,0 +1,406 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\FS}{\mathrm{FS}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Classification and enumeration of distinct subset sums at fixed odd modular shifts}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\hypersetup{pdftitle={Classification and enumeration of distinct subset sums at fixed odd modular shifts},pdfauthor={Jamar Johnson}}
+\begin{document}\maketitle
+\begin{abstract}
+For every fixed positive odd integer $t$, we classify all sufficiently
+large $n$-element residue sets whose $2^n$ subset sums are distinct
+modulo $N=2^n+t$. Up to signs and multiplication by a unit, each is
+a perturbation of the binary powers given by a finite carry rule.
+For $t>1$ the number of ordinary sets is asymptotic to
+$(c_t/2)2^n\varphi(N)n^{\Omega(t)-1}$, where the constant is computable.
+For an odd prime $p$, the count is eventually exactly
+$c_p2^{n-1}\varphi(N)$. For $t>1$ the least possible largest absolute
+coin is at least $N/3+C_t2^{n/\Omega(t)}$ for some $C_t>0$.
+The proof controls the small values of a Fourier transform on each short
+cyclic coset, then reconstructs consecutive doubles even when the limiting
+torus has several components. The starting rank is ineffective.
+\end{abstract}
+
+\section{A fixed odd number of missing residues}
+Let $N=2^n+t$. Call a set $A$ of $n$ residues \emph{exact} if its subset
+sums are all distinct modulo $N$. Write $[a]=\{a,-a\}$ and let
+$R(A)=\max_{a\in A}\min_{j\in\Z}|a-jN|$. A signed run of length $h$ consists
+of distinct sign classes $[a],[2a],\dots,[2^{h-1}a]$ of members of $A$.
+Independent sign changes translate the multiset of subset sums and common
+multiplication by a unit preserves exactness.
+\begin{theorem}\label{main}
+For every fixed odd $t\ge1$ and every positive integer $h$, all exact
+sets modulo $2^n+t$ contain a signed run of length $h$ once $n$ is
+sufficiently large in terms of $t,h$.
+\end{theorem}
+The case $t=1$ is the binary classification of Cambie, Gao, Kim and Liu
+\cite{cgkl}. In Section 7 of their author preprint they asked about the
+number and structure of exact sets at fixed shifts. Their second
+perturbation model, with distinct binary valuations at the modified
+positions, suffices for all fixed odd shifts. This addresses the modular
+question. The classical Erd\H{o}s problem for ordinary integer sums remains open.
+
+\begin{theorem}\label{count}
+Fix an odd $t>1$, and put $L=\Omega(t)$, counting prime factors with
+multiplicity. For each fixed $h$ with $2^h>t$ and all sufficiently large
+$n$, every exact set is equivalent under signs and unit dilation to
+\[
+ \{2^i w_i:0\le i<n-h\}\ \cup\ \{2^{n-h},\ldots,2^{n-1}\}.
+\]
+Here $w_i$ are odd integers between 1 and $t$ accepted by the rule below.
+Conversely every accepted word gives an exact set. The number of ordinary
+unordered $n$-element residue subsets is
+\[
+ \frac{c_t}{2}2^n\varphi(N)n^{L-1}(1+O_t(n^{-1})),\qquad
+ c_t=\prod_{p^e\parallel t} c_p^e/e!.
+\]
+At a fixed odd prime $p$ there are eventually exactly $c_p$ classes and
+$c_p2^{n-1}\varphi(N)$ ordinary sets, with
+$c_3=1$, $c_5=3$, $c_7=7$, $c_{11}=25$, $c_{13}=43$.
+Moreover $R(A)\ge N/3+C_t2^{n/L}$ for some $C_t>0$ and all
+sufficiently large $n$.
+\end{theorem}
+
+For the carry rule start with the partition $(t)$. At letter $w$ split
+each even part $c$ into $c/2,c/2$ and each odd part into
+$(c-w)/2,(c+w)/2$. A negative child rejects the word. Discard zero
+children. For prime $p$, $c_p$ counts the paths from $(p)$ to the
+all-ones partition after removing self-loops, retaining labels.
+For $t=1$ the count is $2^{n-1}\varphi(2^n+1)/n$ (the signed binary orbit has length $n$) \cite{cgkl}.
+
+Theorem~\ref{count} uses the earlier carry theorem \cite{run}, which
+classified exact sets conditional on a specified run, and thus
+gives the normal form, counting and constants from Theorem~\ref{main}.
+One may fix $h$ solely in terms of $t$ for the count. To see the radius
+gain, append the $h$ high letters 1 to the word. They reduce all carries
+to one, since their maximum is at most the ceiling of its preceding half
+until it reaches one. At most $t-1$ letters strictly increase the number
+of parts. All other letters are stationary loops at homogeneous partitions
+with part value $v\mid t$. Successive distinct stationary-capable values
+strictly divide their predecessors by conservation of each parent's
+descendants; there are at most $L+1$ such stations, including the
+initial and terminal states. On the circular list the initial $t$-loop
+and terminal 1-loop join into one signed doubling run since
+$2^n\equiv-t\pmod N$. Empty end loops cause no loss. Thus one run has
+length at least $(n-t+1)/L$. The finite radius bound of \cite{run}
+on a run of length $b$ with $2^b>2t$ is
+$R(A)\ge N/3+2^b/(12(t+1))$, giving the result.
+
+Cambie, Gao, Kim and Liu gave the models at five and seven and examples
+at composite shifts. Earlier papers \cite{five,seven} showed the
+exhaustiveness at five and seven, and \cite{neg} disproved the proposed
+upper count for composite odd parts using a subfamily. Our new step is
+to force a run at every fixed odd shift. In the terminology of
+\cite{mos}, these sets are maximal-length plus-minus weighted zero-sum-free
+sets. The greedy integer doubling theorems of \cite{vk,dutta} impose a
+different hypothesis. No explicit starting rank or conclusion for
+unrestricted even shifts follows here.
+\section{An estimate on every short-direction coset}
+Fix any odd $t\ge3$ and write $s=(t-1)/2$.
+The involution $x\mapsto\sum A-x$ fixes the subset-sum set and its
+complement. Its unique fixed point $c=\frac12\sum A$ is a hole,
+since representing subsets occur in complementary pairs and $n>0$.
+The centered holes are $0,\pm u_1,\ldots,\pm u_s$. With $\zeta=e^{2\pi i/N}$
+put $g=(\zeta^{u_1},\ldots,\zeta^{u_s})$, $\Gamma=\langle g\rangle$ and
+$F(X)=1+\sum_{i=1}^s(X_i+X_i^{-1})$. At $1\le k<N$, summing all $N$
+residues and subtracting the holes gives
+\begin{equation}\label{eq:fourier}
+  \prod_{a\in A}(1+\zeta^{ka})=-\zeta^{kc}F(g^k).
+\end{equation}
+The order of $g$ is $N$. Otherwise a prime $l\mid N$ divides every $u_i$.
+Multiplying the absolute values in \eqref{eq:fourier} over characters of
+order $l$ would give $t^{l-1}=2^{(l-1)\#\{a:l\mid a\}}$, impossible.
+Here a coin prime to $l$ contributes $|\Phi_l(-1)|=1$.
+For any coin $a$, let $d_a=\gcd(a,N)$. In each residue class modulo $d_a$
+toggling this coin pairs the occupied residues, while the total class size
+is odd. Each class contains a hole, so $d_a\le t$. For each prime $l\mid N$
+that divides a coin, let $m_l$ count such coins. The occupied counts in each class
+modulo $l$ are divisible by $2^{m_l}$, by toggling these $m_l$ coins
+independently. The hole counts, all at most $t$, are congruent modulo
+$2^{m_l}$. If $2^{m_l}>t$ all would coincide, implying $l\mid t$, whereas
+$\gcd(t,N)=1$. Thus $m_l\le\log_2 t$. Only primes $l\le t$ occur;
+in particular $\sum_{a\in A}(d_a-1)=O_t(1)$. The product over the full grid
+(including $k=0$ with $F(1)=t$) is
+\begin{equation}\label{eq:global}
+ \prod_{x\in\Gamma}|F(x)|=t\,2^{\sum_a(d_a-1)}.
+\end{equation}
+Indeed the values of $\zeta^{ka}$ range over the odd-order $(N/d_a)$th
+roots $d_a$ times, and the product of $1+z$ over all such roots is 2.
+
+\begin{lemma}\label{fiber}
+For any subgroup of the frequency group $\Z/N$ of order $Q$ and any
+of its cosets $C$,
+\[
+ \frac1Q\sum_{k\in C}\log |F(g^k)|
+ \ \ge\ -\frac{tn\log N+n\log2}{Q}.
+\]
+\end{lemma}
+\begin{proof}
+Write $C=b+(N/Q)\Z/N$. In a coin factor put $y=\zeta^{ba}$ and
+$h_a=\gcd(a,Q)\le d_a\le t$. Since $Q/h_a$ is odd, taking the product
+over this coset gives exactly
+\[
+ \prod_{j=0}^{Q-1}(1+y e^{2\pi i ja/Q})
+       =(1+y^{Q/h_a})^{h_a}.
+\]
+The number $y^{Q/h_a}$ is an $N$th root, and the distance of any odd-order
+$N$th root from $-1$ is at least $2\sin(\pi/(2N))\ge2/N$. Each coin
+therefore contributes logarithm at least $-t\log N$. If $C$ contains
+zero, replacing the product $2^n$ there by $F(1)=t$ costs at most
+$n\log2$ in its logarithm. Now use \eqref{eq:fourier}.
+\end{proof}
+
+\begin{lemma}\label{small}
+Uniformly over exact sets, for $N$ sufficiently large in terms of $t$,
+and $0<\epsilon<1$, one has
+\[
+ \frac1N\#\{x\in\Gamma:|F(x)|<\epsilon\}
+   \ll_t \epsilon^{1/(t-1)}+ N^{-1/s}.
+\]
+\end{lemma}
+\begin{proof}
+Divide $[0,N)^s$ into $J^s<N$ boxes of equal sides with
+$J\asymp N^{1/s}$. Subtract two distinct grid points in the same box
+to obtain a nonzero frequency $m\in\Z/N$ with representatives
+$v_i\equiv m u_i\bmod N$, $|v_i|\ll_t N^{1-1/s}$. At least one is
+nonzero because $g$ has full order. Write $d=\gcd(m,N)$ and $Q=N/d$.
+Then $d$ divides every $v_i$, so $Q\gg_t N^{1/s}$. On a coset of
+$\langle m\rangle$ the grid values are sampled at $Q$ equispaced parameters
+of a real trigonometric polynomial whose frequencies are $0,\pm v_i/d$:
+for representatives $b+jm$, its $i$th coordinates are
+$\zeta^{bu_i}\exp(2\pi i j(v_i/d)/Q)$. Its degree $D$ satisfies
+$D/Q\ll_t N^{-1/s}$. Lemma~\ref{fiber} implies that on \emph{each}
+coset the geometric mean is at least
+$\exp(-O_t((\log N)^2/N^{1/s}))$, hence its circle supremum exceeds $1/2$
+for sufficiently large $N$. This covers exact cancellations among
+individual Fourier coefficients on any coset.
+
+By the measurable Tur\'an--Nazarov inequality \cite[Theorem I]{naz}, the
+normalized measure of the part of the circle where this polynomial has
+absolute value below $\epsilon$ is $\ll_t\epsilon^{1/(t-1)}$, since
+there are at most $t$ terms. Constant restrictions obey the same estimate.
+The sublevel set of a nonconstant real trigonometric polynomial of degree
+$D$ has $O(D)$ components by counting crossings of the levels
+$\pm\epsilon$. Replacing length by the equispaced-grid count costs
+$O(D/Q)$. Averaging over all cosets proves the assertion.
+\end{proof}
+
+\section{Zero logarithmic Mahler measure on the limiting group}
+Take $n\to\infty$ through a sequence of exact sets with fixed $t$.
+Extract a diagonal subsequence on which membership in the annihilator
+of $\Gamma$ stabilizes for each character of $\T^s$. Let $K$ be the
+annihilator of the subgroup of eventually trivial characters.
+Convergence of character integrals gives weak convergence to normalized
+Haar measure on $K$. A finite basis of the relation subgroup gives
+$\Gamma\subset K$ eventually. The projection of each sufficiently late
+grid onto $K/K^0$ is surjective, by weak convergence on the finite
+quotient; hence that quotient is cyclic of odd order $d$ dividing all
+sufficiently late $N$. The dimension of $K^0$ is positive since the grid
+orders tend to infinity.
+At every nonidentity frequency \eqref{eq:fourier} gives
+$|F|\ge(2/N)^n$. Consequently truncating $\log|F|$ below $-T$ changes
+its grid integral by
+$O_t(e^{-T/(t-1)}+N^{-1/s}n\log N)$, by integration of Lemma~\ref{small}.
+The truncated function is continuous. First let $N\to\infty$ using
+\eqref{eq:global}, then $T\to\infty$ using monotone convergence on
+$\log t$ minus that truncated function. We obtain
+\begin{equation}\label{zero}\int_K\log|F|=0.\end{equation}
+
+\section{Factors on the limiting components}
+Smith normal form gives $K=\T^r\times D$ in character coordinates,
+with $D$ cyclic of odd order $d$. Let $F_\eta(Z)$ be the Laurent
+polynomial on component $\eta\in D$. None is identically zero, by
+\eqref{zero}. The product over all $\eta$ is a nonzero rational-integer
+Laurent polynomial by Galois invariance. Its logarithmic Mahler measure
+is $d$ times \eqref{zero}, hence zero. By Boyd's multivariate Kronecker
+theorem \cite{boyd} it is a Laurent monomial times a signed product of
+cyclotomic polynomials at monomials. Splitting into primitive directions,
+every nonconstant irreducible factor over $\overline{\mathbb Q}$ has form
+$1-\rho Z^v$, with $\rho$ a root of unity and $v$ a primitive integer
+vector. Indeed a primitive vector extends to a lattice basis, in which
+that factor is linear in the first variable.
+
+At a component of order $e\mid d$, coefficients lie in
+$E=\mathbb Q(\zeta_e)$. Choose an orientation for each primitive line.
+Unique factorization groups these linear factors into Galois orbits
+over $E$, up to a scalar and Laurent monomial. For a primitive $m$th
+root factor put $g=\gcd(m,e)$. The intersection of the $m$th and $e$th
+cyclotomic fields is $\mathbb Q(\zeta_g)$, as follows from the degree
+of the compositum and
+$\varphi(\mathrm{lcm}(m,e))\varphi(g)=\varphi(m)\varphi(e)$.
+Thus, writing $Y=Z^v$, the orbit is indexed by units $j\bmod m$
+with $j\equiv b\pmod g$ for a fixed unit $b$ modulo $g$.
+Its product is
+\[
+ \prod_{\substack{j\bmod m\,;\ (j,m)=1\\j\equiv b\ (g)}}(1-\zeta_m^jY)
+ =
+ \prod_{\substack{q\mid\operatorname{rad}(m)\\(q,g)=1}}
+ (1-\zeta_g^{bq^{-1}}Y^{m/(gq)})^{\mu(q)}.
+\]
+Here $q^{-1}$ is taken modulo $g$; for $g=1$ the coefficient is one.
+This follows by excluding the primes dividing $m$ but not $g$ from $j$:
+the factors with $q\mid j$ form a complete coset of the roots of order
+$m/(gq)$. This establishes a representation by integer powers of
+$1-\xi Z^w$ with $\xi^e=1$, besides the scalar and monomial.
+
+Choose one generator $\eta$ for the subgroup of order $e$. Every $\xi$
+just obtained is the value there of a character of $D$, which extends
+to $K$ trivially on the torus. The representation transfers by Galois
+to every other generator of this subgroup. Squaring sends coefficients
+to their conjugates under $\xi\mapsto\xi^2$ since $d$ is odd.
+Consequently the log modulus of $F_{\eta^2}(Z^2)/F_\eta(Z)$, for
+all these generators and on every finite grid, equals a scalar logarithm
+depending on the individual component plus a fixed integer combination
+of $\log|1+\chi|$ for characters $\chi$ of $K$. Indeed
+$(1-X^2)/(1-X)=1+X$. This cancellation is an identity of rational
+functions before specialization. The binomials on an odd grid are
+nonzero, as is $F$ by \eqref{eq:fourier} and its identity value.
+The Laurent monomial has modulus one. A constant component polynomial
+also fits this description using an empty list of characters.
+
+\section{Localizing a binomial on a cyclic component group}
+Identify the finite grid $\Gamma$ with $\Z/N$ via $k\mapsto g^k$,
+and its projection onto $D$ via the image of a generator. A character
+on $\Gamma$ has form $k\mapsto\zeta^{ak}$; put
+$L_a(k)=\log|1+\zeta^{ak}|$. For $e\mid d$, let $J_e$ denote
+multiplication by the indicator of the inverse image of $D[e]$, the
+subgroup of order $e$.
+\begin{lemma}\label{glue}
+On each such grid, $J_e L_a$ is a finite rational linear combination
+of $L_b$ whose sum of absolute coefficients is bounded solely in terms
+of $d$. Both the denominators and the exponents may depend on $N$.
+\end{lemma}
+\begin{proof}
+The assertion at $e=d$ is immediate. Suppose $\ell e\mid d$ for a
+prime $\ell$, and choose a character of $D$ restricting to a character
+of order $\ell$ on $D[\ell e]$ with kernel $D[e]$ there. Write $c$
+for its exponent on the grid. Then
+\[
+ J_{\ell e}\left(\sum_{j=0}^{\ell-1}L_{a+jc}-L_{\ell a}\right)
+ = \ell J_e L_a-J_eL_{\ell a}.
+\]
+On $D[e]$ all twists agree. Elsewhere on $D[\ell e]$ their product
+is $1+Y^\ell$ for $Y=\zeta^{ak}$ since $\ell$ is odd. Iteration gives
+\[
+ J_e L_a =\sum_{h\ge0}\ell^{-h-1}J_{\ell e}
+ \left(\sum_{j=0}^{\ell-1}L_{\ell^h a+jc}-L_{\ell^{h+1}a}\right).
+\]
+The remainder tends to zero for each fixed finite grid. The exponents
+$\ell^h a\bmod N$ are eventually periodic, so collecting the geometric
+coefficients gives finitely many rational numbers. Their absolute sum
+at the parent level is at most $(\ell+1)/(\ell-1)$. Induction down a
+divisor chain proves the lemma.
+\end{proof}
+
+The indicator of components of order exactly $e$ is
+$\sum_{f\mid e}\mu(e/f)J_f$. By Lemma~\ref{glue} and the preceding
+section there is on each grid a rational coefficient vector $v=(v_a)$
+with $\sum_a|v_a|\le C_K$ such that
+\[
+ \log\left|F(g^{2k})/F(g^k)\right|
+ = C(\bar k)+\sum_a v_aL_a(k) .
+\]
+Here $\bar k$ is the image in $D$. The bound is uniform along this
+subsequence: the splitting, component factors and their characters were
+fixed on the single limiting group before restricting them to any grid.
+
+\section{Recovering the signed doubles}
+Write $m$ for the indicator of the signed coin classes. An exact set
+has no zero coin or opposite pair. Write $S_j$ for pushforward on
+signed classes under multiplication by $j$ and $b=(S_2-I)m$.
+By \eqref{eq:fourier}, the log ratio on the left of the preceding
+display is exactly the binomial log combination with coefficient
+vector $b$, also at the identity where both sides are zero.
+Here we fold $v$ onto signed classes, including zero, since $L_a=L_{-a}$.
+Write $U=\{u\in(\Z/N)^\times:u\equiv1\pmod d\}$. Subtracting
+the identity at $uk$ from the one at $k$ eliminates the component
+scalar. Thus the rational vector
+\[
+                 w=(I-S_u)(b-v)
+\]
+has identically zero binomial log combination at all frequencies.
+
+For clarity, the following consequence of Glaudo and Kravitz
+\cite[Definition 1.4 and Theorem 1.5]{gk} applies even to rational
+vectors. Clear denominators in $w$, separating positive and negative
+multiplicities, and include a coin and its negative for each signed
+class on both respective sides (twice zero for the zero class).
+Their subset-sum Fourier transforms are products of
+$|1+\zeta^{ak}|^2$ and coincide at every frequency. Their subset-sum
+multisets are therefore equal. The cited theorem on groups without
+2-torsion states in particular that the difference of signed
+multiplicities is unchanged by doubling. Dividing out the common
+integer factor proves $S_2w=w$ on all nonzero classes. The zero
+class itself is fixed.
+
+Let $P$ average a vector along each doubling orbit. It is an
+$\ell^1$ contraction commuting with unit multipliers. Since $Pb=0$,
+applying $I-P$ to $w$ gives
+$\|(I-S_u)b\|_1\le 4C_K$ for every $u\in U$. Averaging shows
+$\|b-\overline b\|_1\le4C_K$, where $\overline b$ is the average
+of $S_u b$ over $U$. At any point in the support of $b$ the additive
+order $q$ is at least $N/t$, by the coin gcd bound and the invertibility
+of 2. Its full signed unit orbit has size $\varphi(q)/2$ for $q>2$
+(reduction of units modulo a divisor is onto). Passing to $U$ costs
+an index at most $\varphi(d)$. Since $\varphi(q)\ge\sqrt{q/2}$
+by the prime-power formula, the resulting orbit is much larger than
+$2n$. In fact $\|b\|_1\le2n$ and $|\overline b|<1/2$ throughout
+this support for sufficiently large $n$. The integrality of $b$
+now gives $\|b\|_1\le2\|b-\overline b\|_1\le8C_K$.
+
+Thus there are boundedly many changes of occupancy around the signed
+doubling orbits. Any fully occupied orbit has length tending to infinity:
+an orbit of length $j$ at a coin requires its order $q\ge N/t$ to
+divide $2^j\pm1$. If no orbit is fully occupied, the $n$ occupied
+vertices lie in boundedly many consecutive blocks, so some run length
+again tends to infinity. Starting with an infinite sequence omitting
+a fixed run contradicts this on the extracted subsequence. This proves
+Theorem~\ref{main}.
+
+\section*{Verification and AI-use disclosure}
+The accompanying exact computational checks exercise the Fourier
+identities, finite-component calculation and small exact systems.
+Their ranges and replay commands appear in the README. They complement
+the compactness proof; they give no effective starting rank.
+The author directed the research. OpenAI Codex (GPT-6) developed the proofs,
+wrote the manuscript and checkers and carried out separate adversarial
+reviews. The modular question and original perturbation models are due
+to Cambie, Gao, Kim and Liu. External peer review and scientific
+priority remain open.
+\begin{thebibliography}{9}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu, The Erd\H{o}s distinct
+subset sums problem in a modular setting, \emph{Acta Arith.} \textbf{217}
+(2025), 295--307. \href{https://doi.org/10.4064/aa231107-13-9}{Journal article};
+\href{https://arxiv.org/abs/2308.03748}{author preprint}.
+\bibitem{boyd} D. W. Boyd, Kronecker's theorem and Lehmer's problem for
+polynomials in several variables, \emph{J. Number Theory} \textbf{13}
+(1981), 116--121. \href{https://doi.org/10.1016/0022-314X(81)90033-0}{Journal article}.
+\bibitem{naz} F. L. Nazarov, Local estimates for exponential polynomials and
+their applications to inequalities of the uncertainty principle type,
+\emph{St. Petersburg Math. J.} \textbf{5} (1994), 663--717.
+\href{https://www.mathnet.ru/eng/aa397}{Journal record}.
+\bibitem{gk} F. Glaudo and N. Kravitz, Reconstructing a set from its subset
+sums: 2-torsion-free groups, \emph{Discrete Anal.} 2024, paper 14.
+\href{https://doi.org/10.19086/da.125856}{Journal article}.
+\bibitem{run} J. Johnson, Structure, radius and enumeration of exact modular
+subset sums with a dyadic chain, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.24753660}{Archived manuscript}.
+\bibitem{five} J. Johnson, Exact binary subset sums modulo $2^n+5$,
+preprint (2026). \href{https://doi.org/10.5281/zenodo.24753738}{Archived manuscript}.
+\bibitem{seven} J. Johnson, Exact binary subset sums modulo $2^n+7$,
+preprint (2026). \href{https://doi.org/10.5281/zenodo.24754114}{Archived manuscript}.
+\bibitem{mos} L. E. Marchan, O. Ordaz and W. A. Schmid, Remarks on the plus-minus weighted Davenport constant. \href{https://arxiv.org/abs/1308.3316}{Author preprint}.
+\bibitem{vk} J. Von Korff, Classification of greedy subset-sum-distinct-sequences, \emph{Discrete Math.} (2003). \href{https://doi.org/10.1016/S0012-365X(02)00875-0}{Journal article}.
+\bibitem{dutta} S. Dutta, \href{https://arxiv.org/abs/2601.07068}{Preprint on greedy dissociated sequences} (2026).
+\bibitem{neg} J. Johnson, A negative answer to the modular subset-sum counting question of Cambie, Gao, Kim and Liu, preprint (2026). \href{https://doi.org/10.5281/zenodo.24753024}{Archived manuscript}.
+\end{thebibliography}
+\end{document}
