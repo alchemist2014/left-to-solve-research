@@ -1,0 +1,419 @@
+[
+  {
+    "q": 2,
+    "cubic_b_c": [
+      1,
+      1
+    ],
+    "length_modulus": 7,
+    "all_three_trim_losses": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "largest_cyclic_gap": 4,
+    "checked_window_placements": 0,
+    "full_size_re_embeddings": 0,
+    "dyadic_examples": []
+  },
+  {
+    "q": 3,
+    "cubic_b_c": [
+      1,
+      1
+    ],
+    "length_modulus": 13,
+    "all_three_trim_losses": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "largest_cyclic_gap": 6
+  },
+  {
+    "q": 5,
+    "cubic_b_c": [
+      1,
+      2
+    ],
+    "length_modulus": 31,
+    "all_three_trim_losses": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "largest_cyclic_gap": 13
+  },
+  {
+    "q": 7,
+    "cubic_b_c": [
+      1,
+      2
+    ],
+    "length_modulus": 57,
+    "all_three_trim_losses": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "largest_cyclic_gap": 19
+  },
+  {
+    "q": 8,
+    "cubic_b_c": [
+      1,
+      2
+    ],
+    "length_modulus": 73,
+    "all_three_trim_losses": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "largest_cyclic_gap": 18,
+    "checked_window_placements": 35,
+    "full_size_re_embeddings": 5,
+    "dyadic_examples": [
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        8,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "q": 11,
+    "cubic_b_c": [
+      1,
+      3
+    ],
+    "length_modulus": 133,
+    "all_three_trim_losses": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "largest_cyclic_gap": 43
+  },
+  {
+    "q": 13,
+    "cubic_b_c": [
+      1,
+      4
+    ],
+    "length_modulus": 183,
+    "all_three_trim_losses": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "largest_cyclic_gap": 34
+  },
+  {
+    "q": 16,
+    "cubic_b_c": [
+      1,
+      9
+    ],
+    "length_modulus": 273,
+    "all_three_trim_losses": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "largest_cyclic_gap": 45,
+    "checked_window_placements": 143,
+    "full_size_re_embeddings": 13,
+    "dyadic_examples": [
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        8,
+        1,
+        1
+      ],
+      [
+        16,
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "q": 17,
+    "cubic_b_c": [
+      1,
+      2
+    ],
+    "length_modulus": 307,
+    "all_three_trim_losses": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "largest_cyclic_gap": 45
+  },
+  {
+    "q": 19,
+    "cubic_b_c": [
+      1,
+      4
+    ],
+    "length_modulus": 381,
+    "all_three_trim_losses": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "largest_cyclic_gap": 77
+  },
+  {
+    "q": 23,
+    "cubic_b_c": [
+      1,
+      4
+    ],
+    "length_modulus": 553,
+    "all_three_trim_losses": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "largest_cyclic_gap": 64
+  },
+  {
+    "q": 29,
+    "cubic_b_c": [
+      1,
+      1
+    ],
+    "length_modulus": 871,
+    "all_three_trim_losses": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "largest_cyclic_gap": 96
+  },
+  {
+    "q": 31,
+    "cubic_b_c": [
+      1,
+      3
+    ],
+    "length_modulus": 993,
+    "all_three_trim_losses": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "largest_cyclic_gap": 91
+  },
+  {
+    "q": 32,
+    "cubic_b_c": [
+      1,
+      6
+    ],
+    "length_modulus": 1057,
+    "all_three_trim_losses": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "largest_cyclic_gap": 91,
+    "checked_window_placements": 551,
+    "full_size_re_embeddings": 29,
+    "dyadic_examples": [
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        8,
+        1,
+        1
+      ],
+      [
+        16,
+        2,
+        2
+      ],
+      [
+        32,
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "q": 64,
+    "cubic_b_c": [
+      1,
+      6
+    ],
+    "length_modulus": 4161,
+    "all_three_trim_losses": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "largest_cyclic_gap": 196,
+    "checked_window_placements": 2135,
+    "full_size_re_embeddings": 61,
+    "dyadic_examples": [
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        8,
+        1,
+        1
+      ],
+      [
+        16,
+        2,
+        2
+      ],
+      [
+        32,
+        2,
+        2
+      ],
+      [
+        64,
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "q": 128,
+    "cubic_b_c": [
+      1,
+      8
+    ],
+    "length_modulus": 16513,
+    "all_three_trim_losses": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "largest_cyclic_gap": 521,
+    "checked_window_placements": 8375,
+    "full_size_re_embeddings": 125,
+    "dyadic_examples": [
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        8,
+        1,
+        1
+      ],
+      [
+        16,
+        2,
+        2
+      ],
+      [
+        32,
+        2,
+        2
+      ],
+      [
+        64,
+        3,
+        3
+      ],
+      [
+        128,
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "q": 256,
+    "cubic_b_c": [
+      1,
+      2
+    ],
+    "length_modulus": 65793,
+    "all_three_trim_losses": [
+      2,
+      3,
+      2,
+      2
+    ],
+    "largest_cyclic_gap": 1287,
+    "checked_window_placements": 33143,
+    "full_size_re_embeddings": 253,
+    "dyadic_examples": [
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        8,
+        1,
+        1
+      ],
+      [
+        16,
+        2,
+        2
+      ],
+      [
+        32,
+        2,
+        2
+      ],
+      [
+        64,
+        3,
+        3
+      ],
+      [
+        128,
+        3,
+        3
+      ],
+      [
+        256,
+        4,
+        4
+      ]
+    ]
+  }
+]

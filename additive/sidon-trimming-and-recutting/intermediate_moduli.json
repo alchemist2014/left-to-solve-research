@@ -1,0 +1,47 @@
+[
+  {
+    "order": 1,
+    "modulus": 3,
+    "normalized_designs": 1,
+    "parent_cuts": 2,
+    "intermediate_moduli": 1,
+    "intermediate_placements": 2,
+    "shorter_at_v": 1
+  },
+  {
+    "order": 2,
+    "modulus": 7,
+    "normalized_designs": 2,
+    "parent_cuts": 6,
+    "intermediate_moduli": 8,
+    "intermediate_placements": 24,
+    "shorter_at_v": 4
+  },
+  {
+    "order": 3,
+    "modulus": 13,
+    "normalized_designs": 4,
+    "parent_cuts": 16,
+    "intermediate_moduli": 36,
+    "intermediate_placements": 144,
+    "shorter_at_v": 12
+  },
+  {
+    "order": 4,
+    "modulus": 21,
+    "normalized_designs": 2,
+    "parent_cuts": 10,
+    "intermediate_moduli": 32,
+    "intermediate_placements": 160,
+    "shorter_at_v": 8
+  },
+  {
+    "order": 5,
+    "modulus": 31,
+    "normalized_designs": 10,
+    "parent_cuts": 60,
+    "intermediate_moduli": 250,
+    "intermediate_placements": 1500,
+    "shorter_at_v": 50
+  }
+]

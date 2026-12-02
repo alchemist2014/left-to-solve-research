@@ -1,0 +1,23 @@
+{
+  "environment": "read-only code, isolated network, empty environment",
+  "checks": [
+    {
+      "script": "check.py",
+      "source_sha256": "ca1bab86c988c1a4e03841a4fae062214ea5f9f454830564ca75da6ce95a4d3a",
+      "output_sha256": "a184eb8f40bc2c47919ccb0bd4c02a7ad0330d401a5f8a196ba4e8f42eebbc7d",
+      "checked_against": "results.json"
+    },
+    {
+      "script": "independent.py",
+      "source_sha256": "2189d302bf6dce3991a9db66f18e715ff70b32d73cc6a874af076182cd779d93",
+      "output_sha256": "442c96359157c399971a51e176216c92ba00a524b9352936dbd18e5c375c3fb8",
+      "checked_against": "independent.json"
+    },
+    {
+      "script": "intermediate_moduli.py",
+      "source_sha256": "16494d9d500aab4239f40e66fc77a22c472f4cdefeba0c88aa5149472e7e0d16",
+      "output_sha256": "31be62ee422187da784c82417fec5ed1f54a7b6235a0caf8281f474b44e560f1",
+      "checked_against": "intermediate_moduli.json"
+    }
+  ]
+}
