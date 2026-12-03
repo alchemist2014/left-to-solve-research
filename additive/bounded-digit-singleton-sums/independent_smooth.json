@@ -1,0 +1,465 @@
+{
+  "fields": "Expansions are unordered tokens, assigned to the two integer operands.",
+  "cases": [
+    {
+      "two_exp": 2,
+      "three_exp": 3,
+      "d": 2,
+      "center_ratio": "4/27",
+      "coefficients": [
+        "1",
+        "1"
+      ],
+      "low": 0,
+      "integral_target": true,
+      "integral_coordinates": true,
+      "physical": 15,
+      "labeled_token_expansions": 83,
+      "fully_local_expansions": 45,
+      "physical_with_multiple_tokenizations": 14,
+      "mixed_expansions": 38,
+      "physical_with_distinct_origin_vectors": 7,
+      "physical_without_local_assignment": 1
+    },
+    {
+      "two_exp": 2,
+      "three_exp": 3,
+      "d": 2,
+      "center_ratio": "4/27",
+      "coefficients": [
+        "1/2",
+        "1/3"
+      ],
+      "low": 1,
+      "integral_target": true,
+      "integral_coordinates": true,
+      "physical": 7,
+      "labeled_token_expansions": 37,
+      "mixed_expansions": 28,
+      "physical_with_multiple_tokenizations": 7,
+      "physical_without_local_assignment": 2,
+      "fully_local_expansions": 9,
+      "physical_with_distinct_origin_vectors": 2
+    },
+    {
+      "two_exp": 2,
+      "three_exp": 3,
+      "d": 2,
+      "center_ratio": "4/27",
+      "coefficients": [
+        "1/5",
+        "3/5"
+      ],
+      "low": 0,
+      "integral_target": true,
+      "integral_coordinates": false,
+      "physical": 9,
+      "labeled_token_expansions": 48,
+      "mixed_expansions": 48,
+      "physical_with_multiple_tokenizations": 9,
+      "physical_without_local_assignment": 9
+    },
+    {
+      "two_exp": 2,
+      "three_exp": 3,
+      "d": 2,
+      "center_ratio": "4/27",
+      "coefficients": [
+        "1/5",
+        "4/5"
+      ],
+      "low": 0,
+      "integral_target": false,
+      "physical": 0
+    },
+    {
+      "two_exp": 8,
+      "three_exp": 5,
+      "d": 2,
+      "center_ratio": "256/243",
+      "coefficients": [
+        "1",
+        "1"
+      ],
+      "low": 0,
+      "integral_target": true,
+      "integral_coordinates": true,
+      "physical": 73,
+      "labeled_token_expansions": 200,
+      "fully_local_expansions": 90,
+      "physical_with_multiple_tokenizations": 55,
+      "mixed_expansions": 110,
+      "physical_without_local_assignment": 36,
+      "physical_with_distinct_origin_vectors": 4
+    },
+    {
+      "two_exp": 8,
+      "three_exp": 5,
+      "d": 2,
+      "center_ratio": "256/243",
+      "coefficients": [
+        "1/2",
+        "1/3"
+      ],
+      "low": 1,
+      "integral_target": true,
+      "integral_coordinates": true,
+      "physical": 59,
+      "labeled_token_expansions": 270,
+      "mixed_expansions": 256,
+      "physical_with_multiple_tokenizations": 54,
+      "physical_without_local_assignment": 49,
+      "fully_local_expansions": 14
+    },
+    {
+      "two_exp": 8,
+      "three_exp": 5,
+      "d": 2,
+      "center_ratio": "256/243",
+      "coefficients": [
+        "1/5",
+        "3/5"
+      ],
+      "low": 0,
+      "integral_target": true,
+      "integral_coordinates": false,
+      "physical": 52,
+      "labeled_token_expansions": 161,
+      "mixed_expansions": 161,
+      "physical_with_multiple_tokenizations": 45,
+      "physical_without_local_assignment": 52
+    },
+    {
+      "two_exp": 8,
+      "three_exp": 5,
+      "d": 2,
+      "center_ratio": "256/243",
+      "coefficients": [
+        "1/5",
+        "4/5"
+      ],
+      "low": 0,
+      "integral_target": false,
+      "physical": 0
+    },
+    {
+      "two_exp": 11,
+      "three_exp": 7,
+      "d": 2,
+      "center_ratio": "2048/2187",
+      "coefficients": [
+        "1",
+        "1"
+      ],
+      "low": 0,
+      "integral_target": true,
+      "integral_coordinates": true,
+      "physical": 83,
+      "labeled_token_expansions": 164,
+      "fully_local_expansions": 95,
+      "physical_with_multiple_tokenizations": 42,
+      "mixed_expansions": 69,
+      "physical_without_local_assignment": 40
+    },
+    {
+      "two_exp": 11,
+      "three_exp": 7,
+      "d": 2,
+      "center_ratio": "2048/2187",
+      "coefficients": [
+        "1/2",
+        "1/3"
+      ],
+      "low": 1,
+      "integral_target": true,
+      "integral_coordinates": true,
+      "physical": 95,
+      "labeled_token_expansions": 218,
+      "fully_local_expansions": 14,
+      "physical_with_multiple_tokenizations": 64,
+      "mixed_expansions": 204,
+      "physical_without_local_assignment": 85
+    },
+    {
+      "two_exp": 11,
+      "three_exp": 7,
+      "d": 2,
+      "center_ratio": "2048/2187",
+      "coefficients": [
+        "1/5",
+        "1/5"
+      ],
+      "low": 0,
+      "integral_target": true,
+      "integral_coordinates": false,
+      "physical": 69,
+      "labeled_token_expansions": 145,
+      "mixed_expansions": 145,
+      "physical_with_multiple_tokenizations": 47,
+      "physical_without_local_assignment": 69
+    },
+    {
+      "two_exp": 11,
+      "three_exp": 7,
+      "d": 2,
+      "center_ratio": "2048/2187",
+      "coefficients": [
+        "1/5",
+        "2/5"
+      ],
+      "low": 0,
+      "integral_target": false,
+      "physical": 0
+    },
+    {
+      "two_exp": 19,
+      "three_exp": 12,
+      "d": 2,
+      "center_ratio": "524288/531441",
+      "coefficients": [
+        "1",
+        "1"
+      ],
+      "low": 0,
+      "integral_target": true,
+      "integral_coordinates": true,
+      "physical": 46,
+      "labeled_token_expansions": 98,
+      "fully_local_expansions": 95,
+      "physical_with_multiple_tokenizations": 25,
+      "mixed_expansions": 3,
+      "physical_without_local_assignment": 3
+    },
+    {
+      "two_exp": 19,
+      "three_exp": 12,
+      "d": 2,
+      "center_ratio": "524288/531441",
+      "coefficients": [
+        "1/2",
+        "1/3"
+      ],
+      "low": 1,
+      "integral_target": true,
+      "integral_coordinates": true,
+      "physical": 13,
+      "labeled_token_expansions": 17,
+      "fully_local_expansions": 14,
+      "physical_with_multiple_tokenizations": 2,
+      "mixed_expansions": 3,
+      "physical_without_local_assignment": 3
+    },
+    {
+      "two_exp": 19,
+      "three_exp": 12,
+      "d": 2,
+      "center_ratio": "524288/531441",
+      "coefficients": [
+        "1/5",
+        "2/5"
+      ],
+      "low": 0,
+      "integral_target": true,
+      "integral_coordinates": false,
+      "physical": 3,
+      "labeled_token_expansions": 3,
+      "mixed_expansions": 3,
+      "physical_with_multiple_tokenizations": 0,
+      "physical_without_local_assignment": 3
+    },
+    {
+      "two_exp": 19,
+      "three_exp": 12,
+      "d": 2,
+      "center_ratio": "524288/531441",
+      "coefficients": [
+        "1/5",
+        "3/5"
+      ],
+      "low": 0,
+      "integral_target": false,
+      "physical": 0
+    },
+    {
+      "two_exp": 27,
+      "three_exp": 17,
+      "d": 2,
+      "center_ratio": "134217728/129140163",
+      "coefficients": [
+        "1",
+        "1"
+      ],
+      "low": 0,
+      "integral_target": true,
+      "integral_coordinates": true,
+      "physical": 43,
+      "labeled_token_expansions": 95,
+      "fully_local_expansions": 95,
+      "physical_with_multiple_tokenizations": 25
+    },
+    {
+      "two_exp": 27,
+      "three_exp": 17,
+      "d": 2,
+      "center_ratio": "134217728/129140163",
+      "coefficients": [
+        "1/2",
+        "1/3"
+      ],
+      "low": 1,
+      "integral_target": true,
+      "integral_coordinates": true,
+      "physical": 10,
+      "labeled_token_expansions": 14,
+      "fully_local_expansions": 14,
+      "physical_with_multiple_tokenizations": 2
+    },
+    {
+      "two_exp": 27,
+      "three_exp": 17,
+      "d": 2,
+      "center_ratio": "134217728/129140163",
+      "coefficients": [
+        "1/5",
+        "4/5"
+      ],
+      "low": 0,
+      "integral_target": true,
+      "integral_coordinates": false
+    },
+    {
+      "two_exp": 27,
+      "three_exp": 17,
+      "d": 2,
+      "center_ratio": "134217728/129140163",
+      "coefficients": [
+        "1/5",
+        "1"
+      ],
+      "low": 0,
+      "integral_target": false,
+      "physical": 0
+    },
+    {
+      "two_exp": 46,
+      "three_exp": 29,
+      "d": 1,
+      "center_ratio": "70368744177664/68630377364883",
+      "coefficients": [
+        "1",
+        "1"
+      ],
+      "low": 0,
+      "integral_target": true,
+      "integral_coordinates": true,
+      "physical": 1,
+      "labeled_token_expansions": 1,
+      "fully_local_expansions": 1,
+      "physical_with_multiple_tokenizations": 0
+    },
+    {
+      "two_exp": 46,
+      "three_exp": 29,
+      "d": 1,
+      "center_ratio": "70368744177664/68630377364883",
+      "coefficients": [
+        "1/2",
+        "1/3"
+      ],
+      "low": 1,
+      "integral_target": true,
+      "integral_coordinates": true
+    },
+    {
+      "two_exp": 46,
+      "three_exp": 29,
+      "d": 1,
+      "center_ratio": "70368744177664/68630377364883",
+      "coefficients": [
+        "1/5",
+        "2/5"
+      ],
+      "low": 0,
+      "integral_target": true,
+      "integral_coordinates": false
+    },
+    {
+      "two_exp": 46,
+      "three_exp": 29,
+      "d": 1,
+      "center_ratio": "70368744177664/68630377364883",
+      "coefficients": [
+        "1/5",
+        "3/5"
+      ],
+      "low": 0,
+      "integral_target": false,
+      "physical": 0
+    },
+    {
+      "two_exp": 84,
+      "three_exp": 53,
+      "d": 1,
+      "center_ratio": "19342813113834066795298816/19383245667680019896796723",
+      "coefficients": [
+        "1",
+        "1"
+      ],
+      "low": 0,
+      "integral_target": true,
+      "integral_coordinates": true,
+      "physical": 1,
+      "labeled_token_expansions": 1,
+      "fully_local_expansions": 1,
+      "physical_with_multiple_tokenizations": 0
+    },
+    {
+      "two_exp": 84,
+      "three_exp": 53,
+      "d": 1,
+      "center_ratio": "19342813113834066795298816/19383245667680019896796723",
+      "coefficients": [
+        "1/2",
+        "1/3"
+      ],
+      "low": 1,
+      "integral_target": true,
+      "integral_coordinates": true
+    },
+    {
+      "two_exp": 84,
+      "three_exp": 53,
+      "d": 1,
+      "center_ratio": "19342813113834066795298816/19383245667680019896796723",
+      "coefficients": [
+        "1/5",
+        "3/5"
+      ],
+      "low": 0,
+      "integral_target": true,
+      "integral_coordinates": false
+    },
+    {
+      "two_exp": 84,
+      "three_exp": 53,
+      "d": 1,
+      "center_ratio": "19342813113834066795298816/19383245667680019896796723",
+      "coefficients": [
+        "1/5",
+        "4/5"
+      ],
+      "low": 0,
+      "integral_target": false,
+      "physical": 0
+    }
+  ],
+  "totals": {
+    "physical": 579,
+    "labeled_token_expansions": 1555,
+    "fully_local_expansions": 487,
+    "mixed_expansions": 1068,
+    "physical_without_local_assignment": 352,
+    "physical_with_multiple_tokenizations": 391,
+    "physical_with_distinct_origin_vectors": 13
+  }
+}

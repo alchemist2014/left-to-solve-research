@@ -1,0 +1,56 @@
+[
+  {
+    "base": 2,
+    "per_mark_digit_sum": 3,
+    "targets": 28,
+    "literal_operands": 33416,
+    "literal_pairs": 546,
+    "empty_targets": 3,
+    "multiply_represented_targets": 25
+  },
+  {
+    "base": 3,
+    "per_mark_digit_sum": 3,
+    "targets": 28,
+    "literal_operands": 36820,
+    "literal_pairs": 269,
+    "empty_targets": 3,
+    "multiply_represented_targets": 25
+  },
+  {
+    "base": 4,
+    "per_mark_digit_sum": 3,
+    "targets": 28,
+    "literal_operands": 36878,
+    "literal_pairs": 110,
+    "empty_targets": 10,
+    "multiply_represented_targets": 18
+  },
+  {
+    "base": 5,
+    "per_mark_digit_sum": 3,
+    "targets": 28,
+    "literal_operands": 36878,
+    "literal_pairs": 98,
+    "empty_targets": 10,
+    "multiply_represented_targets": 18
+  },
+  {
+    "base": 7,
+    "per_mark_digit_sum": 3,
+    "targets": 28,
+    "literal_operands": 36878,
+    "literal_pairs": 104,
+    "empty_targets": 10,
+    "multiply_represented_targets": 18
+  },
+  {
+    "base": 10,
+    "per_mark_digit_sum": 3,
+    "targets": 28,
+    "literal_operands": 36878,
+    "literal_pairs": 69,
+    "empty_targets": 15,
+    "multiply_represented_targets": 13
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "primes": [
+    2,
+    3
+  ],
+  "tokens_per_mark": 2,
+  "all_smooth_atoms_to_largest_target": 290,
+  "target_rows": [
+    {
+      "pow2": 4,
+      "pow3": 2,
+      "literal_pairs": 12,
+      "split_atom_encodings": 47,
+      "nonsplitting_atom_encodings": 22,
+      "pairs_admitting_both": 10
+    },
+    {
+      "pow2": 7,
+      "pow3": 4,
+      "literal_pairs": 53,
+      "split_atom_encodings": 86,
+      "nonsplitting_atom_encodings": 90,
+      "pairs_admitting_both": 18
+    },
+    {
+      "pow2": 8,
+      "pow3": 5,
+      "literal_pairs": 73,
+      "split_atom_encodings": 90,
+      "nonsplitting_atom_encodings": 110,
+      "pairs_admitting_both": 15
+    },
+    {
+      "pow2": 11,
+      "pow3": 7,
+      "literal_pairs": 83,
+      "split_atom_encodings": 95,
+      "nonsplitting_atom_encodings": 69,
+      "pairs_admitting_both": 4
+    },
+    {
+      "pow2": 14,
+      "pow3": 9,
+      "literal_pairs": 55,
+      "split_atom_encodings": 95,
+      "nonsplitting_atom_encodings": 15,
+      "pairs_admitting_both": 1
+    },
+    {
+      "pow2": 19,
+      "pow3": 12,
+      "literal_pairs": 46,
+      "split_atom_encodings": 95,
+      "nonsplitting_atom_encodings": 3,
+      "pairs_admitting_both": 0
+    },
+    {
+      "pow2": 24,
+      "pow3": 15,
+      "literal_pairs": 43,
+      "split_atom_encodings": 95,
+      "nonsplitting_atom_encodings": 0,
+      "pairs_admitting_both": 0
+    },
+    {
+      "pow2": 20,
+      "pow3": 5,
+      "literal_pairs": 41,
+      "split_atom_encodings": 92,
+      "nonsplitting_atom_encodings": 0,
+      "pairs_admitting_both": 0
+    },
+    {
+      "pow2": 23,
+      "pow3": 3,
+      "literal_pairs": 43,
+      "split_atom_encodings": 80,
+      "nonsplitting_atom_encodings": 9,
+      "pairs_admitting_both": 0
+    },
+    {
+      "pow2": 29,
+      "pow3": 4,
+      "literal_pairs": 41,
+      "split_atom_encodings": 92,
+      "nonsplitting_atom_encodings": 0,
+      "pairs_admitting_both": 0
+    },
+    {
+      "pow2": 8,
+      "pow3": 13,
+      "literal_pairs": 43,
+      "split_atom_encodings": 95,
+      "nonsplitting_atom_encodings": 0,
+      "pairs_admitting_both": 0
+    },
+    {
+      "pow2": 9,
+      "pow3": 17,
+      "literal_pairs": 43,
+      "split_atom_encodings": 95,
+      "nonsplitting_atom_encodings": 0,
+      "pairs_admitting_both": 0
+    }
+  ]
+}

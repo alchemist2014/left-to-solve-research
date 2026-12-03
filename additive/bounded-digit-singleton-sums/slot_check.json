@@ -1,0 +1,36 @@
+{
+  "four_slot_parity": [
+    {
+      "letter_types": 2,
+      "offsets": 3,
+      "templates": 4096,
+      "passed": 8
+    },
+    {
+      "letter_types": 3,
+      "offsets": 1,
+      "templates": 512,
+      "passed": 8
+    }
+  ],
+  "complement_swap_counts": {
+    "3": 4,
+    "4": 8,
+    "5": 16,
+    "6": 32,
+    "7": 64
+  },
+  "all_lower_arity_models": {
+    "all_coefficient_masks": 256,
+    "binary_target_tests": 512,
+    "unordered_reps": 1024,
+    "one_slot_target_tests": 128
+  },
+  "physical": {
+    "dense_targets": 4096,
+    "forward_integer_reps": 76287,
+    "separated_targets": 15,
+    "source_pairs": 1603,
+    "accepted_pairs": 143
+  }
+}

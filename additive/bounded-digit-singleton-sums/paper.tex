@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\wt}{\operatorname{wt}_2}
+\newcommand{\slot}{\mathcal L}
+\title{Unique pair sums in bounded sumsets of smooth numbers}
+\author{Jamar Johnson}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix an integer base $B\ge2$. If the base-$B$ digit sums of the members of an infinite set of nonnegative integers are bounded, and every sufficiently large integer has at most two unordered representations as a sum of two members, then infinitely many integers have exactly one representation. Repeated summands are allowed. More generally, it suffices that every member of the set be the sum of at most a fixed number of positive integers supported on one finite set of prime divisors. This answers restricted cases of a question of S\'ark\"ozy. We extract widely separated groups of digit positions using infinite Ramsey's theorem. Reversing a bounded number of carries preserves every representation of a fixed target in the resulting model. At most two groups can occur in any one summand. A four-group parity identity then forces a symmetry, and an involution on three groups has a unique fixed representation. For smooth summands, finiteness of nondegenerate unit equations replaces the carry argument.
+\end{abstract}
+
+Write $s_B(a)$ for the sum of the digits of $a$ in base $B$, and
+$r_A(n)=\#\{(a,b)\in A^2:a\le b,\ a+b=n\}$.
+\begin{theorem}\label{main}
+For every pair of integers $B\ge2$, $d\ge1$ and every infinite $A\subseteq\mathbb N_0$ with $s_B(a)\le d$ for all $a\in A$, if $r_A(n)\le2$ for all sufficiently large $n$, then $r_A(n)=1$ for infinitely many $n$.
+\end{theorem}
+The upper bound on digit sum may equivalently be imposed on the number of nonzero digits with a change of constant. Arbitrary finite exceptions may be absorbed by increasing $d$. Finite unions of integer translates of fixed positive integer dilates of bounded-digit-sum sets are covered after one overall translation: $s_B(uv)\le s_B(u)s_B(v)$ and $s_B(u+v)\le s_B(u)+s_B(v)$ for nonnegative integers. Translation preserves the representation counts up to a translation of the target.
+
+S\'ark\"ozy asked the question for arbitrary infinite sets \cite[Section 4, Problem 1]{sarko}. S\'andor's cap-three example addresses a different numerical hypothesis \cite{sandor}. Nicolas, Ruzsa and S\'ark\"ozy studied parity \cite{nrs}, and Chen and Lv obtained a lower bound for the counting function when singleton sums are eventually absent \cite{chenlv}. Ne\v{s}et\v{r}il and Serra studied digital representations by additive bases \cite{ns}. Erd\H{o}s already used separated powers, complementary choices and Ramsey's theorem to study maximum multiplicities in finite partitions of particular constructions \cite{erdos}. Ne\v{s}et\v{r}il and Serra localize the digits of chosen representations near separated positions, homogenize the resulting data, and make complementary choices \cite[pp.~248 to 249]{ns}. We use these antecedents to motivate the extraction. The argument here transfers every representation of each fixed target, and uses the induced symmetry to force an odd count. The present sets need not be bases or automatic. The preceding three-digit preprint treated binary weight at most three by exterior algebra \cite{three}. Here the digit bound is arbitrary but fixed. The unrestricted question remains open.
+
+\section{Separated groups of digit positions}
+Assume for contradiction that $r_A(n)\in\{0,2\}$ for every sufficiently large $n$. Choose an increasing sequence from $A$. Regard a base-$B$ word of digit sum $w$ as $w$ powers of $B$, repeated according to the digits. Pass to an infinite subsequence with fixed $w\le d$ and order the exponents nondecreasingly. By further subsequences, the smallest exponent and each successive difference is either constant or tends to infinity. The initial bounded positions contribute a fixed low integer $r_0\ge0$. The remaining positions form $h\ge1$ groups of fixed internal differences, separated by gaps tending to infinity. Let $t_{i,j}$ be the smallest exponent in group $j$ of the $i$th word. Then $t_{i,1}\to\infty$ and $t_{i,j+1}-t_{i,j}\to\infty$. Thin further so that $t_{i+1,1}-t_{i,h}\to\infty$. One index $i$, together with its $h$ centers, is called a slot.
+
+Let $\slot=(\mathbb Z[1/B]_{\ge0})^h\setminus\{0\}$. For $u\in\slot$ put $L_i(u)=\sum_{j=1}^h u_j B^{t_{i,j}}$, an integer for large $i$. A pattern consists of a constant $r\in\mathbb N_0$ and a finite ordered list of letters $u_1,\ldots,u_k\in\slot$. On indices $i_1<\cdots<i_k$ it denotes
+\[
+r+\sum_{j=1}^k L_{i_j}(u_j).
+\]
+Its arity is $k$. A pattern of arity zero is a fixed integer. In particular there is a one-slot pattern $(r_0;u_0)$ representing our chosen sequence.
+
+Color each $k$-tuple of indices by membership in $A$ of the displayed integer (initial nonintegral values may be given color zero). There are countably many patterns. Take nested infinite homogeneous subsequences, one pattern at a time, by the infinite Ramsey theorem \cite{ramsey}. A diagonal sequence has the property that for each fixed pattern its color is constant on all tuples sufficiently far along that sequence. Keep this sequence of slots. Call a pattern present if its eventual color is one. For $k=0$ this is just membership in $A$. The original one-slot pattern is present.
+
+\begin{lemma}[Exact transfer]\label{lift}
+Fix a target pattern $(s;v_1,\ldots,v_k)$ with $k\ge1$. Put its letters in $k$ labeled slots in order. Its formal representations are unordered pairs of present patterns placed in these slots whose low constants sum to $s$ and whose vectors sum coordinatewise to the target vectors. Zero letters are omitted from the ordered list when testing whether a summand is present. There are finitely many such representations. Their number equals $r_A$ of the evaluated target on every sufficiently late $k$-tuple.
+\end{lemma}
+\begin{proof}
+For this fixed target, write each positive coordinate in its finite standard base-$B$ expansion, allowing negative exponents relative to a center. On late tuples its digit intervals about the centers, and those of the low integer $s$, are disjoint and separated by arbitrarily large gaps. Thus this is the actual normalized expansion of the evaluated target.
+
+Any two summands from $A$ supply at most $2d$ unit tokens in total. Their normalization repeatedly groups $B$ equal tokens into one at the next position, reducing the token count by $B-1$ each time. The whole addition uses at most $2d$ carries. Reversing the actual process places every original token at most $2d$ positions below a target token. For sufficiently late tuples the enlarged intervals from different centers remain disjoint and lie above the bounded low region. Each token can therefore be assigned to a unique center or the low region. Each group separately contributes exactly its target value: the descendants of every target token stay inside that group. The actual summands yield formal patterns with slots among the chosen $k$ and a bounded low constant. The possible relative exponents and token counts form a finite list independent of the late tuple. Choose the common Ramsey tail of all membership tests in this list.
+
+Conversely, every formal representation evaluates to a representation on a common late tail for its two patterns. The bound just proved also makes the list of possible formal representations finite: evaluate any such pair sufficiently far that its own relative digit intervals are disjoint, its summands belong to $A$, and the target intervals expanded by $2d$ are separated. Its normalized input digits must then belong to those very same finite relative intervals. The low constants are at most $s$. Distinct formal placements from this finite list give different integers for at least one summand on sufficiently late tuples, by uniqueness of digit expansion in disjoint intervals and of the low digits. This proves the claimed bijection, including possible equal summands.
+\end{proof}
+
+\section{Symmetry of two-slot patterns}
+Every present pattern has arity at most two. Indeed, for a pattern with $k\ge3$, take two successive choices of index for each position, with all $2k$ indices ordered in pairs. Choose one index from each pair and use the complementary choices for a second summand. All $2^{k-1}$ unordered pairs give the same integer sum, and they are distinct on late tuples since every letter is nonzero. This exceeds the eventual cap.
+
+For letters $x,y$ let $E(x,y)=\sum_{r\ge0} e_r(x,y)T^r\in\mathbb F_2[[T]]$, where $e_r(x,y)$ is the indicator of the present pattern $(r;x,y)$ in the displayed order. On four slots containing $x,y,z,w$ in that order, every representation uses two disjoint two-slot patterns, because each slot must be covered. By Lemma~\ref{lift}, eventual evenness at each low constant gives
+\[
+ E(x,y)E(z,w)+E(x,z)E(y,w)+E(x,w)E(y,z)=0 .
+\]
+Every coefficient in these products is a finite offset count. With four identical letters one obtains $E(y,y)^2=0$, hence $E(y,y)=0$. Evaluating in the order $x,z,y,w$ and adding gives
+\[
+ E(x,w)\big(E(y,z)+E(z,y)\big)=0 .
+\]
+If any $E(x,w)$ is nonzero, the power series ring is an integral domain and $E(y,z)=E(z,y)$ for every $y,z$. This symmetry holds separately at each offset. It makes every permutation of a finite set of labeled slots preserve membership for placed patterns: for a two-slot pattern only the order of its two letters might change; the zero- and one-slot cases are immediate.
+
+\section{An odd count}
+Suppose $(r;a,b)$ is a present two-slot pattern. Take the three-slot target $(2r;2a,b,b)$; the vector $2a$ is ordinary coordinatewise doubling in $\mathbb Z[1/B]^h$. Interchange the last two slots. By the symmetry just proved this acts as an involution on the finite set of formal unordered representations. There is no fixed representation in which both summands are individually fixed: any individually fixed summand touching either of the last two slots would have the same nonzero letter in both, contrary to $E(y,y)=0$. Yet those slots must be covered.
+
+A fixed representation must therefore consist of two summands exchanged by the involution. Each must have low constant $r$ and first letter $a$. As each has arity at most two, it can use at most one of the remaining two slots. It follows that one summand takes the full $b$ in the second slot and the other takes the full $b$ in the third. These summands are present, giving exactly one fixed unordered pair. The representation count is odd, in contradiction to the transfer lemma and eventual evenness.
+
+Finally suppose that no two-slot pattern is present. There is a letter $a$ occurring in a present one-slot pattern. Let $r$ be its least possible low constant. The two-slot target $(2r;a,a)$ needs one summand in each slot. Both constants must be $r$, so this target has exactly one representation. Lemma~\ref{lift} gives the same contradiction. This proves Theorem~\ref{main}.
+
+\section{Bounded sums of smooth numbers}
+For a finite set of primes $P$, let $H(P)$ consist of $1$ and the positive integers all of whose prime factors belong to $P$. Write $H_{\le d}(P)$ for the integers expressible as sums of at most $d$ members of $H(P)$, including the empty sum.
+\begin{theorem}\label{smooth}
+For every finite $P$ and every integer $d\ge1$, every infinite $A\subseteq H_{\le d}(P)$ with $r_A(n)\le2$ for all sufficiently large $n$ has infinitely many $n$ with $r_A(n)=1$.
+\end{theorem}
+For instance, the summands in a description of a mark may all have the form $2^u3^v$, with independent nonnegative exponents and a fixed bound on the number of terms. Taking $P$ to contain the prime divisors of $B$ covers Theorem~\ref{main}. Gy\H{o}ry, Hajdu and S\'ark\"ozy explicitly define this ambient positive sumset (apart from zero) in the remark following their Theorem 1.4 \cite{ghs}. They study multiplicative decomposability and use finiteness up to scaling for nondegenerate relations in their Section 5. Here membership of an arbitrary subset controls the number of additive representations. We supplied the elementary carry proof for bounded digit sum separately. In particular a counterexample to S\'ark\"ozy's unrestricted question must, for every finite $P$, contain elements requiring arbitrarily many positive $P$-smooth terms. The least number is always defined since $1\in H(P)$.
+
+\emph{Diophantine input.} For a fixed finite set of primes and fixed length $m$, a minimal vanishing signed sum of $m$ positive rational units supported on those primes has only finitely many possible ordered ratios between its terms. Here minimal means that no proper nonempty subcollection has sum zero, with its signs retained. Divide by one term and use the finiteness theorem for nondegenerate solutions of a linear equation in a finite-rank multiplicative group \cite[Theorem 1.1]{ess}. There are only finitely many sign patterns. Two-term cancellations have ratio one. The case $d=1$ already follows immediately from this classical input without a cap assumption: fix a positive $a\in A$ and vary positive $b\in A$. If $a+b=c+d'$ gives a different unordered pair of positive smooth numbers, the four terms form a minimal relation. A competing pair using zero gives a minimal three-term relation $a+b=d'$. In either case $b/a$ lies in a finite set. Conant uses the same unit-equation finiteness for subsets of finitely generated multiplicative monoids in a model-theoretic setting \cite[Fact 3.4 and Theorem 3.1]{conant}.
+
+Choose an increasing sequence from $A$ and one expression for each mark with the same number $w\le d$ of terms after thinning. For each of the $w$ positive integer token sequences, pass to a subsequence on which it is constant or tends to infinity. For each pair of unbounded sequences, pass to a subsequence on which their ratio is constant or escapes every finite set of positive rationals. This is possible for any sequence in a countable set, by taking either a constant subsequence or an injective one. On our common subsequence, eventual constant ratios form equivalence classes. Let $g_{i,1},\ldots,g_{i,h}$ be one representative from each unbounded class in record $i$; $h\ge1$. Thin further so that $\min_j g_{i+1,j}/\max_j g_{i,j}\to\infty$. Distinct centers in a fixed finite tuple of late records then have ratios escaping every prescribed finite set, uniformly in the tuple. This includes the ratio to the low center $1$.
+
+Use the alphabet $\mathbb Q_{\ge0}^h\setminus\{0\}$ and $L_i(u)=\sum_j u_jg_{i,j}$. A fixed low constant is a nonnegative integer. Test membership in $A$ on ordered tuples as before, giving color zero to nonintegral evaluations. Extend $r_A$ by zero to nonintegral rationals; every target with a high slot tends to positive infinity, so eventual evenness holds on these evaluations as well. The original words on the chosen sequence form a present one-slot pattern. We verify that these placements have the same exact-transfer properties used above.
+
+First, distinct fixed formal expressions have distinct evaluations throughout a sufficiently late tail of tuples. Indeed, bring them to one side, collecting coefficients at each distinct center (including $1$) and deleting zeros. A remaining relation would be a vanishing signed sum of rational multiples of the distinct centers. Enlarge the prime set by those in the finitely many fixed nonzero coefficients. A minimal vanishing subsum would contain at least two terms; their ratio, and hence the ratio of the corresponding centers, is confined to a finite set by the Diophantine input. This is impossible on late tuples. This argument also works uniformly for a finite list, on inserting zero coordinates for unused slots.
+
+Now fix a target. Write it as a sum of positive terms, one per nonzero center coefficient, with the low term included only when positive. In a physical representation of this target, expand the two actual summands using together at most $2d$ positive smooth tokens. Treat the target terms with the opposite sign. Partition the resulting zero sum into minimal vanishing subsums by successively removing a minimal subsum. Enlarge $P$ by prime factors of the fixed nonzero target coefficients and the low constant. The number of terms is bounded in terms of the target and $d$. By the Diophantine input the ratios within each subsum come from a fixed finite set. By positivity there is at least one target term in every subsum. By separation of distinct centers there is at most one for sufficiently late tuples. Thus each token is a rational multiple of a single target center from a fixed finite list of possibilities, and within each group their sum is exactly its target term. Low contributions from actual tokens are integers. This yields a finite list of possible pairs of formal coefficient patterns, independent of the tuple. Count pairs of resulting integers, irrespective of how many token expansions they admit.
+
+Each formally present pair that adds coordinatewise to the target must occur in this finite list. To see this, evaluate it on a tail where its own patterns occur and where the evaluations distinguish its two patterns from every distinct member of the finite list. The evaluation yields a physical representation, which the preceding paragraph assigns to the list. Injectivity forces the formal pair itself to be on the list. Finally take the common Ramsey tail and the common injectivity threshold for the entire list. The present pairs are exactly the physical representations there. This proves the analogue of Lemma~\ref{lift}. The construction of $2^{k-1}$ distinct pairs, the four-slot identity, and the three-slot involution now apply with the rational alphabet. This proves Theorem~\ref{smooth}.
+
+\paragraph{AI-use disclosure and verification.} The argument above proves the infinite statement. The accompanying exact checkers test its finite carry and symmetry steps in the ranges documented with the source. The author directed the research. OpenAI Codex (GPT-6) developed the proof, drafted the manuscript and implemented the computations. External mathematical review is pending.
+
+\begin{thebibliography}{9}
+\bibitem{sarko} A. S\'ark\"ozy, On the number of additive representations of integers, in \emph{More Sets, Graphs and Numbers} (2006), 329 to 339. \href{https://doi.org/10.1007/978-3-540-32439-3_15}{Chapter}.
+\bibitem{sandor} C. S\'andor, Range of bounded additive representation functions, \emph{Period. Math. Hungar.} 42 (2001), 169 to 177. \href{https://doi.org/10.1023/A:1015261010544}{Article}.
+\bibitem{nrs} J.-L. Nicolas, I. Z. Ruzsa and A. S\'ark\"ozy, On the parity of additive representation functions, \emph{J. Number Theory} 73 (1998), 292 to 317. \href{https://doi.org/10.1006/jnth.1998.2288}{Article}.
+\bibitem{chenlv} Y.-G. Chen and H. Lv, On additive representation functions, \emph{Publ. Math. Debrecen} 93 (2018), 205 to 213. \href{https://doi.org/10.5486/PMD.2018.8175}{Article}.
+\bibitem{ns} J. Ne\v{s}et\v{r}il and O. Serra, The Erd\H{o}s-Tur\'an property for a class of bases, \emph{Acta Arith.} 115 (2004), 245 to 254. \href{https://doi.org/10.4064/aa115-3-5}{Article}.
+\bibitem{three} J. Johnson, Singleton sums for sets of integers with at most three binary ones (2026). \href{https://doi.org/10.5281/zenodo.24785298}{Preprint and code}.
+\bibitem{ramsey} F. P. Ramsey, On a problem of formal logic, \emph{Proc. London Math. Soc.} (2) 30 (1930), 264 to 286. \href{https://doi.org/10.1112/plms/s2-30.1.264}{Article}.
+\bibitem{erdos} P. Erd\H{o}s, Some applications of Ramsey's theorem to additive number theory, \emph{European J. Combin.} 1 (1980), 43 to 46. \href{https://doi.org/10.1016/S0195-6698(80)80020-5}{Article}.
+\bibitem{ess} J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt, Linear equations in variables which lie in a multiplicative group, \emph{Ann. of Math.} 155 (2002), 807 to 836. \href{https://arxiv.org/abs/math/0409604}{Authors' manuscript}.
+\bibitem{conant} G. Conant, Multiplicative structure in stable expansions of the group of integers. \href{https://arxiv.org/abs/1704.00105}{Author's manuscript}.
+\bibitem{ghs} K. Gy\H{o}ry, L. Hajdu and A. S\'ark\"ozy, On additive and multiplicative decompositions of sets of integers with restricted prime factors, II (Smooth numbers and generalizations). \href{https://math.unideb.hu/sites/default/files/inline-files/segysegii_revised.pdf}{Authors' manuscript}.
+\end{thebibliography}
+\end{document}
