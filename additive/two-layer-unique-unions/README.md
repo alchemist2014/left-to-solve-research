@@ -20,4 +20,6 @@ $$2mn\sum_{k=0}^{\min(m-1,n-1)}\binom{m-1}{k}\binom{n-1}{k}k!.$$
 
 **Verification.** The independent-of-formula enumeration tries all physical cell occupancies in four host sizes and tests the antipodal pairs in every rectangle. In the 2-by-3-by-3 host it finds 126 labeled extremizers, each with ten edges. Reproduce with `python3 -I check.py` and compare with the saved output. [Checker](check.py) · [Results](results.json)
 
+An independent C++20 implementation checked both the edge bound and the labeled equality counts on five hosts, covering 17,109,248 arrays. The largest host, 2-by-3-by-4, has 312 labeled maximizers with 13 edges. [Independent checker](check_labelled.cpp) · [Labeled counts](labelled_results.json)
+
 This is a written finite-host result with bounded computational checks. It gives no new bound for arbitrary hosts in Erdős problem 643. OpenAI Codex derived and checked the argument and wrote the software under the research director's direction. External mathematical review is pending.

@@ -1,0 +1,7 @@
+[
+  {"m":2,"n":2,"vertex_subsets":256,"max":5,"labeled_extremizers":32},
+  {"m":2,"n":3,"vertex_subsets":4096,"max":7,"labeled_extremizers":96},
+  {"m":2,"n":4,"vertex_subsets":65536,"max":9,"labeled_extremizers":320},
+  {"m":3,"n":3,"vertex_subsets":262144,"max":10,"labeled_extremizers":126},
+  {"m":3,"n":4,"vertex_subsets":16777216,"max":13,"labeled_extremizers":312}
+]
