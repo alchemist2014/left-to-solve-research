@@ -1,0 +1,30 @@
+[
+  {
+    "rows": 2,
+    "columns": 2,
+    "labelled_arrays": 256,
+    "maximum_edges": 5,
+    "labelled_extremizers": 32
+  },
+  {
+    "rows": 2,
+    "columns": 3,
+    "labelled_arrays": 4096,
+    "maximum_edges": 7,
+    "labelled_extremizers": 96
+  },
+  {
+    "rows": 2,
+    "columns": 4,
+    "labelled_arrays": 65536,
+    "maximum_edges": 9,
+    "labelled_extremizers": 320
+  },
+  {
+    "rows": 3,
+    "columns": 3,
+    "labelled_arrays": 262144,
+    "maximum_edges": 10,
+    "labelled_extremizers": 126
+  }
+]
