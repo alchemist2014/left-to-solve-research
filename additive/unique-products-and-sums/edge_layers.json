@@ -1,0 +1,13 @@
+{
+  "box": [
+    3,
+    4
+  ],
+  "counts": {
+    "anchor_mark_pairs": 196608,
+    "cap_two_sets": 2785,
+    "forced_forward_steps": 6819,
+    "layer_maxima": 78086,
+    "sets": 4095
+  }
+}

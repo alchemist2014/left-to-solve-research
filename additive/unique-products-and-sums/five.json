@@ -1,0 +1,60 @@
+{
+  "all_subsets": 131072,
+  "representatives": [
+    {
+      "marks": [],
+      "copies": 1
+    },
+    {
+      "marks": [
+        0
+      ],
+      "copies": 17
+    },
+    {
+      "marks": [
+        0,
+        1
+      ],
+      "copies": 136
+    },
+    {
+      "marks": [
+        0,
+        1,
+        2
+      ],
+      "copies": 64
+    },
+    {
+      "marks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "copies": 40
+    },
+    {
+      "marks": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "copies": 42
+    },
+    {
+      "marks": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7
+      ],
+      "copies": 26
+    }
+  ]
+}

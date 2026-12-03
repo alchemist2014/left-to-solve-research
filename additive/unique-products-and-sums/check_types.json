@@ -1,0 +1,207 @@
+{
+  "certificates": [
+    {
+      "marks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rows_of_minor": [
+        0,
+        1
+      ],
+      "determinant": 1,
+      "direct_affine_copies": 13
+    },
+    {
+      "marks": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "rows_of_minor": [
+        0,
+        1,
+        2
+      ],
+      "determinant": 1,
+      "direct_affine_copies": 16
+    },
+    {
+      "marks": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7
+      ],
+      "rows_of_minor": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "determinant": 1,
+      "direct_affine_copies": 10
+    },
+    {
+      "marks": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "rows_of_minor": [
+        0,
+        1
+      ],
+      "determinant": 1,
+      "direct_affine_copies": 20
+    },
+    {
+      "marks": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        10
+      ],
+      "rows_of_minor": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "determinant": 1,
+      "direct_affine_copies": 8
+    },
+    {
+      "marks": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        8
+      ],
+      "rows_of_minor": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "determinant": 1,
+      "direct_affine_copies": 10
+    },
+    {
+      "marks": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ],
+      "rows_of_minor": [
+        0,
+        1,
+        2
+      ],
+      "determinant": 1,
+      "direct_affine_copies": 12
+    },
+    {
+      "marks": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7
+      ],
+      "rows_of_minor": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "determinant": 1,
+      "direct_affine_copies": 10
+    },
+    {
+      "marks": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "rows_of_minor": [
+        0,
+        1,
+        2
+      ],
+      "determinant": 1,
+      "direct_affine_copies": 16
+    },
+    {
+      "marks": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "rows_of_minor": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "determinant": 1,
+      "direct_affine_copies": 10
+    },
+    {
+      "marks": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        8
+      ],
+      "rows_of_minor": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "determinant": 1,
+      "direct_affine_copies": 10
+    },
+    {
+      "marks": [
+        0,
+        1,
+        2,
+        4,
+        6
+      ],
+      "rows_of_minor": [
+        0,
+        1,
+        2
+      ],
+      "determinant": 1,
+      "direct_affine_copies": 12
+    }
+  ],
+  "integer_cases_reconciled": 968
+}
