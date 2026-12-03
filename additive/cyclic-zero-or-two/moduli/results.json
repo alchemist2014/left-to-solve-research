@@ -1,0 +1,160 @@
+[
+  {
+    "prime": 3,
+    "sizes": [
+      3
+    ],
+    "visited": 1,
+    "rooted": 1,
+    "orbits": [
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  },
+  {
+    "prime": 5,
+    "sizes": [
+      3,
+      4
+    ],
+    "visited": 3,
+    "rooted": 2,
+    "orbits": [
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ]
+  },
+  {
+    "prime": 7,
+    "sizes": [
+      3,
+      4
+    ],
+    "visited": 5,
+    "rooted": 0,
+    "orbits": []
+  },
+  {
+    "prime": 11,
+    "sizes": [
+      3,
+      4
+    ],
+    "visited": 9,
+    "rooted": 0,
+    "orbits": []
+  },
+  {
+    "prime": 13,
+    "sizes": [
+      3,
+      4
+    ],
+    "visited": 11,
+    "rooted": 0,
+    "orbits": []
+  },
+  {
+    "prime": 17,
+    "sizes": [
+      3,
+      4,
+      7
+    ],
+    "visited": 291,
+    "rooted": 0,
+    "orbits": []
+  },
+  {
+    "prime": 19,
+    "sizes": [
+      3,
+      4,
+      7
+    ],
+    "visited": 585,
+    "rooted": 0,
+    "orbits": []
+  },
+  {
+    "prime": 23,
+    "sizes": [
+      3,
+      4,
+      7,
+      8
+    ],
+    "visited": 2175,
+    "rooted": 0,
+    "orbits": []
+  },
+  {
+    "prime": 29,
+    "sizes": [
+      3,
+      4,
+      7,
+      8
+    ],
+    "visited": 13917,
+    "rooted": 0,
+    "orbits": []
+  },
+  {
+    "prime": 31,
+    "sizes": [
+      3,
+      4,
+      7,
+      8
+    ],
+    "visited": 24535,
+    "rooted": 0,
+    "orbits": []
+  },
+  {
+    "prime": 37,
+    "sizes": [
+      3,
+      4,
+      7,
+      8
+    ],
+    "visited": 102935,
+    "rooted": 0,
+    "orbits": []
+  },
+  {
+    "prime": 41,
+    "sizes": [
+      3,
+      4,
+      7,
+      8,
+      11
+    ],
+    "visited": 395901,
+    "rooted": 0,
+    "orbits": []
+  },
+  {
+    "prime": 43,
+    "sizes": [
+      3,
+      4,
+      7,
+      8,
+      11
+    ],
+    "visited": 666393,
+    "rooted": 0,
+    "orbits": []
+  }
+]

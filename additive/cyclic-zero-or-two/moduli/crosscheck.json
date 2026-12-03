@@ -1,0 +1,100 @@
+{
+  "rooted": [
+    {
+      "p": 3,
+      "complete_mask_agreement": true,
+      "independent_pruned_count_agreement": true,
+      "rooted_count": 1
+    },
+    {
+      "p": 5,
+      "complete_mask_agreement": true,
+      "independent_pruned_count_agreement": true,
+      "rooted_count": 2
+    },
+    {
+      "p": 7,
+      "complete_mask_agreement": true,
+      "independent_pruned_count_agreement": true,
+      "rooted_count": 0
+    },
+    {
+      "p": 11,
+      "complete_mask_agreement": true,
+      "independent_pruned_count_agreement": true,
+      "rooted_count": 0
+    },
+    {
+      "p": 13,
+      "complete_mask_agreement": true,
+      "independent_pruned_count_agreement": true,
+      "rooted_count": 0
+    },
+    {
+      "p": 17,
+      "complete_mask_agreement": true,
+      "independent_pruned_count_agreement": true,
+      "rooted_count": 0
+    },
+    {
+      "p": 19,
+      "complete_mask_agreement": false,
+      "independent_pruned_count_agreement": true,
+      "rooted_count": 0
+    },
+    {
+      "p": 23,
+      "complete_mask_agreement": false,
+      "independent_pruned_count_agreement": true,
+      "rooted_count": 0
+    },
+    {
+      "p": 29,
+      "complete_mask_agreement": false,
+      "independent_pruned_count_agreement": true,
+      "rooted_count": 0
+    },
+    {
+      "p": 31,
+      "complete_mask_agreement": false,
+      "independent_pruned_count_agreement": true,
+      "rooted_count": 0
+    },
+    {
+      "p": 37,
+      "complete_mask_agreement": false,
+      "independent_pruned_count_agreement": true,
+      "rooted_count": 0
+    },
+    {
+      "p": 41,
+      "complete_mask_agreement": false,
+      "independent_pruned_count_agreement": true,
+      "rooted_count": 0
+    },
+    {
+      "p": 43,
+      "complete_mask_agreement": false,
+      "independent_pruned_count_agreement": true,
+      "rooted_count": 0
+    }
+  ],
+  "parity_only": [
+    {
+      "p": 13,
+      "k": 7,
+      "even_sets": 26,
+      "maxima": [
+        4
+      ]
+    },
+    {
+      "p": 17,
+      "k": 8,
+      "even_sets": 34,
+      "maxima": [
+        4
+      ]
+    }
+  ]
+}

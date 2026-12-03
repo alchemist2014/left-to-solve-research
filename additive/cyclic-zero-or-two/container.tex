@@ -1,0 +1,89 @@
+\section{Counting the possible fringes}
+\label{sec:containers}
+We give the counting argument in a form that explains exactly where the
+additive structure enters. Fix $g\ge1$. In a proper edge colouring of a
+complete graph with at most $Q$ colours, call a vertex set admissible if its
+induced graph uses at most $g$ edges of each colour.
+The number of admissible sets is at most $\exp(C_g\sqrt Q)$.
+In particular the number of $B_2[g]$ subsets of an integer interval of length
+$N$ is $\exp(O_g(\sqrt N))$: colour each edge by its sum, using fewer than
+$2N$ colours. Allowing diagonal representations only narrows this family.
+The order of the exponent in the interval bound is sharp, since an ordinary
+Sidon set of order $\sqrt N$ has that many freely selectable elements.
+For $g=1$ the interval enumeration bound is classical. We use the
+container method of Saxton and Thomason, giving the details of the
+block selection for a local multiplicity cap.
+
+\paragraph{The hypergraph.}
+Write $l=g+1$ and let $U$ be a current vertex set of size $u\ge B_g\sqrt Q$.
+The total number of vertices is at most $Q+1$, by properness.
+Put $h=\lfloor u^2/(16Q)\rfloor$, choosing $B_g$ so that $h\ge 2l$.
+Partition each colour matching in $U$ into full blocks of $h$ edges and
+discard the remainder. At most $Qh\le u^2/16$ pairs are discarded, so there
+are $\Theta(u^2/h)$ full blocks. Each choice of $l$ matching edges in
+one block gives a $2l$-vertex hyperedge. Keep the simple hypergraph of
+these vertex sets. A support is produced at most $(2l-1)!!$ times:
+a pairing of its vertices fixes the colour and block. The average degree
+therefore satisfies $d\asymp_g u h^{l-1}$. Each vertex belongs to at most
+$u-1$ blocks and has degree $O_g(d)$. Each admissible set is independent.
+
+\paragraph{Higher degrees.}
+Pin any $j$ vertices, $2\le j\le 2l$, and fix a pattern of partnerships
+among them. There are $O_g(1)$ patterns. If no pinned pair is complete,
+then $j\le l$, and choosing the mate of the first vertex takes at most $u$
+choices. This fixes the colour and the block. All remaining pinned mates
+are forced by properness; there are at most $h^{l-j}$ completions.
+If some pinned pair is complete, its colour and block are already fixed.
+At least $\lceil j/2\rceil$ pairs have been touched, so there are at most
+$h^{l-\lceil j/2\rceil}$ completions. Thus the maximum $j$-degree divided
+by $d$ is at most a constant depending only on $g$ times
+\[
+   {\bf1}_{j\le l}h^{1-j}
+      + (u h^{\lceil j/2\rceil-1})^{-1}.
+\]
+Set $b=(l-1)/(2l-1)<1/2$ and
+$\tau=K_g\max\{Q/u^2,Q^b/u\}$. For even $j=2i$,
+\[
+ u(u h^{i-1})^{-1/(2i-1)}
+    =(u^2/h)^{(i-1)/(2i-1)}=O_g(Q^b).
+\]
+The bound for an odd $j\ge3$ from the second summand follows from the next
+even $j$, since $\tau<1$. The first summand is controlled by $1/h$.
+Choosing $K_g$ sufficiently large and then $B_g$ sufficiently large gives
+$\Delta_j\le c_{2l}d\tau^{j-1}$ for every such $j$, where $c_{2l}>0$
+is the constant in the container theorem. Bounded $Q$ can be absorbed in $C_g$.
+
+\paragraph{Iteration.}
+Saxton and Thomason, \emph{Online containers for hypergraphs, with
+applications to linear equations}, Theorem~1.2
+(\url{https://arxiv.org/abs/1611.01433}), now covers every independent set
+by a container specified by a fingerprint of at most $\tau u$ vertices.
+A container omits a fixed positive fraction of the total degree.
+The maximum vertex degree bound therefore removes at least $\eta_g u$
+vertices at each step. For $v=u/\sqrt Q$ the logarithm of the number of
+fingerprints is at most
+\[
+ O_g\big(u\tau\log(e/\tau)\big)
+   =O_g\big(\sqrt Q\,\log(2v)/v+Q^b\log(2Q)\big).
+\]
+Along each path at most $O_g(1)$ nodes have $v$ in a given dyadic band,
+and there are $O_g(\log(2Q))$ steps altogether. Since
+$\sum_{j\ge0}(j+1)2^{-j}<\infty$ and $b<1/2$, the total log cost
+along every path is $O_g(\sqrt Q)$. The number of leaves is at most
+the maximum over paths of the product of the branching bounds, by
+induction on the height. At each leaf all subsets of the remaining at
+most $B_g\sqrt Q$ vertices cost another $\exp(O_g(\sqrt Q))$.
+This proves the counting bound.
+
+\paragraph{Application to primes.}
+For each $D\le H$ a low singleton signature is fixed by the fringe
+$B\cap[0,D]$, which is a $B_2[2]$ set. The rigidity theorem allows at
+most two primes per signature. Summing the interval bound over $D$
+gives $E(H)\le\exp(C\sqrt H)$ for $H\ge1$, with absolute $C$, where $E(H)$
+counts primes admitting any qualifying lift with overlap at most $H$.
+Consequently for every fixed $\varepsilon>0$ there is $c_\varepsilon>0$
+such that at most $O_\varepsilon(X^\varepsilon)$ primes $p\le X$ admit a lift
+with $D\le c_\varepsilon(\log p)^2$. In particular, outside a set of primes
+of relative density zero, every qualifying lift has $D>c(\log p)^2$ for
+one absolute $c>0$. The conclusion permits vacuous cases at primes having
+no such set.

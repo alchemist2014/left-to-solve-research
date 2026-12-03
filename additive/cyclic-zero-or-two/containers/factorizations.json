@@ -1,0 +1,30 @@
+{
+  "caps": {
+    "1": {
+      "admissible": {
+        "121": 960,
+        "127": 1680,
+        "133": 2520,
+        "137": 420,
+        "141": 630,
+        "149": 30
+      },
+      "maximum_support_multiplicity": 3
+    },
+    "2": {
+      "admissible": {
+        "219": 6240
+      },
+      "maximum_support_multiplicity": 1
+    },
+    "3": {
+      "admissible": {
+        "255": 6240
+      },
+      "maximum_support_multiplicity": 7
+    }
+  },
+  "labelled_factorizations": 6240,
+  "subsets_per_factorization": 256,
+  "vertices": 8
+}

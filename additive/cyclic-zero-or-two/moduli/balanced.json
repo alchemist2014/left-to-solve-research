@@ -1,0 +1,104 @@
+[
+  {
+    "prime": 47,
+    "max_size": 8,
+    "states": 3909,
+    "rooted_solutions": []
+  },
+  {
+    "prime": 53,
+    "max_size": 8,
+    "states": 5411,
+    "rooted_solutions": []
+  },
+  {
+    "prime": 59,
+    "max_size": 8,
+    "states": 7090,
+    "rooted_solutions": []
+  },
+  {
+    "prime": 61,
+    "max_size": 8,
+    "states": 7715,
+    "rooted_solutions": []
+  },
+  {
+    "prime": 67,
+    "max_size": 8,
+    "states": 9681,
+    "rooted_solutions": []
+  },
+  {
+    "prime": 71,
+    "max_size": 8,
+    "states": 11131,
+    "rooted_solutions": []
+  },
+  {
+    "prime": 73,
+    "max_size": 8,
+    "states": 11879,
+    "rooted_solutions": []
+  },
+  {
+    "prime": 79,
+    "max_size": 8,
+    "states": 14243,
+    "rooted_solutions": []
+  },
+  {
+    "prime": 83,
+    "max_size": 8,
+    "states": 15946,
+    "rooted_solutions": []
+  },
+  {
+    "prime": 89,
+    "max_size": 8,
+    "states": 18685,
+    "rooted_solutions": []
+  },
+  {
+    "prime": 97,
+    "max_size": 8,
+    "states": 22642,
+    "rooted_solutions": []
+  },
+  {
+    "prime": 101,
+    "max_size": 8,
+    "states": 24758,
+    "rooted_solutions": []
+  },
+  {
+    "prime": 103,
+    "max_size": 8,
+    "states": 25843,
+    "rooted_solutions": []
+  },
+  {
+    "prime": 107,
+    "max_size": 8,
+    "states": 28106,
+    "rooted_solutions": []
+  },
+  {
+    "prime": 109,
+    "max_size": 8,
+    "states": 29250,
+    "rooted_solutions": []
+  },
+  {
+    "prime": 113,
+    "max_size": 8,
+    "states": 31669,
+    "rooted_solutions": []
+  },
+  {
+    "prime": 127,
+    "max_size": 8,
+    "states": 40737,
+    "rooted_solutions": []
+  }
+]

@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Z}{\mathbb Z}
+\title{Rigidity of integer lifts of cyclic sets with zero or two sum representations}
+\author{Jamar Johnson}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A$ be a set of at least two elements of a prime cyclic group in which each occupied sum has exactly two unordered representations, allowing repeated terms. Normalize an affine image as an integer set in $[0,M]$ with both endpoints present, and write $D=2M-p$. We show that $D$ and the integer sums represented once in $[0,D]$ determine the entire lift and the prime, with precisely one exception shared by the primes 3 and 5. For every $\varepsilon>0$ at most $O_\varepsilon(X^\varepsilon)$ primes $p\le X$ admit a lift with $D\le c_\varepsilon(\log p)^2$, for some $c_\varepsilon>0$. The proof counts vertex subsets with bounded colour multiplicity in proper edge colourings. The two known examples exhaust the primes through 113, all cardinalities through eight over all primes, and all overlaps through 31 over all primes. The prime bound combines direct searches through 47, published uncapped minima at primes 53 through 79, and independently verified branching certificates at primes 83 through 113. Existence outside these ranges remains open.
+\end{abstract}
+
+\section{The question and counting convention}
+Write $r_A(s)$ for the number of unordered pairs from $A$ with sum $s$ in the ambient group. The pair $\{a,a\}$ counts once. We study sets $A\subseteq\Fp$ of cardinality $k\ge2$ satisfying
+\begin{equation}\label{two}
+ r_A(s)\in\{0,2\}\qquad(s\in\Fp).
+\end{equation}
+The full group at $p=3$ and any four residues at $p=5$ have this property; Scheinerman's Table~3.1~\cite{schein} explicitly exhibits the full set and the four-element interval. These witnesses also appear in OEIS A398173~\cite{oeis}. Are there any others?
+
+The question here imposes an upper multiplicity on the uncapped problem of Granville and Kopparty recorded by Green~\cite[Problem~27]{green} and studied by Bedert~\cite{bedert}, Cao and Yuan~\cite{cao}, and Hou and Yang~\cite{hou}. Their condition allows every occupied sum to have \emph{at least} two representations. Bedert proves a balanced-set cardinality bound and uses rectification to study sets with no unique sum. Hou and Yang determine the order of the minimum cardinality up to subpolynomial factors in $\log p$. Both lower bounds apply to \eqref{two}. Conversely, a $B_2[2]$ set satisfies the upper multiplicity bound, and can have sums represented only once. Our fixed-signature theorem will use both conditions.
+
+The literature on general Sidon enumeration includes Nathanson's asymptotics for sparse cardinalities $k=o(N^{g/(2g+2)})$ in a growing interval~\cite{nathanson}, Balogh and Li's enumeration with a global bound on the number of Sidon quadruples~\cite{bl}, and the threshold for linear configurations in random sets studied by Ru\'e, Spiegel and Zumalac\'arregui~\cite{rsz}. Dellamonica et al.~\cite{dell} explicitly treat $B_h[g]$ sets in Definition~2.4 and give lower counts in a sparse size range in Theorem~2.5. Their Theorem~2.1 gives a total upper count for $B_h$ sets with cap one. In Section~\ref{sec:containers} the cap is imposed separately at each sum and all cardinalities are counted.
+
+\section{Two integer fringes determine the prime}
+
+Translate and dilate $A$ by an invertible affine map, then take ordinary representatives $B$ with $\min B=0$ and $\max B=M<p$. Put $D=2M-p$. In this section $r_B$ counts ordinary integer sums, with zero outside $[0,2M]$. We call $(D,L)$ the signature of this choice of representatives, where
+\[
+ L=\{s\in[0,D]\cap\Z:r_B(s)=1\}.
+\]
+The signature can change under a different choice of representatives. Lev~\cite{lev} studied the maximum possible least affine diameter among sets of a given size, also discussed by Scheinerman~\cite[Chapter~3, (3.1)]{schein}; here we study the two fringes of an individual normalized lift under \eqref{two}.
+
+\begin{lemma}\label{recover}
+We have $0<D<M$ with $D$ odd, and the ordinary singleton sum values are exactly $L\cup(p+L)$, with $0,D\in L$. The reflected set $M-B$ has low singleton set $D-L$. Once $L$ and $M$ are given the entire lift is forced. Also $\gcd(L)=1$.
+\end{lemma}
+\begin{proof}
+Counting unordered pairs gives $4\mid k(k+1)$, so $p=2$ is impossible. Since $r_B(0)=1$ a second representation of zero modulo $p$ lies at $p$ itself. Thus $2M\ge p$ and $D>0$ by parity. Since $M<p$ we have $D<M$. For $0\le s\le D$ the only integer representatives in the sum range are $s,s+p$; one has count one exactly when the other does. For $D<s<p$ there is just one representative. The endpoint values $0,2M$ both have count one. Reflecting sums in $2M$ now gives the assertion about $M-B$.
+
+Starting from zero, at each $1\le m\le M$ let $j$ count representations from marks already admitted. Inserting $m$ adds exactly $0+m$ at that value. Exactly one of $j,j+1$ can belong to the prescribed class, which is $\{1\}$ when $m\in L$ and $\{0,2\}$ otherwise, unless neither works. Thus each admissible prefix is forced. A positive mark outside $L$ has a second representation by two smaller positive marks. Induction writes every mark as a sum of positive elements of $L$. Their gcd therefore divides $p$, which is represented by two marks. Since $D\in L$ and $0<D<p$, that gcd is one.
+\end{proof}
+
+\begin{theorem}\label{rigidity}
+Exactly one signature occurs for two different primes. It is $(1,\{0,1\})$ and its lifts are $[0,2]\cap\Z$ modulo 3 and $[0,3]\cap\Z$ modulo 5. Every other realized signature specifies the prime and the entire normalized lift.
+\end{theorem}
+\begin{proof}
+Suppose $M_1<M_2$ occur for the same signature, with lifts $B_1,B_2$, primes $p_i=2M_i-D$, and $t=M_2-M_1$. Prefix recovery at each end gives the exact identities
+\[
+ B_2\cap[0,M_1]=B_1,\qquad B_2\cap[t,M_2]=t+B_1 .
+\]
+Take an ordinary sum $s$ with two representations in $B_1$. Let $X$ be the set of all first coordinates of ordered representations of $s$. For each $x\in X$, $\{x,s-x+t\}$ is a representation of $s+t$ in $B_2$. The pair from $\min X$ occurs only once in this list, since its other entry exceeds $\max X$. Any other unordered pair has at most two preimages. As the ordinary count in $B_2$ is at most two, $|X|\le3$. Hence the two original pairs are $\{x,x+2d\}$ and $\{x+d,x+d\}$ with $d>0$. The images of $x+d$ and $x+2d$ must coincide. Their other coordinates are $x+d+t$ and $x+t$, respectively, so $d=t$.
+
+The integer $M_1$ is occupied via its endpoints. It lies strictly between $D$ and $p_1$, so it has two representations. The preceding argument forces $M_1=2t$, with representations $\{0,2t\}$ and $\{t,t\}$. The only three-term progression of step $t$ in $[0,2t]$ has these three marks. Thus no other sum is double in $B_1$, and in particular $0+t$ is a singleton. It follows that $t\le D$. Write $u=D-t$; then $0\le u<t$, $M_2=3t$ and $p_1=3t-u$.
+
+For each $2t<x<p_1$, the ordinary count of the smaller lift is zero or two. The two prefixes agree through $2t$; inductively, adjoining $x$ to the larger lift would make its count one or three, impossible since $D<x<p_2$. Therefore no such mark is added. At $p_1$ there is one representation in $B_1$, paired with the singleton at zero modulo $p_1$. Since $p_1\le M_2$, the larger lift must adjoin $p_1$ to reach count two. The same argument for the common reflected signature puts $M_2-p_1=u$ in $B_2$ and hence in $B_1$. Right-prefix agreement puts $p_1-t=2t-u$ in $B_1$. The pair $\{u,2t-u\}$ has sum $2t$, whose two representations are known. Since $u<t$, we get $u=0$. Thus $p_1=3t$, forcing $t=1$. Direct counting gives the two listed lifts. If $M$ is the same then $p=2M-D$ and Lemma~\ref{recover} gives uniqueness.
+\end{proof}
+
+\section{Counting small overlaps}
+Let $E(H)$ count the primes admitting at least one lift with $D\le H$. All logarithms without subscript are natural. Each signature with $D\le H$ is determined by $D$ and the set of marks $F=B\cap[0,D]$, since membership in $L$ depends only on sums up to $D$. Theorem~\ref{rigidity} bounds the number of primes per signature by two.
+
+The elementary estimate below recovers Cilleruelo's $\sqrt{6D}+O(1)$ bound for $B_2[2]$ sets~\cite{cilleruelo}. Stronger asymptotic cardinality bounds are available~\cite{hp}.
+\begin{lemma}\label{fringe}
+If $F\subseteq[0,D]\cap\Z$ has $f$ elements and all unordered sums have multiplicity at most two, then $f(f-1)\le6D$.
+\end{lemma}
+\begin{proof}
+Let $u$ count singleton sums of two distinct marks. At each sum let $c$ denote its ordered multiplicity. Then $4c-c^2$ is $3$ at each diagonal sum (where $c=1$ or $3$), $4$ at each of the $u$ off-diagonal singletons, and zero elsewhere. Write $d(h)$ for the ordered difference multiplicities. Equating sum and difference energies gives
+\[
+ \sum_{h\ne0}d(h)^2=3f(f-1)-4u .
+\]
+There are at most $2D$ nonzero possible differences, and their counts sum to $f(f-1)$. Cauchy--Schwarz gives the claim.
+\end{proof}
+
+Consequently $E(H)$ is finite for every fixed $H$. More explicitly,
+\[
+ \log E(H)\le \tfrac{\sqrt6}{2}\sqrt H\log H+O(\sqrt H).
+\]
+Indeed, take $H$ integral and $J=\lfloor(1+\sqrt{1+24H})/2\rfloor$. The number of choices is at most $2(H+1)\sum_{j\le J}\binom{H+1}{j}$, to which the bound $\binom{H+1}{j}\le(e(H+1)/j)^j$ applies. For all but a set of primes of relative density zero, every lift therefore satisfies
+\[
+ D>\frac16\left(\frac{\log p}{\log\log p}\right)^2 .
+\]
+To check the endpoint constant, let $t=\log X$, $\ell=\log t$ and use $H=\lfloor(t/\ell)^2/6\rfloor$. The upper bound for $\log E(H)$ is $t-(\log\ell-O(1))t/\ell$. Thus $E(H)=o(X/\log X)$, and the claimed prime-density statement follows by monotonicity for sufficiently large arguments.
+
+\input{container}
+
+\section{Three finite classifications}
+\begin{theorem}\label{finite}
+If $p\le113$, or $k\le8$, or some affine lift has $D\le31$, then $A$ is the full group at $p=3$ or a four-element set at $p=5$. In particular, every further example would have $p\ge127$, $k\ge11$ and $D\ge33$ in every normalized affine lift.
+\end{theorem}
+\begin{proof}
+The prime classification combines direct enumeration through 47, prior uncapped certificates at primes 53 through 79 and separate cap-two certificates at primes 83 through 113. Our searches at small primes independently reproduce exclusions implicit in the published uncapped minima. First, counting pairs gives $|A+A|=k(k+1)/4$ and $k\equiv0,3\pmod4$. For odd $p$, the ordered sum multiplicity is $3$ on the $k$ diagonal sums and $4$ elsewhere on $A+A$. Thus $\sum_{h\ne0} d(h)^2=3k(k-1)$ by energy. As above, Cauchy--Schwarz gives $k(k-1)\le3(p-1)$. Each marked point has a nontrivial midpoint pair. Translating one such midpoint to zero and scaling its endpoints to $\pm1$ leaves only sets containing $0,1,-1$ to check. Through $p=43$ we adjoin optional marks in increasing order, discarding any set with a third pair at any sum, and record completed zero-or-two sets at every admissible size.
+
+Second, the midpoint property is precisely the balanced-set condition used by Bedert. Here is the determinant bound $p\le2^{k-1}$ in a form suited to the size cutoff. Draw arrows from each midpoint to its two distinct endpoints. In any closed strongly connected component of size $s$, the row Laplacian has diagonal entries 2 and two off-diagonal entries $-1$ per row. Both the constant vector and the vector of distinct residues are in its kernel modulo $p$, so $p$ divides each principal cofactor. Over the integers the directed matrix-tree theorem counts spanning trees directed to the deleted vertex. Their number is positive by strong connectivity and at most $2^{s-1}$ by choosing one arrow per nonroot. Thus $p\le2^{s-1}\le2^{k-1}$. For $k\le8$ it suffices to exhaust primes through 127. A second search chooses a currently singleton sum and branches on every possible second pair, subject to the size and cap constraints. If there is no such sum, it records the configuration and tries adjoining every unused mark within the size limit. Every solution extending the current marks is retained in at least one branch.
+
+Third, for each odd $D\le31$ we enumerate all left fringes containing zero with $r_B(D)=1$, pruning triples. We extract $L$ and retain primitive signatures compatible with the reflected fringe. On each side the recursion of Lemma~\ref{recover} either forces a contradiction or runs out of possible marks when the next index exceeds both $D$ and twice the current largest mark. In the latter case all future counts from the current marks are zero, and introducing a new first mark would create a forbidden singleton. We retain all earlier common terminal marks $M>D$, check exact reflection of the two completed prefixes, test primality of $2M-D$ and directly count \emph{every} cyclic unordered sum. The computation allowed extension through index 300. Every paired search reached a certified stopping condition on at least one side, so this part has no upper restriction on $p$.
+
+There were $5{,}169{,}918$ cap-compatible left fringes with $r_B(D)=1$, $59{,}333$ primitive fringes with a compatible reflection, and 13 final modular tests. They produced precisely the following five normalized lifts:
+\[
+\begin{array}{ccl}
+D&p&B\\ \hline
+1&3&\{0,1,2\}\\
+1&5&\{0,1,2,3\}\\
+3&5&\{0,1,2,4\},\ \{0,1,3,4\},\ \{0,2,3,4\}.
+\end{array}
+\]
+The prime and size searches recovered the same two affine equivalence classes. Independently implemented C++ searches reproduce the through-43 and bounded-cardinality classifications and the entire width classification. At $p=47$ the same C++ partner search over all admissible sizes through twelve returns no set in $472{,}742$ distinct search states.
+
+For completeness let $m(p)$ be the uncapped minimum counted in OEIS A398173~\cite{oeis}. Every solution satisfies $k\ge m(p)$. Table~3.1 of Scheinerman's thesis~\cite{schein} supplies earlier witness sets; witnesses alone give upper bounds for $m(p)$. Kwaczy\'nski~\cite{kwac} released certificates for the lower bounds at primes 53 through 79. With $u(p)$ the largest size permitted by $k(k-1)\le3(p-1)$, $4\mid k(k+1)$ and $k(k+1)\le4p$, these data give
+\[
+\begin{array}{c|rrrrrrr}
+p&53&59&61&67&71&73&79\\\hline
+m(p)&14&15&15&16&16&16&17\\
+u(p)&12&12&12&12&15&15&15
+\end{array}
+\]
+and exclude all seven primes. The source data are credited here as inputs. The accompanying checker verifies the comparisons.
+
+For the next eight primes, the same arithmetic constraints give $u(p)=16$ in every case. For each normalized root $\{-1,0,1\}$ a generator supplied a singleton to resolve at each branch of a preorder proof stream. An independent verifier reconstructed every viable second pair at every branch, with explicit modular counts. A terminal branch is rejected only if it still has a singleton and either no further mark is individually admissible, or the number of pairs available before the size ceiling cannot fill the outstanding singleton residues. No completion satisfies \eqref{two}. The certificate lengths, one byte per visited node, are
+\[
+\begin{array}{r|rrrr}
+p&83&89&97&101\\\hline
+u(p)&16&16&16&16\\
+\text{nodes}&2{,}751{,}006&6{,}160{,}016&17{,}713{,}904&29{,}864{,}091\\[2pt]
+p&103&107&109&113\\\hline
+u(p)&16&16&16&16\\
+\text{nodes}&38{,}409{,}873&62{,}063{,}818&78{,}110{,}698&121{,}835{,}848 .
+\end{array}
+\]
+All eight verification runs consumed exactly their full streams and accepted, totaling $356{,}909{,}254$ nodes. The first six runs used a direct scalar verifier; the other two also used masks for preliminary rejection of saturated sums. The artifact supplies the deterministic generator, both verification methods and a receipt containing each stream's SHA-256 digest, size and node histogram. The streams can be regenerated or replayed from the separate raw-stream archive supplied with the \href{https://github.com/alchemist2014/left-to-solve-research/releases/tag/cyclic-zero-or-two-v1}{release}. These later checks bound only the capped class and give no new uncapped minimum. The free parameter ranges outside the three cutoffs remain unresolved.
+\end{proof}
+
+\paragraph{Reproducibility.}
+The accompanying Python and C++17 programs, exact outputs, and replay instructions cover each search separately. A direct parity check at $(p,k)=(13,7),(17,8)$ gives 26 and 34 sets, respectively, with every count even; every one reaches multiplicity four. Thus an even-count test would give false positives in the present classification.
+
+\paragraph{AI-use disclosure.}
+The author directed the research and publication process. OpenAI Codex (GPT-6) formulated the bounded-multiplicity question, developed the proofs, wrote the programs and manuscript, and carried out separate mathematical and computational checks. The computational classifications use exhaustive searches over the stated ranges. The proofs have not been formalized in a proof assistant or externally peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{bedert} B. Bedert, \emph{On unique sums in abelian groups}, Combinatorica, \href{https://doi.org/10.1007/s00493-023-00069-w}{doi:10.1007/s00493-023-00069-w}.
+\bibitem{hou} J. Hou and K. Yang, \emph{A near-quadratic lower bound for sets with no unique sums}, preprint (2026), \href{https://arxiv.org/abs/2610.09349}{arXiv:2610.09349}.
+\bibitem{cilleruelo} J. Cilleruelo, \emph{An upper bound for $B_2[2]$ sequences}, J. Combin. Theory Ser. A \textbf{89} (2000), 141--144. \href{https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/sb2.pdf}{Author's paper}.
+\bibitem{hp} L. Habsieger and A. Plagne, \emph{A numerical note on upper bounds for $B_2[g]$ sets}, \href{https://arxiv.org/abs/1609.02771}{arXiv:1609.02771}.
+\bibitem{nathanson} M. B. Nathanson, \emph{On the ubiquity of Sidon sets}, \href{https://arxiv.org/abs/math/0304496}{arXiv:math/0304496}.
+\bibitem{bl} J. Balogh and L. Li, \emph{On the number of generalized Sidon sets}, \href{https://arxiv.org/abs/1803.00659}{arXiv:1803.00659}.
+\bibitem{rsz} J. Ru\'e, C. Spiegel and A. Zumalac\'arregui, \emph{Threshold functions and Poisson convergence for systems of equations in random sets}, \href{https://arxiv.org/abs/1212.5496}{arXiv:1212.5496}.
+\bibitem{dell} D. Dellamonica Jr., Y. Kohayakawa, S.~J. Lee, V. R\"odl and W. Samotij, \emph{On the number of $B_h$-sets}, \href{https://www.math.tau.ac.il/~samotij/papers/B_h-sets-revised.pdf}{authors' manuscript}.
+\bibitem{oeis} OEIS Foundation Inc., \emph{Minimum cardinality of a set with no unique sum at the $n$th odd prime}, \href{https://oeis.org/A398173}{OEIS A398173}, terms 1--21 (accessed December 3, 2026).
+\bibitem{schein} D. Scheinerman, \emph{Several problems in linear algebraic and additive combinatorics}, Ph.D. thesis, Rutgers University (2019), Table~3.1, \href{https://doi.org/10.7282/t3-1w2k-jr68}{doi:10.7282/t3-1w2k-jr68}.
+\bibitem{kwac} P. Kwaczy\'nski, \emph{unique-sum-free-cert: machine-checked certificates for $m(p)$, $p=53$ to $79$}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.22067682}{doi:10.5281/zenodo.22067682}.
+\bibitem{lev} V. F. Lev, \emph{Simultaneous approximations and covering by arithmetic progressions in $\mathbb F_p$}, J. Combin. Theory Ser. A \textbf{92} (2000), 103--118, \href{https://doi.org/10.1006/jcta.1999.3034}{doi:10.1006/jcta.1999.3034}.
+\bibitem{green} B. Green, \emph{100 Open Problems}, Problem~27, \href{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf}{author's problem list}.
+\bibitem{cao} J.-L. Cao and Y. Yuan, \emph{A second-logarithm lower bound for sets with no unique sums}, \href{https://arxiv.org/abs/2608.06728}{arXiv:2608.06728}.
+\end{thebibliography}
+\end{document}
