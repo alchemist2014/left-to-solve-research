@@ -10,11 +10,11 @@
 \newcommand{\N}{\mathbb N_0}
 \title{Sums with one or three representations among binary integers of weight at most two}
 \author{Jamar Johnson}
-\date{December 3, 2026}
+\date{Version 2, December 3, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $A$ be any infinite subset of the nonnegative integers with at most two ones in their binary expansions. Infinitely many integers have exactly one or exactly three unordered representations as a sum of two elements of $A$, with repetitions allowed. In particular, an eventual upper bound of two forces infinitely many unique sums. A four-bit target records the three perfect matchings on its support. Eventual evenness of these counts forces a graph on the digit positions to be complete multipartite with at most three nonempty parts, apart from isolated vertices. Binary carries at three-bit targets then give the obstruction. A set of maximum multiplicity four with only two unique sums exhibits the remaining gap between multiplicities two and four.
+Let $D_2$ be the nonnegative integers with at most two binary ones. If an infinite set of integers lies, apart from finitely many exceptions, in an affine image of $D_2$, an eventual upper bound of three on its unordered pair-sum multiplicities forces infinitely many uniquely represented sums. The threshold is sharp: an explicit subset of $D_2$ has maximum multiplicity four and only two unique sums. We also prove that every infinite subset of $D_2$ has infinitely many targets with exactly one or three representations, with no multiplicity assumption. Four-bit targets count perfect matchings in the graph on binary positions, while three-bit and two-bit carry identities constrain successive vertex classes.
 \end{abstract}
 
 Write $r_A(s)=|\{(u,v)\in A^2:u\le v,\ u+v=s\}|$. Write $W$ for the nonnegative integers whose binary expansions have at most two ones, including zero. Membership in $A\subseteq W$ may depend arbitrarily on the digit positions.
@@ -22,8 +22,13 @@ Write $r_A(s)=|\{(u,v)\in A^2:u\le v,\ u+v=s\}|$. Write $W$ for the nonnegative 
 If $A\subseteq W$ is infinite, then $r_A(s)\in\{1,3\}$ for infinitely many $s$.
 \end{theorem}
 \begin{corollary}
-If $r_A(s)\le2$ for all sufficiently large $s$, then $r_A(s)=1$ infinitely often. If $r_A(s)=1$ only finitely often, then $r_A(s)=3$ infinitely often.
+For infinite $A\subseteq W$, if $r_A(s)\le2$ for all sufficiently large $s$, then $r_A(s)=1$ infinitely often. If $r_A(s)=1$ only finitely often, then $r_A(s)=3$ infinitely often.
 \end{corollary}
+\begin{theorem}\label{sharp}
+Let $q$ be a positive integer and $b$ an integer. Suppose that $A\subseteq\mathbb Z$ is infinite and all but finitely many of its elements belong to $b+qW$. If $r_A(s)\le3$ for all sufficiently large $s$, then $r_A(s)=1$ for infinitely many $s$. The smallest possible eventual bound on $r_A$ for such a set having only finitely many unique sums is four.
+\end{theorem}
+Theorem~\ref{sharp} is the addition in this version. The uncapped assertion of Theorem~\ref{main} has a separate short proof below.
+
 The same assertions about representation counts apply to the image of $A$ under any injective integer affine map $x\mapsto a+bx$, $b>0$, since pair sums map to $2a+bs$. S\'ark\"ozy asked the unrestricted cap-two question in \cite[Section~4, Problem~1]{sarko}. S\'andor had constructed an example with cap three for unrestricted integers \cite{sandor}. Nicolas, Ruzsa and S\'ark\"ozy investigated the parity of representation functions \cite{nrs}, and Chen and Lv proved a counting bound for sets with finitely many unique sums \cite{chenlv}. Ne\v{s}et\v{r}il and Serra studied digit conditions on representations by additive bases \cite{ns}. Here the restriction concerns the summands' own binary expansions, with no additive basis or recognisability hypothesis.
 
 \section{Isolating two leading powers}
@@ -46,6 +51,8 @@ Take three positions of one recurrent nonzero type $s$. The single-power possibi
 
 Beyond the finitely occurring nonzero types, two recurrent types still occur. On this tail there must be a zero position $k$ immediately following a nonzero type $t$: otherwise every nonzero type once reached would persist forever. Take two arbitrarily large positions of another recurrent type $s\ne t$ and form the three-bit target with position $k$. There is no complementary edge for any possible single-power summand. Splitting either $s$ position would require an edge to the isolated $k$. Splitting $k$ gives exactly one representation, since both needed edges go from $t$ to $s$. This contradiction proves Theorem~\ref{main}.
 
+\input{cap_three.tex}
+\input{outliers.tex}
 \section{Two examples with finitely many unique sums}
 \begin{proposition}
 The set $C=\{0\}\cup\{2^i+2^j:i\text{ even},\ j\text{ odd}\}$ has maximum multiplicity four, attained at $36$. Its only uniquely represented sums are $0$ and $3$.
@@ -54,7 +61,7 @@ A four-bit target has two pairings if it has two indices of each parity, and zer
 
 Consider a two-bit target with indices $i<j$. The pair with zero exists exactly for opposite parities. Two nonzero summands require four input bits. The possible input multisets come from splitting both positions once, or splitting one position twice. Each contains a repeated exponent, and hence allows at most one unordered pairing into valid two-bit marks: each summand must receive one copy of the repeated exponent. The three candidate multisets need not be distinct. For equal parity none works. In a split of both positions all input bits then have the same parity, and after a double split of position $l$ the other original index has the parity of the duplicated $l-2$. For opposite parities and $j\ge2$, splitting $j$ twice supplies two marks with opposite-parity bits, even when $i=j-1$. Thus this target has at least two and at most four representations. For $i=0,j=1$ only $0+3$ works. At $36$ all four occur, namely $0+36$, $18+18$, $3+33$, and $12+24$.
 
-For a one-bit target $2^j$, four initial bits can have the same exponent, or they can have exponents $j-1,j-2,j-3,j-3$, with negative indices excluded. The first option gives no edge, and the second would pair $j-3$ with $j-1$ of the same parity. Targets of weight greater than four are unrepresented and $0$ has just $0+0$. This proves the proposition. Within $W$, cap three remains between the forced-singleton theorem and this example.
+For a one-bit target $2^j$, four initial bits can have the same exponent, or they can have exponents $j-1,j-2,j-3,j-3$, with negative indices excluded. The first option gives no edge, and the second would pair $j-3$ with $j-1$ of the same parity. Targets of weight greater than four are unrepresented and $0$ has just $0+0$. This proves the proposition. Together with the cap-three implication this proves sharpness in Theorem~\ref{sharp}.
 
 \begin{proposition}
 For $W\setminus\{0\}$ the maximum multiplicity is six, attained at $42$, and the uniquely represented sums are precisely $2,3$.
@@ -62,7 +69,7 @@ For $W\setminus\{0\}$ the maximum multiplicity is six, attained at $42$, and the
 Four-bit targets have three matchings. Three-bit targets have three single-power choices and at most three carry splits, all available at $42=2^1+2^3+2^5$. For a two-bit target $i<j$ there is one two-power pair, at most two one-carry possibilities, and at most three two-carry multisets as above, each with at most one pairing. If $j\ge2$ and $i\ne j-1$, split $j$ once, putting one $j-1$ in each summand. If $i=j-1$ instead, split $i\ge1$ once. Thus each such target has a second representation, and $3$ has only $1+2$. For a one-bit target $2^j$, $j\ge1$, there is one two-power diagonal, at most one valid three-token expansion and at most one valid four-token expansion (the four identical tokens cannot form two legal edges). For $j\ge2$ the exponents $j-1,j-2,j-2$ give a second representation. The target $2$ has just $1+1$.
 
 \paragraph{Finite verification.}
-Exact enumeration checks all 32,768 choices of edges and single powers on five positions, giving 327,680 three-bit and 163,840 four-bit counts. On six vertices it checks 32,768 graphs and 3,840 admissible edge pivots. An independent implementation verifies 26,880 homogeneous triples and 23,040 zero-transition witnesses among all 16,384 four-type assignments on seven positions. The complete-support counts were checked through $32,768$ by both direct sum enumeration and reversing binary carries. For $C$, direct enumeration agrees with the digit formulas at all targets through $65,535$.
+Exact enumeration checks all 32,768 choices of edges and single powers on five positions, giving 327,680 three-bit and 163,840 four-bit counts. On six vertices it checks 32,768 graphs and 3,840 admissible edge pivots. An independent implementation verifies 26,880 homogeneous triples and 23,040 zero-transition witnesses among all 16,384 four-type assignments on seven positions. The complete-support counts were checked through $32,768$ by both direct sum enumeration and reversing binary carries. For $C$, direct enumeration agrees with the digit formulas at all targets through $65,535$. The cap-three checker verifies 83,968 carry targets across 2,048 supports, all 32,768 labeled six-vertex graphs and 1,056 affine exceptional targets. A separate palette check tests 8,208 transition masks and 87,380 cyclic words. A further check covers 4,644 outlier sums in 36 finite affine examples, including positive and negative displacements.
 \paragraph{AI-use disclosure.}
 The author directed the research. OpenAI Codex (GPT-6) developed the mathematical arguments, wrote the manuscript and implemented the computations. This preprint awaits external review.
 \begin{thebibliography}{9}

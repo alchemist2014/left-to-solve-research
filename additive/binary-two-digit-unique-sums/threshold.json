@@ -1,0 +1,18 @@
+{
+  "affine": {
+    "affine_settings": 5,
+    "exact_exception_targets": 1056
+  },
+  "carry": {
+    "sets": 2048,
+    "targets": {
+      "2": 12288,
+      "3": 40960,
+      "4": 30720
+    }
+  },
+  "graph": {
+    "graphs_passing": 814,
+    "labeled_graphs": 32768
+  }
+}

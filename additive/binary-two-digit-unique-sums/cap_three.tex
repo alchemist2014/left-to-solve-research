@@ -1,0 +1,38 @@
+\section{The threshold at three representations}
+\begin{theorem}\label{thm:capthree}
+If $A\subseteq W$ is infinite and $r_A(s)\le3$ for all sufficiently large $s$, infinitely many $s$ satisfy $r_A(s)=1$.
+\end{theorem}
+Assume for contradiction that all sufficiently large counts belong to $\{0,2,3\}$. Retain the graph entries $x_{ij}$, extended by zero on negative indices and on the diagonal. Put $P_i=1_{2^i\in A}$, zero for $i<0$, and $Z=1_{0\in A}$. Write $R(i,j,\ldots)=r_A(2^i+2^j+\cdots)$ for distinct nonnegative positions. Reversing one binary carry as above gives the exact formula
+\[
+ R(i,j,k)=\sum_{\mathrm{cyc}}\bigl(P_i x_{jk}+x_{i-1,j}x_{i-1,k}\bigr).
+\]
+For $j-i\ge3$, reversing at most two carries likewise gives
+\begin{align*}
+ R(i,j)={}&Zx_{ij}+P_iP_j+P_{i-1}x_{i-1,j}+P_{j-1}x_{j-1,i}\\
+ &+x_{i-1,j-1}+x_{i-2,i-1}x_{i-2,j}+x_{j-2,j-1}x_{j-2,i}.
+\end{align*}
+With four input bits, split both output bits once or one twice. Each repeated token has to occur in both summands, so the split determines the entire pair. The gap condition keeps the three candidate input multisets distinct.
+
+Take a tail of exponent positions such that every four-bit target on the tail exceeds the last exception. Its graph never has exactly one perfect matching on an induced set of four vertices. If $uv$ is an edge and $w$ is a nonisolated vertex adjacent to neither endpoint, any neighbor $t$ of $w$ gives the unique matching $uv,wt$. Thus nonadjacency, including equality, is an equivalence on nonisolated vertices. Its classes give a complete multipartite graph on the active positions, with the other positions isolated. Use $c(i)$ for the class of an active position. In all arguments involving $i-1$ we work one place past the start of this tail.
+
+\paragraph{Infinitely many classes.}
+If an isolated $t$ follows an active $i=t-1$, take distant $a,b$ of distinct active classes different from $c(i)$. At $t,a,b$ the count is $P_t+1$, forcing $P_t=1$. At $i,t,b$ only $P_t x_{ib}$ survives and equals one. This is impossible. Every sufficiently late position is therefore active.
+
+Each class $h$ has only finitely many distinct successor classes. If there were infinitely many, take three widely separated positions immediately following $h$ in distinct classes different from $h$. All three carries survive, forcing the three unary flags to vanish. Every such position with sufficiently late index can be included in such a test. For any late position $n$ of class $h$, take two of these successor positions in distinct classes avoiding $c(n-1)$. The count for $n$ and these two positions is $P_n+1$, hence $P_n=1$. There are infinitely many entries into $h$ from another class, because there are infinitely many exits from $h$. Take two such entries and a successor of $h$ whose class differs from both entry predecessors and from $h$. The two unary flags of the entries and their two reversed carries survive, exceeding three.
+
+Fix any late $t$. Choose a remote $a$ with $c(a)$ outside $\{c(t),c(t-1)\}$ and outside the finite successor set of $c(t)$. Choose a further remote $b$ with $c(b)$ outside $\{c(t),c(t-1),c(a),c(a-1)\}$ and the successor sets of $c(t)$ and $c(a)$. The three current classes are distinct and all three carries survive at $t,a,b$, so $P_t=0$. All late unary flags vanish. At the consecutive positions $n,n+1,n+2$ only the carry at $n$ can work. To prevent a singleton, $c(n-1)$ must equal $c(n+1)$ or $c(n+2)$. From each late occurrence of a class this forces another occurrence two or three positions later. Each late class consequently occurs in every sufficiently late block of three positions. Four such classes give a contradiction.
+
+\paragraph{Finitely many classes.}
+Discard the finitely many members of finite classes. If fewer than two infinite classes remain, the graph has a finite vertex cover and the argument isolating the two leading powers applies. Otherwise, for an isolated position $t$ after an active one choose two remote positions of the same class different from $c(t-1)$. Only the carry at $t$ survives. Thus all sufficiently late positions are active. For three positions of one class $C$, the count equals the number whose predecessor has another class. Infinitely many such entries occur, because $C$ and its complement both recur. Two late positions preceded by $C$ would therefore give a singleton together with one such entry. Discarding a further finite prefix makes every position differ from its predecessor.
+
+For distinct classes $C,D$, take $u,v$ of class $C$ and $w$ of class $D$. The three-bit count equals
+\[
+ d(u)+d(v)+1_{c(w-1)\ne C},\qquad
+ d(u)=P_u+1_{c(u-1)\ne D}.
+\]
+The value two cannot recur for $d$. If zero and one both recur, two zeros force every recurrent $D$ predecessor to be $C$, whereas a zero and a one then give a singleton. For each ordered $C,D$ the function $d$ is therefore eventually constant. With three or more classes, any recurrent positive unary flag of fixed current and preceding classes would give $d=2$ by choosing a third class $D$. Thus all late unary flags vanish. The constancies for the finitely many $D$ now give each $C$ a unique late predecessor $f(C)\ne C$. With $D=f(C)$ both $d$ terms are zero, implying $f(D)=C$. The predecessor function is an involution, so the sequence eventually alternates one fixed pair, a contradiction to three or more infinite classes. With exactly two classes the prohibition on consecutive equal classes already gives this alternation.
+
+\paragraph{Arbitrary prefix before an alternating tail.}
+For high opposite-parity positions separated by at least three, the three two-edge terms in $R(i,j)$ survive. Hence $Z=0$, and unary powers occur infinitely often on at most one parity. If infinitely many occur on one parity, take two such positions far apart and beyond the last unary of the other parity. All two-edge terms vanish. Each one-edge, one-unary term requires a power on the opposite parity. The two unary summands give the unique pair. Consequently only finitely many powers are present.
+
+Let $i$ be the least exponent of infinite degree in the full graph. Such vertices exist on the tail. For arbitrarily large neighbors $k$ of $i$, at $i,k+2$ the high carry chain $x_{k,k+1}x_{k,i}$ survives. The balanced split and lower chain require edges from $i-1$ or $i-2$ to high positions, absent eventually by minimality. The two three-token terms require an edge from $i-1$ to $k+2$ or the unary power at $k+1$. All other terms vanish. This singleton contradiction proves Theorem~\ref{thm:capthree}.
