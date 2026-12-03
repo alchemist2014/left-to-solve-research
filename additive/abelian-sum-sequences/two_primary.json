@@ -1,0 +1,148 @@
+[
+  {
+    "moduli": [
+      2,
+      2
+    ],
+    "cap": 4,
+    "parameter_through": 5,
+    "direct_vectors": 625,
+    "direct_solutions": 9,
+    "families": {
+      "False": {
+        "phases": 8,
+        "profiles_per_parameter": [
+          4,
+          0,
+          4,
+          8,
+          4
+        ]
+      }
+    }
+  },
+  {
+    "moduli": [
+      2,
+      2,
+      2
+    ],
+    "cap": 2,
+    "parameter_through": 4,
+    "direct_vectors": 6561,
+    "direct_solutions": 9,
+    "families": {
+      "False": {
+        "phases": 128,
+        "profiles_per_parameter": [
+          8,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "moduli": [
+      2,
+      4
+    ],
+    "cap": 2,
+    "parameter_through": 4,
+    "direct_vectors": 6561,
+    "direct_solutions": 9,
+    "families": {
+      "False": {
+        "phases": 32,
+        "profiles_per_parameter": [
+          8,
+          0,
+          8,
+          32
+        ]
+      }
+    }
+  },
+  {
+    "moduli": [
+      4,
+      4
+    ],
+    "cap": 1,
+    "parameter_through": 3,
+    "direct_vectors": 65536,
+    "direct_solutions": 17,
+    "families": {
+      "False": {
+        "phases": 512,
+        "profiles_per_parameter": [
+          16,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "moduli": [
+      2,
+      8
+    ],
+    "cap": 1,
+    "parameter_through": 4,
+    "direct_vectors": 65536,
+    "direct_solutions": 17,
+    "families": {
+      "False": {
+        "phases": 128,
+        "profiles_per_parameter": [
+          16,
+          128,
+          16,
+          128
+        ]
+      },
+      "True": {
+        "phases": 128,
+        "profiles_per_parameter": [
+          0,
+          128,
+          0,
+          128
+        ]
+      }
+    }
+  },
+  {
+    "moduli": [
+      8
+    ],
+    "cap": 2,
+    "parameter_through": 5,
+    "direct_vectors": 6561,
+    "direct_solutions": 9,
+    "families": {
+      "False": {
+        "phases": 8,
+        "profiles_per_parameter": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      "True": {
+        "phases": 8,
+        "profiles_per_parameter": [
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      }
+    }
+  }
+]

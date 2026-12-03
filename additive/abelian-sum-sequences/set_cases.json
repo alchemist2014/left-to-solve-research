@@ -1,0 +1,559 @@
+{
+  "complete": [
+    {
+      "factors": [
+        2
+      ],
+      "order": 2,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 3,
+          "uniform_sets": 3
+        },
+        "augmented": {
+          "admissible_sets_compared": 1,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        3
+      ],
+      "order": 3,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 5,
+          "uniform_sets": 5
+        },
+        "augmented": {
+          "admissible_sets_compared": 5,
+          "uniform_sets": 5
+        }
+      }
+    },
+    {
+      "factors": [
+        2,
+        2
+      ],
+      "order": 4,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 5,
+          "uniform_sets": 5
+        },
+        "augmented": {
+          "admissible_sets_compared": 1,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        4
+      ],
+      "order": 4,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 5,
+          "uniform_sets": 5
+        },
+        "augmented": {
+          "admissible_sets_compared": 1,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        5
+      ],
+      "order": 5,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 7,
+          "uniform_sets": 7
+        },
+        "augmented": {
+          "admissible_sets_compared": 7,
+          "uniform_sets": 7
+        }
+      }
+    },
+    {
+      "factors": [
+        6
+      ],
+      "order": 6,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 22,
+          "uniform_sets": 13
+        },
+        "augmented": {
+          "admissible_sets_compared": 21,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        7
+      ],
+      "order": 7,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 9,
+          "uniform_sets": 9
+        },
+        "augmented": {
+          "admissible_sets_compared": 9,
+          "uniform_sets": 9
+        }
+      }
+    },
+    {
+      "factors": [
+        2,
+        2,
+        2
+      ],
+      "order": 8,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 9,
+          "uniform_sets": 9
+        },
+        "augmented": {
+          "admissible_sets_compared": 1,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        2,
+        4
+      ],
+      "order": 8,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 9,
+          "uniform_sets": 9
+        },
+        "augmented": {
+          "admissible_sets_compared": 1,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        8
+      ],
+      "order": 8,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 9,
+          "uniform_sets": 9
+        },
+        "augmented": {
+          "admissible_sets_compared": 1,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        3,
+        3
+      ],
+      "order": 9,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 11,
+          "uniform_sets": 11
+        },
+        "augmented": {
+          "admissible_sets_compared": 11,
+          "uniform_sets": 11
+        }
+      }
+    },
+    {
+      "factors": [
+        9
+      ],
+      "order": 9,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 11,
+          "uniform_sets": 11
+        },
+        "augmented": {
+          "admissible_sets_compared": 11,
+          "uniform_sets": 11
+        }
+      }
+    },
+    {
+      "factors": [
+        10
+      ],
+      "order": 10,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 263,
+          "uniform_sets": 11
+        },
+        "augmented": {
+          "admissible_sets_compared": 211,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        11
+      ],
+      "order": 11,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 13,
+          "uniform_sets": 13
+        },
+        "augmented": {
+          "admissible_sets_compared": 13,
+          "uniform_sets": 13
+        }
+      }
+    },
+    {
+      "factors": [
+        2,
+        6
+      ],
+      "order": 12,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 233,
+          "uniform_sets": 17
+        },
+        "augmented": {
+          "admissible_sets_compared": 496,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        12
+      ],
+      "order": 12,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 233,
+          "uniform_sets": 13
+        },
+        "augmented": {
+          "admissible_sets_compared": 496,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        13
+      ],
+      "order": 13,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 15,
+          "uniform_sets": 15
+        },
+        "augmented": {
+          "admissible_sets_compared": 15,
+          "uniform_sets": 15
+        }
+      }
+    },
+    {
+      "factors": [
+        14
+      ],
+      "order": 14,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 3018,
+          "uniform_sets": 15
+        },
+        "augmented": {
+          "admissible_sets_compared": 3433,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        15
+      ],
+      "order": 15,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 8025,
+          "uniform_sets": 17
+        },
+        "augmented": {
+          "admissible_sets_compared": 8025,
+          "uniform_sets": 17
+        }
+      }
+    },
+    {
+      "factors": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "order": 16,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 17,
+          "uniform_sets": 17
+        },
+        "augmented": {
+          "admissible_sets_compared": 1,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        2,
+        2,
+        4
+      ],
+      "order": 16,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 17,
+          "uniform_sets": 17
+        },
+        "augmented": {
+          "admissible_sets_compared": 1,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        2,
+        8
+      ],
+      "order": 16,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 17,
+          "uniform_sets": 17
+        },
+        "augmented": {
+          "admissible_sets_compared": 1,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        4,
+        4
+      ],
+      "order": 16,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 17,
+          "uniform_sets": 17
+        },
+        "augmented": {
+          "admissible_sets_compared": 1,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        16
+      ],
+      "order": 16,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 17,
+          "uniform_sets": 17
+        },
+        "augmented": {
+          "admissible_sets_compared": 1,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        17
+      ],
+      "order": 17,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 19,
+          "uniform_sets": 19
+        },
+        "augmented": {
+          "admissible_sets_compared": 19,
+          "uniform_sets": 19
+        }
+      }
+    },
+    {
+      "factors": [
+        3,
+        6
+      ],
+      "order": 18,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 48639,
+          "uniform_sets": 19
+        },
+        "augmented": {
+          "admissible_sets_compared": 43759,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        18
+      ],
+      "order": 18,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 48639,
+          "uniform_sets": 19
+        },
+        "augmented": {
+          "admissible_sets_compared": 43759,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        19
+      ],
+      "order": 19,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 21,
+          "uniform_sets": 21
+        },
+        "augmented": {
+          "admissible_sets_compared": 21,
+          "uniform_sets": 21
+        }
+      }
+    },
+    {
+      "factors": [
+        2,
+        10
+      ],
+      "order": 20,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 4866,
+          "uniform_sets": 41
+        },
+        "augmented": {
+          "admissible_sets_compared": 15505,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        20
+      ],
+      "order": 20,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": 4866,
+          "uniform_sets": 21
+        },
+        "augmented": {
+          "admissible_sets_compared": 15505,
+          "uniform_sets": 1
+        }
+      }
+    }
+  ],
+  "larger_constructed": [
+    {
+      "factors": [
+        2,
+        2,
+        2,
+        7
+      ],
+      "order": 56,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": null,
+          "uniform_sets": 65
+        },
+        "augmented": {
+          "admissible_sets_compared": null,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        2,
+        2,
+        2,
+        9
+      ],
+      "order": 72,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": null,
+          "uniform_sets": 145
+        },
+        "augmented": {
+          "admissible_sets_compared": null,
+          "uniform_sets": 1
+        }
+      }
+    },
+    {
+      "factors": [
+        2,
+        2,
+        2,
+        3,
+        3
+      ],
+      "order": 72,
+      "counts": {
+        "strict": {
+          "admissible_sets_compared": null,
+          "uniform_sets": 145
+        },
+        "augmented": {
+          "admissible_sets_compared": null,
+          "uniform_sets": 1
+        }
+      }
+    }
+  ]
+}

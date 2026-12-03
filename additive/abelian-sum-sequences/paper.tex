@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\F}{\widehat}
+\title{Uniform pair sums of multisets on finite abelian groups}
+\author{Jamar Johnson}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Chung, Folkman and Graham classified sum sequences modulo an integer and asked about general finite abelian groups. We describe all multiplicity functions for which every element has equally many unordered representations as a sum of two occurrences. Over an odd-order group the multiplicities are constant, with at most one entry increased by one for distinct indices or decreased by one for indices with repetition. The latter convention admits no nonempty example on an even-order group. For distinct indices on a general group we give finitely many polynomial families, with an explicit congruence test on a single integer parameter. The construction uses the cyclic subgroups of the dual of the Sylow $2$-subgroup. Its two parameter types extend those in the cyclic classification. At each admissible odd length on a $2$-group there is a unique translation class. For sequences without repeated elements we give an explicit list in terms of the sizes of the Sylow $2$-subgroup and the odd Hall subgroup.
+\end{abstract}
+
+\section{The classification}
+Let $G$ be a finite additive abelian group. A multiset has multiplicities $f(x)\in\Z_{\ge0}$ and total mass $K=\sum_x f(x)$. In a list $(s_i)$ realizing $f$, write $R_-(g)$ for the number of index pairs $i<j$ with $s_i+s_j=g$, and $R_+(g)$ for the corresponding count with $i\le j$. Equal group elements at distinct indices contribute in both conventions. A \emph{sum sequence} has $R_-$ constant. An \emph{augmented sum sequence} has $R_+$ constant. If the multiplicity is required positive in the definition of a sum sequence, omit constant-zero representation profiles. Sequences are classified up to permutations of their indices, and their positions in $G$ are retained.
+
+Chung, Folkman and Graham solved the cyclic problem \cite{cfg}. Their Theorem~3 treats distinct indices at odd moduli, Theorems~4 and~5 describe the one-parameter families and integrality in the cyclic setting, and Theorem~6 deals with augmentation. Their closing section proposes studying sum sequences in finite abelian groups and gives examples on noncyclic groups. For noncyclic $2$-groups, the choices of Fourier phases branch across intersecting cyclic subgroups of the dual. We give the choices and their simultaneous integrality conditions explicitly.
+
+\begin{theorem}\label{overview}
+If $|G|$ is odd, the sum sequences have multiplicities $c\one_G$ or $c\one_G+\delta_y$, and the augmented sum sequences have multiplicities $c\one_G$ or $c\one_G-\delta_y$, whenever the displayed function is nonnegative. If $|G|$ is even, only the empty augmented sum sequence exists.
+
+For the remaining distinct-index case write $G=T\times O$, where $T$ is its nontrivial Sylow $2$-subgroup and $h=|O|$ is odd. Construct the nonzero multiplicity vectors $F$ on $T$ by Theorem~\ref{families}. If $h=1$, take $f=F$. If $h>1$, the full lift list consists of:
+\begin{itemize}
+\item $f(t,x)=F(t)/h$ when each $F(t)$ is divisible by $h$;
+\item $f(t,x)=(F(t)-\one_{t=t_0})/h+\delta_{(t_0,x_0)}(t,x)$ if $F(t_0)\equiv1\pmod h$ and all other entries are divisible by $h$, for each $x_0\in O$.
+\end{itemize}
+These tests and the tests defining $F$ yield finitely many polynomial families on explicit arithmetic progressions, with only a finite initial nonnegativity check. The empty multiset may be adjoined throughout. On the one-element group every multiplicity is permitted.
+\end{theorem}
+
+\section{Rigidity along an odd-order subgroup}
+Take $\F f(\chi)=\sum_x f(x)\overline{\chi(x)}$, so inversion divides by $|G|$. Define $\sigma_2 f(s)=\sum_{2x=s}f(x)$. Counting ordered pairs and their diagonal gives
+\[
+  2R_\pm=f*f\pm\sigma_2 f,\qquad
+  2\F R_\pm(\chi)=\F f(\chi)^2\pm\F f(\chi^2).
+\]
+The identity also appears in the cyclic theory of perfect addition sets and sum sequences \cite{lms,cfg}.
+
+\begin{lemma}\label{rig}
+Suppose $H\le G$ has odd order $h>1$. The function $R_\pm$ is constant on each coset of $H$ precisely when $f=b$ or $f=b\mp\delta_y$ for an integer function $b$ constant on the cosets of $H$, subject to nonnegativity of $f$.
+\end{lemma}
+\begin{proof}
+Off the annihilator $H^\perp$, the Fourier transform of an $H$-periodic function vanishes. For such a character the recurrence implies $|\F f(\chi^2)|=|\F f(\chi)|^2$. Squaring keeps its restriction to $H$ nonprincipal. Iterating on a finite set implies $|\F f(\chi)|\in\{0,1\}$, also when $|G|$ is even. If $P_H f$ denotes the mean within each coset, Parseval gives
+\[
+  \sum_{x\in G}|f(x)-P_Hf(x)|^2
+  =\frac{1}{|G|}\sum_{\chi\notin H^\perp}|\F f(\chi)|^2
+  \le 1-1/h.
+\]
+In a nonconstant integer vector $(v_i)_{i=1}^h$, choose a cut between its least entry and the next occurring value. If the least entry occurs $j$ times, then
+$h\sum_i(v_i-\bar v)^2=\sum_{i<k}(v_i-v_k)^2\ge j(h-j)\ge h-1$.
+Equality means the two parts are each constant, their values differ by one, and one part has size one. Thus at most one coset varies, and in that coset one entry changes by $\epsilon\in\{-1,1\}$ relative to the other entries. For $f=b+\epsilon\delta_y$, all terms in $2R_\pm$ are $H$-periodic except potentially $(1\pm\epsilon)\delta_{2y}$. Indeed convolution with $b$ is periodic, and $\sigma_2 b$ is periodic since $2H=H$. A nonzero point mass is not $H$-periodic. This proves both directions.
+\end{proof}
+
+Apply Lemma~\ref{rig} with $H=G$ for odd $|G|>1$. If $|G|$ is even, choose a character of order two. Its Fourier coefficient is real and constancy of $R_+$ forces its square to equal $-K$, impossible for $K>0$. For $G=T\times O$ and $R_-$, apply Lemma~\ref{rig} with $H=O$ when $h>1$. The multiplicity vector $F(t)=\sum_x f(t,x)$ has representation counts obtained by summing those of $f$ over the same fibers; this follows directly by projecting each index pair. Once the individual counts are constant within each fiber, they are constant on $G$ precisely when the projected counts are constant on $T$. This proves both directions of the lift in Theorem~\ref{overview}.
+
+\section{The polynomial families on an abelian 2-group}
+Write $n=|T|$ and $D=2^v=\exp T\ge2$. Choose a radical parameter $c=1$, or $c=\sqrt2$ if $v\ge3$. For a positive integer $r$ set $m=cr$ and $K=m^D$. Write $d_\chi$ for the order of $\chi\in\F T$. A phase list assigns $\xi_\chi\in\mu_{d_\chi}$ with $\xi_1=1$, where $\mu_d$ is the group of complex $d$th roots of unity. Take exactly the lists satisfying
+\begin{align}
+ \xi_{\chi^2}&=\xi_\chi^2,\label{coh}\\
+ \xi_{\chi^a}&=\epsilon(\chi,a)\xi_\chi^a \qquad(a\text{ odd}),\label{gal}
+\end{align}
+where $\epsilon(\chi,a)=1$ except when $c=\sqrt2$ and $d_\chi=D$, in which case it is $+1$ for $a\equiv\pm1\pmod8$ and $-1$ for $a\equiv\pm3\pmod8$. In particular the choice set is independent of $r$. To enumerate it, order the nontrivial cyclic subgroups of $\F T$ by size and fix a generator $\chi$ for each. Its square already has a phase. Give $\chi$ either of the two square roots of that phase in $\mu_{d_\chi}$, then use \eqref{gal} for the other generators of the same subgroup. No conflict occurs: odd powers enumerate its generators, the sign is multiplicative in $a$, and the square of the exceptional sign is one. This gives $2^b$ lists in each type, where $b$ is the number of nontrivial cyclic subgroups of $\F T$.
+
+\begin{theorem}\label{families}
+For each type and phase list define the polynomials
+\[
+   P_t(r)=\sum_{\chi\in\F T}(cr)^{D/d_\chi}\xi_\chi\chi(t)
+                    \qquad(t\in T).
+\]
+Every $P_t$ belongs to $\Z[r]$. Keep residue classes of $r$ modulo $n$ for which $P_t(r)\equiv0\pmod n$ at every $t$. Keep the positive integers in those classes for which $P_t(r)\ge0$ for all $t$. Then $F(t)=P_t(r)/n$ gives exactly the nonempty sum sequences on $T$. Positivity need only be checked individually where $m^{D/2}<n-1$. To lift through an odd Hall subgroup of size $h$, test the same polynomials modulo $nh$ in Theorem~\ref{overview}.
+\end{theorem}
+
+\begin{proof}
+Let $F$ have constant $R_-$ and mass $K>0$. For every nonprincipal character the recurrence reads $\F F(\chi)^2=\F F(\chi^2)$. Thus $\F F(\chi)^{d_\chi}=K$. Writing $m=K^{1/D}>0$ gives $\F F(\chi)=m^{D/d_\chi}\xi_\chi$ with \eqref{coh}. Choose a character of order $D$. Its Fourier coefficient belongs to $L=\Q(\zeta_D)$, as does the root of unity $\xi_\chi$, so $m$ is a real algebraic integer in $L$. Each conjugate is real, since complex conjugation is central in the abelian Galois group of $L$, and each conjugate has $D$th power $K$. Hence $m^2\in\Z$. If $m$ is irrational it generates a real quadratic subfield. For $v\le2$ there is none. For $v\ge3$ the group of units modulo $2^v$ is $C_2\times C_{2^{v-2}}$, so there are exactly three index-two subgroups. The corresponding fields are $\Q(i)$, $\Q(\sqrt2)$ and $\Q(\sqrt{-2})$, all already in $\Q(\zeta_8)$. Only $\Q(\sqrt2)$ is real. Since $m^2$ is a rational integer and $m$ a positive irrational quadratic radical, $m=r\sqrt2$ with $r$ a positive integer. Indeed writing $m=a+b\sqrt2$ with $a,b\in\Q$ gives $a=0$ and $2b^2\in\Z$, so $b$ is integral.
+
+The Galois automorphism $\zeta_D\mapsto\zeta_D^a$ sends $\F F(\chi)$ to $\F F(\chi^a)$. The only nonintegral radial factors occur at order $D$ in the radical type. There $\sqrt2=\zeta_8+\zeta_8^{-1}$ has exactly the sign in \eqref{gal}. This proves necessity of the phase conditions. Conversely those conditions make each coefficient of $P_t$ a Galois-invariant algebraic integer, hence a rational integer. Fourier inversion reconstructs $F$; the integrality and nonnegativity tests are exact. Its Fourier coefficients obey the recurrence off the principal character, proving uniformity. The principal contribution $m^D$ dominates the absolute sum of the others whenever $m^D\ge(n-1)m^{D/2}$. Thus the last filter discards at most a finite explicit list. For the odd Hall lift, integrality and $F(t)\bmod h$ are read from $P_t(r)\bmod nh$. Each congruence depends only on $r\bmod nh$ since the coefficients are integers.
+\end{proof}
+
+\paragraph{A small example.}
+For $T=C_2^2$, put $K=r^2$. Assign arbitrary signs $e_1,e_2,e_3$ to the three nonprincipal characters. The four values of $4F$ are $r^2+r(e_1+e_2+e_3)$, $r^2+r(e_1-e_2-e_3)$, $r^2+r(-e_1+e_2-e_3)$ and $r^2+r(-e_1-e_2+e_3)$. Taking $r=4t+1$ and all signs positive gives multiplicities $4t^2+5t+1$ at the identity and $4t^2+t$ elsewhere. This is the example in \cite[Section~10]{cfg}; the formula includes every other sign choice and their exact congruence tests.
+
+\section{Odd lengths and elementary groups}
+Write $n=2^N$ and $T_j=2^jT$ for $0\le j\le v$. If numbers $a_j$ are prescribed as Fourier coefficients at all characters of order $2^j$, their inverse transform is
+\begin{equation}\label{shell}
+   a_v\delta_0+\sum_{j=0}^{v-1}
+   \frac{a_j-a_{j+1}}{|T_j|}\one_{T_j}.
+\end{equation}
+Indeed the normalized indicator of $T_j$ transforms into the indicator of the characters having order dividing $2^j$.
+
+\begin{theorem}\label{odd}
+On $T$, an odd mass $K>0$ occurs precisely when $K=r^D$ for an odd positive integer $r$ and $2n\mid K(K-1)$. For each such mass there is one translation class, with exactly $n$ distinct labeled vectors.
+\end{theorem}
+\begin{proof}
+The total number of pairs gives the divisibility, and odd mass excludes the radical type. At $r=1$ the vectors are the individual point masses. For $r>1$, choose $\sigma\in\{1,-1\}$ so that $w=v_2(r-\sigma)$ is the larger of $v_2(r-1)$ and $v_2(r+1)$. The factorization of $r^{2^v}-1$ gives $v_2(r^{2^v}-1)=w+v$, hence $w\ge N-v+1$. Put $a_j=r^{2^{v-j}}$ for $j<v$ and $a_v=\sigma r$. They satisfy the Fourier recurrence. For $j<v-1$, the valuation of $a_j-a_{j+1}$ is $w+v-j-1\ge N-j\ge\log_2|T_j|$. At $j=v-1$, $|T_{v-1}|$ divides $r-\sigma$. Formula~\eqref{shell} is integral. Its shell coefficients are nonnegative. If $\sigma=-1$, the last coefficient $(r^2+r)/|T_{v-1}|$ is at least $r$, which compensates the central subtraction. This constructs $F_0$.
+
+For another solution $F$ of the same mass, convolution by $F_0$ is invertible over $\Q$ with odd determinant, since the eigenvalues are its Fourier coefficients, all signed powers of the odd integer $r$. Thus $B=F*F_0^{-1}$ in $\Q[T]$ has odd denominators. Each Fourier coefficient of $B$ is a root of unity, including the principal coefficient one. Fourier inversion then gives $n B(t)\in\Z$ as a rational algebraic integer. Since $n$ is a power of two, $B$ is integral. Parseval gives $\sum_t B(t)^2=1$, and its total mass is one, so $B=\delta_u$. All translates are distinct because $F_0$ has no vanishing Fourier coefficient.
+\end{proof}
+
+For $T=C_2^N$, the possible positive even masses are exactly $r^2$ with $n\mid r$. Indeed $nF(t)=r^2+rS_t$, with $S_t$ a sum of $n-1$ signs. If $r$ is even then $r+S_t$ is odd, forcing $n\mid r$. Conversely $r\ge n$ guarantees nonnegativity, and all $2^{n-1}$ choices of signs work. For odd $r$ the criterion is $r\equiv\pm1\pmod n$: for $r>1$ the product $(r-1)(r+1)$ has one factor of valuation one and must be divisible by $2n$. Formula~\eqref{shell} becomes $r(r-\sigma)/n+\sigma r\delta_u$.
+
+\section{Which profiles lift over the odd part?}
+Assume $h=|O|>1$. For the first lift in Theorem~\ref{overview}, the congruences reduce to $h\mid r$. Sufficiency follows since $P_t$ has zero constant term and $(h,n)=1$. Conversely a projected vector all of whose entries are divisible by $h$ has a top-order Fourier coefficient $cr\xi$ divisible by $h$ in $\Z[\zeta_D]$. Squaring and removing the root of unity gives $c^2r^2/h^2\in\Z$. Since $h$ is odd and $c^2\in\{1,2\}$, this implies $h\mid r$.
+
+For the second lift translate $t_0$ to zero. Every projected Fourier coefficient is then $1$ modulo $h\Z[\zeta_D]$. Choose a prime ideal over any prime divisor of $h$. Comparing each coefficient with its complex conjugate, both congruent to one, gives $\xi_\chi^2\equiv1$ modulo this ideal. Distinct $2$-power roots of unity remain distinct in odd residue characteristic, since the norm of $1-\eta$ for a nontrivial $2$-power root $\eta$ is a power of two. Thus every $\xi_\chi$ is $1$ or $-1$. In the radical type the top-order coefficient $\pm r\sqrt2$ and its negative are conjugate and cannot both be one modulo $h$. In the rational type $r\equiv\sigma\pmod h$ for a sign $\sigma$. All top signs equal $\sigma$, and all lower signs are $+1$ since $r$ to an even power is one modulo $h$. This forces precisely the profile in \eqref{shell} with $a_j=r^{2^{v-j}}$ for $j<v$ and $a_v=\sigma r$.
+
+Conversely this profile yields the second lift if and only if $r\equiv\sigma\pmod h$ and each $|T_j|$ divides $a_j-a_{j+1}$. These divisibilities are necessary by successive evaluation of \eqref{shell} on the nonempty layers $T_j\setminus T_{j+1}$. They imply integrality, and the last divisor is a power of two dividing $r(r-\sigma)$. In the case $\sigma=-1$ it therefore divides $r$ or $r+1$, making the final positive coefficient at least $r$. Every coefficient of the resulting spatial vector is nonnegative. Since $n$ is a unit modulo $h$, inversion or \eqref{shell} gives $F\equiv\delta_0\pmod h$. In particular $F(0)\ge1$, as required for the exceptional fiber.
+
+\section{The case of sets}
+The closing remarks of \cite{cfg} single out sequences without repeated elements. A fiber in the following statement is a coset of $O$ in $T\times O$.
+\begin{theorem}\label{sets}
+Let $A$ be a subset of a nontrivial finite abelian group with $|A|>1$. Its strict unordered pair counts are constant precisely in the following cases:
+\begin{enumerate}
+\item $G$ has odd order and $A=G$;
+\item $T$ is an elementary $2$-group of order $n$, $h=n-1>1$, and $A$ is the complement of one fiber;
+\item $T$ is an elementary $2$-group of order $n$, $h=n+1$, and $A$ consists of all but one fiber, together with one element of the omitted fiber.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The odd-order case follows from Lemma~\ref{rig}. If $G=T$ is a nontrivial $2$-group, $2n\mid |A|(|A|-1)$ is impossible for $1<|A|\le n$, since its even factor would have to be divisible by $2n$. Suppose now that $n,h>1$. In the unmodified case $A=B\times O$, and write $k=|B|$, $K=hk$. If $K$ were even then $2n\mid K$ would imply $2n\mid k$. Thus $K$ is odd and $2n\mid K-1$. Every nonprincipal coefficient of $\one_B$ has modulus $K^{1/d_\chi}/h\le\sqrt{k/h}$ by the recurrence for $h\one_B$. Parseval gives
+\[
+       k(1-k/n)\le(1-1/n)k/h .
+\]
+Hence $0\le h(n-k)\le n-1$, while $h(n-k)\equiv-1\pmod n$. All inequalities are equalities, and $K>1$ forces every nonprincipal $d_\chi=2$. The elementary-group odd-mass formula gives two values for $F$, differing by $r=\sqrt K$. Both 0 and $h$ occur, so $r=h$, $k=h$, and $h(n-h)=n-1$. Since $h>1$, $n=h+1$, as claimed.
+
+In the modified case center the exceptional fiber at zero. Then $F(0)=1$ and $F(t)\in\{0,h\}$ elsewhere. The radial profile above has $r>1$ and its value at any $t\in T_{v-1}\setminus\{0\}$ is $1-\sigma r$. This forces $\sigma=-1$, $h=r+1$. Every shell increment $a_j-a_{j+1}$ is strictly positive. All nonzero points therefore have positive values, and if $v\ge2$ at least two different positive values occur off zero. Only $h$ is available there. Thus $v=1$. Now $r^2=K=h(n-1)+1$, which gives $h=n+1$.
+
+For sufficiency in the unmodified family take $F=h(\one_T-\delta_0)$. Each nonprincipal Fourier coefficient is $-h$ with square $h^2=K$. In the modified family $F=h\one_T-(h-1)\delta_0$ gives the nonprincipal value $-(h-1)$ with square $(h-1)^2=K$. Every such character has order two, so the recurrence holds. The lift theorem completes the proof.
+\end{proof}
+
+\begin{corollary}
+A nontrivial finite abelian group has a sum sequence with exactly one representation of each element if and only if it is $C_3$ or $C_6$.
+\end{corollary}
+\begin{proof}
+There must be at least two different labels to cover a nontrivial group. If one of them occurred twice, pairing each occurrence with the other label would repeat a sum. Thus Theorem~\ref{sets} applies. For the full odd group the multiplicity is $(|G|-1)/2$. For the unmodified and modified mixed families respectively, direct division of $\binom{|A|}{2}$ by $nh$ gives $(n-1)(n-2)/2$ and $n(n-1)/2$. The former family requires $n\ge4$. The latter gives one only at $n=2$, $h=3$.
+\end{proof}
+Chung, Folkman and Graham give these two cyclic examples and the cyclic uniqueness statement. Graham and Sloane's harmonious labeling theorem for complete graphs gives the cyclic classification as well \cite[Theorem~7]{gs}. Perfect restricted $2$-bases as defined by Bajnok, Berson and Just count sums of \emph{at most} two distinct terms, including the empty sum \cite{bbj}.
+
+In graph terminology, using the elements of $A$ to label the vertices of a complete graph gives each edge the sum of its endpoint labels. When the common count is one this is a $G$-harmonious labeling. With arbitrary positive common count, the vertex and edge multiplicities satisfy the $G$-cordial labeling conditions of Hovey \cite{hovey}. These interpretations use injective vertex labels.
+
+A separate literature studies addition sets in finite groups. Coulter and Gutekunst's Definition~1.1, building on Sumner and Butson, fixes the number of ordered products at nonidentity elements \cite{sb,cg}. For an abelian group written additively that convention uses the convolution of a set indicator with itself. Our strict occurrence counts remove the diagonal and prescribe the count at zero as well.
+
+\section{Arithmetic checks and scope}
+The source package implements the inverse transform using integers. Within a cyclic dual subgroup of order $d$, the sum of all odd powers of $\zeta_d^j$ is $d/2$ if $j=0\bmod d$, $-d/2$ if $j=d/2\bmod d$, and zero otherwise. In the exceptional type the top-order sum has the additional sign $\epsilon(\chi,a)$. Grouping the odd exponents modulo eight and using $\zeta_8+\zeta_8^{-1}=\sqrt2$ evaluates that sum after multiplication by $\sqrt2$: it is nonzero only for $j=(d/8)u$ with $u$ odd, and is then $(d/2)\epsilon(\chi,u)$. This gives the coefficients without numerical root extraction.
+
+A direct count of pairs checked every multiplicity vector up to the caps in Table~\ref{tab}. The enumeration and the phase prescription agreed as sets of vectors, including the zero vector. Separate tests also generated larger parameters and evaluated representation counts directly.
+\begin{table}[ht]\centering
+\begin{tabular}{lrrr}
+Group & entry cap & vectors checked & uniform vectors\\\hline
+$C_2^2$ &4&625&9\\
+$C_2^3$ &2&6,561&9\\
+$C_2\times C_4$ &2&6,561&9\\
+$C_4^2$ &1&65,536&17\\
+$C_2\times C_8$ &1&65,536&17\\
+$C_8$ &2&6,561&9
+\end{tabular}
+\caption{Exhaustive checks of both directions for distinct indices.}\label{tab}
+\end{table}
+
+An independent program exhausted all multisets at every positive length through 16 on $C_2,C_4,C_4\times C_2,C_8$, through 12 on $C_2^2$ and $C_2^2\times C_3$, through 9 on $C_2^3$, and through 14 on $C_6$. It agreed exactly with the parametrization and checked the list of shell translates for 558 odd-length vectors. A separate subset search verified the repetition-free classification for all 43 abelian group types of orders 1 through 27, visiting 4,257,550 partial states. A second implementation tested both diagonal conventions through order 20 and the larger constructions at orders 56 and 72. All checks of pair counts used integer arithmetic.
+
+\paragraph{Attribution and AI use.}
+The cyclic classification and the two parameter types are due to Chung, Folkman and Graham. The present construction extends the classification to arbitrary finite abelian groups through odd-subgroup rigidity and compatible character data for noncyclic $2$-groups. The author directed the project. OpenAI Codex (GPT-6) developed the proofs, drafted the manuscript and wrote the checking programs. The mathematical claims have written proofs and bounded computational checks. External peer review is pending.
+
+\begin{thebibliography}{9}
+\bibitem{cfg} F. Chung, J. Folkman and R. Graham, Sum sequences modulo $n$, \emph{J. Combin. Theory Ser. A} 158 (2018), 290--314. \href{https://doi.org/10.1016/j.jcta.2018.03.017}{Article}.
+\bibitem{lms} C. W. H. Lam, S. L. Ma and M. K. Siu, The existence and nonexistence of perfect addition sets, \emph{J. Combin. Theory Ser. A} 35 (1983), 67--78. \href{https://doi.org/10.1016/0097-3165(83)90027-4}{Article}.
+\bibitem{gs} R. L. Graham and N. J. A. Sloane, On additive bases and harmonious graphs, \emph{SIAM J. Algebraic Discrete Methods} 1 (1980), 382--404. \href{https://doi.org/10.1137/0601045}{Article}.
+\bibitem{bbj} B. Bajnok, C. Berson and H. A. Just, On perfect bases in finite abelian groups (2022). \href{https://arxiv.org/abs/2211.13675}{Manuscript}.
+\bibitem{sb} J. S. Sumner and A. T. Butson, Addition sets in a finite group, \emph{J. Combin. Theory Ser. A} 32 (1982), 350--369. \href{https://doi.org/10.1016/0097-3165(82)90051-6}{Article}.
+\bibitem{cg} R. S. Coulter and T. Gutekunst, Subsets of finite groups exhibiting additive regularity. \href{https://arxiv.org/abs/1206.5569}{Manuscript}.
+\bibitem{hovey} M. Hovey, $A$-cordial graphs. \href{https://doi.org/10.1016/0012-365X(91)90254-Y}{Article}.
+\end{thebibliography}
+\end{document}
