@@ -1,0 +1,68 @@
+[
+  {
+    "prime": 5,
+    "additive_laws": 4,
+    "noncoinciding_tame_punctures": 480,
+    "nonsplit_laws": 10,
+    "quotient_four_positions": 88,
+    "regular_double_output_fibers": 48,
+    "regular_triples": 108,
+    "split_laws": 6,
+    "triple_equivalences": 796
+  },
+  {
+    "prime": 7,
+    "additive_laws": 6,
+    "noncoinciding_tame_punctures": 1620,
+    "nonsplit_laws": 21,
+    "quotient_four_positions": 54,
+    "regular_double_output_fibers": 162,
+    "regular_triples": 750,
+    "split_laws": 15,
+    "triple_equivalences": 6246
+  },
+  {
+    "prime": 11,
+    "additive_laws": 10,
+    "noncoinciding_tame_punctures": 8500,
+    "nonsplit_laws": 55,
+    "quotient_four_positions": 4450,
+    "regular_double_output_fibers": 850,
+    "regular_triples": 7290,
+    "split_laws": 45,
+    "triple_equivalences": 85330
+  },
+  {
+    "prime": 13,
+    "additive_laws": 12,
+    "noncoinciding_tame_punctures": 14760,
+    "nonsplit_laws": 78,
+    "quotient_four_positions": 4248,
+    "regular_double_output_fibers": 1476,
+    "regular_triples": 15972,
+    "split_laws": 66,
+    "triple_equivalences": 216756
+  },
+  {
+    "prime": 17,
+    "additive_laws": 16,
+    "noncoinciding_tame_punctures": 36320,
+    "nonsplit_laws": 136,
+    "quotient_four_positions": 30592,
+    "regular_double_output_fibers": 3632,
+    "regular_triples": 54000,
+    "split_laws": 120,
+    "triple_equivalences": 940336
+  },
+  {
+    "prime": 19,
+    "additive_laws": 18,
+    "noncoinciding_tame_punctures": 52740,
+    "nonsplit_laws": 171,
+    "quotient_four_positions": 30078,
+    "regular_double_output_fibers": 5274,
+    "regular_triples": 88434,
+    "split_laws": 153,
+    "triple_equivalences": 1712394
+  }
+]

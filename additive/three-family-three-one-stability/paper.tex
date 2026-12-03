@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Stability of three-sum-free subsets in three classical cyclic Sidon constructions}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In affine integer lifts of the planar Singer, quadratic Bose--Chowla and Ruzsa Sidon sets, every asymptotically maximal subset avoiding \(x+y+z=w\) differs from the marks above one third of the modulus in a vanishing fraction of the marks. Forbidding only solutions with four distinct entries suffices. An earlier theorem determined the maximum density \(2/3\), leaving two weak limiting profiles. We exclude the constant profile in all three families. The inputs admit a group parameter in which a putative constant-profile extremizer must omit one index-three coset locally. Character bounds show that the output class is independent of the constrained input classes and thus produces forbidden ordinary solutions. A uniformly chosen solution-free subset has limiting density one half on the upper interval and zero below it.
+\end{abstract}
+
+
+\section{The stability question}
+In a cyclic group \(C\) of order \(v\), take a classical parent \(D\) and the positive representatives \(T\subset[1,v]\) of \(aD+b\), with \(a\) any unit and \(b\in C\). Write \(k=|T|\). We treat the following sets:
+\begin{itemize}
+\item In \(C=\mathbb F_{q^3}^{\times}/\mathbb F_q^\times\), use the logarithms of the trace-zero projective line. This is the planar Singer set, \(v=q^2+q+1,\ k=q+1\) \cite{singer}.
+\item In \(C=\mathbb F_{q^2}^\times\), use the logarithms of an affine line \(\theta+\mathbb F_q\) with \(\theta\notin\mathbb F_q\). This is the quadratic Bose--Chowla set, \(v=q^2-1,\ k=q\) \cite{bose}.
+\item For \(p\) prime and \(g\) a primitive root, take the indices satisfying \(g^r\equiv r\bmod p\). This is Ruzsa's diagonal construction, \(v=p(p-1),\ k=p-1\) \cite{ruzsa}.
+\end{itemize}
+The first two families allow any prime power \(q\).
+\begin{theorem}\label{thm:stability}
+Along any sequence in these families with field order tending to infinity, let \(S\subseteq T\) avoid every ordinary solution of \(x+y+z=w\) with four pairwise distinct entries. If \(|S|/k\to2/3\), then
+\[
+ |S\mathbin{\triangle}(T\cap(v/3,v])|=o(k).
+\]
+The conclusion is uniform over the primitive generator and affine parameters. It also applies to subsets avoiding all solutions with repetitions allowed.
+\end{theorem}
+The maximum fraction \(2/3\) and the upper-interval example were proved in \cite[Theorem 1]{parent}, along with a dichotomy for the weak limits of \(k^{-1}\sum_{s\in S}\delta_{s/v}\): their possible densities were \(\mathbf1_{[1/3,1]}\) and the constant \(2/3\). This manuscript excludes the second possibility. The result concerns ordinary solutions after lifting a cyclic parent. Jing and Wu \cite{jing} study a minimax problem over general integer parents. Calkin and Taylor \cite{calkin} count solution-free subsets of a full integer interval.
+
+\section{A common criterion}\label{sec:flat}
+Assume that a sequence as above has the constant weak retained density \(2/3\). Write \(J_t\) for the indicator of a retained mark in a specified slot. The two-slot limit \cite[Lemma 2]{parent} holds for any pair of slots in this symmetric equation. Against every continuous nonnegative test of compact support in the positive simplex \(x+y+z<1\), summing over normalized ordinary solutions gives
+\[
+ k^{-2}\sum J_z(2-J_x-J_y-J_w)\longrightarrow 0,
+\]
+where the limiting multiplier of the test integral is \(2(2/3)-3(2/3)^2=0\). Repeated-coordinate tuples contribute \(o(k^2)\) by the unweighted limit. On distinct solutions the summand is nonnegative, and it is at least one when \(x,y\) are omitted and \(z\) retained. Consequently in a fixed interval \(B\) with closure in \((0,1/3)\) only \(o(k^2)\) ordinary solutions have all three normalized inputs in \(B\), their first two marks omitted and their third retained.
+
+We will verify the following properties in each family, passing to subsequences when a field type changes. They use one auxiliary finite abelian group \(G\) of size \(k+O(1)\) parametrizing all marks up to a bounded number of missing sites in each direction. Write its law additively, including when it is given by a multiplicative group.
+\begin{enumerate}
+\item\label{prop:law} Apart from \(O(k)\) tuples, the modular solutions correspond bijectively to triples \(i,j,\ell\in G\) with \(i+j+\ell=c_G\), for a fixed \(c_G\in G\). Any such triple has a prescribed output mark. When the physical inputs all lie in \(vB\), their ordinary sum belongs to \((0,v)\), so there is no modular wrap.
+\item\label{prop:position} For every fixed physical interval \(B\), its indicator in parameter coordinates, extended by zero at missing sites, satisfies uniformly over all characters \(\chi\) of \(G\)
+\[
+ \mathbb E_{G}\mathbf1_{\mathrm{phys}\in B}\chi=|B|\mathbb E_G\chi+o(1).
+\]
+\item\label{prop:out} For any two characters \(\eta,\xi\) of order three on \(G\), use \(\eta\) on all three inputs and \(\xi\) on the output. With modular solutions normalized by \(k^2\), the physical input positions are jointly asymptotically uniform on the three-torus, independent of the following class law: the first two input classes are independently uniform, the third is determined by \(c_G\), and the output class is independently uniform. The assertion is understood subsequentially if the class of \(c_G\) varies.
+\end{enumerate}
+The characters on inputs and output may differ. This matters when \(G\) is an additive group of characteristic three and has several index-three subgroups. A fixed mark in any slot occurs in \(O(k)\) modular completions: at a fixed output choose one input and the unordered remaining pair is determined by its sum; at a fixed input choose another and use uniqueness of a nonzero difference, with at most one zero-difference partner. All three parents have these Sidon properties.
+
+\section{Compactness for the localized convolution}\label{sec:compact}
+
+Index the finite groups in our sequence by \(n\). Work jointly with two fixed intervals \(I\) and \(J\) inside \((0,1/3)\), each of positive length. For either interval \(B\), take indicator functions \(a_{B,n}\) of omitted marks in \(B\), \(b_{B,n}\) of retained marks in \(B\) on \(G\). On passing to a subsequence the following elementary compact model exists. There are a compact metrizable abelian group \(K\), a point \(c\in K\), and bounded nonnegative functions \(Q_B,R_B\) on \(K\) such that
+\[
+ Q_B+R_B=|B|\ {\rm a.e.},\quad \int Q_B=|B|/3,\quad
+ \int_{K^2} Q_B(s)Q_B(t)R_B(c-s-t)\,ds\,dt=0.
+\]
+Haar measures are probabilities. This elementary version of Fourier compactness only needs one trilinear convolution, with translated target. A general theory of harmonic limits for functions on groups was developed by Szegedy \cite{szegedy}.
+
+Here are details of the compact model. Enumerate each finite dual by nonincreasing maximum of the absolute normalized Fourier coefficients of these four functions; ties can be resolved arbitrarily. The supremum at rank \(j\) is at most \(2/\sqrt{j}\) by Parseval. Label the characters \(\chi_{j,n}\), and pass to a diagonal subsequence so every finite monomial relation among them is always true or always false eventually. (Use any dummy character for coordinates exceeding the finite group order; each fixed list is eventually within range.) Send \(u\) to \((\chi_{j,n}(u))_j\in\mathbb T^{\mathbb N}\). Extract a weak limit \(\nu\) of the images of their uniform probability measures, and let \(K\) be the closed subgroup generated by its support. Every finite monomial moment of \(\nu\) is zero or one. A moment of one is equivalent to the monomial being identically one on the support and hence on \(K\). Thus these moments agree with Haar probability on \(K\), and trigonometric approximation shows that \(\nu\) is this Haar probability. After another subsequence the images of the finite triple-sum constants converge to \(c\). Each finite uniform probability is invariant under translation by its constant's image, so the limiting Haar probability is translation invariant by \(c\). Its support is \(K\), giving \(c\in K\). Weighted measures of all four functions converge weakly after another subsequence and are dominated by Haar, defining \(Q_B,R_B\). All monomial moments from property~\ref{prop:position} give \(Q_B+R_B=|B|\). Flatness gives the displayed total omitted mass.
+
+For the triple integral, finite normalized trilinear convolution is its Fourier sum over a single dual character, with phase given by the fixed triple constant. Frequencies past rank \(j\) contribute at most \(2/\sqrt{j}\) by bounding one transform in supremum and applying Parseval/Cauchy to the other two. Every fixed-rank Fourier term converges. The limiting coordinate characters \(\chi_j\) are pairwise distinct by the eventual-relation property. If any other character of \(K\) has nonzero coefficient on one of the four functions then it coincides with one of those coordinate characters: characters are restricted finite monomials, and a nonvanishing finite coefficient occurs at bounded rank. Taking a further subsequence fixes that rank, and the eventual relation identifies the monomial on \(K\). For completeness, the restricted monomials form a dense algebra of continuous functions and an orthogonal family, so all characters of \(K\) are obtained in this way. Therefore the limiting Fourier sum is precisely the Haar triple integral. Its value is zero by the ordinary low-interval estimate and property~\ref{prop:law}.
+
+\section{Cosets at finite index}\label{sec:coset}
+
+Write \(F=Q_B/|B|\). Then \(0\le F\le1\), \(\int F=1/3\), and \(\int F(s)F(t)(1-F(c-s-t))=0\). Set \(S=\{F>0\}, T=\{F=1\}\). For almost every \(s\in S\), \(c-s-S\) is contained in \(T\) up to Haar null sets. Since \(|S|\ge1/3\ge|T|\), this gives equality throughout. In particular \(F=\mathbf1_S\) almost everywhere and \(c-s-S=S\) up to null sets for almost every \(s\in S\).
+
+The translation stabilizer \(H_0=\{h:\|\mathbf1_{S+h}-\mathbf1_S\|_1=0\}\) is closed. Subtracting the last identity for any two good \(s\)'s shows that \(S\) lies up to null sets in one coset of \(H_0\). Its stabilizer invariance makes \(S\) that whole coset up to null sets: since \(H_0\) has Haar mass at least \(1/3\), it is open, and averaging its translations on its coset makes \(\mathbf1_S\) constant there. Thus \(H_0\) has index three. There is a continuous character \(\eta:K\to\mu_3\) cutting out \(S\) as one fiber. Choose a finite monomial extension of it to the ambient torus as in Section~\ref{sec:compact}. Its actual finite character \(\eta_n\) has order exactly three for all sufficiently large groups: the moment of the cube converges to one and is either zero or one; the moment of the character converges to zero. Since its values belong exactly to \(\mu_3\), all fiber indicators are polynomials in \(\eta_n\). The convergence of the weighted finite measures now shows that the omitted marks in \(B\) differ from the corresponding fiber restricted to \(B\) on \(o(k)\) indices. In particular if \(G\) has no index-three subgroup this contradicts flatness. Otherwise apply the argument jointly to \(I\) and \(J\). It yields actual finite input and output characters \(\eta,\xi\) respectively, and one omitted fiber for each interval. On a further subsequence the relevant choices of cube roots of unity are fixed.
+
+Take \(I=(1/30,1/10)\), \(J=(1/10,3/10)=I+I+I\). With all three normalized positions in \(I\), the modular output is the ordinary sum in \(J\). Substituting the two retained class models costs \(o(k^2)\) tuples by the fixed-slot bound. For any retained first class (probability \(2/3\)), at least one second class out of three has both it and the prescribed third class retained: two two-element subsets of a three-element set intersect. Independently the output class is retained with probability \(2/3\). Thus property~\ref{prop:out} gives at least \(4|I|^3/27\) limiting normalized mass of retained ordinary solutions. This contradicts avoidance, since the repeated-coordinate mass tends to zero. The only remaining weak profile is the upper interval. Its boundary has zero ambient mass; convergence of the retained mass in both intervals then gives convergence in symmetric difference. This proves Theorem~\ref{thm:stability} once the three properties are verified.
+
+\section{The Ruzsa parameter}\label{sec:law}
+
+Undo the affine change of indices. With \(u,y,z\) the three nonzero input parameters in the field, the output parameter \(s\) satisfies \(s=Huyz=u+y+z+D\) where \(c_0=2a^{-1}b\bmod v\), \(H=g^{c_0}\) and \(D=c_0\bmod p\). Let \(\alpha,\beta\) be the roots of \(X^2+DX+1/H\). We may pass to a subsequence with one root type. Initially suppose they are distinct. Then the third input exists precisely when
+\[
+ \theta(u)\theta(y)\theta(z)=\kappa,\qquad
+ \theta(t)=(t-\alpha)/(t-\beta),\quad \kappa=\alpha/\beta,
+\]
+away from zeros and poles of the coordinates. This is a polynomial identity after clearing denominators. If both roots are rational the auxiliary group is \(\mathbb F_p^\times\). Otherwise it is the norm-one torus in \(\mathbb F_{p^2}^\times\), since Frobenius interchanges the roots. In either case \(\theta\) parametrizes the entire auxiliary group \(G_p\) up to boundedly many points: the inverse is \(t=(b\beta-\alpha)/(b-1)\) and maps a norm-one \(b\ne1\) back to \(\mathbb F_p\). At a double root \(\alpha=\beta\ne0\), take \(\theta(t)=1/(t-\alpha)\). In the repeated-root case the parameter group is instead additive \(\mathbb F_p\), and the transformed triple sum equals \(-1/\alpha\), as follows on writing \(u=\alpha+u',y=\alpha+y',z=\alpha+z'\). In what follows write the auxiliary group law additively as needed.
+
+Apart from \(O(p)\) ordered triples, parameter triples correspond exactly to ordered field tuples with an output mark. The boundedly many missing input or output field coordinates discard \(O(p)\) triples: for missing input in an already linearized auxiliary group the other two have one free index, and for originally excluded field coordinates a fixed input has \(O(p)\) modular completions by the Sidon difference property, including its single possible zero-difference partner. A zero output is impossible with all three field marks nonzero. With normalized input representatives inside the same \(I\subset(0,1/3)\), the ordinary sum is positive and strictly below \(v\). Therefore its modular output is automatically the ordinary sum, without a test on the output mark's position.
+
+\paragraph{Physical positions.}\label{sec:position}
+
+For every fixed integer physical frequency \(m\ne0\) and all sufficiently large \(p>|m|\), the physical index character at field parameter \(t\) is a constant times \(\psi(ct)\lambda(t)\), where \(\psi\) is a nontrivial additive character, \(c\ne0\) and \(\lambda\) is multiplicative; the affine dilation is a unit in both CRT coordinates. For \emph{every} auxiliary character \(\chi_p\), including characters whose orders grow with \(p\),
+\[
+ \left|\sum_{t}\psi(ct)\lambda(t)\chi_p(\theta(t))\right|\ll\sqrt p
+\]
+uniformly in \(\alpha,\beta,H,D\) and all affine parameters. In the split case the additional character is tame at \(\alpha,\beta\); in the nonsplit case its Lang cover after splitting has equation \(Z^{-(p+1)}=\theta(t)\), again tame at these two points and of bounded conductor independent of the character order. The physical simple pole at infinity supplies nontrivial wild ramification. In the additive case the additive argument is \(ct+b/(t-\alpha)\); it still has that simple pole at infinity. The mixed Weil estimate on the line and the bounded-conductor Artin character estimate apply uniformly \cite{hybrid,curve}. At \(m=0\) the complete auxiliary group sums are exactly zero on nontrivial characters, with \(O(1)\) missing indices. Approximating intervals in the physical circle therefore gives for every fixed interval \(I\)
+\[
+ \mathbb E_{G_p}\mathbf1_{\mathrm{phys}\in I}\chi_p
+ - |I|\,\mathbb E_{G_p}\chi_p\longrightarrow0
+\]
+uniformly in \(\chi_p\); upper and lower continuous approximations control the boundary error by the unweighted physical marginal. Extend all finite indicator functions by zero on missing parameter values.
+
+\paragraph{Output class.}\label{sec:output}
+
+Suppose \(3\mid|G_p|\) in the distinct-root case and write \(\eta_p\) for either cubic auxiliary character. The limiting law of the three physical source positions and the four auxiliary classes in \(G_p/\ker\eta_p\) is the product of (i) uniform area on the physical three-torus, (ii) two independent uniform source classes with the third prescribed by their sum equalling the class of \(\kappa\), and (iii) an independent uniform output class. Normalization is by \(k^2\).
+
+To check by Fourier, use the exact ternary relation to remove all characters on the third input parameter. For fixed field \(u\), put \(z=(u+y+D)/(Huy-1)\) and \(s=Huyz\). Away from \(O(1)\) degenerate \(u\)'s the functions have fixed bounded degree. At \(y=\alpha,\beta\) the value of \(z\) is respectively \(\beta,\alpha\) and \(s=u\). At a zero or pole of \(y,z\) the value of \(s\) is \(0\) or \(\infty\). The equation \(s=\alpha\) is
+\[
+ y^2+(u+D-\alpha)y+\alpha/(Hu)=0.
+\]
+It has two distinct roots off \(O(1)\) rows because \(u(u+D-\alpha)^2-4\alpha/H\) is a nonzero cubic. The same holds for \(\beta\). Since \(\alpha\ne\beta\), these roots are disjoint in a regular degree-two row. They avoid the poles and zeros of the other tame twists in \(y,z,\theta(y)\), by the preceding evaluations and \(u\ne\alpha,\beta\). Thus any nontrivial output cubic character of \(\theta(s)\) ramifies at an isolated simple zero, in either the split or nonsplit torus. If the physical frequency on \(z\) is nonzero, the additive argument instead already has an uncancelled simple pole at \(y=1/(Hu)\); if only the physical \(y\)-frequency is nonzero it has a simple pole at infinity. Rank-one Weil gives \(O(\sqrt p)\) per row in each case. With these two physical frequencies and the output cubic character trivial, the remaining tests simply factor into the \(u,y\) marginals with possible auxiliary characters, outside \(O(p)\) omitted pairs. The one-mark physical estimate gives their limiting products. This establishes the joint law. Actual completions on the exceptional rows are \(O(p)\), including all zero-difference multiplicities.
+
+The distinct-root groups here are cyclic, so the two order-three characters in property~\ref{prop:out} differ at most by inversion. The repeated-root additive group of prime order has no order-three character for \(p>3\), making the last property vacuous in that case.
+
+\input{toric}
+
+\section{Typical solution-free subsets}
+\begin{corollary}\label{cor:typical}
+Write \(U=T\cap(v/3,v]\). Choose a subset \(S\) uniformly among all solution-free subsets of \(T\), with either repetition convention. At every fixed \(\epsilon>0\) the probability that \(|S\setminus U|>\epsilon k\) is at most \(2^{-c_\epsilon k}\) for all sufficiently large fields, with \(c_\epsilon>0\). For any fixed interval \(B\subseteq[1/3,1]\) and \(\eta>0\),
+\[
+ \mathbb P\!\left(\left||S\cap vB|-\tfrac12|U\cap vB|\right|>\eta k\right)
+ \le 2^{-c_\eta k}
+\]
+for all sufficiently large fields with some \(c_\eta>0\). Thus the random retained measures converge in probability to density \(\tfrac12\mathbf1_{[1/3,1]}\), and \(|S|/k\to1/3\) in probability.
+\end{corollary}
+
+\begin{proof}
+The stability proof applies also to sets spanning \(o(k^2)\) ordered distinct-vertex solutions. Indeed the retained-indicator inequalities used for the upper bound and limiting-profile dichotomy in \cite{parent} fail only on those solutions, with discrepancy at most one per tuple. The same is true for the zero-integral test in Section~\ref{sec:flat}. Excluding a flat profile gives a positive limiting density of such solutions, which is still a contradiction. Compactness now implies that for every \(\epsilon>0\) there exist \(\delta,\gamma>0\) such that every sufficiently large subset with at least \((2/3-\delta)k\) marks and at least \(\epsilon k\) outside \(U\) spans at least \(\gamma k^2\) distinct-vertex supports: otherwise a sequence with vanishing defects and vanishing normalized edge counts would contradict this strengthened stability. Each support has at most 24 orders.
+
+The container argument in \cite[section on counting solution-free subsets]{parent}, using \cite[Corollary 3.6]{containers}, gives \(2^{o(k)}\) containers covering all sets avoiding distinct-vertex solutions, each with fewer than \(\gamma k^2\) edges. Restoring its at most two exceptional vertices costs \(O(k)\) edges, by the fixed-slot bound; start with \(\gamma/2\) if necessary. Any container housing a subset with at least \(\epsilon k\) outside \(U\) then has fewer than \((2/3-\delta)k\) vertices. All \(2^{|U|}\) subsets of the upper interval avoid even repeated-entry solutions, and \(|U|=(2/3+o(1))k\). Their number gives the denominator lower bound under both conventions, yielding the first exponential tail.
+
+For the second tail, remove the event with more than \(\epsilon k\) outside. There are at most \(2^{H_2(\epsilon)k+o(k)}\) remaining choices there for \(\epsilon<1/2\), where \(H_2\) is binary entropy. The number of subsets of \(U\) deviating by \(\eta k\) from half the marks of \(U\cap vB\) is at most \(2^{|U|}2^{-c\eta^2 k}\) for sufficiently large \(k\), by the binomial tail bound. A mark at the left boundary of \(U\) changes the count by at most one. Choose \(\epsilon\) with \(H_2(\epsilon)<c\eta^2/2\) and divide by \(2^{|U|}\). Applying this to finitely many intervals and using ambient equidistribution proves the asserted convergence in probability.
+\end{proof}
+
+\section*{Finite verification and AI-use disclosure}
+For the Ruzsa construction the code checks every pair \((H,D)\in\mathbb F_p^\times\times\mathbb F_p\) for \(p=5,7,11,13,17,19\). The 942 parameter pairs give 405 split, 471 nonsplit, and 66 repeated-root group laws. Direct calculations tested the equivalence of the trilinear equation and its group form in both directions on 2,961,858 triples, including 166,554 solutions. The independent output test examined 114,420 possible coincidences at tame punctures on 11,442 regular rows. A separately implemented test computed the four distinct ordinary slots by integer addition at \(p=1009,1013,2011,2027\) in two split and two nonsplit affine examples. For \(I=(1/30,1/10)\) it considered all nine joint choices of one omitted source class and one omitted output class in each example. All 36 choices retained ordinary solutions; the minima of the ordered counts for the four respective primes were 54, 24, 198 and 108. This calculation tests the specific coset obstruction in actual positive representatives. An independent finite test exhausted 276,079 functions and target choices in nine groups, using values \(0,1/3,2/3,1\) of mean \(1/3\). All 54 zero-defect cases were indicators of index-three cosets. The toric checker examined 647 reduced affine translates at \(q=2,3,4,5,7,8,9,11\), giving 299 split, 242 nonsplit and 106 additive cases. It checked 461,234 group-law and ternary identities, 417,369 regular modular triples and 4,895 output branch tests, including 548 exceptional rows. The computations verify finite identities; the asymptotic statement and compactness require the proof.
+The principal directed the investigation. OpenAI Codex (GPT-6) developed the proof, programs and manuscript. Separate AI reviewers audited the arguments and checked the finite coset classification. The result has not undergone formal verification or external peer review.
+
+\begin{thebibliography}{99}
+\bibitem{parent} J. Johnson, Largest subsets avoiding \(Lx+y+z=w\) in three classical cyclic Sidon constructions, 2026. \href{https://doi.org/10.5281/zenodo.24766452}{Preprint, Theorem 1 and Lemma 2}.
+\bibitem{singer} J. Singer, A theorem in finite projective geometry and some applications to number theory, \emph{Trans. Amer. Math. Soc.} 43 (1938), 377--385. \href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{Article}.
+\bibitem{bose} R. C. Bose and S. Chowla, Theorems in the additive theory of numbers, \emph{Comment. Math. Helv.} 37 (1962/63), 141--147. \href{https://doi.org/10.1007/BF02566968}{Article}.
+\bibitem{ruzsa} I. Z. Ruzsa, Solving a linear equation in a set of integers. I, \emph{Acta Arith.} 65 (1993), 259--282. \href{https://doi.org/10.4064/aa-65-3-259-282}{Article}.
+\bibitem{containers} D. Saxton and A. Thomason, Hypergraph containers, \emph{Invent. Math.} 201 (2015), 925--992. \href{https://doi.org/10.1007/s00222-014-0562-9}{Article}.
+\bibitem{szegedy} B. Szegedy, Limits of functions on groups. \href{https://arxiv.org/abs/1502.07861}{Author manuscript}.
+\bibitem{jing} Y. Jing and S. Wu, The largest \((k,\ell)\)-sum-free subsets. \href{https://arxiv.org/abs/2001.05632}{Author manuscript}.
+\bibitem{calkin} N. J. Calkin and A. C. Taylor, Counting sets of integers, no \(k\) of which sum to another, \emph{J. Number Theory} 57 (1996), 323--327. \href{https://doi.org/10.1006/jnth.1996.0051}{Article}.
+\bibitem{hybrid} F. N. Castro and C. J. Moreno, Mixed exponential sums over finite fields, \emph{Proc. Amer. Math. Soc.} 128 (2000), 2529--2537. \href{https://doi.org/10.1090/S0002-9939-00-05441-1}{Article}.
+\bibitem{curve} R. R. Farashahi, P.-A. Fouque, I. E. Shparlinski, M. Tibouchi and J. F. Voloch, Indifferentiable deterministic hashing to elliptic and hyperelliptic curves, \S4, Lemma 1. \href{https://www.normalesup.org/~tibouchi/papers/welldistributed.pdf}{Article}.
+\end{thebibliography}
+\end{document}

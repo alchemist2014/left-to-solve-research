@@ -1,0 +1,71 @@
+{
+  "groups": [
+    {
+      "moduli": [
+        2
+      ],
+      "tests": 6,
+      "zero_defect": 0
+    },
+    {
+      "moduli": [
+        3
+      ],
+      "tests": 30,
+      "zero_defect": 3
+    },
+    {
+      "moduli": [
+        4
+      ],
+      "tests": 124,
+      "zero_defect": 0
+    },
+    {
+      "moduli": [
+        5
+      ],
+      "tests": 505,
+      "zero_defect": 0
+    },
+    {
+      "moduli": [
+        6
+      ],
+      "tests": 2016,
+      "zero_defect": 6
+    },
+    {
+      "moduli": [
+        7
+      ],
+      "tests": 7896,
+      "zero_defect": 0
+    },
+    {
+      "moduli": [
+        8
+      ],
+      "tests": 30584,
+      "zero_defect": 0
+    },
+    {
+      "moduli": [
+        9
+      ],
+      "tests": 117459,
+      "zero_defect": 9
+    },
+    {
+      "moduli": [
+        3,
+        3
+      ],
+      "tests": 117459,
+      "zero_defect": 36
+    }
+  ],
+  "class_tests": 27,
+  "min_retained": 4,
+  "max_retained": 6
+}

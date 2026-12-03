@@ -1,0 +1,57 @@
+\section{The Singer and Bose-Chowla parameters}\label{sec:toric}
+
+Use the rational projective line of marks from the planar Singer or quadratic Bose-Chowla construction. Geometrically its split torus coordinates are \((-x,-(1-x))\) or \((x,1-x)\), respectively, with boundary at \(0,1,\infty\). In the latter case one first translates the cyclic parent to give the trace-one line. The coordinate \(x\), which need not be defined over the ground field, differs from the physical cyclic index. With raw geometric input parameters \(x,y,z\) and output \(t\), composition of torus multiplication with the affine change of indices gives
+\[
+ t=Axyz,\qquad 1-t=B(1-x)(1-y)(1-z)
+\]
+for nonzero constants \(A,B\); see \cite{parent}. The surface defined by their sum
+\[
+ F(x,y,z)=Axyz+B(1-x)(1-y)(1-z)-1=0
+\]
+descends over \(\mathbb F_q\) by this intrinsic torus description. All ensuing bounds on exceptional sets are absolute and independent of the constants.
+
+\paragraph{The hidden group.}
+Homogenize in each input separately. The fixed-\(x\) bilinear form has rank one at the roots \(P,Q\), counted with multiplicity, of
+\[
+ \Delta(x)=ABx(1-x)-Ax-B(1-x).
+\]
+Indeed its matrix has determinant \(UV-U-V\), where \(U=Ax, V=B(1-x)\), and the leading coefficient of \(\Delta\) is nonzero. The roots avoid \(0,1,\infty\), and
+\[
+ APQ=B(1-P)(1-Q)=1.
+\]
+First suppose \(P\ne Q\). Fixing any two input slots at \(P,Q\) makes \(F\) identically zero in the third. In the projective basis \(x-P,x-Q\) all mixed tensor coefficients therefore vanish. Both pure coefficients are nonzero since a single pure term would make every row degenerate. Thus, away from the two roots, the equation becomes
+\[
+ \theta(x)\theta(y)\theta(z)=\kappa,\qquad
+ \theta(x)=(x-P)/(x-Q),\qquad \kappa=\theta(0)\theta(1),
+\]
+where the homogenized triple \((0,1,\infty)\) gives the constant. This calculation treats the inputs as separate variables and applies in characteristic three.
+
+At a double root \(P=Q\), substitute \(x=P+s,y=P+h,z=P+j\). The result is
+\[
+ F=(sh+sj+hj)/[P(1-P)]+(A-B)shj.
+\]
+Indeed \(AP^2=B(1-P)^2=1\). Thus the reciprocals \(1/(x-P)\) satisfy a constant additive triple-sum law, also in characteristic two.
+
+The rank-defect divisor is intrinsic and Frobenius-stable. Choose an \(\mathbb F_q\)-rational projective parameter \(s\) on the compactified line with its pole outside this divisor. If the two roots are distinct, writing their parameters as \(p_1,p_2\), take \((s-p_1)/(s-p_2)\), after ordering the roots. This differs from the previous multiplicative coordinate by a scalar. For two rational roots it bijects the rational line minus these points with \(\mathbb F_q^\times\). For conjugate roots its conjugate on the rational line is its reciprocal; its \(q+1\) distinct values give the norm-one torus. At a double root its parameter \(p_1\) is rational, and \(1/(s-p_1)\) differs from the previous additive coordinate by an invertible affine transformation. The resulting group is \(\mathbb F_q\) under addition. In each case the triple constant belongs to the rational group by evaluating on a rational triple off the deleted sites: on each regular row the third input is a rational projective-linear function of the second by descent and uniqueness.
+
+There are only boundedly many missing marks. Fixing one input costs \(O(q)\) actual solutions by the Sidon difference bound (including its one possible zero-difference partner); one hidden input gives only one free coordinate as well. On a generic row the output is the degree-two map below, so a missing projective output costs \(O(q)\) overall, including boundedly many exceptional rows. This proves property~\ref{prop:law}.
+
+\paragraph{Physical and hidden characters on one slot.}
+A nonprincipal physical character has nontrivial tame ramification at the simple zero \(x=0\): the relevant Lang-cover exponents are \(1\) in the Bose case and \(-q\) in the Singer case, both coprime to the cyclic order \cite{parent}. A hidden character ramifies only on the disjoint rank-defect divisor. This follows in the toric cases from the Kummer and norm-one Lang covers of orders \(q-1\) and \(q+1\). In the additive group use the additive trace characters, with at most a simple Artin-Schreier pole at the double root. The mixed sheaf therefore remains nontrivial at \(0\) and its conductor is bounded uniformly in both characters. The curve estimate \cite{curve} gives \(O(\sqrt q)\) for every hidden character and fixed nonzero physical frequency once \(q\) is large; unit dilations preserve nontriviality. At zero physical frequency the complete hidden group gives exact orthogonality up to bounded omissions. Interval approximation proves property~\ref{prop:position}.
+
+\paragraph{An independent output class.}
+Take cubic characters \(\eta,\xi\), possibly different, on the hidden group. The first tests all three inputs and the second tests the output. Use the hidden law to absorb the third hidden input twist into those on the first two inputs. It is enough to test physical input frequencies on \(x,y,z\), as the physical output is determined.
+
+On fixing the first raw coordinate \(u\), set \(U=Au\), \(V=B(1-u)\). The third coordinate and output are
+\[
+ Z_u(y)=\frac{1-V+Vy}{(U+V)y-V},\qquad T_u(y)=UyZ_u(y).
+\]
+Discard the boundary and rows with \(U=1,V=1\) (either equality), \(U+V=0\), or \(UV-U-V=0\). Each polynomial is a nonidentity of bounded degree. On regular rows \(Z_u\) is a projective-linear involution and \(T_u\) has degree two. The involution is nonidentity also in characteristic two since \(U+V\ne0\), so the output map is separable. The mixed lines give \(Z_u(P)=Q\), \(Z_u(Q)=P\), and consequently \(T_u(P)=T_u(Q)=u\), including the double-root case. If either \(y\) or \(Z_u(y)\) is in \(\{0,1,\infty\}\) the output is in the same boundary triple, by the two coordinate equations and regularity.
+
+The fiber equation at \(t\) is \(y^2-(c+dt)y+t/U=0\), with \(c=1-1/V\) and \(d=1/U+1/V\). At \(t=P\) its discriminant multiplied by \(U^2V^2\) is
+\[
+ [U(V-1)+P(U+V)]^2-4PUV^2 .
+\]
+As a polynomial in \(u\) this takes the nonzero value \(P^2B^2\) at zero. Consequently, outside boundedly many rows, \(T_u\) has two unramified geometric sheets at \(P\). At either sheet \(y,Z_u(y)\) avoid the physical boundary and \(y\) avoids the hidden punctures, since \(u\ne P,Q\). A nontrivial output twist thus has isolated ramification. In the toric cases it is a nontrivial tame character at a simple hidden zero. In the additive case, which can contribute a cubic character only in characteristic three, it has a simple Artin-Schreier pole with nonzero trace-character coefficient. These facts remain true for characters on the input and output involving different additive trace directions.
+
+If the output twist is trivial but the physical frequency on \(z\) is nonzero, use the simple zero \(y=1-1/V\) of \(Z_u(y)\). For all but boundedly many rows this zero avoids \(0,1,\infty,P,Q\), so only the physical character on \(Z_u\) ramifies there. In both cases the curve estimate gives \(O(\sqrt q)\) per row: rational maps have bounded degree, and any Artin-Schreier pole orders are bounded. If the output twist and the physical frequency on \(z\) are both trivial, the sum factors into independent one-mark sums in \(u,y\) up to \(O(q)\) omitted entries. Property~\ref{prop:position} and hidden-character orthogonality evaluate these remaining moments. This establishes property~\ref{prop:out}, including additive groups of characteristic three with multiple order-three quotients. The common criterion now applies to both toric families.
