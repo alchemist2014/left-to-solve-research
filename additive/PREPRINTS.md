@@ -3,7 +3,7 @@
 Each source directory contains the paper and its accompanying evidence. The Zenodo links identify the cited versions. The index uses the corrected multiplicity paper crediting earlier community work, the revised carry paper, and the corrected versions on the historical integer Erdős question. These are project preprints. Verification ranges, additional checks and prior contributions are documented in each paper.
 
 | Paper | Source and verification | Archived version |
-| --- | --- | --- |
+| --- | --- | --- |\n| Uniquely represented pair sums in automatic sets | [Files](automatic-unique-pair-sums/) | [GitHub release](https://github.com/alchemist2014/left-to-solve-research/releases/tag/automatic-unique-pair-sums-v1) |
 | Unique pair sums in bounded sumsets of smooth numbers | [Files](bounded-digit-singleton-sums/) | [10.5281/zenodo.24786749](https://doi.org/10.5281/zenodo.24786749) |
 | Tripartite triple systems with zero or two disjoint decompositions | [Files](tripartite-two-decompositions/) | [10.5281/zenodo.24785634](https://doi.org/10.5281/zenodo.24785634) |
 | Singleton sums for sets of integers with at most three binary ones | [Files](three-digit-cap-two/) | [10.5281/zenodo.24785298](https://doi.org/10.5281/zenodo.24785298) |

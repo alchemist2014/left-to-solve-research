@@ -1,0 +1,1082 @@
+[
+  {
+    "base": 9,
+    "size": 2,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 2,
+        "singletons": 3,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 4,
+        "singletons": 8,
+        "doubles": 1
+      },
+      {
+        "host": "triangle",
+        "marks": 1,
+        "singletons": 1,
+        "doubles": 0
+      }
+    ]
+  },
+  {
+    "base": 9,
+    "size": 3,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 3,
+        "singletons": 6,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 9,
+        "singletons": 27,
+        "doubles": 9
+      },
+      {
+        "host": "triangle",
+        "marks": 3,
+        "singletons": 6,
+        "doubles": 0
+      }
+    ]
+  },
+  {
+    "base": 9,
+    "size": 4,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 4,
+        "singletons": 10,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 16,
+        "singletons": 64,
+        "doubles": 36
+      },
+      {
+        "host": "triangle",
+        "marks": 6,
+        "singletons": 19,
+        "doubles": 1
+      }
+    ]
+  },
+  {
+    "base": 9,
+    "size": 5,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 5,
+        "singletons": 15,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 25,
+        "singletons": 125,
+        "doubles": 100
+      },
+      {
+        "host": "triangle",
+        "marks": 10,
+        "singletons": 45,
+        "doubles": 5
+      }
+    ]
+  },
+  {
+    "base": 9,
+    "size": 6,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 6,
+        "singletons": 21,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 36,
+        "singletons": 216,
+        "doubles": 225
+      },
+      {
+        "host": "triangle",
+        "marks": 15,
+        "singletons": 90,
+        "doubles": 15
+      }
+    ]
+  },
+  {
+    "base": 9,
+    "size": 7,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 7,
+        "singletons": 28,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 49,
+        "singletons": 343,
+        "doubles": 441
+      },
+      {
+        "host": "triangle",
+        "marks": 21,
+        "singletons": 161,
+        "doubles": 35
+      }
+    ]
+  },
+  {
+    "base": 9,
+    "size": 8,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 8,
+        "singletons": 36,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 64,
+        "singletons": 512,
+        "doubles": 784
+      },
+      {
+        "host": "triangle",
+        "marks": 28,
+        "singletons": 266,
+        "doubles": 70
+      }
+    ]
+  },
+  {
+    "base": 9,
+    "size": 9,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 9,
+        "singletons": 45,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 81,
+        "singletons": 729,
+        "doubles": 1296
+      },
+      {
+        "host": "triangle",
+        "marks": 36,
+        "singletons": 414,
+        "doubles": 126
+      }
+    ]
+  },
+  {
+    "base": 9,
+    "size": 10,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 10,
+        "singletons": 55,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 100,
+        "singletons": 1000,
+        "doubles": 2025
+      },
+      {
+        "host": "triangle",
+        "marks": 45,
+        "singletons": 615,
+        "doubles": 210
+      }
+    ]
+  },
+  {
+    "base": 9,
+    "size": 11,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 11,
+        "singletons": 66,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 121,
+        "singletons": 1331,
+        "doubles": 3025
+      },
+      {
+        "host": "triangle",
+        "marks": 55,
+        "singletons": 880,
+        "doubles": 330
+      }
+    ]
+  },
+  {
+    "base": 9,
+    "size": 12,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 12,
+        "singletons": 78,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 144,
+        "singletons": 1728,
+        "doubles": 4356
+      },
+      {
+        "host": "triangle",
+        "marks": 66,
+        "singletons": 1221,
+        "doubles": 495
+      }
+    ]
+  },
+  {
+    "base": 9,
+    "size": 13,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 13,
+        "singletons": 91,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 169,
+        "singletons": 2197,
+        "doubles": 6084
+      },
+      {
+        "host": "triangle",
+        "marks": 78,
+        "singletons": 1651,
+        "doubles": 715
+      }
+    ]
+  },
+  {
+    "base": 9,
+    "size": 14,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 14,
+        "singletons": 105,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 196,
+        "singletons": 2744,
+        "doubles": 8281
+      },
+      {
+        "host": "triangle",
+        "marks": 91,
+        "singletons": 2184,
+        "doubles": 1001
+      }
+    ]
+  },
+  {
+    "base": 9,
+    "size": 15,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 15,
+        "singletons": 120,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 225,
+        "singletons": 3375,
+        "doubles": 11025
+      },
+      {
+        "host": "triangle",
+        "marks": 105,
+        "singletons": 2835,
+        "doubles": 1365
+      }
+    ]
+  },
+  {
+    "base": 9,
+    "size": 16,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 16,
+        "singletons": 136,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 256,
+        "singletons": 4096,
+        "doubles": 14400
+      },
+      {
+        "host": "triangle",
+        "marks": 120,
+        "singletons": 3620,
+        "doubles": 1820
+      }
+    ]
+  },
+  {
+    "base": 16,
+    "size": 2,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 2,
+        "singletons": 3,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 4,
+        "singletons": 8,
+        "doubles": 1
+      },
+      {
+        "host": "triangle",
+        "marks": 1,
+        "singletons": 1,
+        "doubles": 0
+      }
+    ]
+  },
+  {
+    "base": 16,
+    "size": 3,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 3,
+        "singletons": 6,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 9,
+        "singletons": 27,
+        "doubles": 9
+      },
+      {
+        "host": "triangle",
+        "marks": 3,
+        "singletons": 6,
+        "doubles": 0
+      }
+    ]
+  },
+  {
+    "base": 16,
+    "size": 4,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 4,
+        "singletons": 10,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 16,
+        "singletons": 64,
+        "doubles": 36
+      },
+      {
+        "host": "triangle",
+        "marks": 6,
+        "singletons": 19,
+        "doubles": 1
+      }
+    ]
+  },
+  {
+    "base": 16,
+    "size": 5,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 5,
+        "singletons": 15,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 25,
+        "singletons": 125,
+        "doubles": 100
+      },
+      {
+        "host": "triangle",
+        "marks": 10,
+        "singletons": 45,
+        "doubles": 5
+      }
+    ]
+  },
+  {
+    "base": 16,
+    "size": 6,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 6,
+        "singletons": 21,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 36,
+        "singletons": 216,
+        "doubles": 225
+      },
+      {
+        "host": "triangle",
+        "marks": 15,
+        "singletons": 90,
+        "doubles": 15
+      }
+    ]
+  },
+  {
+    "base": 16,
+    "size": 7,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 7,
+        "singletons": 28,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 49,
+        "singletons": 343,
+        "doubles": 441
+      },
+      {
+        "host": "triangle",
+        "marks": 21,
+        "singletons": 161,
+        "doubles": 35
+      }
+    ]
+  },
+  {
+    "base": 16,
+    "size": 8,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 8,
+        "singletons": 36,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 64,
+        "singletons": 512,
+        "doubles": 784
+      },
+      {
+        "host": "triangle",
+        "marks": 28,
+        "singletons": 266,
+        "doubles": 70
+      }
+    ]
+  },
+  {
+    "base": 16,
+    "size": 9,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 9,
+        "singletons": 45,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 81,
+        "singletons": 729,
+        "doubles": 1296
+      },
+      {
+        "host": "triangle",
+        "marks": 36,
+        "singletons": 414,
+        "doubles": 126
+      }
+    ]
+  },
+  {
+    "base": 16,
+    "size": 10,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 10,
+        "singletons": 55,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 100,
+        "singletons": 1000,
+        "doubles": 2025
+      },
+      {
+        "host": "triangle",
+        "marks": 45,
+        "singletons": 615,
+        "doubles": 210
+      }
+    ]
+  },
+  {
+    "base": 16,
+    "size": 11,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 11,
+        "singletons": 66,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 121,
+        "singletons": 1331,
+        "doubles": 3025
+      },
+      {
+        "host": "triangle",
+        "marks": 55,
+        "singletons": 880,
+        "doubles": 330
+      }
+    ]
+  },
+  {
+    "base": 16,
+    "size": 12,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 12,
+        "singletons": 78,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 144,
+        "singletons": 1728,
+        "doubles": 4356
+      },
+      {
+        "host": "triangle",
+        "marks": 66,
+        "singletons": 1221,
+        "doubles": 495
+      }
+    ]
+  },
+  {
+    "base": 16,
+    "size": 13,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 13,
+        "singletons": 91,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 169,
+        "singletons": 2197,
+        "doubles": 6084
+      },
+      {
+        "host": "triangle",
+        "marks": 78,
+        "singletons": 1651,
+        "doubles": 715
+      }
+    ]
+  },
+  {
+    "base": 16,
+    "size": 14,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 14,
+        "singletons": 105,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 196,
+        "singletons": 2744,
+        "doubles": 8281
+      },
+      {
+        "host": "triangle",
+        "marks": 91,
+        "singletons": 2184,
+        "doubles": 1001
+      }
+    ]
+  },
+  {
+    "base": 16,
+    "size": 15,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 15,
+        "singletons": 120,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 225,
+        "singletons": 3375,
+        "doubles": 11025
+      },
+      {
+        "host": "triangle",
+        "marks": 105,
+        "singletons": 2835,
+        "doubles": 1365
+      }
+    ]
+  },
+  {
+    "base": 16,
+    "size": 16,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 16,
+        "singletons": 136,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 256,
+        "singletons": 4096,
+        "doubles": 14400
+      },
+      {
+        "host": "triangle",
+        "marks": 120,
+        "singletons": 3620,
+        "doubles": 1820
+      }
+    ]
+  },
+  {
+    "base": 31,
+    "size": 2,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 2,
+        "singletons": 3,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 4,
+        "singletons": 8,
+        "doubles": 1
+      },
+      {
+        "host": "triangle",
+        "marks": 1,
+        "singletons": 1,
+        "doubles": 0
+      }
+    ]
+  },
+  {
+    "base": 31,
+    "size": 3,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 3,
+        "singletons": 6,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 9,
+        "singletons": 27,
+        "doubles": 9
+      },
+      {
+        "host": "triangle",
+        "marks": 3,
+        "singletons": 6,
+        "doubles": 0
+      }
+    ]
+  },
+  {
+    "base": 31,
+    "size": 4,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 4,
+        "singletons": 10,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 16,
+        "singletons": 64,
+        "doubles": 36
+      },
+      {
+        "host": "triangle",
+        "marks": 6,
+        "singletons": 19,
+        "doubles": 1
+      }
+    ]
+  },
+  {
+    "base": 31,
+    "size": 5,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 5,
+        "singletons": 15,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 25,
+        "singletons": 125,
+        "doubles": 100
+      },
+      {
+        "host": "triangle",
+        "marks": 10,
+        "singletons": 45,
+        "doubles": 5
+      }
+    ]
+  },
+  {
+    "base": 31,
+    "size": 6,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 6,
+        "singletons": 21,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 36,
+        "singletons": 216,
+        "doubles": 225
+      },
+      {
+        "host": "triangle",
+        "marks": 15,
+        "singletons": 90,
+        "doubles": 15
+      }
+    ]
+  },
+  {
+    "base": 31,
+    "size": 7,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 7,
+        "singletons": 28,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 49,
+        "singletons": 343,
+        "doubles": 441
+      },
+      {
+        "host": "triangle",
+        "marks": 21,
+        "singletons": 161,
+        "doubles": 35
+      }
+    ]
+  },
+  {
+    "base": 31,
+    "size": 8,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 8,
+        "singletons": 36,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 64,
+        "singletons": 512,
+        "doubles": 784
+      },
+      {
+        "host": "triangle",
+        "marks": 28,
+        "singletons": 266,
+        "doubles": 70
+      }
+    ]
+  },
+  {
+    "base": 31,
+    "size": 9,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 9,
+        "singletons": 45,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 81,
+        "singletons": 729,
+        "doubles": 1296
+      },
+      {
+        "host": "triangle",
+        "marks": 36,
+        "singletons": 414,
+        "doubles": 126
+      }
+    ]
+  },
+  {
+    "base": 31,
+    "size": 10,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 10,
+        "singletons": 55,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 100,
+        "singletons": 1000,
+        "doubles": 2025
+      },
+      {
+        "host": "triangle",
+        "marks": 45,
+        "singletons": 615,
+        "doubles": 210
+      }
+    ]
+  },
+  {
+    "base": 31,
+    "size": 11,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 11,
+        "singletons": 66,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 121,
+        "singletons": 1331,
+        "doubles": 3025
+      },
+      {
+        "host": "triangle",
+        "marks": 55,
+        "singletons": 880,
+        "doubles": 330
+      }
+    ]
+  },
+  {
+    "base": 31,
+    "size": 12,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 12,
+        "singletons": 78,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 144,
+        "singletons": 1728,
+        "doubles": 4356
+      },
+      {
+        "host": "triangle",
+        "marks": 66,
+        "singletons": 1221,
+        "doubles": 495
+      }
+    ]
+  },
+  {
+    "base": 31,
+    "size": 13,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 13,
+        "singletons": 91,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 169,
+        "singletons": 2197,
+        "doubles": 6084
+      },
+      {
+        "host": "triangle",
+        "marks": 78,
+        "singletons": 1651,
+        "doubles": 715
+      }
+    ]
+  },
+  {
+    "base": 31,
+    "size": 14,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 14,
+        "singletons": 105,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 196,
+        "singletons": 2744,
+        "doubles": 8281
+      },
+      {
+        "host": "triangle",
+        "marks": 91,
+        "singletons": 2184,
+        "doubles": 1001
+      }
+    ]
+  },
+  {
+    "base": 31,
+    "size": 15,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 15,
+        "singletons": 120,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 225,
+        "singletons": 3375,
+        "doubles": 11025
+      },
+      {
+        "host": "triangle",
+        "marks": 105,
+        "singletons": 2835,
+        "doubles": 1365
+      }
+    ]
+  },
+  {
+    "base": 31,
+    "size": 16,
+    "cases": [
+      {
+        "host": "powers",
+        "marks": 16,
+        "singletons": 136,
+        "doubles": 0
+      },
+      {
+        "host": "grid",
+        "marks": 256,
+        "singletons": 4096,
+        "doubles": 14400
+      },
+      {
+        "host": "triangle",
+        "marks": 120,
+        "singletons": 3620,
+        "doubles": 1820
+      }
+    ]
+  }
+]

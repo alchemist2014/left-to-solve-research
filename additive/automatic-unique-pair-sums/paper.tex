@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\title{Uniquely represented pair sums in automatic sets}
+\author{Jamar Johnson}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A$ be an infinite automatic set of nonnegative integers, in any integer base $b\ge2$.
+Suppose each sufficiently large integer has at most two unordered representations as a sum of two elements of $A$, allowing equal summands.
+We prove that $A$ contains a computable sequence $\alpha b^{\ell j}+\beta$, $j\ge0$, such that the sum of any two distinct terms has exactly one representation in the whole set $A$.
+The number of uniquely represented sums up to $X$ has order $(\log X)^k$ with $k\in\{2,3,4\}$, and each exponent occurs in every base. If the counting function of $A$ itself has quadratic logarithmic growth, then $k$ is three or four. Both $k$ and the rational leading constant are computable.
+The underlying structural result applies to arbitrary subsets of finitely many translates of sums of at most two signed integers supported on a fixed finite set of primes.
+Finiteness for unit equations confines all representations of a target with three or four separated scales to finitely many possibilities.
+Consequently a counterexample to S\'ark\"ozy's unrestricted cap-two question would have a transcendental characteristic series over $\mathbb F_p(x)$ for every prime $p$.
+\end{abstract}
+
+For $A\subseteq\N$ let $r_A(t)=\#\{(a,a')\in A^2:a\le a',\ a+a'=t\}$.
+We call $C\subseteq A$ an \emph{ambiently unique clique} if $r_A(c+c')=1$ whenever $c,c'\in C$ are distinct. Diagonal pairs remain eligible as competing representations.
+An automatic set in base $b$ has a regular language of canonical base-$b$ representations.
+
+\begin{theorem}\label{automatic}
+Let $A$ be an infinite $b$-automatic set with $r_A(t)\le2$ for all sufficiently large $t$. From a presentation of $A$ one can compute $\ell\ge1$ and rationals $\alpha>0,\beta$ such that
+$\{\alpha b^{\ell j}+\beta:j\ge0\}$ is an ambiently unique clique in $A$.
+\end{theorem}
+S\'ark\"ozy asked whether the cap two implies infinitely many singleton sums for general infinite sets \cite[Section~4, Problem~1]{sarko}. Chen and Lv proved a lower bound on the size of any counterexample \cite{chenlv}.
+The problem for unrestricted sets remains open. The earlier automatic growth bound shows that a possible automatic counterexample must have counting order $(\log X)^2$ \cite{rank}.
+The positive smooth-sum result \cite[Theorem on ambiently unique restricted sums]{positive} gives cliques for arbitrary subsets with bounded positive smooth length. Signed terms arise naturally from repeated words, and cancellations can conceal an arbitrarily large scale even in a Sidon set. A concrete example in Section~\ref{examples} lies outside the bounded positive smooth hypotheses under every fixed positive affine normalization.
+
+Fix a finite set $P$ of primes and put $H=\{h\in\mathbb Z_{>0}:p\mid h\Rightarrow p\in P\}$ (where $p$ denotes a prime).
+\begin{theorem}\label{signed}
+Let $R\subset\mathbb Z$ be finite and let $A\subseteq\N$ be infinite. Suppose every $a\in A$ is of the form $r+\sum_{j=1}^t\varepsilon_j h_j$, with $r\in R$, $0\le t\le2$, $h_j\in H$ and $\varepsilon_j\in\{-1,1\}$. If $r_A(s)\le2$ for all sufficiently large $s$, then $A$ contains an infinite ambiently unique clique.
+\end{theorem}
+
+\section{Separating the variable scales}
+Choose one description for each mark. First consider the possibility that no sequence of chosen two-term descriptions has both magnitudes tending to infinity and their ratio eventually avoiding each finite set of positive rationals. Enumerating those rationals shows that there is a fixed $M$ and a finite list of ratios such that every chosen two-term description has its smaller magnitude at most $M$ or its ratio on the list. Otherwise choose a description for each successive threshold and initial segment of the list. Small terms may be absorbed into the offsets. At a fixed ratio the two signed terms combine into one rational coefficient times a smooth number. Negative or zero coefficients can produce only bounded nonnegative marks. Thus, after a common positive integer dilation and enlargement of $P$, the unbounded marks have one positive smooth term and finitely many integer offsets. Translate all offsets to nonnegative integers and absorb them into a bounded number of copies of $1$, also absorbing the finitely many remaining marks. The positive smooth-sum clique theorem \cite{positive} applies. An injective affine map preserves all pair-sum multiplicities at corresponding targets.
+
+In the other case select such a two-term sequence, fixing the signs and original offset $r_*$. Write $g_{i,1},g_{i,2}$ for its two magnitudes. Thin until $\min_jg_{i+1,j}/\max_jg_{i,j}\to\infty$. On every sufficiently late tuple all ratios between distinct chosen scales, including $1$, then avoid any prescribed finite subset of $\mathbb Q_{>0}$. Each index $i$ is a \emph{slot} with two separate \emph{centers} $g_{i,1},g_{i,2}$.
+
+A letter $u\in\mathbb Q^2\setminus\{0\}$ contributes $L_i(u)=u_1g_{i,1}+u_2g_{i,2}$ at slot $i$. A pattern $(r;u_1,\ldots,u_s)$ with $r\in\mathbb Z$ evaluates as $r+\sum_j L_{i_j}(u_j)$ on $i_1<\cdots<i_s$. Nonintegral and negative values are outside $A$. Color ordered tuples by membership. Applying infinite Ramsey to the countable list of patterns and taking a diagonal subsequence gives an eventual constant color on \emph{all} sufficiently late tuples for each fixed pattern. Call a pattern present if that color is one. The original one-slot pattern $(r_*;a)$ is present for $a=(\pm1,\pm1)$ with both components nonzero.
+
+We use the following form of the unit equation theorem \cite[Theorem~1.1]{ess}. Among minimal zero sums of bounded length consisting of signed terms in a fixed finitely generated subgroup of $\mathbb Q^\times$, the ratios of terms take only finitely many values. Divide a zero sum by its last term and apply the theorem to each possible length; a two-term cancellation has ratio $-1$. Fixed rational factors may be added to the generating set. It follows that any finite collection of distinct formal linear expressions in the chosen centers and $1$ evaluates injectively on every sufficiently late tuple. In their difference, after collecting like coordinates, a zero would contain a minimal subsum involving two different scales. Their ratio would belong to a fixed finite set. Moreover, the absolute value of every expression with a nonzero center tends uniformly to infinity on late tuples: all values lie in one fixed denominator lattice, so only finitely many bounded values need to be excluded.
+
+\begin{lemma}[Localization with signed terms]\label{transfer}
+For a fixed target in given slots, let $s$ be the number of its nonzero physical center coefficients. For $k=1$ or $2$ and $s\ge2k-1$, every representation as $k$ marks on late tuples comes from a finite list of placed patterns, independent of the tuple. Its count equals the number of unordered coordinatewise decompositions into $k$ present patterns in the designated slots, with their offsets summing to the prescribed constant. For $s>2k$ there is no representation. A present mark has at most two occupied centers, and if it has two, its offset belongs to $R$.
+\end{lemma}
+\begin{proof}
+Fix the $k$ chosen input offsets. Move their sum to the low coordinate of the target. The resulting equation has at most $2k$ signed input tokens, one target term per nonzero physical center, and possibly a fixed nonzero constant. Partition it into minimal zero subsums. By projective finiteness and separation, no subsum can contain terms from two distinct target scales (including the fixed scale $1$). Each of the $s$ moving target terms needs at least one input token. A separate subsum made entirely of input tokens needs at least two more, which is impossible for $s\ge2k-1$. Thus every input is a finite-ratio multiple of an assigned target center or a bounded term on scale $1$. There are finitely many original offsets and token groupings. They give a finite list of candidate placed marks with rational coefficients and integer low constants, adding coordinatewise to the target. When $k=1,s=2$ all tokens are used at the two centers, leaving the original low offset.
+
+Every formal decomposition into present patterns evaluates on its own tail to a physical representation. On that tail the candidate list contains its evaluated marks. Separation of this list from any fixed distinct formal mark forces the formal decomposition itself to appear in the list. Take a common tail for membership and injectivity throughout this finite list. This gives the stated bijection of unordered representations, independently of nonunique token descriptions. Physical representations were derived from their tokens directly and use no additional invisible centers. Even if extra formal slots were allowed, cancellation at a center outside the target would require two occupied mark coordinates in addition to the $s$ already required, exceeding $2k$.
+\end{proof}
+
+\section{Obtaining an ambiently unique clique}\label{matches}
+The following symmetry argument uses the method of \cite{positive}. Its three targets must satisfy the more restricted localization hypothesis of Lemma~\ref{transfer}.
+
+Every present two-slot mark has one nonzero center per slot. A pattern $(r;x,x)$ cannot be present: the three matchings of four ordered copies of $x$ would give three distinct representations of a common sum. At most one offset occurs for any \emph{ordered} two-slot letter pair $(x,y)$. Indeed, offsets $r\ne s$ on four slots $x,x,y,y$ yield two choices of matching and two choices of which edge takes $r$, giving four unordered pairs at low constant $r+s$. In these comparisons all involved marked sums are nonnegative and tend to infinity by separation.
+
+If some $(r;x,y)$ is present and $(r;y,x)$ absent, use the target $(2r;x,y,x,y)$. Its four occupied centers force disjoint two-slot summands. The matching $(1,3)(2,4)$ requires equal-letter edges. The matching $(1,4)(2,3)$ would require the reverse offset $r$, since the forward offset is forced. Only $(1,2)(3,4)$ survives. Lemma~\ref{transfer} applies with four centers. Use the marks on disjoint successively ordered pairs of sufficiently late slots. All sums of two distinct chosen marks have the indicated four-slot target and are unique.
+
+If instead every present two-slot pattern occurs also in reverse with the same offset, choose any present $(r;x,y)$. At the three-center target $(2r;2x,y,y)$ swap the last two slots. Symmetry preserves all placed marks, including those with a single slot. An individually fixed mark cannot touch either swapped slot: it would have to use identical letters in both. Thus every fixed unordered representation consists of two exchanged marks. Each then has offset $r$ and first letter $x$, and uses only one of the remaining two slots. One takes the whole $y$ in the second slot and one the whole $y$ in the third. This gives exactly one fixed unordered representation. The total count is odd and at most two, hence one. Lemma~\ref{transfer} applies with three centers. Fix one sufficiently late first slot and use the present marks obtained by varying the later $y$ slot.
+
+If no two-slot mark is present, take the original letter $a$ with two occupied centers and choose the least present offset $r$ for it, which exists in the finite set $R$. The target $(2r;a,a)$ uses four physical centers in two slots. Each mark must occupy its own slot; the minimum offset then forces both offsets to be $r$. Again all pairs obtained by varying slots are unique. In each construction different chosen marks are distinct by separation on a common tail. This proves Theorem~\ref{signed}.
+
+The cutoff in the lemma matters even at cap one. Set $t_i=i^3$ for $i\ge2$, and take the two marks $8^{t_i+i}-8^{t_i}$ and $8^{t_i+2i}-8^{t_i+i}$ per record. The three positions in each record are disjoint from the positions in other records. Pair sums determine the two multiplicities from the two outer positions, because coefficient differences have magnitude at most four, strictly less than eight. Thus the whole set is Sidon. Nevertheless the sum of these two marks has just the two outer centers, and its representation uses an intermediate cancelling center with unbounded ratios to both.
+
+\section{Automatic sets and a computable ray}\label{reg}
+Delete all marks up to the eventual-cap threshold. The remaining infinite set is automatic, with global cap two. By the automatic representation-growth bound \cite{rank}, its canonical language has polynomial growth of cumulative degree at most two. The sparse regular-language decomposition \cite{growth,ab} expresses it as a finite union of languages
+\[
+ w_0u^{k}w_1v^{l}w_2,\qquad k,l\ge0,
+\]
+and analogues with fewer cycles. Indeed the productive components of a deterministic automaton for a polynomial-growth language are single cycles or transient states. A path visiting $d$ cycles has cumulative order at least $n^d$ by the independent traversal counts. Different traversal counts are distinguishable on that deterministic computation. Collecting the finite entry, exit and transit choices gives the displayed forms. Reinsert the finitely many deleted marks using individual constant descriptions.
+
+For a fixed form write $[w]$ for the base-$b$ integer of the word, most significant digit first, and put $p=[u]/(b^{|u|}-1)$, $q=[v]/(b^{|v|}-1)$. Summation of the geometric progressions gives its value as
+\[
+ a b^{k|u|+l|v|}+t b^{l|v|}+c,
+\quad
+\begin{cases}
+ a=([w_0]+p)b^{|w_1|+|w_2|},\\
+ t=([w_1]+q-pb^{|w_1|})b^{|w_2|},\\
+ c=[w_2]-qb^{|w_2|}.
+\end{cases}
+\]
+In particular $t$ can be negative. A common positive dilation clears the finitely many denominators. Adjoining the prime divisors of the nonzero integer coefficients and of $b$ yields Theorem~\ref{signed}'s hypotheses. That theorem gives an ambiently unique clique after undoing the dilation.
+
+For the effective conclusion use least-significant-digit-first canonical words, so that addition is recognized synchronously with end padding. Reversal preserves regularity. Join distinct $x,y\in A$ whenever $r_A(x+y)=1$. The edge predicate is first-order over addition, order and the automatic predicate for $A$: each pair $u\le v$ from $A$ with $u+v=x+y$ must be the sorted pair of $x,y$. Hence this graph is word-automatic. By Kuske and Lohrey \cite[Corollary~1]{kl}, a regular set representing an infinite clique can be computed whenever such a clique exists. Reverse this language to read most-significant digits first. An accepting path with a pumpable nonempty loop yields words $u v^j w$ for every $j\ge0$. Their values are $\alpha b^{|v|j}+\beta$ with rational constants by geometric summation. Distinct canonical lengths imply distinct unbounded nonnegative values and hence $\alpha>0$. This proves Theorem~\ref{automatic}.
+
+\section{The counting spectrum}\label{examples}
+\begin{theorem}\label{spectrum}
+Under the hypotheses of Theorem~\ref{automatic}, the number $U_A(X)$ of $0\le s\le X$ with $r_A(s)=1$ satisfies $U_A(X)\asymp_A(\log X)^j$ for some $j\in\{2,3,4\}$. Each of these orders occurs in each integer base $b\ge2$.
+\end{theorem}
+\begin{proof}
+The clique ray has $\gg_A\log X$ terms at most $X/2$. Their distinct pairs give distinct singleton targets, so $U_A(X)\gg_A(\log X)^2$. By the growth theorem $|A\cap[0,X]|\ll_A(\log X)^2$. Nonnegativity gives $U_A(X)\ll_A(\log X)^4$.
+The singleton predicate is first-order in the same automatic structure, so its language is regular and of polynomial cumulative growth. The regular-language growth theorem \cite{growth} gives an integer degree, with the same order for all lengths. For general $X$ sandwich between consecutive powers of $b$.
+
+Choose $B=b^e>8$. The following sets are $b$-automatic, since fixed-length expansion of each base-$B$ digit into $e$ base-$b$ digits and canonical removal of leading zeros preserve regularity.
+For degree two take $A=\{B^i:i\ge0\}$. All unordered pair sums are unique.
+For degree three take $A=\{B^{2i}+B^{2j+1}:i,j\ge0\}$, a two-class instance of the separated-power construction of Erd\H{o}s \cite{erdos}. A sum recovers the two multisets of even and odd positions. There are two pairings if both multisets have two distinct entries and one pairing otherwise. A repeated position in at least one class leaves at most three free indices. Choosing one repeated even position and two distinct odd positions below $\log_B(X/4)$ proves the matching cubic lower bound.
+For degree four take
+\[
+ A=\{3B^k-B^j:k>j\ge0\}.
+\]
+Its canonical words consist of the digit $2$, a positive number of digits $B-1$, and zero or more final digits $0$. The formal coefficient at any position of a pair sum is $3u-v$, $u,v\in\{0,1,2\}$. The nine possibilities are distinct and in $[-2,6]$. Since $B>8$, equality of literal sums implies equality of all these coefficients by inspection at the first differing position. The two upper indices and two lower indices are therefore recovered, leaving at most two matchings. For $j_1<k_1<j_2<k_2$, pairing $k_1$ with $j_2$ is impossible, so the pairing into the two disjoint intervals is unique. Restrict indices to $[0,\log_B(X/6)]$ to obtain $\gg(\log X)^4$ distinct targets.
+\end{proof}
+
+The last example distinguishes the signed theorem from its positive predecessor even with fixed affine normalization. Suppose $d,P$ and a finite set $R$ of integer offsets were such that, for one integer $c>0$, all $c(3B^k-B^j)$ lay in $R$ plus at most $d$ positive $P$-smooth terms. Fix $j$ so that $cB^j+r>0$ for every $r\in R$. The equation
+\[
+ (cB^j+r)+h_1+\cdots+h_s=3cB^k
+\]
+has only positive terms on the left, and is therefore nondegenerate. For each $r$ and $s\le d$, adjoining the finitely many fixed primes, the unit equation theorem allows only finitely many ratios of the right side to the first term. This contradicts unbounded $k$. A fixed rational affine change reduces to this formulation by clearing denominators.
+
+\input{grid}
+\begin{corollary}
+If an infinite $A\subseteq\N$ has eventual cap two and only finitely many singleton sums, its characteristic series $F_A(x)=\sum_{a\in A}x^a$ is transcendental over $\mathbb F_p(x)$ for every prime $p$.
+\end{corollary}
+\begin{proof}
+By the theorem of Christol, Kamae, Mendès France and Rauzy \cite{christol}, algebraicity would give $p$-automaticity, contradicting Theorem~\ref{automatic}.
+\end{proof}
+When both parity classes occur, put $E=\sum_{2a\in A}x^a$ and $O=\sum_{2a+1\in A}x^a$ over $\mathbb F_2$. Then $EO$ is a nonzero polynomial: its coefficient at $m$ is $r_A(2m+1)$ modulo two. Since $F_A=E^2+xO^2$, both $E,O$ must be transcendental and together have transcendence degree one. The relation alone does not exclude the hypothetical set. For instance $T=\sum_{j\ge0}x^{2^j}$ satisfies $T(T+1)=x$.
+
+\paragraph{Related work and verification.}
+Conant \cite[Fact~3.4 and Corollary~3.5]{conant} uses the unit equation theorem for signed bounded sums in a finite-rank group to bound lengths of arithmetic progressions in their iterated sumsets. Here the restriction to two signed terms gives exact localization for sufficiently many separated target centers and yields uniqueness in an arbitrary ambient subset under cap two.
+The positive clique argument and automatic growth bound used above are from \cite{positive,rank}. The checkers test geometric summation of loop words, signed arithmetic at three and four centers, and the spectrum examples. Their ranges and controls are given with the source. This is a written proof.
+
+\paragraph{AI-use disclosure.} The author directed the research. OpenAI Codex (GPT-6) developed the proofs and code, drafted the paper and coordinated internal mathematical checks. External mathematical review is pending.
+
+\begin{thebibliography}{99}
+\bibitem{sarko} A. S\'ark\"ozy, On the number of additive representations of integers, in \emph{More Sets, Graphs and Numbers} (2006), 329--339. \href{https://doi.org/10.1007/978-3-540-32439-3_15}{Chapter}.
+\bibitem{chenlv} Y.-G. Chen and H. Lv, On additive representation functions, \emph{Publ. Math. Debrecen} 93 (2018), 205--213. \href{https://doi.org/10.5486/PMD.2018.8175}{Article}.
+\bibitem{rank} J. Johnson, The growth of automatic sets with bounded additive representations (2026). \href{https://doi.org/10.5281/zenodo.24779915}{Preprint and code}.
+\bibitem{positive} J. Johnson, Unique pair sums in bounded sumsets of smooth numbers, v2 (2026). \href{https://doi.org/10.5281/zenodo.24786749}{Preprint and code}.
+\bibitem{ess} J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt, Linear equations in variables which lie in a multiplicative group, \emph{Ann. of Math.} 155 (2002), 807--836. \href{https://arxiv.org/abs/math/0409604}{Authors' manuscript}.
+\bibitem{conant} G. Conant, Multiplicative structure in stable expansions of the group of integers, Fact~3.4 and Corollary~3.5. \href{https://arxiv.org/abs/1704.00105}{Author's manuscript}.
+\bibitem{growth} A. L. Szilard, S. Yu, K. Zhang and J. Shallit, Characterizing regular languages with polynomial densities, \emph{MFCS 1992}, 494--503. \href{https://doi.org/10.1007/3-540-55808-X_48}{Chapter}.
+\bibitem{ab} S. Albayrak and J. P. Bell, Quantitative estimates for the size of an intersection of sparse automatic sets, Propositions~2.1--2.2. \href{https://arxiv.org/abs/2304.09223}{Authors' manuscript}.
+\bibitem{kl} D. Kuske and M. Lohrey, Hamiltonicity of automatic graphs, \emph{IFIP TCS 2008}, Corollary~1. \href{https://dl.ifip.org/db/conf/ifipTCS/ifipTCS2008/KuskeL08.pdf}{Authors' paper}.
+\bibitem{christol} G. Christol, T. Kamae, M. Mendès France and G. Rauzy, Suites algébriques, automates et substitutions, \emph{Bull. Soc. Math. France} 108 (1980), 401--419. \href{https://doi.org/10.24033/bsmf.1926}{Article}.
+\bibitem{erdos} P. Erd\H{o}s, Some applications of Ramsey's theorem to additive number theory, \emph{European J. Combin.} 1 (1980), 43--46. \href{https://doi.org/10.1016/S0195-6698(80)80020-5}{Article}.
+\end{thebibliography}
+\end{document}

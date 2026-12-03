@@ -1,0 +1,49 @@
+{
+  "signed_mixed_prime_full_finite_alphabet": {
+    "centers": 6,
+    "largest_center": "68719476736",
+    "radix": 64,
+    "distinct_nonnegative_marks": 920,
+    "nonnegative_descriptions": 1064,
+    "marks_multiple_descriptions": 74,
+    "by_visible_centers": {
+      "0": {
+        "distinct_targets": 3,
+        "physical_pairs": 3,
+        "hidden_cross_mark_pairs": 0,
+        "targets_where_visible_only_undercounts": 0
+      },
+      "1": {
+        "distinct_targets": 359,
+        "physical_pairs": 6102,
+        "hidden_cross_mark_pairs": 4860,
+        "targets_where_visible_only_undercounts": 150
+      },
+      "2": {
+        "distinct_targets": 7195,
+        "physical_pairs": 72495,
+        "hidden_cross_mark_pairs": 19440,
+        "targets_where_visible_only_undercounts": 1080
+      },
+      "3": {
+        "distinct_targets": 34800,
+        "physical_pairs": 213840,
+        "hidden_cross_mark_pairs": 0,
+        "targets_where_visible_only_undercounts": 0
+      },
+      "4": {
+        "distinct_targets": 36450,
+        "physical_pairs": 131220,
+        "hidden_cross_mark_pairs": 0,
+        "targets_where_visible_only_undercounts": 0
+      }
+    }
+  },
+  "physical_controls": {
+    "records": 20,
+    "oriented_graph_four_slot_placements": 4845,
+    "oriented_pair_count": 18145,
+    "hidden_sidon_pairs": 820,
+    "two_visible_center_targets_using_hidden_center": 20
+  }
+}

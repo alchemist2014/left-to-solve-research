@@ -1,0 +1,7 @@
+{
+  "signed_grid_word_state_evaluations": 5120,
+  "literal_hosts": 510,
+  "cap_two_hosts": 20,
+  "exact_target_tests": 980,
+  "symmetric_target_tests": 280
+}
