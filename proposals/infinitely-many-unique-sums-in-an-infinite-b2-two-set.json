@@ -2,13 +2,13 @@
   "id": "infinitely-many-unique-sums-in-an-infinite-b2-two-set",
   "title": "Infinitely many uniquely represented sums in an infinite B₂[2] set",
   "statement": "Let $A$ be an infinite set of positive integers. For every positive integer $n$, let $r_A(n)$ count the pairs $(a,b)$ with $a,b\\in A$, $a\\le b$ and $a+b=n$. Assume that $r_A(n)\\le 2$ for every $n$. Must there be infinitely many $n$ with $r_A(n)=1$? An integer outside $A+A$ has zero representations, and a pair of equal summands counts once.",
-  "why_open": "Sárközy posed this precise question in Section 4, Problem 1, page 336 of his chapter. Sándor constructed an infinite set having only finitely many uniquely represented sums when up to three representations are allowed. Chen and Lv gave a necessary lower density bound for an infinite set with only finitely many such sums. A recent preprint proves equivalence with the corresponding multiplicative question at the same cap and proves that every infinite set at cap two has at least six uniquely represented sums. None of these results decides the infinite case at cap two.",
+  "why_open": "Sárközy posed this precise question in Section 4, Problem 1, page 336 of his chapter. Sándor constructed an infinite set having only finitely many uniquely represented sums when up to three representations are allowed. Chen and Lv gave a necessary lower density bound for an infinite set with only finitely many such sums. A recent preprint proves equivalence with the corresponding multiplicative question at the same cap and proves that every infinite set at cap two has at least six uniquely represented sums. Its sharp local theorem guarantees one in [2a,9a] after translation to minimum zero, where a is the least positive element. None of these results decides the infinite case at cap two.",
   "references": [
     "https://doi.org/10.1007/978-3-540-32439-3_15",
     "https://ndl.ethernet.edu.et/bitstream/123456789/77431/1/80.pdf#page=337",
     "https://doi.org/10.1023/A:1015261010544",
     "https://doi.org/10.5486/PMD.2018.8175",
-    "https://doi.org/10.5281/zenodo.24767524"
+    "https://doi.org/10.5281/zenodo.24773660"
   ],
   "fields": [
     "Number Theory",
