@@ -4,6 +4,7 @@ Each source directory contains the paper and its accompanying evidence. The Zeno
 
 | Paper | Source and verification | Archived version |
 | --- | --- | --- |
+| Even lengths of uniform sum sequences on finite abelian 2-groups | [Files](even-lengths-abelian-sum-sequences/) | [10.5281/zenodo.24778758](https://doi.org/10.5281/zenodo.24778758) |
 | Uniform pair sums of multisets on finite abelian groups | [Files](abelian-sum-sequences/) | [10.5281/zenodo.24777651](https://doi.org/10.5281/zenodo.24777651) |
 | Rigidity of integer lifts of cyclic sets with zero or two sum representations | [Files](cyclic-zero-or-two/) | [GitHub release](https://github.com/alchemist2014/left-to-solve-research/releases/tag/cyclic-zero-or-two-v1) |
 | Stability of three-sum-free subsets in three classical cyclic Sidon constructions | [Files](three-family-three-one-stability/) | [10.5281/zenodo.24767012](https://doi.org/10.5281/zenodo.24767012) |
