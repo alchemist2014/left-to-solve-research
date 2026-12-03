@@ -1,0 +1,83 @@
+[
+  {
+    "q": 2,
+    "p": 2,
+    "marks": 2,
+    "represented": 2,
+    "lifts": 6,
+    "pair_transports": 12,
+    "folded_lag_checks": 12
+  },
+  {
+    "q": 3,
+    "p": 3,
+    "marks": 3,
+    "represented": 6,
+    "lifts": 20,
+    "pair_transports": 120,
+    "folded_lag_checks": 40
+  },
+  {
+    "q": 4,
+    "p": 2,
+    "marks": 4,
+    "represented": 12,
+    "lifts": 30,
+    "pair_transports": 360,
+    "folded_lag_checks": 120
+  },
+  {
+    "q": 5,
+    "p": 5,
+    "marks": 5,
+    "represented": 20,
+    "lifts": 20,
+    "pair_transports": 400,
+    "folded_lag_checks": 40
+  },
+  {
+    "q": 7,
+    "p": 7,
+    "marks": 7,
+    "represented": 42,
+    "lifts": 20,
+    "pair_transports": 840,
+    "folded_lag_checks": 40
+  },
+  {
+    "q": 8,
+    "p": 2,
+    "marks": 8,
+    "represented": 56,
+    "lifts": 35,
+    "pair_transports": 1960,
+    "folded_lag_checks": 210
+  },
+  {
+    "q": 9,
+    "p": 3,
+    "marks": 9,
+    "represented": 72,
+    "lifts": 25,
+    "pair_transports": 1800,
+    "folded_lag_checks": 100
+  },
+  {
+    "q": 13,
+    "p": 13,
+    "marks": 13,
+    "represented": 156,
+    "lifts": 15,
+    "pair_transports": 2340,
+    "folded_lag_checks": 30
+  },
+  {
+    "q": 16,
+    "p": 2,
+    "marks": 16,
+    "represented": 240,
+    "lifts": 30,
+    "pair_transports": 7200,
+    "folded_lag_checks": 240
+  }
+]

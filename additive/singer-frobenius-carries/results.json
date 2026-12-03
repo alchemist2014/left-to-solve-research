@@ -1,0 +1,138 @@
+{
+  "carry_triangles": 34362,
+  "translated_triangles": 59584,
+  "fields": [
+    {
+      "q": 2,
+      "p": 2,
+      "affines": 24,
+      "exact_multiplier_checks": 144,
+      "all_lag_comparisons": 72,
+      "seed": {
+        "observed_both": 1,
+        "starts": 6,
+        "limiting_probability": "3/8"
+      }
+    },
+    {
+      "q": 3,
+      "p": 3,
+      "affines": 48,
+      "exact_multiplier_checks": 576,
+      "all_lag_comparisons": 144,
+      "seed": {
+        "observed_both": 4,
+        "starts": 12,
+        "limiting_probability": "1/3"
+      }
+    },
+    {
+      "q": 4,
+      "p": 2,
+      "affines": 32,
+      "exact_multiplier_checks": 640,
+      "all_lag_comparisons": 192,
+      "seed": {
+        "observed_both": 5,
+        "starts": 20,
+        "limiting_probability": "3/8"
+      }
+    },
+    {
+      "q": 5,
+      "p": 5,
+      "affines": 56,
+      "exact_multiplier_checks": 1680,
+      "all_lag_comparisons": 168,
+      "seed": {
+        "observed_both": 7,
+        "starts": 30,
+        "limiting_probability": "3/10"
+      }
+    },
+    {
+      "q": 7,
+      "p": 7,
+      "affines": 40,
+      "exact_multiplier_checks": 2240,
+      "all_lag_comparisons": 120,
+      "seed": {
+        "observed_both": 10,
+        "starts": 56,
+        "limiting_probability": "2/7"
+      }
+    },
+    {
+      "q": 8,
+      "p": 2,
+      "affines": 56,
+      "exact_multiplier_checks": 4032,
+      "all_lag_comparisons": 504,
+      "seed": {
+        "observed_both": 28,
+        "starts": 72,
+        "limiting_probability": "3/8"
+      }
+    },
+    {
+      "q": 9,
+      "p": 3,
+      "affines": 44,
+      "exact_multiplier_checks": 3960,
+      "all_lag_comparisons": 264,
+      "seed": {
+        "observed_both": 32,
+        "starts": 90,
+        "limiting_probability": "1/3"
+      }
+    },
+    {
+      "q": 16,
+      "p": 2,
+      "affines": 28,
+      "exact_multiplier_checks": 7616,
+      "all_lag_comparisons": 336,
+      "seed": {
+        "observed_both": 110,
+        "starts": 272,
+        "limiting_probability": "3/8"
+      }
+    },
+    {
+      "q": 25,
+      "p": 5,
+      "affines": 32,
+      "exact_multiplier_checks": 20800,
+      "all_lag_comparisons": 192,
+      "seed": {
+        "observed_both": 197,
+        "starts": 650,
+        "limiting_probability": "3/10"
+      }
+    },
+    {
+      "q": 27,
+      "p": 3,
+      "affines": 56,
+      "exact_multiplier_checks": 42336,
+      "all_lag_comparisons": 504,
+      "seed": {
+        "observed_both": 266,
+        "starts": 756,
+        "limiting_probability": "1/3"
+      }
+    },
+    {
+      "q": 32,
+      "p": 2,
+      "affines": 48,
+      "exact_multiplier_checks": 50688,
+      "all_lag_comparisons": 720,
+      "seed": {
+        "observed_both": 428,
+        "starts": 1056,
+        "limiting_probability": "3/8"
+      }
+    }
+  ]
+}

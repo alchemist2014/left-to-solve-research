@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{Frobenius multipliers and positive differences in two cyclic Sidon constructions}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $q=p^s$ and $v=q^2+q+1$. Cutting a planar Singer difference set at an origin selects one of the two integer orientations for each directed modular difference. For a cut fixed by Frobenius, the orientations at $d,pd,\ldots,p^{m-1}d$ follow asymptotically the stationary two-state carry chain of base $p$, uniformly over all words whenever $p^{m-1}\log v=o(\sqrt q)$. For arbitrary cuts we determine the two-point autocovariance uniformly over the entire Frobenius period and all affine images, with error $O(q^{-1/2}\log^2 v)$. The proof compares ordered Singer mark pairs with uniform points in elementary planar regions. The transition matrix is the classical matrix of Holte for adding two numbers. The same results hold for the quadratic Bose--Chowla family upon conditioning on represented differences. Its normalized trace-one line has period $2s$, compared with $3s$ for the planar Singer family.
+\end{abstract}
+
+\section{Statements}
+Let $D$ be the planar trace-zero Singer difference set in $G=\Z/v\Z$. A generator of $\F_{q^3}^{\times}$ identifies $G$ with $\F_{q^3}^{\times}/\F_q^\times$. The set $D$ consists of classes of nonzero elements of relative trace zero. Its $k=q+1$ marks represent every nonzero difference exactly once \cite{singer}. Since taking a $p$th power preserves the trace-zero condition, $pD=D$. For $a$ a unit modulo $v$ and $b\in G$ write $S=aD+b$, and let $[x]\in\{1,\ldots,v\}$ be the positive representative of a class $x$. For $d\ne0$, denote by $(x,y)$ the unique pair of marks of $S$ satisfying $x-y=d$. Define its orientation
+\[
+ B(d)=\mathbf1_{\{[x]>[y]\}} .
+\]
+Thus $B(d)=1$ precisely when $[d]$ occurs among the ordinary positive integer differences. All probabilities below refer to $d$ uniform on $G\setminus\{0\}$. Its corresponding $(x,y)$ is uniform on all ordered distinct pairs of marks. In particular $\Prob(B(d)=1)=1/2$ exactly. All logarithms are natural.
+
+\begin{theorem}\label{markov}
+Assume $pS=S$, in particular $b=0$. Put $L=p^{m-1}$. For a binary word $\omega$ of length $m\ge1$ with $u$ adjacent agreements let
+\[
+ P_p(\omega)=\tfrac12\left(\tfrac{p+1}{2p}\right)^u
+                    \left(\tfrac{p-1}{2p}\right)^{m-1-u}.
+\]
+If $L\log(2v)\le c\sqrt q$ for a sufficiently small absolute $c>0$, then uniformly in the word and unit dilation,
+\[
+ \Prob\{(B(p^jd))_{0\le j<m}=\omega\}
+ =P_p(\omega)\left(1+O\big(L\log(2v)/\sqrt q\big)\right).
+\]
+For fixed $p$ this gives relative asymptotics even for all $m\le(1/2-\varepsilon)\log_p q$ and each fixed $\varepsilon>0$.
+\end{theorem}
+
+\begin{theorem}\label{cut}
+Let $j\ge0$ be arbitrary. Reduce it to $j_0\in\{0,\ldots,3s-1\}$ modulo $3s$, put $h=\min(j_0,3s-j_0)$, $L=p^h$, and let $\tau$ be the fractional part of $(1-L)b/v$. Uniformly in $p,s,a,b,j$,
+\[
+ \operatorname{Cov}(B(d),B(p^jd))
+ = \frac{(\tau-1/2)^2}{L}+O\big(\log^2(2v)/\sqrt q\big).
+\]
+For each fixed $p,j$ the same formula eventually has $L=p^j$. The correlation is periodic in $j$, and the covariance tends to zero uniformly over lifts and lags for which $p^h\to\infty$ as $q\to\infty$.
+\end{theorem}
+For example, at the normalized binary cut the asymptotic mass of two positive orientations at $d,2d$ is $3/8$. Translating the cut can bring their covariance arbitrarily close to zero. Theorems~\ref{markov} and \ref{cut} concern successive powers of a multiplier. The question on consecutive integer blocks of positive differences posed by S\'ark\"ozy and S\'os \cite[Problem 6.1]{ss} concerns additive shifts instead.
+
+\section{The normalized word law}
+Write $D_X$ for the largest discrepancy between the number of normalized marks $[x]/v$ in a subinterval of $(0,1]$ and $k$ times its length. The perfect difference identity gives
+\[
+ \left|\sum_{x\in S}e^{2\pi i n x/v}\right|=\sqrt q\quad(n\not\equiv0\bmod v).
+\]
+Indeed squaring the modulus yields the sum over all ordered differences. The normalized Fourier coefficients of a cyclic interval have total absolute value $O(\log(2v))$ by the geometric-sum formula. Integer rounding costs $O(1)$. Hence $D_X=O(\sqrt q\log(2v))$ uniformly in the affine lift.
+
+When $pS=S$, the pair belonging to $p^j d$ is $(p^j x,p^j y)$. The bits therefore compare the fractional base-$p$ tails of two positions on $(0,1]$. We use expansions from below at endpoints: $1$ has all digits $p-1$, and each base-$p$ rational uses its expansion terminating in an infinite string of $p-1$'s. Multiplication by $p$ modulo one, with zero represented by one, shifts all expansions one place.
+
+First compare two independent uniform points of $(0,1]$. Their leading digits are unequal in a specified order with probability $(p-1)/(2p)$ and equal with probability $1/p$, independently of both remaining tails. Thus, conditional on the entire future orientation sequence, the current comparison retains the next bit with probability $(p+1)/(2p)$; each marginal is fair. Reading backwards gives $P_p(\omega)$, which also equals the forward word mass by symmetry. This is the stationary two-addend carry matrix of Holte; comparisons of two uniform tails are equivalently the complements of carries after complementing one of the two coordinates \cite{holte,df}.
+
+For a uniform relative error we compare each prefix cell separately. Set $E=D_X+1$ and $K=k/L$. Split $(0,1]$ into right-closed prefix bins $I_i=(i/L,(i+1)/L]$ for $0\le i<L$, writing a point in the bin as $(i+u)/L$, $u\in(0,1]$. In each bin the number of marks with $u\le t$ equals $Kt+O(E)$ uniformly for $0\le t\le1$. The count with $u<t$ has the same estimate since a given physical bin contains at most one mark at any residual position. The bin contains $K+O(E)$ marks. By integration of this cumulative estimate, the sum of all residuals in the bin is $K/2+O(E)$.
+
+In a fixed ordered bin pair, the number of ordered mark pairs with first residual larger than the second is therefore
+\[
+ K^2/2+O(KE+E^2).
+\]
+Indeed sum the lower-bin cumulative count at the residual of each first-bin mark. Interchanging bins gives the same estimate for the reverse strict comparison. Residual ties can occur only when $v\mid L(x-y)$, hence only for identical physical marks since $(L,v)=1$. This deals also with equal-prefix bins. In either strict half of each bin pair the entire length-$m$ word is constant. After shifting $j$ places the remaining prefix digits decide the order whenever they differ, and otherwise the residual order decides. Each half-cell has uniform area exactly $1/(2L^2)$. Summing the counts over exactly the halves for a specified word gives its uniform area times $k^2(1+O(E/K))$ provided $E/K$ is bounded by a small constant. Dividing by $k(k-1)$ proves Theorem~\ref{markov}. This relative comparison also applies to rare words.
+
+\section{Arbitrary cuts and all lags}
+Consider first a forward multiplier $L=p^h$ with $h\ge0$. From $p(aD)=aD$, the ordered pair for $Ld$ in $S$ is
+\[
+ \big(Lx+(1-L)b,\ Ly+(1-L)b\big)\quad\text{in }G .
+\]
+In the uniform continuous model the comparison at this lag uses the map $z\mapsto\{Lz+\tau\}$ on both coordinates. The distinction between positive and zero representatives has continuous measure zero.
+
+To compute the two-comparison area write two independent uniform coordinates as $(i+u)/L$ and $(j+w)/L$, with uniform indices and independent uniform residuals. For $i\ne j$ the first ordering is fixed and the second is fair, contributing $(1-1/L)/4$ to the area on which both are positive. For $i=j$ both are positive when $u>w$ and the residuals are on the same side of $1-\tau$. Thus their joint positive area is
+\[
+ (1-1/L)/4+\frac{(1-\tau)^2+\tau^2}{2L}
+       =1/4+\frac{(\tau-1/2)^2}{L}.                         \tag{1}
+\]
+
+To compare this with the finite mark-pair law use Fourier series on $G^2$. At a nonzero joint frequency $(m,n)$ the ordered distinct-pair average has modulus bounded by
+\[
+ \frac{|F(m)F(n)-F(m+n)|}{k(k-1)}\ll q^{-1/2},
+ \qquad F(m)=\sum_{x\in S}e^{2\pi i mx/v}.
+\]
+This follows from the preceding single-mark Fourier bound, including when precisely one input frequency vanishes. On the cyclic square the first comparison indicator is exactly
+\[
+ W(x,y)=1-\frac{[x-y]+[y]-[x]}{v}.
+\]
+The sawtooth $[x]/v$ has normalized Fourier norm $O(\log(2v))$ by finite differencing. Thus $W$ has the same norm bound. Pullback by the invertible affine transformation on the pair leaves the norm unchanged. The product of the two indicators has norm $O(\log^2(2v))$. Its mean over the distinct mark pairs consequently differs from its mean on the full cyclic square by $O(q^{-1/2}\log^2(2v))$.
+
+For $L\le v$, the full-square grid average differs from (1) by $O(L/v)$: the indicator is constant off a partition cut by $O(L)$ vertical, horizontal and parallel diagonal lines, of bounded length each inside the unit square. The boundary crosses $O(Lv)$ grid cells including any cells touching vertices or edges. This also controls all representative conventions and is uniform in $\tau$. Finally, $p$ has exact order $3s$ modulo $v$, since $v$ divides $p^{3s}-1$ and any proper divisor of $3s$ is at most $3s/2$, with $p^{3s/2}<v$. Replacing any multiplier by its inverse preserves the empirical two-point probability by relabeling uniform $d$. Thus the forward computation applies with the folded $h$ of Theorem~\ref{cut}, for which $L\le q^{3/2}$ and $L/v\le q^{-1/2}$. Each marginal equals $1/2$, completing the covariance proof.
+
+\paragraph{Scope.} The word argument only requires a cyclic perfect difference set invariant under the selected integer multiplier. The forward-lag formula with errors $O(q^{-1/2}\log^2(2v)+L/v)$ also uses only this invariance before translation. The exact period and its all-lag error above use the planar Singer parameters.
+
+\section{Quadratic Bose--Chowla sets}
+Let $q=p^s$, $v=q^2-1$, and use discrete logarithms to identify $\F_{q^2}^{\times}$ with $\Z/v\Z$. The quadratic construction takes logarithms of $\Theta+\F_q$ for some $\Theta\in\F_{q^2}\setminus\F_q$ \cite{bose42,bc}. Put $\Delta=\Theta-\Theta^q$. Since $\Delta^q=-\Delta$, one has
+\[
+ \operatorname{Tr}_{q^2/q}\big((\Theta+t)/\Delta\big)=1
+ \qquad(t\in\F_q).
+\]
+Both sides define $q$ elements, so multiplying the entire line by $\Delta^{-1}$ turns it into the trace-one line. This works in characteristics two and three as well. Take the logarithms of that trace-one line as the normalized set $D_1$. The trace commutes with Frobenius, so $pD_1=D_1$.
+
+\begin{theorem}
+For $S=aD_1+b$, define $B(d)$ as before and sample $d$ uniformly from the represented nonzero differences. Then Theorem~\ref{markov} holds with $k=q$ and $v=q^2-1$. The covariance formula of Theorem~\ref{cut} holds with $j_0=j\bmod 2s$, $h=\min(j_0,2s-j_0)$, and $L=p^h$. The errors and uniformities are the same.
+\end{theorem}
+\begin{proof}
+For a ratio $Z$ outside $\F_q^\times$, the two nonproportional linear forms $\operatorname{Tr}Y,\operatorname{Tr}(ZY)$ over $\F_q$ have exactly one simultaneous solution with both values 1. This is nonzero and is the desired denominator. For $Z\in\F_q^\times\setminus\{1\}$ the two equations are incompatible, and the identity ratio accounts only for diagonal pairs. Thus nonzero represented differences are precisely the directions outside the logarithms $H$ of $\F_q^\times$, and are in bijection with the $q(q-1)$ ordered distinct mark pairs. Unit dilations preserve $H$ and the complement, as does Frobenius. For each nonprincipal cyclic character $\chi$, the difference identity gives
+\[
+ \left|\sum_{x\in S}\chi(x)\right|^2
+   =q+\sum_{d\notin H}\chi(d)=q-\sum_{d\in H}\chi(d)\in\{1,q\}.
+\]
+These are exactly the Fourier bound and pair parametrization needed in both proofs. In the covariance proof the least positive exponent with $p^j\equiv1\bmod(q^2-1)$ is $2s$, since $p^{2s}-1=v$ and every smaller positive exponent gives a smaller positive integer. The shorter multiplier is at most $q$, so its grid error is $O(q/v)$.
+\end{proof}
+
+\section*{Computational verification and AI-use disclosure}
+The first checker tests multiplier transport and positive differences in eleven small fields and independently integrates comparison regions with rational triangles. A second checker compares 13,830 finite ordered grid pairs with the positive-representative prefix rule, verifies 90 exact Markov word probabilities and integrates 162 rationally shifted two-point areas. The quadratic-field checker verifies the trace-one normalization, 15,032 pair transports and 832 inverse-lag comparisons over 201 affine lifts in nine orders. These calculations check identities over their stated finite ranges. The asymptotic bounds rest on the proofs. The research director commissioned and directed the work. OpenAI Codex (GPT-6) developed the Singer application, proofs, programs and manuscript. External peer review is pending.
+
+\begin{thebibliography}{9}
+\bibitem{singer} J. Singer, A theorem in finite projective geometry and some applications to number theory, \emph{Trans. Amer. Math. Soc.} 43 (1938), 377--385. \href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{Article}.
+\bibitem{bose42} R. C. Bose, An affine analogue of Singer's theorem, \emph{J. Indian Math. Soc.} 6 (1942), 1--15.
+\bibitem{bc} R. C. Bose and S. Chowla, Theorems in the additive theory of numbers, \emph{Comment. Math. Helv.} 37 (1962/63), 141--147. \href{https://doi.org/10.1007/BF02566968}{Article}.
+\bibitem{holte} J. M. Holte, Carries, combinatorics, and an amazing matrix, \emph{Amer. Math. Monthly} 104 (1997), 138--149. \href{https://doi.org/10.2307/2974981}{Article}.
+\bibitem{df} P. Diaconis and J. Fulman, Carries, shuffling, and an amazing matrix. \href{https://arxiv.org/abs/0806.3583}{Authors' preprint}.
+\bibitem{ss} A. S\'ark\"ozy and V. T. S\'os, On additive representation functions, in \emph{The Mathematics of Paul Erd\H{o}s I} (1997), \S6. \href{https://doi.org/10.1007/978-3-642-60408-9_11}{Chapter}.
+\end{thebibliography}
+\end{document}
