@@ -1,0 +1,23 @@
+{
+  "rank_five_odd_parts_mod16_excluded": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+  ],
+  "rank_five_odd_parts_mod16_histogram_feasible": [
+    1,
+    15
+  ],
+  "sign_tables_by_rank": {
+    "2": 8,
+    "3": 128,
+    "4": 32768,
+    "5": 258,
+    "6": 258,
+    "7": 258,
+    "8": 258
+  }
+}

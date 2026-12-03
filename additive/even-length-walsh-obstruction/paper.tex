@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\title{A Walsh congruence for uniform pair sums in groups of exponent four}
+\author{Jamar Johnson}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A sum sequence is a multiset in which the sums of pairs of distinct positions have constant multiplicity on a finite abelian group. On $C_4^5$ we determine all its positive even lengths: they are $r^4$ with $16\mid r$, or with $r=8m$ and $m\equiv\pm1\pmod {16}$. In particular $24^4$ does not occur. In general exponent-four groups a second-moment estimate on each coset of $2G$ forces a pointwise congruence throughout a Boolean Walsh spectrum. This proves necessity of an earlier sufficient condition in a range depending on the rank and the valuation of the length.
+\end{abstract}
+
+\section{Results}
+Let $G=C_4^a\times C_2^{d-a}$, $1\le a\le d$. For nonnegative integer multiplicities $f(x)$ let $K=\sum_x f(x)$, and count the unordered pairs of distinct occurrence indices with each group sum. Equal labels at distinct indices are permitted. Chung, Folkman and Graham \cite{cfg} studied the cyclic case. A finite abelian Fourier classification and a construction from relative difference sets \cite{first,pos} give three inputs for even lengths: $K=r^4$, $2^{d+1}\mid r^2$, and a sufficient congruence recalled below. We prove the following converse in a range.
+\begin{theorem}\label{main}
+Let $Q=2^d$, $H=2^a$, and write $r=2^cm$ with $m$ odd, $2c\ge d+1$. Put $\rho=2^{2c}/Q$. If $\rho\ge H/4$, every such $r$ occurs. Otherwise define $L=H/\rho\ge8$ and $\eta=Q/L$. For any solution there is an odd $1\le t\le L/2$ with $mt\equiv\pm1\pmod L$ and
+\[
+ t(L-t)\le Q-1,\qquad 2Q\mid\eta^2(t^2-1).
+\]
+If $Q>\eta^3$, a solution exists exactly when $m\equiv\pm1\pmod L$.
+\end{theorem}
+The preceding construction gives existence whenever $QH\mid2^{2c}(m\pm1)$ for some sign \cite[Theorem on the least even length for groups of exponent four]{pos}. Equivalently, when $L$ is integral, $m\equiv\pm1\pmod L$. This also gives the first assertion, since $m$ is odd.
+
+\begin{corollary}
+On $C_4^5$ the complete set of positive even lengths is as stated in the abstract. On $C_4^d$ at the minimum allowed valuation $c=\lfloor d/2\rfloor+1$, the exact criterion is $m\equiv\pm1\pmod{2^{d-1}}$ for odd $d\ge5$ and $m\equiv\pm1\pmod{2^{d-2}}$ for even $d\ge8$.
+\end{corollary}
+Indeed $\eta=\rho$ on the pure group. At its minimum valuation this is two for odd rank and four for even rank. In rank five higher valuations have $\rho\ge H/4$.
+
+\section{An integer estimate on each coset}
+Write $n=QH=|G|$; each coset of $2G$ has $H$ elements, and its index $z$ lies in $G/2G\simeq\F_2^d$. Use an unnormalized forward Fourier transform and divide by $n$ for inversion. At a nonprincipal character the strict pair condition is $\widehat f(\chi)^2=\widehat f(\chi^2)$, by subtracting the diagonal from ordered convolution. Thus the order-two values are $r^2$ times signs $\epsilon_J$ indexed by nonzero $J\in\F_2^d$, and the order-four values are $r$ times Gaussian units. Introduce the unnormalized Walsh sum
+\[
+ B(z)=\sum_{J\ne0}\epsilon_J(-1)^{J\cdot z}.
+\]
+Orthogonality gives $\sum_z B(z)=0$ and $\sum_zB(z)^2=Q(Q-1)$. All $B(z)$ are odd and congruent modulo four, since changing $z$ toggles $Q/2$ signs when the shift is nonzero. We work with $L\ge8$, so $Q/2$ is even.
+
+Retain only the order-four Fourier coefficients, divide them by $m$, and invert to obtain $V$ on $G$. This real function is dyadic rational, since the conjugate pairs have Gaussian integer coefficients after division and $n$ is a power of two. Its sum on each coset of $2G$ is zero. Parseval over the $n-Q$ primitive (order-four) characters gives
+\[
+ \sum_x V(x)^2=\rho Q(1-1/H).
+\]
+At $x$ above $z$ the given multiplicity is $K/n+r^2B(z)/n+mV(x)$. Its first term is integral since $4c\ge2d+2$ and $H\le Q$. Let $b_z$ be the least absolute signed residue of $mB(z)$ modulo $L$. Multiplying $V(x)+b_z/L$ by $m$ yields an integer, since $r^2/n=m^2/L$. The number before multiplication is a dyadic rational and $m$ is odd. It too is integral. These integers sum on the coset to $\rho b_z$. Their squares sum there to at least $\rho|b_z|$, as $u^2\ge |u|$ for an integer $u$. Using the zero coset means of $V$ to remove the cross terms gives
+\begin{equation}\label{energy}
+ \sum_z |b_z|(1-|b_z|/L)\le Q(1-1/H).
+\end{equation}
+
+\section{From almost everywhere to every Walsh coefficient}
+All $|b_z|$ are positive odd integers bounded by $L/2$. Subtracting the contribution with every magnitude equal to one leaves a budget $Q/L-Q/H<\eta$ in \eqref{energy}. Any magnitude of at least three costs an additional $2-8/L\ge1$, since $u(1-u/L)$ increases up to $L/2$. Consequently fewer than $\eta$ indices have $|b_z|\ne1$. All others have $B(z)\equiv t_0\pmod L$ for the same one of the two residues $\pm m^{-1}$, as these residues differ modulo four.
+
+The upgrade to a pointwise congruence uses a binary weight-distribution bound of Brouwer \cite{brouwer}, with a Reed--Muller proof given by Simonis \cite[Theorems 2--3 and Proposition 7]{simonis}. Indeed, put $P=\{J:\epsilon_J=-1\}$. Then $B(z)\equiv B(0)+4\operatorname{wt}((J\cdot z)_{J\in P})\pmod Q$. The evaluation vectors form a binary linear code, with equally many preimages of every codeword. We give the short Boolean-polynomial argument in our notation to specify the exact support bound used here.
+
+We show every index has this congruence. Otherwise choose $s<\log_2 L$ such that $2^s$ divides $B(z)-t_0$ for every $z$ but $2^{s+1}$ does not. Then $s\ge2$. The bit $(B-t_0)/2^s\bmod2$ is a nonzero Boolean polynomial of degree at most $s-1$. In fact, expanding $(-1)^{J\cdot z}=\prod_{i:J_i=1}(1-2z_i)$ shows that a coefficient of positive degree $j<d$ is divisible by $2^{j+1}$, since the coefficient is $(-2)^j$ times a sum of $2^{d-j}$ odd signs. The degree-$d$ coefficient is divisible by $2^d$. Every multilinear coefficient of the quotient is an integer by taking finite differences on the Boolean cube. Since $s<d$, all its terms of degree at least $s$ have even coefficients.
+
+A nonzero binary multilinear polynomial of degree at most $k$ on $d$ variables has at least $2^{d-k}$ nonzero values, the minimum-distance bound for a Reed--Muller code \cite{muller,reed}. Indeed, fixing all coordinates outside a largest monomial preserves its coefficient, giving a nonzero evaluation in each resulting subcube. Our bit is nonzero on at least $2^{d-s+1}\ge4Q/L$ points. This contradicts the fewer than $Q/L$ exceptions. We have proved $B(z)\equiv t_0\pmod L$ everywhere.
+
+Negate $B$ if necessary to take $1\le t\le L/2$ as representative. Averaging $(B-t)(B+L-t)\ge0$ yields $t(L-t)\le Q-1$. The integers $h=(B-t)/L$ satisfy $\sum h=-\eta t$, which is even, and
+\[
+ \sum h^2=\eta^2+\eta^2(t^2-1)/Q.
+\]
+This sum is even as well, hence $2Q\mid\eta^2(t^2-1)$.
+
+Finally suppose $Q>\eta^3$. If $\eta\ge4$ then powers of two give $L\ge2\eta^2\ge(\eta+1)^2$. Evaluating $u(L-u)$ at $u=\eta+1$ gives at least $Q$. Monotonicity and oddness therefore yield $t\le\eta-1$. For odd $t>1$, the largest power of two dividing $t^2-1$ is at most $2(t+1)\le2\eta$, contradicting divisibility by $2Q/\eta^2>2\eta$. If $\eta=2$, the inequalities $\eta\ge\rho\ge2$ force $Q=H$ and $2c=d+1$, so $d$ is odd. Here $Q>8$ implies $Q\ge32$, and $3(Q/2-3)>Q-1$ gives $t=1$ directly. This proves Theorem~\ref{main}.
+
+\section{Finite checks and scope}
+The accompanying exact checker tests the rank-five conclusion directly with \eqref{energy}. For each odd $m\bmod16$ it enumerates the feasible moment states for 32 signed integers $B$ of one residue class modulo four, with $|B|\le31$, sum zero and sum of squares $32\cdot31$. Only $m\equiv1,15\pmod{16}$ survive the integer coset budget. Independent existence at both residues follows from \cite{pos}. The other test uses Boolean transforms for all 8, 128 and 32,768 possible lower sign tables in ranks two, three and four and 258 tables at each of ranks five through eight. It checks the low-bit degree and support assertions. An independently implemented checker enumerates the rank-five column multiplicities and checks all 32,904 lower sign profiles in ranks two through four. It reaches the same rank-five verdict. These finite tests supplement the proofs. Outside the exact ranges given above the two moments can admit additional residues whose realizability requires further information.
+
+\paragraph{AI-use disclosure.} The author directed the research. OpenAI Codex (GPT-6) developed the arguments, drafted the manuscript and implemented the computational checks. The manuscript awaits external review.
+
+\begin{thebibliography}{9}
+\bibitem{cfg} F. Chung, J. Folkman and R. Graham, Sum sequences modulo $n$, \emph{J. Combin. Theory Ser. A} 158 (2018), 290--314. \href{https://doi.org/10.1016/j.jcta.2018.03.017}{Article}.
+\bibitem{first} J. Johnson, Uniform pair sums of multisets on finite abelian groups (2026). \href{https://doi.org/10.5281/zenodo.24777651}{Preprint and data}.
+\bibitem{pos} J. Johnson, Even lengths of uniform sum sequences on finite abelian 2-groups (2026). \href{https://doi.org/10.5281/zenodo.24778758}{Preprint and data}.
+\bibitem{muller} D. E. Muller, Application of Boolean algebra to switching circuit design and to error detection, \emph{Trans. IRE Professional Group on Electronic Computers} (1954). \href{https://doi.org/10.1109/IREPGELC.1954.6499441}{Article}.
+\bibitem{reed} I. S. Reed, A class of multiple-error-correcting codes and the decoding scheme, \emph{Trans. IRE Professional Group on Information Theory} (1954). \href{https://doi.org/10.1109/TIT.1954.1057465}{Article}.
+\bibitem{brouwer} A. E. Brouwer, The linear programming bound for binary linear codes, \emph{IEEE Trans. Inform. Theory} 39 (1993), 677--680. \href{https://doi.org/10.1109/18.212302}{Article}.
+\bibitem{simonis} J. Simonis, Restrictions on the weight distribution of binary linear codes imposed by the structure of Reed--Muller codes, \emph{IEEE Trans. Inform. Theory} 40 (1994), 194--196. \href{https://doi.org/10.1109/18.272480}{Article}.
+\end{thebibliography}
+\end{document}
