@@ -4,6 +4,9 @@ Each source directory contains the paper and its accompanying evidence. The Zeno
 
 | Paper | Source and verification | Archived version |
 | --- | --- | --- |
+| Stability of three-sum-free subsets in three classical cyclic Sidon constructions | [Files](three-family-three-one-stability/) | [10.5281/zenodo.24767012](https://doi.org/10.5281/zenodo.24767012) |
+| Subsets avoiding 2x+2y+z=w in three classical cyclic Sidon constructions | [Files](two-two-one-sidon/) | [10.5281/zenodo.24766866](https://doi.org/10.5281/zenodo.24766866) |
+| Unique representations of products and sums under bounded multiplicity | [Files](unique-products-and-sums/) | [10.5281/zenodo.24766786](https://doi.org/10.5281/zenodo.24766786) |
 | Largest subsets avoiding Lx+y+z=w in three classical cyclic Sidon constructions | [Files](reflected-sidon-deletion/) | [10.5281/zenodo.24766452](https://doi.org/10.5281/zenodo.24766452) |
 | Weighted four-variable counts in three classical cyclic Sidon constructions | [Files](three-family-weighted-sidon-counts/) | [10.5281/zenodo.24766075](https://doi.org/10.5281/zenodo.24766075) |
 | Sidon subsets of sets with at most two representations of each difference | [Files](bounded-difference-sidon-extraction/) | [10.5281/zenodo.24765948](https://doi.org/10.5281/zenodo.24765948) |
