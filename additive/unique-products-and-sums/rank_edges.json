@@ -1,0 +1,26 @@
+{
+  "notch_0_order_2": {
+    "vertices": 2,
+    "unbounded_edges": 4,
+    "bounded_edges": 1,
+    "certified_distinct_finite_singleton_values": 15
+  },
+  "notch_0_order_3": {
+    "vertices": 2,
+    "unbounded_edges": 4,
+    "bounded_edges": 1,
+    "certified_distinct_finite_singleton_values": 16
+  },
+  "notch_1_order_2": {
+    "vertices": 4,
+    "unbounded_edges": 4,
+    "bounded_edges": 4,
+    "certified_distinct_finite_singleton_values": 20
+  },
+  "notch_1_order_3": {
+    "vertices": 4,
+    "unbounded_edges": 4,
+    "bounded_edges": 4,
+    "certified_distinct_finite_singleton_values": 24
+  }
+}

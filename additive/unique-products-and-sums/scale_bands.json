@@ -1,0 +1,199 @@
+{
+  "records": [
+    {
+      "prefix": [
+        0,
+        1
+      ],
+      "first_unrestricted_obstruction": null,
+      "terminal_cutoff_obstruction": null
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        2
+      ],
+      "first_unrestricted_obstruction": null,
+      "terminal_cutoff_obstruction": null
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "first_unrestricted_obstruction": null,
+      "terminal_cutoff_obstruction": null
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "first_unrestricted_obstruction": 10,
+      "terminal_cutoff_obstruction": null
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7
+      ],
+      "first_unrestricted_obstruction": 14,
+      "terminal_cutoff_obstruction": null
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7,
+        9
+      ],
+      "first_unrestricted_obstruction": 10,
+      "terminal_cutoff_obstruction": 10
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7,
+        12
+      ],
+      "first_unrestricted_obstruction": 16,
+      "terminal_cutoff_obstruction": null
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7,
+        12,
+        13
+      ],
+      "first_unrestricted_obstruction": 14,
+      "terminal_cutoff_obstruction": 14
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7,
+        12,
+        15
+      ],
+      "first_unrestricted_obstruction": 16,
+      "terminal_cutoff_obstruction": 16
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        8
+      ],
+      "first_unrestricted_obstruction": 9,
+      "terminal_cutoff_obstruction": 9
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ],
+      "first_unrestricted_obstruction": 7,
+      "terminal_cutoff_obstruction": 7
+    },
+    {
+      "prefix": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "first_unrestricted_obstruction": 5,
+      "terminal_cutoff_obstruction": 5
+    }
+  ],
+  "graded_terminal": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      2,
+      3
+    ]
+  ],
+  "truncated_terminal": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      5
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      5,
+      7
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      5,
+      7,
+      12
+    ]
+  ]
+}

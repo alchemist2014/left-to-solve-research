@@ -1,0 +1,356 @@
+{
+  "prefixes": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      0,
+      1,
+      2,
+      4
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      5
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      5,
+      7
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      5,
+      8
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      5,
+      7,
+      12
+    ]
+  ],
+  "families": [
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "terminal": true,
+      "generic_conflict": [
+        3,
+        1
+      ],
+      "generic_marks": 10,
+      "numerator_bound": 24,
+      "denominator_bound": 12,
+      "scales": 59,
+      "outcomes": {
+        "conflict": 58,
+        "coincident or too few": 1
+      },
+      "max_marks": 10,
+      "largest_failure_in_gap_units": "73"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "terminal": true,
+      "generic_conflict": [
+        3,
+        1
+      ],
+      "generic_marks": 12,
+      "numerator_bound": 30,
+      "denominator_bound": 12,
+      "scales": 68,
+      "outcomes": {
+        "conflict": 67,
+        "coincident or too few": 1
+      },
+      "max_marks": 12,
+      "largest_failure_in_gap_units": "91"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "terminal": false,
+      "generic_conflict": [
+        3,
+        10
+      ],
+      "generic_marks": 15,
+      "numerator_bound": 36,
+      "denominator_bound": 12,
+      "scales": 78,
+      "outcomes": {
+        "conflict": 78
+      },
+      "max_marks": 17,
+      "largest_failure_in_gap_units": "118"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "terminal": true,
+      "generic_conflict": [
+        3,
+        1
+      ],
+      "generic_marks": 12,
+      "numerator_bound": 36,
+      "denominator_bound": 12,
+      "scales": 78,
+      "outcomes": {
+        "conflict": 77,
+        "coincident or too few": 1
+      },
+      "max_marks": 12,
+      "largest_failure_in_gap_units": "109"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ],
+      "terminal": false,
+      "generic_conflict": [
+        3,
+        7
+      ],
+      "generic_marks": 15,
+      "numerator_bound": 42,
+      "denominator_bound": 12,
+      "scales": 88,
+      "outcomes": {
+        "conflict": 88
+      },
+      "max_marks": 15,
+      "largest_failure_in_gap_units": "133"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ],
+      "terminal": true,
+      "generic_conflict": [
+        3,
+        1
+      ],
+      "generic_marks": 14,
+      "numerator_bound": 42,
+      "denominator_bound": 12,
+      "scales": 88,
+      "outcomes": {
+        "conflict": 87,
+        "coincident or too few": 1
+      },
+      "max_marks": 14,
+      "largest_failure_in_gap_units": "127"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7
+      ],
+      "terminal": false,
+      "generic_conflict": [
+        3,
+        14
+      ],
+      "generic_marks": 21,
+      "numerator_bound": 48,
+      "denominator_bound": 12,
+      "scales": 99,
+      "outcomes": {
+        "conflict": 99
+      },
+      "max_marks": 23,
+      "largest_failure_in_gap_units": "158"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7
+      ],
+      "terminal": true,
+      "generic_conflict": [
+        3,
+        1
+      ],
+      "generic_marks": 13,
+      "numerator_bound": 48,
+      "denominator_bound": 12,
+      "scales": 99,
+      "outcomes": {
+        "conflict": 98,
+        "coincident or too few": 1
+      },
+      "max_marks": 13,
+      "largest_failure_in_gap_units": "145"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        8
+      ],
+      "terminal": false,
+      "generic_conflict": [
+        3,
+        9
+      ],
+      "generic_marks": 18,
+      "numerator_bound": 54,
+      "denominator_bound": 12,
+      "scales": 110,
+      "outcomes": {
+        "conflict": 110
+      },
+      "max_marks": 18,
+      "largest_failure_in_gap_units": "171"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        8
+      ],
+      "terminal": true,
+      "generic_conflict": [
+        3,
+        1
+      ],
+      "generic_marks": 15,
+      "numerator_bound": 54,
+      "denominator_bound": 12,
+      "scales": 110,
+      "outcomes": {
+        "conflict": 109,
+        "coincident or too few": 1
+      },
+      "max_marks": 15,
+      "largest_failure_in_gap_units": "163"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7,
+        12
+      ],
+      "terminal": false,
+      "generic_conflict": [
+        3,
+        16
+      ],
+      "generic_marks": 24,
+      "numerator_bound": 78,
+      "denominator_bound": 12,
+      "scales": 153,
+      "outcomes": {
+        "conflict": 153
+      },
+      "max_marks": 25,
+      "largest_failure_in_gap_units": "250"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7,
+        12
+      ],
+      "terminal": true,
+      "generic_conflict": [
+        3,
+        1
+      ],
+      "generic_marks": 17,
+      "numerator_bound": 78,
+      "denominator_bound": 12,
+      "scales": 153,
+      "outcomes": {
+        "conflict": 152,
+        "coincident or too few": 1
+      },
+      "max_marks": 17,
+      "largest_failure_in_gap_units": "235"
+    }
+  ],
+  "total_exact_conflicts": 1176
+}

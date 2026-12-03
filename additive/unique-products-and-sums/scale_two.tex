@@ -1,0 +1,163 @@
+\section{The scale of the exceptional sums}\label{sec:scale}
+Let \(A\) be a locally finite, bounded-below set of reals with at least
+two elements and at most two unordered representations of each sum.
+Translate its minimum to zero, and write \(a>0\) for the least positive
+mark. Then some singleton sum belongs to
+\[
+                              [2a,9a].
+\]
+In particular, when the positive singleton support of an infinite
+integer set is finite, its maximum is at least twice its minimum.
+
+Suppose no singleton lies in the stated interval. Every positive mark
+of size at most \(9a\) is in the monoid of the singleton labels in
+\([a,2a)\): a nonsingleton mark has a second representation besides
+its sum with zero and thus is a sum of two strictly smaller positive
+marks. This descent terminates since each summand drops by at least
+\(a\). These low labels are finite by local finiteness. If \(a\) is
+their only member, the scalar recurrence forces positive marks at
+\(a,2a,3a,5a,7a,9a\) through \(9a\), but
+\(a+9a=3a+7a=5a+5a\) already violates the cap.
+The singleton status of \(10a\) is immaterial.
+
+Otherwise divide all coordinates by the gap between the first two
+labels. Write the normalized low labels as \(s+T\), where \(0,1\)
+are the first two members of \(T\) and \(t_*:=\max T<s\).
+The least positive mark is \(s\); every positive mark through \(9s\) belongs
+to the additive monoid of the low labels by descent. Thus each first-band value
+\(s+t\) is a mark, since it is below \(2s\). For \(0\le q<s+1\),
+\(q\ne s\), the positive-positive pairs at \(2s+q\) correspond
+exactly to unordered offset pairs from \(T\) totaling \(q\).
+Indeed four labels cost at least \(4s\), and a three-label expression
+would require \(q=s\) or \(q\ge s+1\). Conversely all the first-band
+marks exist. The value \(2s+q\) is outside the prescribed singleton
+support and lies in \([2s,9s]\), hence is itself a mark exactly when there is one offset pair.
+We call this the second-band rule. First- and second-band marks are
+distinct, so distinct ordered choices from these two bands give
+distinct unordered pairs.
+
+\paragraph{The exceptional nonintegral offset.}
+If \(b\) is the first nonintegral offset, then \(0+b\) is uniquely
+represented in \(T+T\); the sole positive-positive offset pair at \(b+1\)
+is \(1+b\). Earlier positive offsets are integral and the minimum is one.
+If \(b+1\ne s\), the second-band rule gives two pairs at \(3s+b+1\)
+from the first-/second-band offsets \((1,b),(b,1)\).
+A third is \((b+1,0)\) when \(b+1\in T\), or \((0,b+1)\) otherwise.
+Consequently \(b=s-1\).
+
+If \(b>2\), no further nonintegral \(u\in(b,s)\) is possible.
+The pair \(0+u\) is unique, and the only positive-positive pair at
+\(1+u\) is \(1+u\): two nonintegral offsets cost at least
+\(2b>b+2>1+u\), and a nonintegral offset plus an integer at least two
+costs at least \(b+2\). Now \(s<1+u<s+1\), so the offsets
+\((1,u),(u,1),(0,1+u)\) give three pairs.
+
+If \(1<b<2\), let \(H=(T\setminus\{0,2\})\).
+Each \(u\in H\) has a second-band mark \(2s+u\): the only possible
+positive-positive offset pair below \(s=b+1\) is \(1+1\).
+Hence \(H\) is Sidon, since two distinct unordered pairs of equal sum
+in \(H\) would give at least three ordered first-/second-band pairs.
+Consider any \(u\in T\cap(b,s)\) other than two. At \(1+u\), an offset
+pair involving two would require \(u-1\in(b-1,b)\), whose only possible
+positive offset is one, contrary to \(u\ne2\). Every positive-positive
+pair therefore lies in \(H\), where \(1+u\) is unique. Also \(1+u>s\),
+so no offset pair with zero occurs. The same three band pairs as above
+contradict the cap. This gives \(T\subseteq\{0,1,b,2\}\), hence the integer part is
+\((0,1)\) or \((0,1,2)\), together with the exceptional label
+\(2s-1\).
+
+\paragraph{Integer prefixes.}
+Outside this last, already classified small case, take the integral part of \(T\) in order.
+For a prefix \(V\) of maximum \(m\), all its pair counts are at most
+two. Every unique pair sum \(q\le m\) of \(V\) gives an actual mark
+\(2s+q\). Later integer offsets exceed \(m\); the optional noninteger
+offset \(b=s-1>2\) cannot participate once in an integer sum or twice
+below \(s+1\). Thus the ordered convolution of \(V\) with its unique
+pair sums through \(m\) has every coefficient at most two.
+
+If the next integer offset \(v>2m+1\), its offset pair with zero is
+unique, and the only positive-positive integer offset pair at \(v+1\)
+is \(1+v\). The optional noninteger \(b>2\) cannot contribute twice
+here, since \(v+1<s+1<2b\). Unless \(v=s-1\), the preceding
+three-pair argument applies, with \((v+1,0)\) or \((0,v+1)\)
+according to membership. If \(v=s-1\) is integral, no nonintegral
+offset is possible and no further integer is less than \(s\).
+It is therefore enough to grow integer prefixes from \((0,1)\)
+by \(m<v\le2m+1\), imposing the two tests in the preceding paragraph,
+and permit one optional final label \(2s-1\) in physical coordinates.
+This optional label also includes the case of the nonintegral offset,
+irrespective of its order among the integers. The complete prefix
+tree consists of the prefixes of length at least two of
+\((0,1,2,3,5,7,12)\) and the three further nodes
+\((0,1,2,4),(0,1,2,3,6),(0,1,2,3,5,8)\).
+Each of the nine prefixes permits absence or presence of the extra
+label, giving eighteen families including the small case above.
+All first-/second-band pair obstructions here are below \(5s\):
+every used first-band mark is below \(2s\), and each pair with a used
+second-band mark totals less than \(5s\) (its offset total is less
+than \(2s\), or has the form \(1+u<s+1\)). The first-band
+memberships require only the absence of singleton labels through this
+range.
+
+\paragraph{Certifying every scale.}
+For each such prefix \(V\) mark the labels \((1,t)\) for \(t\in V\)
+and optionally \((2,-1)\) in \(\mathbb Z^2\). Their physical evaluation
+is \((j,k)\mapsto js+k\), \(s>m\). In the additive monoid of these
+formal labels order the events first by degree \(j\), then by offset
+\(k\). This order has finite initial segments there and respects
+addition. The same forced pair-count recurrence gives a contradiction
+\((j,k)\) in each of the eighteen cases, at degree at most six.
+The recorded values satisfy \(j+\max(k,0)/m\le9\); their
+physical evaluations therefore do not exceed \(9s\).
+Their additive divisors likewise have value at most \(9s\).
+
+If no other monoid vector has the same physical value as the
+conflicting vector, all of its additive divisors have the formal
+membership and pair counts. To see this, append a complementary word
+to any alternate word for such a divisor. It must project to the
+conflicting vector and hence have its formal vector, so the divisor
+itself has its original formal vector. Induction on the finite
+divisors gives the assertion, including distinctness of their pair
+representations. A physical solution therefore requires two distinct
+formal vectors with equal evaluation at this total. The conflicting
+vector is a sum of at most \(j\) labels, each of cost below \(2s\).
+Any alternate word then has length at most \(2j\), since each letter
+costs at least \(s\). Both formal vectors have degrees between zero and
+\(4j\) and offsets between \(-2j\) and \(2jm\). Equality of their
+evaluations forces a rational \(s\) with reduced positive numerator
+at most \(2j(m+1)\) and denominator at most \(4j\).
+For every such \(s>m\), clear denominators and run the ordinary integer
+recurrence on the evaluated low singleton set. Coincident labels
+denote one value. All 1,862 family/scale cases give contradictions
+at or below nine times the least positive mark. One implementation
+enumerates the formal words by degree and the physical values in their
+ordinary order. Each failed value has only smaller positive divisors,
+so unknown labels above the stated window cannot repair it.
+
+Two independent checks give the same result by different finite
+reductions. The first preserves the operands of a conflicting pair
+unless one operand receives a new monoid expression. The operands
+in the eighteen formal computations have physical value at most \(8s\);
+the 37 exceptional family/scale incidences all fail by \(9s\).
+The second lists the physical values of all monoid words of length
+at most nine. Every possible label expression at weight at most \(9s\)
+has at most this length. Their order, equality and membership in the
+cutoff sublevel are fixed between the rational crossover parameters.
+Testing the physical recurrence at 2,125 single parameters and within
+2,143 open intervals, including the unbounded ones, gives a
+contradiction in every case.
+
+Both endpoints are sharp even for infinite integer sets. Let
+\(H=\{32^j:j\ge1\}\). The sets \(\{0,1\}\cup H\) and
+\(\{0,1,2,3,5,7\}\cup H\) respectively have two and nine as
+their only singleton sum in \([2,9]\). For the second finite core
+the full singleton list is \(0,1,9,12,14\); its pair cap is two.
+Sums involving a high power are unique and exceed 9, by base-32
+digits, and never coincide with a sum of two core marks.
+
+For a set of positive integers with unordered pair-product cap two
+and two least elements \(M<N\), apply the result to the locally finite
+set \(\{\log(x/M):x\in A\}\). It yields a uniquely represented
+product in \([N^2,N^9/M^7]\). Exponentiating the two displayed
+additive examples with any fixed integer base at least two gives
+sharp endpoint examples in this multiplicative form.

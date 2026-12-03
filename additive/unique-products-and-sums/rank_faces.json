@@ -1,0 +1,40 @@
+{
+  "side_3_dimension_2_order_2": {
+    "subsets": 511,
+    "faces_checked": 3559,
+    "codimension": {
+      "0": 511,
+      "1": 1576,
+      "2": 1472
+    }
+  },
+  "side_3_dimension_2_order_3": {
+    "subsets": 511,
+    "faces_checked": 3559,
+    "codimension": {
+      "0": 511,
+      "1": 1576,
+      "2": 1472
+    }
+  },
+  "side_2_dimension_3_order_2": {
+    "subsets": 255,
+    "faces_checked": 3205,
+    "codimension": {
+      "0": 255,
+      "1": 1030,
+      "2": 1176,
+      "3": 744
+    }
+  },
+  "side_2_dimension_3_order_3": {
+    "subsets": 255,
+    "faces_checked": 3205,
+    "codimension": {
+      "0": 255,
+      "1": 1030,
+      "2": 1176,
+      "3": 744
+    }
+  }
+}

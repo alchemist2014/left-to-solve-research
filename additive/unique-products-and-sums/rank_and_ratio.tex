@@ -1,0 +1,189 @@
+\section{Dimension and singleton sums}
+
+\begin{theorem}\label{t:rank}
+Let \(V\subset\mathbb Z_{\ge0}^k\) be infinite, of affine dimension
+\(d\), with \(r_V\le2\). If \(K\) pair sums are singleton and \(K\) is
+finite, then \(K\ge5d+1\).
+\end{theorem}
+\begin{proof}
+By Lemmas~\ref{l:poly} and~\ref{l:edge} its closed convex hull \(P\)
+is a pointed rational polyhedron with vertices in \(V\), and every
+unbounded edge contains infinitely many marks. There are at least
+\(d\) such edges. Indeed slice \(P\) by a strictly positive linear
+objective at a level above all vertex levels. This compact section
+has dimension \(d-1\): translate a relative interior point along a
+nonzero recession direction to reach a sufficiently high level.
+Each of its at least \(d\) vertices lies on a different unbounded
+edge, as in Lemma~\ref{l:edge}. This includes a one-point section
+when \(d=1\).
+
+Along each such ray, its lattice marks form, in primitive coordinates
+from its initial vertex \(a\), an infinite set of nonnegative integers.
+An exposing functional forces any pair representing a total on the
+doubled edge to have both marks on the edge. By
+Theorem~\ref{t:five-infinite}, each edge therefore supplies at least
+six ambient singleton sums. Apart from \(2a\), these lie in the relative
+interior of the doubled edge. Distinct edges have disjoint relative
+interiors after dilation. Furthermore \(2a\) is singleton for every
+vertex \(a\), since the barycenter of a pair equals a vertex only if both
+marks are that vertex. Counting at least five interior sums from each
+edge and at least one vertex sum proves the bound.
+\end{proof}
+
+For products of positive integers at pair cap two, the prime valuation
+model in Theorem~\ref{t:main} has finite prime support when it has
+finitely many singleton products. Its pair counts are unchanged.
+Thus \(K\ge5d+1\) for the affine rank of the valuation vectors as well.
+If \(K\le10\), their hull is one unbounded ray. Its initial lattice
+vertex belongs to the set and its primitive integral direction is
+coordinatewise nonnegative. Consequently the \emph{whole} set has
+the form \(\{a_0 b^j:j\in J\}\) with \(a_0\) its least member,
+\(b\ge2\) integral, and \(0\in J\subset\mathbb Z_{\ge0}\).
+
+\begin{corollary}\label{c:freiman}
+For an infinite set \(A\subset\mathbb Z_{\ge0}\) at pair cap two,
+translate the minimum to zero and suppose that its singleton sums
+number \(K<\infty\). Let \(d\) be its order-two Freiman dimension,
+the real dimension of the functions \(f:A\to\mathbb R\) with \(f(0)=0\)
+and \(f(a)+f(b)=f(c)+f(e)\) whenever \(a+b=c+e\). Then \(K\ge5d+1\).
+In particular \(K\le10\) would force every real-valued Freiman
+homomorphism on the original set to be affine in the original coordinate.
+\end{corollary}
+\begin{proof}
+Use the universal ambient group for Freiman maps \cite[Section~5.5]{taovu},
+normalizing the constant to zero. Form the abelian group \(G\) with symbols \([a]\), imposing \([0]=0\)
+and every numerical pair equality as a relation. For \(a>0\) without
+a singleton at \(0+a\), there are positive \(b,c<a\) with
+\([a]=[b]+[c]\). By descent all marks lie in the monoid of the finitely
+many positive \([s]\) with \(0+s\) singleton. The group \(G\) is
+therefore finitely generated. Numerical evaluation to \(\mathbb Z\)
+factors through \(L=G/\operatorname{Tor}(G)\). The images of the marks
+in \(L\) preserve all pair counts: numerical equalities were imposed
+and equality in \(L\) implies numerical equality by evaluation.
+The free rank of \(L\) is the displayed dimension \(d\), by the
+presentation, and the mark images including zero affinely span it.
+
+The numerical evaluation divided by \(\gcd(A)\) gives a primitive
+integral form \(\ell\) on \(L\). Extend to an integral dual basis.
+Add a sufficiently large integer multiple of \(\ell\) to each other
+basis element to make every form positive on the finitely many
+positive monoid generators. This preserves the basis and embeds the
+marks in a nonnegative integer lattice with affine dimension \(d\).
+Apply Theorem~\ref{t:rank}. The nonconstant ordinary coordinate
+already gives one normalized Freiman map. If \(d=1\) it spans, and
+restoring a constant gives the asserted affine form.
+\end{proof}
+
+Quotienting by torsion preserves pair counts even though torsion can
+occur. For example the finite cap-two set
+\(\{0,3,14,19,25,27,35,37,44,47\}\) has normalized group
+\(\mathbb Z\oplus\mathbb Z/2\). Its repeated sums are
+\(28,38,44,47,50,54,62,72,74\). Writing \(U=[3],V=[14]\), elimination
+of these nine relations leaves the single relation
+\(2(14U-3V)=0\); the coefficients \(14,3\) are coprime.
+The indicator of 14 is a Freiman map into \(\mathbb Z/2\) and
+detects this torsion. The exact checker also constructs rational
+models and checks all pair counts on the 2,048 subsets of
+\(\{0,\ldots,11\}\) containing zero.
+
+\section{An effective finite list at bounded ratio}
+
+Translate a nonempty real set with attained isolated minimum so that
+zero is a mark. If it has a positive mark and finitely many positive
+singleton values, the positive singleton values generate every mark
+by the descent in Theorem~\ref{t:five-infinite}. This implies local
+finiteness. Its least positive mark exists and is itself a singleton
+sum by pairing with zero. Normalize it to one.
+
+For a \emph{finite} set with \(r\) positive singleton values having
+largest normalized value at most \(R\), the largest singleton sum
+is exactly twice the maximum mark. Every mark is therefore a
+combination of at most \(\lfloor R/2\rfloor\) of the \(r\) labels.
+Counting coefficient vectors gives the explicit cardinality bound
+\[
+ |S|\le {\,\lfloor R/2\rfloor+r\choose r}.
+\]
+This bound needs no multiplicity cap.
+
+\begin{theorem}\label{t:list}
+Fix a rational \(R\ge1\) and a total singleton bound \(K\le10\).
+There is a terminating algorithm producing a finite list of rational
+supports containing the positive singleton support of every infinite
+normalized real set of the above kind at cap two with at most \(K\)
+singleton sums and largest label at most \(R\). Each listed support
+has at most one realization. Every such infinite real set is
+affinely equivalent to an integer set. The list can contain supports
+with no infinite realization.
+\end{theorem}
+\begin{proof}
+For each \(1\le r<K\) write the parameter as
+\(\lambda=(1,\lambda_2,\ldots,\lambda_r)\) with strictly increasing
+entries at most \(R\). A node imposes the relations
+\(\lambda\perp W\) for a rational subspace \(W\subset\mathbb Q^r\);
+start with the zero space. Feasibility and a rational sample are
+computable by rational linear inequalities (maximize a common
+positive slack for the strict gaps). Discard infeasible nodes.
+In \(G=\mathbb Z^r/(W\cap\mathbb Z^r)\) the label images \(g_i\)
+are distinct. This quotient is free. Use a feasible rational sample
+as a grading, scaled to integers; the \(g_i\) all have positive
+grade. Grade orders events, while equality is always tested in \(G\).
+The nonnegative label monoid has finite grade sublevels.
+
+If \(G\) has rank one, record the rational parameter determined by
+\(\lambda_1=1\). Otherwise run the forced recurrence in \(G\), starting
+from its prescribed labels, as in Theorem~\ref{t:five-infinite}.
+Positive-positive pairs at a given grade use marks of smaller grade.
+The recurrence must give a contradiction or end with a finite set:
+otherwise it builds an infinite cap-two set with at most \(K\)
+singleton sums. All labels then lie in its sumset, so its marks
+affinely span rank \(\operatorname{rank}G\ge2\). Choose independent
+integral forms positive on all generators by perturbing the strictly
+positive grading rationally and clearing denominators. Their joint
+map embeds the monoid into a nonnegative integer lattice, preserving
+pair equalities. Theorem~\ref{t:rank} gives at least eleven singleton
+sums, a contradiction.
+
+For a contradiction retain the operands of its two conflicting
+positive pairs at a singleton or three pairs at another sum. In
+any consistent specialization some such operand \(s\) must admit
+a new monoid expression. Indeed, if it admits none, its additive
+divisors and their membership decisions persist. Expressions for a
+divisor and its complementary divisor concatenate to an expression
+for \(s\); all these expressions therefore already agree in \(G\).
+Two distinct old divisors cannot become equal, by adding the
+complement of one. This identifies the finite divisor ideals and
+preserves their forced membership by induction. If distinct operands
+of the conflicting pairs merge, their old expressions already give
+a new equality at an operand. Otherwise all persistent operands keep
+the conflicting pairs distinct. This proves the necessary condition.
+
+For a recorded coefficient word \(u_s\in\mathbb N_0^r\) of an operand,
+every new word \(v\) specializing to its value has
+\[
+ \|v\|_1\le\lambda\cdot v=\lambda\cdot u_s\le R\|u_s\|_1 .
+\]
+Branch on the finitely many subspaces
+\(W+\mathbb Q(v-u_s)\) with this bound and \(v-u_s\notin W\).
+If instead the formal recurrence ended in a finite set \(T\), branch
+only on equalities between distinct elements of \(T+T\). Without
+one, the image of \(T\) already has the correct pair counts and
+the prescribed complete singleton support; the numerical recurrence
+then determines it uniquely, excluding an infinite realization.
+These new relations likewise strictly increase \(\dim W\).
+
+The finitely branching tree has depth at most \(r-1\), and every
+applicable infinite specialization reaches a rank-one leaf. Rational
+labels and monoid generation then give a common denominator for all
+marks. The argument also applies with any rational upper bound on
+a given real \(R\). If every leaf is finite or inconsistent, parallel
+simulation of their recurrences eventually certifies the absence of
+an infinite set. No decision of infinite survival at a particular
+leaf is needed to produce the list.
+\end{proof}
+
+For illustration the exact implementation emits eight leaves for
+\(r=2,R=3\), one finite and seven inconsistent. For \(r=3,R=2\)
+it emits seven leaves, all inconsistent. A separate rank-two formal
+node with five labels \(a,b,2a,a+b,2b\), \(a<b<2a\), terminates with
+the three marks \(0,a,b\). These small replays test the algorithm;
+its general termination follows from Theorem~\ref{t:rank}.

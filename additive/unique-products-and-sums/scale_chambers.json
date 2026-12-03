@@ -1,0 +1,242 @@
+{
+  "families": [
+    {
+      "offsets": [
+        0,
+        1
+      ],
+      "terminal": false,
+      "point_cells": 13,
+      "interval_cells": 14,
+      "largest_sample_failure": "9"
+    },
+    {
+      "offsets": [
+        0,
+        1
+      ],
+      "terminal": true,
+      "point_cells": 75,
+      "interval_cells": 76,
+      "largest_sample_failure": "13/2"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2
+      ],
+      "terminal": false,
+      "point_cells": 24,
+      "interval_cells": 25,
+      "largest_sample_failure": "150/17"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2
+      ],
+      "terminal": true,
+      "point_cells": 93,
+      "interval_cells": 94,
+      "largest_sample_failure": "157/45"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "terminal": false,
+      "point_cells": 37,
+      "interval_cells": 38,
+      "largest_sample_failure": "28/5"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "terminal": true,
+      "point_cells": 116,
+      "interval_cells": 117,
+      "largest_sample_failure": "203/61"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "terminal": false,
+      "point_cells": 61,
+      "interval_cells": 62,
+      "largest_sample_failure": "203/41"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "terminal": true,
+      "point_cells": 162,
+      "interval_cells": 163,
+      "largest_sample_failure": "291/91"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7
+      ],
+      "terminal": false,
+      "point_cells": 85,
+      "interval_cells": 86,
+      "largest_sample_failure": "268/57"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7
+      ],
+      "terminal": true,
+      "point_cells": 210,
+      "interval_cells": 211,
+      "largest_sample_failure": "399/127"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7,
+        12
+      ],
+      "terminal": false,
+      "point_cells": 144,
+      "interval_cells": 145,
+      "largest_sample_failure": "419/97"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7,
+        12
+      ],
+      "terminal": true,
+      "point_cells": 330,
+      "interval_cells": 331,
+      "largest_sample_failure": "595/193"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        8
+      ],
+      "terminal": false,
+      "point_cells": 96,
+      "interval_cells": 97,
+      "largest_sample_failure": "267/65"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        8
+      ],
+      "terminal": true,
+      "point_cells": 234,
+      "interval_cells": 235,
+      "largest_sample_failure": "453/145"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ],
+      "terminal": false,
+      "point_cells": 72,
+      "interval_cells": 73,
+      "largest_sample_failure": "29/7"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ],
+      "terminal": true,
+      "point_cells": 186,
+      "interval_cells": 187,
+      "largest_sample_failure": "345/109"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "terminal": false,
+      "point_cells": 48,
+      "interval_cells": 49,
+      "largest_sample_failure": "139/33"
+    },
+    {
+      "offsets": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "terminal": true,
+      "point_cells": 139,
+      "interval_cells": 140,
+      "largest_sample_failure": "263/81"
+    }
+  ],
+  "point_cells": 2125,
+  "interval_cells": 2143,
+  "finite_endpoint_witnesses": {
+    "lower": [
+      2
+    ],
+    "upper": [
+      9
+    ]
+  }
+}

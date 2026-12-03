@@ -1,0 +1,22 @@
+{
+  "subsets_containing_zero": 2048,
+  "rank_one_nontrivial": 1106,
+  "pair_cap_two": 976,
+  "two_torsion_examples_by_size": {},
+  "first_example_in_small_box": null,
+  "torsion_witness": [
+    0,
+    3,
+    14,
+    19,
+    25,
+    27,
+    35,
+    37,
+    44,
+    47
+  ],
+  "witness_integer_row_rank": 8,
+  "witness_mod2_row_rank": 7,
+  "witness_extra_mod2_map": "indicator of 14"
+}

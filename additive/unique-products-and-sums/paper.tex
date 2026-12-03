@@ -11,11 +11,15 @@
 \newcommand{\R}{\mathbb R}
 \title{Unique representations of products and sums under bounded multiplicity}
 \author{Jamar Johnson}
-\date{Version 2, December 2, 2026}
+\date{Version 3, December 3, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let an infinite set of positive integers have bounded multiplicity for products of a fixed number \(h\ge2\) of factors and finitely many uniquely represented products at that order. It contains an infinite subset of one integral geometric progression that preserves all its product multiplicities at every order simultaneously. Thus the corresponding additive and multiplicative existence questions agree at every fixed order and cap. For unordered pairs at cap two, an infinite set of reals with an attained isolated minimum has at least six uniquely represented sums. This gives the same lower bound for products of positive integers. A short relation among singleton values reduces the proof to four exact finite searches. The question of infinitely many such values remains open. Separately, a rational computation classifies finite real sets at pair cap two with at most seven uniquely represented sums.
+Let a locally finite real set of unordered pair-sum multiplicity at most two have least mark zero and least positive mark \(a\). Some sum in \([2a,9a]\) has a unique representation. Both endpoints are sharp, even for infinite integer sets. For positive integers with pair-product multiplicity at most two and two least members \(M<N\), a uniquely represented product lies in \([N^2,N^9/M^7]\).
+
+Every infinite real set with an attained isolated minimum at pair cap two has at least six singleton sums. If their number \(K\) is finite, a nonnegative integer lattice model of affine dimension \(d\) gives \(K\ge5d+1\). Thus a hypothetical infinite integer set bounded below with at most ten singleton sums admits only affine real-valued Freiman homomorphisms. For fixed rational \(R\), a terminating algorithm lists finitely many possible normalized singleton supports for infinite sets with \(K\le10\) and positive label ratio at most \(R\).
+
+For positive integer products, at any fixed order with bounded multiplicity and finitely many singletons, an infinite subset on one integral geometric progression preserves the original counts at every order. At pair cap two the six-singleton lower bound also holds for products. We classify finite real sets at pair cap two with at most seven singleton sums. Whether cap two forces infinitely many singleton values remains open.
 \end{abstract}
 
 \section{Products on one progression at all orders}
@@ -25,6 +29,8 @@ including repetitions. For positive integers write \(r^\times_{A,t}\)
 for the product analogue. We abbreviate the pair functions as \(r_S\)
 and \(r_A^\times\). A singleton is a represented value of multiplicity one.
 
+Erd\H{o}s and Freud asked the additive question for bounded
+pair multiplicity \cite[Section 4.3.3.I, p.~33]{ef}.
 S\'ark\"ozy and S\'os asked whether bounded pair-product multiplicity forces
 infinitely many singleton products \cite[Problem 7.6]{ss}.
 S\'andor constructed an infinite set of nonnegative integers whose pair-sum
@@ -32,7 +38,7 @@ multiplicities are at most three and whose singleton sums are finite in
 number \cite{sandor}. Exponentiating this example answers that product
 question in the negative. The pair converse and the finite real
 classification in this paper appeared in the first version \cite{first}.
-S\'ark\"ozy explicitly asked the additive existence question at cap two
+The higher-order reduction and the six-singleton obstruction appeared in version two \cite{second}. S\'ark\"ozy explicitly asked the additive existence question at cap two
 \cite[Section 4, Problem 1, p.~336]{sarko}. Chen and Lv give a quantitative
 density bound for an infinite additive set with finitely many singleton
 sums \cite{chenlv}. Higher-order representation functions are standard in
@@ -432,6 +438,9 @@ representations. The next theorem treats five singleton values in total.
 
 \input{five_total}
 
+\input{rank_and_ratio}
+\input{scale_two}
+
 \section*{Verification and AI use}
 The principal directed the research. OpenAI Codex (GPT-6) developed the
 mathematical arguments, programs and manuscript. Separate AI agents
@@ -442,10 +451,16 @@ enumeration of all $131{,}072$ subsets of $\{0,\ldots,16\}$ verified
 Theorem~\ref{t:five} on that range. An independent increasing-set
 search visited $1{,}904{,}420$ prefixes on $\{0,\ldots,40\}$,
 confirming the predicted counts of all $968$ qualifying sets with minimum zero in that interval, including the small cardinalities. A second checker also supplies a nonzero integer minor of order $n-2$ for each of the twelve listed patterns. The universal seven-singleton result uses the
-rational chamber proof and its exact enumeration. The higher-order geometric reduction uses the polyhedral proof. Its local alternatives were checked in all 511 nonempty subsets of a \(3\times3\) grid at each order \(2,3,4\). A separate direct integer-product checker enumerated 2,635,520 multisets across subsets of \(\{1,\ldots,12\}\) and orders two through five, verifying 223,228 full-set versus exposed-face counts. Two implementations of the four-singleton obstruction use different finite parameter searches and different recurrence schedules, as detailed in Theorem~\ref{t:four-infinite}. Four graph cases for the five-singleton obstruction are reduced and checked in Theorem~\ref{t:five-infinite}. External peer review and formal
-verification remain outstanding.
+rational chamber proof and its exact enumeration. The higher-order geometric reduction uses the polyhedral proof. Its local alternatives were checked in all 511 nonempty subsets of a \(3\times3\) grid at each order \(2,3,4\). A separate direct integer-product checker enumerated 2,635,520 multisets across subsets of \(\{1,\ldots,12\}\) and orders two through five, verifying 223,228 full-set versus exposed-face counts. Two implementations of the four-singleton obstruction use different finite parameter searches and different recurrence schedules, as detailed in Theorem~\ref{t:four-infinite}. Four graph cases for the five-singleton obstruction are reduced and checked in Theorem~\ref{t:five-infinite}. Additional checkers test face inheritance and independent-coordinate models, replay small rational parameter trees and certify the scale projections. Their exact ranges and settings are given in the respective sections and the source archive. External peer review and formal verification remain outstanding.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{ef} P. Erd\H{o}s and R. Freud, A Sidon-probl\'emak\"or,
+  \emph{Matematikai Lapok} 1991/2, 1--44.
+  \href{https://real-j.mtak.hu/9391/1/MTA_MatematikaiLapok_1991.pdf\#page=89}{Academy scan}.
+\bibitem{taovu} T. Tao and V. Vu, \emph{Additive Combinatorics},
+  Cambridge University Press (2006), Section 5.5.
+  \href{https://doi.org/10.1017/CBO9780511755149}{Publisher}.
+\bibitem{second} J. Johnson, Unique representations of products and sums under bounded multiplicity, version 2, 2026. \href{https://doi.org/10.5281/zenodo.24767524}{Second version}.
 \bibitem{first} J. Johnson, Unique representations of products and sums under bounded multiplicity, version 1, 2026. \href{https://doi.org/10.5281/zenodo.24766786}{Original version}.
 \bibitem{nathanson} M. B. Nathanson, Inverse problems for representation functions in additive number theory. \href{https://arxiv.org/abs/0712.0408}{Author manuscript}.
 \bibitem{ss} A. S\'ark\"ozy and V. T. S\'os, On additive representation
