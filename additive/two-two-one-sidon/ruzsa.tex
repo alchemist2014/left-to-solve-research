@@ -1,0 +1,115 @@
+\section{Anchored mixing in the Ruzsa construction}\label{sec:ruzsa}
+Let \(p>3\) be prime, \(v=p(p-1)\), and identify the cyclic additive
+group with \(\mathbb F_p^\times\times\mathbb F_p\) by
+\(i\mapsto(g^i,i\bmod p)\). The Ruzsa parent consists of its diagonal
+points \((u,u)\), \(u\ne0\). Use the ordinary representatives of
+the affine image \(i\mapsto ai+b\), \(a\) a unit. For a fixed nonzero
+integer frequency \(m\) and \(p>|m|\), the physical character of \(m\)
+at a raw parameter \(y\) is a constant times \(\psi(cy)\chi(y)\),
+where \(\psi\) is nontrivial additive, \(c\ne0\), and \(\chi\) is
+multiplicative. This follows by factoring the cyclic character into its
+two CRT components; the physical affine multiplier is a unit modulo \(p\).
+In particular the one-mark marginals are uniform asymptotically by the
+ordinary Gauss sum bound.
+
+In raw indices the desired modular output is twice the first input, twice
+the second, plus the third and \(4a^{-1}b\). Denote their field parameters
+by \(u,y,z,s\), with \(u\) the distinguished anchor and \(s\) the output.
+For constants \(H\ne0,D\in\mathbb F_p\) this gives
+\[
+ s=Hu^2y^2z=2u+2y+z+D.
+\]
+In each row put \(U=Hu^2,\ B=2u+D\). The two rational maps are
+\[
+ Z_u(y)=\frac{2y+B}{Uy^2-1},\qquad
+ T_u(y)=Uy^2\,\frac{2y+B}{Uy^2-1}.
+\]
+Exclude \(B=0\) or \(UB^2=4\), costing \(O(1)\) rows; the latter is a
+degree-four condition in \(u\). Each excluded row contributes \(O(p)\)
+actual modular completions: each freely chosen \(y\) has at most one
+completion except when numerator and denominator vanish simultaneously,
+which happens at most once in the row and then admits at most \(p-1\)
+values of \(z\). On regular rows the boundedly many zeros, poles and
+missing field parameters cost \(O(1)\) completions per row.
+
+For a fixed anchor and second weighted position form the row matrix of
+complete character sums in the specified free position. We show that its
+bilinear evaluation against arbitrary bounded weights is \(O(p^{7/4})\),
+after subtracting the constant-one matrix at zero frequency. As usual it
+suffices that all but \(O(1)\) row partners have Gram entry \(O(\sqrt p)\),
+while all entries are \(O(p)\): the maximum absolute row sum of the Gram
+matrix is then \(O(p^{3/2})\), and the two weight vectors have norms at
+most \(\sqrt p\). We use the rank-one Weil estimate on smooth curves of
+bounded genus and conductor \cite{weil}. In each nonconstant additive case below a
+simple geometric pole excludes Artin-Schreier degeneracy, also after
+tame multiplicative twists.
+
+\paragraph{Weights on the first and second inputs.}
+Use \(y\) as column and test the third input \(Z_u(y)\).
+For \(u'\ne\pm u\) the simple pole sets \(Uy^2=1\) and \(U'y^2=1\)
+are disjoint. Thus \(c(Z_u-Z_{u'})\) has a simple pole,
+and the row-pair mixed Weil estimate gives \(O(\sqrt p)\). At frequency
+zero each regular cell contributes one outside the omitted \(O(p)\) cells.
+
+\paragraph{Weights on the first and third inputs.}
+Use \(t=z\) as column and test \(y\). Its fiber is the separable
+quadratic \(Ut y^2-2y-(t+B)=0\), with branch polynomial
+\(1+Ut(t+B)\) of two distinct roots by \(UB^2\ne4\).
+Both \(0\) and infinity are unramified; in particular the sheets over
+\(t=0\) have respectively \(y=-B/2\) and \(y=\infty\), the latter a
+simple pole. For each fixed branch value \(t_0\ne0\) there are at most
+three partners with this value, by
+\(1+H(u')^2t_0(t_0+2u'+D)=0\). Outside these partners the two quadratic
+function fields over \(\overline{\mathbb F}_p(t)\) have disjoint branch
+sets; their compositum has degree four and genus one by Riemann-Hurwitz.
+The mixed sheet over zero, taking \(y=\infty,y'=-B'/2\), gives a simple
+pole of \(c(y-y')\). The row-pair Gram entry is \(O(\sqrt p)\).
+At frequency zero the nonzero finite column counts are
+\(1+\eta(1+Ut(t+B))\) up to the bounded punctures, with \(\eta\) the
+quadratic character extended by zero. For centered counts the generic
+row-pair bound follows directly from the nonsquare product of the
+two branch polynomials.
+
+\paragraph{Weights on the first input and output.}
+Use \(t=s\) as column and test \(y\). The map \(T_u\) is separable of
+degree three. Its poles at infinity and the two roots of \(Uy^2=1\)
+are simple. Its derivative is
+\[
+ T'_u(y)=\frac{2Uy(Uy^3-3y-B)}{(Uy^2-1)^2}.
+\]
+The three nonzero roots \(r\) of the displayed cubic are distinct, avoid
+the poles, and give the three distinct nonzero simple branch values
+\(\tau=3r+B=Ur^3\); a repeated root or coincident pole would require
+\(UB^2=4\). The remaining branch value is zero, from \(y=0\).
+For each such moving value \(\tau\), rows having it satisfy the
+degree-five equation
+\[
+ H(u')^2(\tau-2u'-D)^3=27\tau .
+\]
+Thus outside \(O(1)\) partners the branch loci differ. The two
+degree-three fields then have geometrically integral fiber product.
+Indeed, if the cubic defining the first cover became reducible over the
+second function field, it would have a linear factor there. This would
+embed the first field into the second over \(\overline{\mathbb F}_p(t)\).
+As both degrees are three, they would be isomorphic over the base
+and would have the same branch values. The normalization of the
+integral fiber product has genus at most four, by its bidegree \((3,3)\)
+in the two source coordinates. It descends to \(\mathbb F_p\).
+Differences between the row-pair sum and its normalization at branch
+or omitted points are \(O(1)\) by bounded degree. At a geometric mixed
+sheet over \(t=\infty\), take \(y=\infty\) and \(y'\) a finite pole of
+\(T_{u'}\). Both sheets are unramified and \(y-y'\) has a simple pole.
+The multiplicative twists can ramify only where either argument is
+zero or infinite, a bounded set. We obtain the nonzero-frequency Gram
+bound. At frequency zero, a generic row-pair has \(p+O(\sqrt p)\)
+rational points by Hasse-Weil on the normalization. Each single row
+has total \(p+O(1)\), by its free \(y\)-parametrization; subtracting
+the constant-one matrices therefore gives Gram entries \(O(\sqrt p)\).
+
+The independent coordinates are \((x,y,z)\), \((x,z,y)\), and \((x,w,y)\), respectively. In the last chart
+\(z=w-2x-2y\), an integral change of torus coordinates. In particular
+none of the Fourier tests divides a cyclic index by two; such division
+would incur a parity ambiguity because \(v\) is even. A character on
+the fourth slot is absorbed by the two weights and the tested
+character, using \(w=2x+2y+z\). Fourier approximation now gives the
+three claimed anchored weighted limits.

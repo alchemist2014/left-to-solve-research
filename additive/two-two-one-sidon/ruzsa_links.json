@@ -1,0 +1,108 @@
+{
+  "field": [
+    {
+      "prime": 5,
+      "conjugate_tangent_adjustment": 64,
+      "cubic_normalization_hasse": 88,
+      "finite_column_identities": 480,
+      "parameter_pairs": 20,
+      "rational_tangent_adjustment": 24,
+      "regular_rows": 48,
+      "smooth_quadratic_hasse": 76
+    },
+    {
+      "prime": 7,
+      "conjugate_tangent_adjustment": 378,
+      "cubic_normalization_hasse": 642,
+      "finite_column_identities": 2520,
+      "parameter_pairs": 42,
+      "rational_tangent_adjustment": 264,
+      "regular_rows": 180,
+      "smooth_quadratic_hasse": 606
+    },
+    {
+      "prime": 11,
+      "conjugate_tangent_adjustment": 3440,
+      "cubic_normalization_hasse": 6160,
+      "finite_column_identities": 19800,
+      "parameter_pairs": 110,
+      "rational_tangent_adjustment": 2720,
+      "regular_rows": 900,
+      "smooth_quadratic_hasse": 6170
+    },
+    {
+      "prime": 13,
+      "conjugate_tangent_adjustment": 7704,
+      "cubic_normalization_hasse": 14136,
+      "finite_column_identities": 41184,
+      "parameter_pairs": 156,
+      "rational_tangent_adjustment": 6432,
+      "regular_rows": 1584,
+      "smooth_quadratic_hasse": 13764
+    },
+    {
+      "prime": 17,
+      "conjugate_tangent_adjustment": 25728,
+      "cubic_normalization_hasse": 48416,
+      "finite_column_identities": 130560,
+      "parameter_pairs": 272,
+      "rational_tangent_adjustment": 22688,
+      "regular_rows": 3840,
+      "smooth_quadratic_hasse": 48112
+    },
+    {
+      "prime": 19,
+      "conjugate_tangent_adjustment": 42840,
+      "cubic_normalization_hasse": 80820,
+      "finite_column_identities": 209304,
+      "parameter_pairs": 342,
+      "rational_tangent_adjustment": 37980,
+      "regular_rows": 5508,
+      "smooth_quadratic_hasse": 79794
+    }
+  ],
+  "physical": [
+    {
+      "prime": 5,
+      "affine_lifts": 160,
+      "modular_completions": 2048,
+      "ordinary_completions": 32,
+      "source_triples": 10240
+    },
+    {
+      "prime": 7,
+      "affine_lifts": 504,
+      "modular_completions": 15552,
+      "ordinary_completions": 522,
+      "source_triples": 108864
+    },
+    {
+      "prime": 11,
+      "affine_lifts": 12,
+      "modular_completions": 1168,
+      "ordinary_completions": 43,
+      "source_triples": 12000
+    },
+    {
+      "prime": 13,
+      "affine_lifts": 12,
+      "modular_completions": 1770,
+      "ordinary_completions": 90,
+      "source_triples": 20736
+    },
+    {
+      "prime": 17,
+      "affine_lifts": 12,
+      "modular_completions": 3015,
+      "ordinary_completions": 60,
+      "source_triples": 49152
+    },
+    {
+      "prime": 19,
+      "affine_lifts": 12,
+      "modular_completions": 3740,
+      "ordinary_completions": 134,
+      "source_triples": 69984
+    }
+  ]
+}

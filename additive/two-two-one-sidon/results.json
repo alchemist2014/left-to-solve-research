@@ -1,0 +1,158 @@
+[
+  {
+    "family": "bose",
+    "q": 3,
+    "affine_parameter_pairs_covered": 32,
+    "distinct_reduced_translates": 2
+  },
+  {
+    "family": "bose",
+    "q": 5,
+    "affine_parameter_pairs_covered": 192,
+    "tame_six_simple_branch_rows": 10,
+    "physical_coefficients": 100,
+    "quadratic_compact_hasse": 3,
+    "quartic_bounded_genus_checks": 4,
+    "distinct_reduced_translates": 6
+  },
+  {
+    "family": "bose",
+    "q": 7,
+    "affine_parameter_pairs_covered": 768,
+    "tame_six_simple_branch_rows": 36,
+    "physical_coefficients": 504,
+    "quartic_bounded_genus_checks": 44,
+    "quadratic_compact_hasse": 38,
+    "distinct_reduced_translates": 12
+  },
+  {
+    "family": "bose",
+    "q": 9,
+    "affine_parameter_pairs_covered": 2560,
+    "wild_index_three_rows": 92,
+    "physical_coefficients": 1656,
+    "quadratic_compact_hasse": 156,
+    "quartic_bounded_genus_checks": 172,
+    "distinct_reduced_translates": 20
+  },
+  {
+    "family": "bose",
+    "q": 11,
+    "affine_parameter_pairs_covered": 3840,
+    "tame_six_simple_branch_rows": 212,
+    "physical_coefficients": 4664,
+    "quartic_bounded_genus_checks": 662,
+    "quadratic_compact_hasse": 612,
+    "distinct_reduced_translates": 30
+  },
+  {
+    "family": "bose",
+    "q": 13,
+    "affine_parameter_pairs_covered": 960,
+    "tame_six_simple_branch_rows": 41,
+    "physical_coefficients": 1066,
+    "quadratic_compact_hasse": 144,
+    "quartic_bounded_genus_checks": 150,
+    "distinct_reduced_translates": 5
+  },
+  {
+    "family": "bose",
+    "q": 17,
+    "affine_parameter_pairs_covered": 1920,
+    "tame_six_simple_branch_rows": 70,
+    "physical_coefficients": 2380,
+    "quadratic_compact_hasse": 430,
+    "quartic_bounded_genus_checks": 456,
+    "distinct_reduced_translates": 5
+  },
+  {
+    "family": "bose",
+    "q": 19,
+    "affine_parameter_pairs_covered": 1920,
+    "tame_six_simple_branch_rows": 74,
+    "physical_coefficients": 2812,
+    "quadratic_compact_hasse": 470,
+    "quartic_bounded_genus_checks": 513,
+    "distinct_reduced_translates": 5
+  },
+  {
+    "family": "singer",
+    "q": 3,
+    "affine_parameter_pairs_covered": 156,
+    "wild_index_three_rows": 24,
+    "physical_coefficients": 192,
+    "quadratic_compact_hasse": 12,
+    "quartic_bounded_genus_checks": 12,
+    "distinct_reduced_translates": 13
+  },
+  {
+    "family": "singer",
+    "q": 5,
+    "affine_parameter_pairs_covered": 930,
+    "tame_six_simple_branch_rows": 108,
+    "physical_coefficients": 1296,
+    "quadratic_compact_hasse": 135,
+    "quartic_bounded_genus_checks": 144,
+    "distinct_reduced_translates": 31
+  },
+  {
+    "family": "singer",
+    "q": 7,
+    "affine_parameter_pairs_covered": 2052,
+    "tame_six_simple_branch_rows": 336,
+    "physical_coefficients": 5376,
+    "quadratic_compact_hasse": 771,
+    "quartic_bounded_genus_checks": 831,
+    "distinct_reduced_translates": 57
+  },
+  {
+    "family": "singer",
+    "q": 9,
+    "affine_parameter_pairs_covered": 6552,
+    "wild_index_three_rows": 720,
+    "physical_coefficients": 14400,
+    "quadratic_compact_hasse": 2331,
+    "quartic_bounded_genus_checks": 2331,
+    "distinct_reduced_translates": 91
+  },
+  {
+    "family": "singer",
+    "q": 11,
+    "affine_parameter_pairs_covered": 14364,
+    "tame_six_simple_branch_rows": 1296,
+    "physical_coefficients": 31104,
+    "quadratic_compact_hasse": 5346,
+    "quartic_bounded_genus_checks": 5724,
+    "distinct_reduced_translates": 133
+  },
+  {
+    "family": "singer",
+    "q": 13,
+    "affine_parameter_pairs_covered": 600,
+    "tame_six_simple_branch_rows": 61,
+    "physical_coefficients": 1708,
+    "quadratic_compact_hasse": 317,
+    "quartic_bounded_genus_checks": 340,
+    "distinct_reduced_translates": 5
+  },
+  {
+    "family": "singer",
+    "q": 17,
+    "affine_parameter_pairs_covered": 1530,
+    "tame_six_simple_branch_rows": 84,
+    "physical_coefficients": 3024,
+    "quadratic_compact_hasse": 642,
+    "quartic_bounded_genus_checks": 666,
+    "distinct_reduced_translates": 5
+  },
+  {
+    "family": "singer",
+    "q": 19,
+    "affine_parameter_pairs_covered": 1260,
+    "tame_six_simple_branch_rows": 95,
+    "physical_coefficients": 3800,
+    "quadratic_compact_hasse": 819,
+    "quartic_bounded_genus_checks": 849,
+    "distinct_reduced_translates": 5
+  }
+]

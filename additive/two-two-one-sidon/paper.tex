@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\title{Subsets avoiding \(2x+2y+z=w\) in three classical cyclic Sidon constructions}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The largest subset of an affine integer lift of a planar Singer set, quadratic Bose-Chowla set or Ruzsa set that avoids \(2x+2y+z=w\) has relative size \(4/5+o(1)\). Keeping the marks above one fifth of the modulus attains the bound. Every extremizing sequence differs from this upper interval in a vanishing proportion of marks. The result includes both conventions on repeated coordinates, every prime power for the two toric families and every prime field for Ruzsa. For Singer and Bose-Chowla in odd characteristic, the required two-coordinate estimates use a quartic cover of geometric monodromy \(S_4\), including its wild branch in characteristic three. Frobenius squaring gives a separate reduction in characteristic two. The Ruzsa construction uses a degree-three cover.
+\end{abstract}
+
+\section{Statement and scope}
+In the Singer construction take the logarithms of the projective trace-zero line in \(\F_{q^3}^\times/\F_q^\times\), of order \(v=q^2+q+1\), so the set has \(k=q+1\) marks \cite{singer}. In the Bose-Chowla construction take the logarithms of \(\theta+\F_q\) in \(\F_{q^2}^\times\), where \(\theta\notin\F_q\), \(v=q^2-1\) and \(k=q\) \cite{bose}. In Ruzsa's construction take the diagonal of \(\F_p^\times\times\F_p\) under \(i\mapsto(h^i,i\bmod p)\) for a primitive root \(h\). Here \(v=p(p-1)\) and \(k=p-1\) \cite{ruzsa}. Call any resulting subset of \(\Z/v\Z\) \(D\). For a unit \(a\) and arbitrary \(b\) let \(T\) be the representatives of \(aD+b\) in \(\{1,\dots,v\}\). A Sidon set has unique unordered pair sums, with repetition within pairs allowed, and unique representations of nonzero differences.
+\begin{theorem}
+For each family, uniformly in \(a,b\), the largest \(S\subseteq T\) containing no ordinary solution to \(2x+2y+z=w\) has size \((4/5+o(1))k\) as the field order tends to infinity. This remains true if only pairwise-distinct solutions are forbidden. Put \(I=T\cap(v/5,v]\). Under either convention one has
+\[
+ |S\triangle I|/k\le 9(4/5-|S|/k)+o(1).
+\]
+In particular all asymptotically extremal subsets differ from \(I\) by \(o(k)\) marks.
+\end{theorem}
+A preceding paper treats \(Lx+y+z=w\) with two coefficients one \cite{previous}. In the two toric families the new coefficient pattern requires a quartic row map, since the two coordinates at which weights are prescribed can include the output while another coefficient-two coordinate remains free. The equation is imposed on ordinary positive representatives; the algebraic parametrizations are used for the auxiliary congruence. The theorem concerns the three specified constructions. The density of general solution-free subsets of arbitrary integer parents is a different extremal question. The algebraic-group framework for classical Sidon curves is developed in \cite{ffk}.
+
+\section{The three marked-coordinate estimates}
+For modular solutions write the normalized physical coordinates as \((x_0,y_0,z_0,w_0)\in(\mathbb R/\Z)^4\), so \(w_0=2x_0+2y_0+z_0\). The unweighted model is Haar measure on the three independent input coordinates. One-point mark marginals converge to Haar uniformly in the affine parameters by the usual \(O(\sqrt q)\) nonprincipal character estimate for all three parents \cite{previous}.
+\begin{lemma}\label{mix}
+Give the physical marks at \(x\) and at one of \(y,z,w\) arbitrary complex weights of modulus at most one. If their empirical measures divided by \(k\) converge weakly to \(A(s)\,ds\), \(B(s)\,ds\), the weighted solution measure divided by \(k^2\) converges to the Haar model multiplied by these two densities at the chosen coordinates.
+\end{lemma}
+For \((x,y)\) use \(z\) as the free third coordinate. For \((x,z)\) and \((x,w)\) use \(y\). In each case the omitted fourth coordinate is determined without division. A Fourier monomial on the four slots reduces to a frequency on this free slot and two phases absorbed into the arbitrary weights. Writing \(q\) for the field order, it suffices to prove bilinear error \(O(q^{7/4})\) for each fixed nonzero integer physical frequency on this free slot, and the same bound after subtracting the product of the two weight sums for the principal character. Fourier approximation gives the lemma. The two toric estimates below hold for every nonprincipal cyclic character, even for frequencies varying with \(q\). In particular nothing requires a pair estimate with weights at \((z,w)\).
+
+\paragraph{The line character.}
+In the split torus coordinates the trace-one model for Bose-Chowla is \((Y,1-Y)\), and Singer uses \((-Y,-(1-Y))\). One obtains the first model by multiplying its original line by \((\theta-\theta^q)^{-1}\), a cyclic translation. The compactified line has \(q+1\) rational points and boundary among \(0,1,\infty\) geometrically. We use the Lang character calculation of \cite{previous}. In the degree-two torus a Lang fiber above \((s,t)\) is described by \(a^{q^2-1}=s t^q\); in the degree-three quotient an equivalent equation is \(b^{q^2+q+1}=s^{-q}t^{-1}\). The root coordinate identifies the cyclic kernel with all \(v\)-th roots of unity. Consequently every nonprincipal cyclic character is tamely ramified at a simple zero of \(Y\) where \(1-Y\) is a unit, and may ramify only at the three indicated boundary points. The torus equation and sheaves descend over \(\F_q\), whether or not the chosen coordinates themselves descend.
+
+\paragraph{Row equations in odd characteristic.}
+Write \(X,Y,Z,t\) for the geometric line coordinates of the four slots. Over the algebraic closure the group equation is
+\[
+ t=U Y^2Z,\qquad 1-t=V(1-Y)^2(1-Z),\qquad U=A X^2,\quad V=B(1-X)^2
+\]
+with nonzero constants \(A,B\) absorbing all affine changes and chart signs. For fixed \(X\) put
+\[
+ D(Y)=UY^2-V(1-Y)^2,\quad
+ Z(Y)=\frac{1-V(1-Y)^2}{D(Y)},\quad
+ T(Y)=UY^2Z(Y).
+\]
+Remove boundary inputs, \(U,V=1\) (either equality), \(U=V\), and cancellations between the displayed numerators and denominators. Cancellation requires \(Y=\pm1/\sqrt U,\ 1-Y=\pm1/\sqrt V\). For fixed square roots of \(A,B\) the resulting four rational conditions on \(X\) are nonidentities by the pole at zero. Thus only boundedly many rows are removed. Each costs \(O(q)\) ordered solutions, since specifying the second physical input specifies the difference \(w-z=2x+2y\). This is nonzero except for at most two choices of \(y\) per row, each allowing at most \(k\) completions. On all remaining rows the parametrization omits boundedly many boundary points.
+
+\paragraph{Weights on two inputs.}
+For slots \((x,y)\) the kernel at a nonprincipal frequency is \(\chi(Z(Y))\) away from the row boundary. The two zeros \(1\pm1/\sqrt V\) are simple. Pick one. In a second row it maps away from \(0,1,\infty\) except for boundedly many partner inputs: for the fixed \(Y\ne0,1\), the three bad conditions are \(V'(1-Y)^2=1\), \(U'Y^2=1\), \(U'Y^2=V'(1-Y)^2\), all nonidentities of bounded degree in \(X'\). Here and below primes on \(U,V\) denote parameters of the second row. The product character with its partner conjugate therefore ramifies on the common \(Y\)-line. The principal kernel is one apart from the omitted entries.
+
+For slots \((x,z)\), the map \(Y\mapsto Z\) is quadratic. Over target \(Z=s\) its discriminant divided by four is
+\[
+ D_X(s)=UVs^2+(U-V-UV)s+V .
+\]
+The map has two simple poles and two distinct finite branch values, since it is a separable tame quadratic map from a projective line to a projective line. Their product \(1/U\) varies with \(X\), so except for boundedly many partners the quadratic extensions differ and are linearly disjoint. The normalized fiber product is geometrically irreducible of genus at most one by bidegree \((2,2)\). At \(s=1-1/V\), \(Y=0\) is an unramified simple zero: the derivatives of the fiber equation in \(Y,s\) there are \(-2,-V\). For this fixed \(s\ne0,1\), exclude partners with \(V'(1-s)=1,\ U's=1,\ U's+V'(1-s)=0\) or \(D_{X'}(s)=0\). The first three polynomial conditions are nonidentities, and the fourth has degree-four coefficient \(-ABs(1-s)\). All partner sheets there are now unramified with \(Y'\notin\{0,1,\infty\}\), giving isolated ramification of the product character.
+
+\paragraph{Weights on the first input and output.}
+The degree-four map \(T\) has fibers of type \((2,1,1)\) at \(0,1,\infty\), whose double points are \(0,1,\infty\) respectively. For example the other points at zero are \(1\pm1/\sqrt V\), and the other points at one are \(\pm1/\sqrt U\). If \(N\) is the numerator of \(T\), direct differentiation (now in \(Y\)) gives
+\[
+ N'D-ND'=2UVY(1-Y)C(Y),\qquad C(Y)=UY^3+V(1-Y)^3-1.
+\]
+Residual critical points are roots \(r\) of \(C\), with critical value \(\tau=Ur^3\ne0,1,\infty\). The fiber polynomial at this value, up to a nonzero factor, is
+\[
+ (1-Y)^2(Y^2-r^3)-(1-r)^3Y^2.
+\]
+Its coefficients at powers two, three and four of \(Y-r\) are \(-3r(1-r),4r-2,1\), and its lower coefficients vanish.
+
+In characteristic at least five the roots of \(C\) are simple: a repeated root gives \(Ur^2=V(1-r)^2=1\), an excluded cancellation. If distinct \(r,s\) had equal critical values, both \(r/s\) and \((1-r)/(1-s)\) would be cube roots of unity, distinct from each other. This allows only finitely many constant pairs. For each candidate \(r\), the coefficient of \(X\) in \(C(r)\) is \(-2B(1-r)^3\ne0\). Discarding boundedly many rows leaves six distinct, simply branched values. All inertia transpositions generate the geometric monodromy since the projective line has no nontrivial unramified connected cover. The group is transitive, so is \(S_4\).
+
+In characteristic three, \(C=(U-V)Y^3+V-1\) has a single geometric root. Its fiber expansion has multiplicity three after excluding \(r=-1\), again a bounded row condition. Its inertia order is divisible by three. Inertia at zero contains a transposition and is tame there by the \((2,1,1)\) orbit partition. Thus the transitive geometric subgroup of \(S_4\) has order divisible by twelve and contains a transposition, so is \(S_4\). The derivative formula also shows that the residual point has different exponent three.
+
+Fix a residual branch value \(\tau\) of one row. A partner with the same residual value has parameters \(u,s\) satisfying \(u^2s^3=\tau/A\) and \((1-u)^2(1-s)^3=(1-\tau)/B\). Write \(u=ch^3,\ s=dh^{-2}\), where \(c^2d^3=\tau/A\). This parametrizes the first torus equation in every characteristic by coprimality of two and three. The second equation gives the degree-twelve polynomial
+\[
+ (1-ch^3)^2(h^2-d)^3-[(1-\tau)/B]h^6=0.
+\]
+Its leading and constant coefficients are nonzero. Therefore at most twelve exceptional partners share this branch value. For the other partners the two geometric Galois closures \(E,E'\) differ. The subgroup \(\operatorname{Gal}(E/E\cap E')\) is nontrivial and normal in \(S_4\), hence transitive on the four roots. It is the image of \(\operatorname{Gal}(EE'/E')\), so the first quartic stays irreducible over \(E'\). The two degree-four maps thus have a geometrically irreducible fiber product. Its normalization has genus at most nine by bidegree \((4,4)\). At the shared value zero combine the point \(Y=0\) with a simple partner point \(Y'=1\pm1/\sqrt{V'}\). The partner sheet is \'etale, hence \(Y\) still has a simple zero on the normalized product. The quotient character ramifies there.
+
+\paragraph{Converting the row bounds to mixing.}
+For weights fixing a target slot, let the kernel be the sum of \(\chi\) over its marked rational preimages. The inner product of two generic rows is a rank-one character sum on the normalized fiber product, up to \(O(1)\) boundary and singular points by bounded degree. For nonprincipal \(\chi\) the isolated ramification just proved gives \(O(\sqrt q)\) by the tame rank-one Weil bound \cite{weil}. The character remains tame under pullback even over the wild quartic branch. There are at most 24 points above the two boundary triples and the genus is at most nine. For the principal character Hasse-Weil gives \(q+O(\sqrt q)\) points; each row has total \(q+O(1)\), since its source is a rational line. Subtracting one from each entry of this principal kernel therefore gives inner products \(O(\sqrt q)\). For \((x,y)\) the same bounds follow on the common line as above. Each row has only \(O(1)\) exceptional partners with inner product \(O(q)\). Thus the maximum absolute row sum of the Gram matrix is \(O(q^{3/2})\), the kernel operator norm is \(O(q^{3/4})\), and the two bounded weight vectors give error \(O(q^{7/4})\).
+
+\paragraph{Characteristic two.}
+Choose the cyclic translate of the Bose parent giving the trace-one line, and the trace-zero line for Singer. Both are stable under squaring, so \(2D=D\). Since \(v\) is odd, doubling is invertible. For \(T=aD+b\), the separate physical residue maps
+\[
+ (x,y,z,w)\longmapsto (2x,2y,z+b,w+b)
+\]
+are bijections in each slot onto \(T+b\), carrying the modular equation into \(x'+y'+z'=w'\). The three-unit two-mark estimates of \cite{previous} apply uniformly to arbitrary relabeled weights. A nonprincipal character on a free doubled coordinate becomes a character composed with inverse doubling, still nonprincipal even if its frequency varies with \(q\). On a translated slot only a phase changes. At zero frequency the independent product is preserved. This proves Lemma~\ref{mix} for both toric families at all prime powers. The reparametrization is made only in the modular calculation; the ordinary cutoff is taken in the original physical coordinates.
+
+\input{ruzsa}
+
+\section{The sharp density}
+Take a subsequence on which the retained measure normalized by \(k\) tends to \(g(s)\,ds\), \(0\le g\le1\), by ambient equidistribution. On the ordinary simplex \(x,y,z>0,\ w=2x+2y+z<1\), the four retained indicators \(J_i\) obey \(J_x(J_y+J_z+J_w)\le2J_x\) on distinct solutions. The boundary and equal-coordinate slices have Haar measure zero by the unweighted part of Lemma~\ref{mix}. Testing the inequality against nonnegative continuous functions compactly supported inside the simplex and using the three weighted pairs gives
+\[
+ g(x)\{g(y)+g(z)+g(w)\}\le 2g(x)\quad\hbox{almost everywhere.}
+\]
+Assume its mass is positive and set \(a=\operatorname*{ess\,inf}\{s:g(s)>0\}\), \(G(t)=\int_0^t g\). Use coordinates \((w,x,y)\) with \(z=w-2x-2y\). For almost every \(w>5a\) and almost every \(x>a\) with \(g(x)>0,\ 2x<w-3a\), integrate over \(a<y<(w-2x-a)/2\). In this integral \(z\) traverses \((a,w-2x-2a)\) with Jacobian factor \(1/2\). There exist such good \(x\downarrow a\) by the essential-infimum definition. Continuity of \(G\) and \(G(a)=0\) imply
+\[
+ (w-5a)g(w)+2G((w-3a)/2)+G(w-4a)\le 2(w-5a).
+\]
+Bound each missing tail up to \(w\) by its length. The resulting inequality is \((w-5a)G'(w)+3G(w)\le3w-3a\). The affine solution is \(P(w)=(3w+a)/4\). Hence \(((w-5a)^3(G-P))'\le0\) above \(5a\), with zero initial value there. Below \(5a\), \(G(w)\le(w-a)_+\le P(w)\). We obtain
+\[
+ G(1)\le\min\{1-a,(3+a)/4\}\le4/5.
+\]
+For \(\Delta=4/5-G(1)\), the second bound gives \(G(1/5)\le(1/5-a)_+\le4\Delta\); consequently \(\|g-\mathbf1_{[1/5,1]}\|_1=\Delta+2G(1/5)\le9\Delta\). An empty limit also satisfies the claimed bound. The interval endpoints have zero limiting mass, so subsequence compactness gives the uniform discrete inequality in the theorem. Finally the upper interval has \((4/5+o(1))k\) marks and every triple in it satisfies \(2x+2y+z>v\), proving sharpness under both conventions.
+
+\section*{Verification and AI use}
+Exact finite-field computations at odd field sizes through 19 tested 74,082 physical row coefficients. A separate check covered 370,524 derivative values and 339,088 rational critical incidences in ten prime fields through 61. Direct ordinary tests enumerated 730,024 subsets per convention over 4,598 affine parameter pairs in both constructions, including every unit dilation and translation at field sizes 2,3,4,5,7. The even-field modular reparametrization was also checked on 55,254 marked input triples. In six prime fields from 5 through 19, the Ruzsa checker verified 403,848 fiber identities, 148,522 quadratic and 150,262 normalized cubic point-count tests. A direct Ruzsa calculation checked 270,976 ordered triples in 712 affine lifts, including 881 ordinary completions. A separate three-family census computed the two extremal sizes at 44,900 affine parameter pairs from 32 parent/order choices through field order 23. Direct Python enumeration independently checked 81,368 subsets in its 1,902 small parameter pairs through order five. These finite ranges test the algebra and ordinary extraction. The proof of the limiting theorem uses the arguments above. The principal directed the investigation. OpenAI Codex (GPT-6) developed the proofs, computation and manuscript; separate AI reviewers examined the algebraic and continuum arguments. No formal verification or external referee report is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{singer} J. Singer, A theorem in finite projective geometry and some applications to number theory, \emph{Trans. Amer. Math. Soc.} 43 (1938), 377-385. \href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{Article}.
+\bibitem{bose} R. C. Bose and S. Chowla, Theorems in the additive theory of numbers, \emph{Comment. Math. Helv.} 37 (1962/63), 141-147. \href{https://doi.org/10.1007/BF02566968}{Article}.
+\bibitem{ruzsa} I. Z. Ruzsa, Solving a linear equation in a set of integers. I, \emph{Acta Arith.} 65 (1993), 259-282. \href{https://doi.org/10.4064/aa-65-3-259-282}{Article}.
+\bibitem{previous} J. Johnson, Largest subsets avoiding \(Lx+y+z=w\) in three classical cyclic Sidon constructions (2026). \href{https://doi.org/10.5281/zenodo.24766452}{Preprint and verification files}.
+\bibitem{ffk} A. Forey, J. Fres\'an and E. Kowalski, Sidon sets in algebraic geometry. \href{https://people.math.ethz.ch/~kowalski/algebraic-sidon-sets.pdf}{Author manuscript}.
+\bibitem{weil} R. R. Farashahi, P.-A. Fouque, I. E. Shparlinski, M. Tibouchi and J. F. Voloch, Indifferentiable deterministic hashing to elliptic and hyperelliptic curves, \S4, Lemma 1. \href{https://www.normalesup.org/~tibouchi/papers/welldistributed.pdf}{Author manuscript}.
+\end{thebibliography}
+\end{document}

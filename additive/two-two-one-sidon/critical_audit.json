@@ -1,0 +1,62 @@
+[
+  {
+    "characteristic": 3,
+    "derivative_tests": 12,
+    "rational_residual_incidences": 1,
+    "maximum_over_fixed_A_B_t": 1
+  },
+  {
+    "characteristic": 5,
+    "derivative_tests": 80,
+    "rational_residual_incidences": 27,
+    "maximum_over_fixed_A_B_t": 1
+  },
+  {
+    "characteristic": 7,
+    "derivative_tests": 252,
+    "rational_residual_incidences": 125,
+    "maximum_over_fixed_A_B_t": 2
+  },
+  {
+    "characteristic": 11,
+    "derivative_tests": 1100,
+    "rational_residual_incidences": 729,
+    "maximum_over_fixed_A_B_t": 3
+  },
+  {
+    "characteristic": 13,
+    "derivative_tests": 1872,
+    "rational_residual_incidences": 1331,
+    "maximum_over_fixed_A_B_t": 2
+  },
+  {
+    "characteristic": 19,
+    "derivative_tests": 6156,
+    "rational_residual_incidences": 4913,
+    "maximum_over_fixed_A_B_t": 3
+  },
+  {
+    "characteristic": 31,
+    "derivative_tests": 27900,
+    "rational_residual_incidences": 24389,
+    "maximum_over_fixed_A_B_t": 5
+  },
+  {
+    "characteristic": 37,
+    "derivative_tests": 47952,
+    "rational_residual_incidences": 42875,
+    "maximum_over_fixed_A_B_t": 4
+  },
+  {
+    "characteristic": 41,
+    "derivative_tests": 65600,
+    "rational_residual_incidences": 59319,
+    "maximum_over_fixed_A_B_t": 4
+  },
+  {
+    "characteristic": 61,
+    "derivative_tests": 219600,
+    "rational_residual_incidences": 205379,
+    "maximum_over_fixed_A_B_t": 4
+  }
+]

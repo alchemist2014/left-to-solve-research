@@ -1,0 +1,43 @@
+{
+  "sandbox": "read-only inputs, isolated network, cleared environment",
+  "replays": [
+    {
+      "script": "check.py",
+      "source_sha256": "6f1d6c5ccb80d33b03f78a1dad90cf33156455db53860c746cd61184f3411fe7",
+      "output_sha256": "f0fb6c39967ee10a82fed314e72d8be9f31dbb59bd14676949a64bc8908edd15",
+      "checked_against": "results.json"
+    },
+    {
+      "script": "critical_audit.py",
+      "source_sha256": "d99d7f0c3271edb307b0498d8767e1f677bdebbb7088f1bc6191bc71964a6bb3",
+      "output_sha256": "e304515cf03ef3825efabc4807aebb12ea67d18fa5f37e2631a6fbb81508bd2d",
+      "checked_against": "critical_audit.json"
+    },
+    {
+      "script": "physical.py",
+      "source_sha256": "f299a80b55249b4aca4863ec95af475fee02355c9668ba237c92582d0a30b72b",
+      "output_sha256": "1e24ab347f9ee46c16a0f0a18dbb12cfc5a25d93860af5184641ee494d3e2780",
+      "checked_against": "physical.json"
+    },
+    {
+      "script": "ruzsa_links.py",
+      "source_sha256": "11637663e9ac79b8a49d4482d9de7ad189999b665a948a841a86d0cc5563dc65",
+      "output_sha256": "6eb8d5523732bd014c44df0d2703d84707246ad7f6d170280704272835a62541",
+      "checked_against": "ruzsa_links.json"
+    },
+    {
+      "script": "verify.py",
+      "source_sha256": "8d7345b2771fc284e0f0ed57d15315dd87eba9bba035af2f1562c72669b72dfa",
+      "output_sha256": "8047fe63c232999f20c7e62580302f5a6d858ddf008dc98adff7fe77d8c05246",
+      "checked_against": "verification.json"
+    }
+  ],
+  "cpp_replay": {
+    "source_sha256": "1f82932af852929299ef3fe85f8b9eaab6e82efe52641cceaab68c0cad7a54ac",
+    "input_sha256": "1a60c2c25c79a91eb8918f17f731d36942b032e7bf0760d94cfc347351911c70",
+    "output_sha256": "4158828157b9f5adcd305e107bd791a18ae7aca702374de9ee0fb39787f32f1b",
+    "matched": "finite-maxima/maxima.txt",
+    "compiler": "g++ -O2 -std=c++20, isolated read-only input mount"
+  },
+  "pdf_sha256": "24c2e7e00f00af32da0b5988477c10c41606a754dd2dedd761da5a3eefa22d38"
+}

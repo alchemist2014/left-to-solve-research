@@ -1,0 +1,226 @@
+[
+  {
+    "q": 2,
+    "family": "bose",
+    "marks": 2,
+    "affine_pairs": 6,
+    "all_subsets_tested_per_convention": 24,
+    "maxima_all": [
+      2,
+      2
+    ],
+    "maxima_distinct": [
+      2,
+      2
+    ],
+    "frobenius_triples_checked": 48
+  },
+  {
+    "q": 3,
+    "family": "bose",
+    "marks": 3,
+    "affine_pairs": 32,
+    "all_subsets_tested_per_convention": 256,
+    "maxima_all": [
+      2,
+      3
+    ],
+    "maxima_distinct": [
+      3,
+      3
+    ],
+    "frobenius_triples_checked": 0
+  },
+  {
+    "q": 4,
+    "family": "bose",
+    "marks": 4,
+    "affine_pairs": 120,
+    "all_subsets_tested_per_convention": 1920,
+    "maxima_all": [
+      3,
+      4
+    ],
+    "maxima_distinct": [
+      3,
+      4
+    ],
+    "frobenius_triples_checked": 7680
+  },
+  {
+    "q": 5,
+    "family": "bose",
+    "marks": 5,
+    "affine_pairs": 192,
+    "all_subsets_tested_per_convention": 6144,
+    "maxima_all": [
+      3,
+      5
+    ],
+    "maxima_distinct": [
+      4,
+      5
+    ],
+    "frobenius_triples_checked": 0
+  },
+  {
+    "q": 7,
+    "family": "bose",
+    "marks": 7,
+    "affine_pairs": 768,
+    "all_subsets_tested_per_convention": 98304,
+    "maxima_all": [
+      5,
+      7
+    ],
+    "maxima_distinct": [
+      6,
+      7
+    ],
+    "frobenius_triples_checked": 0
+  },
+  {
+    "q": 8,
+    "family": "bose",
+    "marks": 8,
+    "affine_pairs": 12,
+    "all_subsets_tested_per_convention": 3072,
+    "maxima_all": [
+      6,
+      8
+    ],
+    "maxima_distinct": [
+      7,
+      8
+    ],
+    "frobenius_triples_checked": 6144
+  },
+  {
+    "q": 9,
+    "family": "bose",
+    "marks": 9,
+    "affine_pairs": 12,
+    "all_subsets_tested_per_convention": 6144,
+    "maxima_all": [
+      7,
+      9
+    ],
+    "maxima_distinct": [
+      9,
+      9
+    ],
+    "frobenius_triples_checked": 0
+  },
+  {
+    "q": 2,
+    "family": "singer",
+    "marks": 3,
+    "affine_pairs": 42,
+    "all_subsets_tested_per_convention": 336,
+    "maxima_all": [
+      2,
+      3
+    ],
+    "maxima_distinct": [
+      3,
+      3
+    ],
+    "frobenius_triples_checked": 1134
+  },
+  {
+    "q": 3,
+    "family": "singer",
+    "marks": 4,
+    "affine_pairs": 156,
+    "all_subsets_tested_per_convention": 2496,
+    "maxima_all": [
+      3,
+      4
+    ],
+    "maxima_distinct": [
+      3,
+      4
+    ],
+    "frobenius_triples_checked": 0
+  },
+  {
+    "q": 4,
+    "family": "singer",
+    "marks": 5,
+    "affine_pairs": 252,
+    "all_subsets_tested_per_convention": 8064,
+    "maxima_all": [
+      3,
+      5
+    ],
+    "maxima_distinct": [
+      4,
+      5
+    ],
+    "frobenius_triples_checked": 31500
+  },
+  {
+    "q": 5,
+    "family": "singer",
+    "marks": 6,
+    "affine_pairs": 930,
+    "all_subsets_tested_per_convention": 59520,
+    "maxima_all": [
+      4,
+      6
+    ],
+    "maxima_distinct": [
+      5,
+      6
+    ],
+    "frobenius_triples_checked": 0
+  },
+  {
+    "q": 7,
+    "family": "singer",
+    "marks": 8,
+    "affine_pairs": 2052,
+    "all_subsets_tested_per_convention": 525312,
+    "maxima_all": [
+      5,
+      8
+    ],
+    "maxima_distinct": [
+      6,
+      8
+    ],
+    "frobenius_triples_checked": 0
+  },
+  {
+    "q": 8,
+    "family": "singer",
+    "marks": 9,
+    "affine_pairs": 12,
+    "all_subsets_tested_per_convention": 6144,
+    "maxima_all": [
+      7,
+      9
+    ],
+    "maxima_distinct": [
+      8,
+      9
+    ],
+    "frobenius_triples_checked": 8748
+  },
+  {
+    "q": 9,
+    "family": "singer",
+    "marks": 10,
+    "affine_pairs": 12,
+    "all_subsets_tested_per_convention": 12288,
+    "maxima_all": [
+      7,
+      10
+    ],
+    "maxima_distinct": [
+      8,
+      10
+    ],
+    "frobenius_triples_checked": 0
+  }
+]
