@@ -4,6 +4,9 @@ Each source directory contains the paper and its accompanying evidence. The Zeno
 
 | Paper | Source and verification | Archived version |
 | --- | --- | --- |
+| Infinitely occupied residue classes and uniquely represented sums | [Files](infinite-singleton-residues/) | [10.5281/zenodo.24780040](https://doi.org/10.5281/zenodo.24780040) |
+| The growth of automatic sets with bounded additive representations | [Files](automatic-bounded-representations/) | [10.5281/zenodo.24779915](https://doi.org/10.5281/zenodo.24779915) |
+| A Walsh congruence for uniform pair sums in groups of exponent four | [Files](even-length-walsh-obstruction/) | [10.5281/zenodo.24779443](https://doi.org/10.5281/zenodo.24779443) |
 | Even lengths of uniform sum sequences on finite abelian 2-groups | [Files](even-lengths-abelian-sum-sequences/) | [10.5281/zenodo.24778758](https://doi.org/10.5281/zenodo.24778758) |
 | Uniform pair sums of multisets on finite abelian groups | [Files](abelian-sum-sequences/) | [10.5281/zenodo.24777651](https://doi.org/10.5281/zenodo.24777651) |
 | Rigidity of integer lifts of cyclic sets with zero or two sum representations | [Files](cyclic-zero-or-two/) | [10.5281/zenodo.24775939](https://doi.org/10.5281/zenodo.24775939) |
