@@ -1,0 +1,30 @@
+[
+  {
+    "h": 2,
+    "face_totals": 29473,
+    "sets": 4095,
+    "multisets": 92160,
+    "nonunique_anchors": 3544
+  },
+  {
+    "h": 3,
+    "face_totals": 43586,
+    "sets": 4095,
+    "multisets": 272384,
+    "nonunique_anchors": 3960
+  },
+  {
+    "h": 4,
+    "face_totals": 62597,
+    "sets": 4095,
+    "multisets": 691968,
+    "nonunique_anchors": 3960
+  },
+  {
+    "h": 5,
+    "face_totals": 87572,
+    "sets": 4095,
+    "multisets": 1579008,
+    "nonunique_anchors": 3960
+  }
+]

@@ -1,0 +1,269 @@
+% Self-contained section for inclusion after Theorem t:four-infinite.
+% The parent manuscript provides the theorem environments and cross-references.
+\section{Five singleton values at pair cap two}
+
+\begin{theorem}\label{t:five-infinite}
+Let \(S\) be a nonempty subset of the reals with an attained, isolated
+minimum. Count unordered pairs with repetitions. If every sum has at
+most two representations and at most five distinct sums have exactly
+one, then \(S\) is finite. Besides the sets of size at most two, the
+possibilities up to translation, reflection and positive dilation are
+\[
+ \{0,1,2\},\quad \{0,1,2,3\},\quad
+ \{0,1,2,3,5\},\quad\{0,1,2,3,5,7\}.
+\]
+The last two have five singleton sums. Consequently every infinite
+subset of the nonnegative integers at pair cap two has at least six
+singleton sums, and every infinite set of positive integers at pair
+product cap two has at least six singleton products.
+\end{theorem}
+
+\begin{proof}
+Translate the least mark to zero. If there is another mark, there is a
+number \(\delta>0\) bounding all positive marks below. Let \(E\) be the
+positive singleton values. Each mark belongs to the nonnegative integer
+monoid \(\langle E\rangle\): any positive mark \(s\notin E\) has a
+representation besides \(0+s\), with both positive summands at most
+\(s-\delta\). Recursion terminates. Since \(E\) is finite and positive,
+its monoid is locally finite, so representation counts at its elements
+can be processed in increasing order even for a real input. The argument
+for at most three positive labels in Theorem~\ref{t:four-infinite}
+therefore applies here as well: the subsequent rational reductions in
+that proof use no assumption of integrality on the original labels.
+It remains to consider \(|E|=4\); the singleton at zero is additional.
+
+\paragraph{Four relations and their closed classes.}
+For each \(r\in E\) there is a relation
+\[
+ h_r r=\sum_{s\in E\setminus\{r\}}a_{rs}s,\qquad
+ 1\le h_r\le9,\quad a_{rs}\in\mathbb Z_{\ge0}.
+\]
+Otherwise every monoid expression for \(ir\), \(1\le i\le9\), uses
+only \(r\), since one can cancel any copies of \(r\) in a mixed
+expression. All summands in a representation of one of these values
+are thus multiples of \(r\). The only singleton label on that portion
+of the ray is \(r\). The forced marks, in units of \(r\), are
+\(0,1,2,3,5,7,9\). The three positive pairs \(1+9,3+7,5+5\) already
+violate the cap at ten, regardless of other representations there.
+
+Choose one relation per label and direct an edge from \(r\) to each
+\(s\) with \(a_{rs}>0\). A sink will mean a strongly connected
+component with no outgoing edge. Every vertex has an outgoing edge
+and there are no loops. The possible sink sizes are consequently
+two and two, or a unique sink of size two, three or four.
+
+In a sink of size \(k\) the labels can be scaled to a primitive integer
+vector \(v\), each coordinate at most \(9^{k-1}\). To prove this, let
+\(M=\operatorname{diag}(h_i)-(a_{ij})\) on the sink and initially let
+\(v\) denote its positive real vector of labels. The matrix
+\(P_{ij}=a_{ij}v_j/(h_i v_i)\) is irreducible and row stochastic.
+For every vertex \(i\), the principal minor of \(I-P\) obtained by
+deleting \(i\) lies in \((0,1]\). Indeed choose an outgoing neighbor
+independently from each other vertex with its row probabilities.
+By multilinearity, this minor is the expected determinant of the
+resulting deterministic minor. The determinant is zero if a directed
+cycle avoids \(i\), and is one otherwise, by ordering the vertices
+according to their distances to \(i\). A choice routing every vertex
+to \(i\) has positive probability. The same principal minor of \(M\)
+is therefore a positive integer at most \(\prod_{j\ne i}h_j\).
+In particular the nullspace has dimension one and is rational.
+Take its positive primitive integer generator. The \(i\)-th column
+of \(\operatorname{adj}(M)\) is an integer multiple of this generator
+and its \(i\)-th coordinate is the positive principal minor. This gives
+the asserted bound for each coordinate.
+
+\paragraph{Reconstruction and the first lost mark.}
+For a prescribed support, let \(p(s)\) count unordered pairs of earlier
+positive marks with sum \(s\). The full count is \(p(s)+\mathbf1_S(s)\).
+It must be one on a label, and either zero or two elsewhere. Thus one
+can reject or determine the bit at each event, starting from the labels
+and scheduling new sums whenever a mark enters. An empty queue certifies
+that there is no later first mark.
+
+Suppose an isolated choice of labels gives an overflow under this rule,
+but adding further labels makes a solution possible. Some positive old
+mark strictly before the overflowing sum must disappear, since the old
+positive representations would otherwise persist. For the first such
+mark \(s\), some monoid expression of \(s\) uses a new label. Indeed,
+up to the first deletion, each newly present mark is either a new label
+or has a new positive pair containing an earlier new mark: the old
+positive pairs are still present, and an old nonmark can turn into a
+mark off the new labels only by gaining a pair. Induction thus gives
+an expression using a new label for every such newly present mark.
+The first deleted mark is either a new label itself or has acquired
+a positive pair from these additions. This proves the claim.
+
+\paragraph{Two small terminal configurations.}
+The isolated two-label check in Theorem~\ref{t:four-infinite} tested
+all 31 coprime \(m<n\le10\); 30 pairs fail by integer coordinate 57.
+The remaining labels \(1,2\) give the marks \(0,1\).
+With these two labels and two more labels \(b<c\), one has \(b\le14\).
+For suppose \(b>14\). Below \(b\) the only marks are \(0,1\). Unless
+\(c=b+j\) with \(1\le j\le4\), the row \(b,b+1,\ldots,b+4\) is forced:
+before \(b+4<2b\) a positive pair with a high mark can only use
+the low mark 1, and a second, noncongruent row cannot reach this row.
+Five equally spaced marks already violate cap two. In the remaining
+cases the occupied offsets in the first row are \(0,\ldots,j-1\).
+For a later row \(rb+s\), add the preceding bit at offset \(s-1\) to
+the pair count from strictly lower positive rows. Their row indices
+must sum to \(r\) and their offsets to \(s\). The following table gives
+all offsets in completed rows, or the first decisive ones.
+\[
+\begin{array}{c|c|c|l}
+j& r=2&r=3&\text{contradiction}\\ \hline
+1&0,1,2,3,4&&\text{five consecutive marks}\\
+2&2,3,4,5,6&&\text{five consecutive marks}\\
+3&0,3&0,2,4& r=4,\ s=2\text{ has three prior pairs}\\
+4&0,5&0,2,5,7& r=4,\ s=2\text{ has three prior pairs}
+\end{array}
+\]
+There are no skipped starts at nonintegral offsets: the labels have
+integer offsets, and each earlier offset is obtained from a scheduled
+pair. Completed rows have largest offset at most seven, so here no
+pair of their offsets can cross a row boundary. This verifies the
+argument for arbitrary real \(b\).
+
+The two terminal three-label configurations have marks
+\(\{0,\delta,\ldots,h\delta\}\), \(h=2,3\). A single further label \(x\)
+must satisfy \(x\le(2h+3)\delta\). Otherwise \(x\) is a mark since
+it is beyond twice the old maximum. Below \(2x\) its row bits at
+\(x+j\delta\) start with one and each later bit is one precisely when
+exactly one of the preceding \(h\) bits is one. All high marks in this range
+are on the row. For \(h=2\) the first eight bits are \(11011011\);
+the offsets \(0+7,1+6,3+4\) coincide. For \(h=3\) the first ten
+bits are \(1100110011\), giving \(0+9,1+8,4+5\). Both violate the cap.
+
+\paragraph{Two sinks of size two.}
+After scaling, the labels are \(m,n,tu,tv\) with coprime pairs
+\(m<n\le10,\ u<v\le10,\ t>0\). If the first pair fails by coordinate
+\(H\), the first-lost-mark argument gives \(i+tj\) integral and at
+most \(H\), for integers \(i\ge0,\ j>0\). Hence \(t=p/q\) in lowest
+terms with \(p\le H\). Interchange the axes to get \(q\le V\) if
+the second pair fails by coordinate \(V\). If only the first fails,
+the other pair is \(1,2\) and \(m/t\le14\) whenever \(m/t>2\) by
+the preceding row argument. Thus \(q\le14p/m\).
+If both terminate, arrange \(t>1\); then \(t\le14\).
+Consider \(t+i\), \(0\le i\le4\). If any equals \(i'+j't\) with
+nonnegative integers \(i',j'\) and \(j'\ne1\), then \(p\le18,q\le4\):
+for \(j'=0\) the ratio is integral, otherwise \((j'-1)t=i-i'\le4\).
+Without such an equality the only horizontal marks through four are
+\(0,1\) (add \(t\) to see that a foreign representation there would
+also give a forbidden row equality). All expressions for the row have
+second coordinate one, and its only singleton label is \(t\); hence
+\(t,t+1,\ldots,t+4\) are forced and violate the cap. This exhausts the
+possible slopes, including a priori irrational ones.
+
+\paragraph{One sink of size two.}
+Normalize its labels to coprime \(m<n\le10\); write \(x<y\) for the
+remaining two. Their relations are
+\[
+ h x=j y+u,\qquad k y=\ell x+v,\qquad u,v\in\langle m,n\rangle .
+\]
+At least one of \(u,v\) is positive, because the sink is unique; here
+\(h,k\le10\) and \(j,\ell\ge0\). Consequently
+\(0<D=hk-j\ell\le100\), and \(Dx,Dy\) are integral. If the sink
+alone fails, \(x\) is at most the largest mark before its failure
+by the first-lost-mark argument. Otherwise \(x\le14\) as above.
+For each such rational \(x\) run the three old labels. If they fail,
+some positive old mark \(s\) satisfies
+\[
+ s=i y+j' x+z,\qquad i\ge1,\quad j'\ge0,\quad z\in\langle m,n\rangle.
+\]
+All choices with \(y>x\) are enumerated by nonnegative integer loops.
+If the triple terminates, the preceding row argument bounds \(y\) by
+\(9\delta\); the checker allows \(16\delta\). When \(x=A/d\) in lowest
+terms, the second relation also shows that the denominator of \(dy\)
+is at most ten. In both branches discard joint denominators exceeding
+100, test the two relations and run the forced reconstruction.
+
+\paragraph{One sink of size three.}
+Its primitive labels \(a,b,c\) lie in \([1,81]\); the checker uses the
+larger box \([1,100]\) and retains all triples admitting internal
+relations with multipliers at most ten. The outside label \(x=m/d\)
+in lowest terms has \(d\le10\) since a short multiple belongs to
+\(\langle a,b,c\rangle\). If the isolated triple fails at \(F\), then
+\(m\le F\): a monoid expression of an integer involving \(x\) must
+use a positive multiple of \(d\) copies of it, contributing at least
+\(m\). Apply this to the first lost mark. If the triple terminates,
+the preceding bound on \(x\) applies. These finite intervals require
+no ordering assumption on \(x\) relative to the three sink labels.
+
+\paragraph{One sink of size four.}
+The cofactor bound puts every primitive label in \([1,729]\). The
+first census searches this box, retaining primitive quadruples for
+which each of the two smallest labels admits a relation with multiplier
+at most ten. For each fixed smallest pair \(d<a\), the candidates for
+\(b,c\), \(a<b<c\le729\), are obtained from the nonnegative integer
+solutions of \(h d=i a+j b+k c\), and analogously with \(a,d\)
+interchanged. A relation involving only the other fixed label imposes
+no restriction on \(b,c\) for that pass. The intersection contains
+every eligible quadruple. All retained cases are reconstructed.
+
+A second independent census selects candidates from the operands of
+concrete conflicting pairs. If a mark \(s\) forced from old labels has
+no monoid expression involving a new label, it remains forced after
+adjoining the new labels: every additive divisor of \(s\), together with
+its complementary divisor, likewise has no expression involving them.
+Induction over the divisors preserves their membership bits. Thus if
+chosen marks already produce forbidden pairs, some operand \(s\) in
+these pairs must have a mixed expression
+\[
+ s=i d+j a+k b+\ell c,\qquad k+\ell>0.
+\]
+Apply this both to the isolated \(d,a\) recurrence and to each
+single-label conflict \(r+9r=3r+7r=5r+5r\) that the other fixed label
+cannot already disrupt. For fixed \(b\), enumerate the positive
+remainders \(s-id-ja\); divisibility of a remainder by \(b\) permits
+any \(c\), and otherwise \(c\) must divide a remainder minus some
+multiple of \(b\). Intersecting these necessary conditions selects
+different candidates for a separately implemented event recurrence.
+
+\paragraph{Exact results.}
+Each entry in the middle column counts full four-label reconstructions
+for that branch. Choices of a designated sink may repeat an underlying
+quadruple. The four-label box also includes systems that fail the
+untested relations.
+\[
+\begin{array}{l|r|r}
+\text{sink sizes or tested box}&\text{reconstructions}&
+   \text{finite, before removing duplicates}\\ \hline
+2,\ 2&222{,}856&3\\
+2&1{,}750{,}797&17\\
+3&6{,}377{,}189&15\\
+4\text{ (short-relation filter)}&619{,}956{,}941&4\\
+4\text{ (conflicting-pair filter)}&93{,}602{,}083&4
+\end{array}
+\]
+All other queues give an explicit contradiction. The full union of
+primitive, positively oriented outputs is
+\[
+\begin{array}{c|l}
+ E& S\\ \hline
+1,7,8,10&0,1,2,3,5\\
+1,9,12,14&0,1,2,3,5,7\\
+2,3,9,10&0,2,3,4,5\\
+2,5,13,14&0,2,4,5,6,7
+\end{array}
+\]
+Their unordered pair sums give the displayed singleton supports
+directly. Reflection identifies the last two rows with the first two.
+This proves the additive assertion, including the exclusion of infinite
+sets with these singleton supports, which the finite-endpoint argument
+in Theorem~\ref{t:five} alone cannot establish. For a nonempty set
+\(A\) of positive integers, the map \(a\mapsto\log(a/\min A)\)
+gives a real set with isolated minimum and carries equal products
+exactly to equal sums. Alternatively Theorem~\ref{t:main} transfers the
+lower bound using the exponent set on its exposed progression.
+\end{proof}
+
+The argument applies also after reflection to sets with an attained
+isolated maximum. It requires no discreteness elsewhere as an input.
+There is no uniform upper bound on the position of the sixth singleton.
+For every integer \(M>10\) the set
+\[
+ \{0,1,2,3,5\}\cup\{M^j:j\ge1\}
+\]
+has cap two and first six singleton sums \(0,1,7,8,10,M\).
+Indeed low--low sums are at most ten and all pairs using a power of
+\(M\) are distinguished by their base-\(M\) digits. The question of
+infinitely many singleton values at cap two remains open.

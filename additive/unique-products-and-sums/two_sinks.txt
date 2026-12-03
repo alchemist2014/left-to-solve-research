@@ -1,0 +1,8 @@
+broken_generator_pairs 30
+raw_slope_patterns 425958
+distinct_primitive_label_sets 222856
+labels 1 7 8 10 marks 0 1 2 3 5
+labels 1 9 12 14 marks 0 1 2 3 5 7
+labels 2 3 9 10 marks 0 2 3 4 5
+inconsistent 222853
+max_failure 1729

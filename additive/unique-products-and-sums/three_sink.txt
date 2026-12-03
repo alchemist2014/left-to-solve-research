@@ -1,0 +1,15 @@
+finite labels 1 7 8 10 marks 0 1 2 3 5
+finite labels 1 9 12 14 marks 0 1 2 3 5 7
+finite labels 2 3 9 10 marks 0 2 3 4 5
+finite labels 2 5 13 14 marks 0 2 4 5 6 7
+grid_triples 161700
+primitive 135739
+internal 24551
+finite_bases 2
+largest_base_failure 289
+quadruples_with_designated_triple 6377189
+outside_label_before_smallest 2549587
+failed 6377174
+finite 15
+distinct_finite_quadruples 4
+max_scaled_first_failure 2179

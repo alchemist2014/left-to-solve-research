@@ -1,0 +1,41 @@
+bound 729 range 1 20 pairs 1890 candidates 75501107 primitive 63767078 failed 63767074 finite 4 latest_detected_overflow 2916
+marks 0 1 2 3 5
+marks 0 1 2 3 5 7
+marks 0 2 3 4 5
+marks 0 2 4 5 6 7
+bound 729 range 21 40 pairs 5490 candidates 72439709 primitive 59751481 failed 59751481 finite 0 latest_detected_overflow 2916
+bound 729 range 41 60 pairs 9090 candidates 66351885 primitive 53385591 failed 53385591 finite 0 latest_detected_overflow 2916
+bound 729 range 61 80 pairs 12386 candidates 60693001 primitive 48553243 failed 48553243 finite 0 latest_detected_overflow 2916
+bound 729 range 81 100 pairs 12730 candidates 56437965 primitive 44589077 failed 44589077 finite 0 latest_detected_overflow 2916
+bound 729 range 101 120 pairs 12330 candidates 52458938 primitive 40858889 failed 40858889 finite 0 latest_detected_overflow 2916
+bound 729 range 121 140 pairs 11930 candidates 47147658 primitive 36751093 failed 36751093 finite 0 latest_detected_overflow 2916
+bound 729 range 141 160 pairs 11530 candidates 43918242 primitive 33821068 failed 33821068 finite 0 latest_detected_overflow 2916
+bound 729 range 161 180 pairs 11130 candidates 40767572 primitive 31101030 failed 31101030 finite 0 latest_detected_overflow 2916
+bound 729 range 181 200 pairs 10730 candidates 36462280 primitive 27858585 failed 27858585 finite 0 latest_detected_overflow 2916
+bound 729 range 201 220 pairs 10330 candidates 33138793 primitive 25169933 failed 25169933 finite 0 latest_detected_overflow 2916
+bound 729 range 221 240 pairs 9930 candidates 30081108 primitive 22521511 failed 22521511 finite 0 latest_detected_overflow 2916
+bound 729 range 241 260 pairs 9530 candidates 26418487 primitive 20012241 failed 20012241 finite 0 latest_detected_overflow 2916
+bound 729 range 261 280 pairs 9130 candidates 24038682 primitive 17936023 failed 17936023 finite 0 latest_detected_overflow 2017
+bound 729 range 281 300 pairs 8730 candidates 20791325 primitive 15451036 failed 15451036 finite 0 latest_detected_overflow 2057
+bound 729 range 301 320 pairs 8330 candidates 18139523 primitive 13578138 failed 13578138 finite 0 latest_detected_overflow 2097
+bound 729 range 321 340 pairs 7930 candidates 15830382 primitive 11721963 failed 11721963 finite 0 latest_detected_overflow 2137
+bound 729 range 341 360 pairs 7530 candidates 13884514 primitive 10233772 failed 10233772 finite 0 latest_detected_overflow 2177
+bound 729 range 361 380 pairs 7130 candidates 11637970 primitive 8628303 failed 8628303 finite 0 latest_detected_overflow 2183
+bound 729 range 381 400 pairs 6730 candidates 9991804 primitive 7346023 failed 7346023 finite 0 latest_detected_overflow 1929
+bound 729 range 401 420 pairs 6330 candidates 8350416 primitive 6109064 failed 6109064 finite 0 latest_detected_overflow 1989
+bound 729 range 421 440 pairs 5930 candidates 6707882 primitive 4962748 failed 4962748 finite 0 latest_detected_overflow 2049
+bound 729 range 441 460 pairs 5530 candidates 5591269 primitive 4094974 failed 4094974 finite 0 latest_detected_overflow 2094
+bound 729 range 461 480 pairs 5130 candidates 4481365 primitive 3261677 failed 3261677 finite 0 latest_detected_overflow 1929
+bound 729 range 481 500 pairs 4730 candidates 3449449 primitive 2540324 failed 2540324 finite 0 latest_detected_overflow 1953
+bound 729 range 501 520 pairs 4330 candidates 2658547 primitive 1933349 failed 1933349 finite 0 latest_detected_overflow 1977
+bound 729 range 521 540 pairs 3930 candidates 1997165 primitive 1452057 failed 1452057 finite 0 latest_detected_overflow 1989
+bound 729 range 541 560 pairs 3530 candidates 1411998 primitive 1036385 failed 1036385 finite 0 latest_detected_overflow 2016
+bound 729 range 561 580 pairs 3130 candidates 950967 primitive 694096 failed 694096 finite 0 latest_detected_overflow 2034
+bound 729 range 581 600 pairs 2730 candidates 618148 primitive 450834 failed 450834 finite 0 latest_detected_overflow 2052
+bound 729 range 601 620 pairs 2330 candidates 347934 primitive 258420 failed 258420 finite 0 latest_detected_overflow 2076
+bound 729 range 621 640 pairs 1930 candidates 149400 primitive 111457 failed 111457 finite 0 latest_detected_overflow 2094
+bound 729 range 641 660 pairs 1530 candidates 20708 primitive 15478 failed 15478 finite 0 latest_detected_overflow 2109
+bound 729 range 661 680 pairs 1130 candidates 0 primitive 0 failed 0 finite 0 latest_detected_overflow 0
+bound 729 range 681 700 pairs 730 candidates 0 primitive 0 failed 0 finite 0 latest_detected_overflow 0
+bound 729 range 701 720 pairs 330 candidates 0 primitive 0 failed 0 finite 0 latest_detected_overflow 0
+bound 729 range 721 729 pairs 21 candidates 0 primitive 0 failed 0 finite 0 latest_detected_overflow 0

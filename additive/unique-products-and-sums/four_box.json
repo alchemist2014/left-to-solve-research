@@ -1,0 +1,20 @@
+{
+  "bound": 729,
+  "blocks": 37,
+  "source_sha256": "8ed54b322f872646d61a5ac6cbe51c435596fec832f407eba70af7647da0a3f5",
+  "counts": {
+    "pairs": 237837,
+    "candidates": 792866193,
+    "primitive": 619956941,
+    "failed": 619956937,
+    "finite": 4
+  },
+  "finite_mark_sets": [
+    "marks 0 1 2 3 5",
+    "marks 0 1 2 3 5 7",
+    "marks 0 2 3 4 5",
+    "marks 0 2 4 5 6 7"
+  ],
+  "largest_detected_overflow": 2916,
+  "elapsed_seconds": 42.71
+}

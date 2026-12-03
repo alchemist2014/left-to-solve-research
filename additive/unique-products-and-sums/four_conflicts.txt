@@ -1,0 +1,41 @@
+finite 1 7 8 10
+finite 1 9 12 14
+finite 2 3 9 10
+finite 2 5 13 14
+range 1 20 bound 729 raw 9329663 primitive 7524224 fail 7524220 finite 4 latest 2916
+range 21 40 bound 729 raw 11888198 primitive 9022388 fail 9022388 finite 0 latest 2916
+range 41 60 bound 729 raw 12835051 primitive 9469809 fail 9469809 finite 0 latest 2916
+range 61 80 bound 729 raw 12738596 primitive 9341288 fail 9341288 finite 0 latest 2916
+range 81 100 bound 729 raw 11277529 primitive 8098331 fail 8098331 finite 0 latest 2916
+range 101 120 bound 729 raw 10000257 primitive 7086928 fail 7086928 finite 0 latest 2916
+range 121 140 bound 729 raw 8770533 primitive 6231971 fail 6231971 finite 0 latest 2916
+range 141 160 bound 729 raw 7615935 primitive 5331177 fail 5331177 finite 0 latest 2916
+range 161 180 bound 729 raw 6737693 primitive 4637421 fail 4637421 finite 0 latest 2916
+range 181 200 bound 729 raw 5724321 primitive 3968328 fail 3968328 finite 0 latest 2916
+range 201 220 bound 729 raw 5124504 primitive 3493706 fail 3493706 finite 0 latest 2916
+range 221 240 bound 729 raw 4755018 primitive 3184449 fail 3184449 finite 0 latest 2916
+range 241 260 bound 729 raw 3941792 primitive 2675651 fail 2675651 finite 0 latest 2916
+range 261 280 bound 729 raw 3489173 primitive 2303802 fail 2303802 finite 0 latest 2017
+range 281 300 bound 729 raw 2930485 primitive 1929133 fail 1929133 finite 0 latest 2057
+range 301 320 bound 729 raw 2469273 primitive 1618250 fail 1618250 finite 0 latest 2097
+range 321 340 bound 729 raw 2237480 primitive 1446695 fail 1446695 finite 0 latest 2137
+range 341 360 bound 729 raw 2016307 primitive 1282498 fail 1282498 finite 0 latest 2177
+range 361 380 bound 729 raw 1662460 primitive 1080171 fail 1080171 finite 0 latest 2183
+range 381 400 bound 729 raw 1396645 primitive 892690 fail 892690 finite 0 latest 1926
+range 401 420 bound 729 raw 1166392 primitive 743432 fail 743432 finite 0 latest 1989
+range 421 440 bound 729 raw 901033 primitive 587654 fail 587654 finite 0 latest 2040
+range 441 460 bound 729 raw 737263 primitive 472226 fail 472226 finite 0 latest 1872
+range 461 480 bound 729 raw 622101 primitive 393752 fail 393752 finite 0 latest 1929
+range 481 500 bound 729 raw 460579 primitive 301218 fail 301218 finite 0 latest 1944
+range 501 520 bound 729 raw 338763 primitive 215741 fail 215741 finite 0 latest 1962
+range 521 540 bound 729 raw 227438 primitive 145131 fail 145131 finite 0 latest 1986
+range 541 560 bound 729 raw 120600 primitive 78857 fail 78857 finite 0 latest 2016
+range 561 580 bound 729 raw 49661 primitive 32381 fail 32381 finite 0 latest 2034
+range 581 600 bound 729 raw 11066 primitive 6969 fail 6969 finite 0 latest 2040
+range 601 620 bound 729 raw 6265 primitive 4099 fail 4099 finite 0 latest 2017
+range 621 640 bound 729 raw 2585 primitive 1619 fail 1619 finite 0 latest 2051
+range 641 660 bound 729 raw 137 primitive 94 fail 94 finite 0 latest 2065
+range 661 680 bound 729 raw 0 primitive 0 fail 0 finite 0 latest 0
+range 681 700 bound 729 raw 0 primitive 0 fail 0 finite 0 latest 0
+range 701 720 bound 729 raw 0 primitive 0 fail 0 finite 0 latest 0
+range 721 729 bound 729 raw 0 primitive 0 fail 0 finite 0 latest 0

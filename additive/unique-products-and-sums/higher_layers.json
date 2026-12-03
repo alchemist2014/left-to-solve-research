@@ -1,0 +1,23 @@
+{
+  "2": {
+    "sets": 511,
+    "layer_inputs": 2856,
+    "descent_alternatives": 1330,
+    "lower_layer_alternatives": 640,
+    "forward_alternatives": 544
+  },
+  "3": {
+    "sets": 511,
+    "layer_inputs": 2856,
+    "descent_alternatives": 1790,
+    "lower_layer_alternatives": 896,
+    "forward_alternatives": 748
+  },
+  "4": {
+    "sets": 511,
+    "layer_inputs": 2856,
+    "descent_alternatives": 1902,
+    "lower_layer_alternatives": 1008,
+    "forward_alternatives": 748
+  }
+}

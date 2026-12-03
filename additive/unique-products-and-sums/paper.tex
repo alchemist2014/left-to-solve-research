@@ -11,167 +11,154 @@
 \newcommand{\R}{\mathbb R}
 \title{Unique representations of products and sums under bounded multiplicity}
 \author{Jamar Johnson}
-\date{December 2, 2026}
+\date{Version 2, December 2, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let an infinite set of positive integers have bounded unordered pair-product
-multiplicity and only finitely many uniquely represented products. We prove
-that it contains an infinite subset of a single geometric progression whose
-pair products retain their exact multiplicities in the whole set. Thus, for
-each fixed multiplicity bound, the additive and multiplicative existence
-questions are equivalent. The proof shows that every unbounded edge of the
-closed convex hull of the prime-valuation vectors contains infinitely many
-of those vectors. Separately, we classify up to affine equivalence all finite
-real sets with pair-sum multiplicities at most two and at most five uniquely
-represented sums. An exact rational computation extends the full classification to seven
-such sums and gives an explicit parametrization of the corresponding
-finite sets of positive integers with bounded product multiplicity.
+Let an infinite set of positive integers have bounded multiplicity for products of a fixed number \(h\ge2\) of factors and finitely many uniquely represented products at that order. It contains an infinite subset of one integral geometric progression that preserves all its product multiplicities at every order simultaneously. Thus the corresponding additive and multiplicative existence questions agree at every fixed order and cap. For unordered pairs at cap two, an infinite set of reals with an attained isolated minimum has at least six uniquely represented sums. This gives the same lower bound for products of positive integers. A short relation among singleton values reduces the proof to four exact finite searches. The question of infinitely many such values remains open. Separately, a rational computation classifies finite real sets at pair cap two with at most seven uniquely represented sums.
 \end{abstract}
 
-\section{Products on one progression}
-For a set $S$ in an additive semigroup write $r_S(s)$ for the number of
-unordered pairs in $S$ summing to $s$, with equal summands permitted.
-For positive integers define $r_A^\times(t)$ by counting unordered
-factorizations $t=aa'$, again allowing equality. A singleton sum or
-product is a value with exactly one representation.
+\section{Products on one progression at all orders}
+For a set \(S\) in an additive semigroup let \(r_{S,t}(s)\) be the
+number of unordered multisets of exactly \(t\) elements with sum \(s\),
+including repetitions. For positive integers write \(r^\times_{A,t}\)
+for the product analogue. We abbreviate the pair functions as \(r_S\)
+and \(r_A^\times\). A singleton is a represented value of multiplicity one.
 
-S\'ark\"ozy and S\'os asked whether bounded product multiplicity forces
+S\'ark\"ozy and S\'os asked whether bounded pair-product multiplicity forces
 infinitely many singleton products \cite[Problem 7.6]{ss}.
-S\'andor constructed an infinite set of nonnegative integers with at
-most three unordered representations per sum and only finitely many
-singleton sums \cite{sandor}. Exponentiating this earlier example answers
-the bounded-multiplicity product question in the negative. The converse
-direction, including preservation of the multiplicity on a subset of the
-original set, is the subject of our first theorem. S\'ark\"ozy explicitly
-asked the more restrictive additive question at bound two
-\cite[Section 4, Problem 1, p.~336]{sarko}. Chen and Lv proved a
-quantitative lower bound for the counting function of any infinite
-additive set having only finitely many singleton sums \cite{chenlv}.
+S\'andor constructed an infinite set of nonnegative integers whose pair-sum
+multiplicities are at most three and whose singleton sums are finite in
+number \cite{sandor}. Exponentiating this example answers that product
+question in the negative. The pair converse and the finite real
+classification in this paper appeared in the first version \cite{first}.
+S\'ark\"ozy explicitly asked the additive existence question at cap two
+\cite[Section 4, Problem 1, p.~336]{sarko}. Chen and Lv give a quantitative
+density bound for an infinite additive set with finitely many singleton
+sums \cite{chenlv}. Higher-order representation functions are standard in
+additive semigroup theory \cite{nathanson}; the conclusion here concerns
+an actual subset of the original positive integers.
 
 \begin{theorem}\label{t:main}
-Suppose $A\subset\N$ is infinite, $r_A^\times\le g<\infty$, and
-only finitely many products have multiplicity one. There are integers
-$m\ge1$, $b\ge2$, and an infinite $J\subset\Z_{\ge0}$ containing zero
-such that $mb^j\in A$ for every $j\in J$ and
+Fix \(h\ge2\) and \(g<\infty\). Suppose \(A\subset\N\) is infinite,
+\(r^\times_{A,h}\le g\), and only finitely many \(h\)-fold products have
+multiplicity one. There are integers \(m\ge1,\ b\ge2\) and an infinite
+\(J\subset\Z_{\ge0}\) containing zero with \(mb^j\in A\) for all \(j\in J\).
+The \emph{same} progression satisfies simultaneously for every \(t\ge1\)
 \[
- r_A^\times(m^2 b^s)=r_J(s)\qquad(s\in J+J).
+ r^\times_{A,t}(m^t b^s)=r_{J,t}(s),\qquad s\in tJ.
 \]
-In particular $r_J\le g$ and $J$ has only finitely many singleton sums.
-For each fixed $g$, an infinite example with these additive properties
-exists if and only if an infinite multiplicative example exists.
+Here \(tJ\) uses exactly \(t\) summands, with repetitions. At the prescribed
+order \(h\), \(J\) has cap \(g\) and only finitely many singletons. The
+additive and multiplicative existence questions at each fixed \(h,g\)
+are therefore equivalent.
 \end{theorem}
-
-The converse implication in the existence assertion follows from
-$J\mapsto\{2^j:j\in J\}$. The theorem leaves the existence question at
-$g=2$ unresolved.
+The reverse implication is immediate from \(J\mapsto\{2^j:j\in J\}\).
+No assertion about finiteness of the singleton set at every other order
+is required.
 
 \begin{lemma}\label{l:poly}
-Let $V\subset\Z_{\ge0}^{d}$ be nonempty, and suppose the set
-$E=\{s:r_V(s)=1\}$ is finite. Its closed convex hull $P$ is a rational
-polyhedron, with every vertex in $V$.
+Let \(V\subset\Z_{\ge0}^d\) be nonempty. If \(E=\{s:r_{V,h}(s)=1\}\)
+is finite, the closed convex hull \(P\) of \(V\) is a rational polyhedron and
+every vertex belongs to \(V\).
 \end{lemma}
-
 \begin{proof}
-Work in the affine span of $V$, a rational affine space. Choose a
-linear functional $c$ that is injective on the lattice and coercive on $P$,
-meaning that $c(y)\to+\infty$ as $y\in P$ tends to infinity. Strictly
-positive, rationally independent coefficients give such a choice.
-Sublevels on $V$ are finite, so $c$ has a unique minimizer $a\in V$.
-Then $2a\in E$. If $a+v\notin E$, another representation $u+w=a+v$
-has $u,w\ne a$, hence $c(u),c(w)<c(v)$. By induction on finite
-sublevels, the cone of $V-a$ is generated by
-$\{v-a:v\in V,\ a+v\in E\}$. This is a finite list of lattice vectors.
-The translated closed rational cone $P_a$ thus obtained contains $P$.
+Work in the rational affine span of \(V\). Choose a real linear form
+\(c\) injective on lattice points and coercive on \(P\), meaning that
+it tends to positive infinity along sequences going to infinity.
+Strictly positive, rationally independent coefficients suffice. Its
+unique minimizing mark \(a\) has \(ha\in E\). If \((h-1)a+v\notin E\),
+a second representation has at least two marks different from \(a\),
+and every term has objective strictly below \(c(v)\): subtract \(c(a)\)
+from each term's objective and compare positive summands. Thus \(v-a\)
+is the sum of smaller mark differences. Induction over finite sublevels
+shows that the cone generated by \(V-a\) is generated by the finite
+set of differences with \((h-1)a+v\in E\). The translated closed
+rational cone \(P_a\) contains \(P\).
 
-There are only finitely many possible $a$, since $2a\in E$. For any
-point $z$ of the affine span outside $P$, choose a separating functional
-$c_0$ with $c_0(z)<\inf_{y\in P}c_0(y)$. A sufficiently small
-perturbation $c_0+\varepsilon d$ by a strictly positive vector $d$ is
-coercive, since $c_0$ is bounded below on $P$ and $P$ is contained in
-the nonnegative orthant. The separation persists, as $d\cdot y\ge0$
-on $P$. A generic choice within these perturbations is injective on
-lattice points. Its minimizing $a$ has $P_a$ in the closed halfspace
-through $a$ that excludes $z$. Thus $P$ is the intersection of the
-finitely many $P_a$. An interior functional of the minimizing normal
-cone of a vertex is coercive: it is strictly positive on the nonzero
-recession directions. Choose such a functional generically. Its minimum
-on $V$ is attained, and the minimum value is also the infimum on $P$
-by closed convex generation. Its unique minimizer on $P$ is therefore
-a point of $V$.
+There are only finitely many possible \(a\). Separate any exterior point
+in the affine span strictly below \(P\) by a linear form \(c_0\).
+Perturb it by a sufficiently small positive multiple of a generic strictly
+positive form. The separation persists since the latter form is nonnegative
+on \(P\). The new form is coercive since \(c_0\) was bounded below on \(P\);
+it may be chosen injective on the lattice. Its anchor cone lies in the
+separating halfspace. Thus \(P\) is the intersection of these finitely
+many rational cones translated to their lattice anchors. At any vertex
+an interior form of its minimizing normal cone is positive on nonzero
+recession vectors, hence coercive. A generic such form attains its minimum
+on \(V\), and its minimum on the closed hull is the same. The exposed
+vertex lies in \(V\).
 \end{proof}
 
 \begin{lemma}\label{l:edge}
-If, in addition, $V$ is infinite and $r_V\le g<\infty$, every
-unbounded edge of $P$ contains infinitely many points of $V$.
-An unbounded edge exists, accepting $P$ itself when its dimension is one.
+If \(V\) is infinite, \(E\) is finite and \(r_{V,h}\le g\), every
+unbounded edge of \(P\) contains infinitely many marks. Such an edge exists,
+with \(P\) itself allowed in dimension one.
 \end{lemma}
-
 \begin{proof}
-The polyhedron contains no lines. Cut it by a sufficiently high level
-of a strictly positive linear functional, above all of its finitely
-many vertices. This gives a nonempty compact section. At a vertex of
-the section the minimal face of $P$ has dimension one, since a face of
-dimension at least two would leave a nontrivial segment in the section
-through the point. The face is unbounded because the level is above
-both endpoints of every bounded edge.
+The polyhedron has no line. A section by a strictly positive objective
+beyond all vertex levels is nonempty and compact. A section vertex belongs
+to the relative interior of a face of dimension one: a face of larger
+dimension would contain a section segment through that point. The edge
+is unbounded since every bounded edge has lower endpoints.
 
-Fix an unbounded edge $F$. Choose an integral functional $\omega$
-whose minimizing face is $F$; use $\omega=0$ when $F=P$. The minimum
-$c$ is integral because the initial vertex of $F$ lies in $V$ by
-Lemma~\ref{l:poly}. Its primitive integral recession direction $d$ has
-nonnegative coordinates. Write $V_j=\{v\in V:\omega(v)=c+j\}$ for
-$j\ge0$. Suppose $V_0$ is finite and let $f$ be its last mark along
-$d$, with lattice diameter $D$ in this direction.
-
-We first prove by induction that every layer $V_j$ is finite. At $j>0$
-the set of $u\in V_j$ satisfying
+Fix such an edge, exposed as the minimum \(c\) of an integral form
+\(\omega\); take \(\omega=0\) in dimension one. Its initial lattice
+vertex gives \(c\in\Z\), and its primitive integral direction \(d\)
+is nonnegative. Set \(V_j=\{v:\ v\in V,\ \omega(v)=c+j\}\).
+Suppose \(V_0\) is finite with final mark \(f\) and span \(D\) in
+primitive \(d\)-steps. We first make every layer finite by induction.
+At \(j>0\), for \(v\in V_j\) consider the total \((h-1)f+v\).
+Finitely many \(v\) lead to a singleton or to a representation using
+only marks in layers strictly below \(j\). For any other \(v\), a
+second representation must contain one mark \(v'\in V_j\) and \(h-1\)
+bottom marks. At least one of the latter precedes \(f\). Hence
+\(v'=v+sd\) with \(1\le s\le(h-1)D\). For \(D=0\) every starting
+point is exceptional. Otherwise a chain of \(r\) distinct marks has
+lattice span at most \((r-1)(h-1)D\). The \(h\)-fold cap gives
 \[
- f+u\in E\ \cup\!\bigcup_{0<i<j}(V_i+V_{j-i})
+ {r+h-1\choose h}\le g\{h(r-1)(h-1)D+1\}.
 \]
-is finite. Every other $u$ has a second representation
-$f+u=f'+u'$ with $f'\in V_0$, $u'\in V_j$, $f'\ne f$. Thus
-$u'=u+sd$ with $1\le s\le D$. If $D=0$ there are no such $u$.
-Otherwise keep taking these steps until reaching the finite exceptional
-set. A chain of $r$ marks spans at most $(r-1)D$ lattice units.
-Its pairs have at most $2(r-1)D+1$ possible sums, so
-$r(r+1)/2\le g(2(r-1)D+1)\le 2gDr$. Thus the chain must reach an
-exceptional point in fewer than $4gD$ steps. All starting points lie
-among boundedly many lattice translates of the finite exceptional set.
-This proves the induction.
+Thus \(r\) is bounded in terms of \(h,g,D\). Every start must reach
+an exceptional point in a bounded number of bounded steps, proving
+that \(V_j\) is finite independently of its transverse rank.
 
-Take a functional $h$ injective on lattice points with $h(d)>0$ and
-let $h_j=\max_{v\in V_j}h(v)$ for nonempty layers. Then $h_0=h(f)$.
-Choose $K$ with $h(e)\le 2h_0+K(\omega(e)-2c)$ for every
-$e\in E$ of height $\omega(e)>2c$. At a nonempty layer $j>0$ take
-$u$ attaining $h_j$. Within $V_0+V_j$ only its two unique maxima can
-represent $f+u$. If $f+u\in E$, the choice of $K$ gives
-$h_j\le h_0+Kj$. Otherwise two positive layers $i,j-i$ supply another
-representation; the same bound follows by induction on $j$. Hence
-$h(v)\le h_0+K(\omega(v)-c)$ on $V$, and by convexity and closure on
-$P$. This fails on $F$, where $\omega=c$ and $h$ is unbounded above.
+Choose an injective form \(H\) with \(H(d)>0\) and denote its layer
+maxima by \(H_j\) on nonempty layers. Choose \(K\) so that for all
+\(e\in E\) of positive excess height,
+\(H(e)\le hH_0+K(\omega(e)-hc)\). If \(v\) maximizes \(H\) on \(V_j\),
+no second representation of \((h-1)f+v\) can include a mark of layer
+\(j\): all other marks would have height zero relative to \(c\), and
+the \(H\)-maximum is attained only by the original multiset.
+A singleton obeys the bound by choice of \(K\). For a nonsingleton,
+summing the bounds on its \(h\) marks of smaller levels yields
+\(H_j\le H_0+Kj\) by induction. This inequality extends to the closed
+hull as \(H(v)\le H_0+K(\omega(v)-c)\), impossible on the unbounded
+edge with \(H(d)>0\). Thus \(V_0\) is infinite.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t:main}]
-Put $m_0=\min A$. In $A/m_0$, if $x>1$ and the product $1\cdot x$
-is not unique, write $x=yz$ with $1<y,z<x$. Induction on the
-underlying positive integers shows that $A/m_0$ lies in the monoid
-generated by the finitely many ratios $x$ with $1\cdot x$ unique.
-Consequently finitely many primes suffice for all of $A$, including
-those dividing $m_0$. Their valuation vectors identify $A$ with an
-infinite $V\subset\Z_{\ge0}^d$, preserving all pair multiplicities.
+For \(m_0=\min A\), unless \(m_0^{h-1}x\) is a singleton, a second
+representation must use at least two factors above \(m_0\). Every
+such factor is strictly below \(x\) by comparison after division by
+\(m_0^h\). Induction on \(x\) puts all ratios \(x/m_0\) into the
+monoid generated by the finitely many exceptional ratios. The union of
+the prime supports of all members of \(A\) is therefore finite, including
+the prime factors of \(m_0\). The resulting valuation set \(V\) is infinite, and the map preserves
+all multiset equalities, with nonnegative integral coordinates.
 
-On an unbounded edge choose the first valuation mark $v_0$. Its
-marks have the form $v_0+jd$, $j\in J\subset\Z_{\ge0}$, with $J$
-infinite by Lemma~\ref{l:edge}. A sum of two marks of the edge has
-$\omega$-height $2c$, forcing every representation in $V$ to use
-two edge marks. Under prime factorization, $v_0$ gives an integer
-$m\ge1$ and $d$ gives an integer $b\ge2$. This proves the asserted
-equality on $J+J$.
+On an unbounded edge of the closed hull take its first mark \(v_0\).
+The marks there form \(v_0+jd,\ j\in J\subset\Z_{\ge0}\), with
+\(0\in J\) and \(J\) infinite by Lemma~\ref{l:edge}. For every
+\(t\ge1\), every representation of a total of \(t\) edge marks has
+height \(tc\), forcing its \(t\) summands all to lie on the same edge.
+Prime factorization of \(v_0,d\) gives integers \(m\ge1,b\ge2\) and
+the stated exact identities. In particular distinct singleton \(h\)-sums
+in \(J\) give distinct singleton \(h\)-products in \(A\).
 \end{proof}
 
 \section{Finite sets with few singleton sums}
-For the rest of the paper assume $r_S\le2$ and write $u(S)$ for the number
+Throughout this section assume $r_S\le2$ and write $u(S)$ for the number
 of singleton sums of a finite real set $S$. An affine change of coordinates
 means a translation and a nonzero real scaling, including reflection.
 The empty set, singleton and two-point set have respectively zero, one
@@ -329,6 +316,122 @@ giving the displayed form. Either orientation of the affine
 classification is allowed by interchanging $h$ and $k$.
 \end{proof}
 
+\section{An obstruction for infinite sets at pair cap two}
+The finite real-set classification in Theorem~\ref{t:seven} concerns sets
+with a last element. The following assertion requires a separate argument.
+
+\begin{theorem}\label{t:four-infinite}
+An infinite subset of the nonnegative integers with at most two unordered
+representations of each pair sum has at least five singleton sums.
+An infinite set of positive integers with at most two unordered
+representations of each pair product has at least five singleton products.
+\end{theorem}
+\begin{proof}
+Translate the additive set \(S\) to have least mark zero. Suppose it has
+at most four singleton sums in total, including zero. Write \(E\) for
+the set of positive singleton labels, so \(|E|\le3\). Each mark lies in
+the additive monoid generated by \(E\). Indeed a positive mark \(x\)
+outside \(E\) has a second representation besides \(0+x\), necessarily
+by two smaller positive marks.
+
+\paragraph{Short relations.}
+For each \(r\in E\), some \(nr\), \(1\le n\le10\), is a nonempty sum of
+the other labels, allowing repetitions. Otherwise every expression of
+\(mr\), \(m\le10\), in the generators uses only \(r\): cancel any copies
+of \(r\) in a mixed expression to get a forbidden relation.
+Thus in every representation of \(mr\) the summands are multiples
+of \(r\), and no other label is among \(2r,\ldots,10r\).
+Since \(r\) must then be a mark, work in units of \(r\).
+If \(j\ge2\) has precisely one representation by earlier positive marks,
+membership of \(j\) is forced to give two representations; if there
+are zero or two such representations, \(j\) must be absent.
+This forces \(0,1,2,3,5,7,9\) through nine. The representations
+\(1+9=3+7=5+5\) contradict the cap at ten.
+In particular \(E\) cannot have just one label, and if \(E\) is empty
+there are no positive marks.
+
+For two labels, normalize them to \(1,e\) with \(e>1\). The short
+relation for \(1\) requires \(e=a/b\) in lowest terms with
+\(1\le b<a\le10\). In coordinates multiplied by \(b\), the exact
+membership recurrence from Theorem~\ref{t:seven} either fails by
+57 (all cases in its 31-pair table except one), or terminates with
+marks \(\{0,1\}\) for labels \(1,2\).
+
+\paragraph{Three labels.}
+Normalize the singleton labels to \(1,e,f\), \(1<e<f\), by dividing by
+their least positive value. First suppose \(e=a/b\) in lowest terms
+has \(a\le10\). Every mark strictly below \(f\) lies in the monoid of
+\(1,e\), and the same forced recurrence applies up to that point.
+If the two-label recurrence fails at \(N\) in integer coordinates
+multiplied by \(b\), then \(bf\le N\). In the finite case \(e=2\),
+the earlier marks below \(f\) would be \(0,1\) if \(f>4\).
+In that case \(f\) is forced as a mark. In \([f,f+4]\), two marks
+at least \(f\) cannot sum to a value in that interval. The only
+available earlier positive mark below \(f\) is one, so the marks there
+are exactly \(f,f+1,\ldots,f+4\), by the membership rule.
+At \(2f+4\) this progression has three representations. Thus \(f\le4\)
+in the terminal case. The short relation for \(f\) gives
+\(nf=i+je\), \(i,j\ge0,\ 1\le n\le10\). This yields a finite list.
+
+In the remaining case a short relation for \(1\) must use \(f\),
+since a relation using only \(e\) would give reduced numerator at most
+ten. Hence \(n=je+lf\), \(l\ge1\), \(j\ge0\), \(j+l<n\le10\).
+Another short relation gives \(se=i+kf\), where \(i,k\ge0\),
+\(0\le k<s\le10\). It follows that
+\[
+ e=\frac{il+kn}{ls+kj},\qquad f=\frac{ns-ij}{ls+kj}.
+\]
+The bound \(i\le sn/(j+l)\) makes this list finite as well. Retain
+only choices \(1<e<f\), clear denominators and divide all three
+labels by their common divisor.
+
+\paragraph{Two exact enumerations.}
+The formula-based enumeration produces 18,844 primitive triples in
+the first list and 13,783 in the second list when overlap is allowed,
+giving 31,610 distinct triples. For a prescribed integral label set
+all marks are integral by descent in the label monoid. At an integer
+\(x>0\) let \(p_x\) be its unordered positive-positive count from
+earlier marks. The value \(p_x+\mathbf1_S(x)\) must be one on a label
+and zero or two elsewhere. This determines the membership bit uniquely
+whenever a choice is possible. Once all labels and all pending sums
+have been processed, every subsequent membership bit is zero by induction.
+Of the candidate triples, 31,608 are inconsistent, the last first
+failure occurring at scaled value 570. Exactly two terminate. Their
+positive label sets are \(\{1,3,4\}\) and \(\{1,5,6\}\), and their
+complete mark sets are respectively \(\{0,1,2\}\) and \(\{0,1,2,3\}\).
+These forced branches, together with the smaller cases, exclude
+an infinite set with at most four singleton sums.
+
+A separately written integer check uses only inequalities to form a
+larger box, without solving the label equations in its enumeration.
+For the primitive triple \((d,e',f')\), it is enough that
+\(d\le90,\ d<e'\le10d,\ e'<f'\le57d\). In the first case above the
+denominator divides \(nb\le90\) and \(f\le57\); in the second it
+divides \(ls+kj\le s(l+j)\le90\) and \(e<f\le10\).
+The box has 114,496,200 triples. Of its 94,921,056 primitive triples,
+202,230 pass all three short-relation tests. An event-driven recurrence
+processes positive pair sums and singleton labels in order, including
+labels that are not marks. It finds the same two finite outcomes and
+202,228 inconsistent triples, with maximum first failure 1,178 on
+this larger list. Both checkers report a failure if any tested branch
+remains unresolved. Their source and complete aggregate outputs are
+included.
+
+Finally, if an infinite multiplicative set at cap two had at most four
+singleton products, apply Theorem~\ref{t:main} at \(h=2\).
+Its infinite exponent set would inherit at most four singleton sums,
+contrary to the additive result.
+\end{proof}
+
+The computation bounds the forced branches for a prescribed \emph{total}
+singleton support. There is no uniform bound on the location of the
+fifth singleton sum even when the first four are fixed:
+\(\{0,1,2\}\cup\{M^j:j\ge1\}\), \(M\ge6\), has cap two and its first
+five singleton sums are \(0,1,3,4,M\), by its base-\(M\) digit
+representations. The next theorem treats five singleton values in total.
+
+\input{five_total}
+
 \section*{Verification and AI use}
 The principal directed the research. OpenAI Codex (GPT-6) developed the
 mathematical arguments, programs and manuscript. Separate AI agents
@@ -339,11 +442,12 @@ enumeration of all $131{,}072$ subsets of $\{0,\ldots,16\}$ verified
 Theorem~\ref{t:five} on that range. An independent increasing-set
 search visited $1{,}904{,}420$ prefixes on $\{0,\ldots,40\}$,
 confirming the predicted counts of all $968$ qualifying sets with minimum zero in that interval, including the small cardinalities. A second checker also supplies a nonzero integer minor of order $n-2$ for each of the twelve listed patterns. The universal seven-singleton result uses the
-rational chamber proof and its exact enumeration. The infinite result
-uses the written polyhedral proof. External peer review and formal
+rational chamber proof and its exact enumeration. The higher-order geometric reduction uses the polyhedral proof. Its local alternatives were checked in all 511 nonempty subsets of a \(3\times3\) grid at each order \(2,3,4\). A separate direct integer-product checker enumerated 2,635,520 multisets across subsets of \(\{1,\ldots,12\}\) and orders two through five, verifying 223,228 full-set versus exposed-face counts. Two implementations of the four-singleton obstruction use different finite parameter searches and different recurrence schedules, as detailed in Theorem~\ref{t:four-infinite}. Four graph cases for the five-singleton obstruction are reduced and checked in Theorem~\ref{t:five-infinite}. External peer review and formal
 verification remain outstanding.
 
 \begin{thebibliography}{9}
+\bibitem{first} J. Johnson, Unique representations of products and sums under bounded multiplicity, version 1, 2026. \href{https://doi.org/10.5281/zenodo.24766786}{Original version}.
+\bibitem{nathanson} M. B. Nathanson, Inverse problems for representation functions in additive number theory. \href{https://arxiv.org/abs/0712.0408}{Author manuscript}.
 \bibitem{ss} A. S\'ark\"ozy and V. T. S\'os, On additive representation
 functions, in \emph{The Mathematics of Paul Erd\H{o}s I}, 129--150
 (1997). \href{https://doi.org/10.1007/978-3-642-60408-9_11}{Chapter}.

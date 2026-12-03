@@ -1,0 +1,24 @@
+{
+  "rational_branch": 18844,
+  "coupled_branch": 13783,
+  "total": 31610,
+  "maximum_scaled_seed": 569,
+  "last_contradiction": 570,
+  "outcomes": {
+    "inconsistent": 31608,
+    "finite": 2
+  },
+  "terminal_mark_sets": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      2,
+      3
+    ]
+  ]
+}
