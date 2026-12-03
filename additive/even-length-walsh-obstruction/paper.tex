@@ -10,11 +10,11 @@
 \newcommand{\Z}{\mathbb Z}
 \title{A Walsh congruence for uniform pair sums in groups of exponent four}
 \author{Jamar Johnson}
-\date{December 3, 2026}
+\date{December 3, 2026, version 2}
 \begin{document}
 \maketitle
 \begin{abstract}
-A sum sequence is a multiset in which the sums of pairs of distinct positions have constant multiplicity on a finite abelian group. On $C_4^5$ we determine all its positive even lengths: they are $r^4$ with $16\mid r$, or with $r=8m$ and $m\equiv\pm1\pmod {16}$. In particular $24^4$ does not occur. In general exponent-four groups a second-moment estimate on each coset of $2G$ forces a pointwise congruence throughout a Boolean Walsh spectrum. This proves necessity of an earlier sufficient condition in a range depending on the rank and the valuation of the length.
+A sum sequence is a multiset in which the sums of pairs of distinct positions have constant multiplicity on a finite abelian group. On $C_4^5$ the positive even lengths are $r^4$ with $16\mid r$, or with $r=8m$ and $m\equiv\pm1\pmod {16}$. On $C_4^6$ they are $r^4$ with $32\mid r$, or with $r=16m$ and $m\equiv\pm1\pmod {16}$. In general exponent-four groups a second-moment estimate on each coset of $2G$ forces a pointwise congruence throughout a Boolean Walsh spectrum. In rank six the negative part of an integral self-convolution rules out the additional Walsh residues allowed by the two moments.
 \end{abstract}
 
 \section{Results}
@@ -66,8 +66,40 @@ This sum is even as well, hence $2Q\mid\eta^2(t^2-1)$.
 
 Finally suppose $Q>\eta^3$. If $\eta\ge4$ then powers of two give $L\ge2\eta^2\ge(\eta+1)^2$. Evaluating $u(L-u)$ at $u=\eta+1$ gives at least $Q$. Monotonicity and oddness therefore yield $t\le\eta-1$. For odd $t>1$, the largest power of two dividing $t^2-1$ is at most $2(t+1)\le2\eta$, contradicting divisibility by $2Q/\eta^2>2\eta$. If $\eta=2$, the inequalities $\eta\ge\rho\ge2$ force $Q=H$ and $2c=d+1$, so $d$ is odd. Here $Q>8$ implies $Q\ge32$, and $3(Q/2-3)>Q-1$ gives $t=1$ directly. This proves Theorem~\ref{main}.
 
+\section{The sixth power of the group of order four}
+\begin{theorem}
+The positive even lengths on $G=C_4^6$ are exactly the fourth powers $r^4$ for which $32\mid r$, or $r=16m$ and $m\equiv\pm1\pmod{16}$.
+\end{theorem}
+\begin{proof}
+The quotient condition $2^7\mid r^2$ requires $16\mid r$. If $32\mid r$, then $\rho\ge16=H/4$ and Theorem~\ref{main} gives existence. Suppose $r=16m$ with $m$ odd. Here $Q=H=64$, $\rho=4$, $L=16$ and $Q=\eta^3$. Existence for $m\equiv\pm1\pmod {16}$ follows from \cite{pos}. To prove necessity retain the original signs of $B$ before the optional sign change in the preceding section. The pointwise congruence there gives a single $\sigma\in\{-1,1\}$ such that $mB(z)\equiv\sigma\pmod {16}$ everywhere.
+
+With $V$ the normalized primitive part used above, $E=\sigma V+1/16$ is integral. Each fiber of $G\to G/2G$ has $E$-mass four. The total mass is $256$ and $\sum_x E(x)^2=252+16=268$, so $\sum_x E(x)(E(x)-1)=12$. Define $(E*E)(s)=\sum_x E(x)E(s-x)$. For $u\in\F_2^6$, identify $2u$ with the doubled coordinate vector in $G$. Then
+\[
+ (E*E)(2u)=16+4B(u).
+\]
+Indeed the principal Fourier coefficient of $E$ is $256$, the nonprincipal order-two coefficients vanish, and each order-four coefficient squares to $256\epsilon_J$ when its square character is $J$. There are $64$ such characters per $J\ne0$, all with value $(-1)^{J\cdot u}$ at $2u$. Inversion divides by $4096$.
+
+For every $s\in G$ integrality gives
+\[
+ 0\le\sum_x\binom{E(x)+E(s-x)}{2}=12+(E*E)(s).
+\]
+Thus $B\ge-7$. Its mean is zero and its variance nonzero, so its common residue modulo 16 is $-t$ with $t\in\{1,3,5,7\}$. On the elementary group let $H_t=(B+t)/16$. It is nonnegative integral, has mass $4t$, and its nonprincipal Fourier coefficients are $\pm4$. Consequently
+\[
+ H_t*H_t=16\delta_0+(t^2-1)/4.
+\]
+For $t=3$, $H_t$ has mass 12 and sum of squares 18, so its support contains two distinct points and one point has value at least two. Pairing that point with another gives at least four ordered contributions at their nonzero sum, where the formula gives two.
+
+If $t=5$ or $7$, there are at least $64-4t$ zeros of $H_t$, giving total negative part of $E*E$ on $2G$ at least $(64-4t)(4t-16)\ge176$. Write $v_z$ for the absolute negative mass of $E$ in fiber $z$. Its positive mass there is $4+v_z$. Each negative entry $-j$ contributes $j(j+1)\ge2j$ to the quadratic excess 12, so $\sum_zv_z\le6$. Only points in the same fiber sum into $2G$. Counting both orders for contributions with opposite signs bounds the total negative part by
+\[
+ 2\sum_z v_z(4+v_z)\le2\cdot6(4+6)=120.
+\]
+This contradiction leaves $t=1$. The congruence $mB\equiv\sigma$ now gives $m\equiv\pm1\pmod{16}$.
+\end{proof}
+
 \section{Finite checks and scope}
 The accompanying exact checker tests the rank-five conclusion directly with \eqref{energy}. For each odd $m\bmod16$ it enumerates the feasible moment states for 32 signed integers $B$ of one residue class modulo four, with $|B|\le31$, sum zero and sum of squares $32\cdot31$. Only $m\equiv1,15\pmod{16}$ survive the integer coset budget. Independent existence at both residues follows from \cite{pos}. The other test uses Boolean transforms for all 8, 128 and 32,768 possible lower sign tables in ranks two, three and four and 258 tables at each of ranks five through eight. It checks the low-bit degree and support assertions. An independently implemented checker enumerates the rank-five column multiplicities and checks all 32,904 lower sign profiles in ranks two through four. It reaches the same rank-five verdict. These finite tests supplement the proofs. Outside the exact ranges given above the two moments can admit additional residues whose realizability requires further information.
+
+For rank six a separate exact enumeration tests every candidate histogram of the 64 values of $B$ under the two moments, the fixed residue, $-7\le B\le63$, and the convolution constraints proved above. Only $B\equiv-1\pmod {16}$ survives. Another checker constructs rank-six multiplicity vectors and directly counts pairs for selected allowed lengths using integer arithmetic. The construction and the rank-five results predate this revision \cite{pos,vone}.
 
 \paragraph{AI-use disclosure.} The author directed the research. OpenAI Codex (GPT-6) developed the arguments, drafted the manuscript and implemented the computational checks. The manuscript awaits external review.
 
@@ -75,6 +107,7 @@ The accompanying exact checker tests the rank-five conclusion directly with \eqr
 \bibitem{cfg} F. Chung, J. Folkman and R. Graham, Sum sequences modulo $n$, \emph{J. Combin. Theory Ser. A} 158 (2018), 290--314. \href{https://doi.org/10.1016/j.jcta.2018.03.017}{Article}.
 \bibitem{first} J. Johnson, Uniform pair sums of multisets on finite abelian groups (2026). \href{https://doi.org/10.5281/zenodo.24777651}{Preprint and data}.
 \bibitem{pos} J. Johnson, Even lengths of uniform sum sequences on finite abelian 2-groups (2026). \href{https://doi.org/10.5281/zenodo.24778758}{Preprint and data}.
+\bibitem{vone} J. Johnson, A Walsh congruence for uniform pair sums in groups of exponent four, version 1 (2026). \href{https://doi.org/10.5281/zenodo.24779443}{Previous version}.
 \bibitem{muller} D. E. Muller, Application of Boolean algebra to switching circuit design and to error detection, \emph{Trans. IRE Professional Group on Electronic Computers} (1954). \href{https://doi.org/10.1109/IREPGELC.1954.6499441}{Article}.
 \bibitem{reed} I. S. Reed, A class of multiple-error-correcting codes and the decoding scheme, \emph{Trans. IRE Professional Group on Information Theory} (1954). \href{https://doi.org/10.1109/TIT.1954.1057465}{Article}.
 \bibitem{brouwer} A. E. Brouwer, The linear programming bound for binary linear codes, \emph{IEEE Trans. Inform. Theory} 39 (1993), 677--680. \href{https://doi.org/10.1109/18.212302}{Article}.

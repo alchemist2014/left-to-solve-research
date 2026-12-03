@@ -1,0 +1,47 @@
+[
+  {
+    "r": 16,
+    "mass": 65536,
+    "odd_part": 1,
+    "parent_rank": 7,
+    "minimum_multiplicity": 15,
+    "group_sums": 4096,
+    "pairs_at_each_sum": 524280
+  },
+  {
+    "r": 240,
+    "mass": 3317760000,
+    "odd_part": 15,
+    "parent_rank": 7,
+    "minimum_multiplicity": 809985,
+    "group_sums": 4096,
+    "pairs_at_each_sum": 1343692799595000
+  },
+  {
+    "r": 272,
+    "mass": 5473632256,
+    "odd_part": 17,
+    "parent_rank": 7,
+    "minimum_multiplicity": 1336302,
+    "group_sums": 4096,
+    "pairs_at_each_sum": 3657305916558840
+  },
+  {
+    "r": 32,
+    "mass": 1048576,
+    "odd_part": 1,
+    "parent_rank": 9,
+    "minimum_multiplicity": 253,
+    "group_sums": 4096,
+    "pairs_at_each_sum": 134217600
+  },
+  {
+    "r": 96,
+    "mass": 84934656,
+    "odd_part": 3,
+    "parent_rank": 9,
+    "minimum_multiplicity": 20733,
+    "group_sums": 4096,
+    "pairs_at_each_sum": 880602503040
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "surviving_actual_Walsh_residues": [
+    15
+  ],
+  "feasible_odd_parts_mod16": [
+    1,
+    15
+  ],
+  "classes": [
+    {
+      "residue": 1,
+      "histograms": []
+    },
+    {
+      "residue": 3,
+      "histograms": []
+    },
+    {
+      "residue": 5,
+      "histograms": []
+    },
+    {
+      "residue": 7,
+      "histograms": []
+    },
+    {
+      "residue": 9,
+      "histograms": [
+        {
+          "counts": {
+            "-7": 36,
+            "9": 28
+          },
+          "negative": 432,
+          "passes": false,
+          "reason": "negative convolution exceeds 120"
+        }
+      ]
+    },
+    {
+      "residue": 11,
+      "histograms": [
+        {
+          "counts": {
+            "-5": 45,
+            "11": 18,
+            "27": 1
+          },
+          "negative": 180,
+          "passes": false,
+          "reason": "negative convolution exceeds 120"
+        }
+      ]
+    },
+    {
+      "residue": 13,
+      "histograms": [
+        {
+          "counts": {
+            "-3": 54,
+            "13": 9,
+            "45": 1
+          },
+          "negative": 0,
+          "passes": false,
+          "reason": "a duplicated label and a second support point exceed autocorrelation two"
+        },
+        {
+          "counts": {
+            "-3": 55,
+            "13": 6,
+            "29": 3
+          },
+          "negative": 0,
+          "passes": false,
+          "reason": "a duplicated label and a second support point exceed autocorrelation two"
+        }
+      ]
+    },
+    {
+      "residue": 15,
+      "histograms": [
+        {
+          "counts": {
+            "-1": 63,
+            "63": 1
+          },
+          "negative": 0,
+          "passes": true,
+          "reason": ""
+        }
+      ]
+    }
+  ]
+}
