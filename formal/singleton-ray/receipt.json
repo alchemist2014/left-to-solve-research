@@ -1,0 +1,42 @@
+{
+  "source": "proofs/SingletonRay.lean",
+  "source_sha256": "6b20239ccc623d47c41939fecd105e1e54b59fe203c9a19014d54735c4a8419f",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "runner": "scripts/leanloop.py sanitize, lint, compile_lean; bubblewrap",
+  "scope": "Natural-number ray and exactly one low singleton label. Other first-band cases remain in the written proof.",
+  "axioms": {
+    "ray_dvd": [
+      "propext",
+      "Quot.sound"
+    ],
+    "prefix_forced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scale_rep": [
+      "propext"
+    ],
+    "forced_marks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "three_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "next_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "one_low_label_window": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
