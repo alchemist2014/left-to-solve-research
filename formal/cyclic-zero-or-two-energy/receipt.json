@@ -1,0 +1,40 @@
+{
+  "source": "Energy.lean",
+  "sha256": "64ef96360eb987d5cbeeb5eeee3000176e086af6f6d341a84c54b107fb9dfee8",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "platform_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "runner": "scripts/leanloop.py sanitize, lint, compile_lean (read-only bubblewrap)",
+  "coverage": "Ordered and unordered pair counts with diagonal, sum/difference energy identity, finite-group size bound with injective doubling, odd-prime specialization.",
+  "axioms": {
+    "ordered_diagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "diag_at_most_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "energy_from_unordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "diff_energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "size_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "prime_energy_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
