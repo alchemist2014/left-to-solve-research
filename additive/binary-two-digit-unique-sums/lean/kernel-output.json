@@ -1,0 +1,13 @@
+{
+  "theorems": [
+    "neighbor_transfer",
+    "nonadjacency_equivalence",
+    "color_in_every_later_triple"
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "kernel_output": "'BinaryPairGraph.neighbor_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryPairGraph.nonadjacency_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryPairGraph.color_in_every_later_triple' depends on axioms: [propext, Quot.sound]"
+}
