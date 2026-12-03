@@ -4,6 +4,7 @@ Each source directory contains the paper and its accompanying evidence. The Zeno
 
 | Paper | Source and verification | Archived version |
 | --- | --- | --- |
+| Largest subsets avoiding Lx+y+z=w in three classical cyclic Sidon constructions | [Files](reflected-sidon-deletion/) | [10.5281/zenodo.24766452](https://doi.org/10.5281/zenodo.24766452) |
 | Weighted four-variable counts in three classical cyclic Sidon constructions | [Files](three-family-weighted-sidon-counts/) | [10.5281/zenodo.24766075](https://doi.org/10.5281/zenodo.24766075) |
 | Sidon subsets of sets with at most two representations of each difference | [Files](bounded-difference-sidon-extraction/) | [10.5281/zenodo.24765948](https://doi.org/10.5281/zenodo.24765948) |
 | Isolated sums and local patterns in Ruzsa's modular Sidon sets | [Files](ruzsa-pair-sum-patterns/) | [10.5281/zenodo.24765563](https://doi.org/10.5281/zenodo.24765563) |

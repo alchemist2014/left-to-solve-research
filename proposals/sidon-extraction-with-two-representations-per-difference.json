@@ -1,0 +1,23 @@
+{
+  "id": "sidon-extraction-with-two-representations-per-difference",
+  "title": "Largest Sidon subset when each positive difference occurs at most twice",
+  "statement": "For each positive integer $n$, consider all sets $A$ of $n$ distinct integers such that for every $d>0$ there are at most two ordered pairs $(x,y)\\in A^2$ with $x-y=d$. Call $S\\subseteq A$ Sidon when all sums $s+t$ with $s,t\\in S$ and $s\\le t$ are distinct, including the diagonal sums. Let $H(n)$ be the minimum, over these $A$, of the largest size of a Sidon subset of $A$. Determine the asymptotic order of $H(n)$ as $n\\to\\infty$, up to absolute multiplicative constants. There is no restriction on the diameter of $A$.",
+  "why_open": "Sárközy and Sós asked how large a Sidon subset one can extract under this difference bound in Problem 6.3 of their 1997 chapter. This is the sharp-order formulation of the Sidon branch. The class of parents is also called $C_2[3]$. Lewko and Lewko’s construction already rules out a positive-proportion guarantee. A December 2026 preprint proves $n^{2/3}(\\log n)^{1/3}\\ll H(n)\\ll n^{5/6}(\\log n)^{1/6}$. These exponents differ. The weak-Sidon extraction theorem of Ma and Tang assumes that pairs of distinct summands have distinct sums, which is a stronger hypothesis.",
+  "references": [
+    "https://real.mtak.hu/110610/1/10.1007978-3-642-60408-911.pdf",
+    "https://arxiv.org/abs/1003.4561",
+    "https://arxiv.org/abs/1311.2985",
+    "https://arxiv.org/abs/2602.23282",
+    "https://doi.org/10.5281/zenodo.24765948"
+  ],
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "authors": [
+    "András Sárközy",
+    "Vera T. Sós"
+  ],
+  "year": 1997,
+  "proposer": "alchemist2014"
+}
