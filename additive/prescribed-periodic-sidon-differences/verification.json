@@ -1,0 +1,23 @@
+{
+  "method": "read-only bubblewrap, isolated network, Python isolated mode",
+  "receipts": [
+    {
+      "script": "check.py",
+      "source_sha256": "f5944ebab11b8cd07c261c17961bce427d067b78ef3c488345f5b91eff00c813",
+      "output_sha256": "beb0b19a8ebfb26a617784af395b70aaa6fbe07a49a1f5b2d19ccdc1bd44ad02",
+      "checked_against": "results.json"
+    },
+    {
+      "script": "rotation.py",
+      "source_sha256": "061b3758db109d095cabeb6b4c718f6f5eb557cc6fee35f0744c045468f63f39",
+      "output_sha256": "665e1139647b7aa2c453c9d955e726b363793ca83f83e4c19e03a7bc55ec4b1e",
+      "checked_against": "rotation.json"
+    },
+    {
+      "script": "residue_enumeration.py",
+      "source_sha256": "d20c5b4a733ea9fa84c7b562e905ac8391e538f533d56f7ca2ca8faabef25c46",
+      "output_sha256": "7d1d771c35d254bf124daad3e21d5cf0268baa0f59686fd8efbb5bd23a3dbdf6",
+      "checked_against": "residue_enumeration.json"
+    }
+  ]
+}

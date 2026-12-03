@@ -1,0 +1,14 @@
+{
+  "max_seed_span": 22,
+  "seed_ranks": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "unshifted_sidon_seeds": 3550,
+  "compressions": 42600,
+  "strictly_shorter": 26687,
+  "dense_block_checks": 2071,
+  "dense_block_checks_requiring_deletion": 2071
+}

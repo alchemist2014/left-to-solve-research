@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathcal D}
+\title{Prescribed periodic supports for the positive differences of a Sidon sequence}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Which sets of positive integers occur as exactly the positive differences of an infinite Sidon sequence? For a periodic target with residue set $R$ modulo $m$, the answer is precisely that $R=U-U$ for a nonempty set of residues $U$. We classify finite modifications by a bounded finite certificate and give the corresponding criterion when the target agrees with a periodic set on arbitrarily long intervals and has only finitely many additions outside it. The same finite difference criterion holds for narrow open bands sampled along an irrational rotation. Every realizable ultimately periodic target has a realizing sequence $A$ with $\limsup_{x\to\infty}|A\cap[1,x]|/\sqrt{x}\ge1/\sqrt{2m}$. These statements answer a restricted case of a question of S\'ark\"ozy and S\'os.
+\end{abstract}
+
+For $A\subseteq\N=\{1,2,\ldots\}$ write
+$\dd(A)=\{a-a':a,a'\in A,\ a>a'\}$.
+We call $A$ Sidon if every member of $\dd(A)$ has exactly one representation in this form, equivalently if all its unordered two-term sums, allowing equal summands, are distinct. S\'ark\"ozy and S\'os asked for general conditions on a target $B$ ensuring $\dd(A)=B$ for some Sidon $A$ \cite[Problem 6.2]{ss}. The positive differences here are ordinary integers. In the finite group $G=\Z/m\Z$ the notation $U-U$ includes zero.
+
+\section{Residue classes and finite witnesses}
+Let $m\ge1$, $\varnothing\ne R\subseteq G$ and $P_R=\{n\in\N:n\bmod m\in R\}$. Suppose $B\subseteq\N$ has finitely many additions $E=B\setminus P_R$, and that for every $L$ there is an interval of $L$ consecutive integers on which $B$ and $P_R$ agree. This permits infinitely many deletions from $P_R$. Such a target is infinite. Write $\bar C$ for the residues of an integer set $C$.
+\begin{theorem}\label{class}
+There is an infinite Sidon set $A\subseteq\N$ with $\dd(A)=B$ if and only if there are a nonempty $U\subseteq G$ and a finite Sidon set $C\subseteq\N$ such that
+\[
+ R=U-U,\qquad E\subseteq\dd(C)\subseteq B,\qquad
+ U-\bar C\subseteq R,\qquad |C|\le2|E|.
+\]
+For $E=\varnothing$ one may take $C=\varnothing$.
+\end{theorem}
+\begin{proof}
+Suppose first that $A$ exists and let $U$ consist of all residues containing infinitely many marks of $A$. It is nonempty and all other residues together contain finitely many marks, forming a set $T$. Given $u,u'\in U$, fix a mark of class $u'$ and subtract it from infinitely many larger marks of class $u$. The resulting differences eventually exceed every member of $E$, so $u-u'\in R$.
+
+Conversely fix $r\in R\setminus(U-U)$ if such a residue exists. Every represented positive difference of class $r$ involves at least one mark $t\in T$. In any interval of $L$ consecutive integers there are at most $1+\sqrt{2L}$ marks of $A$, since $h$ marks give $\binom h2$ different positive differences at most $L-1$. Thus the differences involving a fixed $t$ occupy at most $2(1+\sqrt{2L})$ places in any interval of length $L$, by translating or reflecting that interval about $t$. On an interval of agreement of length $L$, every integer of class $r$ must occur. There are at least $\lfloor L/m\rfloor$ of them. Letting $L$ grow contradicts the bound for the finite set $T$. Thus $R=U-U$. Take as $C$ the endpoints of all pairs representing members of $E$. Then $E\subseteq\dd(C)\subseteq B$ and $|C|\le2|E|$. For each $c\in C$ and $u\in U$, infinitely many marks of class $u$ exceed $c+\max(E\cup\{0\})$, giving $u-\bar c\in R$.
+
+For sufficiency begin with $A_0=C$ and enumerate $B$ in increasing order. Maintain a finite Sidon set $F$ containing $C$, with $\dd(F)\subseteq B$, all added marks in classes $U$. Skip any previously represented target. An uncovered $b$ belongs to $P_R$, so choose $u,w\in U$ with $w-u=\bar b$. We add $x,x+b$ with $\bar x=u$. If $F$ is empty choose any positive such $x$. Otherwise all new cross differences have the form $x-f,x+b-f$ with $f\in F$, provided $x>\max F$. They lie in the interval
+\[
+ [x-\max F,\ x+b-\min F].
+\]
+Choose an agreement interval beyond $\max(\dd(F)\cup\{b\})$ of length at least $b+\max F-\min F+m+1$. Arbitrarily long agreement intervals contain subintervals above any fixed threshold. The displayed interval fits in it for some $x\equiv u\pmod m$. Its cross differences have residues in $R$ by the hypotheses on $C$ and $U$, hence are in $B$. They exceed $b$ and all old differences. Within either cross family they are distinct. Equality between the two families would give two old marks differing by $b$, contrary to its being uncovered. This preserves the invariants. Each target is eventually represented, and the union is infinite and Sidon.
+\end{proof}
+
+\begin{corollary}
+For a purely periodic target $B=P_R$, realizability is equivalent to $R=U-U$ in $G$. Arbitrarily deleting members of $P_R$ preserves this criterion whenever intervals of agreement have unbounded length.
+\end{corollary}
+Modulo $6$, the symmetric mask $R=\{0,2,3,4\}$ is impossible. A witness of residue $3$ can be translated to $0,3$, but no third residue has differences in $R$ with both, so residue $2$ cannot occur. Modulo $8$ take $U=\{0,1,3\}$ and $R=G\setminus\{4\}$. The seed $C=\{2,6\}$ is compatible. Thus one may add the single forbidden-class distance $4$, and still remove any finite collection of allowed distances. More generally one may delete infinitely many while retaining arbitrarily long intervals of agreement.
+
+\section{A bounded decision certificate}
+Assume now that $H_-=P_R\setminus B$ is also finite, so $B$ is ultimately periodic. Put $H=\max(\{1\}\cup E\cup H_-)$.
+\begin{proposition}\label{np}
+If a nonempty seed in Theorem~\ref{class} exists with $r$ marks, one exists with the same size and
+\[
+ \max C\le m+(r-1)\left(H+m\left[1+\binom{\binom r2}{2}\right]\right).
+\]
+Recognition for ultimately periodic inputs is in NP for explicit lists of residues and exceptional integers, with integers written in binary.
+\end{proposition}
+\begin{proof}
+Write a valid seed in increasing order and translate its first mark into $[1,m]$ without changing residues. Keep each consecutive gap at most $H$. Replace each larger gap by one of the first $K+1$ integers exceeding $H$ in its residue class, where $K=\binom{\binom r2}{2}$. A distance crossing a changed gap remains above $H$ with unchanged residue. All other distances retain their values. Thus membership in $B$, coverage of $E$, and compatibility with $U$ persist.
+
+Replace the gaps in order, keeping the current seed Sidon. Each distance is a sum of consecutive gaps. An equality between two different distances, viewed as an equation in the one gap under consideration, either has no solution or excludes one value. An identity would contradict Sidonicity at its present value. At most $K$ values are excluded, so a replacement is always possible. The largest replacement gap is at most $H+m(K+1)$, proving the bound. Finally $|U|\le |R|$, since $U-u\subseteq R$ for any $u\in U$. The binary encodings of $U$ and the bounded seed therefore have polynomial length in the explicit input, and their difference and congruence tests use polynomial time.
+\end{proof}
+
+\section{Density on a subsequence}
+\begin{proposition}\label{density}
+For every realizable ultimately periodic $B$ with period $m$ one can choose a realizing $A$ with
+\[
+ \limsup_{x\to\infty}\frac{|A\cap[1,x]|}{\sqrt{x}}\ge\frac{1}{\sqrt{2m}} .
+\]
+\end{proposition}
+\begin{proof}
+Between target steps in Theorem~\ref{class}, extend the current finite set $F$ by a block, as follows. Fix $u\in U$. There are arbitrarily large $L$ with an ordinary Sidon set $Y\subseteq[0,L]$ of size $(1-o(1))\sqrt L$, for example integer representatives of planar Singer sets of order $L+1=q^2+q+1$ \cite{singer}. Delete one endpoint of each pair in $mY$ whose difference belongs to $\dd(F)\cup H_-$. This loses at most $|\dd(F)|+|H_-|$ marks, since $mY$ is Sidon. Translate the remainder by an integer $z\equiv u\pmod m$ with $z>mL+\max(F\cup\{0\})+H$ as small as possible. Internal block differences have residue zero and avoid every deletion. All cross differences have allowed residues and exceed $H$ and $mL$. Take $L$ large enough that $mL>\max(F\cup\{0\})$. Thus cross differences exceed every internal or old difference. Two cross differences could coincide only if a positive internal block difference equalled a positive old difference, already excluded.
+
+At successive block stages take $L$ so large that the deletion loss is $o(\sqrt L)$ and the old maximum is $o(L)$. The new upper endpoint is at most $z+mL=(2+o(1))mL$, and the block supplies $(1-o(1))\sqrt L$ marks. Continuing to enumerate every target establishes the conclusion.
+\end{proof}
+For $m=1$ and $B=\N$ this density constant is already Theorem~3 of Cilleruelo and Nathanson \cite{cn}. Their full-support results also give stronger lower bounds at other scales.
+
+\section{Aperiodic bands on the circle}
+On $\mathbb T=\mathbb R/\mathbb Z$ use circle distance. For $W\subseteq G$ let $O(W,h)$ be the union of open arcs of radius $h$ about $w/m$ for $w\in W$.
+\begin{theorem}\label{bands}
+Fix irrational $\alpha$, $0<h<1/(3m)$ and nonempty $R\subseteq G$. The set
+\[
+ B=\{n\in\N:n\alpha\bmod 1\in O(R,h)\}
+\]
+is the positive difference set of an infinite Sidon sequence exactly when $R=U-U$ for a nonempty $U\subseteq G$.
+\end{theorem}
+\begin{proof}
+Suppose $A$ realizes $B$. Let $K$ be the nonempty compact set of accumulation points of $a\alpha$ as $a\in A$ tends to infinity. Then $K-K\subseteq\overline{O(R,h)}$: for $x,y\in K$, choose successive pairs of marks approaching $y,x$ respectively, with the mark approaching $x$ always larger. Each difference of such marks is a positive difference of $A$.
+
+Conversely, if a point of $O(R,h)$ lay outside the compact set $K-K$, take a closed subarc of positive length in $O(R,h)$ at positive distance from $K-K$. All sufficiently late $a\alpha$ lie in any prescribed neighborhood of $K$, by compactness. Thus every difference with phase in that subarc uses a mark in a fixed finite prefix of $A$. Such differences up to $N$ number $O_A(\sqrt N)$ by the interval Sidon bound in Theorem~\ref{class}. Irrational rotations are uniformly distributed, so a positive proportion of $n\le N$ lie in the subarc and all must be represented. This contradiction gives $K-K=\overline{O(R,h)}$.
+
+Fix $x_0\in K$. Each $x-x_0$ lies within $h$ of a unique grid point $u/m$ with $u\in R$. Let $U$ be the set of labels thus obtained. For $x,y\in K$ with labels $u,w$, the difference $x-y$ is within $2h$ of $(u-w)/m$ and within $h$ of a point of $R/m$. Since $3h<1/m$, these grid points coincide. Hence $U-U\subseteq R$. Conversely, every center $r/m$ itself belongs to $K-K$. In a representation $x-y=r/m$, the labeled grid point $(u-w)/m$ lies within $2h<1/m$ of $r/m$, forcing equality.
+
+For sufficiency put $V=O(U,h/2)$, so $V-V=O(R,h)$. Maintain $a\alpha\in V$ for every mark. For each uncovered $b\in B$ the open set $V\cap(V-b\alpha)$ is nonempty, so there are arbitrarily large positive integers $x$ with both $x\alpha$ and $(x+b)\alpha$ in $V$. Add $x,x+b$ above all old marks, taking $x$ so large that cross differences exceed every old difference and $b$. Their phases lie in $V-V$ and the same collision argument as in Theorem~\ref{class} proves uniqueness. Enumeration completes the construction.
+\end{proof}
+
+\section*{Related work and verification}
+Ruzsa recorded S\'ark\"ozy's distant-pair construction for supports containing arbitrarily long intervals \cite[\S3 of the concluding remarks]{ruzsa}. Erd\H{o}s, S\'ark\"ozy and S\'os prescribe multiplicities when the desired multiplicity is at least two on arbitrarily long intervals \cite[Theorem 14]{ess}. Their construction inserts a remote pair to fill a missing representation. Here an uncovered difference guarantees uniqueness among new cross differences, and compatibility of residue classes makes the construction possible on a proper periodic support. Cilleruelo and Nathanson studied the full support $B=\N$ with unique representations \cite{cn}. Ma and Wu prescribe positive multiplicities under conditions involving values at least two \cite{ma}. Nathanson's inverse theorem for binary linear forms explicitly excludes $x-y$ \cite{nath}. The two classifications concern the specified periodic tails and irrational windows. The general inverse problem for arbitrary infinite targets remains open.
+
+The accompanying programs exhaust finite tests of the residue and extension arguments. Their ranges and reproduction commands are in the README. The proof of existence of an infinite sequence is mathematical. \section*{AI-use disclosure}
+The research director commissioned and directed the work. OpenAI Codex (GPT-6) developed the mathematical arguments, programs and manuscript. External peer review is pending.
+\begin{thebibliography}{9}
+\bibitem{ss} A. S\'ark\"ozy and V. T. S\'os, On additive representation functions, in \emph{The Mathematics of Paul Erd\H{o}s I} (1997), Problem 6.2. \href{https://doi.org/10.1007/978-3-642-60408-9_11}{Chapter}.
+\bibitem{ruzsa} I. Z. Ruzsa, On difference-sequences, \emph{Acta Arith.} 25 (1974), 151--157. \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa25/aa2525.pdf}{Article}.
+\bibitem{ess} P. Erd\H{o}s, A. S\'ark\"ozy and V. T. S\'os, On additive properties of general sequences, \emph{Discrete Math.} 136 (1994), 75--99. \href{https://doi.org/10.1016/0012-365X(94)00108-U}{Article}.
+\bibitem{cn} J. Cilleruelo and M. B. Nathanson, Perfect difference sets constructed from Sidon sets, \emph{Combinatorica} 28 (2008), 401--414. \href{https://arxiv.org/abs/math/0609244}{Authors' preprint}.
+\bibitem{ma} W.-X. Ma and B.-L. Wu, Dense sets with prescribed difference representation functions (2026). \href{https://arxiv.org/abs/2610.27786}{Preprint}.
+\bibitem{nath} M. B. Nathanson, Representation functions of bases for binary linear forms, \emph{Funct. Approx. Comment. Math.} 37 (2007), 341--350. \href{https://www.theoryofnumbers.com/melnathanson/pdfs/nath2007-120.pdf}{Author's paper}.
+\bibitem{singer} J. Singer, A theorem in finite projective geometry and some applications to number theory, \emph{Trans. Amer. Math. Soc.} 43 (1938), 377--385. \href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{Article}.
+\end{thebibliography}
+\end{document}

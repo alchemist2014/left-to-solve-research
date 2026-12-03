@@ -1,0 +1,108 @@
+{
+  "periodic_classes": [
+    {
+      "m": 1,
+      "symmetric_masks_containing_zero": 1,
+      "realizable": 1
+    },
+    {
+      "m": 2,
+      "symmetric_masks_containing_zero": 2,
+      "realizable": 2
+    },
+    {
+      "m": 3,
+      "symmetric_masks_containing_zero": 2,
+      "realizable": 2
+    },
+    {
+      "m": 4,
+      "symmetric_masks_containing_zero": 4,
+      "realizable": 4
+    },
+    {
+      "m": 5,
+      "symmetric_masks_containing_zero": 4,
+      "realizable": 4
+    },
+    {
+      "m": 6,
+      "symmetric_masks_containing_zero": 8,
+      "realizable": 6
+    },
+    {
+      "m": 7,
+      "symmetric_masks_containing_zero": 8,
+      "realizable": 8
+    },
+    {
+      "m": 8,
+      "symmetric_masks_containing_zero": 16,
+      "realizable": 11
+    },
+    {
+      "m": 9,
+      "symmetric_masks_containing_zero": 16,
+      "realizable": 12
+    },
+    {
+      "m": 10,
+      "symmetric_masks_containing_zero": 32,
+      "realizable": 19
+    },
+    {
+      "m": 11,
+      "symmetric_masks_containing_zero": 32,
+      "realizable": 22
+    },
+    {
+      "m": 12,
+      "symmetric_masks_containing_zero": 64,
+      "realizable": 31
+    },
+    {
+      "m": 13,
+      "symmetric_masks_containing_zero": 64,
+      "realizable": 37
+    },
+    {
+      "m": 14,
+      "symmetric_masks_containing_zero": 128,
+      "realizable": 53
+    },
+    {
+      "m": 15,
+      "symmetric_masks_containing_zero": 128,
+      "realizable": 63
+    },
+    {
+      "m": 16,
+      "symmetric_masks_containing_zero": 256,
+      "realizable": 91
+    }
+  ],
+  "constructive_runs": 80,
+  "distinct_cross_and_seed_differences_checked": 112850,
+  "finite_edit_example": {
+    "modulus": 8,
+    "recurrent_residues": [
+      0,
+      1,
+      3
+    ],
+    "seed": [
+      2,
+      6
+    ],
+    "extra_distance": 4
+  },
+  "impossible_example": {
+    "modulus": 6,
+    "classes": [
+      0,
+      2,
+      3,
+      4
+    ]
+  }
+}
