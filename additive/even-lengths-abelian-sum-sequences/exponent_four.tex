@@ -1,0 +1,26 @@
+\section{The least even length for every group of exponent four}
+\begin{theorem}\label{allfour}
+Let $T=C_4^a\times C_2^{d-a}$ with $1\le a\le d$. Its least positive even length is $2^{4(\lfloor d/2\rfloor+1)}$. Every positive even length must have the form $r^4$ with $2^{d+1}\mid r^2$. Write $r=2^cm$ with $m$ odd and $2c\ge d+1$. A sufficient condition for length $r^4$ is
+\begin{equation}\label{nearclass}
+  2^{d+a}\mid 2^{2c}(m-\sigma)\qquad\text{for some }\sigma\in\{1,-1\}.
+\end{equation}
+Consequently $2^{d+1}\mid r^2$ is necessary and sufficient throughout the families $a\le3$, and also for $a=4$ with $d$ even.
+\end{theorem}
+\begin{proof}
+An order-four character forces $K=r^4$. For $d\ge2$ the quotient $C_4\times C_2^{d-1}$ gives $2^{d+1}\mid r^2$ by Theorem~\ref{main}. At $d=1$ the same condition follows because $r$ is even.
+
+For sufficiency take $b=2c-1$, $q=2^b$ and $G=C_4^b$. Identify $G$ with the additive group of the Galois ring $\mathrm{GR}(4,b)$. Its Teichm\"uller representatives $D$ form a $(q,q,q,1)$ relative difference set with forbidden subgroup $N=2G$. Thus $D$ is a transversal of $N$, and for each character of order four $|\widehat D(\chi)|^2=q$. Since $b$ is odd, the real and imaginary parts of the Gaussian integer $\widehat D(\chi)$ have absolute value $2^{(b-1)/2}$. These spectral calculations are classical, as are the association-scheme eigenvalues for the sets $D\setminus\{0\}$, $-D\setminus\{0\}$ and $N\setminus\{0\}$ \cite{sz,hltfg}.
+
+Consider the following rational function on $G$:
+\[
+ F=\left(4m^4-\frac{2m(m-\sigma)}q\right)\one_G
+     +2m^2\one_N-\sigma m(\one_D+\one_{-D}).
+\]
+Its mass is $4q^2m^4=r^4$. Its coefficient at every nonprincipal order-two character is $2qm^2=r^2$ by transversality. At each order-four character its coefficient $-2\sigma m\operatorname{Re}\widehat D(\chi)$ is $\pm r$. Thus the Fourier recurrence holds. For $q\ge2$ this function is nonnegative: if $\sigma=1$ it is at least $4m^4-m(m-1)-2m$, and if $\sigma=-1$ it is at least $4m^4-m(m+1)$.
+
+Since $b\ge d$ the group $G$ surjects onto $T$. Push $F$ forward by summing on fibers. The Fourier coefficients are simply restricted to the lifted characters. All terms except the constant start integral, and on projection the constant is multiplied by the kernel size $q^2/2^{d+a}$. The projected function is therefore integral when $2^{d+a}\mid 2qm(m-\sigma)$, which is precisely \eqref{nearclass}. This argument also covers instances where $F$ itself has a fractional constant.
+
+For the least admissible parameter take $c=\lfloor d/2\rfloor+1$ and $m=\sigma=1$. For arbitrary odd $m$, one can always arrange $4\mid m-\sigma$. If $a\le3$ then $d+a-2c\le2$, and the same holds for $a=4$ with $d$ even. This proves the stated family classifications. For other types \eqref{nearclass} gives a sufficient congruence; our argument does not decide all remaining cases.
+\end{proof}
+
+An independent construction in binary Witt coordinates checks the Teichm\"uller difference identity at odd ranks $1,3,5,7$, totaling 17,306 ordered nonzero differences. The resulting quotient tests check 40,200 individual character values in 214 parameter cases. In 152 of these cases the chosen function on the larger group has a fractional constant. Direct occurrence counts also cover every residue in the tested groups of order at most 64.

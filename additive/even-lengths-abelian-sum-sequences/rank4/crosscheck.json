@@ -1,0 +1,32 @@
+[
+  {
+    "source": "profile.json",
+    "sha256": "18af18e5c5cda9b9ec03217685291517a5ddd5ac68830666275a4916086d42f4",
+    "mass": 4096,
+    "minimum": 15,
+    "maximum": 20,
+    "frequency": {
+      "-8": 116,
+      "8": 124,
+      "64": 15,
+      "4096": 1
+    },
+    "strict_count": 32760,
+    "residues": 256
+  },
+  {
+    "source": "results.json",
+    "sha256": "33c5fe02b54bdea15492d73e35ca17af6bd7985eb51917fca63b21b2e1b89f82",
+    "mass": 4096,
+    "minimum": 15,
+    "maximum": 21,
+    "frequency": {
+      "-8": 100,
+      "8": 140,
+      "64": 15,
+      "4096": 1
+    },
+    "strict_count": 32760,
+    "residues": 256
+  }
+]

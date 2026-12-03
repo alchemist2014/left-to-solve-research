@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf1}
+\title{Even lengths of uniform sum sequences on finite abelian 2-groups}
+\author{Jamar Johnson}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a multiset on a finite abelian group, suppose every group element occurs equally often as the sum of two distinct positions. On $T=C_{2^v}\times C_2^b$, $v\ge2$ and $b\ge1$, an even length $K$ occurs precisely when it has one of the two cyclic length forms and $|T|\mid\sqrt K$. We count the labeled multiplicity vectors using Walsh coefficients of sign functions on $b$ variables. For $C_4^3$ the answer changes: the possible even lengths are exactly $r^4$ with $4\mid r$. Their numbers of labeled multiplicity vectors are $2^{17}$, $17\cdot 2^{27}$ and $2^{35}$ according as $v_2(r)=2$, $v_2(r)=3$ or $v_2(r)\ge4$. The smallest case has a parity description on the incidence graph of the Fano plane with one extra vertex. A relative difference set gives the least positive even length $2^{4(\lfloor d/2\rfloor+1)}$ for every abelian group of exponent four and rank $d$. We obtain full even-length criteria for further mixed group types, including $C_4^4$.
+\end{abstract}
+
+\section{The length problem}
+For a finite abelian group $T$ let $f:T\to\Z_{\ge0}$ give the multiplicities in a sequence of length $K=\sum_x f(x)$. The sequence is a \emph{sum sequence} if each element occurs equally often as $s_i+s_j$ for $i<j$. Different positions carrying the same label are permitted. We count distinct functions $f$ on the labeled group. Chung, Folkman and Graham \cite{cfg} classified cyclic sum sequences. The subsequent finite abelian classification \cite{prev} gives a finite phase test for each group and closed existence and uniqueness rules at odd lengths on $2$-groups. An even length can support many translation classes. Here we find explicit even-length criteria for the following groups.
+\begin{theorem}\label{main}
+Let $D=2^v$ with $v\ge2$, $M=2^b$ with $b\ge1$, and $T=C_D\times\F_2^b$ of order $n=DM$. An even integer $K>0$ occurs if and only if
+\[
+  K=(cr)^D,\quad r\in\Z_{>0},\quad
+  c=1\ \text{or}\ (c=\sqrt2\ \text{and }v\ge3),\qquad n\mid\sqrt K .
+\]
+For $T=C_4^3$, the possible positive even lengths are precisely $K=r^4$ with $4\mid r$. At each such length the count is
+\[
+ \begin{cases}
+ 2^{17},&v_2(r)=2,\\
+ 17\cdot2^{27},&v_2(r)=3,\\
+ 2^{35},&v_2(r)\ge4 .
+ \end{cases}
+\]
+On $C_4^4$ an even length occurs precisely when $K=r^4$ with $8\mid r$.
+\end{theorem}
+In particular $C_4^3$ admits length $256$ although $64\nmid16$. The distinction between the two group types is already visible in the way order-four characters square: on $C_4\times\F_2^b$ they share one square, whereas on $C_4^3$ they have seven different squares.
+
+More generally, if a finite abelian $2$-group of rank $b\ge2$ and exponent $2^v\ge4$ admits positive even length $K$, then $2^{v+b-1}\mid\sqrt K$. Indeed, retain one largest cyclic factor and reduce each remaining factor modulo two. Under the resulting quotient map onto $C_{2^v}\times C_2^{b-1}$, each pair of positions contributes to its projected sum. The constant pair count is multiplied by the kernel size while the mass is preserved. The first part of Theorem~\ref{main} applies. At $C_4^3$ and $K=256$ the square root equals this divisor.
+
+\section{Characters and an elementary factor}
+Use the Fourier coefficient $A(\chi)=\sum_x f(x)\overline{\chi(x)}$. Twice the transform of the pair count is $A(\chi)^2-A(\chi^2)$. Uniformity is equivalent to
+\begin{equation}\label{rec}
+ A(\chi)^2=A(\chi^2)\qquad(\chi\ne1).
+\end{equation}
+If the exponent is $D=2^v$, then $A(\chi)^d=K$ for each character of order $d$. Write $m=K^{1/D}$. For a character of order $D$, $m$ is its Fourier coefficient times a $D$th root of unity, so $m$ lies in $\mathbb Q(\zeta_D)$ and is integral. Every Galois conjugate is real since complex conjugation commutes with the Galois group, hence is $\pm m$. Thus $m^2$ is an integer. The only possible real quadratic subfield is $\mathbb Q(\sqrt2)$, present exactly for $v\ge3$ (the three quadratic subfields then come from $\mathbb Q(\zeta_8)$). This gives $m=cr$ as in Theorem~\ref{main}. Indeed if $m$ is irrational, $m=a+d\sqrt2$ with rational $a,d$ and integrality of $m^2$ forces $a=0$, $d\in\Z$.
+
+At a character of order $2^j$, $A(\chi)=m^{2^{v-j}}\xi_\chi$ for a $2^j$-th root $\xi_\chi$. The phases square along the character square map. For an odd $u$, the phase at $\chi^u$ is $\xi_\chi^u$ except that at top order with $c=\sqrt2$ it is $(2/u)\xi_\chi^u$. Here $(2/u)$ is $+1$ for $u\equiv\pm1\bmod8$, and $-1$ for $u\equiv\pm3\bmod8$, the Galois action on $\sqrt2=\zeta_8+\zeta_8^{-1}$. Conversely, compatible choices give a solution whenever inverse Fourier transformation gives nonnegative integers, by \eqref{rec}. These are the cyclic phase alternatives of \cite{cfg} applied to each cyclic dual subgroup as in \cite{prev}. Put $U=\sqrt K=m^{D/2}$. For an even length on the groups at issue, $U$ is an even integer. If $n\mid U$, nonnegativity is automatic after integrality: the principal term $U^2$ in each Fourier numerator dominates the other $n-1$ terms, each of modulus at most $U$.
+
+\begin{lemma}\label{lift}
+Suppose $f$ is a sum sequence of mass $K$ on a finite abelian $2$-group $S$ and $B$ is an elementary abelian $2$-group. If $|S||B|$ divides the positive integer $U=\sqrt K$, then $S\times B$ admits mass $K$.
+\end{lemma}
+\begin{proof}
+Set $N=|S||B|$ and define
+\[
+ g(x,z)=\one_{z=0}f(x)+\frac{K-U}{N}(1-|B|\one_{z=0}).
+\]
+The coefficients at $(\chi,\eta)$ with $\chi\ne1$ equal $A(\chi)$. Those with $\chi=1$, $\eta\ne1$ equal $U$, and the principal coefficient is $K$. Since $\eta^2=1$, \eqref{rec} holds also for characters mapping to the principal one. The formula is integral, and $U\ge N$ gives nonnegativity by the Fourier bound.
+\end{proof}
+
+\section{One cyclic factor of order greater than two}
+Identify characters with $(a,y)\in C_D\times\F_2^b$, acting by $\zeta_D^{ai}(-1)^{y\cdot z}$. A translation in the first coordinate uniquely makes the top phase at $(1,0)$ equal to one. Its pure cyclic ancestors obtained by squaring also have phase one. Undoing normalization multiplies counts by $D$. The $2M-1$ nonprincipal order-two characters have freely chosen signs with the pure cyclic one fixed, leaving $2^{2M-2}$ choices. Their contribution plus the principal contribution to the Fourier numerator at $(i,z)$ is
+\[
+ B(i,z)=K+U\,a(i\bmod2,z)
+\]
+for an odd integer $a$, so $v_2(B(i,z))=v_2(U)$.
+For $j\ge2$ fix generators $(2^{v-j},y)$, one per cyclic subgroup of order $2^j$. Their common square is pure cyclic; their phases form a sign function $\tau_j(y)$ with $\tau_j(0)=1$. Every such collection is compatible. Write
+\[
+ W_j(z)=\sum_y\tau_j(y)(-1)^{y\cdot z}.
+\]
+In summing the odd powers of a generator, the ordinary order-$2^j$ contribution vanishes unless $2^{j-1}\mid i$. There it is
+\begin{equation}\label{ordinary}
+ (-1)^{i/2^{j-1}}\,2^{j-1}m^{2^{v-j}}W_j(z).
+\end{equation}
+The twisted top block, present when $c=\sqrt2$, is supported on $i=2^{v-3}u$ with $u$ odd, where its contribution is
+\begin{equation}\label{twist}
+ (2/u)\,2^{v-1}rW_v(z).
+\end{equation}
+Indeed grouping odd powers modulo eight gives zero outside $2^{v-3}\mid i$; on that slice the remaining sum is $(2/u)\sqrt8$ for odd $u$ and zero for even $u$. Multiplication by $2^{v-3}r\sqrt2$ gives \eqref{twist}.
+
+\paragraph{Rational type.}
+For $c=1$, odd $i$ see only $B$, so integrality forces $n\mid U$. Once this holds, the support conditions in \eqref{ordinary} are nested. Evaluating successively at $v_2(i)=j-1$ forces each individual level to be divisible by $n$, since the lower levels were checked for every $z$. Conversely these tests suffice. The constant $\tau_j$ gives $W_j(0)=M$, zero elsewhere. As $r$ is even, $2^{v-j}v_2(r)\ge v-j+1$, proving existence.
+
+Let $L_b(k)$ be the number of sign functions on $\F_2^b$ for which every Walsh coefficient is divisible by $2^k$, with no condition for $k\le0$. By simultaneous negation exactly half have value one at zero. Thus the count at an admissible rational-type even mass is
+\begin{equation}\label{rational}
+ 2^{2M-1}\prod_{j=2}^{v}L_b\big(b+v-j+1-2^{v-j}v_2(r)\big).
+\end{equation}
+
+\paragraph{Radical type, $v\ge4$.}
+At odd $i$ the twisted block vanishes, so $n\mid U$ is necessary. Test the levels $2\le j<v-2$ separately by \eqref{ordinary} as before. At any remaining position $2^{v-3}\mid i$, put
+\[
+ X=r^4W_{v-2}(z),\qquad Y=r^2W_{v-1}(z),\qquad Z=rW_v(z).
+\]
+After removing the already divisible terms, divide the last three blocks by $2^{v-1}$. On $v_2(i)=v-3$ the result is $-X\pm Z$; on $2^{v-2}\mid i$ it is $X\pm Y$. Both signs occur on each of the indicated sets of positions, by \eqref{ordinary} and \eqref{twist}. Integrality is therefore exactly the coordinatewise requirement
+\begin{equation}\label{three}
+ M\mid X,Y,Z,\qquad X\equiv Y\equiv Z\pmod {2M}.
+\end{equation}
+Constant tables work: at $z=0$ the three residues are $Mr^4,Mr^2,Mr$, congruent modulo $2M$, and all vanish elsewhere. For each earlier constant table, with $w=v-j\ge3$, the valuation of $m^{2^w}$ is at least $2^{w-1}\ge w+1$.
+
+\paragraph{Radical type, $v=3$.}
+For each $z$ the four odd positions give $B(\text{odd},z)\pm4rW_3(z)$ and the four even positions give $B(\text{even},z)\pm4r^2W_2(z)$. Taking sums of the two signs implies $n/2\mid U=4r^4$. If $n\nmid U$, write $a=v_2(r)$; then $b=4a$. The odd positions require $rW_3(z)$ to be an odd multiple of $M$ for every $z$, forcing $|W_3(z)|\ge2^{3a}$. But the mean square over $z$ is $M=2^{4a}$, impossible for $a>0$. If $a=0$ then $b=0$, excluded by hypothesis. When $n\mid U$, $r$ is even, and the remaining tests are simply $2M\mid rW_3(z)$ and $2M\mid r^2W_2(z)$. Constant tables again suffice. This completes the first length criterion.
+
+In either radical case the count is $D2^{2M-2}$ times the number of normalized tables satisfying the individual early divisibilities and the final tests above. For \eqref{three}, for example, record separately the histograms of the vectors of residues $X,Y,Z$ with entries in $\{0,M\}$ modulo $2M$. The sum of the products of the three frequencies at each common vector gives the joint factor. These are finite Walsh counts on $M$ points; a closed evaluation of each $L_b(k)$ is unnecessary for existence.
+
+\paragraph{Some Walsh counts.}
+Divisibilities of Walsh spectra are classical in the theory of Boolean functions \cite{gologlu}. Here $L_b(1)=2^M$ for $b\ge1$, and $L_b(2)=2^{M-1}$ for $b\ge2$, as negative support must have even cardinality. For $b\ge3$,
+\[
+ L_b(3)=2^{M-b-2}+2^{M/2-1}.
+\]
+Indeed write $\tau=(-1)^g$. Each Walsh value is $M-2\operatorname{wt}(g+z\cdot x)$. Divisibility by eight means $\operatorname{wt}(g)\equiv0\bmod4$ and the negative support intersects each coordinate half-space in even size. The resulting parity conditions define the extended Hamming code $C$, orthogonal to the $b+1$ independent affine functions; inside $C$ retain weights divisible by four. The dual weight-enumerator calculation \cite{mac} gives $\sum_{g\in C}\mathrm{i}^{\operatorname{wt}(g)}=2^{M/2}$: average over affine functions of weights $k=0,M,M/2$, for which $(1+\mathrm i)^{M-k}(1-\mathrm i)^k=2^{M/2}$. Since $C$ is even, $(|C|+2^{M/2})/2$ is the desired count.
+
+\section{Three cyclic factors of order four}
+Now $T=C_4^3$, $m=r$ and $K=r^4$. If $v_2(r)=1$, projection to $C_4\times C_2^2$ rules out this length: projecting occurrences preserves uniformity and $16\nmid r^2$. We analyze the remaining even $r$.
+
+\paragraph{Seven blocks.}
+Write $V=\F_2^3$, using representatives in $\{0,1\}^3$ for dot products in exponents of $\mathrm i$. The nonprincipal order-two characters have indices $2J$, $J\in V\setminus\{0\}$, and Fourier values $r^2(-1)^{e_J}$. The order-four characters squaring to $2J$ are $J+2l$ for $l\in V$. Pair $l$ and $l+J$ by conjugation, using a linear complement of $\langle J\rangle$ as representatives. The four generator values are $r\mathrm i^{e_J}$ times four independent signs. Thus there are $2^{35}$ phase lists.
+
+Write a physical coordinate as $x=z+2u$ for $z,u\in V$. The $J$ block vanishes unless $J\cdot z=e_J$ in $\F_2$. At an active $z$ its contribution is
+\[
+  2r(-1)^{J\cdot u}\,\mathrm i^{e_J+J\cdot z}
+       \sum_{l}\tau_J(l)(-1)^{l\cdot z},
+\]
+where the exponent of $\mathrm i$ uses the integer dot product and is even. On the affine plane of active $z$ the last sum is, up to choice of origin, the Walsh transform of four signs on two variables. Changing origin multiplies the four input signs by a character on the linear complement, preserving the parity of the number of negatives. Let $h_J$ be that parity. All four Walsh coefficients are $2h_J\bmod4$. Each value of $h_J$ permits eight sign choices.
+Put $S_z=\{J\ne0:J\cdot z=e_J\}$ and $A_z=\sum_{J\ne0}(-1)^{e_J+J\cdot z}$. The remaining contribution is $r^4+r^2 A_z$. The full numerators must be divisible by 64.
+
+\paragraph{The case $r=4t$, $t$ odd.}
+After dividing by 16, reduction modulo two gives $\sum_{S_z}h_J=1$ in $\F_2$. Changing $u$ and reducing the differences modulo four gives $\sum_{S_z}h_J J=0$, because reversing a sign with Walsh value $2\bmod4$ changes the divided numerator by two modulo four. These identities for all $z$, expanded using $\one_{J\in S_z}=1+e_J+J\cdot z$ in $\F_2$, imply
+\[
+ \sum h_J JJ^{\mathsf t}=0,\qquad
+ \sum h_J(1+e_J)=1,\qquad
+ \sum h_J(1+e_J)J=0.
+\]
+The first condition has rank six in the seven unknowns: on the seven nonzero points the three coordinate and three squarefree quadratic monomials are independent, since they vanish at zero too and their multilinear representation on the cube is unique. The all-one vector satisfies the condition. Its kernel has dimension one, and the second equation excludes zero. Thus $h_J=1$ for all $J$. The support of $e$ has even size and sum zero. These four parity conditions have rank four. Their three-dimensional kernel consists exactly of the linear functions $e_J=w\cdot J$: each satisfies the conditions, as its support is empty or a four-point affine plane of sum zero. Translation therefore reduces the count to $e_J=0$, with a factor of eight for the lower phases.
+
+For $e=0$ there are seven incidences at $z=0$ and three at each $z\ne0$, with $A_0=7$ and $A_z=-1$ elsewhere. The nonzero $z,J$ give the point-line incidence of the Fano plane. Each row $J$ also meets $z=0$. The Walsh transform of a four-sign vector of odd negative parity has all entries $\pm2$. After division by two their sum is $\pm2$, so their negative parity is odd. Walsh inversion is injective, giving all eight four-sign vectors of odd negative parity. These are precisely the two-variable bent sign functions used here \cite{rothaus}. The additional row factor at $x=z$ is $(-1)^{J\cdot z/2}$. Its product over the four incidences is negative exactly for $J=(1,1,1)$, since the numbers of incident $z$ with integer dot product two are respectively $0,2,3$ for rows of Hamming weights $1,2,3$.
+
+The divided numerator at $x=z$ is
+\[
+ 16t^4+t^2 A_z+t\sum_{J\in S_z}s_{Jz}.
+\]
+Divisibility by four requires $\sum_{S_z}s_{Jz}\equiv t\bmod4$, since $A_z\equiv-1\bmod4$. Its number of negative signs has the same prescribed parity at all eight columns: each column size is three modulo four. Changing $u$ preserves that parity since $\sum_{S_z}J=0$.
+
+The bipartite graph has seven row and eight column vertices and 28 edges. It is connected via $z=0$. Its prescribed row parities have even total (seven odd Walsh parities and one additional sign), as do its column parities (eight equal parities). The system has $2^{28-15+1}=2^{14}$ solutions: choose signs freely off a spanning tree and then eliminate leaves. Each determines the seven sign tables by Walsh inversion. Restoring the eight lower-phase choices gives $2^{17}$ vectors. Every coordinate is positive: the divided numerator is at least $16t^4-t^2-7t>0$, and translation preserves this bound.
+
+\paragraph{Larger even divisibilities.}
+If $v_2(r)=3$, the lower and principal terms are divisible by 64, and each active block contributes $32h_J\bmod64$. The conditions become $\sum h_J J=0$ and $\sum h_J(1+e_J)=0$ over $\F_2$. The three coordinate constraints on $h$ have rank three, giving 16 possibilities. At $h=0$ all 128 lower sign vectors work. For each of the other 15 choices, 64 lower sign vectors work. Each selection leaves $8^7$ choices, for a total of $(128+15\cdot64)8^7=17\cdot2^{27}$. If $16\mid r$, every contribution is divisible by 64 and all $2^{35}$ lists work. In both cases $U=r^2\ge64$ gives nonnegativity. This finishes Theorem~\ref{main}.
+
+\input{exponent_four}
+\input{rank_four}
+\section{Exact computations}
+The accompanying code compares the formulas with unrestricted enumeration of the Fourier phases in \cite{prev}. Across 36 choices of group, integer parameter $r$ and radical type it examined 20,440 phase lists and verified 14,008 admissible vectors by direct pair counting. The cases include cyclic controls and noncyclic groups through exponent 32. A separate Boolean table enumeration checks $L_b(3)$ at $b=3,4$.
+
+On $C_4^3$ another program evaluates actual order-four character pairs at all 64 coordinates. It partitions each four-generator block by its negative parity. Within each part, changes in a numerator are checked directly to be multiples of 32 and, modulo 64, constant over each parity fiber. Addition of eight-bit binary vectors therefore combines these changes with exact multiplicities. This accounts for $2^{35}$ assignments at each of $r=4,8,12,16$. The four counts are respectively $131072$, $2281701376$, $131072$, $34359738368$. An independent implementation uses Gaussian elimination and a quadratic character sum to verify the three valuation counts. For the archived length-256 example, direct counting from its 64 multiplicities gives $510=\binom{256}{2}/64$ at each residue.
+
+The finite abelian classification in \cite{prev} remains a general test. Theorems~\ref{main} and~\ref{allfour} specify the groups for which all positive even lengths have been determined. \paragraph{AI-use disclosure.} The author directed the research. OpenAI Codex (GPT-6) developed the proofs, drafted the manuscript and implemented the computations. The finite checks are reproducible. The written proofs await external review.
+
+\begin{thebibliography}{9}
+\bibitem{cfg} F. Chung, J. Folkman and R. Graham, Sum sequences modulo $n$, \emph{J. Combin. Theory Ser. A} 158 (2018), 290--314. \href{https://doi.org/10.1016/j.jcta.2018.03.017}{Article}.
+\bibitem{prev} J. Johnson, Uniform pair sums of multisets on finite abelian groups (2026). \href{https://doi.org/10.5281/zenodo.24777651}{Preprint, source and verification data}.
+\bibitem{gologlu} F. G\"olo\u{g}lu, Divisibility properties on Boolean functions using the numerical normal form, M.S. thesis, Middle East Technical University (2004). \href{https://hdl.handle.net/11511/14605}{Institutional repository}.
+\bibitem{mac} J. MacWilliams, A theorem on the distribution of weights in a systematic code, \emph{Bell Syst. Tech. J.} 42 (1963), 79--94. \href{https://doi.org/10.1002/j.1538-7305.1963.tb04003.x}{Article}.
+\bibitem{rothaus} O. S. Rothaus, On bent functions, \emph{J. Combin. Theory Ser. A} 20 (1976), 300--305. \href{https://doi.org/10.1016/0097-3165(76)90024-8}{Article}.
+\bibitem{sz} K.-U. Schmidt and Y. Zhou, Planar functions over fields of characteristic two, eqs.~(8)--(9) and the subsequent two-square calculation. \href{https://math.uni-paderborn.de/fileadmin-eim/mathematik/AG-Diskrete_Mathematik/Publications-schmidt/planar.pdf}{Authors' manuscript}.
+\bibitem{hltfg} S. Hu, S. Li, T. Zhang, T. Feng and G. Ge, New pseudo-planar binomials in characteristic two and related schemes, Theorem~4.4, eigenmatrix~(11). \href{https://arxiv.org/abs/1304.7044}{arXiv:1304.7044}.
+\end{thebibliography}
+\end{document}

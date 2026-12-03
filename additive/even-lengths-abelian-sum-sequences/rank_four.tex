@@ -1,0 +1,29 @@
+\section{Four cyclic factors of order four}
+On $G=C_4^4$ the attainable positive even lengths are precisely $K=r^4$ with $8\mid r$. The necessity follows from the order-four character argument and the quotient $C_4\times C_2^3$, whose order $32$ must divide $r^2$. We give an explicit certificate attaining the least case. It also supplies all multiples of eight in the parameter.
+
+Write $x=z+2u$, with $z,u\in V=\F_2^4$ using binary coordinate representatives. The index of $z$ is $\sum_{i=0}^3z_i2^i$. Each row of the following certificate corresponds to one $J\ne0$. Its first mask specifies four positions $P_J$ among the 16 indices, and its second mask the locations of the negative weights in $w_J:P_J\to\{\pm1\}$. Masks are hexadecimal, with position zero at the least significant bit. Read consecutive entries across each line.
+\[
+\begin{array}{c|lllll}
+J&\multicolumn{5}{c}{\text{support/negative masks}}\\
+1,\dots,5 &\mathtt{4444/4000}&\mathtt{3300/3200}&\mathtt{8811/8810}&\mathtt{0A0A/0A08}&\mathtt{2121/0100}\\
+6,\dots,10 &\mathtt{4281/4201}&\mathtt{6900/4800}&\mathtt{00F0/0010}&\mathtt{8241/0241}&\mathtt{C003/4000}\\
+11,\dots,15 &\mathtt{4218/0018}&\mathtt{5005/4000}&\mathtt{4224/0024}&\mathtt{1482/0082}&\mathtt{0609/0609}
+\end{array}
+\]
+Put $B(z)=16\one_{z=0}-1$, $C(z,u)=\sum_{J:z\in P_J} w_J(z)(-1)^{J\cdot u}$, and $f(x)=16+(B(z)+C(z,u))/4$. Three small checks on the masks prove that $f$ is an integer solution. First, each $P_J$ is an affine plane in $J^\perp$ and the four signs $w_J(z)\mathrm i^{-\sum_iJ_i z_i}$ have product $-1$. Next, the sum in $V$ of the incident $J$ at every $z$ is zero, so $C(z,u)\equiv C(z,0)\pmod4$. Finally, in index order the sixteen values of $C(z,0)$ are
+\[
+ (1,1,1,-3,-3,1,1,1,1,-3,1,-3,1,1,-3,1).
+\]
+Thus $f$ is integral, and the displayed formula gives nonnegativity. Its principal Fourier coefficient is 4096 and its nonprincipal order-two coefficients are all 64, by orthogonality in $u$. At character $J+2l$ of order four the coefficient is
+\[
+ 4\sum_{z\in P_J}w_J(z)\mathrm i^{-\sum_iJ_i z_i}(-1)^{l\cdot z}.
+\]
+The four signs still have product $-1$, since the vectors of an affine plane sum to zero. Consequently the coefficient is $8$ or $-8$. These values satisfy \eqref{rec}.
+
+For $r=8t$ with $t$ odd choose $\sigma\in\{\pm1\}$ congruent to $t$ modulo four. Scale the principal, order-two and order-four Fourier coefficients of $f$ by $t^4,t^2,\sigma t$, respectively. Equation \eqref{rec} is preserved, and the new inverse values are $16t^4+(t^2B+\sigma t C)/4$, integral since $t^2\equiv\sigma t\pmod4$. For $16\mid r$ choose all phases positive. The inverse numerator at $x$ is then
+\[
+ (r^4-r^2)+16(r^2-r)\one_{z=0}+256r\one_{x=0},
+\]
+a multiple of 256. Positivity in both constructions follows from $r^4>15r^2+240r$ for $r\ge8$.
+
+The accompanying multiplicity vector at $r=8$ has 64 entries equal to 15, 172 equal to 16, four equal to 17, two equal to 18 and 14 equal to 20. Directly counting all 32,896 unordered pairs of labels with their occurrence multiplicities gives 32,760 representations at every residue. A second implementation checks the same vector by ordered convolution with the diagonal removed. A second saved certificate gives another minimum-length example with multiplicities up to 21. The count of all admissible vectors on this group is open in this analysis.
