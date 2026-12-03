@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ee}{\mathrm e}
+\title{Isolated sums and local patterns in Ruzsa's modular Sidon sets}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $p$ be an odd prime, $v=p(p-1)$, and $T$ the ordinary integer representatives of any affine image of Ruzsa's cyclic Sidon set modulo $v$. We determine the frequencies of all fixed words in its ordinary pair sumset $T+T$. At normalized position $x\in[0,2]$, the limiting coordinates are independent Bernoulli variables with parameter $\min(x,2-x)/2$, in the sense of interval-averaged counts. Consequently $(11/24+o(1))|T+T|$ sums are isolated, and the limiting law of successive gaps has mean four and mass asymptotic to $16/j^3$ at $j$. In a central interval of length $v/m^2$, all words of length $m$ occur with relative frequency $(1+o(1))2^{-m}$, uniformly for $m\to\infty$ with $m\le(1/2-\varepsilon)\log_2p$. The proof tracks a chosen summand through several quadratic splitting covers and distinguishes a modular sum from its two possible integer lifts.
+\end{abstract}
+
+\section{Isolated sums and successive gaps}
+For a finite set $T$ of integers write $T+T=\{s+t:s,t\in T\}$, allowing $s=t$. A sum $y$ is isolated if neither $y-1$ nor $y+1$ is represented. Erd\H{o}s, S\'ark\"ozy and S\'os studied isolated sums, consecutive blocks and gaps of integer Sidon sumsets \cite{ess}. The general isolated-sums question, now Erd\H{o}s problem 152, has an affirmative answer. The AlphaProof Nexus team proved $16I+100n+16\ge n^2$ for the number $I$ of isolated sums of every $n$-element Sidon set \cite{dm}. Problem 153 asks whether the mean square of the gaps tends to infinity for every sequence of growing Sidon sets. Yu's diameter-dependent bound already gives logarithmic divergence for the family below \cite{yu}. Our aim is the frequency of each local configuration in this family. This determines an asymptotic isolation proportion and the whole limiting gap distribution. The unrestricted mean-square question remains open.
+
+Let $g$ be any primitive root modulo the odd prime $p$, $v=p(p-1)$ and $C=\Z/v\Z$. The Chinese remainder isomorphism
+\[
+ \Phi(t)=(g^t,t\bmod p)\in\F_p^\times\times\F_p
+\]
+uses multiplication in the first coordinate and addition in the second. Put $\iota(z)=\Phi^{-1}(z,z)$ for $z\in\F_p^\times$ and $S=\{\iota(z):z\ne0\}$. This is Ruzsa's construction \cite[Theorem 4.4]{r93}. The sum and product of two nonzero field elements determine the unordered pair. Hence $S$ is cyclic Sidon and $|S+S|=\binom p2=v/2$. For $a\in C^\times$, $b\in C$, write $[e]\in\{1,\ldots,v\}$ for the representative of $e\in C$, and put $T=\{[as+b]:s\in S\}$. Its ordinary sumset also has $v/2$ values, each given by a unique unordered pair.
+
+\begin{theorem}\label{main}
+Define $u(x)=\tfrac12\min(x,2-x)$ for $0\le x\le2$. Let $h_1,\ldots,h_m$ be fixed distinct integers and let $\omega\in\{0,1\}^m$ have $r$ ones. For any fixed interval $J\subseteq[0,2]$, as $p\to\infty$,
+\[
+ \frac1v\#\{t\in\Z:t/v\in J,\ 
+ \ind_{T+T}(t+h_i)=\omega_i\ (1\le i\le m)\}
+ \longrightarrow \int_J u(x)^r(1-u(x))^{m-r}\,dx .
+\]
+Convergence is uniform over $g,a,b$.
+\end{theorem}
+
+\begin{corollary}\label{gaps}
+The sumset has $(1/3+o(1))v$ consecutive blocks and $(11/48+o(1))v$ isolated sums. Its proportion of isolated sums tends to $11/24$. For every fixed $j\ge1$ the proportion of its successive gaps of size $j$ tends to
+\[
+ 8\int_0^{1/2}u^2(1-u)^{j-1}\,du
+ =\frac{16}{j(j+1)(j+2)}
+ \left(1-\frac{j^2+5j+8}{2^{j+3}}\right).
+\]
+This probability law has mean four and infinite second moment.
+\end{corollary}
+\begin{proof}
+For a uniform $x$ in $[0,2]$, $u(x)$ is uniform on $[0,1/2]$. The words $01$, $010$ and $10^{j-1}1$ detect the respective statistics up to endpoint errors bounded by two. Thus the first two counts divided by $v$ tend to $4\int_0^{1/2}u(1-u)\,du=1/3$ and $4\int_0^{1/2}u(1-u)^2\,du=11/48$. The gap denominator is $v/2-1$. Integration gives the displayed exact mass and its $16j^{-3}$ tail for the mass function. Summing the integrals using the geometric series gives total mass one and first moment four. Truncation of the second moment recovers its divergence for these sumsets.
+\end{proof}
+
+\begin{theorem}\label{log}
+Fix $\epsilon\in(0,1/2)$. Let $m=m(p)\to\infty$ with $m\le(1/2-\epsilon)\log_2p$ and set $\delta=m^{-2}$. Uniformly over all $m$-bit words and affine images, the number of ordinary occurrences with consecutive starts $v-\delta v<t\le v-m$ equals $(1+o(1))\delta v2^{-m}$. In particular every word occurs, including one-runs and interior zero-runs of lengths $(1/2-o(1))\log_2p$.
+\end{theorem}
+
+Ruzsa \cite[\S4]{r96} used the same modular parent, a suitable primitive root and a random splitting and lifting of its marks to obtain a logarithmic-gap chain throughout a long interval of a modified integer sumset. His Sections 2 and 3 use variants of the Erd\H{o}s--Tur\'an parabola. Ruzsa's reconstruction from sum and product \cite{r93,survey} supplies our starting equations. Joint distribution results for discrete logarithms on short arithmetic progressions \cite{shp} and the spacing theory of polynomial value sets \cite{kur} give related uses of character sums. Davis \cite{dav} recently studied triple correlations and deletion in these classical cyclic constructions. A companion paper gives a local law for positive differences in three cyclic Sidon families and a typical-cut square-gap estimate for sums \cite{diff}. Here the variables whose lifts must be retained are chosen roots of several distinct quadratics.
+
+\section{Joint tests on ordered summands}
+Fourier expansion on a finite abelian group uses normalized coefficients, and $\|f\|_A$ denotes their sum of absolute values. An interval indicator on $C$ has $\|f\|_A=O(\log(2v))$ by summing the geometric progressions for its coefficients. We use the same bound for the sawtooth $e\mapsto[e]/v$, by finite differencing.
+
+Undo the affine transformation on the initial sum target and write its coordinates as $(X,Y)$. For distinct cyclic shifts of the target let their coordinates after undoing the dilation be $(A_i,B_i)$. At the $i$th target the ordered summands are $z_i,z_i'$ satisfying
+\begin{equation}\label{quadratic}
+ z_i+z_i'=Y+B_i,\qquad z_iz_i'=A_iX.
+\end{equation}
+The ordinary representatives of the two summands are $[a\iota(z_i)+b]$ and $[a\iota(z'_i)+b]$. Write $F_i=(Y+B_i)^2-4A_iX$. Except at $O(mp)$ initial targets with some $F_i=0$, each representable target has exactly two choices of ordered summand. The following bound includes additional cyclic bit tests for use with growing $m$.
+
+\begin{lemma}\label{mix}
+Choose $k$ of at most $m$ distinct cyclic shifts at which to count one ordered summand per shift, and specify a cyclic occupancy bit at each of $\ell$ other shifts, $k+\ell\le m$. Discard all targets diagonal at any of the chosen $k+\ell$ shifts. For the counting measure on the initial target and the $k$ ordered summand indices, normalized by $v$, every Fourier coefficient differs from that of $2^{-\ell}$ times uniform probability on $C^{k+1}$ by at most
+\[
+ O\left(\frac{(m+1)2^k}{\sqrt p}+\frac{m^22^k}{p}\right).
+\]
+The constant is absolute. The estimate persists under the affine changes to the initial and summand indices.
+\end{lemma}
+
+\begin{proof}
+Fix $X\ne0$. Put $L_i=Y+B_i$, $a_i=A_iX$. The $2(k+\ell)$ roots $-B_i\pm2\sqrt{A_i}\sqrt X$ are distinct except for $O(m^2)$ values of $X$. Indeed, collision between different shifts is a nonidentity linear equation in $\sqrt X$ over the algebraic closure. Each exceptional $X$ contributes at most $2^k p$ ordered choices.
+
+For regular $X$, let $H$ be the smooth projective curve obtained by adjoining $\sqrt{F_j}$ for the $k$ distinguished shifts to $\F_p(Y)$. For $k=0$, take $H=\mathbb P^1$. Over the algebraic closure these square classes are independent by their distinct simple zeros. The cover is geometrically connected of degree $2^k$, with $2k$ finite branch points of inertia order two; infinity splits geometrically into $2^k$ branches. Riemann--Hurwitz gives $2g_H-2=2^k(k-2)$. The chosen endpoint is $z_j=(L_j+\sqrt{F_j})/2$. It is a unit at every finite point, since its conjugate has product $a_j\ne0$ with it. At each infinite branch its valuation is $+1$ or $-1$, all sign choices occur, and in the pole case $z_j/Y\to1$.
+
+Away from the zeros of the $F_i$ a cyclic bit test is $(1\pm\lambda(F_i))/2$, where $\lambda$ is the quadratic character. Expand the product of $\ell$ such tests over the nondistinguished indices. Its coefficient absolute values sum to one. On $H$ a summand of a Fourier mode now has the form, up to a constant depending on $X$,
+\[
+ \psi\left(b_0Y+\sum b_jz_j\right)
+ \chi\left(\prod z_j^{e_j}\right)\prod_{i\in I}\lambda(F_i),
+\]
+where $\psi$ is a fixed nontrivial additive character, $\chi$ a primitive multiplicative character, and $I$ a subset of the $\ell$ untracked shifts. If $I$ is nonempty, a simple root of any $F_i$, $i\in I$, lies under an unramified place of $H$. At a place above it the last product has nontrivial tame quadratic inertia, while the first two factors are unramified there. This proves geometric nontriviality.
+
+Suppose $I$ is empty. If at least one additive coefficient is nonzero, an infinity branch has $b_0+\sum_{j\in D}b_j\ne0$, with $D$ the freely chosen set of pole indices. The additive phase has a simple pole there, so nonzero wild ramification survives the multiplicative twist. If the additive part vanishes, divisibility by $p-1$ of all valuations of $\prod z_j^{e_j}$ at infinity forces $2e_j=0\bmod(p-1)$ for every $j$ by changing a single sign. Any remaining nonzero exponent is $(p-1)/2$.
+
+Over the constant closure, no nonempty product of distinguished $z_j$ is square on $H$. To see this, adjoin the square roots of the $2k$ independent linear factors $L_j\pm2\sqrt{a_j}$ of the $F_j$. Choose the roots $s_j,t_j$ with $s_jt_j=\sqrt{F_j}$. Then $(s_j+t_j)/2$ squares to $z_j$. Simultaneously negating $s_j,t_j$ for any one index fixes $H$ but negates only that square root. This rules out a square root on $H$ of any nonempty product of the $z_j$. Consequently no remaining nontrivial quadratic combination induces a geometrically trivial Kummer character.
+
+We apply the classical Weil bound for nontrivial geometric rank-one characters on a curve \cite[\S4, Lemma 1]{weilcurve}. On the open curve excluding infinity and all roots of the $F_i$, the absolute character sum is bounded by $(2g_H-2+s+w)\sqrt p$, where $s$ is the number of omitted geometric points and $w$ is the sum of Swan conductors. This follows equally from the compactly supported trace and conductor formulas. Here $s\le(2m+1)2^k$, and the only wild ramification is from simple poles of the additive phase at infinity, giving $w\le2^k$. This proves a bound $O((m+1)2^k\sqrt p)$ on every regular $X$ row where the twist is nontrivial.
+
+Only the empty product and the mode trivial in all variables except possibly the multiplicative character of $X$ can have a main term. Its expansion coefficient is $2^{-\ell}$. Hasse--Weil gives $p+O((m+1)2^k\sqrt p)$ points on the indicated open curve. A nonprincipal outside $X$ character cancels when summed over all $X\ne0$; deleting the bad $X$ costs $O(m^2p)$. Summing and dividing by $v$ proves the result. Affine coordinate changes permute frequencies and multiply by unit phases.
+\end{proof}
+
+\section{Integer carries and central words}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For a modular target with representative $s$ and chosen endpoint representative $e$, the other endpoint is $[s-e]$. Their ordinary sum is $s$ if $e<s$, and $s+v$ if $e\ge s$, independently of which endpoint is chosen. The higher-lift indicator is exactly $(e+[s-e]-s)/v$. As a function of two cyclic coordinates it has Fourier norm $O(\log(2v))$ by the sawtooth bound. So does its complement.
+
+First ask that all $k$ specified positions be occupied, with fixed $k$. Outside the diagonal targets there are exactly two ordered choices per occupied shift, both satisfying the same actual carry constraint. Apply Lemma~\ref{mix} with $\ell=0$, the product of the required lower or upper carry indicators and the starting interval, then divide by $2^k$. The error after normalization by $v$ is $O_k(p^{-1/2}\log^{k+1}(2v))$. Under product Haar measure the endpoint coordinates are independent conditional on the initial target. A lower carry at representative $s$ has probability $(s-1)/v$ and an upper carry has probability $1-(s-1)/v$. The factor $1/2$ per occupied cyclic target gives $u(x)$ in either half. Fixed shifts and the endpoint truncations change the normalized sum of conditional probabilities by $o(1)$. Integrating over each half gives $\int_Ju(x)^k\,dx$. Inclusion--exclusion on the positions prescribed to vanish proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cyclic}
+For any $m$ distinct cyclic shifts, each prescribed $m$-bit word in the cyclic sumset of $aS+b$ has frequency
+\[
+ 2^{-m}+O(m/\sqrt p+m^2/p).
+\]
+The relative error tends to zero uniformly when $m\le(1/2-\epsilon)\log_2p$. Restricting to any initial interval $I$ in $C$ gives the normalized count $2^{-m}|I|/v+O((m/\sqrt p+m^2/p)\log(2v))$.
+\end{corollary}
+\begin{proof}
+Use $k=0,\ell=m$ in Lemma~\ref{mix}, restoring the $O(mp)$ diagonal starts. For an initial interval, multiply the Fourier coefficient bound by its Fourier norm.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{log}]
+Put $I=\{t:v-\delta v<t\le v-m\}$ and $\delta'=\delta+O((m+1)/v)$, choosing a common upper bound on the normalized widths below. Let $N_{\rm cyc}(\omega)$ be the count of starts in $I$ at which the cyclic word equals the prescribed ordinary word $\omega$. Corollary~\ref{cyclic} gives
+\begin{equation}\label{fair}
+ N_{\rm cyc}(\omega)=(1+o(1))v\delta2^{-m}.
+\end{equation}
+On $I$ a cyclic bit can change from one to zero when moving to the lower integer lift. Call such a position lost. Every ordered endpoint at a lost position belongs to a common upper arc of at most $\delta'v$ representatives, by the exact carry test. No zero can become one. Discard the $O(mp)$ starts diagonal at any tested shift. This is $o(v\delta2^{-m})$ in the stated range.
+
+For the upper bounds that follow we majorize a short endpoint arc of length $w$ by a nonnegative function $V$ of mean $O(w/v)$ and Fourier norm at most two. Take a translate of twice the triangular function $\ind_D*\ind_{-D}/|D|$ with $D$ an interval of length $2w+2$ and convolution over counting measure. Its peak has height two and its unshifted Fourier coefficients are nonnegative. Center its peak on the arc to obtain the claimed bounds. Only the initial interval uses ordinary Fourier completion, at cost $O(\log(2v))$.
+
+If $k\ge1$ specified positions are lost and the cyclic bits at $\ell$ other shifts are prescribed, count one ordered endpoint at each of the $k$ positions under the upper-arc majorants. Every eligible start is counted at least once. Lemma~\ref{mix} gives the following upper bound after division by $v$, for an absolute constant $C$:
+\begin{equation}\label{bad}
+ \delta' 2^{-\ell}(C\delta')^k+
+ O\!\left(4^k\log(2v)\left((m+1)/\sqrt p+m^2/p\right)\right).
+\end{equation}
+In particular, of the starts in \eqref{fair}, the fraction lost to at least one change is $o(1)$ by summing \eqref{bad} with $k=1,\ell=m-1$ over at most $m$ positions, since $m\delta=o(1)$. This supplies the ordinary lower bound.
+
+For an upper bound, any ordinary occurrence that was not already counted in \eqref{fair} has a nonempty set of extra cyclic ones among its prescribed zeros. Let $K=\lceil m/\log m\rceil$. For $1\le k<K$, choose this extra set of size $k$ and prescribe all $m-k$ remaining cyclic bits in \eqref{bad}. The aggregate of the main terms is at most
+\[
+ \delta'2^{-m}\bigl((1+2C\delta')^m-1\bigr)=o(\delta2^{-m}).
+\]
+When there are at least $K$ losses, choose any $K$ of them and leave all other cyclic bits free. The aggregate main term is at most $\delta'\binom mK(C\delta')^K=o(\delta2^{-m})$, since $K\log\delta=-2m+o(m)$ and $\log\binom mK=o(m)$. Summing the completion errors over all these choices costs at most
+\[
+ \log(2v)\bigl((m+1)/\sqrt p+m^2/p\bigr)
+ \sum_{k\le K}\binom mk4^k=p^{-1/2+o(1)},
+\]
+because $K=o(m)$ and $m=O(\log p)$. This is $o(\delta2^{-m})$. Combining the two comparisons gives the two-sided law. Taking the all-ones word yields a long consecutive block. The word $10^{m-2}1$ gives a true interior gap.
+\end{proof}
+
+\section{An exact two-point count}
+For completeness the cyclic adjacent statistic has a short exact form. Write $U=S+S$ in field coordinates, $\sigma=2\ind_U-1$ and $\lambda(0)=0$.
+\begin{theorem}\label{two}
+For $(A,B)\in\F_p^\times\times\F_p$ put
+$C(A,B)=\sum_{X\ne0,Y}\sigma(X,Y)\sigma(AX,Y+B)$. Then
+\[
+ C(A,B)=\begin{cases}
+ v & A=1,\ B=0,\\
+ 1-p & A=1,\ B\ne0,\\
+ (p-1)((1+\lambda(-A))\lambda(1-A)-1) & A\ne1,\ B=0,\\
+ 1+\lambda(A)-(1+\lambda(-A))\lambda(1-A)& A\ne1,\ B\ne0.
+ \end{cases}
+\]
+For a cyclic unit step, the number of occupied adjacent pairs is $v/4$ when $p\equiv1\bmod4$ and $v/4\pm1/2$ when $p\equiv3\bmod4$.
+\end{theorem}
+\begin{proof}
+Put $F=Y^2-4X$; then $\sigma=\lambda(F)+\ind_{F=0}$. Let $D=(Y+B)^2-AY^2$, $r=\#\{Y:D=0\}$ and $J=\sum_Y\lambda(D)$. In the product of the two Legendre terms, the complete $X$ sum at fixed $Y$ is $\lambda(A)(p\ind_{D=0}-1)$ by the quadratic character sum for two linear factors. Subtracting $X=0$ costs $p-2$ when $B\ne0$, and $p-1$ when $B=0$. The two mixed terms from zeros of one discriminant contribute $(1+\lambda(-A))J-2\ind_{B\ne0}$, by substituting $X=Y^2/4$ or $X=(Y+B)^2/(4A)$ and excluding zero. The simultaneous zero contribution is $r-\ind_{B=0}$. Thus $C=p(\lambda(A)(r-1)-1)+r+(1+\lambda(-A))J$. For $A\ne1$, $B\ne0$ the quadratic $D$ has discriminant $4AB^2$, giving $r=1+\lambda(A)$ and $J=-\lambda(1-A)$. For $A\ne1$, $B=0$ it gives $r=1$ and $J=(p-1)\lambda(1-A)$. The remaining nonidentity case is linear. For a unit step $A$ is primitive and $B\ne0$. The number of occupied pairs is $(v+C)/4$, since $\sum\sigma=0$.
+\end{proof}
+
+\section*{Computational verification and AI-use disclosure}
+The principal directed this investigation. OpenAI Codex (GPT-6) developed the proofs, manuscript and programs. Separate AI review checked the analytic arguments and independently derived the cyclic correlation formula. The accompanying exact checks do not replace the proof. At ten primes through 31, direct field-root enumeration and all ordinary unordered sums gave 113,312 ordered carry comparisons across 760 affine images. Direct pattern counts covered 612,160 starts and 3,040 gap-to-word identities. An independent implementation tested every one of 3,196 cyclic correlations at the same primes. Five larger prime examples through 1009 recorded all length-five frequencies at 2,653,468 starts. The arguments have not been formally verified or externally refereed.
+
+\begin{thebibliography}{99}
+\bibitem{ess} P. Erd\H{o}s, A. S\'ark\"ozy and V. T. S\'os, On sum sets of Sidon sets, I, \emph{J. Number Theory} 47 (1994), 329--347. \href{https://doi.org/10.1006/jnth.1994.1040}{Article}.
+\bibitem{dm} G. Tsoukalas et al., Advancing mathematics research with AI-driven formal proof search, \emph{Science} 394 (2026), 234--239. \href{https://arxiv.org/abs/2605.22763}{Preprint, Appendix B.4}; \href{https://github.com/google-deepmind/alphaproof-nexus-results/blob/main/APNOutputs/ErdosProblems/erdos_152.lean}{formal proof}.
+\bibitem{yu} Y. Yu, Erd\H{o}s Problem \#153: lower bounds for Sidon sumset gaps and an exponential tail for modular cuts, 2026. \href{https://doi.org/10.5281/zenodo.24701351}{Preprint}.
+\bibitem{r93} I. Z. Ruzsa, Solving a linear equation in a set of integers. I, \emph{Acta Arith.} 65 (1993), 259--282. \href{https://doi.org/10.4064/aa-65-3-259-282}{Article}.
+\bibitem{r96} I. Z. Ruzsa, Sumsets of Sidon sets, \emph{Acta Arith.} 77 (1996), 353--359. \href{https://doi.org/10.4064/aa-77-4-353-359}{Article}.
+\bibitem{survey} I. Z. Ruzsa, Sidon sets from Erd\H{o}s and Tur\'an to yesterday, \emph{J. London Math. Soc.} (2026). \href{https://doi.org/10.1112/jlms.70702}{Article}.
+\bibitem{shp} I. E. Shparlinski, Joint distribution of discrete logarithms, \emph{Uniform Distribution Theory} 8 (2013), no.~1, 67--72. \href{https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol08/no1/06Shparlinski10-12.pdf}{Article}.
+\bibitem{kur} P. Kurlberg, Poisson spacing statistics for value sets of polynomials. \href{https://arxiv.org/abs/math/0602673}{Preprint}.
+\bibitem{diff} J. Johnson, Local difference patterns and square gaps in cyclic Sidon sets, 2026. \href{https://doi.org/10.5281/zenodo.24765309}{Preprint}.
+\bibitem{dav} C. Davis, On the Erd\H{o}s--Kr\"uckeberg conjecture, section on the three cyclic constructions, 2026. \href{https://itsdavis.com/solved-conjectures/docs/erdos-kruckeberg-research/}{Research note}.
+\bibitem{weilcurve} R. R. Farashahi, P.-A. Fouque, I. E. Shparlinski, M. Tibouchi and J. F. Voloch, Indifferentiable deterministic hashing to elliptic and hyperelliptic curves, \S4, Lemma~1. \href{https://www.normalesup.org/~tibouchi/papers/welldistributed.pdf}{Article}.
+\end{thebibliography}
+\end{document}

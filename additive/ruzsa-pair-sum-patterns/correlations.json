@@ -1,0 +1,300 @@
+[
+  {
+    "prime": 3,
+    "group_order": 6,
+    "cyclic_correlations": 6,
+    "sign_histogram": [
+      [
+        -6,
+        1
+      ],
+      [
+        -2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        6,
+        1
+      ]
+    ]
+  },
+  {
+    "prime": 5,
+    "group_order": 20,
+    "cyclic_correlations": 20,
+    "sign_histogram": [
+      [
+        -12,
+        1
+      ],
+      [
+        -4,
+        6
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        20,
+        1
+      ]
+    ]
+  },
+  {
+    "prime": 7,
+    "group_order": 42,
+    "cyclic_correlations": 42,
+    "sign_histogram": [
+      [
+        -18,
+        2
+      ],
+      [
+        -6,
+        8
+      ],
+      [
+        -2,
+        6
+      ],
+      [
+        2,
+        24
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        42,
+        1
+      ]
+    ]
+  },
+  {
+    "prime": 11,
+    "group_order": 110,
+    "cyclic_correlations": 110,
+    "sign_histogram": [
+      [
+        -30,
+        3
+      ],
+      [
+        -10,
+        14
+      ],
+      [
+        -2,
+        20
+      ],
+      [
+        2,
+        70
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        110,
+        1
+      ]
+    ]
+  },
+  {
+    "prime": 13,
+    "group_order": 156,
+    "cyclic_correlations": 156,
+    "sign_histogram": [
+      [
+        -36,
+        3
+      ],
+      [
+        -12,
+        18
+      ],
+      [
+        0,
+        96
+      ],
+      [
+        4,
+        36
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        156,
+        1
+      ]
+    ]
+  },
+  {
+    "prime": 17,
+    "group_order": 272,
+    "cyclic_correlations": 272,
+    "sign_histogram": [
+      [
+        -48,
+        4
+      ],
+      [
+        -16,
+        24
+      ],
+      [
+        0,
+        176
+      ],
+      [
+        4,
+        64
+      ],
+      [
+        16,
+        3
+      ],
+      [
+        272,
+        1
+      ]
+    ]
+  },
+  {
+    "prime": 19,
+    "group_order": 342,
+    "cyclic_correlations": 342,
+    "sign_histogram": [
+      [
+        -54,
+        5
+      ],
+      [
+        -18,
+        26
+      ],
+      [
+        -2,
+        72
+      ],
+      [
+        2,
+        234
+      ],
+      [
+        18,
+        4
+      ],
+      [
+        342,
+        1
+      ]
+    ]
+  },
+  {
+    "prime": 23,
+    "group_order": 506,
+    "cyclic_correlations": 506,
+    "sign_histogram": [
+      [
+        -66,
+        6
+      ],
+      [
+        -22,
+        32
+      ],
+      [
+        -2,
+        110
+      ],
+      [
+        2,
+        352
+      ],
+      [
+        22,
+        5
+      ],
+      [
+        506,
+        1
+      ]
+    ]
+  },
+  {
+    "prime": 29,
+    "group_order": 812,
+    "cyclic_correlations": 812,
+    "sign_histogram": [
+      [
+        -84,
+        7
+      ],
+      [
+        -28,
+        42
+      ],
+      [
+        0,
+        560
+      ],
+      [
+        4,
+        196
+      ],
+      [
+        28,
+        6
+      ],
+      [
+        812,
+        1
+      ]
+    ]
+  },
+  {
+    "prime": 31,
+    "group_order": 930,
+    "cyclic_correlations": 930,
+    "sign_histogram": [
+      [
+        -90,
+        8
+      ],
+      [
+        -30,
+        44
+      ],
+      [
+        -2,
+        210
+      ],
+      [
+        2,
+        660
+      ],
+      [
+        30,
+        7
+      ],
+      [
+        930,
+        1
+      ]
+    ]
+  }
+]
