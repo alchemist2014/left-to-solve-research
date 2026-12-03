@@ -1,0 +1,22 @@
+{
+  "polynomial": {
+    "actual_mark_sets": 40,
+    "five_bit_polynomial_identities": 840,
+    "six_bit_polynomial_identities": 280
+  },
+  "six_bit_control": {
+    "disjoint_triples": 4,
+    "six_subsets": {
+      "0": 888,
+      "2": 36
+    }
+  },
+  "symplectic": {
+    "ambient_dimensions": [
+      6,
+      12
+    ],
+    "largest_symplectic_rank": 12,
+    "symplectic_rank_dimension_cases": 16
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "factor_substitution": {
+    "factorized_inputs": 1500,
+    "five_form_coefficients": 41500
+  },
+  "integer_counts": {
+    "five_bit_numerical_counts": 33200,
+    "six_bit_numerical_counts": 14400
+  },
+  "rank_six": {
+    "six_space_two_forms": 32768,
+    "wedge_annihilators": 2,
+    "wedge_equal_divided_square_solutions": 0
+  }
+}

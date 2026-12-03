@@ -1,0 +1,16 @@
+{
+  "four_cliques": {
+    "clique_free_graphs": 27626,
+    "graphs": 32768,
+    "quadruple_equivalences": 491520
+  },
+  "lifted_counts": {
+    "formulas": 2400,
+    "positive_contamination": 250,
+    "singleton_lifts": 575
+  },
+  "quotients": {
+    "including_low_carry": 15840,
+    "offset_quotients": 109494
+  }
+}

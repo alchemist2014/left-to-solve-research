@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\wt}{\operatorname{wt}_2}
+\title{Singleton sums for sets of integers with at most three binary ones}
+\author{Jamar Johnson}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every infinite subset of the nonnegative integers with at most three ones in binary, an eventual upper bound of two on unordered pair-sum multiplicity forces infinitely many uniquely represented sums. The conclusion persists in a finite union of translates of a common positive integer dilation of the digit support, with arbitrary membership and finitely many exceptions. Six-bit targets give a quadratic identity for an alternating trilinear form. Five-bit targets impose a second identity from reversing one binary carry. Together they force all occupied three-bit supports to meet a finite set of positions. A separate argument for the resulting two-bit sums retains the low digits and their carries.
+\end{abstract}
+
+Let $D_j=\{x\in\N:\wt(x)\le j\}$, where $\wt$ is binary weight. For $A\subseteq\mathbb Z$ bounded below write $r_A(n)=|\{(a,b)\in A^2:a\le b,\ a+b=n\}|$. Equal summands are permitted.
+\begin{theorem}\label{main}
+Let $q\ge1$ be an integer, let $S\subset\mathbb Z$ be finite, and suppose all but finitely many members of an infinite $A\subseteq\mathbb Z$ belong to $S+qD_3$. If $r_A(n)\le2$ for all sufficiently large $n$, then $r_A(n)=1$ for infinitely many $n$.
+\end{theorem}
+S\'ark\"ozy asked the cap-two question without restrictions on the summands \cite[Section~4, Problem~1]{sarko}. S\'andor constructed a bounded representation function with cap three and finitely many unique sums \cite{sandor}. Earlier work on parity and on counting functions includes \cite{nrs,chenlv}. Digit assumptions for additive bases appear in \cite{ns}. Here no additive basis or periodicity hypothesis is imposed. For support $D_2$ the eventual cap three suffices, and cap four can fail \cite{two}. The conclusion below is for cap two on the larger support; the general question remains open.
+
+\section{Polynomials recording the low residue}
+Add each exceptional element to $S$, using $0\in D_3$, and translate so that $S\subseteq[0,C]$. Choose $m\ge3$ with $Q=q2^m>16C$. Write a mark as $Qh+r$, $0\le r<Q$. The three largest binary powers below $2^m$ sum to $7\cdot2^m/8$, so a permitted translate cannot carry into its high quotient $h$. Consequently $\wt(h)\le3$. A three-bit quotient has offset $r\in S$, and a two-bit quotient has $r\le Q/2+C$.
+
+For a triple of positions $i,j,k$, let $P_{ijk}(T)=\sum T^r$ over the actual allowed offsets of $h=2^i+2^j+2^k$, including each mark just once. Define $E_{ij}$ likewise for weight two. Use the field $K=\F_2(T)$. On the vector space freely spanned over $K$ by coordinate vectors $e_i$ on a sufficiently high tail, these entries extend to alternating forms $P,E$ of degrees three and two. Vectors have finite support; the forms may have infinitely many nonzero entries. We assume a contradiction, so the entire representation count is even at every sufficiently large target.
+
+If $y$ has only high bits, with its lowest index at least seven, a low-residue overflow in a sum $Qy+r$ would require the two high quotients to add to $y-1$. This has at least seven ones, while the two summands supply at most six. For six-bit $y$, three high bits must come from each operand, without a high carry. The products of their offset polynomials have degree at most $2C<Q$. For five-bit $y$, one may have three plus two input bits with no carry (degree at most $Q/2+2C<Q$) or three plus three with exactly one high carry (degree at most $2C<Q$). Thus parity for each ordinary low residue yields full polynomial identities. Different high supports distinguish the operands in these counts.
+
+For an alternating form $H$ of degree $s\ge2$ define $\gamma_2(H)$ on $2s$ arguments as the sum over unordered partitions into two $s$-subsets of the products of the two evaluations. It is multilinear and alternating. Indeed, upon repeating an argument, terms containing both copies in one block vanish. Terms with the copies in different blocks cancel in pairs by swapping their slots: that transposition cannot preserve the unordered partition for $s\ge2$. Polarization gives
+\[
+ \gamma_2(H+J)=\gamma_2(H)+H\wedge J+\gamma_2(J).
+\]
+Also $\gamma_2(cH)=c^2\gamma_2(H)$. A decomposable two-form has divided square zero, as follows by passing to its two-dimensional quotient. We use exterior products as evaluating all shuffles; signs coincide in characteristic two.
+
+At a six-bit target the ten unordered partitions into two triples imply
+\begin{equation}\label{six}
+                       \gamma_2(P)=0 .
+\end{equation}
+At five distinct target positions $U$ the no-carry partitions contribute $P\wedge E$. In the remaining case undoing one carry splits $p\in U$ into two copies of $p-1$, one for each three-bit mark. The other four positions partition into two pairs. If $p-1$ was already a target position, the three identical tokens cannot fit and the alternating diagonals give zero. At indices one beyond the starting cutoff, writing $\iota_j$ for contraction with $e_j$, this yields
+\begin{equation}\label{five}
+ (P\wedge E)(U)+\sum_{p\in U}\gamma_2(\iota_{p-1}P)(U\setminus\{p\})=0.
+\end{equation}
+
+\section{How the two identities constrain the triple supports}
+If $P=0$ no triple lies entirely on the tail. Otherwise select three coordinate vectors where its value is nonzero, and scale one by the inverse of this value, obtaining pivots $v_1,v_2,v_3$ of value one. Denote the three dual contraction functionals by $f_1=P(\cdot,v_2,v_3)$ and its cyclic counterparts. Their common kernel $W$ complements the pivot span. All evaluations with two pivots and one argument from $W$ vanish. Set $B_i=P(v_i,\cdot,\cdot)|_W$, extended by zero on pivot directions. Evaluate \eqref{six} on three pivots and three $W$-vectors; this gives $P|_W=0$. With two different pivots and four $W$-vectors it gives $B_i\wedge B_j=0$. We have
+\[
+       P=f_1\wedge f_2\wedge f_3+\sum_i f_i\wedge B_i.
+\]
+If all three $B_i$ have rank at most four, their common radical has codimension at most twelve in $W$, and $P$ factors through a space of dimension at most fifteen.
+
+If instead $B=B_i$ has rank at least six, then $B\wedge H=0$ for a two-form $H$ implies $H=cB$. To see this take a nondegenerate six-space with three symplectic pairs; it splits off orthogonally even if the ambient space is infinite dimensional. Evaluating $B\wedge H$ on one full pair and two vectors of the other pairs kills all off-pair entries of $H$ on the six-space. Two complete pairs give equality of its three on-pair entries $c$. With one complete pair, another basis vector and an orthogonal-complement vector, all mixed entries vanish. One full pair and two complement vectors give $H=cB$ there as well. Thus $B_j=c_jB$ for each $j$, and $\ell=\sum c_jf_j$ is nonzero. The pivot volume is divisible by any nonzero functional in this three-dimensional pivot dual space. For a two-form $G$ we obtain $P=\ell\wedge G$.
+
+Write $\alpha(e_p)=\ell(e_{p-1})^2$. From $\iota_{p-1}P=\ell(e_{p-1})G+\ell\wedge\iota_{p-1}G$, polarization in \eqref{five} gives on the shortened tail
+\begin{equation}\label{shift}
+ \alpha\wedge\gamma_2(G)+\ell\wedge G\wedge J=0,\qquad
+ J=E+\sum_p e_p^*\wedge\bigl(\ell(e_{p-1})\iota_{p-1}G\bigr).
+\end{equation}
+Only two terms of this last sum can affect any entry of $J$. If $\alpha$ or $\ell$ vanishes on the tail, $\ell$ and hence $P$ vanish on a further tail. If $\ell,\alpha$ are independent, wedge \eqref{shift} with $\ell$, and insert two pivots dual to the two functionals. This gives $\gamma_2(G)=0$ on their common kernel; two symplectic pairs there would have value one. Thus $G$ has rank at most two on a space of codimension two and at most six overall: adjoining one vector adds at most two to the rank of a bilinear form. If $\alpha=c\ell$ with $c\ne0$, inserting one $\ell$-pivot instead gives $c\gamma_2(G)=G\wedge J$ on $\ker\ell$. Three hypothetical symplectic pairs there would require the $J$-values $a_1,a_2,a_3$ on these pairs to satisfy $a_i+a_j=c$ for every $i\ne j$, which is impossible in characteristic two. Again $G$ has rank at most six overall.
+
+In every case $P$ now factors through a finite-dimensional quotient on a tail. Though $K$ is infinite, the coordinate vectors have only finitely many images modulo the radical of $P$. Indeed the linear functionals $P(\cdot,e_a,e_b)$ separate that quotient, and a finite subfamily suffices by finite dimension. On coordinate vectors each functional takes values in the finite alphabet of subset polynomials of $S$. Call the resulting images the position labels. A nonzero triple requires three different labels. If all three labels occur infinitely often, take two positions of each. The eight triples choosing one of each have the same nonzero offset polynomial. Use any one of its offsets on all triples. Four distinct unordered pairs of complementary triples then represent a single ordinary sum, contradicting the cap. Hence every occupied triple meets a fixed finite set of positions, including the discarded prefix.
+
+\section{Eliminating the remaining two-high-bit marks}
+Raise the cut from $Q$ to $Q'=Q2^s$ with $s$ above the finite cover. Every new high quotient now has at most two bits. If it has two, its new offset is bounded independently of $s$ once $s$ is large: with two old high bits the old offset remains, while a third old bit must belong to the fixed cover. Its position contributes a bounded additional power times $Q$. Increase $s$ so the resulting offset bound $D$ has $2D<Q'$.
+
+For two positions let $M_{ij}$ be their actual offset polynomial at this cut, with diagonal zero. Four-bit targets far above the cut require four high tokens. A low wrap is impossible since $\wt(y-1)>4$, and the degree of each edge-product is at most $2D$. Thus for four distinct positions
+\[
+           M_{ab}M_{ij}+M_{ai}M_{bj}+M_{aj}M_{bi}=0.
+\]
+If all entries vanish on a tail, there is a finite cover of the edges. Otherwise fix a nonzero pivot $p=M_{ab}$ and assign the vector $(M_{ai},M_{bi})$ to position $i$. Each edge polynomial is the determinant of its two endpoint vectors divided by $p$, including pivot endpoints and the diagonal. There are finitely many vectors, as all entries are subset polynomials on $[0,D]$. Discard positions of types that occur only finitely often. If all remaining nonzero vectors are parallel, no sufficiently high pair is occupied. In either finite-cover case all large marks are $Q'2^n+d$ with a bounded offset $d$ (one additional covered bit contributes a bounded amount). Assign bounded marks coarse center zero. For arbitrarily large occupied $n>m$, take the least mark in each leading class. The coarse target $2^n+2^m$ is at distance at least $2^{m-1}$ from every different sum of at most two powers, also allowing repeated powers or zero. Thus for large $m$ any competing pair uses the same coarse centers; the two least offsets uniquely determine it.
+
+Suppose instead that two nonparallel nonzero types recur. If one fixed type $u$ occurs infinitely often immediately after a fixed nonparallel nonzero type $v$, take three well separated occurrences of $u$. Split each occurrence in turn into two copies of its predecessor and attach the other two positions. In every case both edges have the same nonzero offset polynomial, namely the determinant for $v,u$ divided by $p$. Giving each edge its least permitted offset $d$ yields three different representations of the same three-bit target with low offset $2d$. This violates the cap. Since the collection of types is finite, consecutive nonzero vectors must eventually be parallel.
+
+There are therefore arbitrarily late zero positions $k$ immediately following a nonzero type $v$. Choose two distant occurrences of a recurrent type $u$ nonparallel to $v$. At the three-bit target comprising these two positions and $k$, again take low offset $2d$ from the least exponent of the edge polynomial for $v,u$. A low wrap would require $y-1$ of weight greater than four. With no high carry there would have to be an edge between two of the three targets; all such edges vanish by parallelism or the zero type. With one high carry, splitting either $u$-position would require an edge to $k$. Splitting $k$ permits exactly one pair, because both offsets must attain their minimum. This contradiction completes the proof of Theorem~\ref{main}.
+
+\paragraph{Finite checks.}
+The accompanying programs compare actual integer addition with the five- and six-bit identities, test the shifted identity on factored forms, and enumerate all two-forms on symplectic six-space. A separate checker uses polynomial offsets on actual integer supports. The sources and complete bounded ranges are provided with the manuscript. The infinite result uses the proof above.
+
+\paragraph{AI-use disclosure.}
+The author directed the research. OpenAI Codex (GPT-6) developed the mathematical arguments, drafted the manuscript and implemented the computations. The manuscript awaits external mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{sarko} A. S\'ark\"ozy, On the number of additive representations of integers, in \emph{More Sets, Graphs and Numbers} (2006), 329 to 339. \href{https://doi.org/10.1007/978-3-540-32439-3_15}{Chapter}.
+\bibitem{sandor} C. S\'andor, Range of bounded additive representation functions, \emph{Period. Math. Hungar.} 42 (2001), 169 to 177. \href{https://doi.org/10.1023/A:1015261010544}{Article}.
+\bibitem{nrs} J.-L. Nicolas, I. Z. Ruzsa and A. S\'ark\"ozy, On the parity of additive representation functions, \emph{J. Number Theory} 73 (1998), 292 to 317. \href{https://doi.org/10.1006/jnth.1998.2288}{Article}.
+\bibitem{chenlv} Y.-G. Chen and H. Lv, On additive representation functions, \emph{Publ. Math. Debrecen} 93 (2018), 205 to 213. \href{https://doi.org/10.5486/PMD.2018.8175}{Article}.
+\bibitem{ns} J. Ne\v{s}et\v{r}il and O. Serra, The Erd\H{o}s-Tur\'an property for a class of bases, \emph{Acta Arith.} 115 (2004), 245 to 254. \href{https://doi.org/10.4064/aa115-3-5}{Article}.
+\bibitem{two} J. Johnson, Sums with one or three representations among binary integers of weight at most two (2026), version two. \href{https://doi.org/10.5281/zenodo.24780874}{Preprint and code}.
+\end{thebibliography}
+\end{document}
