@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N_0}
+\title{Sums with one or three representations among binary integers of weight at most two}
+\author{Jamar Johnson}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A$ be any infinite subset of the nonnegative integers with at most two ones in their binary expansions. Infinitely many integers have exactly one or exactly three unordered representations as a sum of two elements of $A$, with repetitions allowed. In particular, an eventual upper bound of two forces infinitely many unique sums. A four-bit target records the three perfect matchings on its support. Eventual evenness of these counts forces a graph on the digit positions to be complete multipartite with at most three nonempty parts, apart from isolated vertices. Binary carries at three-bit targets then give the obstruction. A set of maximum multiplicity four with only two unique sums exhibits the remaining gap between multiplicities two and four.
+\end{abstract}
+
+Write $r_A(s)=|\{(u,v)\in A^2:u\le v,\ u+v=s\}|$. Write $W$ for the nonnegative integers whose binary expansions have at most two ones, including zero. Membership in $A\subseteq W$ may depend arbitrarily on the digit positions.
+\begin{theorem}\label{main}
+If $A\subseteq W$ is infinite, then $r_A(s)\in\{1,3\}$ for infinitely many $s$.
+\end{theorem}
+\begin{corollary}
+If $r_A(s)\le2$ for all sufficiently large $s$, then $r_A(s)=1$ infinitely often. If $r_A(s)=1$ only finitely often, then $r_A(s)=3$ infinitely often.
+\end{corollary}
+The same assertions about representation counts apply to the image of $A$ under any injective integer affine map $x\mapsto a+bx$, $b>0$, since pair sums map to $2a+bs$. S\'ark\"ozy asked the unrestricted cap-two question in \cite[Section~4, Problem~1]{sarko}. S\'andor had constructed an example with cap three for unrestricted integers \cite{sandor}. Nicolas, Ruzsa and S\'ark\"ozy investigated the parity of representation functions \cite{nrs}, and Chen and Lv proved a counting bound for sets with finitely many unique sums \cite{chenlv}. Ne\v{s}et\v{r}il and Serra studied digit conditions on representations by additive bases \cite{ns}. Here the restriction concerns the summands' own binary expansions, with no additive basis or recognisability hypothesis.
+
+\section{Isolating two leading powers}
+On exponent positions $0,1,\ldots$ form a simple graph with
+$x_{ij}=1$ precisely when $i\ne j$ and $2^i+2^j\in A$. Put $x_{ii}=0$.
+Suppose first that a finite vertex set meets every edge. Every sufficiently large nonzero mark of highest bit $n$ then has form $2^n+d$ with $0\le d\le D$ for a fixed $D$, since its possible second bit meets this finite cover. Enlarge $D$ to include the offsets of the finitely many smaller marks. A possible mark zero has neither a leading power nor an offset.
+
+There are infinitely many occupied leading-bit classes. Choose two of them $n>m\ge1$ with $2^{m-1}>2D$ and take the least mark in each class. The integer $T=2^n+2^m$ has distance at least $2^{m-1}$ from every other integer that is a sum of at most two powers of two, counting repeated powers. Indeed, reduce a repeated pair to its single canonical bit. Among competitors with leading bit $n$, lowering the second bit costs at least $2^{m-1}$, and raising or removing it costs at least $2^m$. Those with smaller leading bit are below $2^n$, while those with higher leading bit are at least $2^{n+1}$, which is at distance at least $2^m$. Since a pair of marks adds an offset between zero and $2D$, any second representation of the selected sum must have leading-power sum $T$. It must then have one mark from each of the same two classes and attain the minimum possible offset in each. This gives arbitrarily large uniquely represented sums. Henceforth assume no finite vertex set meets every edge.
+
+\section{Four bits and three bits}
+Suppose, to the contrary, that all sufficiently large targets avoid both multiplicities one and three. Choose an edge $ab$ whose two indices are sufficiently high that every target containing both bits lies beyond these exceptions. A four-bit target uses all four available input bits with no carry. Its number of representations is the number of its three pairings whose two edges are present. In particular this number is at most three, hence even for every four-bit target containing $a,b$. For $i,j$ distinct and outside $\{a,b\}$ this says
+\[
+       x_{ij}=x_{ai}x_{bj}+x_{aj}x_{bi}\quad\text{in }\F_2.
+\]
+The identity also holds for the pivot indices and the diagonal, using $x_{ab}=1$ and $x_{ii}=0$. This is the usual three-term Pl\"ucker relation for a two-plane \cite{plucker}. The displayed computation recovers $x_{ij}$ as the determinant of the vectors $v_i=(x_{ai},x_{bi})$ and $v_j=(x_{aj},x_{bj})$. Therefore two positions are adjacent precisely when their types are distinct, nonzero elements of $\F_2^2$. At least two nonzero types are recurrent, meaning that each occurs infinitely often. Otherwise the finitely many positions of the other nonzero types form a vertex cover.
+
+Consider three distinct target positions $i,j,k$. If a representation uses three input bits, it consists of an allowed single power and the complementary edge. Four input bits must produce exactly one carry. Reversing it splits one positive target index $l$ into $l-1,l-1$. For the two remaining target indices $u,v$, there is exactly one possible unordered pair of two-bit marks, with existence indicator $x_{l-1,u}x_{l-1,v}$. A triple repetition of an exponent gives zero by the zero diagonal. Different splitting indices yield different input multisets. A zero summand cannot contribute to a target of weight at least three.
+
+Take three positions of one recurrent nonzero type $s$. The single-power possibilities all vanish. The count is precisely the number of those positions preceded by a nonzero type different from $s$ (take the predecessor of position zero to have type zero). If infinitely many such predecessors occurred, three sufficiently large ones would give multiplicity three. If their number were positive and finite, choose one of them and two arbitrarily large positions of type $s$ having the other kind of predecessor. This would give multiplicity one. Consequently every occurrence of a recurrent nonzero type has as predecessor either that same type or zero.
+
+Beyond the finitely occurring nonzero types, two recurrent types still occur. On this tail there must be a zero position $k$ immediately following a nonzero type $t$: otherwise every nonzero type once reached would persist forever. Take two arbitrarily large positions of another recurrent type $s\ne t$ and form the three-bit target with position $k$. There is no complementary edge for any possible single-power summand. Splitting either $s$ position would require an edge to the isolated $k$. Splitting $k$ gives exactly one representation, since both needed edges go from $t$ to $s$. This contradiction proves Theorem~\ref{main}.
+
+\section{Two examples with finitely many unique sums}
+\begin{proposition}
+The set $C=\{0\}\cup\{2^i+2^j:i\text{ even},\ j\text{ odd}\}$ has maximum multiplicity four, attained at $36$. Its only uniquely represented sums are $0$ and $3$.
+\end{proposition}
+A four-bit target has two pairings if it has two indices of each parity, and zero otherwise. For three bits one must reverse one carry. All three indices must have the same parity for a split to succeed, and then every positive index can be split. This yields two or three representations, or zero when the parities are mixed.
+
+Consider a two-bit target with indices $i<j$. The pair with zero exists exactly for opposite parities. Two nonzero summands require four input bits. The possible input multisets come from splitting both positions once, or splitting one position twice. Each contains a repeated exponent, and hence allows at most one unordered pairing into valid two-bit marks: each summand must receive one copy of the repeated exponent. The three candidate multisets need not be distinct. For equal parity none works. In a split of both positions all input bits then have the same parity, and after a double split of position $l$ the other original index has the parity of the duplicated $l-2$. For opposite parities and $j\ge2$, splitting $j$ twice supplies two marks with opposite-parity bits, even when $i=j-1$. Thus this target has at least two and at most four representations. For $i=0,j=1$ only $0+3$ works. At $36$ all four occur, namely $0+36$, $18+18$, $3+33$, and $12+24$.
+
+For a one-bit target $2^j$, four initial bits can have the same exponent, or they can have exponents $j-1,j-2,j-3,j-3$, with negative indices excluded. The first option gives no edge, and the second would pair $j-3$ with $j-1$ of the same parity. Targets of weight greater than four are unrepresented and $0$ has just $0+0$. This proves the proposition. Within $W$, cap three remains between the forced-singleton theorem and this example.
+
+\begin{proposition}
+For $W\setminus\{0\}$ the maximum multiplicity is six, attained at $42$, and the uniquely represented sums are precisely $2,3$.
+\end{proposition}
+Four-bit targets have three matchings. Three-bit targets have three single-power choices and at most three carry splits, all available at $42=2^1+2^3+2^5$. For a two-bit target $i<j$ there is one two-power pair, at most two one-carry possibilities, and at most three two-carry multisets as above, each with at most one pairing. If $j\ge2$ and $i\ne j-1$, split $j$ once, putting one $j-1$ in each summand. If $i=j-1$ instead, split $i\ge1$ once. Thus each such target has a second representation, and $3$ has only $1+2$. For a one-bit target $2^j$, $j\ge1$, there is one two-power diagonal, at most one valid three-token expansion and at most one valid four-token expansion (the four identical tokens cannot form two legal edges). For $j\ge2$ the exponents $j-1,j-2,j-2$ give a second representation. The target $2$ has just $1+1$.
+
+\paragraph{Finite verification.}
+Exact enumeration checks all 32,768 choices of edges and single powers on five positions, giving 327,680 three-bit and 163,840 four-bit counts. On six vertices it checks 32,768 graphs and 3,840 admissible edge pivots. An independent implementation verifies 26,880 homogeneous triples and 23,040 zero-transition witnesses among all 16,384 four-type assignments on seven positions. The complete-support counts were checked through $32,768$ by both direct sum enumeration and reversing binary carries. For $C$, direct enumeration agrees with the digit formulas at all targets through $65,535$.
+\paragraph{AI-use disclosure.}
+The author directed the research. OpenAI Codex (GPT-6) developed the mathematical arguments, wrote the manuscript and implemented the computations. This preprint awaits external review.
+\begin{thebibliography}{9}
+\bibitem{sarko} A. S\'ark\"ozy, On the number of additive representations of integers, in \emph{More Sets, Graphs and Numbers} (2006), 329--339. \href{https://doi.org/10.1007/978-3-540-32439-3_15}{Chapter}.
+\bibitem{sandor} C. S\'andor, Range of bounded additive representation functions, \emph{Period. Math. Hungar.} 42 (2001), 169--177. \href{https://doi.org/10.1023/A:1015261010544}{Article}.
+\bibitem{nrs} J.-L. Nicolas, I. Z. Ruzsa and A. S\'ark\"ozy, On the parity of additive representation functions, \emph{J. Number Theory} 73 (1998), 292--317. \href{https://doi.org/10.1006/jnth.1998.2288}{Article}.
+\bibitem{chenlv} Y.-G. Chen and H. Lv, On additive representation functions, \emph{Publ. Math. Debrecen} 93 (2018), 205--213. \href{https://doi.org/10.5486/PMD.2018.8175}{Article}.
+\bibitem{ns} J. Ne\v{s}et\v{r}il and O. Serra, The Erd\H{o}s--Tur\'an property for a class of bases, \emph{Acta Arith.} 115 (2004), 245--254. \href{https://doi.org/10.4064/aa115-3-5}{Article}.
+\bibitem{plucker} D. Speyer and B. Sturmfels, The tropical Grassmannian, \emph{Adv. Geom.} 4 (2004), 389--411. \href{https://arxiv.org/abs/math/0304218}{Author manuscript}.
+\end{thebibliography}
+\end{document}

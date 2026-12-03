@@ -1,0 +1,14 @@
+{
+  "digit_counts": {
+    "digit_positions": 5,
+    "supports": 32768,
+    "three_bit_counts": 327680,
+    "four_bit_counts": 163840
+  },
+  "rank_identity": {
+    "vertices": 6,
+    "graphs": 32768,
+    "even_graphs": 652,
+    "passing_edge_pivots": 3840
+  }
+}

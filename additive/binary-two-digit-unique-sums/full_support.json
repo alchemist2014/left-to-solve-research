@@ -1,0 +1,40 @@
+{
+  "maximum_n": 32768,
+  "marks": 121,
+  "unordered_maximum": 6,
+  "witness_at_42": 6,
+  "singleton_sums": [
+    2,
+    3
+  ],
+  "multiplicity_histogram": [
+    [
+      0,
+      30829
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      1392
+    ],
+    [
+      4,
+      49
+    ],
+    [
+      5,
+      220
+    ],
+    [
+      6,
+      275
+    ]
+  ]
+}

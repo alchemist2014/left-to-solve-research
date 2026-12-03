@@ -1,0 +1,18 @@
+{
+  "cross_parity": {
+    "histogram": {
+      "0": 64575,
+      "1": 2,
+      "2": 813,
+      "3": 110,
+      "4": 36
+    },
+    "marks": 65,
+    "through": 65535
+  },
+  "typed_graph": {
+    "homogeneous_triples": 26880,
+    "switch_certificates": 23040,
+    "type_assignments": 16384
+  }
+}
