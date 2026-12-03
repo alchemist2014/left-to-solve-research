@@ -1,0 +1,33 @@
+{
+  "four_slots": [
+    {
+      "letters": 2,
+      "max_offset": 2,
+      "tables": 4096,
+      "cap_two": 16,
+      "asymmetric": 12,
+      "symmetric": 4,
+      "checked_oriented_witnesses": 18
+    },
+    {
+      "letters": 3,
+      "max_offset": 0,
+      "tables": 512,
+      "cap_two": 64,
+      "asymmetric": 56,
+      "symmetric": 8,
+      "checked_oriented_witnesses": 96
+    }
+  ],
+  "symmetric": {
+    "models": 128,
+    "tested_pairs": 1536,
+    "within_cap": 768,
+    "above_cap": 768
+  },
+  "boundaries": {
+    "checked_nonunique_doubles": 12,
+    "grid_side": 7,
+    "nonunique_cross_sums": 21
+  }
+}

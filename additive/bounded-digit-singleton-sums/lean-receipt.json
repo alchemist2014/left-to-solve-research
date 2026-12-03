@@ -1,0 +1,14 @@
+{
+  "scope": "Four-slot parity rigidity over any characteristic-two integral domain; coefficient-level specialization to formal power series over ZMod 2.",
+  "source_sha256": "f0810b2c31f68213f8dc7abec72351865c52480d1674472c4305cb486dec6525",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "checked_utc": "2026-12-03T14:30:47.207819+00:00",
+  "sandbox": "scripts/leanloop.py sanitize, lint, compile_lean, bubblewrap",
+  "axiom_output": [
+    "'BoundedDigitSlots.fourSlotRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'BoundedDigitSlots.seriesCoefficientRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'BoundedDigitSlots.offsetMatchingRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
