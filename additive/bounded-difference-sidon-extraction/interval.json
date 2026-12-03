@@ -1,0 +1,313 @@
+{
+  "interval_rows": [
+    {
+      "M": 4,
+      "support_counts": [
+        1,
+        0,
+        0
+      ],
+      "six_edge_max_codegrees": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "M": 5,
+      "support_counts": [
+        2,
+        1,
+        0
+      ],
+      "six_edge_max_codegrees": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "M": 6,
+      "support_counts": [
+        3,
+        6,
+        1
+      ],
+      "six_edge_max_codegrees": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "M": 7,
+      "support_counts": [
+        5,
+        15,
+        7
+      ],
+      "six_edge_max_codegrees": [
+        5,
+        4,
+        3,
+        2
+      ]
+    },
+    {
+      "M": 8,
+      "support_counts": [
+        7,
+        30,
+        22
+      ],
+      "six_edge_max_codegrees": [
+        13,
+        9,
+        6,
+        3
+      ]
+    },
+    {
+      "M": 9,
+      "support_counts": [
+        9,
+        52,
+        49
+      ],
+      "six_edge_max_codegrees": [
+        25,
+        16,
+        9,
+        4
+      ]
+    },
+    {
+      "M": 10,
+      "support_counts": [
+        12,
+        80,
+        97
+      ],
+      "six_edge_max_codegrees": [
+        41,
+        24,
+        13,
+        5
+      ]
+    },
+    {
+      "M": 11,
+      "support_counts": [
+        15,
+        120,
+        168
+      ],
+      "six_edge_max_codegrees": [
+        62,
+        32,
+        15,
+        5
+      ]
+    },
+    {
+      "M": 12,
+      "support_counts": [
+        18,
+        170,
+        274
+      ],
+      "six_edge_max_codegrees": [
+        87,
+        39,
+        18,
+        6
+      ]
+    },
+    {
+      "M": 13,
+      "support_counts": [
+        22,
+        231,
+        421
+      ],
+      "six_edge_max_codegrees": [
+        113,
+        48,
+        20,
+        6
+      ]
+    },
+    {
+      "M": 14,
+      "support_counts": [
+        26,
+        304,
+        622
+      ],
+      "six_edge_max_codegrees": [
+        149,
+        58,
+        22,
+        6
+      ]
+    },
+    {
+      "M": 15,
+      "support_counts": [
+        30,
+        395,
+        883
+      ],
+      "six_edge_max_codegrees": [
+        182,
+        67,
+        24,
+        6
+      ]
+    },
+    {
+      "M": 16,
+      "support_counts": [
+        35,
+        498,
+        1221
+      ],
+      "six_edge_max_codegrees": [
+        227,
+        78,
+        26,
+        6
+      ]
+    },
+    {
+      "M": 17,
+      "support_counts": [
+        40,
+        620,
+        1643
+      ],
+      "six_edge_max_codegrees": [
+        267,
+        87,
+        28,
+        6
+      ]
+    },
+    {
+      "M": 18,
+      "support_counts": [
+        45,
+        758,
+        2169
+      ],
+      "six_edge_max_codegrees": [
+        321,
+        98,
+        30,
+        6
+      ]
+    },
+    {
+      "M": 19,
+      "support_counts": [
+        51,
+        918,
+        2808
+      ],
+      "six_edge_max_codegrees": [
+        368,
+        107,
+        32,
+        6
+      ]
+    },
+    {
+      "M": 20,
+      "support_counts": [
+        57,
+        1096,
+        3582
+      ],
+      "six_edge_max_codegrees": [
+        431,
+        118,
+        34,
+        6
+      ]
+    },
+    {
+      "M": 21,
+      "support_counts": [
+        63,
+        1299,
+        4499
+      ],
+      "six_edge_max_codegrees": [
+        485,
+        127,
+        36,
+        6
+      ]
+    },
+    {
+      "M": 22,
+      "support_counts": [
+        70,
+        1520,
+        5587
+      ],
+      "six_edge_max_codegrees": [
+        557,
+        138,
+        38,
+        6
+      ]
+    },
+    {
+      "M": 23,
+      "support_counts": [
+        77,
+        1771,
+        6855
+      ],
+      "six_edge_max_codegrees": [
+        618,
+        147,
+        40,
+        6
+      ]
+    },
+    {
+      "M": 24,
+      "support_counts": [
+        84,
+        2044,
+        8332
+      ],
+      "six_edge_max_codegrees": [
+        699,
+        158,
+        42,
+        6
+      ]
+    },
+    {
+      "M": 25,
+      "support_counts": [
+        92,
+        2346,
+        10030
+      ],
+      "six_edge_max_codegrees": [
+        767,
+        167,
+        44,
+        6
+      ]
+    }
+  ],
+  "all_subset_equivalences": 16368
+}

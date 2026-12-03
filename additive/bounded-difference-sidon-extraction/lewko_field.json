@@ -1,0 +1,68 @@
+[
+  {
+    "k": 4,
+    "q": 3,
+    "full": true,
+    "fibers": 9,
+    "marks": 36,
+    "integer_differences_tested": 630,
+    "largest_positive_difference_multiplicity": 2,
+    "intrafiber_sum_values": 18,
+    "upper_bound": 18
+  },
+  {
+    "k": 4,
+    "q": 5,
+    "full": true,
+    "fibers": 25,
+    "marks": 100,
+    "integer_differences_tested": 4950,
+    "largest_positive_difference_multiplicity": 2,
+    "intrafiber_sum_values": 30,
+    "upper_bound": 30
+  },
+  {
+    "k": 4,
+    "q": 7,
+    "full": true,
+    "fibers": 49,
+    "marks": 196,
+    "integer_differences_tested": 19110,
+    "largest_positive_difference_multiplicity": 2,
+    "intrafiber_sum_values": 42,
+    "upper_bound": 42
+  },
+  {
+    "k": 4,
+    "q": 11,
+    "full": true,
+    "fibers": 121,
+    "marks": 484,
+    "integer_differences_tested": 116886,
+    "largest_positive_difference_multiplicity": 2,
+    "intrafiber_sum_values": 66,
+    "upper_bound": 66
+  },
+  {
+    "k": 4,
+    "q": 17,
+    "full": true,
+    "fibers": 289,
+    "marks": 1156,
+    "integer_differences_tested": 667590,
+    "largest_positive_difference_multiplicity": 2,
+    "intrafiber_sum_values": 102,
+    "upper_bound": 102
+  },
+  {
+    "k": 8,
+    "q": 7,
+    "full": false,
+    "fibers": 83,
+    "marks": 664,
+    "integer_differences_tested": 220116,
+    "largest_positive_difference_multiplicity": 2,
+    "intrafiber_sum_values": 2216,
+    "upper_bound": 9604
+  }
+]

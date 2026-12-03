@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\title{Sidon subsets of sets with at most two representations of each difference}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+S\'ark\"ozy and S\'os ask how large a Sidon or a $B_2[2]$ subset can be guaranteed in an $n$-element set of integers when every positive difference has at most two representations. We give lower bounds of order $n^{2/3}(\log n)^{1/3}$ and $n^{7/10}(\log n)^{1/5}$, respectively, and construct admissible parents in which every Sidon subset has size $O(n^{5/6}(\log n)^{1/6})$. We also give a lower bound uniform in the input difference cap, including when it grows with the size of the parent. A finite-field implementation of Lewko and Lewko gives an upper bound of order $n\log\log n/\log n$ for every fixed output cap. The argument uses intersections of reflection fibers to retain a positive fraction of the marks while reducing the largest sum multiplicity to square-root order. Lewko and Lewko's construction already rules out a positive-proportion guarantee for every fixed $g$. The power $5/6$ in the Sidon upper bound follows by combining Cilleruelo and Tesoro's random construction with the sparse random Sidon theorem of Kohayakawa, Lee, R\"odl and Samotij. We track an explicit logarithmic factor.
+\end{abstract}
+
+\section{Extraction from a bounded difference function}
+
+Write $d_A(t)=|\{(x,y)\in A^2:x-y=t\}|$. Call a finite set $A\subset\Z$ admissible if $d_A(t)\le2$ for every $t>0$. A set $B$ is $B_2[g]$ when each integer has at most $g$ representations as $b+b'$ with $b,b'\in B$ and $b\le b'$. Thus diagonal representations are included, and $B_2[1]$ means Sidon. Let $h_g(n)$ be the minimum, over admissible $A$ of size $n$, of the largest size of a $B_2[g]$ subset of $A$. Problem 6.3 of S\'ark\"ozy and S\'os \cite[p.~144]{ss} asks about $h_1$ and $h_2$.
+\begin{theorem}\label{main}
+For every fixed $g\ge1$ and $n\ge2$,
+\[
+ h_g(n)\gg_g n^{(3g+1)/(4g+2)}(\log n)^{1/(2g+1)}.
+\]
+More generally, fix $k=g+1$. If $2\le b\le n$ and $d_A(t)\le b$ for $t>0$, some $B_2[g]$ subset of $A$ has size at least
+\begin{equation}\label{eq:uniform}
+ c_k n(bn)^{-k/(4k-2)}
+ \left[\log\!\left(2+\frac{n^{k-1}}{b^{3k-1}}\right)\right]^{1/(2k-1)},
+\end{equation}
+where $c_k>0$ is independent of $b$ and $n$. For fixed $b$, this recovers the preceding exponents. For admissible parents, $h_g(n)\ll_g n\log\log n/\log n$ as $n\to\infty$. There is an absolute constant $C$ such that
+\[
+ h_1(n)\le C n^{5/6}(\log(2n))^{1/6}.
+\]
+\end{theorem}
+Accordingly $h_1(n)=o(n)$. The optimal growth rates of $h_1$ and $h_2$ are not determined by these bounds. For $n=2m$, the elementary symmetric example $\{\pm 5^i:0\le i<m\}$ is admissible and its largest $B_2[g]$ subset has exactly $m+\min(g,m)$ elements. Indeed all nonzero sums have at most one unordered representation by uniqueness of signed digits of size at most two in base five. The zero sum permits at most $g$ intact opposite pairs, and taking all positive marks together with $\min(g,m)$ negative marks attains the bound. Symmetry identifies ordered differences with ordered sums.
+
+\paragraph{The parent class and related results.}
+In another notation this is $B_2^\circ[2]$. Lewko and Lewko \cite[Corollary~10 and the proof of Theorem~22]{ll} already exclude any positive-proportion $B_2[g]$ guarantee for every fixed $g$. Specifically their slice $W_{m,k}$ has nonzero difference multiplicities at most two. Its $kN$ points are partitioned into $N$ blocks of size $k$. All sums of two distinct elements within one block range over at most $\binom{k}{2}m^{\lceil d/2\rceil-1}$ values across all blocks, where $d$ depends on $k$ and $N/m^{\lceil d/2\rceil-1}\to\infty$ for fixed $k$. A subset of fixed positive density produces $\gg_{\delta} k^2N$ such pairs once $k$ is sufficiently large in terms of its density $\delta$. This violates the bound $g$ when $m$ is large. The product set in their Theorem~22 also treats an additional objective; the slice alone gives this obstruction. To extend densities from arbitrarily large witnesses to all sizes, one may take Freiman-independent copies in separate digit positions, with an extra digit labeling each copy. Internal differences are supported in the private coordinates of their copy, and cross-copy differences identify their ordered endpoints uniquely. Hence $h_g$ is subadditive and $\lim_n h_g(n)/n=\inf_n h_g(n)/n$.
+The parent condition is exactly $C_2[3]$ in the terminology of Peng, Tesoro and Timmons \cite{ptt} and $\mathcal L_{2,3}$-free in that of Cilleruelo and Tesoro \cite{ct}. Indeed three distinct starts of a common positive difference $d$ are equivalent to a contained sumset $\{0,d\}+\{x_1,x_2,x_3\}$. Overlap is allowed. The weak $C_2[3]$ condition forbids only disjoint translates. Cilleruelo and Tesoro's Theorem~2 and its random construction already imply, together with \cite[Theorem~2.5]{klrs}, the upper bound $h_1(n)\le n^{5/6+o(1)}$; see Section~\ref{sec:upper}.
+Alon and Erd\H{o}s \cite[(3), (4) and Theorems 1, 4]{ae} studied inputs with bounded numbers of representations as a sum of two \emph{distinct} marks and proved an extraction bound of order $n^{2/3}$ under a fixed sum cap. Ma and Tang \cite{mt} determine the largest guaranteed Sidon subset of a weak Sidon set, where all sums of distinct marks are different, as $\lceil(n+1)/2\rceil$. An admissible parent can contain $\{0,1,3,4\}$, whose equal sums $0+4=1+3$ preclude that hypothesis. Reiher, R\"odl and Schacht \cite[Theorem~1.1(ii)]{rrs} construct infinite sets whose finite subsets all admit a positive-proportion $B_k$ subset. Their existential construction has a different quantifier. Mudgal \cite[Lemma~6.3]{mudgal} obtains $B_2[g]$ subsets from bounds on higher sum energies. After the regularization below that lemma with $k=g+1$ gives the exponent $3/4-1/(4k)$. We additionally control overlapping violations. Bosio, Riblet and Tarr \cite{brt} use the same higher-uniformity hypergraph method to extract $B_2[g]$ subsets of the first squares. Here the reflection fibers of an arbitrary admissible integer parent provide the arithmetic estimates for that method.
+
+Coloring the edges of the complete graph on $A$ by positive difference gives a globally two-bounded coloring. A repeated color may occur on incident edges at the midpoint of a three-term progression. The abstract globally bounded coloring estimates of Lefmann, R\"odl and Wysocka \cite[Theorems~7, 8]{lrw} separate general colorings from proper ones. For fixed color cap their proper-coloring lower bound has order $n^{2/3}$, with logarithmic improvement in their bound for a growing cap above square-root order. Their Theorem~10 treats Sidon subsets in arbitrary groups. Here the integer reflection structure permits the logarithmic gain at fixed cap and handles the midpoint configurations.
+
+\section{Regularization by reflections}
+For each sum $s$ let $R_s=A\cap(s-A)$. Apart from a possible midpoint, reflection partitions $R_s$ into disjoint pairs. For an admissible parent ($b=2$), the smaller endpoints, together with that midpoint when present, form a Sidon set. Indeed each positive difference from the lower half already has its distinct reflected representation in the upper half. Consequently any admissible parent also admits a Sidon subset of size at least $\max_s\lceil |R_s|/2\rceil$.
+\begin{lemma}\label{reg}
+Suppose $d_A(t)\le b$ for $t>0$. Then $A$ contains $A'$ of size at least $n/3$ such that every sum has at most $8\sqrt{bn}$ unordered representations in $A'$.
+\end{lemma}
+\begin{proof}
+For $s\ne t$, each point $x\in R_s\cap R_t$ provides a distinct pair $s-x,t-x$ of difference $t-s$, so $|R_s\cap R_t|\le b$. Dually, for $x<y$ each center containing both produces a pair $s-y,s-x$ of difference $y-x$, and one possible center is always $x+y$. Thus a pair of marks lies in at most $b$ fibers, one centered at its sum. Also
+\[
+ \sum_s |R_s|^2=n^2+2\sum_{d>0}d_A(d)^2\le(b+1)n^2.
+\]
+Let $H$ count the fibers of size at least $8\sqrt{bn}$ and $I$ their total incidence count. If $r_x$ counts such fibers through $x$, then $\sum_x r_x(r_x-1)\le bH(H-1)$, giving $I^2\le n(I+bH^2)$. Hence $I\le n+\sqrt{bn}H$ and $H\le\sqrt{n/b}/7$. Remove every mark lying in at least two large fibers. This removes at most $bH(H-1)/2\le n/98$ marks. The surviving parts of the large fibers are disjoint. In each, remove one endpoint of every remaining complete nondiagonal matched pair, leaving at least half of all surviving marks. A formerly large fiber now contributes at most its midpoint to the unordered representation count, and every other fiber had fewer than $8\sqrt{bn}$ points to begin with.
+\end{proof}
+
+\section{The extraction lower bound}
+We use the following consequence of Duke, Lefmann and R\"odl \cite{dlr}: a linear $r$-uniform hypergraph on $v$ vertices, $r\ge3$, of average degree at most $D$ has an independent set of size $\gg_r v(\log D/D)^{1/(r-1)}$ for $D$ sufficiently large. Here linear means that two distinct edges meet in at most one vertex. If the actual average degree stays bounded, elementary random deletion gives the stated conclusion for any larger upper bound $D$.
+
+Work in $A'$ from Lemma~\ref{reg}. Put $k=g+1$ and $K=8\sqrt{bn}$. At a center $s$ let $m_s$ count the nondiagonal pairs. Then $m_s\le K$ and $\sum_s m_s^2\le(b+1)n^2$. A violation consists either of $k$ nondiagonal pairs at the same center, a full edge of size $2k$, or of its midpoint and $k-1$ nondiagonal pairs, a short edge of size $2k-1$. There are $O_k(bn^2 K^{k-2})$ full edges and $O_k(nK^{k-1})$ short edges, the latter because at most $n$ centers have their midpoint present.
+
+Two distinct full edges of the same fiber intersect in $j$ complete pairs for some $0\le j<k$. For $j\ge1$ the count of such edge pairs is
+\[
+ O_k\left(\sum_s m_s^{2k-j}\right)= O_k(bn^2K^{2k-j-2}).
+\]
+For two distinct centers $s,t$ and two of their full edges with exactly $j\ge2$ shared points, write $T$ for those points. There are $O_k(n^2b^j)$ possibilities for $(s,t,T)$: select a pair $x,y$ in $T$, choose the two centers from the at most $b$ fibers through both, and then choose the other points from the at most $b$ points in their intersection. Let $a_s,a_t$ count complete nondiagonal matching pairs on $T$ at the two centers. Their union is a forest of paths and isolated vertices: any cycle would alternate the two reflections, and their composition translates by $s-t\ne0$. Thus $a_s+a_t\le j-1$. At $s$, covering $T$ requires $j-a_s$ prescribed pairs; the same holds at $t$. If either number exceeds $k$ there are no completions. Otherwise the number of completions is $O_k(K^{2k-2j+a_s+a_t})=O_k(K^{2k-j-1})$. Distinct centers cannot define the same full edge, because the sum of its $2k$ points is $ks$ at center $s$.
+
+Set $Y=bn$, $X=n^{k-1}/b^{3k-1}$ and $a=k/(4k-2)$. Sample $A'$ with independent retention probability $p$. The expected numbers of surviving full and short edges, divided by $np$, are respectively
+\[
+ O_k(Y^{k/2}p^{2k-1}),\qquad
+ O_k(Y^{(k-1)/2}p^{2k-2}).
+\]
+First suppose that $X$ is at most a fixed large threshold $X_0(k)$ specified below. Take $p=c'_kY^{-a}$. Both displayed ratios are then less than $1/12$ for $c'_k>0$ sufficiently small, since the second ratio contains $Y^{-(k-1)/(4k-2)}$. The expected vertex count is at least $np/3$. Deleting one mark per surviving full or short edge leaves some sample with at least $np/6$ marks. As $\log(2+X)$ is bounded in this case, this proves \eqref{eq:uniform} here.
+
+Now let $X>X_0(k)>1$, $\varepsilon=1/(64k^3)$, and $p=Y^{-a}X^\varepsilon$. We have $X\le Y^{k-1}$, so $p\le1$. Also $b\le n$ implies $np\ge n^{1-2a}$. A surviving short edge costs one vertex deletion. For overlapping surviving full edges, deleting a shared vertex breaks the pair. Substituting $p$ into the bounds above and dividing the expectations by $np$ gives the following respective upper bounds:
+\[
+\begin{array}{ll}
+\text{short edge}&O_k\big(Y^{-(k-1)/(4k-2)} X^{(2k-2)\varepsilon}\big),\\
+\text{same center, $i$ shared pairs}&
+ O_k\big(Y^{-(k-i)/(4k-2)} X^{(4k-2i-1)\varepsilon}\big),\\
+\text{different centers, $j$ shared points}&
+ O_k\big(X^{-(j-1)/(4k-2)+(4k-j-1)\varepsilon}\big).
+\end{array}
+\]
+In the third line the count before sampling is $O_k(n^2b^jK^{2k-j-1})$ and the union has $4k-j$ points. Each ratio is $O_k(X^{-\eta_k})$ for a positive $\eta_k$. For the same-center line use $Y\ge X^{1/(k-1)}$ and $(4k-2i-1)/(k-i)\le2k+1$ for $1\le i<k$. For the different-center line the largest exponent occurs at $j=2$. Choose $X_0(k)$ sufficiently large that the expected total of these deletions is at most $np/100$. The vertex count concentrates about its expectation, and the full-edge count is at most eight times its expectation with probability at least $7/8$. Markov's inequality for deletions thus gives an outcome which, after deletions, has $\gg np$ vertices, no short edges, and a linear $2k$-uniform hypergraph of average degree at most $D=C_kY^{k/2}p^{2k-1}=C_kX^{(2k-1)\varepsilon}$. The finitely many small $n$ can be absorbed in $c_k$. The linear hypergraph theorem gives an independent set of size
+\[
+ \gg_k np(\log D/D)^{1/(2k-1)}
+ \gg_k nY^{-a}[\log(2+X)]^{1/(2k-1)}.
+\]
+This proves \eqref{eq:uniform}. The full order of the logarithmic factor applies, for instance, whenever $b\le n^{(k-1)/(3k-1)-\delta}$ with fixed $\delta>0$.
+ 
+\section{A sublinear upper bound for Sidon extraction}\label{sec:upper}
+In \cite[proof of Theorem~2]{ct}, Cilleruelo and Tesoro sample a progression-free subset of $[M]$ of size $M^{1-o(1)}$. In the $(2,3)$ case, the sampling probability is $M^{-3/5+o(1)}$, and their Lemma~3.3 gives positive probability of an $\mathcal L_{2,3}$-free survivor of size $M^{2/5-o(1)}$. Couple their sample to the binomial model on all of $[M]$ at the same probability. The random Sidon upper bound \cite[Theorem~2.5]{klrs} holds with probability tending to one in that ambient model, so it holds on some surviving parent. This gives the power $5/6$ and the failure of a positive-proportion Sidon guarantee by published ingredients. For the logarithmic factor we work on the full interval and count overlapping translates explicitly.
+Take a binomial random subset of $[M]=\{1,\ldots,M\}$ with $p=M^{-59/100}$. Theorem~2.5 of Kohayakawa, Lee, R\"odl and Samotij \cite{klrs} bounds the largest Sidon subset of this sample by $O((M\log M)^{1/3})$ with probability tending to one. Their regime $2M^{-2/3}\le p\le M^{-1/3-\delta}$ holds, for example with $\delta=1/10$ for sufficiently large $M$.
+
+To force admissibility, forbid three distinct pairs of the same positive difference $d$. In the graph joining points a distance $d$ apart, three edges form a union of $c=1,2$ or $3$ paths with $c+3$ vertices. There are $O(M^{c+1})$ configurations of each type since $d$, the component starts and the ordered component lengths determine the configuration. For $c=3$ take the simple six-uniform hypergraph of their supports. Its degrees through a fixed $j$-set for $j=2,3,4,5$ are bounded by $O(M^2),O(M),O(M),O(1)$, respectively. To see this, assign the fixed vertices to the three directed pairs. If one pair is specified completely then $d$ is known and each untouched pair leaves one free starting point. If each specified vertex lies in a different pair, $d$ is free as well. At most a constant number of assignments is possible. Combining with the overall $O(M^4)$ edge count, the expected number of surviving edge pairs intersecting in $2,3,4,5$ points is at most
+\[
+ O(M^6p^{10}+M^5p^9+M^5p^8+M^4p^7)=o(Mp).
+\]
+The shorter configurations cost $O(M^2p^4+M^3p^5)=o(Mp)$. As in the lower bound, some outcome simultaneously satisfies the random Sidon cap and, after deletions, has $\gg Mp$ vertices lying in a linear six-uniform hypergraph with no shorter configurations and average degree $O(M^3 p^5)$. The independent-set theorem gives an admissible parent of size
+\[
+ \gg Mp\left(\frac{\log M}{M^3p^5}\right)^{1/5}
+ =M^{2/5}(\log M)^{1/5}.
+\]
+For each sufficiently large $n$ take $M=\lceil C'n^{5/2}(\log n)^{-1/2}\rceil$ with $C'$ large and trim the parent to $n$ points. Its largest Sidon subset inherits the random cap, which now reads $O(n^{5/6}(\log n)^{1/6})$.
+
+\section{A quantitative form of the Lewko--Lewko obstruction}
+We give finite parameters for the sign-vector construction of Lewko and Lewko \cite[Lemma~8, Corollary~10 and Theorem~22]{ll}. Let $k=2^a\ge4$, $s=k/2$, $d=k-1$, and take an odd prime $k^2\le q<2k^2$. Use all $q^s$ polynomials $f$ of degree $<s$ over $\mathbb F_q$, evaluated at $d$ distinct field elements $t_0,\ldots,t_{d-1}$. Agreement at $s$ positions determines a polynomial. Let $U$ consist of the $k$ rows of the order-$k$ Walsh matrix, with the all-ones column removed. Any two distinct shortened rows agree in $s-1$ positions and disagree in $s$. Their unordered row sums determine their summands by restoring the missing coordinate $2$ and using linear independence of the full Walsh rows over $\mathbb R$. Likewise every nonzero ordered row difference determines both rows.
+
+For a field symbol $z$, use its representative $[z]\in\{0,\ldots,q-1\}$. Form one integer
+\[
+ w(u,f)=\sum_{i=0}^{d-1}u_i5^{iq+[f(t_i)]}
+\]
+for each $u\in U$ and each $f$. The balanced base-five coefficients of any sum or difference of two marks are uniquely determined: a nonzero coefficient difference in the least differing digit has magnitude at most four. In particular the $m=kq^s$ marks are distinct, since a single mark determines its row and its evaluations.
+
+We verify the specialization of the collision lemma. For fixed sign vectors $u,v$ consider two pairs of words $f,h$ and $f',h'$ producing the same signed sum in the digit construction. Here either sign vector may be the negative of a row. At each position with opposite signs and a zero digit contribution, both pairs cancel, so $f=h$ and $f'=h'$ there; put it in class $E$. Assign remaining positions to class $P$ for identical ordered symbols or class $T$ for exchanged symbols, resolving an ambiguity in favor of $P$. A reversal in $T$ requires equal signs. If any class has size $\ge s$, its displayed identifications hold for entire polynomials. Otherwise the union of any two classes has size at least $d-(s-1)=s$. Therefore
+\[
+ f+h=f'+h',\qquad f-h=f'-h',\qquad f-h=-(f'-h')
+\]
+hold identically, by using $P\cup T,E\cup P,E\cup T$, respectively. Odd characteristic then forces all four polynomials equal. In particular the global possibilities are identical order, reversed order, or $f=h$ and $f'=h'$, with the last option excluded as a new possibility when the signs agree at least $s$ times, and reversal excluded as a new possibility when the signs disagree at least $s$ times.
+
+In a difference collision, summing all coefficients in each coordinate block recovers the row difference. If it is nonzero, the ordered rows $u,v$ are fixed and distinct. Since $u$ and $-v$ agree on $s$ positions, the polynomial pairs can only be identical or exchanged. If the row difference is zero, each representation is internal to one row. Within the same row the collision lemma on rearranging into a sum with equal signs implies that a nonzero difference has only one representation. For two different rows $u,v$, write the collision as
+\[
+ w(u,f)+w(v,h')=w(u,h)+w(v,f').
+\]
+Here $u,v$ disagree on $s$ positions. The same-order alternative $f=h$ gives zero. The only nonzero alternative is $f=h'$ and $h=f'$. Thus two distinct rows can realize the same nonzero difference only with reversed word order. A third row would have to reverse both orders, which is impossible for a nonzero difference. The integer parent is therefore admissible.
+
+For each pair of different rows, a sum on the same word depends only on the symbols in their $s-1$ agreement positions. There are at most $q^{s-1}$ possible sums for that pair. If a $B_2[g]$ subset contains $b_f$ points on each word, we obtain
+\[
+ |B|=\sum_f b_f\le q^s+\sum_f\binom{b_f}{2}
+ \le q^s+g\binom{k}{2}q^{s-1}\le (1+g/2)m/k.
+\]
+For large $n$, choose dyadic $k$ between $\log n/(16\log\log n)$ and $\log n/(8\log\log n)$. Then $\log m=\log k+(k/2)\log q\le(\log n)/2$ for large $n$. After translating the construction into positive integers in $[1,L]$, place $\lfloor n/m\rfloor$ copies in separate base-$B$ digit positions, $B>4L$, and place the $<m$ leftover singletons in new positions. Nonzero within-copy differences have support at one digit position, and a cross-copy difference identifies its two signed digits and their positions. Thus the union is admissible. Intersecting with each copy bounds every $B_2[g]$ subset by $(1+g/2)n/k+m\ll_g n\log\log n/\log n$, as required.
+
+\paragraph{Verification and AI use.}
+The author directed this research. OpenAI Codex (GPT-6) developed the proofs, prepared the manuscript and wrote the finite checkers. The supplement exhaustively tests the fiber, pruning and configuration identities on normalized sets through diameter 14, checks the interval obstruction counts separately, and exercises the forest inequality on 558,106 different-center intersections. A separate implementation checks finite Walsh constructions, including all 667,590 unordered differences in one 1,156-mark parent. The asymptotic results follow from the arguments above and the cited theorems. They have not undergone external peer review.
+
+\begin{thebibliography}{99}
+\bibitem{ae} N. Alon and P. Erd\H{o}s, An application of graph theory to additive number theory, European J. Combin. \textbf{6} (1985), 201--203. \href{https://www.renyi.hu/~p_erdos/1985-07.pdf}{Author archive}.
+\bibitem{brt} F. Bosio, R. Riblet and J. Tarr, Large $B_2[g]$ subsets of the first squares, 2026. \href{https://arxiv.org/abs/2607.02728}{arXiv:2607.02728}.
+\bibitem{ct} J. Cilleruelo and R. Tesoro, On sets free of sumsets with summands of prescribed size, Combinatorica. \href{https://arxiv.org/abs/1504.00137}{arXiv:1504.00137}.
+\bibitem{dlr} R. A. Duke, H. Lefmann and V. R\"odl, On uncrowded hypergraphs, Random Structures Algorithms \textbf{6} (1995), 209--212. \href{https://doi.org/10.1002/rsa.3240060208}{doi:10.1002/rsa.3240060208}.
+\bibitem{klrs} Y. Kohayakawa, S. J. Lee, V. R\"odl and W. Samotij, The number of Sidon sets and the maximum size of Sidon sets contained in a sparse random set of integers, Random Structures Algorithms \textbf{46} (2015), 1--25. \href{https://doi.org/10.1002/rsa.20496}{doi:10.1002/rsa.20496}.
+\bibitem{ll} A. Lewko and M. Lewko, On the structure of sets of large doubling. \href{https://arxiv.org/abs/1003.4561}{arXiv:1003.4561}.
+\bibitem{lrw} H. Lefmann, V. R\"odl and B. Wysocka, Multicolored subsets in colored hypergraphs, J. Combin. Theory Ser. A \textbf{74} (1996), 209--248. \href{https://www.sciencedirect.com/science/article/pii/S0097316596900497}{Publisher}.
+\bibitem{mt} J. Ma and Q. Tang, Largest Sidon subsets in weak Sidon sets, 2026. \href{https://arxiv.org/abs/2602.23282}{arXiv:2602.23282}.
+\bibitem{mudgal} A. Mudgal, Finding large additive and multiplicative Sidon sets in sets of integers, Math. Ann. \href{https://doi.org/10.1007/s00208-024-02932-7}{doi:10.1007/s00208-024-02932-7}.
+\bibitem{ptt} X. Peng, R. Tesoro and C. Timmons, Bounds for generalized Sidon sets. \href{https://arxiv.org/abs/1311.2985}{arXiv:1311.2985}.
+\bibitem{rrs} C. Reiher, V. R\"odl and M. Schacht, Ramsey-type problems for generalised Sidon sets. \href{https://arxiv.org/abs/2409.04809}{arXiv:2409.04809}.
+\bibitem{ss} A. S\'ark\"ozy and V. T. S\'os, On additive representation functions, in \emph{The Mathematics of Paul Erd\H{o}s I} (1997), 129--150. \href{https://doi.org/10.1007/978-3-642-60408-9_11}{doi:10.1007/978-3-642-60408-9\_11}.
+\end{thebibliography}
+\end{document}

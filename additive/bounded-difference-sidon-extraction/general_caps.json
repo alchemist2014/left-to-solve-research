@@ -1,0 +1,8 @@
+{
+  "different_center_intersections": 558106,
+  "exponent_tests": 9900,
+  "integer_parents": 4096,
+  "max_intersection": 11,
+  "uniform_cross_center_tests": 9900,
+  "uniform_one_center_tests": 4950
+}
