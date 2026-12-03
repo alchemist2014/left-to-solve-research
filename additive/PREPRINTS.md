@@ -4,6 +4,10 @@ Each source directory contains the paper and its accompanying evidence. The Zeno
 
 | Paper | Source and verification | Archived version |
 | --- | --- | --- |
+| Isolated sums and local patterns in Ruzsa's modular Sidon sets | [Files](ruzsa-pair-sum-patterns/) | [10.5281/zenodo.24765563](https://doi.org/10.5281/zenodo.24765563) |
+| Prescribed periodic supports for the positive differences of a Sidon sequence | [Files](prescribed-periodic-sidon-differences/) | [10.5281/zenodo.24765454](https://doi.org/10.5281/zenodo.24765454) |
+| Frobenius multipliers and positive differences in two cyclic Sidon constructions | [Files](singer-frobenius-carries/) | [10.5281/zenodo.24765360](https://doi.org/10.5281/zenodo.24765360) |
+| Local difference patterns and square gaps in cyclic Sidon sets | [Files](cyclic-sidon-difference-patterns/) | [10.5281/zenodo.24765309](https://doi.org/10.5281/zenodo.24765309) |
 | Four-variable equation counts in integer lifts of planar Singer difference sets | [Files](singer-four-variable-counts/) | [10.5281/zenodo.24764975](https://doi.org/10.5281/zenodo.24764975) |
 | Almost-distinct subset sums for a varying modulus | [Files](modulus-uniform-subset-coverage/) | [10.5281/zenodo.24760891](https://doi.org/10.5281/zenodo.24760891) |
 | Short doubling runs in distinct modular subset sums at even shifts | [Files](even-shift-unit-rigidity/) | [10.5281/zenodo.24760785](https://doi.org/10.5281/zenodo.24760785) |
