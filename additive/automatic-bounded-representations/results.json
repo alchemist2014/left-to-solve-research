@@ -1,0 +1,21 @@
+{
+  "boundary_recombination": {
+    "cases": 18,
+    "unordered_common_sum_representations": 1302
+  },
+  "lanes": {
+    "distinct_sum_values": 20468,
+    "families": 56,
+    "unordered_tuples_including_ties": 54852
+  },
+  "peaks": {
+    "h2_rank1": 1,
+    "h2_rank2": 2,
+    "h2_rank3": 4,
+    "h2_rank4": 8,
+    "h3_rank1": 1,
+    "h3_rank2": 6,
+    "h4_rank1": 1,
+    "h4_rank2": 24
+  }
+}

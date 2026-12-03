@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\title{The growth of automatic sets with bounded additive representations}
+\author{Jamar Johnson}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an infinite base-$b$ automatic set of integers with at most $g$ unordered representations of any sum of $h$ elements, the counting function has order $(\log X)^d$, where $1\le d\le1+\lfloor\log_{h!}g\rfloor$. The same power gives the optimal order of the maximum count in a translated interval of length $X$. Every possible degree occurs in every base, and for each degree the smallest possible representation maximum is exactly $(h!)^{d-1}$. The lower bound comes from independently permuting blocks at consecutive cycles of a finite automaton. The sharp examples have one nonzero digit in each of $d$ prescribed classes of positions.
+\end{abstract}
+
+Fix integers $b,h\ge2$. A set $A\subseteq\N$ is $b$-automatic when its canonical base-$b$ expansions form a regular language. Let $r_{h,A}(s)$ count the multisets of exactly $h$ elements of $A$ summing to $s$, allowing repeated elements. Write $A(X)=|A\cap[0,X]|$. All growth estimates below are for $X\to\infty$, with constants permitted to depend on the set and the base.
+\begin{theorem}\label{main}
+If $A$ is an infinite $b$-automatic set and $r_{h,A}(s)\le g$ for every $s$, then for an integer $1\le d\le 1+\lfloor\log_{h!}g\rfloor$,
+\[
+ A(X)\asymp (\log X)^d \asymp
+ \sup_{Y\ge0}|A\cap[Y,Y+X)|.
+\]
+Moreover $r_{h,A}(s)\ge(h!)^{d-1}$ for arbitrarily large $s$. For every $b,h,d$ with $d\ge1$ there exists an infinite $b$-automatic set of degree $d$ having maximum $h$-term multiplicity exactly $(h!)^{d-1}$.
+\end{theorem}
+The polynomial growth and cycle structure of regular languages are classical \cite{growth}. The rational expansion in cumulative cycle lengths in the supplementary proof is the standard sparse-set form of \cite[Propositions~2.1--2.2]{ab}. Albayrak's proof of Theorem~74 \cite{albayrak} gives large two-term multiplicities for nonsparse automatic sets. Ne\v{s}et\v{r}il and Serra \cite[Section~4]{ns} use complementary choices in Hilbert cubes for two-term sums. We consider the remaining polynomial-growth languages and use their cycle boundaries to obtain the sharp multiplicity threshold for each order $h$.
+
+\section{Counting cycles}
+Work with a deterministic finite automaton reading canonical positive expansions from the most significant digit. Removing zero changes the counting function by at most one and can only decrease multiplicities. We may arrange an initial state with no incoming edges that processes the first nonzero digit. Discard states that are unreachable or cannot lead to acceptance.
+
+Suppose a strongly connected component has a vertex with two internal outgoing edges. Their labels differ by determinism. Extend them to closed walks and repeat each walk enough times to obtain two return words of equal length with distinct first letters. Choose fixed access and accepting words on either side of this vertex. Insert $m$ blocks, independently selecting one of the two return words at each position. Each resulting expansion and its blockwise complement have the same combined digit contribution at each block, so their numerical sum is independent of the choices. Canonical expansions give $2^{m-1}$ distinct unordered pairs. Appending $h-2$ copies of a fixed element to every pair gives at least as many distinct multisets with a common $h$-term sum. This is the nonsparse obstruction of \cite[Theorem~74, proof]{albayrak}.
+
+Thus every cyclic component is a simple directed cycle, including a single loop as a possibility. The components form a finite acyclic graph after contraction. Fix the list of components of an accepting path, the edges between them, and its final state. Within each cyclic component the walk is fixed up to the number of extra full turns. If the path visits $r$ cyclic components, its accepted words therefore have length $C+\sum_{i=1}^r \ell_i k_i$, with $k_i\ge0$ independent and $\ell_i\ge1$ fixed. Distinct tuples give different words: the unique run on a fixed word recovers every turn count. The number with length at most $n$ is $\Theta(n^r)$ for each such path type. There are finitely many types. With $d$ the largest $r$, conversion from digit length to magnitude gives $A(X)\asymp(\log X)^d$. Infinitude ensures $d\ge1$.
+
+For completeness the corresponding shifted-window upper estimate, as in \cite[Lemma~3.6]{bk}, follows directly from the prefix states. Choose $n$ with $X\le b^n<bX$. Each interval of length $X$ intersects at most two aligned half-open blocks of length $b^n$ in integers. For the initial block use the ordinary counting bound. For any later block, all numbers have a common nonzero canonical prefix and arbitrary suffixes of length $n$. Fix a shortest canonical nonempty access word for each such prefix state. Its length is bounded by a constant $C$ depending only on the automaton. Replacing the prefix by this access word maps the accepted integers of the block injectively to $A\cap[0,b^{n+C})$. This proves the upper bound, uniformly over translations. The window beginning at zero gives the matching order.
+
+\section{Independent choices at the boundaries}
+Fix an accepting path meeting $d$ cycles. Adjoin a fresh zero-loop state for padding before the first significant digit, with the original nonzero outgoing transitions of the initial state. Its positive padded words represent exactly the same numbers; at a fixed length the value of a digit word uniquely determines the word. Take the padding state as $P_0$ and a state $P_i$ on the $i$th visited cycle, for $1\le i\le d$. Let $U_i$ be the intervening connecting word from $P_{i-1}$ to $P_i$, and fix an accepting suffix from $P_d$. Choose a common multiple $D>\max_i|U_i|$ of the cycle lengths, including the padding period one. Write $V_i$ for a whole number of turns at $P_i$ of total length $D$.
+
+At the $i$th boundary consider the $h$ words
+\[
+           V_{i-1}^{\,j}\,U_i\,V_i^{\,h-1-j},\qquad 0\le j<h.
+\]
+They have equal length and run between the same states. They are distinct: for $j<j'$ at time $jD+|U_i|$ the first run is at $P_i$ and the other is still in the preceding component. The $d$ boundary choices concatenate independently. Order $h$ rows by increasing first-boundary choice, use each option once in every boundary, and freely permute the options among the rows at the last $d-1$ boundaries. The ordinary integer sum of the $h$ resulting words is fixed: the sum of the block values in every boundary is fixed, and all subsequent block lengths are fixed. The common accepting suffix contributes the same amount each time.
+
+In a fixed construction each integer has a unique padded expansion of the chosen length. Fixed boundary lengths separate its choices, and the first boundary orders the rows uniquely. The $(h!)^{d-1}$ assignments therefore give different unordered multisets. Increasing $D$ gives arbitrarily large common sums, since the $j=0$ word at the first boundary leaves padding with a nonzero digit and then traverses at least $(h-1)D$ more digits. This proves the necessary inequality in Theorem~\ref{main}.
+
+\section{Sharpness and a consequence for pair sums}
+Choose $B=b^e>h$ and take
+\[
+ A=\left\{\sum_{i=0}^{d-1}B^{t_i}:t_i\ge0,\quad t_i\equiv i\pmod d\right\}.
+\]
+A least-significant-digit-first automaton tracks positions modulo $ed$ and remembers the classes in which it has seen a digit one. It requires exactly one such digit in each class $ei\pmod{ed}$, with all remaining digits zero. Reversal and restriction to canonical formatting give a base-$b$ regular language. The independent exponent choices up to a given digit length give $A(X)\asymp (\log X)^d$: the upper bound follows from $t_i\le\log_B X$, and $t_i\le\log_B(X/d)$ suffices for the lower bound.
+
+Each $h$-term sum records without carries the $h$ chosen positions, with multiplicity, in every class. Order one class in a prescribed way. Every unordered representation can be obtained by ordering the $h$ positions of each other class, giving at most $(h!)^{d-1}$ choices even with ties. With $h$ different positions in each class all choices are distinct. This proves sharpness in every base.
+
+For $h=g=2$ the possible growth orders are $\log X$ and $(\log X)^2$. S\'ark\"ozy \cite[Section~4, Problem~1]{sarko} asked whether infinitely many two-term sums are uniquely represented under this multiplicity cap. Chen and Lv \cite{chenlv} proved that finitely many such sums require $A(X)>\tfrac12(\log X/\log\log X)^2$ for all sufficiently large $X$. Thus an automatic counterexample would have degree exactly two. The digit examples themselves have infinitely many unique sums: the $h$-fold multiple of any member has one occupied position in each class, forcing all $h$ summands to equal that member. The unrestricted question remains open.
+
+\paragraph{Finite verification.} The accompanying finite checker computes exact integer sums and tests the boundary permutations directly. It enumerates 54,852 unordered multisets from 56 truncated examples in bases two through eight, at orders two through four. Another 18 boundary constructions give 1,302 common-sum representations at their respective targets. 
+
+\paragraph{AI-use disclosure.} The author directed the research. OpenAI Codex developed the arguments, wrote the manuscript, and implemented the computations. This preprint awaits external mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{growth} A. L. Szilard, S. Yu, K. Zhang and J. Shallit, Characterizing regular languages with polynomial densities, in \emph{Mathematical Foundations of Computer Science 1992}, 494--503. \href{https://doi.org/10.1007/3-540-55808-X_48}{Chapter}.
+\bibitem{albayrak} S. Albayrak, \emph{Sparse Automatic Sets}, PhD thesis, University of Waterloo (2020), Proposition~22 and Theorem~74. \href{https://hdl.handle.net/10012/16514}{Thesis}.
+\bibitem{ab} S. Albayrak and J. P. Bell, Quantitative estimates for the size of an intersection of sparse automatic sets (2023), Propositions~2.1--2.2. \href{https://arxiv.org/abs/2304.09223}{Author manuscript}.
+\bibitem{ns} J. Ne\v{s}et\v{r}il and O. Serra, On a conjecture of Erd\H{o}s and Tur\'an for additive bases, Section~4. \href{https://iti.mff.cuni.cz/series/2008/409.pdf}{Author manuscript}.
+\bibitem{bk} J. Byszewski and J. Konieczny, Automatic sequences and generalised polynomials, \emph{Canad. J. Math.}, Lemma~3.6. \href{https://doi.org/10.4153/S0008414X19000038}{Article}.
+\bibitem{sarko} A. S\'ark\"ozy, On the number of additive representations of integers, in \emph{More Sets, Graphs and Numbers} (2006), 329--339. \href{https://doi.org/10.1007/978-3-540-32439-3_15}{Chapter}.
+\bibitem{chenlv} Y.-G. Chen and H. Lv, On additive representation functions, \emph{Publ. Math. Debrecen} 93 (2018), 205--213. \href{https://doi.org/10.5486/PMD.2018.8175}{Article}.
+\end{thebibliography}
+\end{document}
