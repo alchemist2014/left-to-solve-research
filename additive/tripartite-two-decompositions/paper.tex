@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\title{Tripartite triple systems with zero or two disjoint decompositions}
+\author{Jamar Johnson}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a family of triples have one vertex in each of three parts. Suppose every six-set has either zero or two unordered decompositions into two disjoint triples from the family. For three parts of size $n$ the exact maximum number of triples is $n z(n,n)$, where $z$ is the bipartite four-cycle extremal number. For $n\ge4$ every maximizer is a full part times an extremal bipartite graph. For part sizes $2,m,n$ with $m,n\ge2$, even the weaker condition allowing up to two decompositions gives the maximum $mn+m+n-2$. If $m,n\ge3$ its unique configuration up to relabeling has one complete layer and one layer consisting of two disjoint stars. We classify the smaller equality cases as well. The proofs use the binary antipodal parity polynomial and the Wiener polarity index of a four-cycle-free bipartite graph.
+\end{abstract}
+
+\section{Statement and background}
+For a family $H\subseteq I\times J\times K$, regard each member as an unordered triple in the disjoint union of the three parts. A six-set admitting a disjoint decomposition into two triples must use two vertices from each part. The resulting $2\times2\times2$ box has four unordered pairs of opposite corners. Write $e(H)=|H|$. We require that exactly zero or two opposite pairs have both corners in $H$ in each box. A \emph{product} means, after permitting a permutation of the parts, a subset of one part times a bipartite graph on the other two. Let $z(m,n)$ denote the maximum number of edges in a four-cycle-free bipartite graph with parts of sizes $m,n$.
+\begin{theorem}\label{bal}
+For three parts of size $n\ge1$, the maximum of $e(H)$ is $n z(n,n)$. For $n\ge4$, equality holds precisely for a full part times a graph attaining $z(n,n)$. In the same range the exact nonproduct maximum is $3n^2-4n+2$.
+\end{theorem}
+\begin{theorem}\label{thin}
+For parts of size $2,m,n$, $m,n\ge2$, suppose each box has at most two occupied antipodal pairs. The maximum is $mn+m+n-2$. If $m,n\ge3$, each maximizer consists, up to relabeling, of a complete layer and a second layer containing exactly those cells that belong to precisely one of a distinguished row and a distinguished column. If one long side has size two, the equality cases are described at the end of the proof. All the maximizers satisfy the zero-or-two rule.
+\end{theorem}
+
+Erd\H{o}s's disjoint-pair problem concerns arbitrary uniform hypergraphs in which different disjoint pairs must have different unions. F\"uredi and Pikhurko and Verstra\"ete study this condition \cite{furedi,pv}. Two opposite corners alone form a box allowed there and forbidden here; two different opposite pairs give the reverse distinction. Our balanced theorem requires the tripartite zero-or-two rule. The two-layer theorem also permits one decomposition, and gives an exact result for forbidding three decompositions in that restricted geometry. Equivalently it determines the extremal number of the tight three-uniform six-cycle in the complete tripartite host of size $2,m,n$. Indeed, in the cyclic order $i_0,j_0,k_0,i_1,j_1,k_1$ the six consecutive triples omit exactly two opposite box corners. Every tight six-cycle must follow those three part names periodically, and coordinate swaps realize each choice of omitted opposite pair. They do not give the unrestricted common-union extremum or evaluate the general numerical function $z$.
+
+The sum of four antipodal products over $\F$ is the known polynomial of Havlicek, Odehnal and Saniga \cite[eq.~(20)]{hos}. Its square is the binary form of the $2\times2\times2$ hyperdeterminant. Small tensor orbits over $\F$ have also been classified by Bremner and Hu \cite{bh}. We give the reduction from arbitrary part sizes to a product or a binary core, then optimize in the original vertex coordinates. Only parity is preserved under the changes of basis in that reduction.
+
+\section{The parity reduction}
+Associate a binary $J$-by-$K$ matrix to each $I$-vertex by taking the corresponding slice. For two slices $A,B$, the parity of opposite pairs at rows $i,k$ and columns $j,l$ is
+\[
+ A_{ij}B_{kl}+A_{il}B_{kj}+B_{ij}A_{kl}+B_{il}A_{kj}.
+\]
+These are the polarized two-by-two minors. Their vanishing is bilinear in the slices and they vanish on $A=B$, so they vanish throughout the linear span $S$ of the slices. Invertible simultaneous row and column changes preserve these equations: by Cauchy-Binet the minor of a transformed matrix is a linear combination of original minors, and polarization gives the assertion.
+
+\begin{lemma}\label{core}
+Every system satisfying the parity condition is a product or has vertex labels in $\F^2$ on each part, spanning that plane in each case, with edge indicator
+\[
+ W((a,b),(c,d),(e,f))=bce+ade+acf .
+\]
+In the latter case the zero-or-two condition is equivalent to exclusion of a box all of whose corners are occupied.
+\end{lemma}
+\begin{proof}
+Put a matrix of maximum rank $r$ in $S$ in diagonal form with $r$ unit pivots. If $r\ge3$, testing against a pivot with index different from the row and column of an off-diagonal entry of another matrix $B\in S$ forces that entry to be zero. The same test kills diagonal entries outside the pivots. Tests on two pivot indices equate the corresponding diagonals of $B$. Thus $S$ has dimension one and the system is a product. If $r\le1$, all nonzero rank-one matrices in $S$ have a common left or a common right factor. Indeed two sharing neither factor have sum of rank two. If there are two with independent right factors their common left factor is forced on every third member, and otherwise the right factor is common. This again yields a product.
+
+For $r=2$ the same tests kill all entries outside the pivot square, as each such entry has an available distinct pivot index. On this square the polarization of the determinant is nondegenerate alternating in dimension four. A totally isotropic space has dimension at most two. Dimension one gives a product. In dimension two write $S=\langle I,B\rangle$ with $\operatorname{tr}B=0$. Since $\det(I+B)=1+\det B$, precisely one of $B,I+B$ is singular. It is nonzero, trace zero and nilpotent, so conjugation puts it in elementary off-diagonal form. The two first-coordinate slices of $W$ are the exchange matrix and $E_{11}$; multiplying on the right by the exchange matrix gives $I,E_{12}$. This identifies the nonproduct tensor as a pullback of $W$. The physical coordinate vectors give the displayed labels. The three label maps have rank two since any map of rank at most one gives a product. Conversely $W$ has the parity property by its polarized minors, also upon any pullback, and parity excludes counts one and three. Four pairs require all eight corners.
+\end{proof}
+
+Call the nonzero types $X=(1,0)$, $Y=(1,1)$ and $B=(0,1)$. An edge either contains exactly one $B$ and two non-$B$ active types, or has types in $\{X,Y\}$ with an odd number of $Y$s. Zero labels are isolated. Each part of a nonproduct must use at least two nonzero types.
+
+\section{The balanced maximum}
+For a nonproduct let $a_i$ be the combined number of $X,Y$ vertices on side $i$ and $b_i$ the number of $B$ vertices there. Every $a_i\ge1$. If $a_1=1$ and $b_1\le1$, there are at most two active vertices there, giving $e(H)\le2n^2$. If $a_1=1$ and $b_1\ge2$, the full product of its $B$ vertices and the non-$B$ active vertices on the other sides forces $a_2=1$ or $a_3=1$. Every edge has a non-$B$ vertex in at least one of these two sides having $a_i=1$, again giving $2n^2$. This argument applies after any side permutation.
+
+Now assume each $a_i\ge2$. Single-$B$ products force $b_i\le1$. If some side has no repeated $X$ or $Y$, it has one of each and at most one $B$. Its $X,Y$ slices together contribute $a_2a_3+2(b_2a_3+b_3a_2)$ edges, and its possible $B$ slice at most $a_2a_3$, taking this side first. Thus $e(H)\le2(a_2+b_2)(a_3+b_3)\le2n^2$.
+
+In the remaining case choose a repeated $X$ or $Y$ on each side, called the dominant type. The three chosen types have even $Y$ parity, since otherwise their copies contain a full box. On each side the other non-$B$ type and $B$ both make an edge with the two other dominant types. Their combined count is at most one, to avoid a full box, and is at least one because two active types occur. Thus each side has one exceptional active vertex and at most $n-1$ dominant vertices. No edge consists entirely of dominant types. Edges with one exception contribute at most $3(n-1)^2$. With two exceptions an edge occurs only when one is $B$ and the other flips $X$ and $Y$; among three choices of the two sides at most two are mixed in this way. Hence
+\[
+ e(H)\le 3(n-1)^2+2(n-1)+1=3n^2-4n+2 .
+\]
+Equality in this example count is attained by $n-1$ copies of $X$ on every side with exceptional labels $Y,Y,B$. Each side spans the plane, so all three flattenings have rank two. Every box contains an inactive all-$X$ corner, and the counts with one, two, and three exceptions attain the three displayed terms. For $n\ge4$, $2n^2\le3n^2-4n+2$. For $n=3$ the argument bounds a nonproduct by 18. For $n=2$ there is one box, and at most two full antipodal pairs allow at most six occupied corners.
+
+A product with one active vertex in its free part has at most $n^2$ edges. If at least two are active, the number of antipodal pairs between them over a rectangle equals twice its number of perfect matchings. The zero-or-two rule then holds exactly when the graph has no four-cycle. This gives the lower bound $n z(n,n)$ and proves the appropriate product upper bound. On two copies of $[n]$ take edges with column minus row in $\{-1,0,2\}$. Each nonzero ordered difference of these three offsets appears at most once; this excludes four-cycles. The graph has $3n-3$ edges for $n\ge2$. For $n\ge4$ we have $n(3n-3)>3n^2-4n+2$ and $n(3n-3)>n^2$. For $n=2,3$ the same graph reaches the required comparison bounds six and eighteen after taking its product with the full part. For $n=1$ one triple is possible. This proves Theorem~\ref{bal}.
+
+\section{Two layers}
+\begin{lemma}\label{paths}
+Let $G$ be a finite simple four-cycle-free bipartite graph on $N\ge1$ vertices, with $e$ edges and $p$ unordered vertex pairs at graph distance three. Then $e-p\le N-1$, with equality precisely for a spanning star, allowing a single vertex. Moreover $e-p=N-2$ precisely for two vertex-disjoint stars spanning the graph, or a four-vertex path. The quantity $p$ is the Wiener polarity index \cite{tratnik}.
+\end{lemma}
+\begin{proof}
+Proceed by strong induction on $N$; a single vertex is immediate. In a disconnected graph add the component bounds. Equality at $N-2$ requires exactly two components, each a star. In a connected graph on at least two vertices let $v$ have minimum degree $d$. A pair at distance three after deleting $v$ was already at distance three: the witnessing three-edge path persists in the original graph and a direct edge would create a four-cycle.
+
+If $d\ge2$, choose a path $v,a,b$. At least $d-1$ neighbors of $b$ distinct from $a$ are at distance three from $v$. Hence $e(G)-p(G)\le e(G-v)-p(G-v)+1$. The graph contains a cycle of length at least six. Its surviving vertices include a path with at least four edges after deleting $v$, whether or not $v$ belongs to that cycle. Thus $G-v$ is neither a star nor two stars nor a four-vertex path. Induction gives $e(G)-p(G)\le N-3$.
+
+Suppose $d=1$. Stars give $N-1$ directly. Otherwise there is a vertex at distance three from $v$, since if every vertex has distance at most two its unique neighbor meets every other vertex. This gives $e(G)-p(G)\le e(G-v)-p(G-v)\le N-2$. Equality requires that $G-v$ be a spanning star and that $v$ have exactly one distance-three neighbor. Attachment to the center gives a star; attachment to a leaf gives one distance-three neighbor only when the smaller star has two leaves. This gives a four-vertex path. A four-vertex path and the disjoint union of two stars attain $N-2$.
+\end{proof}
+
+In two layers let $U$ be the bipartite graph of cells occupied in both layers, and $V$ the set of cells occupied in neither. Then $e(H)=mn+|U|-|V|$. A rectangle of $U$ would give four antipodal pairs, so $U$ is four-cycle-free. The endpoints of a three-edge path in $U$ specify a cell in $V$: the two doubled cells on one diagonal already supply two pairs, while any occupation of the fourth cell gives at least one more with its doubled opposite. Distinct endpoint pairs specify distinct cells. Thus $|V|\ge p(U)$. With $m,n\ge2$ no bipartite graph on these two specified parts is a spanning star; Lemma~\ref{paths} gives $|U|-|V|\le m+n-2$. For equality take a complete first layer and let the second layer be the exclusive-or of a distinguished row and column. Each rectangle then contains an even number of second-layer cells. It cannot have four because the layer is a union of two vertex-disjoint stars. With the first layer complete, the second-layer cell count is exactly the number of antipodal pairs. The construction has $mn+m+n-2$ triples.
+
+For $m,n\ge3$, the graph has at least six vertices. Equality in the graph bound forces two spanning stars, hence $p(U)=0$ and $V$ is empty. Neither star can be an isolated vertex or a single edge, as the other would have to span at least two vertices on each side. Both centers cannot lie on the same side because that side would then have only two vertices. The opposite centers specify the distinguished row and column, and the stars occupy precisely their exclusive-or. In each rectangle through the center cell, the two doubled off-diagonal cells already supply two antipodal pairs. The singly occupied corner opposite the center must therefore lie in the same layer as the singly occupied center cell. These exhaust the singly occupied cells. This proves the claimed uniqueness. The two layer slices differ, and the row and column slices also have at least two distinct nonempty values. Since a product has all its nonempty slices equal along its free part, the extremizer is a nonproduct.
+
+It remains to classify the smaller cases, permuting the parts to write them as $2,2,n$. For $n\ge3$, a full four-cell column forces every other column to contain at most two cells, giving at most $2n+2<3n$ occupied cells. Hence at the maximum $3n$ each column is a square missing exactly one cell. For two columns the box has three occupied antipodal pairs if the two missing corners are opposite in the square, and two otherwise. Thus the missing corners over all columns can be any collection drawn from the two endpoints of a single square edge, allowing repetitions and a constant choice. Finally at $2,2,2$ any maximizer misses two cube corners; these must have Hamming distance one or two, and both possibilities work. This completes Theorem~\ref{thin}.
+
+\paragraph{Independent finite verification.}
+The proofs are deductive. Independently implemented finite checks enumerate nonproduct label profiles, verify physical boxes through balanced size six and exhaust all two-layer arrays up to interchange at $(m,n)=(2,2),(2,3),(2,4),(3,3)$. The source archive contains the programs and exact outputs. 
+
+\paragraph{AI-use disclosure.}
+The author directed the research. OpenAI Codex (GPT-6) developed the arguments, drafted the text and implemented the computations. External mathematical review is pending.
+
+\begin{thebibliography}{9}
+\bibitem{furedi} Z. F\"uredi, Hypergraphs in which all disjoint pairs have distinct unions, \emph{Combinatorica} 4 (1984), 161 to 168. \href{https://doi.org/10.1007/BF02579216}{Article}.
+\bibitem{pv} O. Pikhurko and J. Verstra\"ete, The maximum size of hypergraphs without generalized 4-cycles, \emph{J. Combin. Theory Ser. A} 116 (2009), 637 to 649. \href{https://doi.org/10.1016/j.jcta.2008.09.002}{Article}.
+\bibitem{hos} H. Havlicek, B. Odehnal and M. Saniga, On invariant notions of Segre varieties in binary projective spaces, \emph{Des. Codes Cryptogr.} 62 (2012), 343 to 356. \href{https://doi.org/10.1007/s10623-011-9525-x}{Article}.
+\bibitem{bh} M. R. Bremner and J. Hu, Canonical forms of small tensors over $\F$, arXiv:1206.5179 (2012). \href{https://doi.org/10.48550/arXiv.1206.5179}{Preprint}.
+\bibitem{tratnik} N. Tratnik, Formula for calculating the Wiener polarity index with applications to benzenoid graphs and phenylenes, \emph{J. Math. Chem.} 57 (2019), 370 to 383. \href{https://doi.org/10.48550/arXiv.1801.05963}{Preprint}.
+\end{thebibliography}
+\end{document}

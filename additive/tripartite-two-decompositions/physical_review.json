@@ -1,0 +1,32 @@
+{
+  "2": {
+    "states_up_to_type_and_side_order": 10,
+    "admissible": 10,
+    "maximum": 6,
+    "maximizing_states": 2
+  },
+  "3": {
+    "states_up_to_type_and_side_order": 220,
+    "admissible": 148,
+    "maximum": 18,
+    "maximizing_states": 2
+  },
+  "4": {
+    "states_up_to_type_and_side_order": 2024,
+    "admissible": 723,
+    "maximum": 34,
+    "maximizing_states": 3
+  },
+  "5": {
+    "states_up_to_type_and_side_order": 11480,
+    "admissible": 2272,
+    "maximum": 57,
+    "maximizing_states": 3
+  },
+  "6": {
+    "states_up_to_type_and_side_order": 47905,
+    "admissible": 5596,
+    "maximum": 86,
+    "maximizing_states": 3
+  }
+}

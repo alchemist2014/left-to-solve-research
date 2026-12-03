@@ -1,0 +1,7 @@
+[
+  {"rows":2,"columns":2,"layer_pairs":256,"maximum":6,"extremal_under_cap":24,"extremal_under_zero_or_two":24},
+  {"rows":2,"columns":3,"layer_pairs":4096,"maximum":9,"extremal_under_cap":28,"extremal_under_zero_or_two":28},
+  {"rows":2,"columns":4,"layer_pairs":65536,"maximum":12,"extremal_under_cap":60,"extremal_under_zero_or_two":60},
+  {"rows":3,"columns":3,"layer_pairs":262144,"maximum":13,"extremal_under_cap":18,"extremal_under_zero_or_two":18},
+  {"rows":3,"columns":4,"layer_pairs":16777216,"maximum":17,"extremal_under_cap":24,"extremal_under_zero_or_two":24}
+]

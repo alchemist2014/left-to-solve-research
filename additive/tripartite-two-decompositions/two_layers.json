@@ -1,0 +1,69 @@
+{
+  "exhaustive": [
+    {
+      "rows": 2,
+      "columns": 2,
+      "require_even": false,
+      "layer_pairs": 136,
+      "maximum": 6,
+      "maximizing_pairs": 14
+    },
+    {
+      "rows": 2,
+      "columns": 2,
+      "require_even": true,
+      "layer_pairs": 136,
+      "maximum": 6,
+      "maximizing_pairs": 14
+    },
+    {
+      "rows": 2,
+      "columns": 3,
+      "require_even": false,
+      "layer_pairs": 2080,
+      "maximum": 9,
+      "maximizing_pairs": 14
+    },
+    {
+      "rows": 2,
+      "columns": 3,
+      "require_even": true,
+      "layer_pairs": 2080,
+      "maximum": 9,
+      "maximizing_pairs": 14
+    },
+    {
+      "rows": 2,
+      "columns": 4,
+      "require_even": false,
+      "layer_pairs": 32896,
+      "maximum": 12,
+      "maximizing_pairs": 30
+    },
+    {
+      "rows": 2,
+      "columns": 4,
+      "require_even": true,
+      "layer_pairs": 32896,
+      "maximum": 12,
+      "maximizing_pairs": 30
+    },
+    {
+      "rows": 3,
+      "columns": 3,
+      "require_even": false,
+      "layer_pairs": 131328,
+      "maximum": 13,
+      "maximizing_pairs": 9
+    },
+    {
+      "rows": 3,
+      "columns": 3,
+      "require_even": true,
+      "layer_pairs": 131328,
+      "maximum": 13,
+      "maximizing_pairs": 9
+    }
+  ],
+  "construction_dimensions": 121
+}
