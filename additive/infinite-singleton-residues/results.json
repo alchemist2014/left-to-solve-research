@@ -1,0 +1,13 @@
+{
+  "witt_finite_pairs": 1024,
+  "projected_carry_equations": 17408,
+  "two_infinite_support_tests": 18886,
+  "negative_control": {
+    "least_omitted_even_mark": 524288,
+    "checked_through": 262144,
+    "singleton_odd_sums": [
+      5
+    ],
+    "max_multiplicity": 2
+  }
+}

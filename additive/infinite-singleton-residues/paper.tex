@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\title{Infinitely occupied residue classes and uniquely represented sums}
+\author{Jamar Johnson}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose an infinite set of nonnegative integers has at most two unordered representations of each pair sum, with equal summands allowed, and only finitely many uniquely represented sums. After translation by the least mark and division by the common difference divisor, at least three residue classes modulo every $q\ge4$ contain infinitely many elements. The proof compares the odd coefficients in a product of two integer power series modulo four and uses the Chen--Lv density theorem. At any bounded representation multiplicity the number of infinitely occupied classes tends to infinity along every unbounded divisibility chain. These are necessary conditions for the set in S\'ark\"ozy's question.
+\end{abstract}
+
+\section{The problem and the statements}
+For $A\subseteq\N_0$ let $u_A(n)=\#\{(a,b):a,b\in A,\ a\le b,\ a+b=n\}$. A singleton sum is an $n$ with $u_A(n)=1$. S\'ark\"ozy asked whether $u_A\le2$ and finitely many singleton sums can coexist in an infinite set \cite[Section 4, Problem 1]{sa}. S\'andor constructed an infinite example at bound three \cite{sandor}. Nicolas, Ruzsa and S\'ark\"ozy studied the parity of additive representation functions \cite{nrs}. Chen and Lv proved that every infinite set with finitely many singleton sums satisfies
+\begin{equation}\label{density}
+ |A\cap[0,X]|>\tfrac12(\log X/\log\log X)^2
+\end{equation}
+for all sufficiently large $X$ \cite[Theorem 1]{cl}. Translation handles a convention starting at one. Here we examine the locations of the infinitely occupied residue classes.
+\begin{theorem}\label{local}
+Let $A$ be infinite with $u_A\le2$ and finitely many singleton sums. If precisely two residue classes $i,j$ modulo $q$ meet $A$ infinitely often, the order of $j-i$ in $\Z/q$ is two or three. In the order-three case the third class in $i+\langle j-i\rangle$ contains at least one element of $A$. If $\gcd(A-A)=1$, every $q\ge4$ has at least three infinitely occupied classes.
+\end{theorem}
+The normalization costs no generality for the existence question: subtract the least element and divide each mark by the gcd of all differences. Theorem~\ref{local} thus gives a restriction on every candidate.
+\begin{theorem}\label{tower}
+If $A\subseteq\N_0$ is infinite, $u_A$ is bounded and only finitely many sums are singletons, then the number of infinitely occupied residues modulo $q_j$ tends to infinity along every chain $q_j\mid q_{j+1}$ with $q_j\to\infty$.
+\end{theorem}
+The second theorem gives no rate and does not require a bound of two.
+
+\section{Quadratic series and three parities}
+Put $K=\F_2(x)$ and write $F_B(x)=\sum_{b\in B}x^b$. Rational binary series have eventually periodic coefficients. Albayrak and Bell \cite[Theorem 1.1 and Proposition 3.13]{ab} characterize the ring of sparse algebraic series via Artin--Schreier operations. Their sparsity is a general polylogarithmic support bound. The following specialized logarithmic estimate uses the bounded pair multiplicity after clearing a rational factor. We give the argument to specify precisely what is needed here.
+\begin{lemma}\label{quadratic}
+If $F_B$ has algebraic degree at most two over $K$ and $u_B\le g<\infty$, then $|B\cap[0,X]|=O_{F_B,g}(\log(2+X))$.
+\end{lemma}
+\begin{proof}
+The support of a rational series with bounded pair counts is finite: an infinite eventually periodic set contains $2g+1$ equally spaced marks, which give $g+1$ pairs at the doubled middle mark. If $F_B^2$ is rational then so is $F_B$, by selecting even indices. Otherwise a separable quadratic gives $F_B=aH$ with $a\in K^\times$ and $H^2+H=R\in K$ (divide the monic quadratic by the square of its linear coefficient). Finite Laurent principal parts do not affect the following positive-index computation. For $n=2^kv>0$ with $v$ odd the coefficient of $H$ is the sum of those of $R$ at $v,2v,\ldots,2^kv$. Split the positive coefficients of $R$ into a periodic sequence and a finitely supported error. The latter contributes to $H$ only on finitely many rays $\{w2^j:j\ge0\}$, hence at $O(\log X)$ positions up to $X$. For the periodic contribution the coefficient at any given $n>0$ recurs on an arithmetic progression of positive density: congruence modulo $2^{k+1}$ times the period fixes the valuation and every required residue.
+
+Clear denominators by writing $PH=QF_B$ with $P,Q$ nonzero polynomials. Since $u_B$ is bounded, counting pairs gives $|B\cap[0,X]|=O_g(\sqrt X)$, so $QF_B$ has zero-density support. In $PH$ the contribution from the periodic part described above retains local periodicity beyond $\deg P$: take a common multiple of the finitely many periods at the shifted indices. A nonzero coefficient there would yield positive density even after the $O(\log X)$ errors. Thus $QF_B$ has $O(\log X)$ nonzero coefficients up to $X$. After a harmless monomial shift let $Q(0)=1$. Between such coefficients $F_B$ satisfies the homogeneous recurrence with characteristic coefficients from $Q$. If $\deg Q>0$ its binary state transition is invertible, since the two endpoint coefficients of $Q$ are one. Each nonzero state therefore gives a periodic sequence of period at most $2^{\deg Q}$. A sufficiently long homogeneous stretch with a nonzero state would contain $2g+1$ equally spaced ones. Each gap of the forcing series, including its endpoints, thus contains $O_{Q,g}(1)$ marks. For $Q=1$ the conclusion is immediate.
+\end{proof}
+
+\begin{lemma}\label{three}
+For two infinite sets $B,C$ with bounded unordered pair multiplicities the following three binary series cannot all be polynomials: $\sum_nu_B(n)x^n$, $\sum_nu_C(n)x^n$, and $F_B F_C$.
+\end{lemma}
+\begin{proof}
+Assume the three polynomials are $P_B,P_C,P$. Lift these and $X=F_B,Y=F_C$ to integer series using zero-one coefficients. For an integer series $D$ we have $XY=P+2D$. Counting ordered pairs gives
+\[
+ X^2\equiv -X(x^2)+2P_B,\qquad Y^2\equiv -Y(x^2)+2P_C\pmod4 .
+\]
+Multiplication and $(XY)^2\equiv P^2\pmod4$ yield
+\[
+ P^2\equiv P(x^2)+2D(x^2)-2\{P_B Y(x^2)+P_C X(x^2)\}\pmod4.
+\]
+The odd-degree coefficients of $P^2$ are even integers. Select those coefficients, divide by two and replace index $2j+1$ by $j$. Writing $P_{B,o},P_{C,o}$ for the odd-index part of each polynomial under this change, we obtain $P_{B,o}Y+P_{C,o}X\in\F_2[x]$. If either coefficient polynomial is nonzero, this relation and $XY=P\ne0$ over $K$ give both series degree at most two: eliminate one using the product, with a rational solution if just one linear coefficient occurs. Lemma~\ref{quadratic} contradicts \eqref{density} for $B$, whose singleton sums are finite because its odd representation counts are eventually absent.
+
+Thus both $P_{B,o},P_{C,o}$ vanish. Odd sums in $B$ come exactly from pairing its even and its odd marks. Their parity series, after extracting odd indices, is the product of the normalized even and odd support series in the domain $\F_2[[x]]$. One factor must vanish. The same holds for $C$. Each set lies entirely in a single parity class. Subtract its respective parity bit from each and divide by two; the three polynomial conditions and the caps are preserved, since pair-sum indices have only undergone an affine change. Iteration puts each original set in a single class modulo $2^k$ for every $k$, contradicting infinitude.
+\end{proof}
+
+\section{Congruence classes}
+Let $I$ be the infinitely occupied classes modulo $q$. Index by representatives $0,\dots,q-1$ and let $X_i$ be the support series with index $(a-i)/q$ in class $i$. Put $P_j=X_j$ for $j\notin I$, and $P_j=0$ otherwise. Each $P_j$ is a polynomial. For $t\notin I+I$, the parity equation for the class $t$ gives
+\begin{equation}\label{matrix}
+ \sum_{i\in I} x^{\lfloor(i+j)/q\rfloor}P_j X_i\in K,
+ \qquad j=(t-i)\bmod q \text{ in its summand}.
+\end{equation}
+Indeed two finite fibers contribute a polynomial, while the full odd representation series is the finite singleton polynomial. In particular the row span of this matrix contains no coordinate vector, since an infinite fiber is nonrational. Reducing modulo the subgroup generated by $I-I$ gives just one infinite class in the quotient. Were a different quotient class occupied, its sum with the infinite class would give a nonzero finite polynomial times the infinite series, which \eqref{matrix} would force to be rational. Thus all marks lie in the coset generated by $I$.
+
+Suppose $I=\{i,j\}$, and that $j-i$ has order $h\ge3$. Then $2i,i+j,2j$ are distinct. In $i+j$, besides the two infinite fibers paired together, there are only finite--finite contributions. Hence $X_iX_j\in K^\times$. If any row in \eqref{matrix} is nonzero, elimination using this product again makes both series algebraic of degree at most two. Lemma~\ref{quadratic} on both fibers now contradicts \eqref{density} on all of $A$, the remaining fibers being finite. Every row must therefore vanish.
+
+When $h\ge4$, any occupied color $s\notin I$ would give a nonzero row, since at least one of $s+i,s+j$ is outside $I+I$. Inside the cyclic subgroup coset, subtract $i$ and use $j-i$ as unit step: for $k\notin\{0,1\}$ the classes $k,k+1$ cannot both be in $\{0,1,2\}$ on a cycle of length at least four. Outside the coset neither sum is inside. Hence all marks are in the two colors. Their three sum classes now give the three polynomial parities of Lemma~\ref{three}, a contradiction. The same argument using that lemma applies when $h=3$ and the third class is empty. Finally, after primitive normalization, the coset observation forces any two infinite colors to differ by a generator, and one infinite class would have to contain all marks. This proves Theorem~\ref{local}.
+
+More generally, suppose the matrix in \eqref{matrix} has rank $|I|-1$. Then $X_i=a_i Z+b_i$ with $a_i\ne0$, $a_i,b_i\in K$: any zero $a_i$ would make a fiber rational. In a class $t$ outside $\{2i:i\in I\}$, the coefficient of $Z^2$ in the parity relation is
+\[
+ \sum_{\substack{i<j,\ i,j\in I\\ i+j\equiv t\ (q)}}
+     x^{\lfloor(i+j)/q\rfloor}a_i a_j .
+\]
+It must vanish, or all fibers are at most quadratic and again violate \eqref{density}. For a different test, connect $i\ne j$ when their sum receives only that pair of infinite classes and no finite--infinite contributions. Each edge gives $X_iX_j\in K^\times$. An odd cycle would force $X_i^2$ rational by multiplying and dividing alternating edge products. Consequently this graph is bipartite. Lemma~\ref{three} applies to any two infinite fibers with isolated self, self and mixed classes.
+
+\section{An unbounded number of infinitely occupied residues}
+For Theorem~\ref{tower} embed $\Z$ diagonally in the compact metrizable group $G=\varprojlim\Z/q_j$, an injective map since $q_j\to\infty$. The set $S$ of accumulation points of the distinct marks is nonempty. Suppose $S$ is finite. Partition it by equivalence modulo the image of $\Z$. Within one class choose $s$ with least integer offset, so any other $s'$ of that class has $s'-s$ a positive integer bounded by a constant $D$ (take $D=0$ in a singleton class). All but finitely many $a\in A$ have $a+s\notin S+S$, by injectivity.
+
+Take distinct $x_n\in A$ approaching $s$ in $G$ and tending to infinity as ordinary integers. For fixed such $a$, and all large $n$, the sum $a+x_n$ has another unordered representing pair. If both alternative summands tend to ordinary infinity along a subsequence, compactness supplies two further subsequential limits in $S$, contradicting $a+s\notin S+S$. Thus some endpoint $b$ is fixed along a subsequence. Its partner tends in $G$ to $s'=a+s-b\in S$. Since the pair is different, $b\ne a$. Hence $1\le a-b=s'-s\le D$. Every sufficiently large mark would have a predecessor at bounded distance, forcing bounded successive gaps and positive lower density. This contradicts $|A\cap[0,X]|=O(\sqrt X)$. Therefore $S$ is infinite. For any $k$ select $k$ distinct points in $S$; a sufficiently deep finite quotient separates them, and every corresponding residue contains infinitely many marks. This proves the theorem. The proof in fact only needs unbounded successive gaps and finitely many singleton sums.
+
+\paragraph{Control and verification.}
+The mixed condition alone can hold. For $A=\{4\cdot2^j,4\cdot2^j+1:j\ge0\}\cup\{1\}$ each sum has at most two representations, and 5 is the only odd singleton. An odd sum using two distinct powers has two assignments of the even mark. A repeated power gives the same sum as 1 paired with the next even power. Even sums in classes zero and two use respectively pairs in the powers of two or in those powers together with zero, both of multiplicity at most two by binary expansion. The checker verifies the control through 262,144, the odd-index identity on all 1,024 pairs of subsets of $\{0,\dots,4\}$, 17,408 matrix equations, and 18,886 residue placements with $q\le40$. Neither theorem settles existence in S\'ark\"ozy's question.
+
+\paragraph{AI-use disclosure.} The author directed this research. OpenAI Codex (GPT-6) developed the proofs, prepared the manuscript and implemented the bounded checks. The mathematical results await external review.
+
+\begin{thebibliography}{9}
+\bibitem{ab} S. Albayrak and J. P. Bell, A refinement of Christol's theorem for algebraic power series, \emph{Math. Z.} 300 (2022), 2265--2288. \href{https://doi.org/10.1007/s00209-021-02868-7}{Article}; \href{https://arxiv.org/abs/1909.02942}{authors' manuscript}.
+\bibitem{cl} Y.-G. Chen and H. Lv, On additive representation functions, \emph{Publ. Math. Debrecen} 93 (2018), 205--213. \href{https://doi.org/10.5486/PMD.2018.8175}{Article}.
+\bibitem{nrs} J.-L. Nicolas, I. Z. Ruzsa and A. S\'ark\"ozy, On the parity of additive representation functions, \emph{J. Number Theory} 73 (1998), 292--317. \href{https://doi.org/10.1006/jnth.1998.2288}{Article}.
+\bibitem{sandor} C. S\'andor, Range of bounded additive representation functions, \emph{Period. Math. Hungar.} 42 (2001), 169--177. \href{https://doi.org/10.1023/A:1015261010544}{Article}.
+\bibitem{sa} A. S\'ark\"ozy, On the number of additive representations of integers, in \emph{More Sets, Graphs and Numbers} (2006), 329--339. \href{https://doi.org/10.1007/978-3-540-32439-3_15}{Chapter}.
+\end{thebibliography}
+\end{document}
