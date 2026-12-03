@@ -1,0 +1,301 @@
+[
+  {
+    "family": "singer",
+    "p": 3,
+    "cyclic_modulus": 13,
+    "denominator_pairs": 12,
+    "affine_lifts": 156,
+    "word_starts": 8892,
+    "gap_word_equalities": 780,
+    "ordinary_gap_histogram_for_identity_lift": {
+      "1": 5
+    }
+  },
+  {
+    "family": "singer",
+    "p": 5,
+    "cyclic_modulus": 31,
+    "denominator_pairs": 30,
+    "affine_lifts": 930,
+    "word_starts": 153450,
+    "gap_word_equalities": 4650,
+    "ordinary_gap_histogram_for_identity_lift": {
+      "1": 13,
+      "3": 1
+    }
+  },
+  {
+    "family": "singer",
+    "p": 7,
+    "cyclic_modulus": 57,
+    "denominator_pairs": 56,
+    "affine_lifts": 12,
+    "word_starts": 3852,
+    "gap_word_equalities": 60,
+    "ordinary_gap_histogram_for_identity_lift": {
+      "1": 20,
+      "2": 2,
+      "3": 1,
+      "4": 1,
+      "5": 2,
+      "6": 1
+    }
+  },
+  {
+    "family": "singer",
+    "p": 11,
+    "cyclic_modulus": 133,
+    "denominator_pairs": 132,
+    "affine_lifts": 12,
+    "word_starts": 9324,
+    "gap_word_equalities": 60,
+    "ordinary_gap_histogram_for_identity_lift": {
+      "1": 46,
+      "2": 11,
+      "3": 2,
+      "4": 2,
+      "5": 1,
+      "6": 1,
+      "12": 1,
+      "14": 1
+    }
+  },
+  {
+    "family": "singer",
+    "p": 13,
+    "cyclic_modulus": 183,
+    "denominator_pairs": 182,
+    "affine_lifts": 12,
+    "word_starts": 12924,
+    "gap_word_equalities": 60,
+    "ordinary_gap_histogram_for_identity_lift": {
+      "1": 67,
+      "2": 11,
+      "3": 3,
+      "4": 3,
+      "5": 1,
+      "6": 2,
+      "7": 1,
+      "12": 1,
+      "21": 1
+    }
+  },
+  {
+    "family": "singer",
+    "p": 17,
+    "cyclic_modulus": 307,
+    "denominator_pairs": 306,
+    "affine_lifts": 12,
+    "word_starts": 21852,
+    "gap_word_equalities": 60,
+    "ordinary_gap_histogram_for_identity_lift": {
+      "1": 124,
+      "2": 12,
+      "3": 4,
+      "4": 2,
+      "5": 4,
+      "6": 1,
+      "7": 1,
+      "9": 1,
+      "10": 1,
+      "11": 1,
+      "13": 1
+    }
+  },
+  {
+    "family": "bose",
+    "p": 3,
+    "cyclic_modulus": 8,
+    "denominator_pairs": 6,
+    "affine_lifts": 32,
+    "word_starts": 864,
+    "gap_word_equalities": 160,
+    "ordinary_gap_histogram_for_identity_lift": {
+      "1": 1,
+      "4": 1
+    }
+  },
+  {
+    "family": "bose",
+    "p": 5,
+    "cyclic_modulus": 24,
+    "denominator_pairs": 20,
+    "affine_lifts": 192,
+    "word_starts": 23616,
+    "gap_word_equalities": 960,
+    "ordinary_gap_histogram_for_identity_lift": {
+      "1": 5,
+      "2": 3,
+      "4": 1
+    }
+  },
+  {
+    "family": "bose",
+    "p": 7,
+    "cyclic_modulus": 48,
+    "denominator_pairs": 42,
+    "affine_lifts": 12,
+    "word_starts": 3204,
+    "gap_word_equalities": 60,
+    "ordinary_gap_histogram_for_identity_lift": {
+      "1": 15,
+      "2": 3,
+      "4": 2
+    }
+  },
+  {
+    "family": "bose",
+    "p": 11,
+    "cyclic_modulus": 120,
+    "denominator_pairs": 110,
+    "affine_lifts": 12,
+    "word_starts": 8388,
+    "gap_word_equalities": 60,
+    "ordinary_gap_histogram_for_identity_lift": {
+      "1": 27,
+      "2": 12,
+      "3": 9,
+      "4": 1,
+      "5": 3,
+      "6": 1,
+      "7": 1
+    }
+  },
+  {
+    "family": "bose",
+    "p": 13,
+    "cyclic_modulus": 168,
+    "denominator_pairs": 156,
+    "affine_lifts": 12,
+    "word_starts": 11844,
+    "gap_word_equalities": 60,
+    "ordinary_gap_histogram_for_identity_lift": {
+      "1": 43,
+      "2": 16,
+      "3": 8,
+      "4": 6,
+      "6": 2,
+      "7": 1,
+      "15": 1
+    }
+  },
+  {
+    "family": "bose",
+    "p": 17,
+    "cyclic_modulus": 288,
+    "denominator_pairs": 272,
+    "affine_lifts": 12,
+    "word_starts": 20484,
+    "gap_word_equalities": 60,
+    "ordinary_gap_histogram_for_identity_lift": {
+      "1": 95,
+      "2": 22,
+      "3": 3,
+      "4": 4,
+      "5": 2,
+      "6": 3,
+      "7": 1,
+      "8": 1,
+      "10": 2,
+      "11": 1,
+      "14": 1
+    }
+  },
+  {
+    "family": "ruzsa",
+    "p": 3,
+    "cyclic_modulus": 6,
+    "denominator_pairs": 2,
+    "affine_lifts": 12,
+    "word_starts": 180,
+    "gap_word_equalities": 48,
+    "ordinary_gap_histogram_for_identity_lift": {}
+  },
+  {
+    "family": "ruzsa",
+    "p": 5,
+    "cyclic_modulus": 20,
+    "denominator_pairs": 12,
+    "affine_lifts": 160,
+    "word_starts": 15840,
+    "gap_word_equalities": 800,
+    "ordinary_gap_histogram_for_identity_lift": {
+      "1": 3,
+      "2": 1,
+      "8": 1
+    }
+  },
+  {
+    "family": "ruzsa",
+    "p": 7,
+    "cyclic_modulus": 42,
+    "denominator_pairs": 30,
+    "affine_lifts": 12,
+    "word_starts": 2772,
+    "gap_word_equalities": 60,
+    "ordinary_gap_histogram_for_identity_lift": {
+      "1": 8,
+      "2": 4,
+      "4": 1,
+      "13": 1
+    }
+  },
+  {
+    "family": "ruzsa",
+    "p": 11,
+    "cyclic_modulus": 110,
+    "denominator_pairs": 90,
+    "affine_lifts": 12,
+    "word_starts": 7668,
+    "gap_word_equalities": 60,
+    "ordinary_gap_histogram_for_identity_lift": {
+      "1": 24,
+      "2": 8,
+      "3": 8,
+      "4": 1,
+      "6": 1,
+      "8": 1,
+      "14": 1
+    }
+  },
+  {
+    "family": "ruzsa",
+    "p": 13,
+    "cyclic_modulus": 156,
+    "denominator_pairs": 132,
+    "affine_lifts": 12,
+    "word_starts": 10980,
+    "gap_word_equalities": 60,
+    "ordinary_gap_histogram_for_identity_lift": {
+      "1": 39,
+      "2": 9,
+      "3": 7,
+      "4": 5,
+      "6": 3,
+      "12": 1,
+      "13": 1
+    }
+  },
+  {
+    "family": "ruzsa",
+    "p": 17,
+    "cyclic_modulus": 272,
+    "denominator_pairs": 240,
+    "affine_lifts": 12,
+    "word_starts": 19332,
+    "gap_word_equalities": 60,
+    "ordinary_gap_histogram_for_identity_lift": {
+      "1": 71,
+      "2": 27,
+      "3": 7,
+      "4": 2,
+      "5": 4,
+      "6": 1,
+      "7": 2,
+      "9": 2,
+      "10": 1,
+      "13": 1,
+      "15": 1
+    }
+  }
+]

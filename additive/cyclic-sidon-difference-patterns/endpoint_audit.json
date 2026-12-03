@@ -1,0 +1,115 @@
+{
+  "rows": [
+    {
+      "v": 2,
+      "sidon_sets": 0,
+      "cuts": 0,
+      "triangles": 0,
+      "variance_bounds": 0
+    },
+    {
+      "v": 3,
+      "sidon_sets": 3,
+      "cuts": 9,
+      "triangles": 54,
+      "variance_bounds": 12
+    },
+    {
+      "v": 4,
+      "sidon_sets": 4,
+      "cuts": 16,
+      "triangles": 144,
+      "variance_bounds": 20
+    },
+    {
+      "v": 5,
+      "sidon_sets": 10,
+      "cuts": 50,
+      "triangles": 600,
+      "variance_bounds": 60
+    },
+    {
+      "v": 6,
+      "sidon_sets": 12,
+      "cuts": 72,
+      "triangles": 1080,
+      "variance_bounds": 84
+    },
+    {
+      "v": 7,
+      "sidon_sets": 35,
+      "cuts": 245,
+      "triangles": 4410,
+      "variance_bounds": 280
+    },
+    {
+      "v": 8,
+      "sidon_sets": 40,
+      "cuts": 320,
+      "triangles": 6720,
+      "variance_bounds": 360
+    },
+    {
+      "v": 9,
+      "sidon_sets": 90,
+      "cuts": 810,
+      "triangles": 19440,
+      "variance_bounds": 900
+    },
+    {
+      "v": 10,
+      "sidon_sets": 80,
+      "cuts": 800,
+      "triangles": 21600,
+      "variance_bounds": 880
+    },
+    {
+      "v": 11,
+      "sidon_sets": 165,
+      "cuts": 1815,
+      "triangles": 54450,
+      "variance_bounds": 1980
+    },
+    {
+      "v": 12,
+      "sidon_sets": 180,
+      "cuts": 2160,
+      "triangles": 71280,
+      "variance_bounds": 2340
+    },
+    {
+      "v": 13,
+      "sidon_sets": 338,
+      "cuts": 4394,
+      "triangles": 158184,
+      "variance_bounds": 4732
+    },
+    {
+      "v": 14,
+      "sidon_sets": 308,
+      "cuts": 4312,
+      "triangles": 168168,
+      "variance_bounds": 4620
+    },
+    {
+      "v": 15,
+      "sidon_sets": 675,
+      "cuts": 10125,
+      "triangles": 425250,
+      "variance_bounds": 10800
+    },
+    {
+      "v": 16,
+      "sidon_sets": 656,
+      "cuts": 10496,
+      "triangles": 472320,
+      "variance_bounds": 11152
+    }
+  ],
+  "totals": {
+    "sidon_sets": 2596,
+    "cuts": 35624,
+    "triangles": 1403700,
+    "variance_bounds": 38220
+  }
+}

@@ -1,0 +1,411 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\E}{\mathbb E}
+\title{Local difference patterns and square gaps in cyclic Sidon sets}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+S\'ark\"ozy and S\'os asked about blocks and gaps between the positive differences of a Sidon set. We determine their local pattern law for every integer lift of every affine image of the planar Singer, quadratic Bose--Chowla and Ruzsa constructions. For modulus $v$, a prescribed word with $r$ ones among $m$ positions occurs at $(1+o(1))v/((m+1)\binom mr)$ starts. The relative error tends uniformly to zero for $m\le(1/2-\varepsilon)\log q/\log\log\log q$, with $q$ the underlying field order. The positive differences form $(1/6+o(1))v$ runs, and a proportion $4/[j(j+1)(j+2)]+o(1)$ of successive gaps have size $j$ for each fixed $j\ge1$. A separate argument applies to every cyclic Sidon set of size $k\sim\sqrt v$. For a proportion tending to one of its cuts the mean squared gap is at least $(2-o(1))\log k$ for positive differences and $(8-o(1))\log k$ for pair sums. This last estimate extends the leading-order typical-cut conclusion for Erd\H{o}s problem 153 to moduli approaching $k^2$ from either side.
+\end{abstract}
+
+\section{The question and the statistic}
+S\'ark\"ozy and S\'os \cite[\S6, Problem 6.1]{ss} asked for information on the numbers and lengths of blocks and the gaps between positive differences of Sidon sets. Our pattern theorem covers three finite-field constructions of asymptotically maximum integer Sidon sets, uniformly over all cyclic cuts and choices of generator. We begin with the planar Singer construction; Section~\ref{otherfamilies} proves the corresponding estimates for the other two constructions, and Theorem~\ref{thm:smooth-word} gives the joint range of word lengths stated in the abstract. The square-gap estimates at the end extend beyond these algebraic families. Related work of Erd\H{o}s, S\'ark\"ozy and S\'os treats the gaps of ordinary \emph{sumsets} \cite{ess}, a different statistic.
+
+Let $q$ be a prime power, $Q=q^3$, $v=q^2+q+1$, and $G=\Z/v\Z$. A generator $\theta$ of $\F_Q^\times$ identifies $G$ with $\F_Q^\times/\F_q^\times$ by exponentiation. Let $D$ be the projective classes of nonzero elements of relative trace zero, viewed in $G$. For $a\in G^\times$ and $b\in G$ set $S=aD+b$. For $x\in G$ let $[x]\in\{1,\ldots,v\}$ be its representative (in particular $[0]=v$), and put
+\[
+ X=\{[x]:x\in S\},\qquad B=(X-X)\cap\{1,\ldots,v-1\}.
+\]
+The planar Singer construction has $k=q+1$ marks; each nonzero modular difference occurs once as an ordered difference \cite{singer}. Therefore $|B|=(v-1)/2$. For a binary word $\omega$ of length $m$, let $N_X(\omega)$ count $1\le d\le v-m$ such that $\ind_B(d+j)=\omega_j$ for $0\le j<m$. All logarithms are natural.
+\begin{theorem}\label{word}
+For each fixed $\varepsilon\in(0,1/2)$, uniformly in $a,b$ and all words of lengths $1\le m\le(1/2-\varepsilon)\log q/\log\log q$,
+\[
+ N_X(\omega)=(1+o(1))\frac{v}{(m+1)\binom mr},\qquad r=\sum_{j=0}^{m-1}\omega_j .
+\]
+For fixed $m$ and $0\le u<w\le1$, the count restricted to $u v< d\le w v$, divided by $v$, tends to $\int_u^w(1-x)^r x^{m-r}\,dx$.
+\end{theorem}
+Thus the number of ones in a fixed-length window has a uniform limiting distribution on $\{0,\ldots,m\}$ for a uniformly chosen start. For example, two consecutive positions are both occupied with limiting probability $1/3$, although the marginal occupancy is $1/2$.
+
+\section{Joint character estimate}
+Put $T=\operatorname{Tr}_{\F_Q/\F_q}$. For each nonzero $r\in G$ let $y(r)$ be the unique denominator in $S$ with $y(r)+r\in S$. To see both existence and uniqueness before applying $a,b$, let $Z$ represent any projective ratio other than the identity. The two linear forms $T(Y)$ and $T(ZY)$ are nonproportional by nondegeneracy of the trace pairing, since $Z$ is not in the base field. Their common kernel is one-dimensional over $\F_q$. An explicit nonzero vector in it is $Y=Z^q-Z^{q^2}$. Both traces vanish by the cyclic trace formula, and $Y=0$ would imply $Z\in\F_q$. This argument holds in every characteristic.
+
+For functions on powers of $G$ use the normalized Fourier coefficients. Write $\|\widehat W\|_1$ for their total absolute value. In particular the coefficient at zero is the uniform mean of $W$.
+\begin{lemma}\label{joint}
+For $m\ge1$ distinct shifts $s_1,\ldots,s_m\in G$, put $G^*=G\setminus\{-s_1,\ldots,-s_m\}$. For every complex function $W$ on $G^{m+1}$,
+\[
+ \left|\sum_{d\in G^*} W(d,y(d+s_1),\ldots,y(d+s_m))-v\,\E W\right|
+ \le(m\sqrt Q+m+1)\|\widehat W\|_1 .
+\]
+\end{lemma}
+\begin{proof}
+It suffices to test a Fourier character. Choose field representatives $Z=\theta^{a^{-1}d}$ and $c_j=\theta^{a^{-1}s_j}$, with exponents chosen modulo $v$. A denominator in the original projective line is represented by
+\[
+ Y_j=(c_jZ)^q-(c_jZ)^{q^2}
+   =c_j^q Z^q(1-A_jV),\qquad A_j=c_j^{q(q-1)},\quad V=Z^{q(q-1)} .
+\]
+The physical denominator exponent in $S$ is $a\log_\theta Y_j+b$ modulo $v$. The homomorphism $Z\mapsto V$ on $\F_Q^\times$ has kernel $\F_q^\times$ and image the norm-one subgroup $H$ of order $v$, because $\gcd(q(q-1),Q-1)=q-1$. It induces an isomorphism on the quotient. The $A_j$ are consequently distinct. The excluded points are precisely $V=A_j^{-1}$.
+
+A Fourier character on the $j$th denominator coordinate supplies a multiplicative character $\chi_j$ on $\F_Q^\times$ trivial on $\F_q^\times$. Nonzero frequency gives nontrivial $\chi_j$, since $a$ is invertible. Apart from a constant of modulus one, the integrand becomes
+\[
+ \Psi(V)\prod_{j=1}^m\chi_j(1-A_jV).
+\]
+Indeed each character of $Z^q$ and the character of $d$ both descend to the quotient, hence to characters of $V\in H$. Extend their product $\Psi$ to $\F_Q^\times$, possible by cyclicity. Insert the projector onto $H$ by averaging the $q-1$ characters trivial on $H$.
+
+Suppose some $\chi_j$ is nontrivial. In each resulting complete sum write every character as a power of a fixed primitive character $\rho$ of order $Q-1$. The integrand is then $\rho(f(V))$, where $f$ is a constant times a product of powers of $V$ and $1-A_jV$. Take all exponents in $[0,Q-2]$. At a root associated with a nontrivial $\chi_j$, the multiplicity is strictly between $0$ and $Q-1$, since the linear roots are distinct and nonzero. Hence $f$ is not a $(Q-1)$th power up to a scalar over the algebraic closure. The classical multiplicative character bound for a polynomial with at most $m+1$ distinct roots gives an absolute value at most $m\sqrt Q$ \cite{weil,ln}. Restricting the complete sum to $V\ne0,A_1^{-1},\ldots,A_m^{-1}$ costs at most $m+1$; this also accounts for the convention at zeros of characters of exponent zero. Averaging retains the bound. When only the $d$ frequency is nonzero, ordinary character orthogonality costs at most $m$ deleted points. For the constant character the discrepancy equals $m$. Fourier inversion gives the assertion.
+\end{proof}
+
+\section{The orientation of differences}
+For $r\ne0$ the difference is positive if $[r]+[y(r)]\le v$. For independent cyclic arguments the corresponding indicator has an exact formula
+\[
+ L(r,y)=1-\frac{[r]+[y]-[r+y]}{v}.
+\]
+This takes values zero and one, including at the cut. The normalized function $j\mapsto [j]/v$ has Fourier norm $O(\log(2v))$: at each nonzero frequency $l$ its coefficient has absolute value $1/(v|1-e^{2\pi i l/v}|)$ by finite differencing. Pulling a Fourier series back along an additive coordinate or a sum of coordinates preserves the bound, and the norm is submultiplicative.
+
+For a binary pattern on distinct shifts take $W$ to be the product of $L(d+s_j,y_j)$ or $1-L(d+s_j,y_j)$ according to the desired bits. Its Fourier norm is at most $(C\log(2v))^m$ for an absolute $C$. With $d$ fixed in the uniform cube, the $y_j$ are independent and success has probability $1-[d+s_j]/v$. An interval restriction on $d$ has Fourier norm $O(\log(2v))$ by the geometric sum and can also be inserted. These facts give a quantitative finite model for arbitrary distinct cyclic shifts, with main term the sum over $d$ of the resulting product of biases. The exact angular locations of the shifts enter this main term.
+
+For consecutive shifts, at most $m$ starts are removed by the ordinary endpoint convention. At each remaining start, replacing every $[d+j]/v$ by $d/v$ costs $O(m^2/v)$ in the product of biases, by telescoping. The integrand $(1-x)^r x^{m-r}$ has Lipschitz constant at most $m$ on $[0,1]$, again by the product inequality. Uniformly in $m$ and in the word we have
+\[
+ \left|N_X(\omega)/v-\int_0^1(1-x)^r x^{m-r}dx\right|
+ \ll \frac{(m\sqrt Q+m+1)(C\log(2v))^m+m^2}{v}.
+\]
+The integral equals $1/((m+1)\binom mr)$, at least $1/((m+1)2^m)$. Dividing the error by this lower bound gives $o(1)$ in Theorem~\ref{word}'s range, since $\sqrt Q/v\le q^{-1/2}$ and $\log(C\log(2v))=\log\log q+O(1)$. The interval version follows by the same argument with the extra logarithm for the cutoff.
+
+\section{Runs and square gaps}
+\begin{corollary}
+There are $(1/6+o(1))v$ runs of ones in $\ind_B$ on $\{1,\ldots,v-1\}$. For fixed $j\ge1$, the fraction of these runs of length $j$ tends to $12/((j+1)(j+2)(j+3))$. The same conclusions hold for runs of zeros. Among successive gaps of the elements of $B$, the fraction of size $j$ tends to $4/(j(j+1)(j+2))$.
+\end{corollary}
+\begin{proof}
+The word $01$ counts starts of one-runs except possibly at the initial endpoint. A one-run of length $j$ corresponds to $01^j0$ up to at most two endpoint runs. Both assertions follow from Theorem~\ref{word}, as does the zero-run version on exchanging the bits. A successive gap of size $j$ corresponds exactly to $10^{j-1}1$. Its frequency per position is $2/(j(j+1)(j+2))$, and the number of successive gaps equals $(v-1)/2-1$. The limiting masses sum to one.
+\end{proof}
+
+For squared gaps there is a stronger rate than follows by summing the word laws. The following endpoint argument uses the classical one-coordinate Fourier estimate for Singer sets. It is related to triangular endpoint counting in the sumset square-gap problem \cite{liu,yu}.
+\begin{theorem}
+Uniformly over affine Singer lifts, the consecutive spacings $g_i$ in the increasing ordering of $B$ satisfy
+\[
+ \liminf_{q\to\infty}\frac{\sum_i g_i^2}{v\log q}\ \ge\ \tfrac12 .
+\]
+In particular the mean square is at least $(1-o(1))\log q$.
+\end{theorem}
+\begin{proof}
+Put $\alpha=k/v$. For every interval of length $t$ inside $[1,v]$, the number of marks of $X$ is $\alpha t+O(E)$ with $E=\sqrt q\log(2v)+1$. Indeed the perfect-difference identity implies that the modulus of each nontrivial Fourier character sum over $X$ is $\sqrt q$. The normalized Fourier norm of an interval is $O(\log(2v))$. Rounding real endpoints changes the estimate by $O(1)$.
+
+For $0\le s<v$ let $M(s)$ count positive differences at least $v-s$. As each is unique, this is the number of ordered pairs $x,y\in X$ satisfying $(v-x)+y\le s$. For $0\le t\le s$ the two endpoint counts $\#\{x:v-x\le t\}$ and $\#\{y:y\le t\}$ both equal $\alpha t+O(E)$. Summing the second over the first gives
+\[
+ M(s)=\alpha^2s^2/2+O(\alpha s E+E^2).
+\]
+In detail, replacing the second count by its linear main term costs $O(E(\alpha s+E))$. The sum of $s-(v-x)$ over $v-x\le s$ equals the integral of the first endpoint count from zero to $s$.
+
+Fix $0<\eta<1/2$ and $\delta>0$. Take the geometric bins $(s,(1+\delta)s]$ in the reversed coordinate $v-d$, starting at $s_0=q^{3/2+\eta}$ and retaining those with upper endpoint at most $v/4$. The number of marks of $v-B$ in each bin is
+\[
+ (\delta+\delta^2/2+o(1))\alpha^2s^2
+\]
+uniformly over these bins, since $E/(\alpha s_0)\to0$. The bins are interior to the true span for large $q$: $M(s_0/2)>0$, and $|B|=(v-1)/2>M(v/4)$. Cutting at all bin endpoints partitions each bin into at most the number of its marks plus one segments. Cauchy--Schwarz bounds their sum of squared lengths below by $(\delta/(1+\delta/2)-o(1))/\alpha^2$ per bin. Splitting a gap can only decrease the sum of squares. There are $((1/2-\eta)\log q+O(1))/\log(1+\delta)$ full bins and $\alpha^{-2}/v\to1$. First let $q\to\infty$, then let $\eta$ and $\delta$ tend to zero.
+\end{proof}
+
+\begin{corollary}\label{typical}
+Let $D_0\subset\Z/v\Z$ be any cyclic perfect difference set of size $q+1$, with $q\to\infty$ and $v=q^2+q+1$. For every fixed unit dilation, all but $O(v/(\log q)^3)$ of its $v$ translations satisfy
+\[
+ \sum_i g_i^2 \ \ge\ (1-o(1))v\log q .
+\]
+The constants and errors are uniform in both $D_0$ and the dilation. The preceding all-cuts estimate with coefficient $1/2$ also holds for this family.
+\end{corollary}
+\begin{proof}
+The all-cuts proof used only perfection. For a uniformly random translation and any cyclic interval of $\ell$ integral positions, let $Y$ be its mark count. Its mean is $\alpha\ell$ and
+\[
+ \operatorname{Var}Y=\frac{q\ell(v-\ell)}{v^2}\le\alpha\ell .
+\]
+Indeed, for distinct positions the probability both are marked is $1/v$, since their ordered difference occurs once. This gives $\E Y(Y-1)=\ell(\ell-1)/v$ and the formula follows.
+
+Set $\kappa=1/\log q$ and $s_0=q(\log q)^6$. Apply Chebyshev's inequality to both endpoint counts on the mesh $s_j=s_0(1+\kappa)^j$ up to $v$, adjoining $v$. Replacing real arguments by the relevant integer interval sizes changes the means by $O(1)$. The probability of a relative error exceeding $2\kappa$ at any mesh point is at most
+\[
+ O\left(\sum_{j\ge0}\frac{1}{\kappa^2\alpha s_0(1+\kappa)^j}\right)
+   =O\big(1/(\kappa^3\alpha s_0)\big)=O\big((\log q)^{-3}\big).
+\]
+At $v$ the count is deterministic. Monotonicity interpolates between these mesh points with relative error $O(\kappa)$. Below $s_0$ both counts are $O(\alpha s_0)$. On every good cut, therefore, both endpoint counts at $t$ equal $\alpha t+O(\kappa\alpha t+\alpha s_0)$ uniformly for $0\le t\le v$.
+
+For any $s\ge s_0(\log q)^2$ the last bound on $[0,s]$ has uniform absolute error $O(\kappa\alpha s)$. Substituting this for $E$ in the preceding estimate for $M(s)$ yields $M(s)=\alpha^2s^2/2+O(\kappa\alpha^2s^2)$. Take geometric bins from $s_0(\log q)^2$ up to $v/4$ with $\delta=(\log q)^{-1/2}$. Their mark counts are $(\delta+\delta^2/2+O(\kappa))\alpha^2s^2$. The lower span check follows by applying the same estimate at half the initial scale; there too $s_0/s=O((\log q)^{-2})$. The upper span check is unchanged. As $\kappa=o(\delta)$ and $\log(v/(4s_0(\log q)^2))=(1-o(1))\log q$, summing the clipped square gaps proves the claim.
+\end{proof}
+
+\section{The Bose--Chowla and Ruzsa constructions}\label{otherfamilies}
+
+Consider the quadratic Bose--Chowla set of $k=q$ marks modulo $v=q^2-1$ for a prime power $q$, or the Ruzsa set of $k=p-1$ marks modulo $v=p(p-1)$ for a prime $p$ \cite{bose42,bosechowla,ruzsa93}. We use the same integer representatives $X$ of $aD+b$, with $a$ a unit, and the same positive differences $B$. Both constructions are modular Sidon, so $|B|=\binom{k}{2}\sim v/2$. Davis \cite{davis} used character estimates for summands of a prescribed three-term equation in these families to obtain a deletion obstruction for Sidon sets. Our tests concern the lower endpoints of several prescribed differences.
+
+\begin{theorem}\label{otherwords}
+The word asymptotic and interval version of Theorem~\ref{word} hold for both families, with $p$ in place of $q$ for Ruzsa sets. The run and successive-gap distributions are therefore the same. The cyclic product-of-biases comparison holds for arbitrary distinct shifts modulo $v$ in the Bose--Chowla case. In the Ruzsa case it holds whenever the shifts are distinct modulo $p-1$.
+\end{theorem}
+
+\paragraph{Quadratic denominators.}
+Put $F=\F_q$, $E=\F_{q^2}$. Fix a generator of $E^\times$ to define logarithms and take $D=\log(\Theta+F)$ for $\Theta\in E\setminus F$. Set $\Delta=\Theta-\Theta^q$. For a ratio $z\in E^\times$, a denominator $Y$ and its numerator $zY$ both belong to $\Theta+F$ precisely when $Y-Y^q=zY-(zY)^q=\Delta$. For $z\notin F^\times$ there is exactly one solution,
+\[
+                   Y=\frac{\Delta(1-z)^q}{z(1-z^{q-1})}.
+\]
+Indeed the expression solves the two linear equations and is nonzero. The missing nonzero differences are the logarithms of $F^\times\setminus\{1\}$.
+
+After undoing the affine change, the shifts give distinct elements $c_1,\ldots,c_m$ of $E^\times$, and we need the denominators at $c_jz$. Write $z=z_0t$, where $z_0$ runs over $E^\times/F^\times$ and $t\in F^\times$. For a fixed direction $z_0$, put $\alpha_j=(c_jz_0)^{-1}$. Exclude the directions for which some $\alpha_j\in F$, or $\alpha_i=\alpha_j^q$ for some $i\ne j$. Each first condition specifies one direction. Each unordered pair in the second fixes $z_0^{q-1}$ and costs at most one more. Indeed $z_0^{q-1}=c_i/c_j^q$ in the displayed orientation, and conjugacy is symmetric. The $\alpha_j$ are distinct because the $c_j$ are distinct. On every remaining direction their quadratic minimal polynomials over $F$ are pairwise distinct. The denominator at $c_j z_0t$ is a direction-dependent constant times $t^{-1}(t-\alpha_j)^q$.
+
+A Fourier mode in the difference and its $m$ denominators now has inner sum, up to a unit factor,
+\[
+                 \sum_{t\in F^\times}\xi(t)\prod_{j=1}^m\chi_j(t-\alpha_j).
+\]
+Here $\xi$ is a character of $F^\times$ and the $\chi_j$ are characters of $E^\times$. A nonzero denominator frequency gives a nontrivial $\chi_j$ since both $q$ and $a$ are coprime to $q^2-1$. Apply Katz's line estimate \cite[Theorem 2]{katzline} to the finite \'etale $F$-algebra $F\times E^m$ and its element $(0,-\alpha_1,\ldots,-\alpha_m)$. The $2m+1$ geometric coordinates are distinct, so the element is regular. The product character is nontrivial and its extension by zero omits $t=0$. The inner sum has absolute value at most $2m\sqrt q$. Each of the $O(m^2)$ excluded directions contributes at most $q$. Thus the complete nonconstant moment is $O(mq^{3/2}+m^2q)$. If only the difference frequency is nonzero, complete orthogonality gives zero before $O(mq)$ undefined inputs are removed.
+
+\paragraph{Ruzsa denominators.}
+Identify $\Z/(p(p-1))\Z$ with $\F_p^\times\times\F_p$ by $t\mapsto(g^t,t\bmod p)$, where $g$ is a primitive root. The first coordinate uses multiplication and the second uses addition. The marks correspond to $(z,z)$ for $z\in\F_p^\times$. A directed difference $(x,y)$ has a unique denominator with field coordinate $y/(x-1)$ if $x\ne1$ and $y\ne0$, and is missing off this domain except for the zero difference. Write the shifts after inverse dilation as $(A_j,B_j)$. The $A_j$ are distinct when the original shifts are distinct modulo $p-1$. At an admissible base point $(x,y)$ the $j$th denominator has diagonal coordinate $z_j=(y+B_j)/(A_jx-1)$. Removing poles in $x$ and zeros in $y$ discards $O(mp)$ inputs.
+
+Write $e_p(t)=\exp(2\pi i t/p)$. An arbitrary joint mode is an outside character $\chi_0(x)e_p(b_0y)$ times a product of $\chi_j(z_j)e_p(b_jz_j)$. If some $b_j\ne0$, the inner $y$-sum, up to a factor of absolute value at most one, is an additive Fourier coefficient of the fixed function
+\[
+ f(y)=\ind_{y\notin\{-B_1,\ldots,-B_m\}}\prod_j\chi_j(y+B_j)
+ \quad\text{at frequency}\quad
+ L(x)=b_0+\sum_j\frac{b_j}{A_jx-1}.
+\]
+Only its magnitude matters. The rational function $L$ has a genuine pole because the $A_j$ are distinct; each finite value has at most $m$ admissible preimages. With unnormalized transforms, Cauchy--Schwarz and Parseval bound the complete mode by
+\[
+        \left(p m\sum_{u\in\F_p}|\widehat f(u)|^2\right)^{1/2}
+                 \le \sqrt m\,p^{3/2}.
+\]
+If all $b_j=0$, the two sums separate. A nontrivial denominator character then gives a nontrivial multiplicative factor at a branch point $A_j^{-1}$ in the $x$-sum. All other factors are unramified there. The ordinary multiplicative Weil bound, with the possible removals at the other excluded points, bounds this sum by $O(m\sqrt p+m)$. The $y$-sum is at most $p$. If the mode tests only the difference coordinate, orthogonality bounds it by the $O(mp)$ omitted terms.
+
+The restriction on arbitrary shifts in the Ruzsa assertion matters. At shifts $0,p-1,2(p-1)$ with $p>3$ and the identity dilation, the three $A_j$ coincide and the $B_j$ form an arithmetic progression. Thus $z_1-2z_2+z_3$ vanishes throughout the admissible domain, producing a nonconstant joint character with no cancellation.
+
+\paragraph{From the moments to integer gaps.}
+For Bose--Chowla use $E_m=O(mq^{3/2}+m^2q)$ and for Ruzsa $E_m=O(mp^{3/2}+mp)$. On the admissible inputs the normalized joint Fourier comparison with a uniform cube costs $E_m\|\widehat W\|_1/v$ for a test $W$. This also covers the zero-frequency discrepancy, since the number of excluded inputs is $O(mq)$ or $O(mp)$. When the word indicator is interpreted at the excluded inputs by its actual value, their additional contribution is at most their proportion. The same orientation test and endpoint calculation as in Theorem~\ref{word} give absolute frequency error
+\[
+       O\!\left(\frac{E_m(C\log(2v))^m+m^2}{v}\right).
+\]
+Consecutive shifts in the stated range obey the Ruzsa restriction. Division by the least beta mass proves Theorem~\ref{otherwords}.
+
+The all-cut and typical-cut square-gap conclusions extend as well. In the Bose--Chowla construction the unnormalized nonprincipal character sum of the marks has squared magnitude $q-\sum_{z\in F^\times}\chi(z)\in\{q,1\}$. For Ruzsa, its squared magnitude is $p-1+(\sum_{x\ne1}\chi(x))(\sum_{y\ne0}e_p(by))\in\{p,1,0\}$ at nonprincipal modes. These identities follow from the respective directed-difference domains. They provide the same interval discrepancy used in the all-cut proof. For a uniformly random translation and an interval $I$ of $\ell$ positions, Fourier orthogonality gives the variance of its mark count as $v^{-2}\sum_{u\ne0}|\widehat{\ind_D}(u)|^2|\widehat{\ind_I}(u)|^2$ with unnormalized transforms. This is at most $q\ell/v$ (or $p\ell/v$), which is $O(k\ell/v)$. The geometric mesh and endpoint-bin proof of Corollary~\ref{typical} applies with this bound, yielding the same exceptional-cut estimate.
+
+\section{A longer range for relative pattern frequencies}
+
+\begin{theorem}\label{thm:smooth-word}
+In each of the planar Singer, quadratic Bose--Chowla and Ruzsa families,
+let $q$ denote the field order (the prime $p$ for Ruzsa). Fix
+$0<\varepsilon<1/2$. For every affine lift, simultaneously for all consecutive
+binary words $\omega$ of length
+\[
+ 1\le m\le (1/2-\varepsilon)
+                \frac{\log q}{\log\log\log q},
+\]
+the count of ordinary starts is $(1+o(1))vJ$, where
+$J=((m+1)\binom mr)^{-1}$ and $r$ is the number of ones in $\omega$.
+The asymptotic is as $q\to\infty$ and is uniform in the lift and the word.
+\end{theorem}
+
+\begin{proof}
+On the $(m+1)$-dimensional torus place mass $1/v$ on each good tuple
+\[
+ ([d]/v,[y(d)]/v,\ldots,[y(d+m-1)]/v),
+\]
+identifying 1 with 0 on the circle. Here a tuple is good if all its directed
+denominators exist. The joint character estimates above show that, for any
+trigonometric polynomial $P$ with degree $<v$ in each coordinate,
+\[
+ \left|\int P\,d\nu-\int P\,du\right|
+ \le D_q\|\widehat P\|_1,\qquad
+ D_q\ll m q^{-1/2}+m^2q^{-1},
+\]
+where $u$ is Haar probability measure and $\nu$ is this discrete subprobability
+measure. Indeed, the discrete uniform grid and Haar integrals agree for
+these frequencies, and the estimates include the mass discrepancy at zero.
+The proportion of starts excluded by missing directions or the ordinary
+endpoint convention is $O(mq/v)$, uniformly for all three families.
+Changing the count on those starts has at most this additive effect.
+The stated range has $m<q-1$ eventually, as required for distinct
+multiplicative shifts in the Ruzsa calculation.
+
+Bounded $m$ follows from the fixed-word estimate. It suffices to consider
+$m\to\infty$. Take $R=\lceil m^4\rceil$, $\delta=m^{-9}$ and
+$K=\lceil m^{20}\rceil<v$. Partition the position $[d]/v$ into $R$
+half-open bins of equal length. Except at the last $m$ ordinary positions,
+each one-bit asks for a denominator in an interval of length
+$1-([d]+j)/v$, and a zero-bit asks for its complement, $0\le j<m$.
+In each bin these tests can be enclosed from above and below by fixed
+intervals, by taking the extreme thresholds (clipped to $[0,1]$).
+Their lengths differ by at most $e=1/R+(m+1)/v$ from $p_i(x)$ for
+every $x$ in that bin, where $p_i(x)=1-x$ for a one and $x$ for a zero.
+The convention for open and closed ends can be chosen to preserve the
+inclusions on the grid. Thus two unions of $R$ boxes bound the count
+on good starts, up to $O(m/v)$ at the cut.
+
+We approximate boxes with errors relative to $J$. On the circle the
+mass-one Fej\'er kernel
+\[
+ F_K(t)=K^{-1}\left|\sum_{j=0}^{K-1}e^{2\pi ijt}\right|^2
+\]
+has mass outside distance $\delta$ at most $\tau=C/(K\delta)$, by
+integrating $1/(4K\|t\|^2)$. For any interval $I$ let
+$U_I=F_K*\mathbf1_{I_\delta}/(1-\tau)$, where $I_\delta$ enlarges
+both ends by $\delta$ on the circle (use $U_\varnothing=0$).
+Put $E_I=U_I+U_{I^c}-1$. For all sufficiently large $m$,
+\[
+ 0\le\mathbf1_I\le U_I,\quad 0\le U_I-\mathbf1_I\le E_I,\quad
+ |I|\le\int U_I\le |I|+\sigma,\quad 0\le\int E_I\le\sigma,
+ \qquad \sigma=C'(\delta+\tau).
+\]
+The constants are absolute. Both polynomials have degree $<K$ and Fourier
+norm $O(\log(2K))$, by the geometric integral for the Fourier coefficients
+of an interval. For a box with $m+1$ factors, the product of its majorants
+bounds it above. Subtracting
+$\sum_i E_i\prod_{j\ne i}U_j$ bounds it below by telescoping.
+The joint character estimate therefore costs at most
+\[
+ O\big(R(m+2)D_q(C''\log(2K))^{m+1}\big)
+\]
+for all boxes, including the position coordinate.
+
+For clarity, we estimate their Haar integrals explicitly. Set
+$\eta=e+\sigma$. For a bin, each upper word-coordinate mean is at most
+$p_i(x)+\eta$ for every $x$ in the bin; the position factor is at most
+$1/R+\sigma$. Consequently the upper main term over all bins is at most
+\[
+ (1+R\sigma)\int_0^1(1-x+\eta)^r(x+\eta)^{m-r}dx
+ \le (1+R\sigma)(1+2\eta)^{m+1}J .
+\]
+The last inequality scales $x+\eta$ by $1+2\eta$. For the lower
+boxes the product of majorant means is at least
+$(1-2\eta)^{m+1}J$, by using their actual lengths and restricting the
+integral to $[\eta,1-\eta]$ before scaling. For the lower correction,
+the position error costs at most $R\sigma(1+2\eta)^{m+1}J$. When a
+word coordinate is replaced by $E_i$ its mean is at most $\sigma$.
+The sum of the unshifted beta integrals with a single one-factor removed,
+over those $r$ choices, is $(m+1)J$ if $r>0$, since
+$r\int_0^1(1-x)^{r-1}x^{m-r}dx=(m+1)J$. The analogous identity holds
+for the zero-factors. Scaling with $+\eta$ as above therefore bounds the
+word-coordinate corrections by
+$2\sigma(1+R\sigma)(1+2\eta)^m(m+1)J$.
+All these Haar estimates have relative error $o(1)$, since
+$m\eta+R\sigma\to0$.
+
+It remains to divide the Fourier and missing-start errors by $J$.
+Here $1/J\le(m+1)2^m$, $v\asymp q^2$ and $K$ is polynomial in $m$.
+The ratio of the Fourier error to $J$ is at most
+\[
+ \exp\{-\tfrac12\log q+m(\log\log m+O(1))+O(\log m)\},
+\]
+using $m^2/q\ll m/\sqrt q$ in this range. This tends uniformly to
+zero because $\log\log m\le\log\log\log q+O(1)$.
+Also $mq/(vJ)\to0$. This proves the asserted relative estimate.
+\end{proof}
+
+\section{Square gaps under a random cut near saturation}
+For a finite ordered set $S=\{s_1<\cdots<s_T\}$ let
+$V(S)=\sum_{i<T}(s_{i+1}-s_i)^2$.
+Let $B\subset\mathbb Z/v\mathbb Z$ have $k$ elements and pairwise
+distinct nonzero ordered differences. Choose a uniform translate, take
+its representatives $X$ in $[0,L]$ with $L=v-1$, and put
+$D=\{x-y:x,y\in X,\ x>y\}$.
+\begin{theorem}
+Suppose $k\to\infty$ and $v/k^2\to1$. For all but $o(v)$ cuts,
+simultaneously
+\[
+ V(D)\ge(1-o(1))v\log k,\qquad
+ V(X+X)\ge(4-o(1))v\log k.
+\]
+In particular $V(X+X)/\binom{k+1}{2}\ge(8-o(1))\log k$.
+\end{theorem}
+\begin{proof}
+Write $\alpha=k/v$. The count $C$ in any cyclic interval of $a$ sites
+has mean $\alpha a$ and $\mathbb E[C(C-1)]\le a(a-1)/v$, since any
+specified pair of distinct sites is occupied on at most one translate.
+Consequently
+\[
+ \operatorname{Var} C\le \alpha a+(v/k^2-1)_+(\alpha a)^2 .
+\]
+Fix $0<\delta,\eta<1/4$ and set $s_0=k^{1+\eta}$.
+Use bins $(s,(1+\delta)s]$ with $s=s_0(1+\delta)^j$,
+$j\ge0$, and $(1+\delta)s\le v/4$. Write $F_0(t)$ and $F_1(t)$
+for the numbers of members of $X$ and $L-X$, respectively, in $[0,t]$.
+At each bin place a mesh from zero to $(1+\delta)s$ of spacing at most
+$\delta^3s$, including $s$. By Chebyshev at its $O_\delta(1)$ points
+and monotonicity between them, off a set of cuts of probability
+$o_{\delta,\eta}(1)$ both functions satisfy
+\[
+ |F_i(t)-\alpha t|\le C_0\delta^3\alpha s\qquad(0\le t\le(1+\delta)s)
+\]
+for an absolute $C_0$. Integer rounding costs at most $\alpha$ in
+the mean, and the variance error divided by $(\alpha s)^2$ is
+$O((\alpha s_0)^{-1}+(v/k^2-1)_+)=o(1)$ uniformly in $s$.
+The expected proportion of failing bins is therefore $o(1)$, so
+this proportion is $o(1)$ in probability.
+
+For $u=s,(1+\delta)s$, count pairs of endpoint marks with their
+distances summing to at most $u$. If the two endpoint distributions
+are $F_i,F_j$, the ordered count is
+\[
+ \int_{[0,u]}F_i(u-z)\,dF_j(z)
+   =\alpha^2u^2/2+O(\delta^3\alpha^2s^2).
+\]
+Indeed, substitution in the integrand costs at most
+$C_0\delta^3\alpha s F_j(u)$ and
+$\int_{[0,u]}(u-z)\,dF_j(z)=\int_0^u F_j(t)\,dt$.
+Taking opposite endpoints counts precisely the marks of $L-D$ up to
+$u$, because $u<L$ and positive differences are unique. Taking the
+same endpoint counts ordered sums. The number of distinct sums is half
+this count plus half $F_i(u/2)$ by Sidonicity, including diagonal sums.
+The endpoints in this case refer to $X+X$ and $2L-(X+X)$.
+
+With probability $1-o(1)$ each endpoint has a mark within $s_0/3$,
+by the same variance bound. Thus the ranges considered have a mark
+below their first bin.  The reversed differences have a mark above the
+last bin since $|D|=\binom{k}{2}>v/4+1$ eventually. The opposite
+endpoint marks likewise enclose all the two families of sumset bins.
+In one good difference bin the mark count is at most
+$(\delta+\delta^2/2+O(\delta^3))\alpha^2s^2$.
+In a sumset bin at either end it is at most
+$(\delta/2+\delta^2/4+O(\delta^3)+o_{\delta,\eta}(1))\alpha^2s^2$,
+since $\alpha s_0\to\infty$. If a bin of length $\delta s$ contains
+$b$ marks, its segments contribute at least $(\delta s)^2/(b+1)$
+by Cauchy--Schwarz. All disjoint selected bins may be split at
+their endpoints, since subdivision decreases the sum of squares.
+There are $((1-\eta)\log k+O(1))/\log(1+\delta)$ bins. The two
+families at the ends of the sumset are disjoint.
+Using $\alpha^{-2}/v\to1$, first take $k\to\infty$, then
+$\delta,\eta\downarrow0$. This gives both asserted coefficients
+in probability and hence the stated exceptional-set form by a diagonal choice.
+\end{proof}
+
+For sumsets, Liu \cite{liu} proved divergence of the mean square gap for integer
+Sidon sets of diameter $(1+o(1))k^2$. Yi Yu proved the stronger
+tail $\Pr(V(X+X)/\binom{k+1}{2}<8\log k-r)\le Ce^{-r/8}$ for
+$v\le k^2$, as well as a diameter-dependent bound for general integer
+Sidon sets \cite[Theorem~1]{yu}. The
+typical-cut estimate above also allows $v/k^2-1>0$ tending to zero
+at any rate.
+
+\begin{corollary}
+For each affine cut of the three finite-field families the largest successive positive-difference gap is $\gg\sqrt q$. More generally, in the preceding near-saturation theorem, if $1\le H\le k/32$, then outside a proportion $O(1/H+(v/k^2-1)_+)$ of cuts some successive positive-difference gap is $\gg v/(kH)$. The constants are absolute for $v/k^2$ sufficiently close to one.
+\end{corollary}
+\begin{proof}
+Use $L=v-1$, $\alpha=k/v$, and endpoint counts as in the preceding proof. Put $s=H/\alpha$. Suppose each end has a mark within $s$, and both counts at $4s$ are at most $C H$, for an absolute $C$. Then $L-D$ has a point at most $2s$ and at most $C^2 H^2$ points at most $4s$. Its cardinality $\binom{k}{2}$ exceeds $4s+1$ for large $k$, so it also has a point above $4s$. Partitioning $[2s,4s]$ at its marks now gives a subinterval of a genuine successive gap of length at least $2s/(1+C^2H^2)$. For a random cut, the variance estimate above and Chebyshev yield the four required count inequalities outside the stated exceptional fraction (for bounded $H$ the implied constant may give a vacuous bound). For the all-cuts assertion take $H=C_1\sqrt q$ for a sufficiently large absolute $C_1$. For a cyclic interval $J$ of length $h$ let $T=\ind_J*\ind_{-J}/h$, with unnormalized convolution. This discrete tent has peak one, total mass $h$, and normalized Fourier norm one since all coefficients are nonnegative. Its translates have the same norm. The nonprincipal character bounds for the three families therefore give $\sum_{z\in X} T(z-u)=\alpha h+O(\sqrt q)$ uniformly in the center $u$. Place a tent with $h=\lfloor s/3\rfloor$ inside each endpoint interval of length $s$. The lower estimate guarantees a mark in each. A tent of width parameter $\lceil 8s\rceil$ centered at each interval of length $4s$ has height at least one half throughout that interval, bounding its count by $O(H)$. Here $s=o(v)$ and $v/k\asymp q$. The preceding bin argument now applies.
+\end{proof}
+
+\section*{Computational verification and AI-use disclosure}
+The independent integer checker builds the cubic fields in characteristics two, three, five and seven. Its seven orders $q=2,3,4,5,7,8,9$ give 17,900 shifted factorization tests. Across 1,470 affine images, it compares all directed denominators to the ordinary orientation set, verifies 41,604 balanced cyclic counts, and checks 91,140 exact reversal-complement word symmetries for lengths through five. A second checker constructed all three families at the six primes from 3 through 17, recovering 1,830 directed denominators by direct pair enumeration and checking 8,118 exact gap/word identities over 1,626 affine lifts. A separate program enumerated all 988 translation classes of cyclic Sidon sets of size at least three at moduli 6 through 23. Across 19,618 cuts it verified 1,178,960 endpoint identities for ordinary differences and ordered and unordered sums. Two further checks cover 22,605 quadratic shift configurations, 175,734 rational pole and frequency configurations, 1,022,516 cyclic intervals, and 1,403,700 independent endpoint comparisons through modulus 16. The director commissioned and directed this research. OpenAI Codex (GPT-6) developed the parameterization, analytic proofs, manuscript and computations. A separate AI reviewer checked the deductions; external peer review is pending.
+
+\begin{thebibliography}{99}
+\bibitem{ss} A. S\'ark\"ozy and V. T. S\'os, On additive representation functions, in \emph{The Mathematics of Paul Erd\H{o}s I}, 1997, \S6, Problem 6.1. \href{https://doi.org/10.1007/978-3-642-60408-9_11}{Chapter}.
+\bibitem{singer} J. Singer, A theorem in finite projective geometry and some applications to number theory, \emph{Trans. Amer. Math. Soc.} 43 (1938), 377--385. \href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{Article}.
+\bibitem{weil} A. Weil, On some exponential sums, \emph{Proc. Nat. Acad. Sci. U.S.A.} 34 (1948), 204--207. \href{https://doi.org/10.1073/pnas.34.5.204}{Article}.
+\bibitem{ln} R. Lidl and H. Niederreiter, \emph{Finite Fields}, second edition, Cambridge University Press, 1997, Theorem 5.41. \href{https://doi.org/10.1017/CBO9780511525926}{Book}.
+\bibitem{ess} P. Erd\H{o}s, A. S\'ark\"ozy and V. T. S\'os, On sum sets of Sidon sets, I, \emph{J. Number Theory} 47 (1994), 329--347. \href{https://doi.org/10.1006/jnth.1994.1040}{Article}.
+\bibitem{liu} Y. L. Liu, Erd\H{o}s \#153: asymptotically maximum case, 2026. \href{https://leon2k2k2k.github.io/assets/pdf/erdos/erdos153.pdf}{Author's preprint}.
+\bibitem{yu} Y. Yu, Erd\H{o}s Problem \#153: lower bounds for Sidon sumset gaps and an exponential tail for modular cuts, 2026. \href{https://doi.org/10.5281/zenodo.24701351}{Preprint}.
+\bibitem{bose42} R. C. Bose, An affine analogue of Singer's theorem, \emph{J. Indian Math. Soc.} \textbf{6} (1942), 1--15.
+\bibitem{bosechowla} R. C. Bose and S. Chowla, Theorems in the additive theory of numbers, \emph{Comment. Math. Helv.} \textbf{37} (1962/63), 141--147. \href{https://doi.org/10.1007/BF02566968}{Article}.
+\bibitem{ruzsa93} I. Z. Ruzsa, Solving a linear equation in a set of integers. I, \emph{Acta Arith.} \textbf{65} (1993), 259--282. \href{https://doi.org/10.4064/aa-65-3-259-282}{Article}.
+\bibitem{katzline} N. M. Katz, An estimate for character sums, \emph{J. Amer. Math. Soc.} \textbf{2} (1989), 197--200. \href{https://doi.org/10.1090/S0894-0347-1989-0965007-8}{Article}.
+\bibitem{davis} C. Davis, Erd\H{o}s--Kr\"uckeberg conjecture, section on a deletion bound for the three cyclic constructions, public research note (2026). \href{https://itsdavis.com/solved-conjectures/docs/erdos-kruckeberg-research/}{Research note}.
+
+\end{thebibliography}
+\end{document}

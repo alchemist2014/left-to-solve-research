@@ -1,0 +1,136 @@
+[
+  {
+    "q": 2,
+    "variance_tests": 7,
+    "endpoint_counts": 294,
+    "affine_lifts": 42,
+    "cyclic_affine_offsets": 252,
+    "positive_pair_comparisons": 252,
+    "word_symmetries": 2604,
+    "shift_factorizations": 36,
+    "length_three_seed": {
+      "111": 1,
+      "110": 1,
+      "100": 1,
+      "000": 1
+    }
+  },
+  {
+    "q": 3,
+    "variance_tests": 13,
+    "endpoint_counts": 2028,
+    "affine_lifts": 156,
+    "cyclic_affine_offsets": 1872,
+    "positive_pair_comparisons": 1872,
+    "word_symmetries": 9672,
+    "shift_factorizations": 144,
+    "length_three_seed": {
+      "111": 1,
+      "110": 2,
+      "100": 2,
+      "001": 1,
+      "010": 1,
+      "101": 1,
+      "011": 1,
+      "000": 1
+    }
+  },
+  {
+    "q": 4,
+    "variance_tests": 21,
+    "endpoint_counts": 5292,
+    "affine_lifts": 252,
+    "cyclic_affine_offsets": 5040,
+    "positive_pair_comparisons": 5040,
+    "word_symmetries": 15624,
+    "shift_factorizations": 400,
+    "length_three_seed": {
+      "111": 7,
+      "110": 1,
+      "101": 1,
+      "010": 1,
+      "100": 1,
+      "000": 7
+    }
+  },
+  {
+    "q": 5,
+    "variance_tests": 31,
+    "endpoint_counts": 28830,
+    "affine_lifts": 930,
+    "cyclic_affine_offsets": 27900,
+    "positive_pair_comparisons": 27900,
+    "word_symmetries": 57660,
+    "shift_factorizations": 900,
+    "length_three_seed": {
+      "111": 6,
+      "110": 3,
+      "101": 3,
+      "010": 3,
+      "100": 3,
+      "000": 6,
+      "001": 2,
+      "011": 2
+    }
+  },
+  {
+    "q": 7,
+    "variance_tests": 57,
+    "endpoint_counts": 1710,
+    "affine_lifts": 30,
+    "cyclic_affine_offsets": 1680,
+    "positive_pair_comparisons": 1680,
+    "word_symmetries": 1860,
+    "shift_factorizations": 3136,
+    "length_three_seed": {
+      "111": 14,
+      "110": 6,
+      "101": 2,
+      "011": 5,
+      "100": 6,
+      "000": 14,
+      "001": 5,
+      "010": 2
+    }
+  },
+  {
+    "q": 8,
+    "variance_tests": 73,
+    "endpoint_counts": 2190,
+    "affine_lifts": 30,
+    "cyclic_affine_offsets": 2160,
+    "positive_pair_comparisons": 2160,
+    "word_symmetries": 1860,
+    "shift_factorizations": 5184,
+    "length_three_seed": {
+      "111": 23,
+      "110": 4,
+      "101": 5,
+      "010": 5,
+      "011": 3,
+      "100": 4,
+      "000": 23,
+      "001": 3
+    }
+  },
+  {
+    "q": 9,
+    "variance_tests": 91,
+    "endpoint_counts": 2730,
+    "affine_lifts": 30,
+    "cyclic_affine_offsets": 2700,
+    "positive_pair_comparisons": 2700,
+    "word_symmetries": 1860,
+    "shift_factorizations": 8100,
+    "length_three_seed": {
+      "111": 18,
+      "110": 9,
+      "101": 9,
+      "011": 8,
+      "100": 9,
+      "000": 18,
+      "001": 8,
+      "010": 9
+    }
+  }
+]

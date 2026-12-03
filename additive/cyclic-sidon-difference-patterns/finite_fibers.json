@@ -1,0 +1,159 @@
+{
+  "bose_directions": [
+    {
+      "order": 3,
+      "projective_direction_sets": 29,
+      "exceptional_directions_total": 89
+    },
+    {
+      "order": 5,
+      "projective_direction_sets": 277,
+      "exceptional_directions_total": 847
+    },
+    {
+      "order": 7,
+      "projective_direction_sets": 1129,
+      "exceptional_directions_total": 3425
+    },
+    {
+      "order": 11,
+      "projective_direction_sets": 7141,
+      "exceptional_directions_total": 21529
+    },
+    {
+      "order": 13,
+      "projective_direction_sets": 14029,
+      "exceptional_directions_total": 42239
+    }
+  ],
+  "ruzsa_fibers": [
+    {
+      "prime": 3,
+      "frequency_vectors_and_poles": 10,
+      "evaluated_regular_x": 2,
+      "largest_fiber": 1
+    },
+    {
+      "prime": 5,
+      "frequency_vectors_and_poles": 448,
+      "evaluated_regular_x": 528,
+      "largest_fiber": 2
+    },
+    {
+      "prime": 7,
+      "frequency_vectors_and_poles": 3666,
+      "evaluated_regular_x": 11250,
+      "largest_fiber": 3
+    },
+    {
+      "prime": 11,
+      "frequency_vectors_and_poles": 48970,
+      "evaluated_regular_x": 343890,
+      "largest_fiber": 3
+    },
+    {
+      "prime": 13,
+      "frequency_vectors_and_poles": 122640,
+      "evaluated_regular_x": 1105632,
+      "largest_fiber": 3
+    }
+  ],
+  "variance": [
+    {
+      "family": "bose",
+      "order": 3,
+      "interval_lengths": 8,
+      "individual_cut_counts": 64
+    },
+    {
+      "family": "bose",
+      "order": 5,
+      "interval_lengths": 24,
+      "individual_cut_counts": 576
+    },
+    {
+      "family": "bose",
+      "order": 7,
+      "interval_lengths": 48,
+      "individual_cut_counts": 2304
+    },
+    {
+      "family": "bose",
+      "order": 11,
+      "interval_lengths": 120,
+      "individual_cut_counts": 14400
+    },
+    {
+      "family": "bose",
+      "order": 13,
+      "interval_lengths": 168,
+      "individual_cut_counts": 28224
+    },
+    {
+      "family": "bose",
+      "order": 17,
+      "interval_lengths": 288,
+      "individual_cut_counts": 82944
+    },
+    {
+      "family": "bose",
+      "order": 19,
+      "interval_lengths": 360,
+      "individual_cut_counts": 129600
+    },
+    {
+      "family": "bose",
+      "order": 23,
+      "interval_lengths": 528,
+      "individual_cut_counts": 278784
+    },
+    {
+      "family": "ruzsa",
+      "order": 3,
+      "interval_lengths": 6,
+      "individual_cut_counts": 36
+    },
+    {
+      "family": "ruzsa",
+      "order": 5,
+      "interval_lengths": 20,
+      "individual_cut_counts": 400
+    },
+    {
+      "family": "ruzsa",
+      "order": 7,
+      "interval_lengths": 42,
+      "individual_cut_counts": 1764
+    },
+    {
+      "family": "ruzsa",
+      "order": 11,
+      "interval_lengths": 110,
+      "individual_cut_counts": 12100
+    },
+    {
+      "family": "ruzsa",
+      "order": 13,
+      "interval_lengths": 156,
+      "individual_cut_counts": 24336
+    },
+    {
+      "family": "ruzsa",
+      "order": 17,
+      "interval_lengths": 272,
+      "individual_cut_counts": 73984
+    },
+    {
+      "family": "ruzsa",
+      "order": 19,
+      "interval_lengths": 342,
+      "individual_cut_counts": 116964
+    },
+    {
+      "family": "ruzsa",
+      "order": 23,
+      "interval_lengths": 506,
+      "individual_cut_counts": 256036
+    }
+  ]
+}
