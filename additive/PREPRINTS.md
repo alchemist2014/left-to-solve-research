@@ -1,9 +1,13 @@
 # Additive combinatorics and coding theory preprints
 
-Each source directory contains the paper and its accompanying evidence. The Zenodo links identify the cited versions. The two corrected December 2 versions on background concerning the integer Erdős problem are included here. These are project preprints. Verification ranges, additional checks and prior contributions are documented in each paper.
+Each source directory contains the paper and its accompanying evidence. The Zenodo links identify the cited versions. The index uses the corrected multiplicity paper crediting earlier community work, the revised carry paper, and the corrected versions on the historical integer Erdős question. These are project preprints. Verification ranges, additional checks and prior contributions are documented in each paper.
 
 | Paper | Source and verification | Archived version |
 | --- | --- | --- |
+| Four-variable equation counts in integer lifts of planar Singer difference sets | [Files](singer-four-variable-counts/) | [10.5281/zenodo.24764975](https://doi.org/10.5281/zenodo.24764975) |
+| Almost-distinct subset sums for a varying modulus | [Files](modulus-uniform-subset-coverage/) | [10.5281/zenodo.24760891](https://doi.org/10.5281/zenodo.24760891) |
+| Short doubling runs in distinct modular subset sums at even shifts | [Files](even-shift-unit-rigidity/) | [10.5281/zenodo.24760785](https://doi.org/10.5281/zenodo.24760785) |
+| Sharp decay of a binary carry and smaller coins for almost-distinct modular subset sums | [Files](modular-carry-spectrum/) | [10.5281/zenodo.24760669](https://doi.org/10.5281/zenodo.24760669) |
 | Three occurrences of a difference in a quasi-Sidon set | [Files](quasi-sidon-difference-multiplicity/) | [10.5281/zenodo.24760322](https://doi.org/10.5281/zenodo.24760322) |
 | An upper bound for the density of quasi-Sidon sets from autoconvolution | [Files](quasi-sidon-density/) | [10.5281/zenodo.24760300](https://doi.org/10.5281/zenodo.24760300) |
 | Endpoint harmonic mass and gaps in Sidon differences and sums | [Files](hilbert-sidon-gaps/) | [10.5281/zenodo.24759766](https://doi.org/10.5281/zenodo.24759766) |
@@ -30,7 +34,6 @@ Each source directory contains the paper and its accompanying evidence. The Zeno
 | Isolated elements of sumsets with a small collision energy | [Files](isolated-nearly-sidon/) | [10.5281/zenodo.24752158](https://doi.org/10.5281/zenodo.24752158) |
 | Trimming and recutting near-maximum Sidon rulers | [Files](sidon-trimming-and-recutting/) | [10.5281/zenodo.24752114](https://doi.org/10.5281/zenodo.24752114) |
 | Empty windows and a convex comparison law for gaps in dense Sidon sumsets | [Files](sidon-gap-moments/) | [10.5281/zenodo.24751524](https://doi.org/10.5281/zenodo.24751524) |
-| Sharp decay of a binary carry and smaller coins for almost-distinct modular subset sums | [Files](modular-carry-spectrum/) | [10.5281/zenodo.24751406](https://doi.org/10.5281/zenodo.24751406) |
 | Quadratically many arithmetic blocks in low-deficit sumsets | [Files](sidon-quadratic-obstruction/) | [10.5281/zenodo.24751351](https://doi.org/10.5281/zenodo.24751351) |
 | Hereditary gap bounds for Sidon subsets and reflection symmetry in nearly Sidon sumsets | [Files](sidon-endpoints-and-reflections/) | [10.5281/zenodo.24751139](https://doi.org/10.5281/zenodo.24751139) |
 | How many blocks can the sums of a nearly Sidon set form? | [Files](nearly-sidon-blocks/) | [10.5281/zenodo.24734217](https://doi.org/10.5281/zenodo.24734217) |
