@@ -1,0 +1,1091 @@
+[
+  {
+    "family": "singer",
+    "q": 2,
+    "L": 1,
+    "marks": 3,
+    "distinct_only_maximum_range": [
+      3,
+      3
+    ],
+    "physical_row_coefficients": 45,
+    "disjoint_branch_hasse_certificates": 9,
+    "affine_images": 9
+  },
+  {
+    "family": "singer",
+    "q": 3,
+    "L": 1,
+    "marks": 4,
+    "distinct_only_maximum_range": [
+      3,
+      4
+    ],
+    "physical_row_coefficients": 100,
+    "branch_intersections": 14,
+    "affine_images": 9,
+    "disjoint_branch_hasse_certificates": 10
+  },
+  {
+    "family": "singer",
+    "q": 4,
+    "L": 1,
+    "marks": 5,
+    "distinct_only_maximum_range": [
+      4,
+      5
+    ],
+    "physical_row_coefficients": 165,
+    "disjoint_branch_hasse_certificates": 42,
+    "affine_images": 9,
+    "branch_intersections": 6
+  },
+  {
+    "family": "singer",
+    "q": 5,
+    "L": 1,
+    "marks": 6,
+    "distinct_only_maximum_range": [
+      5,
+      6
+    ],
+    "physical_row_coefficients": 300,
+    "disjoint_branch_hasse_certificates": 90,
+    "branch_intersections": 26,
+    "affine_images": 9
+  },
+  {
+    "family": "singer",
+    "q": 7,
+    "L": 1,
+    "marks": 8,
+    "distinct_only_maximum_range": [
+      7,
+      8
+    ],
+    "physical_row_coefficients": 464,
+    "disjoint_branch_hasse_certificates": 130,
+    "branch_intersections": 30,
+    "affine_images": 9
+  },
+  {
+    "family": "singer",
+    "q": 8,
+    "L": 1,
+    "marks": 9,
+    "distinct_only_maximum_range": [
+      7,
+      9
+    ],
+    "physical_row_coefficients": 729,
+    "disjoint_branch_hasse_certificates": 300,
+    "affine_images": 9,
+    "branch_intersections": 24
+  },
+  {
+    "family": "singer",
+    "q": 9,
+    "L": 1,
+    "marks": 10,
+    "distinct_only_maximum_range": [
+      8,
+      10
+    ],
+    "physical_row_coefficients": 850,
+    "disjoint_branch_hasse_certificates": 314,
+    "branch_intersections": 47,
+    "affine_images": 9
+  },
+  {
+    "family": "singer",
+    "q": 11,
+    "L": 1,
+    "marks": 12,
+    "distinct_only_maximum_range": [
+      10,
+      12
+    ],
+    "physical_row_coefficients": 1236,
+    "disjoint_branch_hasse_certificates": 471,
+    "branch_intersections": 70,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 2,
+    "L": 1,
+    "marks": 2,
+    "distinct_only_maximum_range": [
+      2,
+      2
+    ],
+    "affine_images": 4
+  },
+  {
+    "family": "bose",
+    "q": 3,
+    "L": 1,
+    "marks": 3,
+    "distinct_only_maximum_range": [
+      3,
+      3
+    ],
+    "affine_images": 9,
+    "physical_row_coefficients": 9
+  },
+  {
+    "family": "bose",
+    "q": 4,
+    "L": 1,
+    "marks": 4,
+    "distinct_only_maximum_range": [
+      4,
+      4
+    ],
+    "physical_row_coefficients": 72,
+    "disjoint_branch_hasse_certificates": 9,
+    "affine_images": 9,
+    "branch_intersections": 2
+  },
+  {
+    "family": "bose",
+    "q": 5,
+    "L": 1,
+    "marks": 5,
+    "distinct_only_maximum_range": [
+      4,
+      5
+    ],
+    "physical_row_coefficients": 135,
+    "disjoint_branch_hasse_certificates": 20,
+    "branch_intersections": 7,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 7,
+    "L": 1,
+    "marks": 7,
+    "distinct_only_maximum_range": [
+      6,
+      7
+    ],
+    "physical_row_coefficients": 399,
+    "disjoint_branch_hasse_certificates": 145,
+    "branch_intersections": 12,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 8,
+    "L": 1,
+    "marks": 8,
+    "distinct_only_maximum_range": [
+      6,
+      8
+    ],
+    "physical_row_coefficients": 488,
+    "disjoint_branch_hasse_certificates": 159,
+    "branch_intersections": 23,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 9,
+    "L": 1,
+    "marks": 9,
+    "distinct_only_maximum_range": [
+      8,
+      9
+    ],
+    "physical_row_coefficients": 558,
+    "disjoint_branch_hasse_certificates": 157,
+    "branch_intersections": 26,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 11,
+    "L": 1,
+    "marks": 11,
+    "distinct_only_maximum_range": [
+      9,
+      11
+    ],
+    "physical_row_coefficients": 891,
+    "disjoint_branch_hasse_certificates": 309,
+    "affine_images": 9,
+    "branch_intersections": 16
+  },
+  {
+    "family": "singer",
+    "q": 2,
+    "L": 2,
+    "marks": 3,
+    "distinct_only_maximum_range": [
+      3,
+      3
+    ],
+    "physical_row_coefficients": 45,
+    "disjoint_branch_hasse_certificates": 9,
+    "affine_images": 9
+  },
+  {
+    "family": "singer",
+    "q": 3,
+    "L": 2,
+    "marks": 4,
+    "distinct_only_maximum_range": [
+      4,
+      4
+    ],
+    "physical_row_coefficients": 100,
+    "disjoint_branch_hasse_certificates": 19,
+    "affine_images": 9,
+    "branch_intersections": 5
+  },
+  {
+    "family": "singer",
+    "q": 4,
+    "L": 2,
+    "marks": 5,
+    "distinct_only_maximum_range": [
+      4,
+      5
+    ],
+    "physical_row_coefficients": 135,
+    "disjoint_branch_hasse_certificates": 24,
+    "affine_images": 9,
+    "branch_intersections": 3
+  },
+  {
+    "family": "singer",
+    "q": 5,
+    "L": 2,
+    "marks": 6,
+    "distinct_only_maximum_range": [
+      5,
+      6
+    ],
+    "physical_row_coefficients": 288,
+    "disjoint_branch_hasse_certificates": 79,
+    "branch_intersections": 29,
+    "affine_images": 9
+  },
+  {
+    "family": "singer",
+    "q": 7,
+    "L": 2,
+    "marks": 8,
+    "distinct_only_maximum_range": [
+      7,
+      8
+    ],
+    "physical_row_coefficients": 448,
+    "disjoint_branch_hasse_certificates": 134,
+    "affine_images": 9,
+    "branch_intersections": 15
+  },
+  {
+    "family": "singer",
+    "q": 8,
+    "L": 2,
+    "marks": 9,
+    "distinct_only_maximum_range": [
+      7,
+      9
+    ],
+    "physical_row_coefficients": 621,
+    "disjoint_branch_hasse_certificates": 222,
+    "affine_images": 9,
+    "branch_intersections": 12
+  },
+  {
+    "family": "singer",
+    "q": 9,
+    "L": 2,
+    "marks": 10,
+    "distinct_only_maximum_range": [
+      7,
+      10
+    ],
+    "physical_row_coefficients": 790,
+    "disjoint_branch_hasse_certificates": 256,
+    "branch_intersections": 53,
+    "affine_images": 9
+  },
+  {
+    "family": "singer",
+    "q": 11,
+    "L": 2,
+    "marks": 12,
+    "distinct_only_maximum_range": [
+      9,
+      12
+    ],
+    "physical_row_coefficients": 1236,
+    "disjoint_branch_hasse_certificates": 504,
+    "affine_images": 9,
+    "branch_intersections": 36
+  },
+  {
+    "family": "bose",
+    "q": 2,
+    "L": 2,
+    "marks": 2,
+    "distinct_only_maximum_range": [
+      2,
+      2
+    ],
+    "affine_images": 4
+  },
+  {
+    "family": "bose",
+    "q": 3,
+    "L": 2,
+    "marks": 3,
+    "distinct_only_maximum_range": [
+      3,
+      3
+    ],
+    "affine_images": 9,
+    "physical_row_coefficients": 12,
+    "branch_intersections": 1
+  },
+  {
+    "family": "bose",
+    "q": 4,
+    "L": 2,
+    "marks": 4,
+    "distinct_only_maximum_range": [
+      3,
+      4
+    ],
+    "physical_row_coefficients": 72,
+    "disjoint_branch_hasse_certificates": 18,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 5,
+    "L": 2,
+    "marks": 5,
+    "distinct_only_maximum_range": [
+      4,
+      5
+    ],
+    "physical_row_coefficients": 135,
+    "disjoint_branch_hasse_certificates": 24,
+    "affine_images": 9,
+    "branch_intersections": 6
+  },
+  {
+    "family": "bose",
+    "q": 7,
+    "L": 2,
+    "marks": 7,
+    "distinct_only_maximum_range": [
+      6,
+      7
+    ],
+    "physical_row_coefficients": 336,
+    "branch_intersections": 28,
+    "disjoint_branch_hasse_certificates": 77,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 8,
+    "L": 2,
+    "marks": 8,
+    "distinct_only_maximum_range": [
+      7,
+      8
+    ],
+    "physical_row_coefficients": 416,
+    "branch_intersections": 15,
+    "disjoint_branch_hasse_certificates": 111,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 9,
+    "L": 2,
+    "marks": 9,
+    "distinct_only_maximum_range": [
+      7,
+      9
+    ],
+    "physical_row_coefficients": 522,
+    "disjoint_branch_hasse_certificates": 119,
+    "branch_intersections": 41,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 11,
+    "L": 2,
+    "marks": 11,
+    "distinct_only_maximum_range": [
+      9,
+      11
+    ],
+    "physical_row_coefficients": 781,
+    "disjoint_branch_hasse_certificates": 224,
+    "branch_intersections": 28,
+    "affine_images": 9
+  },
+  {
+    "family": "singer",
+    "q": 2,
+    "L": 3,
+    "marks": 3,
+    "distinct_only_maximum_range": [
+      3,
+      3
+    ],
+    "affine_images": 9,
+    "physical_row_coefficients": 27,
+    "disjoint_branch_hasse_certificates": 3
+  },
+  {
+    "family": "singer",
+    "q": 3,
+    "L": 3,
+    "marks": 4,
+    "distinct_only_maximum_range": [
+      3,
+      4
+    ],
+    "physical_row_coefficients": 100,
+    "branch_intersections": 14,
+    "affine_images": 9,
+    "disjoint_branch_hasse_certificates": 10
+  },
+  {
+    "family": "singer",
+    "q": 4,
+    "L": 3,
+    "marks": 5,
+    "distinct_only_maximum_range": [
+      5,
+      5
+    ],
+    "affine_images": 9,
+    "physical_row_coefficients": 135,
+    "disjoint_branch_hasse_certificates": 36,
+    "branch_intersections": 12
+  },
+  {
+    "family": "singer",
+    "q": 5,
+    "L": 3,
+    "marks": 6,
+    "distinct_only_maximum_range": [
+      5,
+      6
+    ],
+    "physical_row_coefficients": 282,
+    "disjoint_branch_hasse_certificates": 71,
+    "branch_intersections": 32,
+    "affine_images": 9
+  },
+  {
+    "family": "singer",
+    "q": 7,
+    "L": 3,
+    "marks": 8,
+    "distinct_only_maximum_range": [
+      7,
+      8
+    ],
+    "physical_row_coefficients": 520,
+    "disjoint_branch_hasse_certificates": 177,
+    "branch_intersections": 29,
+    "affine_images": 9
+  },
+  {
+    "family": "singer",
+    "q": 8,
+    "L": 3,
+    "marks": 9,
+    "distinct_only_maximum_range": [
+      8,
+      9
+    ],
+    "physical_row_coefficients": 675,
+    "disjoint_branch_hasse_certificates": 267,
+    "affine_images": 9,
+    "branch_intersections": 9
+  },
+  {
+    "family": "singer",
+    "q": 9,
+    "L": 3,
+    "marks": 10,
+    "distinct_only_maximum_range": [
+      8,
+      10
+    ],
+    "physical_row_coefficients": 830,
+    "disjoint_branch_hasse_certificates": 301,
+    "branch_intersections": 43,
+    "affine_images": 9
+  },
+  {
+    "family": "singer",
+    "q": 11,
+    "L": 3,
+    "marks": 12,
+    "distinct_only_maximum_range": [
+      9,
+      12
+    ],
+    "physical_row_coefficients": 1224,
+    "disjoint_branch_hasse_certificates": 497,
+    "affine_images": 9,
+    "branch_intersections": 35
+  },
+  {
+    "family": "bose",
+    "q": 2,
+    "L": 3,
+    "marks": 2,
+    "distinct_only_maximum_range": [
+      2,
+      2
+    ],
+    "affine_images": 4
+  },
+  {
+    "family": "bose",
+    "q": 3,
+    "L": 3,
+    "marks": 3,
+    "distinct_only_maximum_range": [
+      3,
+      3
+    ],
+    "physical_row_coefficients": 36,
+    "branch_intersections": 6,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 4,
+    "L": 3,
+    "marks": 4,
+    "distinct_only_maximum_range": [
+      4,
+      4
+    ],
+    "physical_row_coefficients": 72,
+    "disjoint_branch_hasse_certificates": 11,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 5,
+    "L": 3,
+    "marks": 5,
+    "distinct_only_maximum_range": [
+      4,
+      5
+    ],
+    "physical_row_coefficients": 60,
+    "affine_images": 9,
+    "disjoint_branch_hasse_certificates": 3
+  },
+  {
+    "family": "bose",
+    "q": 7,
+    "L": 3,
+    "marks": 7,
+    "distinct_only_maximum_range": [
+      6,
+      7
+    ],
+    "physical_row_coefficients": 350,
+    "disjoint_branch_hasse_certificates": 115,
+    "affine_images": 9,
+    "branch_intersections": 1
+  },
+  {
+    "family": "bose",
+    "q": 8,
+    "L": 3,
+    "marks": 8,
+    "distinct_only_maximum_range": [
+      7,
+      8
+    ],
+    "physical_row_coefficients": 408,
+    "disjoint_branch_hasse_certificates": 104,
+    "branch_intersections": 24,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 9,
+    "L": 3,
+    "marks": 9,
+    "distinct_only_maximum_range": [
+      8,
+      9
+    ],
+    "physical_row_coefficients": 558,
+    "disjoint_branch_hasse_certificates": 175,
+    "branch_intersections": 9,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 11,
+    "L": 3,
+    "marks": 11,
+    "distinct_only_maximum_range": [
+      9,
+      11
+    ],
+    "physical_row_coefficients": 660,
+    "disjoint_branch_hasse_certificates": 153,
+    "branch_intersections": 42,
+    "affine_images": 9
+  },
+  {
+    "family": "singer",
+    "q": 2,
+    "L": 4,
+    "marks": 3,
+    "distinct_only_maximum_range": [
+      3,
+      3
+    ],
+    "physical_row_coefficients": 45,
+    "disjoint_branch_hasse_certificates": 9,
+    "affine_images": 9
+  },
+  {
+    "family": "singer",
+    "q": 3,
+    "L": 4,
+    "marks": 4,
+    "distinct_only_maximum_range": [
+      3,
+      4
+    ],
+    "affine_images": 9,
+    "physical_row_coefficients": 72,
+    "disjoint_branch_hasse_certificates": 11,
+    "branch_intersections": 7
+  },
+  {
+    "family": "singer",
+    "q": 4,
+    "L": 4,
+    "marks": 5,
+    "distinct_only_maximum_range": [
+      5,
+      5
+    ],
+    "physical_row_coefficients": 165,
+    "disjoint_branch_hasse_certificates": 42,
+    "affine_images": 9,
+    "branch_intersections": 6
+  },
+  {
+    "family": "singer",
+    "q": 5,
+    "L": 4,
+    "marks": 6,
+    "distinct_only_maximum_range": [
+      5,
+      6
+    ],
+    "physical_row_coefficients": 240,
+    "branch_intersections": 29,
+    "affine_images": 9,
+    "disjoint_branch_hasse_certificates": 45
+  },
+  {
+    "family": "singer",
+    "q": 7,
+    "L": 4,
+    "marks": 8,
+    "distinct_only_maximum_range": [
+      7,
+      8
+    ],
+    "physical_row_coefficients": 448,
+    "branch_intersections": 40,
+    "disjoint_branch_hasse_certificates": 108,
+    "affine_images": 9
+  },
+  {
+    "family": "singer",
+    "q": 8,
+    "L": 4,
+    "marks": 9,
+    "distinct_only_maximum_range": [
+      8,
+      9
+    ],
+    "physical_row_coefficients": 621,
+    "disjoint_branch_hasse_certificates": 228,
+    "affine_images": 9,
+    "branch_intersections": 6
+  },
+  {
+    "family": "singer",
+    "q": 9,
+    "L": 4,
+    "marks": 10,
+    "distinct_only_maximum_range": [
+      8,
+      10
+    ],
+    "physical_row_coefficients": 690,
+    "disjoint_branch_hasse_certificates": 226,
+    "affine_images": 9,
+    "branch_intersections": 12
+  },
+  {
+    "family": "singer",
+    "q": 11,
+    "L": 4,
+    "marks": 12,
+    "distinct_only_maximum_range": [
+      9,
+      12
+    ],
+    "physical_row_coefficients": 1200,
+    "disjoint_branch_hasse_certificates": 478,
+    "branch_intersections": 33,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 2,
+    "L": 4,
+    "marks": 2,
+    "distinct_only_maximum_range": [
+      2,
+      2
+    ],
+    "affine_images": 4
+  },
+  {
+    "family": "bose",
+    "q": 3,
+    "L": 4,
+    "marks": 3,
+    "distinct_only_maximum_range": [
+      3,
+      3
+    ],
+    "affine_images": 9,
+    "physical_row_coefficients": 12,
+    "branch_intersections": 1
+  },
+  {
+    "family": "bose",
+    "q": 4,
+    "L": 4,
+    "marks": 4,
+    "distinct_only_maximum_range": [
+      4,
+      4
+    ],
+    "physical_row_coefficients": 88,
+    "disjoint_branch_hasse_certificates": 19,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 5,
+    "L": 4,
+    "marks": 5,
+    "distinct_only_maximum_range": [
+      5,
+      5
+    ],
+    "physical_row_coefficients": 170,
+    "disjoint_branch_hasse_certificates": 37,
+    "branch_intersections": 12,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 7,
+    "L": 4,
+    "marks": 7,
+    "distinct_only_maximum_range": [
+      6,
+      7
+    ],
+    "physical_row_coefficients": 259,
+    "disjoint_branch_hasse_certificates": 45,
+    "branch_intersections": 25,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 8,
+    "L": 4,
+    "marks": 8,
+    "distinct_only_maximum_range": [
+      7,
+      8
+    ],
+    "physical_row_coefficients": 448,
+    "disjoint_branch_hasse_certificates": 129,
+    "branch_intersections": 20,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 9,
+    "L": 4,
+    "marks": 9,
+    "distinct_only_maximum_range": [
+      8,
+      9
+    ],
+    "physical_row_coefficients": 585,
+    "disjoint_branch_hasse_certificates": 171,
+    "branch_intersections": 33,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 11,
+    "L": 4,
+    "marks": 11,
+    "distinct_only_maximum_range": [
+      9,
+      11
+    ],
+    "physical_row_coefficients": 726,
+    "disjoint_branch_hasse_certificates": 205,
+    "branch_intersections": 20,
+    "affine_images": 9
+  },
+  {
+    "family": "singer",
+    "q": 2,
+    "L": 5,
+    "marks": 3,
+    "distinct_only_maximum_range": [
+      3,
+      3
+    ],
+    "affine_images": 9,
+    "physical_row_coefficients": 27,
+    "disjoint_branch_hasse_certificates": 3
+  },
+  {
+    "family": "singer",
+    "q": 3,
+    "L": 5,
+    "marks": 4,
+    "distinct_only_maximum_range": [
+      4,
+      4
+    ],
+    "physical_row_coefficients": 96,
+    "disjoint_branch_hasse_certificates": 17,
+    "affine_images": 9,
+    "branch_intersections": 5
+  },
+  {
+    "family": "singer",
+    "q": 4,
+    "L": 5,
+    "marks": 5,
+    "distinct_only_maximum_range": [
+      5,
+      5
+    ],
+    "affine_images": 9,
+    "physical_row_coefficients": 105,
+    "disjoint_branch_hasse_certificates": 18,
+    "branch_intersections": 9
+  },
+  {
+    "family": "singer",
+    "q": 5,
+    "L": 5,
+    "marks": 6,
+    "distinct_only_maximum_range": [
+      5,
+      6
+    ],
+    "physical_row_coefficients": 276,
+    "disjoint_branch_hasse_certificates": 76,
+    "branch_intersections": 22,
+    "affine_images": 9
+  },
+  {
+    "family": "singer",
+    "q": 7,
+    "L": 5,
+    "marks": 8,
+    "distinct_only_maximum_range": [
+      7,
+      8
+    ],
+    "physical_row_coefficients": 456,
+    "disjoint_branch_hasse_certificates": 119,
+    "branch_intersections": 35,
+    "affine_images": 9
+  },
+  {
+    "family": "singer",
+    "q": 8,
+    "L": 5,
+    "marks": 9,
+    "distinct_only_maximum_range": [
+      8,
+      9
+    ],
+    "physical_row_coefficients": 675,
+    "disjoint_branch_hasse_certificates": 255,
+    "affine_images": 9,
+    "branch_intersections": 24
+  },
+  {
+    "family": "singer",
+    "q": 9,
+    "L": 5,
+    "marks": 10,
+    "distinct_only_maximum_range": [
+      8,
+      10
+    ],
+    "physical_row_coefficients": 810,
+    "disjoint_branch_hasse_certificates": 311,
+    "affine_images": 9,
+    "branch_intersections": 16
+  },
+  {
+    "family": "singer",
+    "q": 11,
+    "L": 5,
+    "marks": 12,
+    "distinct_only_maximum_range": [
+      10,
+      12
+    ],
+    "physical_row_coefficients": 1104,
+    "disjoint_branch_hasse_certificates": 405,
+    "branch_intersections": 25,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 2,
+    "L": 5,
+    "marks": 2,
+    "distinct_only_maximum_range": [
+      2,
+      2
+    ],
+    "affine_images": 4
+  },
+  {
+    "family": "bose",
+    "q": 3,
+    "L": 5,
+    "marks": 3,
+    "distinct_only_maximum_range": [
+      3,
+      3
+    ],
+    "physical_row_coefficients": 45,
+    "branch_intersections": 6,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 4,
+    "L": 5,
+    "marks": 4,
+    "distinct_only_maximum_range": [
+      3,
+      4
+    ],
+    "affine_images": 9,
+    "physical_row_coefficients": 48,
+    "branch_intersections": 6
+  },
+  {
+    "family": "bose",
+    "q": 5,
+    "L": 5,
+    "marks": 5,
+    "distinct_only_maximum_range": [
+      4,
+      5
+    ],
+    "physical_row_coefficients": 175,
+    "disjoint_branch_hasse_certificates": 41,
+    "branch_intersections": 10,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 7,
+    "L": 5,
+    "marks": 7,
+    "distinct_only_maximum_range": [
+      6,
+      7
+    ],
+    "physical_row_coefficients": 315,
+    "disjoint_branch_hasse_certificates": 87,
+    "affine_images": 9,
+    "branch_intersections": 3
+  },
+  {
+    "family": "bose",
+    "q": 8,
+    "L": 5,
+    "marks": 8,
+    "distinct_only_maximum_range": [
+      7,
+      8
+    ],
+    "physical_row_coefficients": 392,
+    "branch_intersections": 20,
+    "disjoint_branch_hasse_certificates": 97,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 9,
+    "L": 5,
+    "marks": 9,
+    "distinct_only_maximum_range": [
+      8,
+      9
+    ],
+    "physical_row_coefficients": 360,
+    "disjoint_branch_hasse_certificates": 73,
+    "branch_intersections": 15,
+    "affine_images": 9
+  },
+  {
+    "family": "bose",
+    "q": 11,
+    "L": 5,
+    "marks": 11,
+    "distinct_only_maximum_range": [
+      9,
+      11
+    ],
+    "physical_row_coefficients": 902,
+    "disjoint_branch_hasse_certificates": 306,
+    "branch_intersections": 27,
+    "affine_images": 9
+  }
+]

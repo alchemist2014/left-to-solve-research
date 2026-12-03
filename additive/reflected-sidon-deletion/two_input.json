@@ -1,0 +1,398 @@
+[
+  {
+    "prime": 5,
+    "weight": 1,
+    "kernels": 20,
+    "regular_row_pairs": 220,
+    "coinciding_pole_partners": 64,
+    "degenerate_rows": 16,
+    "zero_fibers": 16
+  },
+  {
+    "prime": 5,
+    "weight": 2,
+    "kernels": 20,
+    "regular_row_pairs": 216,
+    "coinciding_pole_partners": 112,
+    "degenerate_rows": 16,
+    "zero_fibers": 16
+  },
+  {
+    "prime": 5,
+    "weight": 3,
+    "kernels": 20,
+    "regular_row_pairs": 220,
+    "coinciding_pole_partners": 64,
+    "degenerate_rows": 16,
+    "zero_fibers": 16
+  },
+  {
+    "prime": 5,
+    "weight": 4,
+    "kernels": 20,
+    "regular_row_pairs": 208,
+    "coinciding_pole_partners": 208,
+    "degenerate_rows": 16,
+    "zero_fibers": 16
+  },
+  {
+    "prime": 7,
+    "weight": 1,
+    "kernels": 42,
+    "regular_row_pairs": 1146,
+    "coinciding_pole_partners": 216,
+    "degenerate_rows": 36,
+    "zero_fibers": 36
+  },
+  {
+    "prime": 7,
+    "weight": 2,
+    "kernels": 42,
+    "regular_row_pairs": 1140,
+    "coinciding_pole_partners": 396,
+    "degenerate_rows": 36,
+    "zero_fibers": 36
+  },
+  {
+    "prime": 7,
+    "weight": 3,
+    "kernels": 42,
+    "regular_row_pairs": 1134,
+    "coinciding_pole_partners": 576,
+    "degenerate_rows": 36,
+    "zero_fibers": 36
+  },
+  {
+    "prime": 7,
+    "weight": 4,
+    "kernels": 42,
+    "regular_row_pairs": 1140,
+    "coinciding_pole_partners": 396,
+    "degenerate_rows": 36,
+    "zero_fibers": 36
+  },
+  {
+    "prime": 7,
+    "weight": 5,
+    "kernels": 42,
+    "regular_row_pairs": 1146,
+    "coinciding_pole_partners": 216,
+    "degenerate_rows": 36,
+    "zero_fibers": 36
+  },
+  {
+    "prime": 11,
+    "weight": 1,
+    "kernels": 110,
+    "regular_row_pairs": 9190,
+    "coinciding_pole_partners": 1000,
+    "degenerate_rows": 100,
+    "zero_fibers": 100
+  },
+  {
+    "prime": 11,
+    "weight": 2,
+    "kernels": 110,
+    "regular_row_pairs": 9180,
+    "coinciding_pole_partners": 1900,
+    "degenerate_rows": 100,
+    "zero_fibers": 100
+  },
+  {
+    "prime": 11,
+    "weight": 3,
+    "kernels": 110,
+    "regular_row_pairs": 9190,
+    "coinciding_pole_partners": 1000,
+    "degenerate_rows": 100,
+    "zero_fibers": 100
+  },
+  {
+    "prime": 11,
+    "weight": 4,
+    "kernels": 110,
+    "regular_row_pairs": 9180,
+    "coinciding_pole_partners": 1900,
+    "degenerate_rows": 100,
+    "zero_fibers": 100
+  },
+  {
+    "prime": 11,
+    "weight": 5,
+    "kernels": 110,
+    "regular_row_pairs": 9150,
+    "coinciding_pole_partners": 4600,
+    "degenerate_rows": 100,
+    "zero_fibers": 100
+  },
+  {
+    "prime": 13,
+    "weight": 1,
+    "kernels": 156,
+    "regular_row_pairs": 19284,
+    "coinciding_pole_partners": 1728,
+    "degenerate_rows": 144,
+    "zero_fibers": 144
+  },
+  {
+    "prime": 13,
+    "weight": 2,
+    "kernels": 156,
+    "regular_row_pairs": 19272,
+    "coinciding_pole_partners": 3312,
+    "degenerate_rows": 144,
+    "zero_fibers": 144
+  },
+  {
+    "prime": 13,
+    "weight": 3,
+    "kernels": 156,
+    "regular_row_pairs": 19260,
+    "coinciding_pole_partners": 4896,
+    "degenerate_rows": 144,
+    "zero_fibers": 144
+  },
+  {
+    "prime": 13,
+    "weight": 4,
+    "kernels": 156,
+    "regular_row_pairs": 19248,
+    "coinciding_pole_partners": 6480,
+    "degenerate_rows": 144,
+    "zero_fibers": 144
+  },
+  {
+    "prime": 13,
+    "weight": 5,
+    "kernels": 156,
+    "regular_row_pairs": 19284,
+    "coinciding_pole_partners": 1728,
+    "degenerate_rows": 144,
+    "zero_fibers": 144
+  },
+  {
+    "prime": 17,
+    "weight": 1,
+    "kernels": 272,
+    "regular_row_pairs": 61936,
+    "coinciding_pole_partners": 4096,
+    "degenerate_rows": 256,
+    "zero_fibers": 256
+  },
+  {
+    "prime": 17,
+    "weight": 2,
+    "kernels": 272,
+    "regular_row_pairs": 61920,
+    "coinciding_pole_partners": 7936,
+    "degenerate_rows": 256,
+    "zero_fibers": 256
+  },
+  {
+    "prime": 17,
+    "weight": 3,
+    "kernels": 272,
+    "regular_row_pairs": 61936,
+    "coinciding_pole_partners": 4096,
+    "degenerate_rows": 256,
+    "zero_fibers": 256
+  },
+  {
+    "prime": 17,
+    "weight": 4,
+    "kernels": 272,
+    "regular_row_pairs": 61888,
+    "coinciding_pole_partners": 15616,
+    "degenerate_rows": 256,
+    "zero_fibers": 256
+  },
+  {
+    "prime": 17,
+    "weight": 5,
+    "kernels": 272,
+    "regular_row_pairs": 61936,
+    "coinciding_pole_partners": 4096,
+    "degenerate_rows": 256,
+    "zero_fibers": 256
+  },
+  {
+    "prime": 19,
+    "weight": 1,
+    "kernels": 342,
+    "regular_row_pairs": 99774,
+    "coinciding_pole_partners": 5832,
+    "degenerate_rows": 324,
+    "zero_fibers": 324
+  },
+  {
+    "prime": 19,
+    "weight": 2,
+    "kernels": 342,
+    "regular_row_pairs": 99756,
+    "coinciding_pole_partners": 11340,
+    "degenerate_rows": 324,
+    "zero_fibers": 324
+  },
+  {
+    "prime": 19,
+    "weight": 3,
+    "kernels": 342,
+    "regular_row_pairs": 99738,
+    "coinciding_pole_partners": 16848,
+    "degenerate_rows": 324,
+    "zero_fibers": 324
+  },
+  {
+    "prime": 19,
+    "weight": 4,
+    "kernels": 342,
+    "regular_row_pairs": 99756,
+    "coinciding_pole_partners": 11340,
+    "degenerate_rows": 324,
+    "zero_fibers": 324
+  },
+  {
+    "prime": 19,
+    "weight": 5,
+    "kernels": 342,
+    "regular_row_pairs": 99774,
+    "coinciding_pole_partners": 5832,
+    "degenerate_rows": 324,
+    "zero_fibers": 324
+  },
+  {
+    "prime": 23,
+    "weight": 1,
+    "kernels": 506,
+    "regular_row_pairs": 224554,
+    "coinciding_pole_partners": 10648,
+    "degenerate_rows": 484,
+    "zero_fibers": 484
+  },
+  {
+    "prime": 23,
+    "weight": 2,
+    "kernels": 506,
+    "regular_row_pairs": 224532,
+    "coinciding_pole_partners": 20812,
+    "degenerate_rows": 484,
+    "zero_fibers": 484
+  },
+  {
+    "prime": 23,
+    "weight": 3,
+    "kernels": 506,
+    "regular_row_pairs": 224554,
+    "coinciding_pole_partners": 10648,
+    "degenerate_rows": 484,
+    "zero_fibers": 484
+  },
+  {
+    "prime": 23,
+    "weight": 4,
+    "kernels": 506,
+    "regular_row_pairs": 224532,
+    "coinciding_pole_partners": 20812,
+    "degenerate_rows": 484,
+    "zero_fibers": 484
+  },
+  {
+    "prime": 23,
+    "weight": 5,
+    "kernels": 506,
+    "regular_row_pairs": 224554,
+    "coinciding_pole_partners": 10648,
+    "degenerate_rows": 484,
+    "zero_fibers": 484
+  },
+  {
+    "prime": 29,
+    "weight": 1,
+    "kernels": 812,
+    "regular_row_pairs": 594244,
+    "coinciding_pole_partners": 21952,
+    "degenerate_rows": 784,
+    "zero_fibers": 784
+  },
+  {
+    "prime": 29,
+    "weight": 2,
+    "kernels": 812,
+    "regular_row_pairs": 594216,
+    "coinciding_pole_partners": 43120,
+    "degenerate_rows": 784,
+    "zero_fibers": 784
+  },
+  {
+    "prime": 29,
+    "weight": 3,
+    "kernels": 812,
+    "regular_row_pairs": 594244,
+    "coinciding_pole_partners": 21952,
+    "degenerate_rows": 784,
+    "zero_fibers": 784
+  },
+  {
+    "prime": 29,
+    "weight": 4,
+    "kernels": 812,
+    "regular_row_pairs": 594160,
+    "coinciding_pole_partners": 85456,
+    "degenerate_rows": 784,
+    "zero_fibers": 784
+  },
+  {
+    "prime": 29,
+    "weight": 5,
+    "kernels": 812,
+    "regular_row_pairs": 594244,
+    "coinciding_pole_partners": 21952,
+    "degenerate_rows": 784,
+    "zero_fibers": 784
+  },
+  {
+    "prime": 31,
+    "weight": 1,
+    "kernels": 930,
+    "regular_row_pairs": 784770,
+    "coinciding_pole_partners": 27000,
+    "degenerate_rows": 900,
+    "zero_fibers": 900
+  },
+  {
+    "prime": 31,
+    "weight": 2,
+    "kernels": 930,
+    "regular_row_pairs": 784740,
+    "coinciding_pole_partners": 53100,
+    "degenerate_rows": 900,
+    "zero_fibers": 900
+  },
+  {
+    "prime": 31,
+    "weight": 3,
+    "kernels": 930,
+    "regular_row_pairs": 784710,
+    "coinciding_pole_partners": 79200,
+    "degenerate_rows": 900,
+    "zero_fibers": 900
+  },
+  {
+    "prime": 31,
+    "weight": 4,
+    "kernels": 930,
+    "regular_row_pairs": 784740,
+    "coinciding_pole_partners": 53100,
+    "degenerate_rows": 900,
+    "zero_fibers": 900
+  },
+  {
+    "prime": 31,
+    "weight": 5,
+    "kernels": 930,
+    "regular_row_pairs": 784650,
+    "coinciding_pole_partners": 131400,
+    "degenerate_rows": 900,
+    "zero_fibers": 900
+  }
+]

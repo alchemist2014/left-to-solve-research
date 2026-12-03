@@ -1,0 +1,130 @@
+\section{Two marked coordinates in Singer and Bose--Chowla sets}
+\label{sec:toric}
+Here the cyclic group has order $v=q^2+q+1$ in the Singer case and
+$v=q^2-1$ in the Bose--Chowla case. The number of marks is respectively
+$q+1$ and $q$. We prove both estimates for every prime power $q$,
+uniformly in the affine image for every fixed positive integer $L$. Uppercase letters below are coordinates
+on an algebraic line, distinct from the physical representatives of its marks.
+
+\paragraph{The line and its characters.}
+The Bose--Chowla model is the line $\Theta+\mathbb F_q$ in the
+multiplicative group of $\mathbb F_{q^2}$. Multiplying it by
+$c/\operatorname{Tr}(c\Theta)$, where $c\ne0$ has trace zero, gives the
+trace-one line. The denominator is nonzero by nondegeneracy of the trace
+pairing and $\Theta\notin\mathbb F_q$. Over the algebraic closure the
+line is parametrized by $(X,1-X)$ in the split torus. The Singer model
+is the projective trace-zero line in
+$\mathbb F_{q^3}^{\times}/\mathbb F_q^{\times}$, whose two coordinate
+ratios are $(-X,-(1-X))$ over the algebraic closure. The toric boundary
+of either line consists of $0,1,\infty$.
+
+For clarity we compute the geometric monodromy of a cyclic character.
+The Lang map $P\mapsto F(P)/P$, with $F$ the field Frobenius,
+is a finite character cover with kernel the cyclic group of rational
+points of the torus. In degree two, $F(a,b)=(b^q,a^q)$,
+and a Lang fiber over $(s,t)$ satisfies $a^{q^2-1}=s t^q$.
+In the degree-three quotient use coordinate ratios with
+$F(a,b)=(b^{-q},a^q b^{-q})$; the Lang fiber then satisfies
+$b^{q^2+q+1}=s^{-q}t^{-1}$.
+In both cases the displayed root coordinate identifies the Lang kernel
+with all $v$th roots of unity. Thus a nontrivial cyclic character pulled
+back to a line-point with coordinate $X$ ramifies tamely at a simple
+zero of $X$ where $1-X$ is a unit: the exponent there is $1$ or $-q$,
+both coprime to $v$. Its other possible ramification points are $1$
+and $\infty$. This also gives the square-root bound for any
+nontrivial one-mark Fourier coefficient by the rank-one Weil bound on
+the punctured line. An affine change multiplies frequencies by a unit
+and adds a constant phase.
+
+\paragraph{The equation and the exceptional inputs.}
+Undoing the affine change, the product of the $L$th power of the distinguished input line-point and the other two input line-points is
+a fixed torus translate of the output line-point. In split coordinates,
+writing $t$ for the line parameter of the output, there are nonzero
+constants $A,B$ such that
+\[
+ t=AX^LYZ,\qquad 1-t=B(1-X)^L(1-Y)(1-Z).
+\]
+The equations descend over $\mathbb F_q$ through their torus description.
+Fix $X=x$ and put $U=Ax^L$, $V=B(1-x)^L$. Then
+\[
+ Z_x(Y)=\frac{1-V+VY}{(U+V)Y-V},\qquad t=UY Z_x(Y).
+\]
+Exclude the punctures and the inputs satisfying $U=1$, $V=1$,
+$U+V=0$ or $UV-U-V=0$. There are $O_L(1)$ such inputs uniformly: the last polynomial has degree $2L$ with nonzero leading coefficient, and $U+V$ is nonzero at $x=0$. Their total contribution to a
+bounded weighted count of modular solutions is $O(q)$, since at each
+fixed distinguished input the Sidon difference property gives at most one completion
+per second input unless $L$ times the distinguished input plus the second input is zero modulo $v$, in which case
+there are at most $q+1$ completions. For the other inputs $Z_x$ is a
+fractional linear involution; its inverse images of $0,1,\infty$ are
+\[
+ 1-1/V,\qquad 1/U,\qquad V/(U+V),
+\]
+respectively. Each is a nonconstant rational function of $x$ of degree at most $L$ (for the last use $U/V=(A/B)(x/(1-x))^L$), and they are
+distinct and avoid $0,1,\infty$ on a generic row.
+
+\paragraph{Arbitrary weights on the distinguished and another input.}
+For each generic input pair $x,y$ off the bounded row punctures there is
+exactly one completion. For a nontrivial physical Fourier character $\chi$
+on its input $Z$, form the matrix $K(x,y)=\chi(Z_x(y))$, with the bounded
+punctures set to zero. For each $x$ all but $O_L(1)$ partners $x'$ have
+disjoint inverse puncture triples. On the geometric line a simple zero
+of $Z_x$ then gives ramification for
+$\chi(Z_x(Y))\overline{\chi(Z_{x'}(Y))}$. The tame rank-one Weil bound
+gives row inner product $O(\sqrt q)$, since there are boundedly many
+punctures. Exceptional inner products are $O(q)$. Thus
+$\|KK^*\|_{2\to2}=O(q^{3/2})$ by the maximum absolute row sum.
+For arbitrary complex input weights bounded by one the character sum is
+$O(q^{7/4})$. For frequency zero the full matrix differs from the
+constant-one matrix at $O(q)$ pairs. The cyclic equation absorbs an
+output frequency into the three input frequencies.
+
+\paragraph{Arbitrary weights on the distinguished input and the output.}
+For a generic row the map $Y\mapsto t=UY Z_x(Y)$ is separable of
+degree two. It has the nonidentity involution $Y\leftrightarrow Z_x(Y)$,
+and there is no cancellation in its degree-two expression by the
+excluded equations. Its two roots over a given $t$ obey
+\[
+ Y^2-(c+dt)Y+t/U=0,\qquad
+ c=1-1/V,\quad d=1/U+1/V.
+\]
+For each $x$, all but $O_L(1)$ partners $x'$ give a different geometric
+quadratic extension of the $t$-line. Indeed in odd characteristic the
+two finite branch values are the roots of $(c+dt)^2-4t/U$. They are
+distinct: the degree-two cover is tame with two ramification points and
+has two distinct simple poles over infinity. Their product is
+$(c/d)^2$. In characteristic two the unique branch value is $-c/d$:
+away from it the two roots are distinct, infinity has two distinct
+preimages, and a separable degree-two cover of the projective line
+cannot be unramified. Finally
+\[
+ -c/d=\frac{U(1-V)}{U+V}
+\]
+is a nonconstant rational function of $x$, with a numerator of degree $2L$ and a nonzero denominator of degree at most $L$.
+Equality of the branch divisors therefore has boundedly many partner
+rows. Distinct separable quadratic extensions are linearly disjoint.
+Their fiber product has geometrically irreducible normalization of genus
+at most one: eliminating $t$ gives an irreducible curve of bidegree
+$(2,2)$ in the two root variables. All deleted boundary and singular
+fibers cost $O(1)$ points per row-pair, uniformly, by bounded degree.
+
+Define $K_\chi(x,t)=\sum_Y\chi(Y)$ over the rational marked preimages
+of $t$ in this row. For $\chi\ne1$, on the normalization of a generic
+fiber product the row-pair character is $\chi(Y)\overline{\chi(Y')}$.
+At $t=0$ choose the unramified sheets $Y=0$, $Y'=1-1/V'$. The first
+coordinate has a simple zero and the second lies away from its three
+punctures. The character therefore ramifies. Hasse--Weil for the
+constant character and the tame rank-one Weil bound for this nonconstant
+character give respectively $q+O(\sqrt q)$ and $O(\sqrt q)$ for
+the number and character sum of the row-pair points. Tameness here
+refers to the character sheaf on the normalization, also in
+characteristic two; it does not require tame ramification of either
+degree-two map. The sum of the untwisted row over rational output
+marks is $q+O(1)$, as its domain is the rational input line minus
+boundedly many points. Consequently $K_1-1$ has generic row inner
+products $O(\sqrt q)$ as well. The exceptional partners cost $O(q)$
+each since each fiber has size at most two. The same matrix argument
+gives an $O(q^{7/4})$ bound against two arbitrary bounded weights,
+after subtracting the independent product for frequency zero.
+An additional character on the fourth slot is absorbed by the two
+weighted slots and the tested slot using the cyclic equation. This
+establishes the two required marked-coordinate estimates. Repeated-input solutions cost $O_L(q)$: once $x$ is fixed on a generic row, $Y=x$ or $Z_x(Y)=x$ fixes a bounded number of choices, and $Y=Z_x(Y)$ has at most two solutions because the involution is nonidentity. An output cannot equal one of its positive inputs in an ordinary solution.

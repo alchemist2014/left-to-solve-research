@@ -1,0 +1,44 @@
+{
+  "1": {
+    "families": 3,
+    "parent_orders": 32,
+    "parameter_pairs": 44900,
+    "independently_checked_lifts": 1902,
+    "exhaustive_subsets": 81368
+  },
+  "2": {
+    "families": 3,
+    "parent_orders": 32,
+    "parameter_pairs": 44900,
+    "independently_checked_lifts": 1902,
+    "exhaustive_subsets": 81368
+  },
+  "3": {
+    "families": 3,
+    "parent_orders": 32,
+    "parameter_pairs": 44900,
+    "independently_checked_lifts": 1902,
+    "exhaustive_subsets": 81368
+  },
+  "4": {
+    "families": 3,
+    "parent_orders": 32,
+    "parameter_pairs": 44900,
+    "independently_checked_lifts": 1902,
+    "exhaustive_subsets": 81368
+  },
+  "5": {
+    "families": 3,
+    "parent_orders": 32,
+    "parameter_pairs": 44900,
+    "independently_checked_lifts": 1902,
+    "exhaustive_subsets": 81368
+  },
+  "8": {
+    "families": 3,
+    "parent_orders": 32,
+    "parameter_pairs": 44900,
+    "independently_checked_lifts": 1902,
+    "exhaustive_subsets": 81368
+  }
+}

@@ -1,0 +1,234 @@
+[
+  {
+    "prime": 5,
+    "weight": 1,
+    "models": 20,
+    "regular_rows": 64,
+    "quadratic_fibers": 400,
+    "genus_one_hasse_checks": 136
+  },
+  {
+    "prime": 5,
+    "weight": 2,
+    "models": 20,
+    "regular_rows": 64,
+    "quadratic_fibers": 400,
+    "genus_one_hasse_checks": 120
+  },
+  {
+    "prime": 5,
+    "weight": 3,
+    "models": 20,
+    "regular_rows": 64,
+    "quadratic_fibers": 400,
+    "genus_one_hasse_checks": 136
+  },
+  {
+    "prime": 5,
+    "weight": 4,
+    "models": 20,
+    "regular_rows": 64,
+    "quadratic_fibers": 400,
+    "genus_one_hasse_checks": 120
+  },
+  {
+    "prime": 7,
+    "weight": 1,
+    "models": 42,
+    "regular_rows": 216,
+    "quadratic_fibers": 1764,
+    "genus_one_hasse_checks": 828
+  },
+  {
+    "prime": 7,
+    "weight": 2,
+    "models": 42,
+    "regular_rows": 216,
+    "quadratic_fibers": 1764,
+    "genus_one_hasse_checks": 732
+  },
+  {
+    "prime": 7,
+    "weight": 3,
+    "models": 42,
+    "regular_rows": 216,
+    "quadratic_fibers": 1764,
+    "genus_one_hasse_checks": 852
+  },
+  {
+    "prime": 7,
+    "weight": 4,
+    "models": 42,
+    "regular_rows": 216,
+    "quadratic_fibers": 1764,
+    "genus_one_hasse_checks": 732
+  },
+  {
+    "prime": 7,
+    "weight": 5,
+    "models": 42,
+    "regular_rows": 216,
+    "quadratic_fibers": 1764,
+    "genus_one_hasse_checks": 828
+  },
+  {
+    "prime": 11,
+    "weight": 1,
+    "models": 110,
+    "regular_rows": 1000,
+    "quadratic_fibers": 12100,
+    "genus_one_hasse_checks": 7540
+  },
+  {
+    "prime": 11,
+    "weight": 2,
+    "models": 110,
+    "regular_rows": 1000,
+    "quadratic_fibers": 12100,
+    "genus_one_hasse_checks": 6900
+  },
+  {
+    "prime": 11,
+    "weight": 3,
+    "models": 110,
+    "regular_rows": 1000,
+    "quadratic_fibers": 12100,
+    "genus_one_hasse_checks": 7540
+  },
+  {
+    "prime": 11,
+    "weight": 4,
+    "models": 110,
+    "regular_rows": 1000,
+    "quadratic_fibers": 12100,
+    "genus_one_hasse_checks": 6900
+  },
+  {
+    "prime": 11,
+    "weight": 5,
+    "models": 110,
+    "regular_rows": 1000,
+    "quadratic_fibers": 12100,
+    "genus_one_hasse_checks": 7780
+  },
+  {
+    "prime": 13,
+    "weight": 1,
+    "models": 156,
+    "regular_rows": 1728,
+    "quadratic_fibers": 24336,
+    "genus_one_hasse_checks": 16344
+  },
+  {
+    "prime": 13,
+    "weight": 2,
+    "models": 156,
+    "regular_rows": 1728,
+    "quadratic_fibers": 24336,
+    "genus_one_hasse_checks": 15144
+  },
+  {
+    "prime": 13,
+    "weight": 3,
+    "models": 156,
+    "regular_rows": 1728,
+    "quadratic_fibers": 24336,
+    "genus_one_hasse_checks": 16536
+  },
+  {
+    "prime": 13,
+    "weight": 4,
+    "models": 156,
+    "regular_rows": 1728,
+    "quadratic_fibers": 24336,
+    "genus_one_hasse_checks": 15336
+  },
+  {
+    "prime": 13,
+    "weight": 5,
+    "models": 156,
+    "regular_rows": 1728,
+    "quadratic_fibers": 24336,
+    "genus_one_hasse_checks": 16344
+  },
+  {
+    "prime": 17,
+    "weight": 1,
+    "models": 272,
+    "regular_rows": 4096,
+    "quadratic_fibers": 73984,
+    "genus_one_hasse_checks": 54688
+  },
+  {
+    "prime": 17,
+    "weight": 2,
+    "models": 272,
+    "regular_rows": 4096,
+    "quadratic_fibers": 73984,
+    "genus_one_hasse_checks": 51552
+  },
+  {
+    "prime": 17,
+    "weight": 3,
+    "models": 272,
+    "regular_rows": 4096,
+    "quadratic_fibers": 73984,
+    "genus_one_hasse_checks": 54688
+  },
+  {
+    "prime": 17,
+    "weight": 4,
+    "models": 272,
+    "regular_rows": 4096,
+    "quadratic_fibers": 73984,
+    "genus_one_hasse_checks": 51936
+  },
+  {
+    "prime": 17,
+    "weight": 5,
+    "models": 272,
+    "regular_rows": 4096,
+    "quadratic_fibers": 73984,
+    "genus_one_hasse_checks": 54688
+  },
+  {
+    "prime": 19,
+    "weight": 1,
+    "models": 342,
+    "regular_rows": 5832,
+    "quadratic_fibers": 116964,
+    "genus_one_hasse_checks": 89316
+  },
+  {
+    "prime": 19,
+    "weight": 2,
+    "models": 342,
+    "regular_rows": 5832,
+    "quadratic_fibers": 116964,
+    "genus_one_hasse_checks": 84708
+  },
+  {
+    "prime": 19,
+    "weight": 3,
+    "models": 342,
+    "regular_rows": 5832,
+    "quadratic_fibers": 116964,
+    "genus_one_hasse_checks": 89820
+  },
+  {
+    "prime": 19,
+    "weight": 4,
+    "models": 342,
+    "regular_rows": 5832,
+    "quadratic_fibers": 116964,
+    "genus_one_hasse_checks": 84708
+  },
+  {
+    "prime": 19,
+    "weight": 5,
+    "models": 342,
+    "regular_rows": 5832,
+    "quadratic_fibers": 116964,
+    "genus_one_hasse_checks": 89316
+  }
+]

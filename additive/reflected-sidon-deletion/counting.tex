@@ -1,0 +1,57 @@
+\section{Counting solution-free subsets}
+\label{sec:counting}
+Let $C_L=(L+1)/(L+2)$. For each fixed $L$, the number of solution-free
+subsets of the parent is $2^{(C_L+o(1))k}$, uniformly over its affine
+images. This holds under either convention on repeated variables.
+The dense-interval calculation of Calkin and Taylor bounds the number of
+subsets of $[n]$ avoiding $r$ summands equalling another by a constant times
+$2^{(1-1/r)n}$ for $r\ge3$ \cite{calkin}. Here the ambient sets have
+order the square root of the length of the interval, and for $L>1$ the
+repeated coefficient also changes the equation.
+
+First, for each fixed $\epsilon>0$, every subset of at least
+$(C_L+\epsilon)k$ marks spans $\gg_{L,\epsilon} k^2$ distinct-vertex
+solutions. Indeed if a sequence had $o(k^2)$ such solutions, applying the
+two-weight estimate and the continuum proof to a weakly convergent
+subsequence would give limiting mass at most $C_L$. In that passage the
+pointwise retained-indicator inequality used for an independent set can
+fail only when all four slots are retained; the number and hence the
+normalized contribution of such exceptional tuples is $o(k^2)$.
+The total number of repeated-slot tuples is $o(k^2)$ by the unweighted law of Lemma~\ref{lem:mix}.
+
+Form the simple 4-uniform hypergraph on the marks with the
+four-element solution supports as edges. Pair degrees are bounded by
+$O_L(1)$ after removing at most two vertices. In physical coordinates,
+fixing $x,y$ fixes the positive difference $w-z=Lx+y<v$, and fixing
+$x,w$ fixes the sum $y+z$. The Sidon property bounds the respective
+numbers of completions by one and two. With $y,w$ fixed in the toric
+coordinates of Section~\ref{sec:toric}, elimination gives
+\[
+ B(1-X)^L(1-y)(AyX^L-t)-AyX^L(1-t)=0
+\]
+at the fixed output $t$. This polynomial has degree $2L$. With $y,z$
+fixed the equation is
+$AyzX^L+B(1-y)(1-z)(1-X)^L=1$. An identity requires
+$Ayz=B(1-y)(1-z)=1$, by evaluation at $1$ and $0$. The sum and product
+then determine at most one unordered pair $\{y,z\}$, whose members can
+be removed. For Ruzsa use $s=Hu^Lyz=Lu+y+z+D$ at the output.
+With $y,s$ specified, $Hu^Ly(s-Lu-y-D)=s$ has degree $L+1$
+for $p>L$. With $y,z$ specified, $Hyz u^L=Lu+y+z+D$ can hold
+identically only if $L=1$, $Hyz=1$ and $y+z=-D$. Again the exceptional
+pair is unique. A prescribed pair of vertices can be assigned to the
+ordered roles in boundedly many ways.
+
+The resulting hypergraph has average degree $\Theta_L(k)$, by the
+supersaturation just proved and the bound on pair degrees. For
+$\tau=k^{-1/4}$ and $j=2,3,4$ its maximum $j$-degree divided by
+the average degree times $\tau^{j-1}$ tends to zero. The container
+theorem of Saxton and Thomason \cite[Corollary~3.6]{containers} thus
+covers its independent sets by $2^{o(k)}$ containers, each spanning at
+most any prescribed fixed small proportion of its edges. Choose that
+proportion below the supersaturation constant with the total edge count
+taken into account. Then every container has size at most $(C_L+\epsilon)k$.
+Restoring the two removed vertices changes the counting bound by a
+factor at most four. Let $\epsilon$ decrease to zero for the upper
+bound under the distinct-vertex convention. Every subset of the upper
+interval also avoids solutions with repetitions, giving the lower bound
+under both conventions.

@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\title{Largest subsets avoiding \(Lx+y+z=w\) in three classical cyclic Sidon constructions}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed positive integer \(L\), the largest subset avoiding \(Lx+y+z=w\) in any affine integer lift of a planar Singer, quadratic Bose--Chowla or Ruzsa Sidon set has asymptotic relative size \((L+1)/(L+2)\). The upper interval attains this bound, and the answer is unchanged when only pairwise-distinct solutions are forbidden. The proof permits arbitrary weights on the distinguished input and any other marked position. A differential inequality then controls the cumulative retained density. The number of solution-free subsets is \(2^{((L+1)/(L+2)+o(1))|T|}\), where \(T\) is the lifted parent. For \(L>1\) every extremizing sequence agrees with the upper interval up to a vanishing proportion of the marks. At \(L=1\) the only possible weak profiles are the upper interval and constant density \(2/3\).
+\end{abstract}
+
+\section{The extremal problem}
+For a cyclic Sidon set \(D\subset C=\Z/v\Z\), take the ordinary representatives in \(\{1,\ldots,v\}\) of \(aD+b\), where \(a\) is any unit and \(b\in C\). Call this set \(T\), and put \(k=|T|\). A Sidon set has distinct sums of distinct unordered pairs, with repetitions of an element inside a pair allowed. We consider three standard parents:
+\begin{itemize}
+\item The planar Singer set consists of the discrete logarithms of the trace-zero projective line in \(\F_{q^3}^\times/\F_q^\times\), with \(v=q^2+q+1\), \(k=q+1\) \cite{singer}.
+\item The Bose--Chowla set consists of logarithms of \(\theta+\F_q\) in \(\F_{q^2}^\times\), for \(\theta\notin\F_q\), with \(v=q^2-1\), \(k=q\) \cite{bose}. Multiplication by \((\theta-\theta^q)^{-1}\) normalizes the line to trace one.
+\item The Ruzsa set is the diagonal \(\{(u,u):u\in\F_p^\times\}\) under \(i\mapsto(h^i,i\bmod p)\), \(h\) a primitive root. Here \(v=p(p-1)\), \(k=p-1\) \cite{ruzsa}.
+\end{itemize}
+The first two families allow all prime powers \(q\). Finite initial field sizes have no effect on our limits.
+
+\begin{theorem}\label{thm:main}
+Fix an integer \(L\ge1\). For each family the maximum of \(|S|/k\) over subsets \(S\subseteq T\) containing no ordinary integer solution of \(Lx+y+z=w\) tends to \((L+1)/(L+2)\), uniformly over affine lifts as the field order grows. The same holds when only pairwise-distinct solutions are forbidden.
+
+For every asymptotically extremal sequence in the latter convention, each weak subsequential limit of \(k^{-1}\sum_{t\in S}\delta_{t/v}\) has density \(\mathbf1_{[1/(L+2),1]}\) or, only when \(L=1\), the constant \(2/3\). The upper interval occurs for every \(L\). For \(L>1\), the symmetric difference of any extremizing subset with \(T\cap(v/(L+2),v]\) is \(o(k)\).
+\end{theorem}
+
+In the reflected construction for Erd\H{o}s problem 864, \(S\cup(-S)\) has only its central sum repeated if \(S\) is positive Sidon and has no ordinary solution of \(x+y+z=w\). Indeed same-sign sums are unique, mixed-sign nonzero sums are unique by the Sidon difference property, and a collision between the two types rearranges to the four-variable equation. Erd\H{o}s and Freud studied such symmetric constructions \cite{ef}. The problem discussion records the reduction, shifted Singer experiments, and a parity obstruction \cite{board}. Our result gives the exact asymptotic retention fraction for the stated three parents. In the fixed ambient interval \([-v,v]\), the largest such reflection from one parent has size \((4/3+o(1))k=(2\sqrt2/3+o(1))\sqrt{2v+1}\), below the ordinary interval Sidon coefficient one. Arbitrary integer constructions and changes of the ambient span are outside this conclusion.
+
+Related counting results distinguish the equation from the use of an arbitrary subset. A recent companion counts solutions of weighted four-variable equations throughout the three parents \cite{weighted}. Davis studies deletion caused by adjoining an outside point under the Sidon condition, using related finite-field triple counts \cite{davis}. Ortega and Prendiville prove Fourier uniformity for arbitrary extremal Sidon sets and give applications in five or more variables \cite{op}. Jing and Wu study the minimum, over arbitrary integer parents of fixed size, of their largest \((k,\ell)\)-sum-free subset \cite{jing}. Here the parents are fixed cyclic constructions and the question concerns their relative maxima. Our proof permits two independently specified, arbitrary bounded weights in the four-variable count. This supplies a local restriction even for subsets whose membership is unknown.
+
+\section{Mixing two marked positions}
+For a modular solution in \(T\) let \(s_i\in[0,1]\) be its physical integer coordinate divided by \(v\), in slot order \(x,y,z,w\). For now impose the equation modulo \(v\). The three input coordinates parametrize the solution torus under \(s_w=Ls_x+s_y+s_z\bmod1\); their normalized Haar probability is our unweighted continuum model. If the coordinates at \(x,w\) are specified, freely choosing the coordinate at \(y\) determines \(z\).
+
+\begin{lemma}\label{lem:mix}
+For the equation \(Lx+y+z=w\) modulo \(v\), choose the distinguished input \(x\) and any one other slot. Give the two chosen slots weights \(\alpha,\beta\) with absolute value at most one. Suppose their respective empirical measures, with normalization \(1/k\), converge weakly to \(A(s)\,ds,B(s)\,ds\). For each family the normalized weighted measure of modular solutions, with normalization \(1/k^2\), tends to the continuum torus law multiplied by \(A(s_i)B(s_j)\), where \(i,j\) are the weighted slots. The assertion also applies to unit weights and marginal limits \(A=B=1\).
+\end{lemma}
+
+Here and below the field and affine parameters may vary freely. Ordinary marked marginals tend to uniform measure: a nonprincipal character sum over a parent is \(O(\sqrt{k})\). For Singer this follows by expanding its squared modulus and using the perfect difference property. In Bose--Chowla the missing nonzero differences form the subgroup \(\F_q^\times\) apart from its identity: a ratio of two trace-one points belongs to the ground field only at equality, and counting the remaining differences gives equality with the complement. Expansion again gives the bound. In Ruzsa the sum is an ordinary mixed Gauss sum on \(\F_p^\times\). A change of unit generator and translation permutes characters and contributes a unit factor. In particular every unweighted subsequential marginal of a retained subset has density between zero and one.
+
+To prove the lemma for a fixed pair of the stated weighted slots, write \(K_{u,s}(m)\) for the sum of the physical characters of frequency \(m\) on one specified unweighted slot, when the weighted parameters are fixed at \(u,s\). One term is counted for each modular completion. Frequencies on the two initially weighted indices may be absorbed in their weights. It suffices by Fourier approximation to prove that \(K(m)\) has bilinear sum \(o(k^2)\) for each fixed integer \(m\ne0\), uniformly in bounded weights. At \(m=0\) the same assertion applies after subtracting the constant kernel 1. The limiting unweighted coordinate is then uniform conditionally on the two weighted coordinates. This proves Lemma~\ref{lem:mix} by symmetry between the two inputs of coefficient one. The finite-field arguments below bound these bilinear errors by \(O_L(k^{7/4})\).
+
+\section{The Ruzsa kernels}
+Write \(\psi\) for a nonprincipal additive character of \(\F_p\). A physical character of fixed integer frequency \(m\ne0\), read at the original graph parameter \(Y\), takes the form \(\zeta\psi(cY)\chi(Y)\) with \(|\zeta|=1\), \(\chi\) multiplicative, and \(c\ne0\) once \(p>|m|\). This follows by decomposing the physical character under the Chinese remainder isomorphism; its additive frequency is multiplied by a unit from the affine dilation.
+
+\paragraph{Two input slots.}
+At raw source parameters \(u,s\ne0\), the difference of the output and the third input has group coordinates \((Hu^Ls,Lu+s+D)\) for constants \(H\ne0,D\). Indeed the raw difference equals \(L\) times the first original index plus the second and \((L+1)a^{-1}b\). Its third input parameter equals
+\[
+ Y_u(s)=\frac{Lu+s+D}{Hu^Ls-1}
+\]
+when the denominator and numerator are nonzero. We may take \(p>L\). At most \(L+1\) rows satisfy \(Hu^L(Lu+D)=-1\), making this fractional linear transformation constant. Discard them and the \(O(1)\) omitted columns in each regular row. A zero modular difference arises at the simultaneous vanishing of numerator and denominator, in \(O_L(1)\) source pairs, each contributing \(k\) completions. The total discarded contribution is \(O(p)\), including the regular completions in the exceptional rows.
+
+For \(m\ne0\), the off-diagonal Gram sum on distinct regular rows is a rational mixed character sum with additive argument \(c(Y_u-Y_{u'})\). The simple poles \(1/(Hu^L),1/(H(u')^L)\) differ except for at most \(L\) partners in each row. Those partners cost \(O(p)\) apiece. A simple pole prevents Artin--Schreier degeneracy, including after a tame multiplicative twist. The mixed Weil bound is \(O(\sqrt p)\) uniformly \cite{hybrid,curve}. A diagonal entry of the Gram matrix is at most \(p\). The maximum absolute row sum of \(KK^*\) is \(O(p^{3/2})\). By the spectral norm bound and Cauchy--Schwarz, the bilinear sum is \(O(p^{7/4})\) for weights bounded by one on each side. For \(m=0\) the kernel is identically one apart from the preceding \(O(p)\) modifications.
+
+\paragraph{An input and the output.}
+With original parameters \(u,s\ne0\) in the input and output slots, the other two input parameters \(y,z\) satisfy
+\[
+ y+z=s-Lu+D,\qquad yz=Hs/u^L,\qquad
+ F_u(s)=(s-Lu+D)^2-4Hs/u^L
+\]
+for constants \(H\ne0,D\), now from the raw shift \(-(L+1)a^{-1}b\). Over odd characteristic the discriminant of \(F_u\) as a polynomial in \(s\) is \(16H(u^L(Lu-D)+H)/u^{2L}\). At most \(L+1\) rows are degenerate. For a fixed finite branch value \(s_0\), a row \(u'\) with this branch satisfies the degree-\(L+2\) equation \((u')^L(s_0-Lu'+D)^2-4Hs_0=0\). Thus each regular row has \(O(1)\) partners with intersecting branch loci.
+
+Two regular rows with disjoint branch loci give a geometrically connected biquadratic cover of the \(s\)-line: neither square class of \(F_u,F_{u'}\) or their product is trivial. Four simple branch points, each with two places of index two, give genus one by Riemann--Hurwitz. Both monic quadratics split at infinity over the local field, yielding four sheets there. On each individual cover one root \(y\) has a simple pole with leading term \(s\), and the other is finite by the product equation. Hence on a mixed infinity sheet of the fiber product \(c(y-y')\) has a simple pole. The zeros and poles of the multiplicative twists can only lie above \(s=0,\infty\). The curve character estimate \cite{curve} bounds the off-diagonal Gram sum by \(O(\sqrt p)\). The singular fibers and branch points alter this comparison with the normalized smooth curve by \(O(1)\) terms per entry. The \(O(1)\) exceptional partners in each row contribute \(O(p)\) per entry, and the previous norm estimate follows. At \(m=0\) the count at \(s\ne0\) is \(1+\eta(F_u(s))\), where \(\eta(0)=0\) for the quadratic character. For the centered kernel the off-diagonal Weil estimate follows from the nonsquare product \(F_uF_{u'}\). Removing \(O(1)\) bad rows costs \(O(p)\), since all completions number at most two for any specified pair. This completes the Ruzsa case.
+
+\input{toric}
+
+\section{From two slots to the extremal constant}
+On the ordinary simplex \(D_0=\{(x,y,z):x,y,z>0,\ Lx+y+z<1\}\), put \(w=Lx+y+z\). Cutting the modular law to \(D_0\) discards the other possible integer lifts. Boundary faces and coinciding coordinates have limiting measure zero by the unweighted assertion of Lemma~\ref{lem:mix}. A bounded weight cannot affect this boundary estimate.
+
+Pass to a subsequence with weak retained-mark limit \(g(s)\,ds\), \(0\le g\le1\). On any pairwise-distinct solution write \(J_x,J_y,J_z,J_w\) for its retained indicators. Since the four cannot all be one,
+\[
+ J_x(J_y+J_z+J_w)\le2J_x .
+\]
+Integrate after multiplying by any nonnegative continuous test supported inside \(D_0\). Lemma~\ref{lem:mix} applied to each term, including a unit weight on the right, yields
+\[
+ g(x)\{g(y)+g(z)+g(w)\}\le2g(x)
+ \quad\text{for almost every }(x,y,z)\in D_0.                 \tag{1}
+\]
+
+For positive total mass, let \(a\) be the essential infimum of the support of \(g\), and \(G(t)=\int_0^t g\). Substituting \(z=w-Lx-y\), Fubini gives (1) for almost every \(w\) and almost every admissible \((x,y)\). Set \(b=(L+2)a\). For a good \(w>b\) and almost every \(x>a\) with \(g(x)>0\) and \(Lx<w-2a\), integrate over \(a<y<w-Lx-a\) to obtain
+\[
+ (w-Lx-2a)g(w)+2G(w-Lx-a)\le2(w-Lx-2a).
+\]
+Here \(G(a)=0\). There are good \(x\downarrow a\), since the positive set has positive measure in every right neighborhood of \(a\). By continuity of \(G\), and then \(G(w-(L+1)a)\ge G(w)-(L+1)a\), it follows that
+\[
+ (w-b)G'(w)+2G(w)\le2w-2a .
+\]
+Put \(P(w)=(2w+(L-1)a)/3\). This affine function satisfies the last differential equation with equality; hence \(((w-b)^2(G(w)-P(w)))'\le0\) almost everywhere on \((b,1)\) if \(b<1\). The expression vanishes at \(b\) and is absolutely continuous. We get \(G(w)\le P(w)\) there. For \(w\le b\) the same bound follows from \(G(w)\le(w-a)_+\). In particular,
+\[
+ G(1)\le\min\{1-a,\ (2+(L-1)a)/3\}\le\frac{L+1}{L+2}.
+\]
+For \(L>1\) the decreasing and increasing affine bounds intersect only at \(a=1/(L+2)\). Equality forces this \(a\) and full density above it. Weak convergence to that indicator, together with ambient equidistribution and the null boundary of the two intervals, forces \(o(k)\) marks in the symmetric difference. More quantitatively, let \(C=(L+1)/(L+2)\), \(a_*=1/(L+2)\), and \(\delta=C-G(1)\). The affine upper bound gives \((a_*-a)_+\le3\delta/(L-1)\). Hence \(G(a_*)\le3\delta/(L-1)\) and \(\int_0^1|g-\mathbf1_{[a_*,1]}|\le(1+6/(L-1))\delta\). Along finite parents the same defect estimate holds with an additional uniform \(o(1)\), by compactness and the null boundary of the interval.
+
+For \(L=1\), equality is impossible if \(a>1/3\); at \(a=1/3\) the upper interval is full. If \(a<1/3\), monotonicity of \((w-3a)^2(G(w)-2w/3)\) forces \(G(w)=2w/3\) throughout \((3a,1)\). When \(a>0\), equality in the discarded tail bound \(G(w)-G(w-2a)\le2a\) would force \(g=1\) almost everywhere in \((w-2a,w)\) for almost every \(w>3a\), contradicting \(g=2/3\) on the nonempty overlap with \((3a,1)\). Thus \(a=0\) and \(g=2/3\) almost everywhere. Realization of this second weak profile is open here.
+
+Finally \(T\cap(v/(L+2),v]\) contains \(((L+1)/(L+2)+o(1))k\) marks by parent equidistribution. Its least possible \(Lx+y+z\) exceeds \(v\). The subsequence argument applies to all choices of affine parameters, proving the uniform assertion in Theorem~\ref{thm:main}.
+
+\input{counting}
+
+\section*{Computational verification and AI-use disclosure}
+The accompanying exact checks test the field reductions and finite extremal subproblems. At each \(L=1,2,3,4,5,8\), both extremal sizes were computed in 44,900 affine parameter pairs across 32 choices of family and field order through 23. All translations and unit dilations were included at listed orders up to 11. A separate subset enumeration tested 488,208 subsets across these six weights at field orders up to five. The field checks used weights up to five and included 29,870 toric row coefficients, 9,469 toric and 826,268 Ruzsa smooth fiber-product Hasse tests, and 8,974,666 Ruzsa ordered input-row pairs. Supplementary files specify the finite ranges and samples. The principal directed the investigation. OpenAI Codex (GPT-6) developed the proofs, programs and manuscript, and separate AI research agents tested the arguments. The theorem rests on the written proof and the cited character bounds. External peer review and formal proof verification remain outstanding.
+
+\begin{thebibliography}{99}
+\bibitem{singer} J. Singer, A theorem in finite projective geometry and some applications to number theory, \emph{Trans. Amer. Math. Soc.} 43 (1938), 377--385. \href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{Article}.
+\bibitem{bose} R. C. Bose and S. Chowla, Theorems in the additive theory of numbers, \emph{Comment. Math. Helv.} 37 (1962/63), 141--147. \href{https://doi.org/10.1007/BF02566968}{Article}.
+\bibitem{ruzsa} I. Z. Ruzsa, Solving a linear equation in a set of integers. I, \emph{Acta Arith.} 65 (1993), 259--282. \href{https://doi.org/10.4064/aa-65-3-259-282}{Article}.
+\bibitem{ef} P. Erd\H{o}s and R. Freud, On sums of a Sidon-sequence, \emph{J. Number Theory} 38 (1991), 196--205. \href{https://doi.org/10.1016/0022-314X(91)90083-N}{Article}.
+\bibitem{board} Left to Solve, research notes 124656 and 806888 on \href{https://lefttosolve.com/p/Erdos864.erdos_864}{Erd\H{o}s problem 864}. See the \href{https://www.erdosproblems.com/864}{problem statement}.
+\bibitem{calkin} N. J. Calkin and A. C. Taylor, Counting sets of integers, no \(k\) of which sum to another, \emph{J. Number Theory} 57 (1996), 323--327. \href{https://doi.org/10.1006/jnth.1996.0051}{Article}.
+\bibitem{containers} D. Saxton and A. Thomason, Hypergraph containers, \emph{Invent. Math.} 201 (2015), 925--992. \href{https://doi.org/10.1007/s00222-014-0562-9}{Article}.
+\bibitem{jing} Y. Jing and S. Wu, The largest \((k,\ell)\)-sum-free subsets. \href{https://arxiv.org/abs/2001.05632}{Author manuscript}.
+\bibitem{op} M. Ortega and S. Prendiville, Extremal Sidon sets are Fourier uniform, with applications to partition regularity, \emph{J. Th\'eor. Nombres Bordeaux} 35 (2023), 115--134. \href{https://doi.org/10.5802/jtnb.1239}{Article}.
+\bibitem{davis} C. Davis, Erd\H{o}s--Kr\"uckeberg conjecture, section on triple representations and deletion in three classical cyclic sets. \href{https://itsdavis.com/solved-conjectures/docs/erdos-kruckeberg-research/}{Research note}.
+\bibitem{weighted} J. Johnson, Weighted four-variable counts in three classical cyclic Sidon constructions, 2026. \href{https://doi.org/10.5281/zenodo.24766075}{Companion preprint}.
+\bibitem{hybrid} F. N. Castro and C. J. Moreno, Mixed exponential sums over finite fields, \emph{Proc. Amer. Math. Soc.} 128 (2000), 2529--2537. \href{https://doi.org/10.1090/S0002-9939-00-05441-1}{Article}.
+\bibitem{curve} R. R. Farashahi, P.-A. Fouque, I. E. Shparlinski, M. Tibouchi and J. F. Voloch, Indifferentiable deterministic hashing to elliptic and hyperelliptic curves, \S4, Lemma 1. \href{https://www.normalesup.org/~tibouchi/papers/welldistributed.pdf}{Article}.
+\end{thebibliography}
+\end{document}
