@@ -9,15 +9,50 @@
 \newcommand{\Z}{\mathbb Z}
 \title{Subsets avoiding \(2x+2y+z=w\) in three classical cyclic Sidon constructions}
 \author{Jamar Johnson}
-\date{December 2, 2026}
+\date{Version 2, December 3, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-The largest subset of an affine integer lift of a planar Singer set, quadratic Bose-Chowla set or Ruzsa set that avoids \(2x+2y+z=w\) has relative size \(4/5+o(1)\). Keeping the marks above one fifth of the modulus attains the bound. Every extremizing sequence differs from this upper interval in a vanishing proportion of marks. The result includes both conventions on repeated coordinates, every prime power for the two toric families and every prime field for Ruzsa. For Singer and Bose-Chowla in odd characteristic, the required two-coordinate estimates use a quartic cover of geometric monodromy \(S_4\), including its wild branch in characteristic three. Frobenius squaring gives a separate reduction in characteristic two. The Ruzsa construction uses a degree-three cover.
+For every fixed integer \(A\ge2\), the largest subset of an affine lift of the planar Singer, quadratic Bose--Chowla or Ruzsa parent avoiding ordinary solutions to \(Ax+2y+z=w\) has relative size \((A+2)/(A+3)+o_A(1)\), uniformly over translations and unit dilations as the field order grows. Hancock and Treglown established this density in the full integer interval. Keeping the marks above \(v/(A+3)\), where \(v\) is the cyclic period, attains the limit. Every asymptotically maximizing subset differs from that upper interval in \(o(k)\) of the \(k\) marks, under either convention on repeated coordinates. The proof extends the quadratic and quartic row estimates of the first version, treats exceptional Frobenius coefficients by changing the distinguished input, and uses a cubic cover for the Ruzsa parent. The toric result holds along every sequence of prime powers.
 \end{abstract}
 
 \section{Statement and scope}
 In the Singer construction take the logarithms of the projective trace-zero line in \(\F_{q^3}^\times/\F_q^\times\), of order \(v=q^2+q+1\), so the set has \(k=q+1\) marks \cite{singer}. In the Bose-Chowla construction take the logarithms of \(\theta+\F_q\) in \(\F_{q^2}^\times\), where \(\theta\notin\F_q\), \(v=q^2-1\) and \(k=q\) \cite{bose}. In Ruzsa's construction take the diagonal of \(\F_p^\times\times\F_p\) under \(i\mapsto(h^i,i\bmod p)\) for a primitive root \(h\). Here \(v=p(p-1)\) and \(k=p-1\) \cite{ruzsa}. Call any resulting subset of \(\Z/v\Z\) \(D\). For a unit \(a\) and arbitrary \(b\) let \(T\) be the representatives of \(aD+b\) in \(\{1,\dots,v\}\). A Sidon set has unique unordered pair sums, with repetition within pairs allowed, and unique representations of nonzero differences.
+The first version established the case \(A=2\) \cite{first}. This version preserves that proof and gives the following extension, with constants allowed to depend on the fixed coefficient.
+\begin{theorem}\label{t:general}
+Fix an integer \(A\ge2\). For each of the three families and uniformly over its affine parameters, the largest size of a subset \(S\subseteq T\) avoiding the ordinary equation \(Ax+2y+z=w\) is
+\[
+ \left(\frac{A+2}{A+3}+o_A(1)\right)k .
+\]
+The same limit holds when only pairwise-distinct solutions are forbidden. Write \(I_A=T\cap(v/(A+3),v]\) and \(\Delta=(A+2)/(A+3)-|S|/k\). Under either convention
+\[
+ |S\triangle I_A|/k\le(2A+5)\Delta+o_A(1).
+\]
+The limit runs over prime powers for Singer and Bose--Chowla and over primes for Ruzsa.
+\end{theorem}
+The stability constant is an upper bound. For the full interval
+\(\{1,\ldots,n\}\), Hancock and Treglown already give the exact
+maximum \(n-\lfloor n/(A+3)\rfloor=\lceil(A+2)n/(A+3)\rceil\),
+attained by the integers greater than \(n/(A+3)\)
+\cite[Corollary 3.2(ii)]{ht}. Indeed group the first two input
+coefficients and take \(p=A+2,\ q=r=1\) in their result. Then
+\(q\mid p,\ p+q\ge rq\), and the remainder modulo \(q\) is zero,
+so their upper and lower bounds agree. Their unrestricted-coordinate
+convention allows \(x=y\). Our result transfers this density to
+every affine lift of the three prescribed sparse parents and gives
+stability, including when only pairwise-distinct solutions are forbidden.
+
+Other Sidon parents may themselves avoid the whole equation. Tung's
+Theorem~1.12 \cite{tung} produces modular Sidon sets of size
+\(\gg_A\sqrt N\) for infinitely many \(N\) with no nontrivial solution
+when no three or more coefficients sum to zero. For \(A,2,1,-1\)
+the only nonempty zero-sum subcollection is \(1,-1\), and no
+zero-sum partition covers the full list. Thus every solution counts
+as nontrivial there, and the constructed sets also avoid ordinary
+solutions. The choice of the three classical parents in
+Theorem~\ref{t:general} is essential to its scope.
+Section~\ref{sec:general} proves it using the row kernels in the
+following proof of the special case.
 \begin{theorem}
 For each family, uniformly in \(a,b\), the largest \(S\subseteq T\) containing no ordinary solution to \(2x+2y+z=w\) has size \((4/5+o(1))k\) as the field order tends to infinity. This remains true if only pairwise-distinct solutions are forbidden. Put \(I=T\cap(v/5,v]\). Under either convention one has
 \[
@@ -107,10 +142,20 @@ Bound each missing tail up to \(w\) by its length. The resulting inequality is \
 \]
 For \(\Delta=4/5-G(1)\), the second bound gives \(G(1/5)\le(1/5-a)_+\le4\Delta\); consequently \(\|g-\mathbf1_{[1/5,1]}\|_1=\Delta+2G(1/5)\le9\Delta\). An empty limit also satisfies the claimed bound. The interval endpoints have zero limiting mass, so subsequence compactness gives the uniform discrete inequality in the theorem. Finally the upper interval has \((4/5+o(1))k\) marks and every triple in it satisfies \(2x+2y+z>v\), proving sharpness under both conventions.
 
+\input{general_weight}
+
 \section*{Verification and AI use}
-Exact finite-field computations at odd field sizes through 19 tested 74,082 physical row coefficients. A separate check covered 370,524 derivative values and 339,088 rational critical incidences in ten prime fields through 61. Direct ordinary tests enumerated 730,024 subsets per convention over 4,598 affine parameter pairs in both constructions, including every unit dilation and translation at field sizes 2,3,4,5,7. The even-field modular reparametrization was also checked on 55,254 marked input triples. In six prime fields from 5 through 19, the Ruzsa checker verified 403,848 fiber identities, 148,522 quadratic and 150,262 normalized cubic point-count tests. A direct Ruzsa calculation checked 270,976 ordered triples in 712 affine lifts, including 881 ordinary completions. A separate three-family census computed the two extremal sizes at 44,900 affine parameter pairs from 32 parent/order choices through field order 23. Direct Python enumeration independently checked 81,368 subsets in its 1,902 small parameter pairs through order five. These finite ranges test the algebra and ordinary extraction. The proof of the limiting theorem uses the arguments above. The principal directed the investigation. OpenAI Codex (GPT-6) developed the proofs, computation and manuscript; separate AI reviewers examined the algebraic and continuum arguments. No formal verification or external referee report is claimed.
+Exact finite-field computations at odd field sizes through 19 tested 74,082 physical row coefficients. A separate check covered 370,524 derivative values and 339,088 rational critical incidences in ten prime fields through 61. Direct ordinary tests enumerated 730,024 subsets per convention over 4,598 affine parameter pairs in both constructions, including every unit dilation and translation at field sizes 2,3,4,5,7. The even-field modular reparametrization was also checked on 55,254 marked input triples. In six prime fields from 5 through 19, the Ruzsa checker verified 403,848 fiber identities, 148,522 quadratic and 150,262 normalized cubic point-count tests. A direct Ruzsa calculation checked 270,976 ordered triples in 712 affine lifts, including 881 ordinary completions. A separate three-family census computed the two extremal sizes at 44,900 affine parameter pairs from 32 parent/order choices through field order 23. Direct Python enumeration independently checked 81,368 subsets in its 1,902 small parameter pairs through order five. These finite ranges test the algebra and ordinary extraction. The proof of the limiting theorem uses the arguments above. For the variable coefficient the toric check compared 1,778,620 physical input triples, 225,362 modular completions and 892,378 Frobenius-permuted triples across eight weights at field orders 2,3,4,5,7,8,9. It tested 85,096 Ruzsa row cells and all 77,874 modular completions among them, and 594 intermediate binomial conditions through weight 100. An independently written branch check inverted 230,930 rational residual-value incidences at seven field orders through 27 and ten weights. Its characteristic-three checks included 140,100 index-three and 6,420 index-four parameter instances. These are checks over the listed finite fields; geometric monodromy and the asymptotic conclusion use the proof. The principal directed the investigation. OpenAI Codex (GPT-6) developed the proofs, computation and manuscript; separate AI reviewers examined the algebraic and continuum arguments. No formal verification or external referee report is claimed.
 
 \begin{thebibliography}{9}
+\bibitem{ht} R. Hancock and A. Treglown, On solution-free sets of
+integers II, \emph{Acta Arith.} 180 (2017), 15--33. \href{https://doi.org/10.4064/aa8522-6-2017}{Journal article};
+Corollary 3.2(ii), also Corollary 15(ii) in the
+\href{https://arxiv.org/abs/1611.08498}{author preprint}.
+\bibitem{tung} N. Tung, Linear equations and chromatic thresholds in
+\(B_h\) sets, \href{https://arxiv.org/abs/2606.30767v2}{arXiv:2606.30767v2},
+Theorem~1.12.
+\bibitem{first} J. Johnson, Subsets avoiding $2x+2y+z=w$ in three classical cyclic Sidon constructions, version 1 (2026). \href{https://doi.org/10.5281/zenodo.24766866}{Original version}.
 \bibitem{singer} J. Singer, A theorem in finite projective geometry and some applications to number theory, \emph{Trans. Amer. Math. Soc.} 43 (1938), 377-385. \href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{Article}.
 \bibitem{bose} R. C. Bose and S. Chowla, Theorems in the additive theory of numbers, \emph{Comment. Math. Helv.} 37 (1962/63), 141-147. \href{https://doi.org/10.1007/BF02566968}{Article}.
 \bibitem{ruzsa} I. Z. Ruzsa, Solving a linear equation in a set of integers. I, \emph{Acta Arith.} 65 (1993), 259-282. \href{https://doi.org/10.4064/aa-65-3-259-282}{Article}.

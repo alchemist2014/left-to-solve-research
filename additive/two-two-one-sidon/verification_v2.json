@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "previous_version_doi": "10.5281/zenodo.24766866",
+  "scope": "companion Python checkers for the general coefficient extension",
+  "comparison": "fresh standard-library Python stdout, byte-for-byte against the packaged JSON",
+  "replays": [
+    {
+      "source": "general_rows.py",
+      "source_sha256": "715fecdb8edd1aca33f763495b5ad9588819b3ef557d9bc89798a22c99d0f4e2",
+      "expected": "general_rows.json",
+      "matched_output_sha256": "5b836e9cd5ecae3c7ad83e747133477897daf492aac43faafe0515fd9a205a2b"
+    },
+    {
+      "source": "general_branch.py",
+      "source_sha256": "611719fc611aa0116911926b4351faa05e12ba19f92da3be3efdd8976d3ee36e",
+      "expected": "general_branch.json",
+      "matched_output_sha256": "37433226a276be796e025e74372bd3ee3cae57c9d60eac08c9e5c25c4b64bf02"
+    }
+  ],
+  "pdf_sha256": "76a1895d3b26b293cbd1565aa85e43ada00df73d6b246ca69049111258a34f73"
+}

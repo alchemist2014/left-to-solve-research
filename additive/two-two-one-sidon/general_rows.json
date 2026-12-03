@@ -1,0 +1,58 @@
+{
+  "toric_modular_solutions": 225362,
+  "frobenius_triples": 892378,
+  "toric_physical_triples": 1778620,
+  "ruzsa_row_cells": 85096,
+  "ruzsa_modular_solutions": 77874,
+  "binomial_tests": 594,
+  "char_three_exceptional_translates": [
+    [
+      "bose",
+      3,
+      3,
+      6
+    ],
+    [
+      "bose",
+      3,
+      9,
+      2
+    ],
+    [
+      "bose",
+      9,
+      3,
+      55
+    ],
+    [
+      "bose",
+      9,
+      9,
+      25
+    ],
+    [
+      "singer",
+      3,
+      3,
+      0
+    ],
+    [
+      "singer",
+      3,
+      9,
+      0
+    ],
+    [
+      "singer",
+      9,
+      3,
+      0
+    ],
+    [
+      "singer",
+      9,
+      9,
+      0
+    ]
+  ]
+}

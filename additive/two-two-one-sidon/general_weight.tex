@@ -1,0 +1,224 @@
+\section{Changing the first coefficient}\label{sec:general}
+
+We prove Theorem~\ref{t:general}. First consider the modular equation.
+In the original physical coordinates one of the inputs \(x,y\) will
+be distinguished. We require the analogue of Lemma~\ref{mix} for
+each of the three pairs containing that input. With \(x\) distinguished
+the three pairs are \((x,y),(x,z),(x,w)\), and we can take the free
+coordinate to be \(z,y,y\), respectively. With \(y\) distinguished
+these become \((y,x),(y,z),(y,w)\) with free coordinates \(z,x,x\).
+In each case the omitted coordinate follows without division.
+
+\paragraph{Odd-characteristic toric estimates.}
+Let the characteristic be \(p>2\) and assume \(A\) is not a power of
+\(p\). In the line coordinates above take
+\[
+ U=H u^A,\qquad V=K(1-u)^A,
+\]
+where \(u\) corresponds to the distinguished first physical input
+and \(H,K\ne0\) absorb the raw cyclic shift and the chart signs.
+The row maps \(Z(Y),T(Y)\), their degrees two and four, and their
+derivatives in the free variable \(Y\) are the same rational
+functions of \(U,V,Y\) as before. We verify all exceptional-row
+estimates after this change of parameters. The constants in this
+section may depend on \(A\).
+
+Write \(A=p^h b\), \(p\nmid b\). Here \(b\ge2\). In
+\((1-u)^A=(1-u^{p^h})^b\), the coefficient at the strictly
+intermediate degree \(p^h\) is \(-b\ne0\). Hence
+\(1,u^A,(1-u)^A\) are linearly independent. Excluding boundaries,
+\(U=1,V=1\) or \(U=V\) therefore removes \(O_A(1)\) rows.
+For \(j=2,3\) and \(c,d\ne0\) we also need the uniform bound
+\[
+ \#\{(u,Y):u^AY^j=c,\ (1-u)^A(1-Y)^j=d\}\le 2Aj
+\]
+over the algebraic closure. With \(g=\gcd(A,j)\), each of at most
+\(g\) reduced components of the first torus equation is parametrized
+by \(u=u_0 t^{j/g},\ Y=Y_0t^{-A/g}\). The reduced exponents are
+coprime, so the parameter covers the component, also in positive
+characteristic. Multiplying the second equation by \(t^{Aj/g}\)
+gives a nonzero polynomial of degree \(2Aj/g\), with nonzero leading
+coefficient. This proves the bound, in particular for cancellations
+of the row maps (\(j=2\)).
+
+For \((x,y)\) one of the simple zeros \(1\pm1/\sqrt V\) gives
+isolated character ramification. At this fixed nonboundary \(Y\)
+the conditions \(V'(1-Y)^2=1,\ U'Y^2=1,\ U'Y^2=V'(1-Y)^2\)
+on a partner row are nonidentities of degree at most \(A\). For
+\((x,z)\) the product of the two quadratic branch values is \(1/U\),
+so only boundedly many partners share their branch pair. At
+\(t=1-1/V\ne0,1\) the first sheet \(Y=0\) is unramified.
+The corresponding partner discriminant
+\[
+ U'V't^2+(U'-V'-U'V')t+V'
+\]
+has degree \(2A\) with nonzero leading term proportional to \(t(t-1)\);
+the three partner boundary conditions in the quadratic proof are
+also nonidentities by the independence just proved. This preserves
+the geometrically integral quadratic fiber product and the simple
+zero required for every nonprincipal free character.
+
+For \((x,w)\) write \(C(r)=Ur^3+V(1-r)^3-1\). At a residual
+critical root the two target components are \(Ur^3\) and \(V(1-r)^3\).
+In the fiber polynomial, the coefficients of powers two, three and
+four after shifting \(Y=r\) and dividing by the leading coefficient
+are \(-3r(1-r),4r-2,1\), as in the quartic calculation above.
+For \(p\ge5\) a multiple residual root would imply
+\(Ur^2=V(1-r)^2=1\), an excluded cancellation. Two distinct roots
+with a common residual value would have \(r/r'\) and
+\((1-r)/(1-r')\) distinct nonidentity cube roots of unity.
+Solving these two linear equations leaves finitely many constant
+values of \(r\); by polynomial independence no fixed nonboundary
+\(r\) solves \(C(r)=0\) on every row. Removing these boundedly many
+rows leaves six simple branch values. The inertia transpositions
+generate a transitive subgroup and hence \(S_4\). For \(p=3\) remove
+the rows with the constant critical root \(r=-1\), again a nonidentity.
+The remaining residual ramification index is three, by the coefficient
+of the cubic term. Together with the tame transposition over zero,
+this gives \(S_4\) by the group argument above.
+
+Fix a moving residual value \(\tau\ne0,1\). A partner sharing it
+solves the displayed torus system with \(j=3\), \(c=\tau/H\) and
+\(d=(1-\tau)/K\). Hence there are only \(O_A(1)\) such partners.
+Otherwise the geometric \(S_4\) closures differ. Their intersection
+is proper and the corresponding nontrivial normal subgroup of
+\(S_4\) is transitive in the four-sheet action. The quartic fiber
+product is therefore geometrically integral. Its normalization has
+genus at most nine and pairs the double point above zero in the first
+row with an unramified simple sheet in the second. The resulting
+simple character zero, including in characteristic three, gives
+the same tame rank-one square-root bound as before.
+
+The discarded \(O_A(1)\) rows cost \(O_A(q)\) actual solutions.
+For fixed \(x\), a choice of \(y\) specifies \(w-z=Ax+2y\),
+with at most one completion unless this difference is zero. At most
+two \(y\)'s give zero since the modulus has at most two elements
+killed by two. The original proof of Lemma~\ref{mix} now applies:
+the nonprincipal and centered principal kernels have generic Gram
+entries \(O_A(\sqrt q)\), exceptional entries \(O_A(q)\) at boundedly
+many partners per row, and bilinear error \(O_A(q^{7/4})\). For the
+toric constructions this holds uniformly for all nonprincipal free
+characters.
+
+\paragraph{Frobenius permutations.}
+Choose the canonical toric parent \(D\), translating the Bose line to
+trace one if necessary. Frobenius gives \(pD=D\) in cyclic indices;
+\(p\) is coprime to the period for both families. Undoing a common
+physical affine map \(t_i=l d_i+b\) gives
+\[
+ d_w=A d_x+2d_y+d_z+(A+2)l^{-1}b .
+\]
+In characteristic two permute the raw input \(d_y\) by
+\(d_y'=2d_y\). This gives the one-weight congruence with coefficient
+\(L=A\), with \(x\) still distinguished. In odd characteristic with
+\(A=p^h,\ h\ge1\), permute \(d_x'=A d_x\) and use the one-weight
+congruence with \(L=2\), with physical \(y\) distinguished instead.
+Both applications use the toric \emph{row estimates} for \(Lx+y+z=w\)
+in \cite[Lemma~2 and its toric proof in Section~4]{previous}. They allow an arbitrary raw cyclic shift: in
+the torus equations it supplies nonzero constants in the row maps,
+the exceptional-polynomial estimates there are uniform in those
+constants, and the equations descend for every actual raw shift.
+In particular, no divisibility of the shift by the coefficient sum
+of the reduced equation is required.
+
+An arbitrary marked-slot weight is relabeled by a permutation.
+A nonprincipal free character composed with inverse doubling or
+inverse \(A\) remains nonprincipal, even when its frequency varies
+with the field. Principal centering and weight sums are preserved.
+For the pair consisting of the new distinguished input and the
+output, the dependent slot is still
+\(z=w-Ax-2y\) in physical coordinates. Thus the row estimate
+yields precisely the three required anchored pair limits in the
+original coordinates. Ordinary inequalities are imposed only after
+this transfer. The distinction matters, for instance in characteristic
+three with \(A=3^h\) and \(H=K=-1\): \(C(-1)=0\) identically, and
+the regular residual fiber then has index four. These parameters
+actually occur in the two affine families. The slot permutation
+avoids this exceptional quartic.
+
+\paragraph{Ruzsa rows.}
+Along the Ruzsa primes take \(p>A+3\), and also \(p>|m|\) for the
+fixed nonzero physical test frequency \(m\). For distinguished \(x\)
+with field coordinate \(u\), replace the row parameters in
+Section~\ref{sec:ruzsa} by \(U=Hu^A,\ B=Au+D\). Thus
+\[
+ s=Uy^2z=B+2y+z,\qquad
+ Z(y)=\frac{2y+B}{Uy^2-1},\quad T(y)=Uy^2 Z(y).
+\]
+The exclusions \(B=0,\ UB^2=4\) have degrees one and \(A+2\).
+At a singular row, at most one \(y\) cancels numerator and
+denominator simultaneously, costing \(O(p)\) completions for the
+entire row. The pole sets in the \((x,y)\) kernel coincide only
+when \((u')^A=u^A\). For the quadratic \(Z\)-map, a common
+nonzero branch value \(t\) obeys \(1+U't(t+B')=0\), of degree
+\(A+1\) in \(u'\) with leading coefficient \(HAt\ne0\).
+For the cubic \(T\)-map its moving branch value
+\(\tau=3r+B=Ur^3\) forces
+\[
+ H(u')^A(\tau-Au'-D)^3-27\tau=0,
+\]
+of degree \(A+3\). Thus each row has \(O_A(1)\) exceptional partners.
+For different cubic branch loci the cubic remains irreducible over
+the partner's cubic field: a factorization would give a root and an
+embedding between the two degree-three fields over the base, hence
+an isomorphism and identical branch loci. The mixed sheets with
+one simple additive pole, the tame multiplicative factors, and the
+principal centering in Section~\ref{sec:ruzsa} are unchanged. We
+obtain \(O_A(p^{7/4})\) bilinear error for the required fixed modes.
+
+\paragraph{The ordinary profile.}
+Use \((\alpha,\beta)=(A,2)\) when \(x\) is distinguished and
+\((2,A)\) after interchanging input names when \(y\) is distinguished.
+Write \(s=\alpha+\beta+1=A+3\). Passing to subsequences also fixes
+this choice. The three anchored limits and one-mark equidistribution
+give the retained profile \(0\le g\le1\) and, on the ordinary simplex
+\(w=\alpha x+\beta y+z<1,\ x,y,z>0\),
+\[
+ g(x)\{g(y)+g(z)+g(w)\}\le2g(x)
+ \quad\text{almost everywhere}.
+\]
+Indeed the discrete retained indicators satisfy the analogous
+inequality on all pairwise-distinct solutions. The unweighted limiting
+Haar measure gives zero mass to coordinate coincidences and the
+simplex boundaries. Test with nonnegative continuous functions on
+the simplex and use the three pair estimates as in the special case.
+
+For a nonzero profile put \(a=\operatorname*{ess\,inf}\{t:g(t)>0\}\)
+and \(G(w)=\int_0^w g\). For almost every \(w>sa\), integrate over
+\(a<y<(w-\alpha x-a)/\beta\), with \(x>a\) a good point of the
+positive support sufficiently close to \(a\). Change variables to
+\(z=w-\alpha x-\beta y\), multiply by \(\beta\), and take such good
+\(x\downarrow a\), possible by Fubini and the definition of \(a\).
+The continuity of \(G\) gives
+\[
+ (w-sa)g(w)+\beta G((w-(\alpha+1)a)/\beta)+G(w-(\alpha+\beta)a)
+ \le 2(w-sa).
+\]
+Since \(G\) has slope at most one, bounding its two missing tails
+by their lengths yields
+\[
+ (w-sa)G'(w)+(\beta+1)G(w)\le(\beta+1)(w-a).
+\]
+The affine solution at equality is
+\(P(w)=((\beta+1)w+(\alpha-1)a)/(\beta+2)\).
+Above \(sa\), the derivative of \((w-sa)^{\beta+1}(G-P)\) is
+nonpositive and its initial value is zero. Below \(sa\) the bound
+\(G(w)\le(w-a)_+\le P(w)\) holds directly. Thus
+\[
+ G(1)\le\min\{1-a,P(1)\}\le1-1/s,
+\]
+where the branches meet at \(a=1/s\). With
+\(\delta=1-1/s-G(1)\), the second branch gives
+\(G(1/s)\le(1/s-a)_+\le(\beta+2)\delta/(\alpha-1)\).
+The symmetric difference in the limit is consequently
+\[
+ \delta+2G(1/s)\le[1+2(\beta+2)/(\alpha-1)]\delta.
+\]
+The zero profile satisfies this inequality as well. In the two
+orientations the constants are \(1+8/(A-1)\) and \(2A+5\);
+the latter bounds both for every \(A\ge2\).
+As the interval endpoints carry no limiting mass, subsequence
+compactness yields the stated uniform stability. Finally each input
+in \(I_A\) is strictly larger than \(v/(A+3)\), making \(Ax+2y+z>v\).
+Equidistribution gives \(|I_A|/k\to(A+2)/(A+3)\), proving sharpness
+for both avoidance conventions.

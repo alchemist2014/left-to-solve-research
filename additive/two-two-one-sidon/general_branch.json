@@ -1,0 +1,427 @@
+[
+  {
+    "q": 9,
+    "data": [
+      {
+        "weight": 2,
+        "branch_incidences": 343,
+        "max_per_fixed_value": 2,
+        "wild_rational_index3": 210,
+        "wild_rational_index4": 42
+      },
+      {
+        "weight": 3,
+        "branch_incidences": 343,
+        "max_per_fixed_value": 2,
+        "wild_rational_index3": 210,
+        "wild_rational_index4": 42
+      },
+      {
+        "weight": 4,
+        "branch_incidences": 343,
+        "max_per_fixed_value": 2,
+        "wild_rational_index3": 210,
+        "wild_rational_index4": 42
+      },
+      {
+        "weight": 5,
+        "branch_incidences": 343,
+        "max_per_fixed_value": 7,
+        "wild_rational_index3": 210,
+        "wild_rational_index4": 42
+      },
+      {
+        "weight": 6,
+        "branch_incidences": 343,
+        "max_per_fixed_value": 2,
+        "wild_rational_index3": 210,
+        "wild_rational_index4": 42
+      },
+      {
+        "weight": 7,
+        "branch_incidences": 343,
+        "max_per_fixed_value": 7,
+        "wild_rational_index3": 210,
+        "wild_rational_index4": 42
+      },
+      {
+        "weight": 8,
+        "branch_incidences": 343,
+        "max_per_fixed_value": 7,
+        "wild_rational_index3": 210,
+        "wild_rational_index4": 42
+      },
+      {
+        "weight": 9,
+        "branch_incidences": 343,
+        "max_per_fixed_value": 2,
+        "wild_rational_index3": 210,
+        "wild_rational_index4": 42
+      },
+      {
+        "weight": 10,
+        "branch_incidences": 343,
+        "max_per_fixed_value": 2,
+        "wild_rational_index3": 210,
+        "wild_rational_index4": 42
+      },
+      {
+        "weight": 12,
+        "branch_incidences": 343,
+        "max_per_fixed_value": 2,
+        "wild_rational_index3": 210,
+        "wild_rational_index4": 42
+      }
+    ]
+  },
+  {
+    "q": 27,
+    "data": [
+      {
+        "weight": 2,
+        "branch_incidences": 15625,
+        "max_per_fixed_value": 4,
+        "wild_rational_index3": 13800,
+        "wild_rational_index4": 600
+      },
+      {
+        "weight": 3,
+        "branch_incidences": 15625,
+        "max_per_fixed_value": 2,
+        "wild_rational_index3": 13800,
+        "wild_rational_index4": 600
+      },
+      {
+        "weight": 4,
+        "branch_incidences": 15625,
+        "max_per_fixed_value": 7,
+        "wild_rational_index3": 13800,
+        "wild_rational_index4": 600
+      },
+      {
+        "weight": 5,
+        "branch_incidences": 15625,
+        "max_per_fixed_value": 5,
+        "wild_rational_index3": 13800,
+        "wild_rational_index4": 600
+      },
+      {
+        "weight": 6,
+        "branch_incidences": 15625,
+        "max_per_fixed_value": 4,
+        "wild_rational_index3": 13800,
+        "wild_rational_index4": 600
+      },
+      {
+        "weight": 7,
+        "branch_incidences": 15625,
+        "max_per_fixed_value": 5,
+        "wild_rational_index3": 13800,
+        "wild_rational_index4": 600
+      },
+      {
+        "weight": 8,
+        "branch_incidences": 15625,
+        "max_per_fixed_value": 2,
+        "wild_rational_index3": 13800,
+        "wild_rational_index4": 600
+      },
+      {
+        "weight": 9,
+        "branch_incidences": 15625,
+        "max_per_fixed_value": 2,
+        "wild_rational_index3": 13800,
+        "wild_rational_index4": 600
+      },
+      {
+        "weight": 10,
+        "branch_incidences": 15625,
+        "max_per_fixed_value": 7,
+        "wild_rational_index3": 13800,
+        "wild_rational_index4": 600
+      },
+      {
+        "weight": 12,
+        "branch_incidences": 15625,
+        "max_per_fixed_value": 7,
+        "wild_rational_index3": 13800,
+        "wild_rational_index4": 600
+      }
+    ]
+  },
+  {
+    "q": 5,
+    "data": [
+      {
+        "weight": 2,
+        "branch_incidences": 27,
+        "max_per_fixed_value": 1
+      },
+      {
+        "weight": 3,
+        "branch_incidences": 27,
+        "max_per_fixed_value": 2
+      },
+      {
+        "weight": 4,
+        "branch_incidences": 27,
+        "max_per_fixed_value": 3
+      },
+      {
+        "weight": 5,
+        "branch_incidences": 27,
+        "max_per_fixed_value": 3
+      },
+      {
+        "weight": 6,
+        "branch_incidences": 27,
+        "max_per_fixed_value": 1
+      },
+      {
+        "weight": 7,
+        "branch_incidences": 27,
+        "max_per_fixed_value": 2
+      },
+      {
+        "weight": 8,
+        "branch_incidences": 27,
+        "max_per_fixed_value": 3
+      },
+      {
+        "weight": 9,
+        "branch_incidences": 27,
+        "max_per_fixed_value": 3
+      },
+      {
+        "weight": 10,
+        "branch_incidences": 27,
+        "max_per_fixed_value": 1
+      },
+      {
+        "weight": 12,
+        "branch_incidences": 27,
+        "max_per_fixed_value": 3
+      }
+    ]
+  },
+  {
+    "q": 7,
+    "data": [
+      {
+        "weight": 2,
+        "branch_incidences": 125,
+        "max_per_fixed_value": 2
+      },
+      {
+        "weight": 3,
+        "branch_incidences": 125,
+        "max_per_fixed_value": 7
+      },
+      {
+        "weight": 4,
+        "branch_incidences": 125,
+        "max_per_fixed_value": 2
+      },
+      {
+        "weight": 5,
+        "branch_incidences": 125,
+        "max_per_fixed_value": 2
+      },
+      {
+        "weight": 6,
+        "branch_incidences": 125,
+        "max_per_fixed_value": 10
+      },
+      {
+        "weight": 7,
+        "branch_incidences": 125,
+        "max_per_fixed_value": 2
+      },
+      {
+        "weight": 8,
+        "branch_incidences": 125,
+        "max_per_fixed_value": 2
+      },
+      {
+        "weight": 9,
+        "branch_incidences": 125,
+        "max_per_fixed_value": 7
+      },
+      {
+        "weight": 10,
+        "branch_incidences": 125,
+        "max_per_fixed_value": 2
+      },
+      {
+        "weight": 12,
+        "branch_incidences": 125,
+        "max_per_fixed_value": 10
+      }
+    ]
+  },
+  {
+    "q": 11,
+    "data": [
+      {
+        "weight": 2,
+        "branch_incidences": 729,
+        "max_per_fixed_value": 3
+      },
+      {
+        "weight": 3,
+        "branch_incidences": 729,
+        "max_per_fixed_value": 2
+      },
+      {
+        "weight": 4,
+        "branch_incidences": 729,
+        "max_per_fixed_value": 2
+      },
+      {
+        "weight": 5,
+        "branch_incidences": 729,
+        "max_per_fixed_value": 3
+      },
+      {
+        "weight": 6,
+        "branch_incidences": 729,
+        "max_per_fixed_value": 3
+      },
+      {
+        "weight": 7,
+        "branch_incidences": 729,
+        "max_per_fixed_value": 9
+      },
+      {
+        "weight": 8,
+        "branch_incidences": 729,
+        "max_per_fixed_value": 3
+      },
+      {
+        "weight": 9,
+        "branch_incidences": 729,
+        "max_per_fixed_value": 3
+      },
+      {
+        "weight": 10,
+        "branch_incidences": 729,
+        "max_per_fixed_value": 9
+      },
+      {
+        "weight": 12,
+        "branch_incidences": 729,
+        "max_per_fixed_value": 3
+      }
+    ]
+  },
+  {
+    "q": 13,
+    "data": [
+      {
+        "weight": 2,
+        "branch_incidences": 1331,
+        "max_per_fixed_value": 2
+      },
+      {
+        "weight": 3,
+        "branch_incidences": 1331,
+        "max_per_fixed_value": 10
+      },
+      {
+        "weight": 4,
+        "branch_incidences": 1331,
+        "max_per_fixed_value": 4
+      },
+      {
+        "weight": 5,
+        "branch_incidences": 1331,
+        "max_per_fixed_value": 3
+      },
+      {
+        "weight": 6,
+        "branch_incidences": 1331,
+        "max_per_fixed_value": 9
+      },
+      {
+        "weight": 7,
+        "branch_incidences": 1331,
+        "max_per_fixed_value": 3
+      },
+      {
+        "weight": 8,
+        "branch_incidences": 1331,
+        "max_per_fixed_value": 4
+      },
+      {
+        "weight": 9,
+        "branch_incidences": 1331,
+        "max_per_fixed_value": 13
+      },
+      {
+        "weight": 10,
+        "branch_incidences": 1331,
+        "max_per_fixed_value": 2
+      },
+      {
+        "weight": 12,
+        "branch_incidences": 1331,
+        "max_per_fixed_value": 22
+      }
+    ]
+  },
+  {
+    "q": 19,
+    "data": [
+      {
+        "weight": 2,
+        "branch_incidences": 4913,
+        "max_per_fixed_value": 3
+      },
+      {
+        "weight": 3,
+        "branch_incidences": 4913,
+        "max_per_fixed_value": 11
+      },
+      {
+        "weight": 4,
+        "branch_incidences": 4913,
+        "max_per_fixed_value": 3
+      },
+      {
+        "weight": 5,
+        "branch_incidences": 4913,
+        "max_per_fixed_value": 3
+      },
+      {
+        "weight": 6,
+        "branch_incidences": 4913,
+        "max_per_fixed_value": 12
+      },
+      {
+        "weight": 7,
+        "branch_incidences": 4913,
+        "max_per_fixed_value": 3
+      },
+      {
+        "weight": 8,
+        "branch_incidences": 4913,
+        "max_per_fixed_value": 3
+      },
+      {
+        "weight": 9,
+        "branch_incidences": 4913,
+        "max_per_fixed_value": 13
+      },
+      {
+        "weight": 10,
+        "branch_incidences": 4913,
+        "max_per_fixed_value": 3
+      },
+      {
+        "weight": 12,
+        "branch_incidences": 4913,
+        "max_per_fixed_value": 12
+      }
+    ]
+  }
+]
