@@ -1,0 +1,182 @@
+[
+  {
+    "q": 2,
+    "v": 7,
+    "unit_shift_pairs": 42,
+    "translation_classes": 2,
+    "minimum": 0,
+    "maximum": 4,
+    "zero": 21,
+    "total_ordered_solutions": 48
+  },
+  {
+    "q": 3,
+    "v": 13,
+    "unit_shift_pairs": 156,
+    "translation_classes": 4,
+    "minimum": 0,
+    "maximum": 8,
+    "zero": 60,
+    "total_ordered_solutions": 327
+  },
+  {
+    "q": 4,
+    "v": 21,
+    "unit_shift_pairs": 252,
+    "translation_classes": 2,
+    "minimum": 0,
+    "maximum": 10,
+    "zero": 84,
+    "total_ordered_solutions": 840
+  },
+  {
+    "q": 5,
+    "v": 31,
+    "unit_shift_pairs": 930,
+    "translation_classes": 10,
+    "minimum": 0,
+    "maximum": 18,
+    "zero": 195,
+    "total_ordered_solutions": 4890
+  },
+  {
+    "q": 7,
+    "v": 57,
+    "unit_shift_pairs": 2052,
+    "translation_classes": 12,
+    "minimum": 0,
+    "maximum": 28,
+    "zero": 192,
+    "total_ordered_solutions": 20142
+  },
+  {
+    "q": 8,
+    "v": 73,
+    "unit_shift_pairs": 5256,
+    "translation_classes": 8,
+    "minimum": 0,
+    "maximum": 37,
+    "zero": 369,
+    "total_ordered_solutions": 66177
+  },
+  {
+    "q": 9,
+    "v": 91,
+    "unit_shift_pairs": 6552,
+    "translation_classes": 12,
+    "minimum": 0,
+    "maximum": 47,
+    "zero": 342,
+    "total_ordered_solutions": 101862
+  },
+  {
+    "q": 11,
+    "v": 133,
+    "unit_shift_pairs": 14364,
+    "translation_classes": 36,
+    "minimum": 0,
+    "maximum": 66,
+    "zero": 321,
+    "total_ordered_solutions": 327060
+  },
+  {
+    "q": 13,
+    "v": 183,
+    "unit_shift_pairs": 21960,
+    "translation_classes": 40,
+    "minimum": 0,
+    "maximum": 85,
+    "zero": 126,
+    "total_ordered_solutions": 686910
+  },
+  {
+    "q": 16,
+    "v": 273,
+    "unit_shift_pairs": 39312,
+    "translation_classes": 12,
+    "minimum": 0,
+    "maximum": 109,
+    "zero": 48,
+    "total_ordered_solutions": 1821096
+  },
+  {
+    "q": 17,
+    "v": 307,
+    "unit_shift_pairs": 93942,
+    "translation_classes": 102,
+    "minimum": 0,
+    "maximum": 137,
+    "zero": 84,
+    "total_ordered_solutions": 4909752
+  },
+  {
+    "q": 19,
+    "v": 381,
+    "unit_shift_pairs": 96012,
+    "translation_classes": 84,
+    "minimum": 0,
+    "maximum": 162,
+    "zero": 21,
+    "total_ordered_solutions": 6218316
+  },
+  {
+    "q": 23,
+    "v": 553,
+    "unit_shift_pairs": 258804,
+    "translation_classes": 156,
+    "minimum": 3,
+    "maximum": 213,
+    "zero": 0,
+    "total_ordered_solutions": 24262272
+  },
+  {
+    "q": 25,
+    "v": 651,
+    "unit_shift_pairs": 234360,
+    "translation_classes": 60,
+    "minimum": 6,
+    "maximum": 256,
+    "zero": 0,
+    "total_ordered_solutions": 25845480
+  },
+  {
+    "q": 27,
+    "v": 757,
+    "unit_shift_pairs": 572292,
+    "translation_classes": 84,
+    "minimum": 9,
+    "maximum": 289,
+    "zero": 0,
+    "total_ordered_solutions": 73295739
+  },
+  {
+    "q": 29,
+    "v": 871,
+    "unit_shift_pairs": 689832,
+    "translation_classes": 264,
+    "minimum": 12,
+    "maximum": 329,
+    "zero": 0,
+    "total_ordered_solutions": 101608911
+  },
+  {
+    "q": 31,
+    "v": 993,
+    "unit_shift_pairs": 655380,
+    "translation_classes": 220,
+    "minimum": 15,
+    "maximum": 366,
+    "zero": 0,
+    "total_ordered_solutions": 109947000
+  },
+  {
+    "q": 32,
+    "v": 1057,
+    "unit_shift_pairs": 951300,
+    "translation_classes": 60,
+    "minimum": 24,
+    "maximum": 386,
+    "zero": 0,
+    "total_ordered_solutions": 169786800
+  }
+]

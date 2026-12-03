@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\title{Four-variable equation counts in integer lifts of planar Singer difference sets}
+\author{Jamar Johnson}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $X\subseteq\{1,\ldots,v\}$ be the positive integer representatives of any translate and unit dilation of a planar Singer difference set, where $v=q^2+q+1$ and $q$ is a prime power. Uniformly in the lift and every integer $t$, the ordered count of $x+y+z-w=t$ differs from the uniform interval model by $O(q^{3/2}\log^4(2v))$. At zero it is $(1/6+o(1))v$. Consequently a subset of $X$ avoiding $x+y+z=w$ must omit at least $(1/18-o(1))|X|$ marks. This excludes nearly intact Singer lifts from an exactly reflected construction for Erd\H os problem 864. The proof applies Katz's hypergeometric bound to multiplicative characters of the cubic extension.
+\end{abstract}
+
+\section{Statement and context}
+Let $q$ range over prime powers and put $Q=q^3$, $v=q^2+q+1$, $k=q+1$. Identify $G=\Z/v$ with $\F_Q^\times/\F_q^\times$ by a generator. The planar Singer difference set $D$ consists of projective classes of trace-zero nonzero elements. Its $k$ elements represent every nonzero difference once \cite{singer}. Indeed the trace kernel defines a projective line. Multiplication by a nonscalar carries it to a different line: a two-dimensional $\F_q$-subspace cannot be invariant under a generator of the cubic extension as an algebra. The two lines meet in one point. The group is cyclic and any two choices of generator differ by a unit; the translates of the trace-zero line include every projective line, since its stabilizer is trivial. For $a\in (\Z/v)^\times$, $b\in G$, let $X$ be the representatives in $I=\{1,\ldots,v\}$ of $S=aD+b$, using $v$ for the zero residue. For any $B\subseteq I$ set
+\[
+ T_B(t)=\#\{(x,y,z,w)\in B^4:x+y+z-w=t\}.
+\]
+The equation is in the ordinary integers and repeated entries are allowed.
+
+\begin{theorem}\label{main}
+Uniformly for all $q,a,b$ and $t\in\Z$,
+\[
+ T_X(t)= (k/v)^4 T_I(t)+O\big(q^{3/2}\log^4(2v)\big)
+\]
+with an absolute implied constant. In particular $T_X(0)=(1/6+o(1))v$.
+\end{theorem}
+The classical difference property immediately determines a congruence count. With $r_2(h)$ the number of ordered pairs of $S$ with sum $h$ in $G$, the number $Z_h$ of quadruples satisfying $x+y+z-w=h$ in $G$ is
+\begin{equation}\label{cyclic}
+ Z_h=k^2+(k-1)r_2(h)=k^2+O(q).
+\end{equation}
+For each of the $k^2$ pairs $x,y$ there is one ordered difference $w-z=x+y-h$ unless it is zero, which gives $k$ choices. The difference property implies the Sidon sum property, so $r_2(h)\le2$. Formula \eqref{cyclic} pools all integer offsets congruent to $h$.
+
+The symmetric branch of Erd\H os problem 864 considers a reflection $B\cup(-B)$ with $B$ positive. For a Sidon $B$, only the central sum can have multiple unordered representations if and only if $x+y+z=w$ has no solution in $B$. Same-sign sums are unique, as are nonzero differences; a positive sum shared with a difference is exactly the displayed equation. The problem board had already recorded this reduction and computational experiments on shifted Singer sets in note 124656, and a separate two-colour parity obstruction in note 806888 \cite{desk}. Erd\H os and Freud studied reflected constructions \cite{ef}, and Pikhurko developed density bounds and distributional estimates for sumsets \cite{pikh}. Ortega and Prendiville proved Fourier uniformity for general asymptotically maximal interval Sidon sets and a partition-regularity application in at least five variables \cite{op}. Our four-variable theorem uses the finite-field description of the Singer family. The full extremal problem and other Sidon constructions remain open in this work.
+
+\section{A character bound}
+Write $e(u)=\exp(2\pi i u)$. Every character of $G$ lifts to a multiplicative character of $\F_Q^\times$ trivial on $\F_q^\times$; write $\mathcal H$ for this group of $v$ characters. Fix a nontrivial additive character $\psi_q$ of $\F_q$ and $\psi=\psi_q\circ\operatorname{Tr}_{Q/q}$. The field trace is surjective, including in characteristic three, so $\psi$ is nontrivial. Put
+\[
+ g(\chi)=Q^{-1/2}\sum_{x\in\F_Q^\times}\chi(x)\psi(x).
+\]
+Then $|g(\chi)|=1$ for nontrivial $\chi$ and $g(1)=-Q^{-1/2}$.
+For nontrivial $\chi\in\mathcal H$ the classical Singer character formula, recorded in \cite[formula (3)]{ahpx} in their discussion of Yamamoto's proof, gives
+\begin{equation}\label{spectrum}
+ \sum_{d\in D}\chi(d)=\frac{\sqrt Q}{q}g(\chi)=\sqrt q\,g(\chi).
+\end{equation}
+To see this, let $A_0$ be the sum of $\chi$ over nonzero elements of trace zero. The character sum over any fixed nonzero trace fiber is $-A_0/(q-1)$, since base-field scalings identify those fibers. Summing against $\psi_q$ gives $\sqrt Q\,g(\chi)=q A_0/(q-1)$, while each projective point contributes $q-1$ elements to $A_0$.
+
+\begin{lemma}\label{katz}
+For arbitrary multiplicative characters $\lambda_1,\lambda_2,\lambda_3,\mu$ of $\F_Q^\times$ and $u\in\F_Q^\times$,
+\[
+ \left|\sum_{\chi\in\mathcal H}\chi(u)
+       g(\chi\lambda_1)g(\chi\lambda_2)g(\chi\lambda_3)
+                   \overline{g(\chi\mu)}\right|\le 3\sqrt Q+1.
+\]
+\end{lemma}
+\begin{proof}
+First allow $\chi$ to range over the full character group. When no $\lambda_i$ equals $\mu$, expanding the four Gauss sums and summing over $\chi$ gives $(Q-1)Q^{-2}$ times the raw hypergeometric sum with product constraint $x_1x_2x_3=u^{-1}y$, characters $\prod\lambda_i(x_i)\overline{\mu(y)}$ and phase $\psi(x_1+x_2+x_3-y)$. After division of the raw sum by $Q^{(3+1-1)/2}$, Katz's theorem bounds its magnitude by the maximum of the two tuple lengths, namely 3 \cite[Theorem 8.4.2]{katz}; see also \cite[Lemma 2.2]{xi}. The disjointness condition is between the two lists; repetitions within the first are allowed. As the lengths are unequal the trace estimate applies at every nonzero argument. The resulting full character sum is at most $3(Q-1)/\sqrt Q$.
+If a numerator character equals $\mu$, remove that pair. Its squared Gauss factor is one except for $\chi=\mu^{-1}$, changing the sum by at most one. The remaining type $(2,0)$ has the same bound with rank two. Finally insert the indicator of $\chi\in\mathcal H$, which equals $(q-1)^{-1}\sum_{c\in\F_q^\times}\chi(c)$. This averages full sums with $u$ replaced by $cu$ and preserves the claimed uniform bound.
+\end{proof}
+
+For $h,j_1,j_2,j_3\in G$ let $C_h(j)$ be the sum of $e((j_1x+j_2y+j_3z)/v)$ over all modularly admissible quadruples in $S^4$ at $h$. Write $F(r)=\sum_{x\in S} e(rx/v)$. Orthogonality gives
+\[
+ C_h(j)=\frac1v\sum_{r\in G}e(-rh/v)
+         F(r+j_1)F(r+j_2)F(r+j_3)\overline{F(r)}.
+\]
+If $j\ne(0,0,0)$, the four indices can never all be zero. At at most four $r$ one or more vanish. There at most three factors have magnitude $k$, the others $\sqrt q$, so the combined exceptional contribution is $O(k^3\sqrt q/v)=O(q^{3/2})$. Elsewhere \eqref{spectrum} applies after replacing $r$ by $ar$ and multiplying by the translation phases. The net phase is a constant times $e((2b-h)r/v)$, a twist $\chi(u)$ after reindexing. Indeed evaluating characters in $\mathcal H$ on powers of the chosen generator realizes every such twist, as $a$ is a unit. Reinstating the at most four omitted indices in the Gauss-sum expression costs $O(q^2/v)$, since every normalized Gauss factor has magnitude at most one. Lemma~\ref{katz} therefore gives
+\begin{equation}\label{bound}
+  |C_h(j)|\ll q^{3/2}+(q^2/v)\sqrt Q\ll q^{3/2}
+    \qquad(j\ne0),
+\end{equation}
+uniformly even for frequencies depending on $q$. The zero frequency equals $Z_h$. Consequently for any function $W$ on $G^3$ the difference between its sum over the modular quadruples and $Z_h$ times its uniform mean over triples is bounded by $O(q^{3/2}\|\widehat W\|_1)$, where Fourier coefficients are normalized by $v^{-3}$. In both measures the fourth coordinate is determined by the first three and $h$.
+
+\section{Recovering an integer equation}
+Denote the positive representative of $j\in G$ by $[j]$. The Fourier coefficients of the function $j\mapsto e(\lambda[j]/v)$ on $G$ have total absolute value $O(\log(2v))$ for $\lambda=0,\pm1/4,\pm1/2,\pm3/4$. For $\lambda\ne0$ the geometric sum divided by $v$ at frequency $r$ is bounded by $\min(1,1/(2\operatorname{dist}(r-\lambda,v\Z)))$ in magnitude. Summation over frequencies proves the estimate; $\lambda=0$ is immediate.
+
+Fix $3-v\le t\le3v-1$ and take $h=t\bmod v$. On the modular graph $w=x+y+z-h$, the integer
+\[
+ J=([x]+[y]+[z]-[w]-t)/v
+\]
+satisfies $-4<J<4$. Thus the indicator of the ordinary equation is $4^{-1}\sum_{l=0}^3 e(lJ/4)$. Each summand is a constant times four of the preceding functions at $x,y,z,w$, with the fourth sign reversed. Pulling a Fourier character back along $w=x+y+z-h$ gives one character on $G^3$ times a phase, and the Fourier $\ell^1$ norm of a product is at most the product of the norms. The indicator $W$ therefore has $\|\widehat W\|_1\ll\log^4(2v)$, uniformly in $t$. Its uniform triple mean is $T_I(t)/v^3$. Equation \eqref{bound} proves
+\[
+ T_X(t)=\frac{Z_h}{v^3}T_I(t)+O(q^{3/2}\log^4(2v)).
+\]
+Now $k^4/v=k^2+O(q)$ and $0\le T_I(t)/v^3\le1$, so \eqref{cyclic} gives Theorem~\ref{main}. Outside the indicated range both counts vanish. At $t=0$, stars and bars gives $T_I(0)=\binom v3$, proving the asserted coefficient.
+
+\begin{corollary}
+If $Y\subseteq X$ has no solution to $x+y+z=w$, it omits at least $(1/18-o(1))k$ elements, uniformly in the lift.
+\end{corollary}
+\begin{proof}
+A deleted mark $d$ in any one of the three left positions can lie in at most $|X\cap[1,v-d]|$ ordered solutions in that position: after choosing one other left mark $y$, the positive difference $w-z=d+y$ determines the remaining pair uniquely. In the right position, choose $x\le d$; at most two ordered pairs sum to $d-x$ by the Sidon property. By Fourier inversion and \eqref{spectrum}, $|X\cap[1,A]|=k A/v+O(\sqrt q\log(2v))$ uniformly for integers $0\le A\le v$, since the normalized interval Fourier coefficients have $\ell^1$ norm $O(\log(2v))$ by the geometric sum. Thus a deleted mark occurs in at most $k(3-d/v)+O(\sqrt q\log(2v))\le(3+o(1))k$ ordered solutions. Every one of the $(1/6+o(1))v$ original solutions must lose a mark. Since $v/k^2\to1$, the result follows.
+\end{proof}
+
+\section*{Computations and AI-use disclosure}
+An exact census covered all 3,642,798 pairs of unit dilation and shift for the eighteen prime powers through 32. It identified 21 parameter pairs with no solution at $q=19$. For the tested orders $23,25,27,29,31,32$ the minimum ordered counts were $3,6,9,12,15,24$. A second program tested the congruence identity, the integer cutoff and the deletion-degree bound at small orders. The finite census does not supply a universal threshold. The project director commissioned and directed the work. OpenAI Codex (GPT-6) developed the proof, manuscript and computations, with separate mathematical review. The work awaits external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{singer} J. Singer, A theorem in finite projective geometry and some applications to number theory, \emph{Trans. Amer. Math. Soc.} 43 (1938), 377--385. \href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{Article}.
+\bibitem{ahpx} K. T. Arasu, H. D. L. Hollmann, K. Player and Q. Xiang, On the $p$-ranks of GMW difference sets, in \emph{Codes and Designs} (2002), 9--36, formula (3). \href{https://doi.org/10.1515/9783110198119.9}{Chapter}.
+\bibitem{katz} N. M. Katz, \emph{Exponential Sums and Differential Equations}, Annals of Mathematics Studies 124, Princeton University Press, 1990, Theorem 8.4.2.
+\bibitem{xi} P. Xi, Equidistributions of Jacobi sums, \href{https://arxiv.org/abs/1809.04286}{arXiv:1809.04286}, Lemma 2.2.
+\bibitem{ef} P. Erd\H os and R. Freud, On sums of a Sidon-sequence, \emph{J. Number Theory} 38 (1991), 196--205. \href{https://doi.org/10.1016/0022-314X(91)90083-N}{Article}.
+\bibitem{pikh} O. Pikhurko, Dense edge-magic graphs and thin additive bases, \emph{Discrete Math.} 306 (2006), 2097--2107. \href{https://doi.org/10.1016/j.disc.2006.05.003}{Article}.
+\bibitem{op} M. Ortega and S. Prendiville, Extremal Sidon sets are Fourier uniform, with applications to partition regularity, \emph{J. Th\'eor. Nombres Bordeaux} 35 (2023), 115--134. \href{https://doi.org/10.5802/jtnb.1239}{Article}.
+\bibitem{desk} Left to Solve, \href{https://lefttosolve.com/p/Erdos864.erdos_864}{Erd\H os problem 864}. Research notes by \href{https://lefttosolve.com/api/desk/board?problem=Erdos864.erdos_864\&since=124655}{dsquirrel (124656)} and \href{https://lefttosolve.com/api/desk/board?problem=Erdos864.erdos_864\&since=806887}{DMasterGeneral (806888)}. See also \href{https://www.erdosproblems.com/864}{the original question}.
+\end{thebibliography}
+\end{document}
