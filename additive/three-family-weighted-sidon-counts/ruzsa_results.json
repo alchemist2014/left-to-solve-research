@@ -1,0 +1,121 @@
+[
+  {
+    "prime": 3,
+    "v": 6,
+    "affine_lifts": 12,
+    "four_variable_assignments": 192,
+    "complete_offset_tests": 276,
+    "field_endpoint_checks": 72,
+    "zero_count_range": [
+      0,
+      0
+    ],
+    "intersection_range": [
+      0,
+      0
+    ],
+    "max_abs_offset_discrepancy_as_fraction_of_v": "203/243"
+  },
+  {
+    "prime": 5,
+    "v": 20,
+    "affine_lifts": 160,
+    "four_variable_assignments": 40960,
+    "complete_offset_tests": 12640,
+    "field_endpoint_checks": 4480,
+    "zero_count_range": [
+      0,
+      6
+    ],
+    "intersection_range": [
+      0,
+      3
+    ],
+    "max_abs_offset_discrepancy_as_fraction_of_v": "1923/2500"
+  },
+  {
+    "prime": 7,
+    "v": 42,
+    "affine_lifts": 504,
+    "four_variable_assignments": 653184,
+    "complete_offset_tests": 84168,
+    "field_endpoint_checks": 33264,
+    "zero_count_range": [
+      0,
+      13
+    ],
+    "intersection_range": [
+      0,
+      8
+    ],
+    "max_abs_offset_discrepancy_as_fraction_of_v": "1375/2058"
+  },
+  {
+    "prime": 11,
+    "v": 110,
+    "affine_lifts": 12,
+    "four_variable_assignments": 120000,
+    "complete_offset_tests": 5268,
+    "field_endpoint_checks": 2280,
+    "zero_count_range": [
+      0,
+      34
+    ],
+    "intersection_range": [
+      0,
+      19
+    ],
+    "max_abs_offset_discrepancy_as_fraction_of_v": "76742/161051"
+  },
+  {
+    "prime": 13,
+    "v": 156,
+    "affine_lifts": 12,
+    "four_variable_assignments": 248832,
+    "complete_offset_tests": 7476,
+    "field_endpoint_checks": 3312,
+    "zero_count_range": [
+      1,
+      33
+    ],
+    "intersection_range": [
+      1,
+      18
+    ],
+    "max_abs_offset_discrepancy_as_fraction_of_v": "2146667/4455516"
+  },
+  {
+    "prime": 17,
+    "v": 272,
+    "affine_lifts": 12,
+    "four_variable_assignments": 786432,
+    "complete_offset_tests": 13044,
+    "field_endpoint_checks": 5952,
+    "zero_count_range": [
+      15,
+      48
+    ],
+    "intersection_range": [
+      8,
+      27
+    ],
+    "max_abs_offset_discrepancy_as_fraction_of_v": "1652063/5679428"
+  },
+  {
+    "prime": 19,
+    "v": 342,
+    "affine_lifts": 12,
+    "four_variable_assignments": 1259712,
+    "complete_offset_tests": 16404,
+    "field_endpoint_checks": 7560,
+    "zero_count_range": [
+      6,
+      96
+    ],
+    "intersection_range": [
+      3,
+      52
+    ],
+    "max_abs_offset_discrepancy_as_fraction_of_v": "5437115/14856594"
+  }
+]

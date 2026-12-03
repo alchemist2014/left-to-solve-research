@@ -1,0 +1,123 @@
+[
+  {
+    "q": 2,
+    "shift_rows": 6,
+    "generic_rows": 0,
+    "absent_differences": 4,
+    "endpoint_tests": 8,
+    "lifts": 6,
+    "integer_offsets": 54,
+    "direct_quadruples": 96
+  },
+  {
+    "q": 3,
+    "shift_rows": 24,
+    "generic_rows": 12,
+    "absent_differences": 18,
+    "endpoint_tests": 54,
+    "lifts": 32,
+    "integer_offsets": 928,
+    "direct_quadruples": 2592
+  },
+  {
+    "q": 4,
+    "shift_rows": 60,
+    "generic_rows": 40,
+    "absent_differences": 48,
+    "endpoint_tests": 192,
+    "lifts": 120,
+    "integer_offsets": 6840,
+    "direct_quadruples": 30720
+  },
+  {
+    "q": 5,
+    "shift_rows": 120,
+    "generic_rows": 90,
+    "absent_differences": 100,
+    "endpoint_tests": 500,
+    "lifts": 192,
+    "integer_offsets": 17856,
+    "direct_quadruples": 120000
+  },
+  {
+    "q": 7,
+    "shift_rows": 336,
+    "generic_rows": 280,
+    "absent_differences": 294,
+    "endpoint_tests": 2058,
+    "lifts": 15,
+    "integer_offsets": 2835,
+    "direct_quadruples": 36015
+  },
+  {
+    "q": 8,
+    "shift_rows": 504,
+    "generic_rows": 432,
+    "absent_differences": 448,
+    "endpoint_tests": 3584,
+    "lifts": 15,
+    "integer_offsets": 3735,
+    "direct_quadruples": 61440
+  },
+  {
+    "q": 9,
+    "shift_rows": 720,
+    "generic_rows": 630,
+    "absent_differences": 648,
+    "endpoint_tests": 5832,
+    "lifts": 15,
+    "integer_offsets": 4755,
+    "direct_quadruples": 98415
+  },
+  {
+    "q": 11,
+    "shift_rows": 1320,
+    "generic_rows": 1188,
+    "absent_differences": 1210,
+    "endpoint_tests": 13310,
+    "lifts": 15,
+    "integer_offsets": 7155,
+    "direct_quadruples": 219615
+  },
+  {
+    "q": 13,
+    "shift_rows": 2184,
+    "generic_rows": 2002,
+    "absent_differences": 2028,
+    "endpoint_tests": 26364,
+    "lifts": 15,
+    "integer_offsets": 10035,
+    "direct_quadruples": 428415
+  },
+  {
+    "q": 16,
+    "shift_rows": 4080,
+    "generic_rows": 3808,
+    "absent_differences": 3840,
+    "endpoint_tests": 61440,
+    "lifts": 15,
+    "integer_offsets": 15255,
+    "direct_quadruples": 983040
+  },
+  {
+    "q": 25,
+    "shift_rows": 15600,
+    "generic_rows": 14950,
+    "absent_differences": 15000,
+    "endpoint_tests": 375000
+  },
+  {
+    "q": 27,
+    "shift_rows": 19656,
+    "generic_rows": 18900,
+    "absent_differences": 18954,
+    "endpoint_tests": 511758
+  },
+  {
+    "q": 32,
+    "shift_rows": 32736,
+    "generic_rows": 31680,
+    "absent_differences": 31744,
+    "endpoint_tests": 1015808
+  }
+]
