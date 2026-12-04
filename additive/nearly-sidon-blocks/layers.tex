@@ -1,0 +1,53 @@
+% AI-use disclosure: OpenAI Codex (GPT-6) developed the proof under the author's direction.
+\section*{Unit-step blocks in progression layers}
+Suppose $A$ is written as a disjoint union of $k$ nonempty arithmetic progressions $P_i$ of lengths $m_i$. Assign a nonunit step to singletons, and take every step positive. Let $S_{ij}=P_i+P_j$ for $i\le j$, $S=A+A$, $n=|A|$, $D=\binom{n+1}{2}-|S|$, and $b(U)=b_1(U)$. Sum layers may overlap even when the progressions themselves are disjoint.
+\begin{theorem}\label{layerbounds}
+Suppose $D=o(n^2)$. If all layers are disjoint and no neighboring integers in $S$ belong to different layers, then
+\[
+ b(S)\ \ge\ (1-o(1))\,\frac{n^3}{8D+12n}.
+\]
+In particular no fixed multiple of $n$ bounds $b(S)$ in this class. For arbitrary sum layers let $E$ count neighboring pairs in $S$ whose two vertices never belong to the same layer. If $b(S)+E=O(n)$, then
+\[
+ \liminf_{n\to\infty} \frac{D}{n^{3/2}}\ \ge\ \frac1{\sqrt 2}.
+\]
+\end{theorem}
+
+\begin{lemma}\label{localrect}
+If $C=\{ip+jq:0\le i<m,\ 0\le j<l\}$ with $p,q\ge2$, then
+$b(C)(m+l-1)\ge |C|$.
+\end{lemma}
+\begin{proof}
+If $\gcd(p,q)>1$, each point starts a block. Otherwise take $p<q$ by interchanging the coordinates. For $l<p$, at most $l$ residue classes modulo $p$ occur, so any block has length at most $l$. Similarly, $m<q$ bounds the block length by $m$. Now suppose $m\ge q,\ l\ge p$. The semigroup of $p,q$ omits $(p-1)(q-1)/2$ nonnegative integers and its largest gap is $F=pq-p-q$. Indeed the minimal element in residue $jq\bmod p$, $0\le j<p$, is $jq$, giving $\lfloor jq/p\rfloor$ gaps there. The residues permute $0,\ldots,p-1$; summing proves the count. The largest omitted value is $(p-1)q-p$. Through $F$ every represented integer fits the rectangle. Its missing runs have length at most $p-1$, because multiples of $p$ through $F+1$ or the next such multiple fit in the rectangle. Hence this fringe has at least $(q-1)/2$ missing runs. Reflect in half of $L=(m-1)p+(l-1)q$. Since $L-2F\ge p+q$, an available multiple of $p$ strictly between $F$ and $L-F$ separates the two fringes. The endpoints $0,L$ occur, so $b(C)\ge1+2(q-1)/2=q$ and $|C|\le L+1\le q(m+l-1)$.
+Moree gives an exact count of the gap blocks of the two-generator numerical semigroup, a stronger evaluation on each untruncated fringe \cite[Theorem~13 and its corollary]{moree}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{layerbounds}]
+For a finite integer set $U$ put $e(U)=\{t\in U:t-1\in U\}$. Define
+\[
+\begin{split}
+ T&=\sum_i (m_i-1)(m_i-2)/2,\qquad Q=\sum_i m_i^2=2T+3n-2k,\\
+ V&=\sum_{i\le j}|S_{ij}|-|S|,\qquad
+ J=\sum_{i\le j}|e(S_{ij})|-\big|\textstyle\bigcup_{i\le j}e(S_{ij})\big|.
+\end{split}
+\]
+$V$ counts repeated coverage of occupied integers and $J$ repeated coverage of neighbor pairs, counting each appearance beyond the first. Hence $0\le J\le V$. Subtracting the edge counts from the vertex counts gives the exact identity
+\[
+ b(S)+E+V-J=\sum_{i\le j}b(S_{ij}).
+\]
+The diagonal layers consume exactly $T$ units of deficit, because each has $2m_i-1$ sums. Adding the nonnegative within-layer losses in the other layers and the loss $V$ in combining them gives $D\ge T+V$.
+
+Let $W$ be the total of $|S_{ij}|$ over $i<j$ for which both steps exceed one. Lemma~\ref{localrect} and Cauchy--Schwarz imply the finite inequality
+\[
+ (b(S)+E+V-J)nQ\ge W^2,
+\]
+since the sum of $(m_i+m_j)|S_{ij}|$ on the contributing layers is bounded above by $\sum_{i<j}(m_i+m_j)m_im_j\le nQ$.
+
+To estimate $W$, let $s$ be the sum of $m_i-1$ over the nontrivial unit-step progressions. Their cross layers have deficits $(m_i-1)(m_j-1)$ and their diagonal deficits are $\binom{m_i-1}{2}$. Thus $\binom{s}{2}\le D$. These progressions contain at most $2s=o(n)$ marks. After their removal, the product mass $\sum m_i m_j$ on distinct remaining pairs is $(1/2-o(1))n^2$, because $Q\le2D+3n=o(n^2)$. Passing to $W$ loses at most $D$. This proves the first bound when $V=E=0$. Generally, if $b(S)+E\le Cn$, then
+\[
+ (1/4-o(1))n^3\le (Cn+D-T)(2T+3n)
+ \le \tfrac12\big(D+(C+3/2)n\big)^2,
+\]
+by the arithmetic--geometric mean inequality. This proves the second claim.
+\end{proof}
+
+The estimate allows repeated, small and noncoprime steps and unequal lengths. An earlier project calculation treated separated layers with distinct pairwise coprime steps exceeding twice the largest progression length. The unthickened construction already given in the proof of Theorem~\ref{upper} has separated layers and $O_q(n)$ starts at fixed $q$. Hence its choice of arbitrarily slow $q\to\infty$ already rules out any universal prescribed rate of divergence for $b(S)/n$ in the separated class. The unrestricted constant-factor endpoint remains open.

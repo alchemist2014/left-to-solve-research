@@ -1,0 +1,87 @@
+{
+  "global_tests": {
+    "families": 33295,
+    "overlapping": 31064,
+    "cross_adjacencies": 32247,
+    "overlaps_at_global_starts": 6209,
+    "fully_separated": 551
+  },
+  "rectangle_branches": {
+    "unit": 5292,
+    "noncoprime": 13524,
+    "nonsaturated": 14776,
+    "saturated": 4824
+  },
+  "prescribed_sizes": [
+    {
+      "n": 5,
+      "k": 2,
+      "deficit": 1,
+      "blocks": 13,
+      "upper": 14
+    },
+    {
+      "n": 14,
+      "k": 2,
+      "deficit": 30,
+      "blocks": 45,
+      "upper": 47
+    },
+    {
+      "n": 10,
+      "k": 3,
+      "deficit": 5,
+      "blocks": 45,
+      "upper": 48
+    },
+    {
+      "n": 29,
+      "k": 3,
+      "deficit": 100,
+      "blocks": 179,
+      "upper": 199
+    },
+    {
+      "n": 17,
+      "k": 4,
+      "deficit": 15,
+      "blocks": 137,
+      "upper": 138
+    },
+    {
+      "n": 50,
+      "k": 4,
+      "deficit": 242,
+      "blocks": 821,
+      "upper": 920
+    },
+    {
+      "n": 26,
+      "k": 5,
+      "deficit": 34,
+      "blocks": 317,
+      "upper": 317
+    },
+    {
+      "n": 77,
+      "k": 5,
+      "deficit": 483,
+      "blocks": 2520,
+      "upper": 2520
+    },
+    {
+      "n": 37,
+      "k": 6,
+      "deficit": 65,
+      "blocks": 638,
+      "upper": 638
+    },
+    {
+      "n": 110,
+      "k": 6,
+      "deficit": 850,
+      "blocks": 5255,
+      "upper": 5255
+    }
+  ]
+}

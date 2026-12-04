@@ -1,0 +1,123 @@
+{
+  "local": {
+    "rectangles": 30345,
+    "saturated": 5151,
+    "noncoprime": 13872,
+    "unsaturated": 11322
+  },
+  "assembled": {
+    "disjoint_separated": 1235,
+    "disjoint_touching": 2658,
+    "overlapping": 8183
+  },
+  "archived_construction": [
+    {
+      "k": 2,
+      "n": 10,
+      "deficit": 12,
+      "blocks": 31
+    },
+    {
+      "k": 2,
+      "n": 19,
+      "deficit": 64,
+      "blocks": 62
+    },
+    {
+      "k": 2,
+      "n": 27,
+      "deficit": 144,
+      "blocks": 90
+    },
+    {
+      "k": 3,
+      "n": 15,
+      "deficit": 18,
+      "blocks": 82
+    },
+    {
+      "k": 3,
+      "n": 28,
+      "deficit": 92,
+      "blocks": 171
+    },
+    {
+      "k": 3,
+      "n": 41,
+      "deficit": 222,
+      "blocks": 263
+    },
+    {
+      "k": 4,
+      "n": 20,
+      "deficit": 24,
+      "blocks": 184
+    },
+    {
+      "k": 4,
+      "n": 37,
+      "deficit": 120,
+      "blocks": 511
+    },
+    {
+      "k": 4,
+      "n": 55,
+      "deficit": 300,
+      "blocks": 958
+    },
+    {
+      "k": 5,
+      "n": 25,
+      "deficit": 30,
+      "blocks": 295
+    },
+    {
+      "k": 5,
+      "n": 46,
+      "deficit": 148,
+      "blocks": 933
+    },
+    {
+      "k": 5,
+      "n": 69,
+      "deficit": 378,
+      "blocks": 2037
+    },
+    {
+      "k": 6,
+      "n": 30,
+      "deficit": 36,
+      "blocks": 429
+    },
+    {
+      "k": 6,
+      "n": 55,
+      "deficit": 176,
+      "blocks": 1364
+    },
+    {
+      "k": 6,
+      "n": 83,
+      "deficit": 456,
+      "blocks": 3030
+    },
+    {
+      "k": 7,
+      "n": 35,
+      "deficit": 42,
+      "blocks": 588
+    },
+    {
+      "k": 7,
+      "n": 64,
+      "deficit": 204,
+      "blocks": 1876
+    },
+    {
+      "k": 7,
+      "n": 97,
+      "deficit": 534,
+      "blocks": 4219
+    }
+  ]
+}

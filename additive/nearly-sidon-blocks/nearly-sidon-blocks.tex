@@ -9,11 +9,11 @@
 \DeclareMathOperator{\supp}{supp}
 \title{How many blocks can the sums of a nearly Sidon set form?}
 \author{Jamar Johnson}
-\date{December 1, 2026}
+\date{Version 2, December 3, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For a finite integer set $A$ of size $n$, suppose its number of distinct pair sums is $(1/2+o(1))n^2$. We prove that the number of maximal blocks of sums of common difference $d$ tends to infinity uniformly in the positive integer $d$. Conversely, for every function $f(n)\to\infty$ there is such a sequence with at most $nf(n)$ blocks already at $d=1$. Its shortest block can simultaneously tend to infinity. This answers the qualitative divergence reading of Problem~5 on page 346 of Erd\H{o}s, S\'ark\"ozy and S\'os and disproves their suggested quadratic bound. For every fixed order of summation we also prove uniform divergence and construct examples with arbitrarily long minimum runs. The optimal lower rate remains undetermined.
+For a finite integer set $A$ of size $n$, suppose its number of distinct pair sums is $(1/2+o(1))n^2$. We prove that the number of maximal blocks of sums of common difference $d$ tends to infinity uniformly in the positive integer $d$. Conversely, for every function $f(n)\to\infty$ there is such a sequence with at most $nf(n)$ blocks already at $d=1$. Its shortest block can simultaneously tend to infinity. This answers the qualitative divergence reading of Problem~5 on page 346 of Erd\H{o}s, S\'ark\"ozy and S\'os and disproves their suggested quadratic bound. For every fixed order of summation we also prove uniform divergence and construct examples with arbitrarily long minimum runs. For pair sums of a disjoint union of arithmetic progressions, if the sum layers are separated, their number of unit-step blocks divided by $n$ tends to infinity. More generally, a finite inequality accounts for shared vertices and neighbor pairs among layers. The unrestricted constant-factor question remains open.
 \end{abstract}
 
 Write $S=A+A$ (equal summands allowed) and $b_d(S)=|\{s\in S:s-d\notin S\}|$. Each start is counted once, regardless of its residue class. In the exact Sidon case every unordered pair has a different sum, and Erd\H{o}s, S\'ark\"ozy and S\'os give $b_d(S)\gg n^2$ in Theorem~1 of \cite{ess}. Their Problem~5 asks how much survives when $|S|=(1/2+o(1))n^2$. Their later progression-covering theorem concerns sets with uniformly bounded representation counts \cite{essii}. The present hypothesis allows unbounded representation counts. Pikhurko studies the related extremal question for quasi-Sidon subsets of a prescribed ambient interval \cite{pik}.
@@ -61,7 +61,7 @@ All compressed measures live in fixed compact intervals depending only on $B$. A
 For every positive function $f(n)\to\infty$ there are finite integer sets $A$ of sizes $n\to\infty$ with $|A+A|/n^2\to1/2$ and $b_1(A+A)\le nf(n)$. Simultaneously the length of the shortest maximal run of consecutive integers in $A+A$ tends to infinity.
 \end{theorem}
 \begin{proof}
-For each $q\ge2$ choose distinct positive integers $a_1<\cdots<a_q$ such that $b-a$ divides both $a$ and $b$ whenever $a<b$ belong to the list. Start with $H=\{1\}$. With $L=\operatorname{lcm}(H)$ replace $H$ by $\{L\}\cup(L+H)$. Each old difference divides $L$ and its two previous endpoints. Each new difference $a$ divides $L$. This proves the assertion by induction.
+The following divisible-difference seed is a standard solution to USAMO 1998, Problem~5 \cite{usamo}. For each $q\ge2$ choose distinct positive integers $a_1<\cdots<a_q$ such that $b-a$ divides both $a$ and $b$ whenever $a<b$ belong to the list. Start with $H=\{1\}$. With $L=\operatorname{lcm}(H)$ replace $H$ by $\{L\}\cup(L+H)$. Each old difference divides $L$ and its two previous endpoints. Each new difference $a$ divides $L$. This proves the assertion by induction.
 
 Fix $q$, a target run length $r\ge2$, and an integer $m$. Set $K=m+r+1$ and $p_i=K a_i+1$. The base set is the union of $q$ progressions
 \[
@@ -124,16 +124,20 @@ Thicken the first and last $R=r\max_{I,i}|c_i|$ marks of each color as in Theore
 \paragraph{Prescribing the cardinality.}
 The examples in Theorem~\ref{higher} exist for every sufficiently large prescribed $n$. For fixed $q,h,r$ and $m>2R+1$ the thickened size is exactly $qm+C$, with $C=2qR(r-1)$. For a target $n$ take $m=\lfloor(n-C)/q\rfloor$ and $j=n-C-qm$. Extend the interval at the first mark by $j<q$ more integers. Choose $K$ and $W$ large enough that $p_1>r+q$ and the layers remain separated after the adjustment; both radix arguments still apply. The $j$ marks are distinct and lie in an interval of length at least $r$. This adds at most $O_{q,h,r}(m^{h-1})$ sums. For each fixed $q=r$ choose a threshold beyond which all such $n$ satisfy the required construction bounds, $f(n)$ dominates the starts constant, and the normalized size is within $1/q$ of $\binom qh/q^h$. Take increasing unbounded thresholds and use the largest eligible $q$ for each $n$. This proves the claim.
 
+\input{layers}
+
 \paragraph{An open quantitative question.}
 For $h=2$, can the factor $f(n)$ in the upper bound be replaced by an absolute constant along some nearly Sidon sequence? More precisely, do there exist $C>0$ and $A_j$ with $n_j=|A_j|\to\infty$, $|A_j+A_j|/n_j^2\to1/2$, and $b_1(A_j+A_j)\le Cn_j$ for all $j$? We impose no minimum run length in this question. Theorem~\ref{upper} allows its construction to depend on a factor that tends to infinity. It leaves the constant-factor endpoint open.
 
 \paragraph{AI-use disclosure and verification.}
-OpenAI Codex (GPT-6) developed the arguments under the author's direction. A separate AI reviewer audited both proofs and recomputed finite cases. The accompanying code enumerates unordered sums directly. All pair sums were enumerated for 30 base and 48 thickened parameter choices. The compression identities were checked for all 1,386 combinations of a normalized subset of $[0,7]$ of size 2 through 7 and a step from 1 through 11; convergence in Theorem~\ref{lower} follows from the written proof. The higher-order calculations were independently checked on 37 constructions of orders 3 through 5 and 360 small set, step and order combinations for compression. Eight more cases tested the exact cardinality adjustment. The proofs have not been peer reviewed or formalized in Lean. Priority is undetermined.
+OpenAI Codex (GPT-6) developed the arguments under the author's direction. A separate AI reviewer audited both proofs and recomputed finite cases. The accompanying code enumerates unordered sums directly. All pair sums were enumerated for 30 base and 48 thickened parameter choices. The compression identities were checked for all 1,386 combinations of a normalized subset of $[0,7]$ of size 2 through 7 and a step from 1 through 11; convergence in Theorem~\ref{lower} follows from the written proof. The higher-order calculations were independently checked on 37 constructions of orders 3 through 5 and 360 small set, step and order combinations for compression. Eight more cases tested the exact cardinality adjustment. Two verification programs for version 2 enumerate respectively 30,345 and 38,416 two-progression rectangles. They also test 12,076 and 33,295 progression families, including overlapping layers. The proofs have not been peer reviewed or formalized in Lean. Priority is undetermined.
 
 \begin{thebibliography}{9}
 \bibitem{ess} P. Erd\H{o}s, A. S\'ark\"ozy and V. T. S\'os, On Sum Sets of Sidon Sets, I, \emph{J. Number Theory} 47 (1994), 329--347. \href{https://real.mtak.hu/110604/1/1-s2.0-S0022314X84710407-main.pdf\#page=18}{Problem 5, p. 346}.
 \bibitem{essii} P. Erd\H{o}s, A. S\'ark\"ozy and V. T. S\'os, On Sum Sets of Sidon Sets, II, \emph{Israel J. Math.} 90 (1995), 221--233. \href{https://doi.org/10.1007/BF02783214}{Published paper}.
 \bibitem{pik} O. Pikhurko, Dense edge-magic graphs and thin additive bases, \emph{Discrete Math.} 306 (2006), 2097--2107. \href{https://doi.org/10.1016/j.disc.2006.05.003}{Published paper}.
 \bibitem{apn} G. Tsoukalas et al., Advancing mathematics research with AI-driven formal proof search. \href{https://arxiv.org/abs/2605.22763}{Preprint, Appendix B.4}.
+\bibitem{moree} P. Moree, Numerical semigroups, cyclotomic polynomials, and Bernoulli numbers, \emph{Amer. Math. Monthly} 121 (2014), 890--902. \href{https://doi.org/10.4169/amer.math.monthly.121.10.890}{Article}.
+\bibitem{usamo} United States of America Mathematical Olympiad, 1998, Problem~5. \href{https://prase.cz/kalva/usa/usa98.html}{Problem statement}; \href{https://web.evanchen.cc/exams/USAMO-1998-notes.pdf}{E. Chen's solutions}.
 \end{thebibliography}
 \end{document}
