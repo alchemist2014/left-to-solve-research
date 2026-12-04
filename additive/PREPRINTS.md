@@ -57,5 +57,5 @@ Each source directory contains the paper and its accompanying evidence. The Zeno
 | Empty windows and a convex comparison law for gaps in dense Sidon sumsets | [Files](sidon-gap-moments/) | [10.5281/zenodo.24751524](https://doi.org/10.5281/zenodo.24751524) |
 | Quadratically many arithmetic blocks in low-deficit sumsets | [Files](sidon-quadratic-obstruction/) | [10.5281/zenodo.24751351](https://doi.org/10.5281/zenodo.24751351) |
 | Hereditary gap bounds for Sidon subsets and reflection symmetry in nearly Sidon sumsets | [Files](sidon-endpoints-and-reflections/) | [10.5281/zenodo.24751139](https://doi.org/10.5281/zenodo.24751139) |
-| How many blocks can the sums of a nearly Sidon set form? | [Files](nearly-sidon-blocks/) | [10.5281/zenodo.24734217](https://doi.org/10.5281/zenodo.24734217) |
+| How many blocks can the sums of a nearly Sidon set form? | [Files](nearly-sidon-blocks/) | [10.5281/zenodo.24808802](https://doi.org/10.5281/zenodo.24808802) |
 | A logarithmic gap between consecutive positive differences of a finite Sidon set | [Files](positive-difference-gaps/) | [10.5281/zenodo.24733174](https://doi.org/10.5281/zenodo.24733174) |
