@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hmargin=.96in,vmargin=.92in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Om}{\Omega}
+\title{Radius and enumeration of modular subset-sum sets near powers of two}
+\author{Jamar Johnson}
+\date{December 4, 2026}
+\hypersetup{pdftitle={Radius and enumeration of modular subset-sum sets near powers of two},pdfauthor={Jamar Johnson}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(N=2^n+t\) for fixed integer \(t\). We study two questions of Cambie, Gao, Kim and Liu about the subset sums of \(n\) elements modulo \(N\). For every fixed \(A>0\), the smallest possible largest positive element among sets with at least \((1-n^{-A})2^n\) distinct sums has order \(N\sqrt{\log n/n}\). The same order holds when this fraction of all subsets must have a uniquely represented sum. The construction bounds binary carry lifetimes, while the lower bound uses the first Fourier coefficient. With exact distinctness, the minimum at shift three is \(3\cdot2^{n-3}+1\) for \(n\ge3\). For every positive shift \(t\) with composite odd part, the number of exact sets divided by \(N^{2+v_2(t)}\) tends to infinity. Divisor chains prevent collisions and distinguish families of sets under signs and unit dilation.
+\end{abstract}
+
+\section{Two questions at the critical modulus}
+Put $P=2^n$ and $N=P+t>0$. Given coins $a_0,\dots,a_{n-1}$, assign to each $x\in\{0,1\}^n$ the residue $\sum_i x_i a_i\pmod N$. Let $S_N$ be the image (including the empty sum), $D=|S_N|$ and $U$ the number of words whose residue has just one preimage. Exact distinctness means $D=U=P$. If $m_r$ denotes the size of fiber $r$, then
+\[
+ P-D=\sum_{m_r>1}(m_r-1),\qquad
+ P-U=\sum_{m_r>1}m_r,\qquad P-D\le P-U\le 2(P-D).
+\]
+All fractions of subsets below have denominator $P$, even when $N<P$.
+For a residue $a$ write $\|a\|_N=\dist(a,N\Z)$. Changing an individual sign translates the multiset of sums and multiplying all coins by a unit permutes its residues. Thus $D$ and $U$ survive these operations. Individual signs allow us to realize the centered radius $\max_i\|a_i\|_N$ by positive integer representatives whenever the folded coins are nonzero and distinct.
+
+Cambie, Gao, Kim and Liu \cite{cgkl} show that for fixed $t\ge0$ exact distinctness forces a largest coin at least $(1/3-o(1))N$. In Section~7 of their preprint they ask whether an analogous conclusion holds when $D=(1-o(1))P$. In the same section they ask whether the number $F_t(n)$ of actual unordered $n$-element residue subsets with exact distinctness is $O_t(N^{2+v_2(t)})$ for each fixed $t\ge1$. Here $v_2(t)$ is the exponent of 2 in $t$. Section and theorem numbers for \cite{cgkl} refer to the authors' preprint.
+
+For $A>0$, write $R_n^{\rm occ}(A,t)$ and $R_n^{\rm uniq}(A,t)$ for the minimum largest positive element over sets of $n$ distinct positive integers satisfying $D\ge (1-n^{-A})P$ and $U\ge (1-n^{-A})P$, respectively. Natural logarithms are used in asymptotic estimates.
+\begin{theorem}\label{radius}
+For every fixed integer $t$ and every fixed $A>0$, for all sufficiently large $n$,
+\[
+ R_n^{\rm occ}(A,t)\asymp_{A,t} R_n^{\rm uniq}(A,t)
+ \asymp_{A,t} N\sqrt{\log n/n}.
+\]
+\end{theorem}
+The loss $n^{-A}$ therefore permits coins of size $o(N)$ even when the singleton requirement is imposed. The contrast with exact distinctness can be made explicit at $t=3$, where Proposition~\ref{three} gives optimum $(3N-1)/8$ for $n\ge3$ and identifies the optimizing multipliers.
+
+\begin{theorem}\label{count}
+Fix $t=2^a s$ with $s$ odd and composite, and put $L=\Omega(s)$, $M=2^{n-a}+s$ and $N=2^n+t=2^aM$. For every sufficiently large $n$,
+\[
+    F_t(n)\gg_t N^{2+a}\, n^{L-1}\frac{\varphi(M)}{M}.
+\]
+In particular $F_t(n)/N^{2+a}\to\infty$. For odd $t$ there are $\gg_t n^{L-1}$ different equivalence classes under independent signs and common unit dilation, each with exactly $2^{n-1}\varphi(N)$ sets.
+\end{theorem}
+
+Here $\Omega(s)$ counts prime factors with multiplicity. The single common unit in the equivalence relation acts on all elements, while their signs vary independently. The count in the question does not divide out these choices. At $t=9$ the sets begin with a run of coefficient three:
+\[
+ \{3\cdot2^i:0\le i<j\}\ \cup\ \{2^i:j\le i<n\}.
+\]
+Appendix~B, Claim~B.2 of \cite{cgkl} uses $j=4$. Varying the position $j$ and distinguishing the resulting signed unit orbits supplies the extra factor in this example.
+
+Both theorems use the fact that weights $2^i d_i$ with odd $d_i$ encode all words bijectively modulo $P$: a nonzero signed difference has a unique lowest nonzero binary valuation. Changing the modulus to $P+t$ allows nonzero multiples of $P+t$ to appear. For the radius bound we edit the upper weights to reduce their sizes and show that almost every word clears any possible collision carry. For the counting bound we require divisibility between successive coefficients, which excludes every nonzero wrap and leaves freedom to vary the lengths of coefficient runs. The two questions thus impose different requirements on the same digit recurrence.
+
+The classical integer problem imposes no cyclic modulus. The FrontierMath Erd\H{o}s benchmark records a separate Lean disproof of the classical conjecture \cite{intdisproof}; an earlier release of the radius manuscript incorrectly described its status. Background on the integer bounds and other variants appears in \cite{dfx,variants}.
+\section{The radius with polynomially small loss}
+\subsection{A Fourier obstruction}
+
+First take $N=P+1$ and put $\eta=1-D/N$. The total variation distance between the subset distribution and the uniform measure is exactly $\eta$: each occupied residue carries mass at least $1/P>1/N$. At frequency one the uniform coefficient vanishes. Independence of the bits gives the subset distribution Fourier coefficient $\prod_i(1+e^{2\pi i a_i/N})/2^n$. Hence, adapting the product argument in \cite[proof of Theorem 1.2]{cgkl}, for largest centered coin $R\le N/2$ we have
+\[
+ \cos(\pi R/N)^n\le\prod_i|\cos(\pi a_i/N)|\le 2\eta .
+\]
+In particular $R\sqrt n/N\to\infty$ if $\eta\to0$. If $|S_N|\ge(1-n^{-A})2^n$, then $\eta\le n^{-A}+1/N$, and Taylor expansion, or direct inversion of the cosine, gives $R=\Omega_A(N\sqrt{\log n/n})$.
+
+\subsection{Signed binary lifts at shift one}
+
+First choose an odd $q$ coprime to $N$. At shift one we may fix any odd integer $k\ge3$, and take $q=2^k-1$ with $N=P+1$. We have $\gcd(N,q)=1$: modulo any common divisor, $2^{nk}$ equals both $1$ and $(-1)^k=-1$. Let $1\le\lambda<N$ be the inverse of $q$ modulo $N$, and write $q\lambda=aN+1$. Then $a$ is a unit modulo $q$. Put $H=\lceil\log_2(4q^3)\rceil$ and $L=n-H$. We use parameters with $n>2H$ and $H(q-1)+2\le q^2$, which hold in the asymptotic application.
+
+At each low bit $0\le i<L$, independently choose $u_i$ uniformly among odd integers in $[-q^2,q^2]$ satisfying
+\[
+                 a2^iu_i\equiv1\pmod q.
+\]
+These are exactly $q$ integers in an arithmetic progression of step $2q$: the endpoints are multiples of $q$, outside the admissible class, and the interval between them has length $2q^2$. Set $w_i=2^iu_i$. At each high bit $L\le i<n$ put $w_i=2^i$. Every unedited signed weight has 2-adic valuation exactly $i$. Consequently the ordinary total of a word of $n$ bits determines the word uniquely modulo $P$, by inspecting its lowest differing bit.
+
+Use edit $e_i=0$ for low bits. At each high bit choose $e_i\in\{0,\ldots,q-1\}$ minimizing $\|\lambda(w_i+e_i)\|_N$, breaking ties by the smallest edit. The final coins are those least absolute residues. For a low bit, its normalized residue is congruent to $1/q+2^iu_i/(qN)$, of absolute value at most $2/q$. For each high bit the $q$ possible shifts differ from a translate of the regular grid of mesh $1/q$ by less than $1/N$, since $\lambda/N=a/q+1/(qN)$. Its coin is at most $N/(2q)+1$. The radius bound $2N/q$ thus holds for every draw of the coefficients.
+
+\paragraph{Which collisions can survive?}
+Write $U_x=\sum_iw_ix_i$ and $E_x=\sum_ie_ix_i$ for a binary word $x$. Before multiplying by the unit and choosing signs, equal residues imply
+\[
+ U_y-U_x=zN+E_x-E_y,\qquad c=z+E_x-E_y .
+\]
+Here $|E_x-E_y|\le H(q-1)$ and $\sum |w_i|\le P+q^2 2^L$. Therefore $|z|\le2$ for our parameters, and $|c|\le C=H(q-1)+2\le q^2$. The unedited word $y$ is obtained modulo $P$ by adding $c$ to the total of $x$.
+
+Read the bits from the bottom with carry $c_i$, starting at $c_0=c$. The output bit $y_i$ is uniquely determined by parity. At low bits the update is
+\[
+ c_{i+1}=\begin{cases}
+ c_i/2, &c_i\text{ even},\\
+ (c_i+\sigma_i u_i)/2, &c_i\text{ odd},\quad \sigma_i=2x_i-1.
+ \end{cases}
+\]
+This is the identity $2c_{i+1}=c_i+(x_i-y_i)u_i$. If the carry reaches zero by bit $L$, then every remaining unedited bit agrees by the uniqueness of the ordinary encoding. The edits agree as well, since they occur only in the top bits. Telescoping gives $U_y-U_x=c$, hence $zP=0$, $c=0$ and $y=x$. It suffices that every one of the finitely many starting carries clears for a given input word.
+
+\begin{lemma}\label{time}
+With both the low coefficients and the input bits independent and sampled as above, a carry started anywhere in $[-q^2,q^2]$ survives $L$ steps with probability at most $2\exp(-bL/q^2)$ for some absolute $b>0$. This holds uniformly in the initial bit position.
+\end{lemma}
+\begin{proof}
+Continue the random choices to arbitrarily many bits for the purpose of this estimate. The carry stays in the specified interval and zero is absorbing. Track $r_i=a2^ic_i\bmod q$. Even carries halve while $r_i$ stays fixed. From an odd carry the residue moves by $\sigma_i$, equally likely to be either sign, independently of the previous bits and coefficients. Call these moves active. A nonzero even carry reaches an odd carry in at most $2\log_2 q$ halvings.
+
+Count active moves first. Until the residue reaches zero the embedded process is a simple symmetric walk on the cycle of length $q$. Starting at $r\in\{1,\ldots,q-1\}$, its expected hitting time is $r(q-r)$: this function vanishes at $0,q$ and equals one plus the average of its neighbors. On a move arriving at residue zero, reveal the sign before revealing $u_i$. Exactly one allowed coefficient, $u_i=-\sigma_i c_i$, kills the carry. It has the right parity, size and congruence. The conditional probability of absorption is therefore $1/q$ even given the arrival. A failed arrival leaves a nonzero multiple of $q$; the next active move takes it to $1$ or $-1$. From there the mean time back is $q-1$ active moves. This also handles a start at residue zero with nonzero carry. The mean number of active moves before absorption is $O(q^2)$, from the initial mean of at most $q^2/4$, at most $q$ arrivals in expectation, and a mean of $q$ active moves per return.
+
+The waiting times between active moves have a uniform bound in mean. Conditional on the past and on the sign of an active move, the $q$ possible next carries $(c_i+\sigma_i u_i)/2$ form a progression of step $q$ up to sign. For $j\ge1$, at most $q/2^j+1$ are nonzero multiples of $2^j$, because $q$ is odd. There are no such multiples when $j>2\log_2 q$. Summing gives a uniform $O(1)$ upper bound on the expected number of subsequent even halvings, counted as zero on absorption. Charge each wait to the active move just taken, conditioning on the past before revealing its coefficient. Linearity of expectation gives $O(q^2)$ total bits in mean, including the possible initial wait. This argument uses the joint randomness of input and coefficients. Future random choices are fresh at every deterministic block boundary. Markov's inequality in successive blocks of twice the uniform mean bound gives the stated exponential tail, with an absolute adjustment for rounding.
+\end{proof}
+
+By a union bound over $|c|\le C$, the joint probability of a potentially nonunique word is at most $2(2C+1)\exp(-bL/q^2)$. Averaging over coefficients yields a single fixed choice for which the fraction of such words is at most this bound. No independence between different starting carries is required. Choose the largest odd $k$ with $2^k-1\le c_A\sqrt{n/\log n}$, using a sufficiently small fixed $c_A>0$. The available $q$ are within a factor five of one another; $L=n-O(\log n)$ and $C=O(q\log q)$. The displayed bound is at most $n^{-A}$ for all sufficiently large $n$. The largest coin is $O_A(N\sqrt{\log n/n})$. After folding by independent signs, singleton counts are unchanged. When more than $3/4$ of the subsets are unique, the folded coins are nonzero and distinct: a zero identifies every pair differing in its bit, and two equal coins identify all subsets containing exactly one of them. This proves the required upper bound at shift one.
+
+\subsection{Other fixed shifts}
+
+Now fix any integer $t$ and take $N=P+t$. For the construction take $c=zt+E_x-E_y$ and increase $C$ to $H(q-1)+2|t|$. A cleared carry still gives $zP=0$. The other estimates change by $1+o(1)$ factors. When $N<P$, the total variation distance is at most $1-D/P$: empty residues contribute $1/N$ each to the sum of deficits below the uniform mass and occupied residues contribute at most $1/N-1/P$. When $N\ge P$ it is $1-D/N$ as above. Thus the Fourier converse has the same order for every fixed shift.
+
+It suffices to find odd integers $q$ on the required scale coprime to $N$. If an odd prime divides $t$, use its powers. When $t=0$, any odd $q$ works, and when $t=2^h$ use powers of 7 since the order of 2 modulo 7 is odd. For $t=-2^h$, put $k=n-h$ and $x\asymp\sqrt{n/\log n}$. Consider primes in $[x,2x]$ dividing $2^k-1$. Those for which the order of 2 is $d\le x^{1/3}$ divide $\prod_{j\le x^{1/3}}(2^j-1)$, so there are $O(x^{2/3})$ of them by taking logarithms. Every other such prime is $1\bmod d$ for some $d\mid k$, $d>x^{1/3}$, so their number is $O(\tau(k)x^{2/3})=x^{2/3+o(1)}$ by the elementary divisor bound $\tau(k)=k^{o(1)}$. The prime number theorem gives $\gg x/\log x$ choices in the interval, hence a coprime prime. Adjust the constant in $x$ for the original tail estimate.
+
+This completes the proof of Theorem~\ref{radius}.
+
+\subsection{Leading factors and the finite witness}
+
+For $N=P+1$, write $K_n=N\sqrt{\log n/n}$, using natural logarithms. Then
+\[
+ \frac{\sqrt{2A}}{\pi}\le\liminf_n R^{\rm occ}_n(A,1)/K_n
+ \le\limsup_n R^{\rm uniq}_n(A,1)/K_n
+ \le\sqrt{(A+1/2)/2}.
+\]
+The left bound follows by inverting the cosine bound and using $\arccos(1-x)\sim\sqrt{2x}$. For the right bound allow an arbitrary odd $q$ coprime to $N$, and choose an odd $m\sim\sqrt q$. Use $m$ equiprobable odd lifts in $[-mq,mq]$ at each low position. The admissible initial interval still fits because $H(q-1)+2\le mq$. A zero-residue arrival kills with probability $1/m$. The mean active count is bounded by $q^2/4+mq+q$; after an active move the mean run of even halvings is at most $1+\log_2(mq)/m$. Thus the uniform mean carry lifetime is at most $M=(1/2+o(1))q^2$. The low normalized radius is at most $(1+o(1))/q$, by the choice of $H$.
+
+For the integer lifetime $T$ any uniform residual mean bound $M$ gives $\mathbb E\binom Tj\le M^j$. Indeed count ordered times $0\le i_1<\cdots<i_j<T$, sum over the first time, and condition on the state at the following step. The remaining time has the same uniform moment bound by induction. Hence $\mathbb E(1+s)^T\le(1-sM)^{-1}$ for $0<s<1/M$. With $s=(1-\varepsilon)/M$ the tail is at most $\varepsilon^{-1}(1+s)^{-L}$. There are $n^{1/2+o(1)}$ initial carries on the scale considered. We may take $q$ arbitrarily close from below, in relative terms, to $\sqrt{2n/((A+1/2+\delta)\log n)}$. Indeed $7^u31^v$ is always coprime to $2^n+1$ because the orders of 2 at the two primes are odd. The consecutive ratios in this family tend to one: nonnegative multiples of the irrational $\log_7 31$ give a finite $\varepsilon$-net modulo one for each $\varepsilon$, and powers of 7 supply the integer part for large targets. Choose $\varepsilon$ small compared with $\delta>0$ and let $\delta$ decrease to zero. This proves the upper constant; the optimal leading constant is undetermined.
+
+\paragraph{An explicit finite certificate.}
+For a fixed list of coefficients, start with one count at each possible nonzero initial carry. On each low bit propagate counts in both bit directions using the displayed update, discarding arrivals at zero. The surviving count divided by $2^L$ bounds the proportion of nonunique words; overlaps in this union only increase the bound. For $n=2048$ and $q=7$ the archived integer computation \cite{radiusdata} certifies that at least $99.9999\%$ of subsets are unique with every coin below $0.143364N$. The verifier lists the admissible coefficients in increasing order and uses the integer value of the SHA-256 digest of \texttt{modular-subset-v1/}$i$, with $i$ in decimal, modulo seven as the zero-based index. In a second checker, for top words $X,Y$ interpreted as ordinary binary integers, start the low carry at $z+E_X-E_Y$ and require it to end at $Y-X-z2^H$. Parity forces the second low word from the first. Summing over all ordered top pairs and possible $z$ counts every ordered collision once after excluding $X=Y,z=0$. The exact integer count divided by $2^{2048}$ is about $9.70839031\cdot10^{-11}$. A fiber of size $m\ge2$ contributes $m(m-1)\ge m$ ordered pairs, so more than $99.99999999\%$ of the subsets have unique sums. The largest coin is exactly $(N+29\cdot2^{2035})/7$ or about $0.14336286272321427N$. Direct subset-pair counts at $n=16,17,18$ independently test the endpoint convention. This deterministic witness is independent of the probabilistic existence step.
+
+\section{The exact radius at shift three}
+
+\begin{proposition}\label{three}
+For $n\ge3$ and $N=2^n+3$, the smallest possible largest positive coin of an $n$-element set having all $2^n$ subset sums distinct modulo $N$ is
+\[
+                     3\cdot2^{n-3}+1=(3N-1)/8.
+\]
+Up to sign, the minimizing multipliers of the binary powers are $(2^{n-1}+1)/3$ for even $n$, and $(2^{n-2}+1)/3$ and twice that integer for odd $n$.
+\end{proposition}
+\begin{proof}
+Theorem 1.5 of \cite{cgkl} classifies all such sets as signed unit dilations of the binary powers, so it suffices to minimize the largest $y_j=\|2^j l\|_N$, $0\le j<n$, for $1\le l\le N/2$ a unit. The case $n=3$ follows by testing $l=1,\ldots,5$. Suppose the maximum is at most $3N/8$, $n\ge4$. Some index $r$ is the first with $y_r\ge N/4$: otherwise the orbit would double to $2^{n-1}l>N/4$. Then $y_r=2^r l$ and all subsequent values stay in $[N/4,3N/8]$, since $y_{j+1}=N-2y_j$ whenever in this range and the maximum is bounded. Thus $3y_{j+1}-N=-2(3y_j-N)$ after $r$. The endpoint gives
+\[
+ \left|3l-2^{n-r}-3/2^r\right|\le N/2^{n+1}\le19/32.
+\]
+For $r=0$ the integer $d=3l-2^{n-r}$ must be $3$, impossible modulo three. For $r=1$ it is $1$ or $2$; for $r=2$ it is $1$. For $r\ge3$ only $0$ could occur, again impossible. Integrality of $l$ gives precisely the listed values.
+
+For these candidates, $3\cdot2^r l-N=2^rd-3=\pm1$; hence $l$ is a unit. The orbit doubles to $y_r=(N\pm1)/3$. Subsequently its values are $(N+(2^rd-3)(-2)^j)/3$ at offset $j$, $0\le j\le n-1-r$. All preterminal values are in $[N/4,N/2]$ since $2^j\le2^{n-2-r}\le N/8$ there; this verifies the recurrence. For even $n$ the initial sign is negative and $r=1$; the largest positive deviation is $2^{n-3}$. For odd $n$ the sign is positive at either $r=1$ or $r=2$, again with largest positive deviation $2^{n-3}$. The resulting maximum $(N+2^{n-3})/3$ is as asserted. Taking positive absolute representatives realizes it as the original largest coin.
+\end{proof}
+
+\section{Counting exact sets at composite odd parts}
+
+\subsection{Divisor chains prevent wraparound}
+
+\begin{lemma}\label{carry}
+Suppose $s$ is odd and positive, and $s,d_0,\ldots,d_{m-1}$ are positive odd integers satisfying $d_0\mid s$ and $d_{i+1}\mid d_i$. The indexed coins $2^id_i$, $0\le i<m$, have distinct subset sums modulo $2^m+s$.
+\end{lemma}
+\begin{proof}
+A collision gives
+\[
+ \sum_{i=0}^{m-1}2^i d_i\delta_i=z(2^m+s),
+ \qquad \delta_i\in\{-1,0,1\},
+\]
+for some nonzero digit vector. If $z=0$, its lowest nonzero digit gives a unique lowest 2-adic valuation on the left, a contradiction. Reverse the signs to take $z>0$. Set $c_0=zs$ and $c_{i+1}=(c_i-d_i\delta_i)/2$. The displayed equality ensures each $c_i$ is integral, since $2^i c_i=zs-\sum_{j<i}2^j d_j\delta_j$ is divisible by $2^i$. If $c_i\ge0$ and $d_i\mid c_i$, then either $c_i\ge d_i$ or $c_i=0$. In the latter case the oddness of $d_i$ and integrality force $\delta_i=0$. Thus $c_{i+1}\ge0$ and $d_i\mid c_{i+1}$, since $d_i$ is odd. Divisibility by the next coefficient follows. Induction gives $c_m\ge0$, whereas the displayed equality gives $c_m=-z$.
+\end{proof}
+
+\subsection{Distinguishing signed unit orbits}
+For this section take $t=s$ odd composite and use $n$ for the number of coins. Fix a strict chain
+\[
+  s>w_1>w_2>\cdots>w_L=1,\qquad
+  w_1\mid s,\quad w_{j+1}\mid w_j,\quad L=\Omega(s).
+\]
+For example, divide $s$ successively by its prime factors in one fixed order. Partition the indices $0,\dots,n-1$ into $L$ consecutive nonempty runs of lengths $\ell_1<\cdots<\ell_L$, taking coefficient $d_i=w_j$ on run $j$. For fixed $L$ there are asymptotically $n^{L-1}/(L!(L-1)!)$ choices. Indeed the total number of ordered compositions is $\binom{n-1}{L-1}$; a specified pair of equal parts contributes $O_L(n^{L-2})$ choices, and the remaining compositions admit $L!$ orderings per set of lengths. Lemma~\ref{carry} gives exact subset sums for each choice.
+
+Write $[x]=\{x,-x\}$ for a sign class of residues modulo $N$. On the sign classes of the coins keep the directed edge $[x]\to[2x]$ exactly when its endpoint also belongs to the set. Common unit dilation is a graph isomorphism. The induced graph for the construction consists of exactly $L$ directed paths, with numbers of vertices $\ell_1,\ldots,\ell_L$.
+
+Indeed within a run the order of doubling up to sign is greater than $n$, since $1<2^e\le2^n<N-1$ for $1\le e\le n$. Thus the only edges within that run are the consecutive ones. For a pair in different runs, let $w_j,w_l$ be the earlier and later coefficients. A coincidence of vertices or a doubling edge in either direction would give
+\[
+               2^e\equiv\pm w_j/w_l\pmod N,\qquad 0\le e\le n,
+\]
+after cancellation of units. Here $e$ is the difference of the two exponents, adjusted by one in the appropriate direction for an edge. The quotient $w_j/w_l$ is odd and strictly between 1 and $s$. Its negative representative $N-w_j/w_l$ exceeds $2^n$, and its positive representative is not a power of two. Both congruences are impossible.
+
+The path lengths distinguish the choices since they are strictly increasing. Every coin is a unit: its odd multiplier divides $s$ and $\gcd(s,2^n+s)=1$. In particular a stabilizing unit must fix the sign class of the starting vertex of the unique longest path, which forces the unit to be $\pm1$. The no-collision property ensures that two coins cannot share a sign class, and no nonzero residue equals its negative at odd $N$. Each of the $\varphi(N)/2$ dilated sign-class sets therefore yields $2^n$ different residue subsets. All have distinct subset sums, since changing one sign translates the subset-sum multiset and multiplying by a unit permutes residues. This proves the asserted odd-shift count.
+
+\subsection{Lifting across powers of two}
+Given an exact $k$-coin set in $\Z/m\Z$, lift each coin in either of its two possible ways to $\Z/(2m)\Z$ and adjoin the coin $m$. The resulting $k+1$ coins have distinct subset sums. Equality after projection first forces agreement on the $k$ selected old coins, and the remaining choice toggles $m$. Exactness of the old set excludes the zero coin. Removing $m$ and projecting recovers the parent; each remaining child residue specifies the chosen lift of its own parent residue. This gives $2^k$ different children per parent. The construction is the sufficiency mechanism of case (ii) in \cite[Theorem 1.7]{cgkl}, applied repeatedly.
+
+For $t=2^as$, start with rank $n-a$ and modulus $M$, and lift $a$ times. The total factor is $2^{a(n-a)+a(a-1)/2}\asymp_t N^a$. Combining it with the odd-shift bound proves the inequality in Theorem~\ref{count}.
+
+For completeness write $p_1<\cdots<p_d$ for the distinct prime divisors of odd $M>1$. Since $p_j\ge2j+1$,
+\[
+\frac{\varphi(M)}{M}
+\ge\prod_{j=1}^d\frac{2j}{2j+1}
+\ge\prod_{j=1}^d\sqrt{\frac{2j-1}{2j+1}}
+=\frac1{\sqrt{2d+1}} .
+\]
+
+Since $d\le\log_3 M=O_t(n)$ and $L\ge2$, it follows that $F_t(n)/N^{2+a}\gg_t n^{L-3/2}\to\infty$. This completes the proof of Theorem~\ref{count}.
+
+\section{Scope and reproducibility}
+For polynomial loss Theorem~\ref{radius} determines the order of the minimum and the argument gives explicit bounds for its leading factor. Separate follow-up work refines the shift-one upper coefficient to $2\sqrt A/\pi$ and treats varying moduli \cite{carryfollow,uniformfollow}. The optimal leading factor is unresolved. For exact sets, the construction in Theorem~\ref{count} gives a lower bound for ordinary sets at both odd and even shifts with composite odd part. A separate enumeration at fixed odd shifts computes a polynomial factor for the full count \cite{polynomial}; that classification is not required for the negative answer here.
+
+The original versioned data and verification programs for the two parts are available in \cite{radiusdata,countdata}. For the approximation theorem they give the integer collision count for 2,048 coins, direct word comparisons at 16, 17 and 18 coins, and a scan of all unit multipliers up to sign for the exact shift-three radius for $3\le n\le17$. Four subsidiary statements have Lean~4 proofs: two finite-fiber count identities or inequalities, the telescoping carry identity, and the vanishing of a wrap after the carry clears. The asymptotic estimates and orbit arguments are proved here in ordinary mathematics.
+
+For the counting construction, one program checks 5,304 divisor-chain lists at shifts 9, 15, 21, 25, 27, 45 and 81 through rank 18. At modulus 265 it enumerates three disjoint signed-unit orbits of 26,624 sets each. A second program checks 3,454 compositions, 100 complete signed-unit orbits totaling 1,264,896 actual subsets, and 22,230 iterated parity lifts. These are finite tests of the proof and its conventions.
+
+\paragraph{AI-use disclosure.} The author directed the research and its verification and authorized dissemination. OpenAI Codex (GPT-6) developed the mathematical arguments, implemented the verification programs and drafted this synthesis. Separate AI reviewers checked the carry estimates, the exact shift-three calculation and the orbit counts. These checks and the archived data are available for independent mathematical review.
+
+\begin{thebibliography}{99}
+
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu, The Erd\H{o}s distinct subset sums problem in a modular setting, \emph{Acta Arith.} 217 (2025), 295--307. \href{https://arxiv.org/abs/2308.03748}{Preprint, numbering used here}. \href{https://doi.org/10.4064/aa231107-13-9}{Journal article}.
+\bibitem{dfx} Q. Dubroff, J. Fox and M. W. Xu, A note on the Erd\H{o}s distinct subset sums problem, \href{https://arxiv.org/abs/2006.12988}{preprint}.
+\bibitem{variants} S. Costa, M. Dalai and S. Della Fiore, Variations on the Erd\H{o}s distinct-sums problem, \href{https://www.sciencedirect.com/science/article/pii/S0166218X22004103}{journal article}.
+
+\bibitem{intdisproof} FrontierMath Erd\H{o}s benchmark, \emph{Erd\H{o}s problem 1: Lean disproof and provenance}. \href{https://github.com/tadamcz/erdos1}{Proof repository}.
+\bibitem{radiusdata} J. Johnson, \emph{How small can the largest coin be when almost all modular subset sums are distinct?} Corrected version, preprint and verification data (2026). \href{https://doi.org/10.5281/zenodo.24755348}{Zenodo 24755348}.
+\bibitem{countdata} J. Johnson, \emph{A negative answer to the modular subset-sum counting question of Cambie, Gao, Kim and Liu}, preprint and verification data (2026). \href{https://doi.org/10.5281/zenodo.24753024}{Zenodo 24753024}.
+\bibitem{carryfollow} J. Johnson, \emph{Sharp decay of a binary carry and smaller coins for almost-distinct modular subset sums}, v2 (2026). \href{https://doi.org/10.5281/zenodo.24760669}{Zenodo 24760669}.
+\bibitem{uniformfollow} J. Johnson, \emph{Almost-distinct subset sums for a varying modulus} (2026). \href{https://doi.org/10.5281/zenodo.24760891}{Zenodo 24760891}.
+\bibitem{polynomial} J. Johnson, \emph{An exact polynomial count for distinct modular subset sums at fixed odd shifts} (2026). \href{https://doi.org/10.5281/zenodo.24755584}{Zenodo 24755584}.
+\end{thebibliography}
+\end{document}
