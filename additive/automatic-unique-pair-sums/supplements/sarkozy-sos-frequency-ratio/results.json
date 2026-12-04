@@ -1,0 +1,146 @@
+[
+  {
+    "base_four_digits": 1,
+    "marks": 0,
+    "singleton_targets": 0,
+    "double_targets": 0
+  },
+  {
+    "base_four_digits": 2,
+    "marks": 1,
+    "singleton_targets": 1,
+    "double_targets": 0
+  },
+  {
+    "base_four_digits": 3,
+    "marks": 2,
+    "singleton_targets": 3,
+    "double_targets": 0
+  },
+  {
+    "base_four_digits": 4,
+    "marks": 4,
+    "singleton_targets": 8,
+    "double_targets": 1
+  },
+  {
+    "base_four_digits": 5,
+    "marks": 6,
+    "singleton_targets": 15,
+    "double_targets": 3
+  },
+  {
+    "base_four_digits": 6,
+    "marks": 9,
+    "singleton_targets": 27,
+    "double_targets": 9
+  },
+  {
+    "base_four_digits": 7,
+    "marks": 12,
+    "singleton_targets": 42,
+    "double_targets": 18
+  },
+  {
+    "base_four_digits": 8,
+    "marks": 16,
+    "singleton_targets": 64,
+    "double_targets": 36
+  },
+  {
+    "base_four_digits": 9,
+    "marks": 20,
+    "singleton_targets": 90,
+    "double_targets": 60
+  },
+  {
+    "base_four_digits": 10,
+    "marks": 25,
+    "singleton_targets": 125,
+    "double_targets": 100
+  },
+  {
+    "base_four_digits": 11,
+    "marks": 30,
+    "singleton_targets": 165,
+    "double_targets": 150
+  },
+  {
+    "base_four_digits": 12,
+    "marks": 36,
+    "singleton_targets": 216,
+    "double_targets": 225
+  },
+  {
+    "base_four_digits": 13,
+    "marks": 42,
+    "singleton_targets": 273,
+    "double_targets": 315
+  },
+  {
+    "base_four_digits": 14,
+    "marks": 49,
+    "singleton_targets": 343,
+    "double_targets": 441
+  },
+  {
+    "base_four_digits": 15,
+    "marks": 56,
+    "singleton_targets": 420,
+    "double_targets": 588
+  },
+  {
+    "base_four_digits": 16,
+    "marks": 64,
+    "singleton_targets": 512,
+    "double_targets": 784
+  },
+  {
+    "base_four_digits": 17,
+    "marks": 72,
+    "singleton_targets": 612,
+    "double_targets": 1008
+  },
+  {
+    "base_four_digits": 18,
+    "marks": 81,
+    "singleton_targets": 729,
+    "double_targets": 1296
+  },
+  {
+    "base_four_digits": 19,
+    "marks": 90,
+    "singleton_targets": 855,
+    "double_targets": 1620
+  },
+  {
+    "base_four_digits": 20,
+    "marks": 100,
+    "singleton_targets": 1000,
+    "double_targets": 2025
+  },
+  {
+    "base_four_digits": 21,
+    "marks": 110,
+    "singleton_targets": 1155,
+    "double_targets": 2475
+  },
+  {
+    "base_four_digits": 22,
+    "marks": 121,
+    "singleton_targets": 1331,
+    "double_targets": 3025
+  },
+  {
+    "base_four_digits": 23,
+    "marks": 132,
+    "singleton_targets": 1518,
+    "double_targets": 3630
+  },
+  {
+    "base_four_digits": 24,
+    "marks": 144,
+    "singleton_targets": 1728,
+    "double_targets": 4356
+  }
+]
