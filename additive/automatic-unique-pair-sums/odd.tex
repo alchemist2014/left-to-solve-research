@@ -1,0 +1,179 @@
+\section{Odd multiplicity without a representation cap}\label{odd-spectrum}
+For $A\subseteq\mathbb N_0$ write
+\[
+ r(s)=\#\{(u,v)\in A^2:u\le v,\ u+v=s\},\qquad
+ O_A(X)=\#\{0\le s\le X:r(s)\equiv1\pmod2\}.
+\]
+\begin{theorem}\label{thm:odd-spectrum}
+Suppose $A$ is automatic in base $b\ge2$ and
+$|A\cap[0,X]|=\Theta((\log X)^2)$. There are an effectively computable
+$k\in\{3,4\}$ and a positive computable rational $c$ such that
+\[
+ O_A(X)=c(\log_b X)^k+O_A((1+\log X)^{k-1}).
+\]
+There is a fixed odd integer $d$ for which $\#\{s\le X:r(s)=d\}
+=\Theta_A((\log X)^k)$. Both growth degrees occur in every base.
+\end{theorem}
+
+\paragraph{Separation and exact counts.}
+The argument in Section~\ref{reg} decomposes the canonical word
+language of $A$ into finitely many templates with at most two independently
+pumpable cycles. This conclusion uses only the quadratic growth of the
+language: three successive productive cycles give cubically many distinct
+canonical words up to a length bound. After a common positive integral
+dilation each mark has a description
+\[
+ c+\alpha b^u+\beta b^v
+\]
+with integer coefficients and constant from fixed finite lists, allowing
+missing terms. This formula comes from the geometric-series expansion of
+the two cycles. The exponents $u,v$ are sums of traversed cycle lengths,
+bounded by the length of the original canonical word. Thus any witness
+with target at most $X$ can use descriptions with exponents at most
+$\log_b(2+X)+O_A(1)$, even for signed coefficients. Dilation preserves
+automaticity and the asserted leading coefficients, since it changes
+$\log_b X$ by a constant. Work with the dilated set below.
+
+Choose $L$ divisible by the eventual periods of the state transformations
+for strings of $0$ and of $b-1$ in its canonical DFA. Also make $L$ a
+multiple of the two cycle lengths of a template having two nonzero
+variable coefficients; such a template exists by quadratic growth.
+Write each exponent as $Li+j$, $0\le j<L$, absorbing $b^j$ into the
+coefficient. These finitely many phases use one common grid.
+Call a coordinate expression $s=r+\sum_{\nu=1}^t x_\nu b^{Li_\nu}$ a
+fixed pattern when $r,x_1,\ldots,x_t$ are fixed, all $x_\nu\ne0$, and
+$i_1<\cdots<i_t$ vary. Here $r\in\mathbb Z$ and $x_\nu\in\mathbb Z[1/b]$.
+Say indices are sufficiently separated if their smallest index and
+successive gaps exceed a fixed pattern-dependent threshold.
+
+Membership of a fixed pattern stabilizes on all sufficiently separated
+indices. To see this, clear powers of $b$ from the denominators of the
+moving terms by shifting their positions. Normalize fixed-width signed
+digit blocks at each position and at the origin. Each transmits a carry
+$0$ or $-1$ into the following gap, where every digit is respectively
+$0$ or $b-1$. The normalized blocks and the top sign are fixed.
+For a nonnegative value, trimming leading zeros ends within a fixed
+block or at the top of the neighboring run of $b-1$ digits. Each long
+run has fixed length modulo $L$, which proves the assertion by the choice
+of $L$. A negative value is absent.
+
+For $t=3,4$, the \emph{exact} number of unordered representations of
+a fixed target pattern stabilizes. Indeed, in an equality with the
+sum of two literal marks, clear fixed denominators and express their
+offsets and the target offset at the origin. There are at most four
+moving input terms. Bound all coefficients by $C$ in absolute value
+and the total number of terms by $H$. Split the sorted exponents at
+gaps greater than $M$ with $b^M>HC$. Each cluster sums to zero:
+below any cut the sum is too small in absolute value to be a nonzero
+multiple of the power dividing everything above. With sufficiently
+separated indices, the origin and the $t$ target positions lie in
+different clusters. Each moving target requires at least one input
+term. An additional cluster away from those positions and the origin
+would require two more, impossible for $t\ge3$. Hence every input
+term is within $HM$ places of the origin or a specified position.
+There are finitely many resulting coordinate arrays for the two marks.
+Collect the low terms into the offsets, and deduplicate each mark by
+its offset and coefficient array. Distinct arrays on these coordinates
+evaluate distinctly on sufficiently separated grids by dominance of
+the highest unequal power. Membership stabilization now gives the
+exact number of unordered decompositions. For four positions each
+has exactly one input term and each mark uses two distinct positions.
+For three positions one must retain one-slot marks, as well as all
+offsets resulting from low terms. This localization requires no bound
+on $r(s)$ at other targets.
+
+\paragraph{Four positions.}
+Call a fixed four-position pattern \emph{odd} if its stabilized count
+is odd. If such a pattern exists, it supplies $\gg_A(\log X)^4$ distinct
+targets at most $X$, all of one fixed odd multiplicity. Indeed, choose
+a fixed stride so large that after clearing denominators, coefficient
+arrays supported at different choices of grid indices give distinct
+integers by highest-power dominance. There are $\gg_A\log X$ eligible
+indices below a sufficiently small constant multiple of $\log X$, and
+the represented target values are nonnegative. The total number of
+represented targets at most $X$ is $O_A((1+\log X)^4)$ by pair counting.
+
+Conversely, in the absence of an odd four-position pattern odd targets
+have cardinality $O_A((1+\log X)^3)$. Choose one literal representation
+for each represented target. With at most three nonzero input terms
+there are $O_A((1+\log X)^3)$ descriptions. In the four-term case use
+the common phase grid above. The finite raw coefficients and offsets
+give only finitely many possible four-position patterns. Outside their
+common separation threshold all four distinct large indices give even
+counts. The remaining descriptions have one bounded index or two indices
+at bounded distance. Their number is again $O_A((1+\log X)^3)$ by the
+canonical-word exponent bound. This characterizes the quartic case and
+accounts for all exceptional target values.
+
+\paragraph{Three positions.}
+Suppose every four-position count is even. For ordered nonzero letters
+$x,y$, form the Laurent polynomial $F_{xy}(z)$ over $\mathbb F_2$ whose
+exponents are the offsets $r$ for which the mark $(r;x,y)$ is present
+on sufficiently separated ordered indices of the grid. Only finitely
+many offsets can occur: a literal mark realizing two separated nonzero
+positions needs one input term at each by the same cluster argument,
+leaving only its original offset. An edge is included once regardless
+of the number of literal descriptions. Constants and localization
+thresholds below may be chosen jointly for any given finite list of
+letters.
+
+The four-position target with letters $x,x,x,x$ has offset generating
+polynomial $3F_{xx}^2$ for representation parity: the four positions
+must be paired and have exactly three matchings. Thus $F_{xx}=0$.
+For $x,y,x,y$ the matching polynomial reduces to
+$F_{xy}^2+F_{xy}F_{yx}$, since equal-letter edges are absent. The Laurent
+polynomial ring is an integral domain. Interchanging $x,y$ if necessary
+gives $F_{xy}=F_{yx}$ for every pair. In particular presence of a
+two-slot mark is invariant under reversal of its ordered letters with
+the offset unchanged. These arguments apply to any letters produced by
+localization, including the finite catalog for the next target.
+
+The genuine two-cycle template and the choice of $L$ supply at least one
+present edge $(r;a,d')$ with $a,d'\ne0$: choose the lower exponent from
+the repetitions of the last cycle and the exponent difference from the
+repetitions of the first cycle. These can be prescribed as $Li$ and
+$L(j-i)$ for any $i<j$. At the three-position target
+$(2r;2a,d',d')$, exchange the last two positions in each placed mark.
+This preserves membership: single-slot membership is independent of the
+occupied index, and any reversed two-slot edge has its original offset.
+It gives an involution of the finite set of unordered representations.
+An individually fixed mark touching the exchanged positions would have to
+use the same nonzero letter on both, which has just been excluded. Thus
+in a fixed unordered representation the two marks must be exchanged.
+Each then has first coefficient $a$, offset $r$, and coefficient $d'$
+at exactly one of the last two positions. This gives exactly one fixed
+representation, which exists by the selected edge. The total is odd.
+Varying three separated indices on a coarse stride gives
+$\gg_A(\log X)^3$ distinct targets with this same finite odd multiplicity.
+Together with the preceding upper bounds this proves the order assertions.
+
+\paragraph{Effectivity and examples.}
+A synchronized digit automaton for $u+v=s$, $u,v\in A$ and $u\le v$
+on canonical target words, with $u,v$ uniquely zero-padded to the length
+of $s$, has one accepting input pair per representation. Use deterministic
+recognizers for the triple relation. Projecting the input pair and
+propagating the vector of state path counts over $\mathbb F_2$ gives a
+finite deterministic recognizer of odd targets. The zero input can be
+handled separately. Its canonical language has polynomial growth. The
+disjoint deterministic cycle skeletons give length generating functions
+$z^m/\prod_i(1-z^{\ell_i})$. Cumulative counts divide their sum by $1-z$
+and are effectively eventually quasipolynomial. If $k$ is their degree,
+each exact length has $O_A(n^{k-1})$ words by fixing all but one traversal
+count per nonempty skeleton. Thus the top cumulative coefficient is the
+same positive rational in every residue class. Consecutive canonical
+length cutoffs squeeze arbitrary $X$ with error $O_A((1+\log X)^{k-1})$.
+In particular $c$ and $k$ are computed directly from the recognizer.
+
+For sharpness take $B=b^3$. The set $\{B^i+B^j:0\le i<j\}$ is
+$b$-automatic and has quadratic logarithmic growth. Among its first $n$
+digit positions, four distinct digits yield $\binom n4$ targets with
+three representations; the remaining $\binom n2+3\binom n3$ targets
+have one. For $\{B^{2i}+B^{2j+1}:i,j\ge0\}$, using $n$ positions of
+each parity gives $\binom n2^2$ targets with two representations and
+$n^2+2n\binom n2$ with one. The four distinct positions in the latter
+case have two matchings, and one repeated position forces a unique
+matching. No base-$B$ carries occur, so unseen higher positions cannot
+represent any of the counted targets. Bounding the largest position
+above and below by constant multiples of $\log X$ gives the stated
+quartic and cubic degrees. Direct integer counts checked both tables for
+$2\le n\le13$ in bases $b=2,3,5$.

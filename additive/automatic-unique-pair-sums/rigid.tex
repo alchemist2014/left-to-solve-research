@@ -1,0 +1,42 @@
+% AI-use disclosure: OpenAI Codex developed the argument under the author's direction.
+\subsection{Rigidity under finite exceptions}
+The adjoining of zero in Theorem~\ref{ternarythreshold} is forced even if one starts with an arbitrary subset of the ternary digit-sum-two integers and allows finitely many exceptional marks.
+
+\begin{theorem}\label{ternaryrigid}
+Let $H=\{n\ge0:s_3(n)=2\}$. Suppose $C\subseteq\N$ is infinite and $C\setminus H$ is finite. Then $r_C(n)=1$ at only finitely many targets if and only if
+\[
+ C=\{0\}\cup 3^m H\qquad\text{for some integer }m\ge0.
+\]
+In this case the only singleton targets are $0$ and $2\cdot3^m$. No regularity or multiplicity bound on $C$ is assumed.
+\end{theorem}
+\begin{proof}
+Write each $x\in C\cap H$ uniquely as $3^i+3^j$ with $0\le i\le j$. Suppose $C$ has finitely many singleton targets. The smaller exponents $i$ must be unbounded. Otherwise $C$ has $O(\log X)$ members up to $X$, contrary to the lower bound $\tfrac12(\log X/\log\log X)^2$ of Chen and Lv \cite[Theorem~1.1]{chenlv}. One may translate $C$ by one to apply their positive-integer convention.
+
+If $e\in C\setminus(H\cup\{0\})$, choose $x=3^i+3^j$ with $i$ arbitrarily large. Then $s_3(e+x)=s_3(e)+2$, which is either three or at least five. A pair from $H$ has digit sum two or four. A competing representation of $e+x$ therefore contains an exception $f\in C\setminus H$. Two exceptions have bounded sum. For a fixed $f\ne e$, the candidate $x+e-f$ is outside $H$ for all large $i$. Indeed, when $e-f>0$ its digit sum is $2+s_3(e-f)$. When $h=f-e>0$ and $h<3^i$, it is $1+2i-s_3(h-1)$, by subtracting $h-1$ from the $i$ low digits of $3^i-1$. These formulas include $i=j$. There are only finitely many $f$, so $e+x$ is a singleton for arbitrarily large $x$, a contradiction. We have proved $C\subseteq H\cup\{0\}$.
+
+Put $z=\mathbf1_{\{0\in C\}}$, $L_i=\mathbf1_{\{2\cdot3^i\in C\}}$, and $E_{ij}=\mathbf1_{\{3^i+3^j\in C\}}$ for $i<j$. For a digit-sum-four target, the four input tokens undergo no carry and zero cannot participate. In particular,
+\[
+ r_C(2\cdot3^i+2\cdot3^j)=E_{ij}+L_iL_j\qquad(i<j).
+\]
+Thus $E_{ij}=L_iL_j$ whenever $j$ is sufficiently large, uniformly in $i<j$. Infinitude of $C$ now implies infinitude of the indices $k$ with $L_k=1$. For any fixed $i<j$, take such $k>j$ arbitrarily large. Again pairing the four tokens gives
+\[
+ r_C(3^i+3^j+2\cdot3^k)=E_{ij}L_k+E_{ik}E_{jk}=E_{ij}+L_iL_j.
+\]
+This forces $E_{ij}=L_iL_j$ for \emph{all} $i<j$, including the initial indices.
+
+For $i\ge1$, reversing the one carry at the digit-sum-two targets gives
+\[
+\begin{aligned}
+ r_C(2\cdot3^{i+1})&=zL_{i+1}+L_i E_{i,i+1}
+                       =L_{i+1}(z+L_i),\\
+ r_C(4\cdot3^i)&=zE_{i,i+1}+L_i+L_{i-1}E_{i-1,i+1}.
+\end{aligned}
+\]
+For the second identity the distinct positions at which one can reverse a carry in $4\cdot3^i=3^i+3^{i+1}$ are $i$ and $i+1$. If $z=0$, the first identity precludes consecutive large indices having loops. For every sufficiently large $i$ with $L_i=1$ this forces $L_{i-1}=0$. The second identity then gives a singleton. Hence $z=1$. The first identity now forces $L_{j-1}=1$ whenever $j$ is large and $L_j=1$. Descending from arbitrarily high loop indices shows that all sufficiently large indices have loops.
+
+For any fixed $i\ge1$, take $j>i+1$ arbitrarily large with $L_j=L_{j-1}=1$. At $3^i+3^j$ the zero summand and the two inverse carries give exactly
+\[
+ E_{ij}+L_{i-1}E_{i-1,j}+L_{j-1}E_{i,j-1}=2L_i+L_{i-1}.
+\]
+If $L_{i-1}=1$ and $L_i=0$ this would give infinitely many singletons. Consequently the loop indices form an upper interval $[m,\infty)\cap\N$. The identities for every edge and for $z$ now give the claimed set $C$. Conversely dilation by $3^m$ preserves all representations on its image, and Theorem~\ref{ternarythreshold} gives the stated singleton targets.
+\end{proof}

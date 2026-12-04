@@ -1,0 +1,65 @@
+{
+  "tables": {
+    "nonempty_tables": 255,
+    "quartic_tables": 252,
+    "alternating_tables": 3,
+    "four_slot_counts": 12240,
+    "three_slot_counts": 8,
+    "odd_multiplicities": {
+      "3": 4,
+      "1": 4
+    }
+  },
+  "unbounded_multiplicity": [
+    {
+      "indices": 4,
+      "large_target_count": 2,
+      "four_center_singletons": 1
+    },
+    {
+      "indices": 5,
+      "large_target_count": 3,
+      "four_center_singletons": 5
+    },
+    {
+      "indices": 6,
+      "large_target_count": 4,
+      "four_center_singletons": 15
+    },
+    {
+      "indices": 7,
+      "large_target_count": 5,
+      "four_center_singletons": 35
+    },
+    {
+      "indices": 8,
+      "large_target_count": 6,
+      "four_center_singletons": 70
+    },
+    {
+      "indices": 9,
+      "large_target_count": 7,
+      "four_center_singletons": 126
+    },
+    {
+      "indices": 10,
+      "large_target_count": 8,
+      "four_center_singletons": 210
+    },
+    {
+      "indices": 11,
+      "large_target_count": 9,
+      "four_center_singletons": 330
+    },
+    {
+      "indices": 12,
+      "large_target_count": 10,
+      "four_center_singletons": 495
+    },
+    {
+      "indices": 13,
+      "large_target_count": 11,
+      "four_center_singletons": 715
+    }
+  ]
+}

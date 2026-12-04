@@ -1,0 +1,339 @@
+{
+  "full_ternary": [
+    {
+      "digits": 1,
+      "targets_checked": 3,
+      "marks": 1,
+      "multiplicity_histogram": {
+        "0": 3
+      },
+      "offdiagonal_singletons": 0,
+      "augmented_by_zero_histogram": {
+        "0": 1,
+        "1": 2
+      }
+    },
+    {
+      "digits": 2,
+      "targets_checked": 9,
+      "marks": 3,
+      "multiplicity_histogram": {
+        "0": 6,
+        "1": 2,
+        "2": 1
+      },
+      "offdiagonal_singletons": 1,
+      "augmented_by_zero_histogram": {
+        "0": 4,
+        "1": 2,
+        "2": 3
+      }
+    },
+    {
+      "digits": 3,
+      "targets_checked": 27,
+      "marks": 6,
+      "multiplicity_histogram": {
+        "0": 16,
+        "1": 4,
+        "2": 7
+      },
+      "offdiagonal_singletons": 3,
+      "augmented_by_zero_histogram": {
+        "0": 14,
+        "1": 2,
+        "2": 10,
+        "3": 1
+      }
+    },
+    {
+      "digits": 4,
+      "targets_checked": 81,
+      "marks": 10,
+      "multiplicity_histogram": {
+        "0": 53,
+        "1": 6,
+        "2": 21,
+        "3": 1
+      },
+      "offdiagonal_singletons": 5,
+      "augmented_by_zero_histogram": {
+        "0": 51,
+        "1": 2,
+        "2": 24,
+        "3": 4
+      }
+    },
+    {
+      "digits": 5,
+      "targets_checked": 243,
+      "marks": 15,
+      "multiplicity_histogram": {
+        "0": 184,
+        "1": 8,
+        "2": 46,
+        "3": 5
+      },
+      "offdiagonal_singletons": 7,
+      "augmented_by_zero_histogram": {
+        "0": 182,
+        "1": 2,
+        "2": 48,
+        "3": 11
+      }
+    },
+    {
+      "digits": 6,
+      "targets_checked": 729,
+      "marks": 21,
+      "multiplicity_histogram": {
+        "0": 619,
+        "1": 10,
+        "2": 85,
+        "3": 15
+      },
+      "offdiagonal_singletons": 9,
+      "augmented_by_zero_histogram": {
+        "0": 617,
+        "1": 2,
+        "2": 85,
+        "3": 25
+      }
+    },
+    {
+      "digits": 7,
+      "targets_checked": 2187,
+      "marks": 28,
+      "multiplicity_histogram": {
+        "0": 1999,
+        "1": 12,
+        "2": 141,
+        "3": 35
+      },
+      "offdiagonal_singletons": 11,
+      "augmented_by_zero_histogram": {
+        "0": 1997,
+        "1": 2,
+        "2": 138,
+        "3": 50
+      }
+    },
+    {
+      "digits": 8,
+      "targets_checked": 6561,
+      "marks": 36,
+      "multiplicity_histogram": {
+        "0": 6260,
+        "1": 14,
+        "2": 217,
+        "3": 70
+      },
+      "offdiagonal_singletons": 13,
+      "augmented_by_zero_histogram": {
+        "0": 6258,
+        "1": 2,
+        "2": 210,
+        "3": 91
+      }
+    },
+    {
+      "digits": 9,
+      "targets_checked": 19683,
+      "marks": 45,
+      "multiplicity_histogram": {
+        "0": 19225,
+        "1": 16,
+        "2": 316,
+        "3": 126
+      },
+      "offdiagonal_singletons": 15,
+      "augmented_by_zero_histogram": {
+        "0": 19223,
+        "1": 2,
+        "2": 304,
+        "3": 154
+      }
+    },
+    {
+      "digits": 10,
+      "targets_checked": 59049,
+      "marks": 55,
+      "multiplicity_histogram": {
+        "0": 58380,
+        "1": 18,
+        "2": 441,
+        "3": 210
+      },
+      "offdiagonal_singletons": 17,
+      "augmented_by_zero_histogram": {
+        "0": 58378,
+        "1": 2,
+        "2": 423,
+        "3": 246
+      }
+    },
+    {
+      "digits": 11,
+      "targets_checked": 177147,
+      "marks": 66,
+      "multiplicity_histogram": {
+        "0": 176202,
+        "1": 20,
+        "2": 595,
+        "3": 330
+      },
+      "offdiagonal_singletons": 19,
+      "augmented_by_zero_histogram": {
+        "0": 176200,
+        "1": 2,
+        "2": 570,
+        "3": 375
+      }
+    },
+    {
+      "digits": 12,
+      "targets_checked": 531441,
+      "marks": 78,
+      "multiplicity_histogram": {
+        "0": 530143,
+        "1": 22,
+        "2": 781,
+        "3": 495
+      },
+      "offdiagonal_singletons": 21,
+      "augmented_by_zero_histogram": {
+        "0": 530141,
+        "1": 2,
+        "2": 748,
+        "3": 550
+      }
+    }
+  ],
+  "arbitrary_subgraphs": [
+    {
+      "base": 3,
+      "vertices": 4,
+      "all_subsets": 1024,
+      "equalities": 14336
+    },
+    {
+      "base": 4,
+      "vertices": 4,
+      "all_subsets": 1024,
+      "equalities": 10240
+    },
+    {
+      "base": 5,
+      "vertices": 4,
+      "all_subsets": 1024,
+      "equalities": 10240
+    }
+  ],
+  "signed_separated_examples": {
+    "coefficient_triples": [
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        2,
+        -3,
+        2
+      ],
+      [
+        2,
+        1,
+        3
+      ],
+      [
+        3,
+        -1,
+        1
+      ],
+      [
+        3,
+        2,
+        3
+      ],
+      [
+        4,
+        -3,
+        1
+      ],
+      [
+        5,
+        5,
+        2
+      ]
+    ],
+    "gaps": [
+      4,
+      15
+    ],
+    "certified_target_counts": 84,
+    "candidate_first_summands_searched": 98812
+  },
+  "arbitrary_finite_changes_to_exact_tails": {
+    "adjustable_marks": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      10,
+      12,
+      18
+    ],
+    "independent_singleton_target_intervals": [
+      [
+        243,
+        729
+      ],
+      [
+        6561,
+        19683
+      ]
+    ],
+    "digits": 9,
+    "results": [
+      {
+        "m": 0,
+        "unaltered": 1,
+        "altered": 511,
+        "minimum_singletons_per_interval_across_alterations": [
+          2,
+          2
+        ]
+      },
+      {
+        "m": 1,
+        "unaltered": 1,
+        "altered": 511,
+        "minimum_singletons_per_interval_across_alterations": [
+          2,
+          2
+        ]
+      },
+      {
+        "m": 2,
+        "unaltered": 1,
+        "altered": 511,
+        "minimum_singletons_per_interval_across_alterations": [
+          2,
+          2
+        ]
+      },
+      {
+        "m": 3,
+        "unaltered": 1,
+        "altered": 511,
+        "minimum_singletons_per_interval_across_alterations": [
+          2,
+          2
+        ]
+      }
+    ]
+  }
+}

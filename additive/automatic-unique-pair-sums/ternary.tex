@@ -1,0 +1,27 @@
+% AI-use disclosure: OpenAI Codex developed the argument under the author's direction.
+\section{The threshold at three in base three}
+Write $s_3(n)$ for the sum of the ternary digits of $n$. Put
+\[
+ H=\{n\ge 0:s_3(n)=2\},\qquad A=\{0\}\cup H .
+\]
+Both languages are recognized by recording the running digit sum, truncated at three. For $H$ only state two is accepting. For $A$ states zero and two are accepting. There are $\binom d2+d$ marks of $H$ below $3^d$. The following example concerns the sharpness of the automatic cap-two theorem. S\'andor had already established the failure of the unrestricted cap-three analogue \cite{sandor}, as S\'ark\H{o}zy records in \cite[Section~4]{sarko}.
+
+The precise relationship of the following digit construction to his original construction is unverified. We claim no priority for the example.
+
+\begin{theorem}\label{ternarythreshold}
+Both $H$ and $A$ have at most three unordered representations at every target. The targets with a single representation in $H$ are exactly
+\[
+ \{2\cdot3^m:m\ge1\}\ \cup\ \{1+3^m:m\ge1\}.
+\]
+For $A$ the complete singleton set is $\{0,2\}$. For every $d\ge1$, the number of targets below $3^d$ with exactly three representations in $A$ is
+\[
+ \binom d4+\binom{d-1}{2}.
+\]
+Here a binomial coefficient vanishes when its nonnegative top index is smaller than its bottom index.
+\end{theorem}
+\begin{proof}
+Each mark in $H$ is uniquely an unordered multiset of two powers of three. Adding two marks starts with four powers. Each ternary carry reduces the digit sum by two. The resulting positive integer has digit sum four or two. In the former case there is no carry. If the nonzero digits are $1,1,1,1$, the four positions can be paired in three ways. For $2,1,1$ and $2,2$, the multiset of positions has two unordered partitions into two pairs. These exhaust the digit-sum-four cases.
+
+For digit sum two there is exactly one carry. Reverse it by replacing one occurrence of a positive-exponent token by three tokens one level lower. Each distinct positive exponent supplies one possible multiset. Each such multiset has an exponent repeated at least three times, hence exactly one partition into unordered pairs. Conversely the pairs determine their original multiset, so different inverse carries produce different representations. Thus $r_H(n)$ equals the number of distinct positive exponents in the two-token expansion of $n$ when $s_3(n)=2$. This is one precisely at the two families displayed. Passing to $A$ adds the pair $(0,n)$ exactly at the digit-sum-two targets, and the pair $(0,0)$ at zero. A digit-sum-two target now has multiplicity three just when it has two distinct positive exponents. Below $3^d$ there are $\binom{d-1}{2}$ of these, besides the $\binom d4$ targets having four distinct exponents.
+\end{proof}
+In particular adjoining one mark turns $2\log_3 X+O(1)$ singleton targets up to $X$ into just two. Translating $A$ by one gives an example on the positive integers. This example leaves the unrestricted cap-two problem open.

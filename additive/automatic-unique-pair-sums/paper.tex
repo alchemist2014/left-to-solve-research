@@ -9,7 +9,7 @@
 \newcommand{\N}{\mathbb N_0}
 \title{Uniquely represented pair sums in automatic sets}
 \author{Jamar Johnson}
-\date{December 3, 2026}
+\date{December 4, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -20,6 +20,7 @@ The number of uniquely represented sums up to $X$ has order $(\log X)^k$ with $k
 The underlying structural result applies to arbitrary subsets of finitely many translates of sums of at most two signed integers supported on a fixed finite set of primes.
 Finiteness for unit equations confines all representations of a target with three or four separated scales to finitely many possibilities.
 Consequently a counterexample to S\'ark\"ozy's unrestricted cap-two question would have a transcendental characteristic series over $\mathbb F_p(x)$ for every prime $p$.
+For automatic sets of quadratic logarithmic growth without a representation bound, the number of targets with odd unordered multiplicity has logarithmic degree three or four, with a computable positive rational leading constant. We classify all infinite subsets of the nonnegative integers with finitely many exceptions from ternary digit sum two and finitely many uniquely represented targets. They are precisely the dilates by powers of three of the set comprising zero and the ternary digit-sum-two integers. Each has cap three and just two uniquely represented targets.
 \end{abstract}
 
 For $A\subseteq\N$ let $r_A(t)=\#\{(a,a')\in A^2:a\le a',\ a+a'=t\}$.
@@ -124,13 +125,19 @@ By the theorem of Christol, Kamae, Mendès France and Rauzy \cite{christol}, alg
 \end{proof}
 When both parity classes occur, put $E=\sum_{2a\in A}x^a$ and $O=\sum_{2a+1\in A}x^a$ over $\mathbb F_2$. Then $EO$ is a nonzero polynomial: its coefficient at $m$ is $r_A(2m+1)$ modulo two. Since $F_A=E^2+xO^2$, both $E,O$ must be transcendental and together have transcendence degree one. The relation alone does not exclude the hypothetical set. For instance $T=\sum_{j\ge0}x^{2^j}$ satisfies $T(T+1)=x$.
 
+\input{odd}
+\input{ternary}
+\input{rigid}
+
 \paragraph{Related work and verification.}
 Conant \cite[Fact~3.4 and Corollary~3.5]{conant} uses the unit equation theorem for signed bounded sums in a finite-rank group to bound lengths of arithmetic progressions in their iterated sumsets. Here the restriction to two signed terms gives exact localization for sufficiently many separated target centers and yields uniqueness in an arbitrary ambient subset under cap two.
-The positive clique argument and automatic growth bound used above are from \cite{positive,rank}. The checkers test geometric summation of loop words, signed arithmetic at three and four centers, and the spectrum examples. Their ranges and controls are given with the source. This is a written proof.
+Allouche and Shallit \cite{allshall} give automata-based counts of additive representations. In Section~\ref{odd-spectrum} the new argument is the lower bound from the parity of pairings on separated digit positions. The positive clique argument and automatic growth bound used above are from \cite{positive,rank}. The checkers test geometric summation of loop words, signed arithmetic at three and four centers, and the spectrum examples. Their ranges and controls are given with the source. This is a written proof.
 
 \paragraph{AI-use disclosure.} The author directed the research. OpenAI Codex (GPT-6) developed the proofs and code, drafted the paper and coordinated internal mathematical checks. External mathematical review is pending.
 
 \begin{thebibliography}{99}
+\bibitem{sandor} C. S\'andor, Range of bounded additive representation functions, \emph{Period. Math. Hungar.} 42 (2001), 169--177. \href{https://doi.org/10.1023/A:1015261010544}{Article}.
+\bibitem{allshall} J.-P. Allouche and J. Shallit, Additive properties of the evil and odious numbers and similar sequences. \href{https://arxiv.org/abs/2112.13627}{Authors' manuscript}.
 \bibitem{sarko} A. S\'ark\"ozy, On the number of additive representations of integers, in \emph{More Sets, Graphs and Numbers} (2006), 329--339. \href{https://doi.org/10.1007/978-3-540-32439-3_15}{Chapter}.
 \bibitem{chenlv} Y.-G. Chen and H. Lv, On additive representation functions, \emph{Publ. Math. Debrecen} 93 (2018), 205--213. \href{https://doi.org/10.5486/PMD.2018.8175}{Article}.
 \bibitem{rank} J. Johnson, The growth of automatic sets with bounded additive representations (2026). \href{https://doi.org/10.5281/zenodo.24779915}{Preprint and code}.
