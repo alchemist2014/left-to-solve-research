@@ -4,7 +4,7 @@ Each source directory contains the paper and its accompanying evidence. The Zeno
 
 | Paper | Source and verification | Archived version |
 | --- | --- | --- |
-| Uniquely represented pair sums in automatic sets | [Files](automatic-unique-pair-sums/) | [10.5281/zenodo.24787346](https://doi.org/10.5281/zenodo.24787346) |
+| Uniquely represented pair sums in automatic sets | [Files](automatic-unique-pair-sums/) | [10.5281/zenodo.24810461](https://doi.org/10.5281/zenodo.24810461) |
 | Unique pair sums in bounded sumsets of smooth numbers | [Files](bounded-digit-singleton-sums/) | [10.5281/zenodo.24786749](https://doi.org/10.5281/zenodo.24786749) |
 | Tripartite triple systems with zero or two disjoint decompositions | [Files](tripartite-two-decompositions/) | [10.5281/zenodo.24785634](https://doi.org/10.5281/zenodo.24785634) |
 | Singleton sums for sets of integers with at most three binary ones | [Files](three-digit-cap-two/) | [10.5281/zenodo.24785298](https://doi.org/10.5281/zenodo.24785298) |
