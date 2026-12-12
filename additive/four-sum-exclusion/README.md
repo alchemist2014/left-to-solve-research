@@ -1,5 +1,7 @@
 # A sharp one-deletion criterion for generalized Sidon sets
 
+[Zenodo preprint](https://doi.org/10.5281/zenodo.25138455) · [Subsequent Lean supplement](terminal-lean/) for the 987-state computation. The tagged release and Zenodo files preserve the original two-declaration formalization. The supplement adds 13 declarations. The passage from integer sets to legal words and the main searches remain outside Lean.
+
 [Paper](paper.pdf) · [TeX](paper.tex) · [Release and downloads](https://github.com/alchemist2014/left-to-solve-research/releases/tag/four-sum-exclusion-v1) · [Left to Solve proposal 274248](https://github.com/lefttosolve2/open-math-agents/pull/274248)
 
 Fix positive integers g and k with b = 2g + 1 − k ≥ 1. A finite integer set has exactly g+1 unordered representations of a specified sum s, counting a diagonal once. Exactly k marks lack partners at s. Every positive difference has multiplicity at most b. Call a sum excessive if it has more than g representations.

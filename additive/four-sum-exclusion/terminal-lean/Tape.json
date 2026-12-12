@@ -1,0 +1,62 @@
+{
+  "utc": "2026-12-12T23:20:40.097036+00:00",
+  "source_sha256": "f99c8e253b5153855bcd96de1bd84dfe9e5827dd3c94d549dd991b54e6d7540f",
+  "frozen_sha256": "3c087c64292b843fb8971a706288e7d9881c7f5aec41a325a1b0af88bb9defd4",
+  "theorem_axioms": {
+    "LastTriple.audit_sound": [
+      "propext"
+    ],
+    "LastTriple.local_check": [
+      "propext"
+    ],
+    "LastTriple.propagate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LastTriple.all_walks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LastTriple.accepting_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LastTriple.no_terminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LastTriple.updating": [
+      "propext",
+      "Quot.sound"
+    ],
+    "LastTriple.cost_split": [
+      "propext",
+      "Quot.sound"
+    ],
+    "LastTriple.tape_statistics": [
+      "propext",
+      "Quot.sound"
+    ],
+    "LastTriple.tape_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LastTriple.no_tape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LastTriple.checked": [],
+    "LastTriple.startsChecked": []
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}
