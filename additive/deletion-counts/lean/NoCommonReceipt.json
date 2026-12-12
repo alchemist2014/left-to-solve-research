@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-12T18:24:00.753113+00:00",
+  "source_sha256": "0833419358ab9291a53bfb0b6771c77f4089ac8db020bfa64f4ee83f94097efd",
+  "frozen_sha256": "7c30989fe238e0d66437d07b9d1f9b791f3acce77d0be7f8fc4f04f1089b7336",
+  "theorem_axioms": {
+    "NoCommon.no_common_omission": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

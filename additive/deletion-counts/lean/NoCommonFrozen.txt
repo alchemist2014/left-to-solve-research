@@ -1,0 +1,17 @@
+theorem no_common_omission (A : Finset ℤ) (n q c d : ℤ)
+    (hn : n%2 = 1) (hq : q%2 = 1) (hc : c%2 = 0) (hd : d%2 = 0)
+    (pos : 0 < q) (cp : 0 < c) (dp : 0 < d) (opp : c ≠ 2*q)
+    (zero : 0 ∈ A) (top : n ∈ A) (bounds : ∀ x ∈ A, 0 ≤ x ∧ x ≤ n)
+    (missing : n+q-c ∉ A)
+    (degree : ∀ x ∈ A, x ≠ 0 →
+      (n+q-c-x ∈ A ∨ n+q-x ∈ A) ∧
+      (n+q-c-x ∈ A ∨ n+q+d-x ∈ A) ∧
+      (n+q-x ∈ A ∨ n+q+d-x ∈ A))
+    (exterior : ∀ x ∈ A, n-x ∉ A →
+      n+q-c-x ∈ A ∧ n+q-x ∈ A ∧ n+q+d-x ∈ A)
+    (cover : ∀ x ∈ A, n+q-c-x ∈ A → n+q-x ∈ A → n+q+d-x ∈ A → n-x ∉ A)
+    (translate : ∀ x ∈ A, x+(q-c) ∈ A ∨ x+q ∈ A ∨ x+(q+d) ∈ A → n-x ∈ A)
+    (gapC : ∀ x ∈ A, x+c ∈ A → n+q-c-x ∈ A)
+    (gapD : ∀ x ∈ A, x+d ∈ A → n+q-x ∈ A)
+    (gapCD : ∀ x ∈ A, x+(c+d) ∈ A → n+q-c-x ∈ A) :
+    False :=

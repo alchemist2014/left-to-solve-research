@@ -9,12 +9,12 @@
 \newcommand{\bad}{\mathcal N}
 \title{Counting one-deletion obstructions for generalized Sidon sets}
 \author{Jamar Johnson}
-\date{December 12, 2026}
+\date{Version 2, December 12, 2026}
 \hypersetup{pdftitle={Counting one-deletion obstructions for generalized Sidon sets},pdfauthor={Jamar Johnson}}
 \begin{document}
 \maketitle
 \begin{abstract}
-A finite integer set has one more representation than allowed at a marked sum, and $k$ points have no partner there. At the critical difference cap, how many such sets require two deletions? For fixed $k\ge4$ we give the leading term with an explicit constant and an error one degree lower. The degree is $\lfloor k/2\rfloor$. The leading configurations come from two finite graphs for even $k$ and five for odd $k$, enlarged by independent six-cycles. For an exact span, the leading coefficient has least period 210 for even $k$ and 49140 for odd $k$. Every sufficiently large span has a primitive example. We also classify the failures with three exterior points and give an exact counting procedure with four. The proof uses finite calculations on words and rational linear systems.
+A finite integer set has one more representation than allowed at a marked sum, and $k$ points have no partner there. At the critical difference cap, how many such sets require two deletions? For fixed $k\ge4$ we give the leading term with an explicit constant and an error one degree lower. The degree is $\lfloor k/2\rfloor$. The leading configurations come from two finite graphs for even $k$ and five for odd $k$, enlarged by independent six-cycles. For an exact span, the leading coefficient has least period 210 for even $k$ and 49140 for odd $k$. For all sufficiently large $k$ and every span $n\ge 10.725k+1000$ we give at least $2^{k/225}$ primitive examples, with a smaller threshold for odd $k$. We classify the failures with three exterior points and give an exact counting procedure with four. With five exterior points, exactly two other sums are excessive in any failure. The proof uses finite calculations on words and rational linear systems, together with stationary random sequences.
 \end{abstract}
 
 \section{What is counted}
@@ -79,7 +79,7 @@ For fixed $k$ there are finitely many incidence graphs. For each label in $\{0\}
 
 Consider the homogeneous edge equations on the vertex coordinates and the three nonzero labels. There is a loop at each nonzero label. Join one of these loops to each of the others by paths. Along an edge of label $t$ the next coordinate is $t$ minus the previous one. Starting and ending at half the respective loop labels and multiplying by two gives a relation whose coefficient vector modulo two has ones at precisely those two labels. The two relations are independent modulo two and therefore over the rationals. Thus the label rank is at most one. All coordinates are determined by the labels, starting at a loop.
 
-Consequently only finitely many primitive pairs with three other excessive sums exist for fixed $k$. Their dilates contribute $O_k(X)$ to the count and $O_k(1)$ at any exact span. We do not assume such pairs exist. Section~\ref{smallsec} excludes them for $k=3,4$ by finite calculations.
+Consequently only finitely many primitive pairs with three other excessive sums exist for fixed $k$. Their dilates contribute $O_k(X)$ to the count and $O_k(1)$ at any exact span. We do not assume such pairs exist. Section~\ref{smallsec} excludes them for $k=3,4,5$ by finite calculations.
 
 There is also a polynomial bound on the span of any such primitive pair. For this argument use coordinates $x-s/2$ and write $\lambda$ for the three original noncentral sums minus $s$. Their gcd is one. Starting at a loop every coordinate has the form $\pm\lambda_1/2$ plus an integral combination of the labels, so their gcd divides all differences. In particular $s$ must be odd, since the three original noncentral sums have diagonals and are even.
 
@@ -261,6 +261,14 @@ For $k=4$, $b=7$ or $9$. Order the noncentral sums increasingly. After reflectio
 
 The resulting systems number $571114$ and $391568$ at $b=7,9$, respectively. A full column rank test modulo $1009$ certifies zero rational kernel by a nonvanishing minor. Rebuilding all other systems over the rationals gives $330$ and $252$ lines, respectively. All but six force a collision or an exterior mate. The last six at $b=7$ have maximum difference multiplicities $10,11,11,11,12,12$. Details and witnesses are in \texttt{three/triple.md} and \texttt{four/triple.md}.
 
+
+\subsection{Five exterior marks}
+At $k=5$ the three-row case has $b=10$, $g=7$ and $16$ core marks among $21$. Order the sums as in the preceding calculation, with the last two positive. Their omissions have size six and intersect precisely in the minimum. The first omission must contain the five core ranks outside their union and one additional rank in it. This includes the candidate in which all three miss the minimum.
+
+The program in \texttt{five/} tests all $15504$ exterior placements avoiding rank zero. The partner-order conditions leave $278665673$ ordered later pairs, of which $45840178$ allow an earlier row. A useful test uses just two noncentral rows together with the central one. Represent the two ordered noncentral medians as $(d,d+e)$ or $(-d,e)$ with $d,e>0$, according to their signs. Propagate the linear forms along each edge from both loops. Each nontrivial revisit equation must give the same positive ratio, and the resulting coordinates must increase at reached ranks. If the ratio remains free, a successive difference with both coefficients nonpositive is impossible. This necessary test on the last two noncentral rows leaves $778938$ pairs. Applying it also to both other pairs leaves $1853$ triples.
+
+Exact rational elimination gives $1740$ zero kernels and $113$ lines. Two lines force coincident marks, $91$ more give an exterior mate and the final $20$ have maximum difference multiplicities $14,15,16,17$ with frequencies $3,4,7,6$. All exceed ten. A second implementation starts with all $139506577$ rank-compatible triples without the two-row test. It propagates forms in the three medians throughout the graph and crosses two independent relations to obtain the unique possible direction, as justified in Section 2. It recovers the same final multiplicities. Thus every five-exterior failure has $b=6,g=5$ and two other excessive sums.
+
 \subsection{Two other sums with three exterior marks}
 Choose three exterior ranks among eleven and four of the eight core ranks including the least core rank for the first support. The other four go to the second. This avoids counting the interchange twice. Impose the reverse-pair equations as above. Of $5775$ choices, $5115$ force a coincidence or a central mate for an exterior mark. On $46$ remaining spaces of dimension greater than one, at least five positive differences are identical as linear forms in the prescribed order. Among lines, $538$ fail the order test and $70$ exceed the cap. The last six give the three rows of Theorem~\ref{small} and their reflections. Translate each generator to zero and divide by the gcd of differences, transforming the designated sum accordingly. Every integral realization with minimum zero is a positive integer multiple of this primitive one. Recomputing sums and differences and testing all single and double deletions gives exactly $40$ optimal pairs of deletions in each example. A separate calculation in \texttt{three/paths.md} obtains the same list from $281$ path and cycle descriptions.
 
@@ -297,8 +305,177 @@ Both calculations also test actual pairs through span $150$, giving $1786$ pairs
 \]
 At $d=1$ the largest excluded odd $z_1$ is $37$ in either moving family. For even $n\ge44$ use $L=14$, $d=1$, $z_1=n-5$. For odd $n\ge45$ use $L=15$, $d=1$, $z_1=n-6$. Hence the span set is exactly $\{40,42\}\cup\{n:n\ge44\}$.
 
+
+\section{Exponentially many primitive examples at prescribed spans}\label{uniform}
+We now allow $k$ to grow. The preceding fixed-$k$ estimates do not give uniform control in this regime. The block construction of \cite{one} gives one example at span at most $(13.17+o(1))k$. We change the spacing rule and control every span beyond a linear threshold.
+
+\begin{theorem}\label{many}
+There is an absolute constant $k_*$ such that for every $k\ge k_*$ and every integer $n\ge\mu k+1000$, there are at least $2^{k/225}$ primitive failures of span exactly $n$ with $s=n$, $b=k+1$, $g=k$ and $3k+2$ marks. Here
+\[
+ \mu=\begin{cases}
+ 429/40=10.725 & k\text{ even},\\
+ 932/89<10.472 & k\text{ odd}.
+ \end{cases}
+\]
+\end{theorem}
+
+\subsection{A stationary sequence of gaps}
+Write $j=2$ for even $k$ and $j=3$ for odd $k$. Use the row with $a=1,B=1-m$ and no triangle from Section~\ref{leading}, so $m=6$ for $j=2$ and $m=8$ for $j=3$. Put
+\[
+ D=H/2=\{-m/2,1-m/2,m/2\},\qquad K(e)=\#\{(u,v)\in D^2:u-v=e\}.
+\]
+The kernel has weight three at zero and one at $\pm1,\pm(m-1),\pm m$.
+
+A word $w=(w_1,\dots,w_l)$ of positive gaps has length in sites $L_w=\sum w_i$. Its marked sites $P_w$ are the partial sums including zero and excluding $L_w$. Use the following lists, with each occurrence equally likely, including repetitions.
+\begin{center}\small
+\begin{tabular}{@{}l@{}}
+\toprule
+$m=6$\\
+\texttt{(17,3,13)\quad (13)\quad (14,8,9)\quad (16,8,9,13,3)\quad (16,9,15,9)}\\
+\texttt{(13,3,17,9,15,3,15,8)\quad (15,3,17,3,13,9)\quad (17,3,13)}\\
+\texttt{(13,13,15,9,17,3,13,13)\quad (13,3,14,8,15,13,3,15,8)\quad (15,9,8,9)}\\
+\texttt{(15,3,17,3,13,9)\quad (13,15,9,9)\quad (13,13,9,8,15,8,8,15,3,16,3)}\\
+\texttt{(13,13,14,8)\quad (13)}\\
+\midrule
+$m=8$\\
+\texttt{(13,4,18,4,13)\quad (12)\quad (11,17,4,17,5,5,23,3,10)}\\
+\texttt{(10,3,19,5,5,19,3,18)\quad (13,4,17,4,19)\quad (10,3,19,5,5,18,3,19)}\\
+\texttt{(17,4,13,4,13)\quad (11,12)\quad (13,5,18,5,5,18,10,11)}\\
+\texttt{(10,13,4,19,5,5,24,3,10)\quad (11,13,4,18,4,13)\quad (12)}\\
+\texttt{(19,4,23,5,5,19,3,10)\quad (10,3,17,5,17,3,10)\quad (12,13,5,19,3,10,10)}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Consider the stationary chain on pairs (word copy, site) with sites numbered $0$ through $L_w-1$. Move one site at a time, choosing a fresh uniform word copy at each boundary. Uniform mass on these pairs is stationary by checking the incoming transitions. The probability of a mark is $\rho=M/\sum_w L_w=1/\mu$, where $M=\sum_w|P_w|$. Write $W$ for the number of word copies.
+
+Conditional on a mark at zero, write $U_i$ for the probability of a mark at $i>0$. The probability at $-i$ is the same by stationarity. Put $U_0=0$ by convention to count different sites only. Set
+\[
+ T(z)=\sum_w z^{L_w},\quad A(z)=\sum_w\sum_{x\in P_w} z^x,\quad
+ B(z)=\sum_w\sum_{x\in P_w} z^{L_w-x},\quad
+ C(z)=\sum_w\sum_{\substack{x,y\in P_w\\x<y}}z^{y-x}.
+\]
+The initial mark is uniform among the $M$ marked states. The distance to a later mark is either internal to that word, or comprises the remainder of the word, zero or more complete words, and a prefix of the final word. Hence
+\[
+ \sum_{i\ge1}U_i z^i=\frac{C+AB/(W-T)}{M}
+  =\frac{R}{M(W-T)},\qquad R=C(W-T)+AB.
+\]
+The relevant expected weight at distance $d>0$ from one marked site is
+\[
+ H_d=\sum_e K(e)U_{|d-e|}.
+\]
+Both signs are needed since an internal gap can be shorter than $m$.
+
+Let $L=\max L_w$ and $J=\max(L,\deg R)+m$. For $d>J$ the displayed generating function yields $H_d=W^{-1}\sum_w H_{d-L_w}$. Indeed every $d-e$ exceeds both $L$ and $\deg R$. The complete finite test by rational arithmetic is
+\[
+\begin{array}{c|rrrrrr|rc}
+ m&W&M&\sum L_w& L&\deg R&J&\max_{1\le d\le J}H_d&\text{attained at}\\\hline
+ 6&16&80&858&111&184&190&639/640&13\\
+ 8&15&89&932&95&159&167&266/267&23
+\end{array}
+\]
+In both cases $H_1=H_{m-1}=H_m=0$. The program computes each coefficient by $MWU_i=R_i+M\sum_w U_{i-L_w}$ with negative indices zero. It also computes these probabilities by direct transitions from the uniform marked states and by conditioning on the next fresh word. In particular $\alpha=\max(\sup_{d>0} H_d,9\rho)<1$. All positive distances in $(D-D)+(D-D)$ have $U_i=0$, by the three zero weights and symmetry. Thus almost surely no two different marked sites have such a separation.
+
+\subsection{Locations and scale}
+Set $t=1$ for odd $n$ and $t=2$ for even $n$. Work in ordinary coordinates centered at $s/2$, so positions are strict half-integers for $t=1$ and integers for $t=2$. Take the fixed marks $tS/2$ from Section~\ref{leading} and place a triple $x+tD$ at each chosen center $x$. Centers come in opposite pairs. Fix two positive centers
+\[
+ x_0=100+(t\bmod 2)/2,\qquad x_*=(n-mt)/2.
+\]
+For the remaining $h-3$ positive centers allow the $N=\lceil\mu(h-2)\rceil$ consecutive sites starting at $200+(t\bmod 2)/2$. Split these sites by index modulo $t$. On each of the $t$ progressions, independently sample the stationary chain above, taking one step per site in that progression. The marked sites are available centers. Include their negatives by reflecting those same sampled sites. The assumed bound on $n$ puts $x_*$ more than $100$ beyond the last available site.
+
+The resulting span is $n$ since the extreme offsets of $D$ are $\pm m/2$. Translation by $n/2$ gives minimum zero and designated sum $n$. The gcd of the fixed differences is $t$, by the lists in Section~\ref{leading}. For $t=2$ all fixed coordinates before translation are odd whereas $x_0+tD$ is even, so the gcd of all differences is one in both cases.
+
+There are almost surely no two distinct centers at a displacement in
+$t((D-D)+(D-D))$. Within a progression this was just proved. Different progressions on the same side have different residues, and all remaining cases involving opposite sides or fixed centers are separated by more than $2mt$. This proves disjointness of the triples and excludes cross contributions to the positive differences $t,t(m-1),tm$. It also excludes unintended sums at $0,t,t(1-m)$. Indeed each target is a sum of two distinct scaled offsets. Any nonzero shift to reach it from an offset sum belongs to the forbidden displacement set and a sum of centers is a difference by symmetry. The fixed marks are separated from all triples, so mixed pairs with them cannot contribute at those small sums or differences.
+
+The fixed marks give $j+1$ representations at each prescribed sum. Each opposite pair of triples adds two. Every mark is in exactly two supports, and each pair of triples adds two exterior marks. Thus with $h-1$ positive centers we have the required representations, $k$ exterior marks and failure of one deletion. At the three positive differences just listed the fixed contributions are $(3,3,2)$ or $(4,4,3)$ respectively from direct subtraction, and each pair of triples adds two at each. The fixed odd case has peak five elsewhere. The margin below will absorb it.
+
+\subsection{Simultaneous control of every other difference}
+Let $C$ consist of all available random centers and their negatives, before pruning and before adjoining the two fixed opposite pairs. For $d>0$ put
+\[
+ Z_d=\sum_{\substack{x,y\in C\\x\ne y}} K_t(d-(y-x)),\qquad
+ K_t(i)=\begin{cases}K(i/t)& t\mid i,\\0&\text{otherwise}.\end{cases}
+\]
+We claim, uniformly in $d$, that
+\begin{equation}\label{expect}
+ \mathbb E Z_d\le 2N\rho\alpha+O(1).
+\end{equation}
+
+First, the finite chain has geometric mixing. The word lengths in each list have gcd one. Every sufficiently large integer is a nonnegative combination of the lengths, since such combinations realize all residues modulo any one length and one may then add copies of that length. Thus there is a common number of steps after which every starting state has probability at least some $\epsilon>0$ of reaching a particular fixed state at a word boundary. Coupling two copies at successive such times, and using the same path after agreement, gives an exponentially decaying bound on the probability of disagreement. In particular two mark indicators at index distance $v$ have covariance $O(\theta^v)$ for some $\theta<1$.
+
+For each prospective start $x$, all possible ends lie within $tm$ of $x+d$, so only one side of the origin is involved. For ends on the same side as the start, if $t\mid d$ the contribution in expectation is at most $\rho H_{d/t}$ by extending the progression and omitting the identical site. Otherwise independence gives at most $9\rho^2$. For ends on the opposite side use $9\rho^2$ plus the sum of covariance errors. For a fixed offset difference $e$, the corresponding end is $y=x+d-te$. The reflected site and the start are independent on different progressions. On the same progression their index distance is $|2x+d-te|/t$, giving total error $O(1)$ after summing a geometric bound over all $x$ for this $e$. This also covers a site paired with its own negative. The finitely many $e$ give \eqref{expect}.
+
+Changing one site's mark status changes $Z_d$ by at most 36, since the site and its negative can each start or end pairs of total weight at most nine in each direction. Reveal the chains successively in their natural order. The Doob martingale of $Z_d$ has bounded increments independently of $N,d$. Indeed, for two possible states at the current step, couple the future chains as above. Their expected number of differing sites is bounded by a constant, and the unrevealed independent progressions can be identical. The conditional expectations therefore differ by a bounded amount. The martingale exponential bound gives
+\[
+ \Pr(Z_d-\mathbb E Z_d>\delta k)\le\exp(-\Omega_\delta(k))
+\]
+for fixed $\delta>0$, since $N=O(k)$. To see this directly, a centered increment bounded by a constant has conditional exponential moment at most $1+C\lambda^2$ for $0<\lambda<1$ by Taylor expansion. Iterate over the $N$ steps and apply Markov's inequality with a sufficiently small fixed $\lambda$.
+
+Here $2N\rho=k+O(1)$, and only $O(k)$ positive displacements can have nonzero $Z_d$, independently of the chosen $n$. A union bound gives $Z_d\le(1-\delta)k$ simultaneously with probability $1-\exp(-\Omega(k))$ for some $\delta>0$. Removing centers can only decrease these counts. Adding the fixed marks and four fixed triples changes the count at each distance by $O(1)$ since each added mark can start or end at most one pair there. At any positive distance other than the three already settled there are no pairs internal to a single triple. Thus the cap holds for all sufficiently large $k$.
+
+\subsection{Many distinct choices}
+The expected number of positive available centers is $N\rho\ge h-2$. As it is bounded by $N$, the event of having at least $h-3$ has probability at least $1/N$ for large $k$. Thus with probability at least $1/(2N)$ both the count and the difference requirements hold. Choose any $h-3$ available centers on this event.
+
+For an explicit bound, let $f_i$ be the probability of a mark $i\ge0$ sites from a fresh word boundary, counting the boundary itself. Conditioning on the first word gives
+\[
+ f_i=\frac1W\sum_w\begin{cases}
+ [i\in P_w]&i<L_w,\\
+ f_{i-L_w}&i\ge L_w .
+ \end{cases}
+\]
+The same finite check gives $f_i\le1/8$ for $2L\le i<3L$ in both lists. This extends to $i\ge3L$ by averaging. Thus from any current state a site at least $3L$ steps ahead has conditional mark probability at most $1/8$. Indeed the next boundary is at most $L$ steps away. Also $\rho<1/8$.
+
+Given a specified choice of $h-3$ sites, greedily retain sites from left to right in each progression at separations of at least $3L$ progression steps. Each retention accounts for at most $3L$ specified sites, so at least $(h-3)/(3L)$ are retained altogether. Successive conditioning within each progression and independence between progressions give a probability at most $2^{-(h-3)/L}$ that the specified choice is available. The good event therefore allows at least $2^{(h-3)/111}/(2N)$ distinct choices. This is at least $2^{k/225}$ for all sufficiently large $k$. Each choice is recovered from the marked pair by its six-cycles as in Section~\ref{leading}. This proves Theorem~\ref{many}.
+
+
+\section{No common omission in three other sums}\label{parity}
+We finish with a necessary condition for the remaining case. The argument uses no bound on $k$.
+
+\begin{theorem}
+If one deletion fails and there are three other excessive sums, no mark is missing from all three of their supports.
+\end{theorem}
+\begin{proof}
+Divide by the gcd of the original marks, then center by $x-s/2$. Let $p<q<r$ be the noncentral labels, with $q>0$ by reflection. By Section 2 all three are odd integers, and all marks are strict half-integers. Noncentral reflections preserve each class modulo two, and the central reflection switches classes. Write $C_i=A\setminus E_i$ and recall that these three omissions cover the core and intersect pairwise in at most one point. We use two more facts from \cite[Section 2]{one}.
+\begin{enumerate}
+\item If $x,x+i\in A$ for $i\in\{p,q,r\}$ then $x$ is core.
+\item If $C_i,C_j$ meet and $y,y+j-i\in A$ then $i-y\in A$. In fact the $b$ pairs $(i-x,j-x)$ from common support points exhaust the difference cap.
+\end{enumerate}
+
+Suppose a point is omitted by all three. It is necessarily the minimum $-R$, which misses $q,r$ by Section 2. Each other core mark uses exactly two noncentral rows. The maximum is $R$, since a larger maximum would be exterior, and its partner at $p$ would miss both $q,r$, forcing that partner to be $-R$.
+
+In $A\setminus\{-R\}$ every mark has at least two noncentral partners, counting a diagonal once. In each nonempty class the smallest and largest marks must sum to $q$ by the extremal argument. The minimum uses $p,q$ and the maximum $q,r$, so both are core. Write $X$ for the class of $R$ and $Y$ for the other. The minimum of $X$ is $q-R<R$ and its opposite $R-q$ belongs to $Y$. Conversely the opposite of the maximum of $Y$ is in $X$ and at least $q-R$. Thus $Y$ has maximum $R-q$ and minimum $2q-R$. On restoring $-R$, it is the only mark of its class below $2q-R$.
+
+Put $c=q-p$, $d=r-q$, both positive even integers. Use the notation
+\[
+ K_j(v)=R-jq-v,\qquad L_j(v)=-R+(j+1)q+v
+\]
+for even $v$. A named coordinate is called present if it belongs to $A$. Observe that $L_1(-v)$ for $v>0$ is absent unless $v=2q$. If $0<v<2q$ and $K_0(v)$ is present, its opposite $-R+v$ is absent. Thus it is exterior and its $p$-partner $L_0(v-c)$ must be at least $L_0(0)$ in $X$. We have proved
+\[
+ 0<v<2q,\quad v\text{ even},\quad K_0(v)\in A\quad\Longrightarrow\quad
+ v\ge c\ \text{and } K_0(v)\text{ is exterior}.
+\]
+
+The endpoints give $K_j(0),L_j(0),K_j(c),L_j(d)$ for $j=0,1$. Now $K_0(c)$ is exterior, since its opposite $-R+c$ would force $p+R$ by fact 2 with $i=p,j=q$. Hence its $r$-partner $L_0(c+d)$ is present. Since
+\[
+ L_0(c+d)+p=L_0(d)+q=L_1(d),
+\]
+fact 1 gives $K_1(c+d)$ and $K_1(d)$ by central reflection. Thus $L_1(d)$ has all three partners $K_1(c+d),K_1(d),K_1(0)$. It is exterior, so $L_2(d)$ is absent.
+
+The gap $d$ between $K_1(c+d)$ and $K_1(c)$ forces $L_1(c+d)$ by fact 2. The mark $K_1(c)$ is core since adding $q$ gives $K_0(c)$. Its $p,r$ partners $L_1(0),L_1(c+d)$ exclude the $q$-partner $L_1(c)$. In particular $c\ne d$. Fact 2 at gap $c$ excludes $K_1(2c)$, which together with $K_1(c)$ would force $L_1(c)$.
+
+The core mark $K_2(0)$ is the opposite of $L_1(0)$ and differs from $-R$ since $R$ is a strict half-integer. Its $r$-partner $L_2(d)$ is absent, forcing $L_2(-c),L_2(0)$. But $K_2(-c)$ would be core since adding $p$ gives $K_1(0)$, and its opposite $L_1(-c)$ is absent since $c=2q$ would give opposite labels. As $L_2(-c)\ne-R$ by parity and its $q$-partner is absent, its $r$-partner $K_2(-c-d)=K_0(2q-c-d)$ is present. Hence $2q-c-d\ge0$. Equality would give a gap $r-p$ from $-R$ to $L_1(0)$, contrary to fact 2. The displayed implication now gives $2q-c-d\ge c$, so $c<q$.
+
+The core mark $L_0(c)$ opposite $K_1(c)$ has no $r$-partner $K_0(c-d)$, by maximality of $R$ or the implication above. It needs $K_0(2c)$ at $p$, which is exterior since $2c<2q$. Its $q$-partner $L_0(2c)$ is exterior too since $K_1(2c)$ is absent. Its $r$-partner $K_0(2c-d)$ must be present. If $d>c$, the only possibility is $2c=d$, making $L_0(2c)$ equal to the core mark $L_0(d)$. Thus $d<c$. Now $K_0(2c-d)$ is exterior and has $p$-partner $L_0(c-d)$. This last mark belongs to $X$ and has no $q$-partner $K_0(c-d)$, so it needs $K_0(c-2d)$ at $r$. This forces $c=2d$.
+
+Finally $L_2(0)$ is in $X$. Its $p$-partner $K_2(c)$ is absent, since adding $q$ would give $K_1(c)$ while its opposite $L_1(c)$ is absent. Thus its $r$-partner $K_2(-d)$ is present. Adding $p$ gives $K_1(c-d)=K_1(d)$, so $K_2(-d)$ is core. Its opposite $L_1(-d)$ is absent because $d<q$, a contradiction.
+\end{proof}
+
+Consequently exactly $2k+2-b$ distinct points are omitted twice, each by a different pair of rows. Existence of a three-row failure for some $k\ge6$ remains open here.
+
 \section*{Verification and AI-use disclosure}
-The \href{https://github.com/alchemist2014/left-to-solve-research/tree/deletion-counts-v1/additive/deletion-counts}{source package} includes all finite calculations above. A further lattice check compares consecutive cumulative counts to a generating function before exceptional parameters are removed. It tests $17262$ coefficients across $4\le k\le17$ and compares leading terms in each residue class. Lean 4.33.1 verifies the connectedness statement in Section 2 in the chosen orientation, directly from the representation and difference bounds. The formal file reuses nine declarations from \cite{one}. The rank argument, classification, span bounds and asymptotics use the written proofs and indicated finite calculations.
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/deletion-counts-v2/additive/deletion-counts}{source package} includes all finite calculations above. A further lattice check compares consecutive cumulative counts to a generating function before exceptional parameters are removed. It tests $17262$ coefficients across $4\le k\le17$ and compares leading terms in each residue class. Version 2 adds the five-exterior exclusion, the uniform construction and the common-omission theorem. For $k=128,129,512,513,1024,1025$ the program checks every sum and positive difference at both spans $\lceil\mu k\rceil+1000$ and $\lceil\mu k\rceil+1001$ in one example each. The common-omission argument also has a bounded Boolean check of $9520$ relaxed configurations through doubled radius 31. These illustrations do not set an effective $k_*$.
+
+Lean 4.33.1 verifies the connectedness statement in Section 2 in the chosen orientation, directly from the representation and difference bounds. That file reuses nine declarations from \cite{one}. A second Lean file verifies the local contradiction in Section 7. In that file translate the marks by $R$, put $n=2R$ and use labels $n,n+q-c,n+q,n+q+d$. It assumes the parity and order restrictions, endpoint and support conditions, and both implications listed at the start of Section 7. The deduction of these inputs from the original hypotheses is written. The rank argument, classification, span bounds, uniform construction and asymptotics use the written proofs and indicated finite calculations.
 
 The author directed the research. OpenAI Codex (GPT-6) developed the proofs, manuscript, formalization and programs. Separate AI passes examined the arguments and supplied alternative computations. Independent human review and scientific priority remain unconfirmed.
 

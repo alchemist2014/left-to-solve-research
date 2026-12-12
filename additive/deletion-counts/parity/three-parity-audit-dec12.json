@@ -1,0 +1,8 @@
+{
+  "doubled_radius_max": 31,
+  "relaxed_positive_control": true,
+  "tested": 9520,
+  "unsat": 9520,
+  "branch_nodes": 0,
+  "first_possibility": null
+}

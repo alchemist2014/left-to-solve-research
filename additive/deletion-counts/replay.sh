@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")"
 testdir=$(mktemp -d)
-trap 'rm -f "$testdir/alt" "$testdir/k4" "$testdir/graph" "$testdir/series" "$testdir/osc"; rmdir "$testdir"' EXIT
+trap 'rm -f "$testdir/alt" "$testdir/k4" "$testdir/graph" "$testdir/series" "$testdir/osc" "$testdir/parity" "$testdir/five" "$testdir/whole" "$testdir/spans"; rmdir "$testdir"' EXIT
 sh three/replay.sh
 sh three/alternate.sh > "$testdir/alt"
 diff -u three/alternate.txt "$testdir/alt"
@@ -22,3 +22,15 @@ echo 'k=4 graph and generating series passed'
 sh growth/span-oscillation-dec12.sh growth/words.json > "$testdir/osc"
 diff -u growth/span-oscillation-dec12.json "$testdir/osc"
 echo 'exact-span lattice calculations passed'
+sh spans/replay.sh > "$testdir/spans"
+diff -u spans/check.json "$testdir/spans"
+echo 'prescribed spans and rational probabilities passed'
+sh parity/three-parity-audit-dec12.sh > "$testdir/parity"
+diff -u parity/three-parity-audit-dec12.json "$testdir/parity"
+echo 'common omission finite check passed'
+sh five/k5-triples-dec12.sh > "$testdir/five"
+diff -u five/k5-triples-dec12.json "$testdir/five"
+echo 'k=5 rank projections passed'
+sh five/full.sh > "$testdir/whole"
+diff -u five/full.txt "$testdir/whole"
+echo 'k=5 full propagation passed'
