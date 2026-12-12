@@ -38,3 +38,7 @@ Run `sh replay.sh` on Linux with Python 3.10 or later and bubblewrap. Each progr
 * [Weighted odd gap law](weights.py) · [exact values](weights.json). The uniform even law and the weighted odd law supply the two rows of the finite table in Section 5. Each is checked in two ways. The odd law lowers the mean to 1317/100 while keeping the expected weight below one.
 
 The research director oversaw this work. OpenAI Codex (GPT-6) developed the mathematics, paper, Lean proofs and verification programs. Additional AI passes reviewed the arguments. Independent human review and priority remain unconfirmed. [License](LICENSE)
+
+## Subsequent counting results
+
+A [follow-up preprint](https://doi.org/10.5281/zenodo.25133062) excludes three other excessive sums in failures at k=3 and k=4. The [connectedness proof](https://github.com/alchemist2014/left-to-solve-research/blob/4f41fba47e6dc28e84df974df4c736c140c41f92/additive/deletion-counts/lean/DeletionCounts.lean#L243) applies at every k. The follow-up classifies k=3 and determines all attainable spans at k=4. It also gives an asymptotic count and the exact period of its leading coefficient at a specified span for every fixed k≥4. These counts rely on the written proof and exact calculations. [Source package](../deletion-counts/).
