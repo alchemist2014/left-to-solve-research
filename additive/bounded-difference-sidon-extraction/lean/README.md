@@ -15,3 +15,7 @@ An independent enumeration tested every subset of the integers from 0 through 12
 ## Follow-up on reflection fibers
 
 A [subsequent paper](https://doi.org/10.5281/zenodo.25128416) determines the exact largest B₂[g] subset of each fiber at difference cap 2g+1. For a fiber containing m points it has size min(m, floor(m/2)+g). The [Lean proof](../../symmetric-extraction/lean/SymmetricExtraction.lean#L835) treats all positive g. This leaves the unrestricted order problem open.
+
+## Keeping exterior points
+
+At positive-difference cap two, one can retain exactly one representative from each noncentral reflection pair and at least √k/14 points from the k exterior points in one Sidon set. [Paper](https://doi.org/10.5281/zenodo.25128825) · [Formal collision and numerical lemmas](../../reflection-gain/lean/ExteriorGain.lean). The probability argument has a written proof.
