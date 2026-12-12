@@ -4,7 +4,9 @@ Each source directory contains the paper and its accompanying evidence. The Zeno
 
 | Paper | Source and verification | Archived version |
 | --- | --- | --- |
-| Uniquely represented pair sums in automatic sets | [Files](automatic-unique-pair-sums/) | [10.5281/zenodo.24810461](https://doi.org/10.5281/zenodo.24810461) |
+| Distinct subset sums modulo a power of two plus ten | [Files](shift-ten-classification/) | [10.5281/zenodo.25126009](https://doi.org/10.5281/zenodo.25126009) |
+| Large multiplicities in sums of two elements of a sparse automatic set | [Files](automatic-pair-multiplicity-tails/) | [10.5281/zenodo.25124826](https://doi.org/10.5281/zenodo.25124826) |
+| Uniquely represented pair sums in automatic sets | [Files](automatic-unique-pair-sums/) | [10.5281/zenodo.24810461](https://doi.org/10.5281/zenodo.24810461) · [Lean supplement](https://doi.org/10.5281/zenodo.25125149) |
 | Unique pair sums in bounded sumsets of smooth numbers | [Files](bounded-digit-singleton-sums/) | [10.5281/zenodo.24786749](https://doi.org/10.5281/zenodo.24786749) |
 | Tripartite triple systems with zero or two disjoint decompositions | [Files](tripartite-two-decompositions/) | [10.5281/zenodo.24785634](https://doi.org/10.5281/zenodo.24785634) |
 | Singleton sums for sets of integers with at most three binary ones | [Files](three-digit-cap-two/) | [10.5281/zenodo.24785298](https://doi.org/10.5281/zenodo.24785298) |
@@ -44,7 +46,7 @@ Each source directory contains the paper and its accompanying evidence. The Zeno
 | Radius separation for exact modular subset sums and the exact radius at shift nine | [Files](odd-shift-radius-gap/) | [10.5281/zenodo.24755648](https://doi.org/10.5281/zenodo.24755648) |
 | An exact polynomial count for distinct modular subset sums at fixed odd shifts | [Files](odd-shift-exact-counts/) | [10.5281/zenodo.24755584](https://doi.org/10.5281/zenodo.24755584) |
 | Classification and enumeration of distinct subset sums at fixed odd modular shifts | [Files](odd-shift-classification/) | [10.5281/zenodo.24755355](https://doi.org/10.5281/zenodo.24755355) |
-| How small can the largest coin be when almost all modular subset sums are distinct? | [Files](almost-distinct-modular/) | [10.5281/zenodo.24755348](https://doi.org/10.5281/zenodo.24755348) |
+| How small can the largest coin be when almost all modular subset sums are distinct? | [Files](almost-distinct-modular/) | [10.5281/zenodo.24755348](https://doi.org/10.5281/zenodo.24755348) · [Lean supplement](https://doi.org/10.5281/zenodo.25125560) |
 | Exact largest coins for the binary perturbations at modular shifts five and seven | [Files](shift-five-seven-exact-radii/) | [10.5281/zenodo.24754362](https://doi.org/10.5281/zenodo.24754362) |
 | Exact binary subset sums modulo 2^n+7 | [Files](seven-hole-classification/) | [10.5281/zenodo.24754114](https://doi.org/10.5281/zenodo.24754114) |
 | Exact binary subset sums modulo 2^n+5 | [Files](five-hole-classification/) | [10.5281/zenodo.24753738](https://doi.org/10.5281/zenodo.24753738) |
