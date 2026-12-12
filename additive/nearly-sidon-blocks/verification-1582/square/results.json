@@ -1,0 +1,257 @@
+{
+  "identities": 16,
+  "instances": [
+    {
+      "D": 1,
+      "L": 64,
+      "R": 3,
+      "a": [
+        2,
+        3
+      ],
+      "direct": true,
+      "m": 7,
+      "n": 513,
+      "p": 8,
+      "padded": 0,
+      "records": [
+        {
+          "blocks": 55,
+          "cardinality": 8265,
+          "needed_neighbors": 9,
+          "shortest": 127,
+          "signs": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "blocks": 81,
+          "cardinality": 12975,
+          "needed_neighbors": 18,
+          "shortest": 127,
+          "signs": [
+            -1,
+            1
+          ]
+        },
+        {
+          "blocks": 81,
+          "cardinality": 12975,
+          "needed_neighbors": 18,
+          "shortest": 127,
+          "signs": [
+            1,
+            -1
+          ]
+        },
+        {
+          "blocks": 55,
+          "cardinality": 8265,
+          "needed_neighbors": 9,
+          "shortest": 127,
+          "signs": [
+            1,
+            1
+          ]
+        }
+      ],
+      "steps": [
+        9,
+        13
+      ]
+    },
+    {
+      "D": 2,
+      "L": 121801,
+      "R": 3,
+      "a": [
+        2,
+        3
+      ],
+      "direct": false,
+      "m": 85,
+      "n": 178500,
+      "p": 349,
+      "padded": 52125,
+      "records": [
+        {
+          "blocks": 756,
+          "cardinality": 1013261763,
+          "needed_neighbors": 185675991,
+          "shortest": 243601,
+          "signs": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "blocks": 1171,
+          "cardinality": 1943699187,
+          "needed_neighbors": 371339500,
+          "shortest": 243601,
+          "signs": [
+            -1,
+            1
+          ]
+        },
+        {
+          "blocks": 1171,
+          "cardinality": 1943699187,
+          "needed_neighbors": 371339500,
+          "shortest": 243601,
+          "signs": [
+            1,
+            -1
+          ]
+        },
+        {
+          "blocks": 756,
+          "cardinality": 1013261763,
+          "needed_neighbors": 185675991,
+          "shortest": 243601,
+          "signs": [
+            1,
+            1
+          ]
+        }
+      ],
+      "steps": [
+        87,
+        130
+      ]
+    },
+    {
+      "D": 2,
+      "L": 1369,
+      "R": 4,
+      "a": [
+        2,
+        3,
+        4
+      ],
+      "direct": false,
+      "m": 15,
+      "n": 7574,
+      "p": 37,
+      "padded": 0,
+      "records": [
+        {
+          "blocks": 292,
+          "cardinality": 1442634,
+          "needed_neighbors": 81144,
+          "shortest": 2737,
+          "signs": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "blocks": 489,
+          "cardinality": 2633467,
+          "needed_neighbors": 162582,
+          "shortest": 2737,
+          "signs": [
+            -1,
+            1
+          ]
+        },
+        {
+          "blocks": 489,
+          "cardinality": 2633467,
+          "needed_neighbors": 162582,
+          "shortest": 2737,
+          "signs": [
+            1,
+            -1
+          ]
+        },
+        {
+          "blocks": 292,
+          "cardinality": 1442634,
+          "needed_neighbors": 81144,
+          "shortest": 2737,
+          "signs": [
+            1,
+            1
+          ]
+        }
+      ],
+      "steps": [
+        17,
+        25,
+        33
+      ]
+    },
+    {
+      "D": 6,
+      "L": 3721,
+      "R": 16,
+      "a": [
+        12,
+        14,
+        15,
+        16
+      ],
+      "direct": false,
+      "m": 35,
+      "n": 71898,
+      "p": 61,
+      "padded": 0,
+      "records": [
+        {
+          "blocks": 3304,
+          "cardinality": 40667226,
+          "needed_neighbors": 88974,
+          "shortest": 7441,
+          "signs": [
+            -1,
+            -1
+          ]
+        },
+        {
+          "blocks": 6313,
+          "cardinality": 79198893,
+          "needed_neighbors": 176328,
+          "shortest": 7441,
+          "signs": [
+            -1,
+            1
+          ]
+        },
+        {
+          "blocks": 6313,
+          "cardinality": 79198893,
+          "needed_neighbors": 176328,
+          "shortest": 7441,
+          "signs": [
+            1,
+            -1
+          ]
+        },
+        {
+          "blocks": 3304,
+          "cardinality": 40667226,
+          "needed_neighbors": 88974,
+          "shortest": 7441,
+          "signs": [
+            1,
+            1
+          ]
+        }
+      ],
+      "steps": [
+        37,
+        43,
+        46,
+        49
+      ]
+    }
+  ],
+  "needed_neighbors": 1115049092,
+  "sweep": {
+    "residue_targets": 10394312,
+    "signed_covers": 2024,
+    "triples": 95
+  }
+}

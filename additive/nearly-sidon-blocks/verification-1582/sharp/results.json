@@ -1,0 +1,23 @@
+{
+  "additional": {
+    "composite_p_pairs": 3682,
+    "explicit_misses": 7614,
+    "missing_residues": 43530776,
+    "pairs": 7614,
+    "residue_targets": 508612720,
+    "signed_covers_at_threshold": 15228,
+    "signed_width_pairs": 200432,
+    "swaps": 5756
+  },
+  "original": {
+    "complete_rectangular_grids": 562,
+    "composite_p_pairs": 2872,
+    "explicit_misses": 5762,
+    "literal_cross_checks": 3656,
+    "missing_residues": 29794492,
+    "pairs": 5762,
+    "residue_targets": 364216724,
+    "signed_covers_at_threshold": 11524,
+    "signed_width_pairs": 190660
+  }
+}

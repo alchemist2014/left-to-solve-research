@@ -1,0 +1,97 @@
+{
+  "utc": "2026-12-12T16:35:51.200903+00:00",
+  "source_sha256": "a82c45e39f0fc5039a49de8961bd3fade7fdad955c9286b6ed9cdaf51674929d",
+  "frozen_sha256": "95f4b3efd99732e460f0a4de2b9d06a00b22e18bdb077c6d9ca7af6f8eb4bba3",
+  "theorem_axioms": {
+    "IntervalLift.offset_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.same_color": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.small_carry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.interior_move": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.interval_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.start": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.block_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.unit_move": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.low_digits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.end_digits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.local_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareDigits.split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareDigits.raw_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareDigits.raw_signed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareDigits.cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareDigits.size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareDigits.specialized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

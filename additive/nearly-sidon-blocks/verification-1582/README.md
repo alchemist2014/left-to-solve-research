@@ -21,6 +21,10 @@ python3 -I lean/replay.py > Replay.lean
 lake env lean Replay.lean
 ```
 
+## A different modular cover
+
+[Perfect-power moduli and a sharp two-color width](digits.md) give an alternate implementation of the digit step. The combined formalization checks an interval identity with explicit modular digits. The rectangular width test derives from a classical rotation-gap calculation. These supplements retain the attribution above.
+
 ## Further evidence
 
 * [Argument review](referee.md), [upstream source fingerprints](source.json) and [reproduced upstream counts](upstream-replay.txt).

@@ -1,0 +1,106 @@
+{
+  "signed_covers": 488,
+  "targets": 8903592,
+  "cases": [
+    {
+      "h": 3,
+      "q": 3,
+      "p": 7,
+      "D": 2,
+      "M": 12,
+      "coefficients": 19,
+      "modulus": 343,
+      "covers": 8
+    },
+    {
+      "h": 3,
+      "q": 3,
+      "p": 35,
+      "D": 2,
+      "M": 12,
+      "coefficients": 47,
+      "modulus": 42875,
+      "covers": 8
+    },
+    {
+      "h": 3,
+      "q": 3,
+      "p": 69,
+      "D": 2,
+      "M": 12,
+      "coefficients": 81,
+      "modulus": 328509,
+      "covers": 8
+    },
+    {
+      "h": 3,
+      "q": 4,
+      "p": 11,
+      "D": 6,
+      "M": 54,
+      "coefficients": 65,
+      "modulus": 1331,
+      "covers": 32
+    },
+    {
+      "h": 3,
+      "q": 4,
+      "p": 25,
+      "D": 6,
+      "M": 54,
+      "coefficients": 79,
+      "modulus": 15625,
+      "covers": 32
+    },
+    {
+      "h": 3,
+      "q": 5,
+      "p": 23,
+      "D": 24,
+      "M": 288,
+      "coefficients": 311,
+      "modulus": 12167,
+      "covers": 80
+    },
+    {
+      "h": 4,
+      "q": 4,
+      "p": 13,
+      "D": 6,
+      "M": 78,
+      "coefficients": 91,
+      "modulus": 28561,
+      "covers": 16
+    },
+    {
+      "h": 4,
+      "q": 5,
+      "p": 7,
+      "D": 24,
+      "M": 624,
+      "coefficients": 631,
+      "modulus": 2401,
+      "covers": 80
+    },
+    {
+      "h": 5,
+      "q": 5,
+      "p": 7,
+      "D": 24,
+      "M": 560,
+      "coefficients": 567,
+      "modulus": 16807,
+      "covers": 32
+    },
+    {
+      "h": 5,
+      "q": 6,
+      "p": 7,
+      "D": 120,
+      "M": 7800,
+      "coefficients": 7807,
+      "modulus": 16807,
+      "covers": 192
+    }
+  ]
+}
