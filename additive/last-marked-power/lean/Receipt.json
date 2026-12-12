@@ -1,0 +1,519 @@
+{
+  "utc": "2026-12-12T14:58:38.007151+00:00",
+  "source_sha256": "e15cdf60935df4d59c85bfce9bacb20bbeb30193d89f849d9d43ca82e6f1b1ad",
+  "frozen_sha256": "c1a3dc03eac872a6654ddd24e7970a2412ff22e7f269a6f14238c5dac4f38764",
+  "theorem_axioms": {
+    "ShiftTen.prefix_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.bit_increment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.prefix_forced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.zero_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.odd_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.small_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.cross_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.slack_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.odd_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.class_dichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.shift_ten_dichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sparse_sheet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.overlap128": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.overlap16258": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.overlap16259": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.width14_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.overlap_of_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.disjoint_of_overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.shift_ten_from_graphs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sheet_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sparse12_sheet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.two_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.small_exceptions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.trap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.required_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.no_odd_circuit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.narrow_circuit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.twelve_six": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sparse8_sheet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.small_exceptions_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.trap_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.required_step_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.eight_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sheet_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sheet_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sheet_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.power_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.short_forces_critical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.critical_trap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.quotient_interval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ShiftTen.critical_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sharp_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.point_short_overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.point_long_overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sharp_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sharp_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sharp_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.root_evaluation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.paired_product_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.paired_has_multiple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.paired_has_kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.multiple_pairs_fibers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.odd_pairing_iff_kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.cyclic_kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SortedStarts.arrange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedLabels.even_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedLabels.paired": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoinTiles.digits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoinTiles.realize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoinTiles.coordinates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CoinTiles.tiles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TileGaps.no_triple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TileGaps.neighbors": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TileGaps.span": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TileGaps.label": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TileGaps.telescope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TileGaps.profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SignTransport.index": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SignTransport.exact_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NormalizeRun.prepare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysicalRun.lift_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysicalRun.even_lifts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiftFromCoins.ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiftFromCoins.normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiftFromCoins.parameters": [
+      "propext",
+      "Quot.sound"
+    ],
+    "LiftFromCoins.no_kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiftFromCoins.marked": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiftFromCoins.physical_block": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GenericProfile.positive_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GenericProfile.transition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GenericProfile.rigidity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Flexible.arrange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Flexible.paired": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Flexible.profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Flexible.prepare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DirectRun.rigid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DirectRun.self_wrap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LastPower.ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LastPower.normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LastPower.count_starts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LastPower.single_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LastPower.fifth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CounterCode.odd_multiple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CounterCode.crossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CounterCode.unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CounterTransfer.digit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CounterTransfer.encoded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CounterTransfer.transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedPower.image_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedPower.counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedPower.threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedPower.even_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A sharp parity threshold for projected powers in distinct modular subset sums}
+\author{Jamar Johnson}
+\date{December 12, 2026}
+\hypersetup{pdftitle={A sharp parity threshold for projected powers in distinct modular subset sums},pdfauthor={Jamar Johnson}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $n\ge h\ge3$, let $s$ be positive and odd, and put $M=2^{n-1}+s$.
+Suppose an $n$-element set modulo $2M$ omits $M$ and has distinct subset sums.
+Mark $h$ coins whose projections modulo $M$ are successive doubles of a unit, up to independent signs.
+An odd last marked coin must be the only odd coin whenever $s<2^{h-2}$.
+For every admissible $s\ge2^{h-2}$ we construct an example with an odd last marked coin and exactly three odd coins.
+In modulus $2^n+10$ this forces every marked position from the fifth onward to be even whenever the set has more than one odd coin.
+The equivalence is verified in Lean~4.
+\end{abstract}
+
+\section{The marked problem}
+An \emph{exact} set of $n$ coins in $\Z/(2M)$ has $2^n$ distinct subset sums, including the empty sum. A coin is odd if its image in $\Z/2$ is $1$.
+Cambie, Gao, Kim and Liu study exact sets at moduli just above a power of two. Section~7 of their preprint poses the classification problem at even shifts.
+At shift two ($s=1$), their Theorem~1.7(i),(ii) already gives a unique odd coin in every exact set omitting $M$, without a marked-run hypothesis \cite{cgkl}. We ask how far this parity conclusion persists when part of the projection is specified.
+
+\begin{theorem}\label{main}
+Fix integers $n\ge h\ge3$ and a positive odd integer $s$. Set $K=2^{n-1}$ and $M=K+s$.
+Consider all exact sets $A\subset\Z/(2M)$ of size $n$ omitting $M$, with distinct marked coins $a_0,\ldots,a_{h-1}$ satisfying
+\[
+ a_i\equiv \varepsilon_i u2^i\pmod M \qquad (0\le i<h)
+\]
+for one unit $u$ modulo $M$ and signs $\varepsilon_i\in\{1,-1\}$.
+The assertion that an odd $a_{h-1}$ is the sole odd coin of $A$ holds for every such marking if and only if $s<2^{h-2}$. For each parameter choice with $s\ge2^{h-2}$ there is a counterexample with precisely three odd coins.
+\end{theorem}
+Distinctness is required of the physical coins. Their projected classes up to sign may coincide. The excess of the original modulus over $2^n$ is $2s$.
+
+\begin{corollary}\label{slide}
+In modulus $2^n+10$, if an exact set omits the half-period and has at least two odd coins, the fifth and every subsequent coin of any marked run are even. This includes rank five. The fourth position can be odd at every $n\ge4$.
+\end{corollary}
+\begin{proof}
+For any $j\ge4$ in the run, retain the prefix ending at $a_j$. Its length $j+1$ satisfies $5<2^{j-1}$, so Theorem~\ref{main} forces $a_j$ to be even. Equivalently one can slide a window of length five, absorbing its starting power of two into the common unit modulo $M$. For four positions the construction in the theorem applies since $5\ge4$.
+\end{proof}
+
+\section{The subthreshold direction}
+Put $b=2^{h-1}$ and $W=2b$. Assume $s<b/2$ and $a_{h-1}$ is odd.
+The inverse of $u$ has an odd unit lift modulo $2M$. Dilate by this lift and negate the marked coins with negative sign. Negating a coin interchanges its two subset choices and translates all subset sums. Thus the indexed sums stay distinct, so the resulting coins themselves remain distinct. Both operations preserve parity and omission of $M$ \cite[Lemmas~2.1 and 2.2 of the preprint]{cgkl}.
+The projections now equal $2^i$. Write $\alpha_i$ for the marked parities, so $\alpha_{h-1}=1$.
+For $0\le x<W$ let $f(x)=\sum_{i<h}\alpha_i\operatorname{bit}_i(x)$ in $\F_2$, with bit zero least significant. In the coordinates $(\Z/M)\times\F_2$, the marked subset with binary index $x$ has sum $(x\bmod M,f(x))$.
+
+\begin{lemma}\label{carry}
+Suppose $0<d<W$ and $f(x+d)+f(x)$ is constant for $0\le x<W-d$. Then $\alpha_j=0$ whenever $v_2(d)<j<h$ and $2^j<W-d$.
+\end{lemma}
+\begin{proof}
+Write $P_j=\alpha_0+\cdots+\alpha_j$. Binary addition gives $f(k)+f(k-1)=P_{v_2(k)}$ for $0<k<W$. Subtract consecutive overlap equalities at $k$ and $k-1$. Then $P_{v_2(k)}=P_{v_2(k+d)}$ whenever $1\le k<W-d$. Taking $k=2^j$ gives $P_j=P_{v_2(d)}$ for all the indicated consecutive $j$, hence $\alpha_j=0$.
+\end{proof}
+
+If $n=h$, then $M=b+s<W$. For $0\le x<W-M$, the binary subsets indexed by $x+M$ and $x$ have equal projection and therefore opposite parity. Apply Lemma~\ref{carry} at the odd displacement $M$. Since $W-M=b-s>2^{h-2}$, it gives $\alpha_1=\cdots=\alpha_{h-2}=0$. At $x=0$ we get $1=f(M)=\alpha_0+\alpha_{h-1}$, because $M$ is odd and $b\le M<W$. This settles the case without exterior coins.
+
+Suppose $n>h$. Each of the $V=2^{n-h}$ exterior subsets translates the marked graph by its own sum $(r_i,p_i)$. Order the $V$ starts $r_i$ cyclically with multiplicity and write $d_i$ for the forward gaps, including the closing gap. Indices are cyclic, the $d_i$ are nonnegative, and $\sum_i d_i=M=Vb+s$. Whenever $d_i<W$, exactness at the common projected coordinate $r_i+d_i+x$ gives
+\begin{equation}\label{overlap}
+ p_i+f(x+d_i)\ne p_{i+1}+f(x) \qquad (0\le x<W-d_i).
+\end{equation}
+Thus the difference of the two $f$-values is constant in $\F_2$. A gap strictly between $0$ and $b$ would force $\alpha_{h-1}=0$ by Lemma~\ref{carry}.
+
+We exclude zero gaps using the cyclic spacing argument from the shift-ten analysis \cite{ten}. Consecutive gaps satisfy $d_i+d_{i+1}\ge W$. Indeed, if their sum were smaller than $W$, the graph intervals from three successive starts would all cover the third start, which has only two parity lifts. For $V=2$ the sum is $M>W$ directly. Put $e_i=d_i+d_{i+1}-W$. The $e_i$ are nonnegative and their sum over each alternating index class is $M-VW/2=s$. Since $d_{i+2}-d_i=e_{i+1}-e_i$, two gaps of the same index parity differ by at most $s$, by summing along the intervening segment. If one gap were zero, all gaps of its parity would be at most $s<b$, hence zero. Starts would then be paired by equal projection.
+
+For each exterior coin let $a$ denote its projected representative in $[0,M)$. Pairing would give $\prod_a(1+X^a)=0$ in $\F_2[X]/(X^M-1)$, since the coefficient of each residue counts exterior subsets modulo two. Evaluate at a primitive $M$th root in $\overline{\F}_2$, which exists as $M$ is odd. Here the product takes one factor per exterior coin, even for repeated projections. Some factor must vanish, forcing $a=0$. The corresponding physical coin would be $0$ or $M$. Exactness excludes $0$ and the hypothesis excludes $M$.
+
+Consequently every gap lies in $[b,b+s]$, because their excesses over $b$ sum to $s$. At least one gap $D$ is odd since $M$ is odd. Now $W-D\ge b-s>2^{h-2}$, so \eqref{overlap} and Lemma~\ref{carry} give $\alpha_1=\cdots=\alpha_{h-2}=0$. Each gap has top bit $1$. Taking $x=0$ in \eqref{overlap} yields
+\[
+ p_{i+1}+p_i=1+f(d_i)=\alpha_0(d_i\bmod2).
+\]
+Summing round the cycle gives $0=\alpha_0(M\bmod2)=\alpha_0$. Every start now has the same parity as the empty exterior subset. The exterior singletons are therefore even, completing this direction.
+
+\section{Examples above the threshold}
+Assume $s\ge b/2$. In the powers $2^0,2^1,\ldots,2^{n-2}$ replace $b/2$ by $M+b/2$ and adjoin $M+b$. The coins are distinct and omit $M$, since $b\le K<M$. Mark the lifts of the powers from $1$ through $b/2$ and the appended $M+b$. Exactly $1,M+b/2,M+b$ are odd.
+
+Label a subset by an ordinary binary index $0\le x<K$ and the indicator $y\in\{0,1\}$ of the appended coin. Put $a(x)=\operatorname{bit}_{h-2}(x)$. The unreduced physical sum is
+\[
+ C(x,y)=x+yb+M\bigl(a(x)+y\bigr).
+\]
+For fixed $y$ the projection determines $x$. Comparing $(x,1)$ with $(z,0)$, equal projections give either $z=x+b$ or $z=x+b-M$ because $0\le x,z<K<M$ and $b<M$. In the first case adding $b$ preserves the bit $a$, so $C(x,1)-C(z,0)=M$. In the second case $0\le z<b-s\le b/2$ and $K-b/2\le K-b+s\le x<K$. Since $b$ divides $K$, the last half-block has $a(x)=1$, whereas $a(z)=0$. Hence $C(x,1)-C(z,0)=3M$. Neither difference vanishes modulo $2M$. This proves exactness and completes Theorem~\ref{main}.
+
+\section*{AI-use disclosure and verification}
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/last-marked-power-v1/additive/last-marked-power}{source package} contains the Lean~4.33.1 proof and exact test data.
+In \texttt{MarkedPower.lean}, \texttt{MarkedPower.threshold} checks the equivalence in Theorem~\ref{main} from physical subset-sum injectivity.
+The formal counterexample proves that the prescribed last coin and a different coin are odd. The exact count of three follows by inspection of the displayed construction.
+The theorem \texttt{MarkedPower.even\_tail} checks the general prefix consequence. The proof does not assume any finite search results.
+
+An exhaustive search used both physical lifts of each marked power and unordered exterior coins, retaining their signs, for $3\le h\le5$, $h\le n\le h+2$, and $s\in\{1,3,5,7,9,11\}$. Below the threshold, 2,702 of 1,131,424 marked configurations were exact. All 135 exact configurations with odd top had a unique odd coin. Above it, 10,524 of 847,536 were exact, and 843 exact configurations had odd top and another odd coin. A separate residue-set check verified the displayed family at 213 parameter choices, covering 438,312 subset sums.
+
+At shift ten a second enumeration identified exterior coins up to individual signs. For $h=5$ and $n=5,6,7,8,9,10$ it found respectively $1,3,6,9,12,15$ exact marked configurations with odd fifth coin. Each had exactly one odd coin. The two enumerations use different counting conventions.
+
+The author directed the research. OpenAI Codex (GPT-6) developed the arguments, drafted the manuscript, formalized the proof and implemented the computations, with separate AI checks. The even-shift classification question is due to Cambie, Gao, Kim and Liu. The carry and cyclic spacing arguments build on the earlier shift-ten work \cite{ten}. Independent human review remains outstanding.
+
+\begin{thebibliography}{2}
+\bibitem{cgkl} S.~Cambie, J.~Gao, Y.~Kim and H.~Liu,
+The Erd\H{o}s distinct subset sums problem in a modular setting,
+\emph{Acta Arith.} \textbf{217} (2025), 295--307.
+\href{https://doi.org/10.4064/aa231107-13-9}{Journal article}.
+\href{https://arxiv.org/abs/2308.03748}{Preprint, Section 7}.
+\bibitem{ten} J.~Johnson, Four projected powers and an effective bound at shift ten,
+archived supplement to \emph{Distinct subset sums modulo a power of two plus ten}, 2026.
+\href{https://doi.org/10.5281/zenodo.25127093}{Zenodo record}.
+\end{thebibliography}
+\end{document}
