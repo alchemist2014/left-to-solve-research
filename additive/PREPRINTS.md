@@ -4,7 +4,7 @@ Each source directory contains the paper and its accompanying evidence. The Zeno
 
 | Paper | Source and verification | Archived version |
 | --- | --- | --- |
-| Counting one-deletion obstructions for generalized Sidon sets | [Files, enumerators and Lean](deletion-counts/) | [v2, 10.5281/zenodo.25133544](https://doi.org/10.5281/zenodo.25133544) · [10.5281/zenodo.25133062](https://doi.org/10.5281/zenodo.25133062) |
+| Counting one-deletion obstructions for generalized Sidon sets | [Files, enumerators and Lean](deletion-counts/) | [v3, 10.5281/zenodo.25135083](https://doi.org/10.5281/zenodo.25135083) · [v2, 10.5281/zenodo.25133544](https://doi.org/10.5281/zenodo.25133544) · [10.5281/zenodo.25133062](https://doi.org/10.5281/zenodo.25133062) |
 | When one deletion fails for generalized Sidon sets | [Files, classification and Lean](one-deletion/) | [10.5281/zenodo.25132459](https://doi.org/10.5281/zenodo.25132459) |
 | Optimal generalized Sidon subsets of nearly symmetric integer sets | [Files and formal reductions](near-symmetric-extraction/) | [10.5281/zenodo.25131730](https://doi.org/10.5281/zenodo.25131730) |
 | Sidon transversals of reflection pairs with a square-root gain outside the fiber | [Files and formal lemmas](reflection-gain/) | [10.5281/zenodo.25128825](https://doi.org/10.5281/zenodo.25128825) |
