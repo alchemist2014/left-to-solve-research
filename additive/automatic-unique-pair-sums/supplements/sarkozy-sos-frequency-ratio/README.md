@@ -36,3 +36,5 @@ The denominator is eventually positive. The zero limit attains the lower bound b
 Running `python3 check.py` enumerates all unordered numerical pair sums at each of the 24 cutoffs $4^d-1$, for $1\le d\le24$. At $d=24$ the 144 marks give 1,728 singly and 4,356 doubly represented targets. A separate verification decoded every integer from 0 through 262,143 directly from its base-four digits and compared the predicted representation count with the sorted-pair count, including targets of multiplicity zero. [Checker](check.py) · [Exact counts](results.json)
 
 Erdős supplied the set. Sárközy and T. Sós posed the printed question. Under the research director’s direction, OpenAI Codex prepared and checked this calculation connecting their work. This companion makes no claim of priority for the construction or for the frequency observation.
+
+Lean 4.33.1 now verifies the exact counts below every power of 16 and the real limit over every integer cutoff. The complete source includes the definitions of the set and its unordered representations. [Standalone proof](lean/complete/FrequencyTheorem.lean) · [Axiom report](lean/complete/Receipt.json)

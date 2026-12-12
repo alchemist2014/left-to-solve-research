@@ -1,0 +1,25 @@
+{
+  "verified_utc": "2026-12-12T13:04:10.209120+00:00",
+  "source_sha256": "6dcbb5999ce6f803912f1c39eee910af462814422b411b908ce8526fa6e8dfe3",
+  "frozen_headers_sha256": "2f2de4baee784b397d4d101730f3331dc28f4121279098b25196347c66f35193",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sandbox": "scripts/leanloop.py sanitize, lint and compile_lean with two threads",
+  "dependencies": {
+    "ChordMatchingSampling.count_embeddingsInto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChordMatchingSampling.uniform_permutation_restriction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChordMatchingSampling.restriction_power_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

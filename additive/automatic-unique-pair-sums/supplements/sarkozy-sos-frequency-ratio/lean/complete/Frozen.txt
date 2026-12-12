@@ -1,0 +1,10 @@
+theorem double_count (n : ℕ) : countBelow (16^n) 2 = (n.choose 2)^2 :=
+theorem singleton_count_cube (n : ℕ) : countBelow (16^n) 1 = n^3 :=
+theorem frequency_ratio_vanishes (k : ℕ) :
+    ∃ T : ℕ, ∀ X ≥ T, k * countBelow X 1 ≤ countBelow X 2 ∧ 0 < countBelow X 2 :=
+theorem infinite_marks : marks.Infinite :=
+theorem mark_positive {x : ℕ} (h : x ∈ marks) : 0 < x :=
+theorem representations_zero : representations 0 = ∅ :=
+theorem actual_frequency_limit :
+    Filter.Tendsto (fun X : ℕ => (countBelow (X+1) 1 : ℝ) / countBelow (X+1) 2)
+      Filter.atTop (nhds 0) :=

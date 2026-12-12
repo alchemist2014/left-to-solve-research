@@ -1,0 +1,4 @@
+def embeddingsInto {k : ℕ} (T : Finset V) : Finset (Fin k ↪ V) :=
+theorem count_embeddingsInto (k : ℕ) (T : Finset V) : (embeddingsInto (k :=
+theorem uniform_permutation_restriction {k : ℕ} (U : Fin k ↪ V) (T : Finset V) : (Finset.univ.filter (fun σ : Equiv.Perm V => ∀ i, σ (U i) ∈ T)).card * (Fintype.card V).descFactorial k = (Fintype.card (Equiv.Perm V)) * T.card.descFactorial k :=
+theorem restriction_power_bound {k : ℕ} (U : Fin k ↪ V) (T : Finset V) : (Finset.univ.filter (fun σ : Equiv.Perm V => ∀ i, σ (U i) ∈ T)).card * (Fintype.card V + 1 - k) ^ k ≤ (Fintype.card (Equiv.Perm V)) * T.card ^ k :=

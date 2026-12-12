@@ -1,0 +1,35 @@
+{
+  "verified_utc": "2026-12-12T13:07:48.143930+00:00",
+  "source_sha256": "43deba71741a77f6d42d6e41313a0ba103491bf83be7dd5f027d55b1498ac52b",
+  "frozen_headers_sha256": "ebe0980bae2ada5132566c37726512536036148174c215de6001b1ae0ea80412",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sandbox": "scripts/leanloop.py sanitize, lint and compile_lean with two threads",
+  "dependencies": {
+    "ModularEncoding.split_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularEncoding.odd_encoding_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularEncoding.prefix_clears_collision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularEncoding.low_telescope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularEncoding.cleared_word_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

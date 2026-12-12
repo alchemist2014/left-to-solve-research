@@ -1,0 +1,7 @@
+def value (n : ℕ) (u : ℕ → ℤ) (x : ℕ → Bool) : ℤ :=
+theorem split_value (L H : ℕ) (u : ℕ → ℤ) (x : ℕ → Bool) : value (L+H) u x = value L u x + (2 : ℤ)^L * value H (fun i => u (L+i)) (fun i => x (L+i)) :=
+theorem odd_encoding_injective (n : ℕ) (u : ℕ → ℤ) (x y : ℕ → Bool) (hu : ∀ i < n, Odd (u i)) (wrap : ∃ z : ℤ, value n u y - value n u x = z * (2 : ℤ)^n) : ∀ i < n, x i = y i :=
+def upperWord (L H : ℕ) (x : ℕ → Bool) : Fin H → Bool :=
+theorem prefix_clears_collision (L H : ℕ) (u : ℕ → ℤ) (x y : ℕ → Bool) (edit : (Fin H → Bool) → ℤ) (t z : ℤ) (hu : ∀ i < L+H, Odd (u i)) (wrap : value (L+H) u y - value (L+H) u x = z * ((2 : ℤ)^(L+H) + t) + edit (upperWord L H x) - edit (upperWord L H y)) (clear : value L u y - value L u x = z * t + edit (upperWord L H x) - edit (upperWord L H y)) : upperWord L H x = upperWord L H y ∧ z = 0 ∧ ∀ i < L+H, x i = y i :=
+theorem low_telescope (L : ℕ) (u c : ℕ → ℤ) (x y : ℕ → Bool) (step : ∀ i < L, 2*c (i+1) = c i + (if x i then u i else 0) - (if y i then u i else 0)) : (2 : ℤ)^L * c L + value L u y = c 0 + value L u x :=
+theorem cleared_word_unique (L H : ℕ) (u c : ℕ → ℤ) (x y : ℕ → Bool) (edit : (Fin H → Bool) → ℤ) (t z : ℤ) (hu : ∀ i < L+H, Odd (u i)) (wrap : value (L+H) u y - value (L+H) u x = z * ((2 : ℤ)^(L+H) + t) + edit (upperWord L H x) - edit (upperWord L H y)) (start : c 0 = z*t + edit (upperWord L H x) - edit (upperWord L H y)) (step : ∀ i < L, 2*c (i+1) = c i + (if x i then u i else 0) - (if y i then u i else 0)) (cleared : c L = 0) : z = 0 ∧ c 0 = 0 ∧ ∀ i < L+H, x i = y i :=

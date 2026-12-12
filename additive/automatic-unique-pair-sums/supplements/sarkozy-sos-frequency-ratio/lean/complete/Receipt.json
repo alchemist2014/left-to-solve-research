@@ -1,0 +1,190 @@
+{
+  "utc": "2026-12-12T13:07:26.161522+00:00",
+  "source_sha256": "8835af989c6b4cd5293396e90f7650c03a2f7f8e1d1c5e632e7d8b88dd795180",
+  "frozen_sha256": "96c7cc289a67c5aa3fa601595c147f0616f12ce502143158a7697f2dc63878f3",
+  "lean_version": "leanprover/lean4:v4.33.1",
+  "formal_conjectures_revision": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "checker": "scripts/leanloop.py sanitize, frozen_statements, lint, compile_lean; isolated bubblewrap, no paid worker",
+  "warnings": 0,
+  "errors": 0,
+  "theorem_axioms": {
+    "ErdosFrequency.mark_as_powers": [
+      "propext"
+    ],
+    "ErdosFrequency.code_add": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.code_mul": [
+      "propext"
+    ],
+    "ErdosFrequency.code_indicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.recover": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.digits_lt": [],
+    "ErdosFrequency.code_marks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.sum_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.orderedPair_comm": [
+      "propext"
+    ],
+    "ErdosFrequency.orderedPair_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.mark_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.representations_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.exact_multiplicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.cap_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.representations_as_sorted_pairs": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.finite_representations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.mem_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.mem_weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.card_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.card_weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.target_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.pow_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.mem_allTargets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.strict_sub_weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.double_sub_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.mem_doubleTargets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.double_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.singleton_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.tri_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.singleton_count_cube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.countBelow_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.ratio_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.frequency_ratio_vanishes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.infinite_marks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.mark_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.representations_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.ratio_tendsto_zero_of_eventual_nat_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.actual_frequency_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

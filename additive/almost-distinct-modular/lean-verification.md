@@ -9,7 +9,9 @@ The source is [CarryLemmas.lean](CarryLemmas.lean). Its namespace is `ModularSub
 | `carryTelescope` | For any two signed digit streams and any integer carry sequence satisfying the per-digit recurrence, the weighted sums through any prefix differ by its initial carry minus its weighted outgoing carry. |
 | `clearedCarry` | Given the collision equation, the starting-carry equation, equality of the upper edits and the equality obtained on clearing, a nonzero $P$ forces the wrap count and the starting carry to vanish and the two ordinary totals to agree. This allows every integer shift $t$. |
 
-The scope ends at these four statements. The inference from a shared prefix carry to equality of upper bits, the bijectivity of the binary encoding, the stochastic lifetime estimate, the asymptotic construction and Fourier lower bound, and the exact shift-three classification argument remain written mathematics.
+A second file proves that odd-weight binary words of length n have distinct encodings modulo 2^n. For the edited construction modulo 2^(L+H)+t, it also proves that any collision whose low carry clears has wrap count zero and identical words. Its hypotheses include the stated carry recurrence and a zero carry at position L. The proof allows arbitrary integer shifts and arbitrary edits determined by the upper bits. [Standalone source](ModularEncoding.lean) · [Five checked statements and axiom report](ModularEncoding.receipt.json)
+
+The carry lifetime estimate, the matching asymptotic bounds, the 2,048-coin certificate and the separate optimum modulo 2^n+3 remain outside these Lean files.
 
 ## Replay
 
