@@ -19,3 +19,7 @@ A [subsequent paper](https://doi.org/10.5281/zenodo.25128416) determines the exa
 ## Keeping exterior points
 
 At positive-difference cap two, one can retain exactly one representative from each noncentral reflection pair and at least √k/14 points from the k exterior points in one Sidon set. [Paper](https://doi.org/10.5281/zenodo.25128825) · [Formal collision and numerical lemmas](../../reflection-gain/lean/ExteriorGain.lean). The probability argument has a written proof.
+
+## Earlier observation and subsequent result
+
+At difference cap two the reflection fiber is a symmetric Sidon set. [Forey, Fresán and Kowalski, Section 1](https://people.math.ethz.ch/~kowalski/algebraic-sidon-sets.pdf#page=1) already observe that choosing one point from each noncentral pair of such a set yields a Sidon subset. A [subsequent paper](https://doi.org/10.5281/zenodo.25131730) studies the extra constraints from exterior points. In particular, if exactly three points have no partner at a sum and its fiber has f ≥ 5 points, the largest B₂[2] subset of the entire cap-two parent has size floor(f/2)+5. The proof of existence is written and uses a finite calculation in the general case.

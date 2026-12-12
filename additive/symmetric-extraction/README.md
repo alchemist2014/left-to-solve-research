@@ -44,3 +44,7 @@ sh replay.sh --exponents | diff - exponents.json
 * [Rational arithmetic](exponents.py) checks the exponent inequalities and substitutions for 2 ≤ ℓ ≤ 200. These bounded checks are separate from the mathematical proofs.
 
 The author directed the research. OpenAI Codex (GPT-6) produced the mathematics, software, written manuscript and formal proofs, with separate adversarial checks. Peer review and priority are unconfirmed. [License](LICENSE).
+
+## Earlier observation and subsequent result
+
+At difference cap two the reflection fiber is a symmetric Sidon set. [Forey, Fresán and Kowalski, Section 1](https://people.math.ethz.ch/~kowalski/algebraic-sidon-sets.pdf#page=1) already observe that choosing one point from each noncentral pair of such a set yields a Sidon subset. A [subsequent paper](https://doi.org/10.5281/zenodo.25131730) studies the extra constraints from exterior points. In particular, if exactly three points have no partner at a sum and its fiber has f ≥ 5 points, the largest B₂[2] subset of the entire cap-two parent has size floor(f/2)+5. The proof of existence is written and uses a finite calculation in the general case.

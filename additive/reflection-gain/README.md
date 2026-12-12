@@ -43,3 +43,7 @@ sh two/replay.sh | diff - two/results.json
 The [one-point tests](one/check.py) examine occupied fibers through span 13 and include a check of a general ordered-representation inequality. The [two-point tests](two/check.py) compare signed choices with the two exceptional ratios and verify 26 cases at nine radii.
 
 The research director oversaw the work. OpenAI Codex (GPT-6) developed the mathematics, written arguments, code and formal lemmas with separate verification passes. Independent human review and priority remain unconfirmed. [License](LICENSE).
+
+## Earlier observation and subsequent result
+
+At difference cap two the reflection fiber is a symmetric Sidon set. [Forey, Fresán and Kowalski, Section 1](https://people.math.ethz.ch/~kowalski/algebraic-sidon-sets.pdf#page=1) already observe that choosing one point from each noncentral pair of such a set yields a Sidon subset. A [subsequent paper](https://doi.org/10.5281/zenodo.25131730) studies the extra constraints from exterior points. In particular, if exactly three points have no partner at a sum and its fiber has f ≥ 5 points, the largest B₂[2] subset of the entire cap-two parent has size floor(f/2)+5. The proof of existence is written and uses a finite calculation in the general case.
