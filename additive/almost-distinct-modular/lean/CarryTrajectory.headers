@@ -1,0 +1,27 @@
+def value (n : ℕ) (u : ℕ → ℤ) (x : ℕ → Bool) : ℤ :=
+theorem split_value (L H : ℕ) (u : ℕ → ℤ) (x : ℕ → Bool) : value (L+H) u x = value L u x + (2 : ℤ)^L * value H (fun i => u (L+i)) (fun i => x (L+i)) :=
+theorem odd_encoding_injective (n : ℕ) (u : ℕ → ℤ) (x y : ℕ → Bool) (hu : ∀ i < n, Odd (u i)) (wrap : ∃ z : ℤ, value n u y - value n u x = z * (2 : ℤ)^n) : ∀ i < n, x i = y i :=
+def upperWord (L H : ℕ) (x : ℕ → Bool) : Fin H → Bool :=
+theorem prefix_clears_collision (L H : ℕ) (u : ℕ → ℤ) (x y : ℕ → Bool) (edit : (Fin H → Bool) → ℤ) (t z : ℤ) (hu : ∀ i < L+H, Odd (u i)) (wrap : value (L+H) u y - value (L+H) u x = z * ((2 : ℤ)^(L+H) + t) + edit (upperWord L H x) - edit (upperWord L H y)) (clear : value L u y - value L u x = z * t + edit (upperWord L H x) - edit (upperWord L H y)) : upperWord L H x = upperWord L H y ∧ z = 0 ∧ ∀ i < L+H, x i = y i :=
+theorem low_telescope (L : ℕ) (u c : ℕ → ℤ) (x y : ℕ → Bool) (step : ∀ i < L, 2*c (i+1) = c i + (if x i then u i else 0) - (if y i then u i else 0)) : (2 : ℤ)^L * c L + value L u y = c 0 + value L u x :=
+theorem cleared_word_unique (L H : ℕ) (u c : ℕ → ℤ) (x y : ℕ → Bool) (edit : (Fin H → Bool) → ℤ) (t z : ℤ) (hu : ∀ i < L+H, Odd (u i)) (wrap : value (L+H) u y - value (L+H) u x = z * ((2 : ℤ)^(L+H) + t) + edit (upperWord L H x) - edit (upperWord L H y)) (start : c 0 = z*t + edit (upperWord L H x) - edit (upperWord L H y)) (step : ∀ i < L, 2*c (i+1) = c i + (if x i then u i else 0) - (if y i then u i else 0)) (cleared : c L = 0) : z = 0 ∧ c 0 = 0 ∧ ∀ i < L+H, x i = y i :=
+def digit (b : Bool) (c : ℤ) : Bool :=
+def next (u : ℤ) (b : Bool) (c : ℤ) : ℤ :=
+def run (u : ℕ → ℤ) (x : ℕ → Bool) (a : ℤ) : ℕ → ℤ | 0 => a | i+1 => next (u i) (x i) (run u x a i)
+theorem forced_digit (u c c' : ℤ) (x y : Bool) (hu : Odd u) (step : 2*c' = c + (if x then u else 0) - (if y then u else 0)) : y = digit x c ∧ c' = next u x c :=
+theorem zero_absorbs (u : ℕ → ℤ) (x : ℕ → Bool) (a : ℤ) (i : ℕ) (h : run u x a i = 0) (j : ℕ) : run u x a (i+j) = 0 :=
+theorem tail_step (k i : ℕ) (u : ℕ → ℤ) (x : ℕ → Bool) : value (k+1) (fun j => u (i+j)) (fun j => x (i+j)) = (if x i then u i else 0) + 2*value k (fun j => u (i+1+j)) (fun j => x (i+1+j)) :=
+def suffixCarry (n : ℕ) (z : ℤ) (u : ℕ → ℤ) (x y : ℕ → Bool) (i : ℕ) : ℤ :=
+theorem suffix_step (n i : ℕ) (z : ℤ) (u : ℕ → ℤ) (x y : ℕ → Bool) (hi : i < n) : 2*suffixCarry n z u x y (i+1) = suffixCarry n z u x y i + (if x i then u i else 0) - (if y i then u i else 0) :=
+theorem trajectory_from_suffix (n : ℕ) (z : ℤ) (u : ℕ → ℤ) (x y : ℕ → Bool) (hu : ∀ i < n, Odd (u i)) (a : ℤ) (ha : a = suffixCarry n z u x y 0) (i : ℕ) (hi : i ≤ n) : run u x a i = suffixCarry n z u x y i :=
+theorem collision_trajectory (L H : ℕ) (u : ℕ → ℤ) (x y : ℕ → Bool) (edit : (Fin H → Bool) → ℤ) (t : ℤ) (hu : ∀ i < L+H, Odd (u i)) (coll : Int.ModEq ((2 : ℤ)^(L+H)+t) (value (L+H) u x + edit (upperWord L H x)) (value (L+H) u y + edit (upperWord L H y))) : ∃ z a : ℤ, a = z*t + edit (upperWord L H x) - edit (upperWord L H y) ∧ (∀ i < L+H, y i = digit (x i) (run u x a i)) ∧ (run u x a L = 0 → z = 0 ∧ a = 0 ∧ ∀ i < L+H, x i = y i) :=
+theorem collision_with_wrap (L H : ℕ) (u : ℕ → ℤ) (x y : ℕ → Bool) (edit : (Fin H → Bool) → ℤ) (t : ℤ) (hu : ∀ i < L+H, Odd (u i)) (coll : Int.ModEq ((2 : ℤ)^(L+H)+t) (value (L+H) u x + edit (upperWord L H x)) (value (L+H) u y + edit (upperWord L H y))) : ∃ z a : ℤ, (value (L+H) u y + edit (upperWord L H y)) - (value (L+H) u x + edit (upperWord L H x)) = ((2 : ℤ)^(L+H)+t)*z ∧ a = z*t + edit (upperWord L H x) - edit (upperWord L H y) ∧ (∀ i < L+H, y i = digit (x i) (run u x a i)) ∧ (run u x a L = 0 → z = 0 ∧ a = 0 ∧ ∀ i < L+H, x i = y i) :=
+def stream {n : ℕ} (w : Fin n → Bool) (i : ℕ) : Bool :=
+def edited (L H : ℕ) (u : ℕ → ℤ) (edit : (Fin H → Bool) → ℤ) (x : Fin (L+H) → Bool) : ℤ :=
+def initial (L H : ℕ) (u : ℕ → ℤ) (edit : (Fin H → Bool) → ℤ) (t : ℤ) (x y : Fin (L+H) → Bool) : ℤ :=
+def badWords (L H : ℕ) (u : ℕ → ℤ) (edit : (Fin H → Bool) → ℤ) (t : ℤ) : Finset (Fin (L+H) → Bool) :=
+def survivors (L H : ℕ) (u : ℕ → ℤ) (a : ℤ) : Finset (Fin (L+H) → Bool) :=
+theorem colliding_start_survives (L H : ℕ) (u : ℕ → ℤ) (edit : (Fin H → Bool) → ℤ) (t : ℤ) (hu : ∀ i < L+H, Odd (u i)) (hN : (2 : ℤ)^(L+H)+t ≠ 0) (x y : Fin (L+H) → Bool) (hne : y ≠ x) (hxy : Int.ModEq ((2 : ℤ)^(L+H)+t) (edited L H u edit x) (edited L H u edit y)) : x ∈ survivors L H u (initial L H u edit t x y) :=
+theorem finite_survivor_bound (L H : ℕ) (u : ℕ → ℤ) (edit : (Fin H → Bool) → ℤ) (t : ℤ) (hu : ∀ i < L+H, Odd (u i)) (hN : (2 : ℤ)^(L+H)+t ≠ 0) (C : Finset ℤ) (cover : ∀ x y : Fin (L+H) → Bool, y ≠ x → Int.ModEq ((2 : ℤ)^(L+H)+t) (edited L H u edit x) (edited L H u edit y) → initial L H u edit t x y ∈ C) : (badWords L H u edit t).card ≤ ∑ a ∈ C, (survivors L H u a).card :=
+def allStarts (L H : ℕ) (u : ℕ → ℤ) (edit : (Fin H → Bool) → ℤ) (t : ℤ) : Finset ℤ :=
+theorem unconditional_finite_bound (L H : ℕ) (u : ℕ → ℤ) (edit : (Fin H → Bool) → ℤ) (t : ℤ) (hu : ∀ i < L+H, Odd (u i)) (hN : (2 : ℤ)^(L+H)+t ≠ 0) : (badWords L H u edit t).card ≤ ∑ a ∈ allStarts L H u edit t, (survivors L H u a).card :=

@@ -1,0 +1,84 @@
+{
+  "verified_utc": "2026-12-12T13:27:50.185627+00:00",
+  "source_sha256": "515ea3fff22451fc56999cb9d6b46041e01bc6f5b36ff758c56585f80d2c99d6",
+  "frozen_headers_sha256": "fa03b16cc0e9b9223ff9dcf213343749648e959e725ce7b036d6bdc38bae6c70",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sandbox": "scripts/leanloop.py sanitize, lint and compile_lean with two threads",
+  "dependencies": {
+    "ModularEncoding.split_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularEncoding.odd_encoding_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularEncoding.prefix_clears_collision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularEncoding.low_telescope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularEncoding.cleared_word_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryTrajectory.forced_digit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CarryTrajectory.zero_absorbs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryTrajectory.tail_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryTrajectory.suffix_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryTrajectory.trajectory_from_suffix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryTrajectory.collision_trajectory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryTrajectory.collision_with_wrap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryTrajectory.colliding_start_survives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryTrajectory.finite_survivor_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryTrajectory.unconditional_finite_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+def modulus (k : ℕ) :=
+def radius (k : ℕ) :=
+def coin (k : ℕ) : ℕ → ℕ
+  | 0 => (modulus k + 3) / 6
+  | j+1 => if (modulus k + 2^j) % 3 = 0 then (modulus k + 2^j) / 3
+           else (modulus k - 2^j) / 3
+
+theorem pow_two_mod_three (k : ℕ) : 2^k % 3 = 1 ∨ 2^k % 3 = 2 :=
+theorem modulus_eq (k : ℕ) : modulus k = 2^(k+3)+3 :=
+theorem coin_spec (k i : ℕ) (hi : i < k+3) :
+    0 < coin k i ∧ coin k i ≤ radius k ∧
+    (∃ t : ℕ, 6*coin k i = t*modulus k + 2^i ∨
+      6*coin k i + 2^i = t*modulus k) :=
+theorem radius_attained (k : ℕ) : coin k (k+1) = radius k :=
+def wordSum (w : ℕ → ℕ) (a : ℕ → Bool) : ℕ → ℕ
+  | 0 => 0
+  | n+1 => wordSum w a n + if a n then w n else 0
+
+theorem binary_lt (a : ℕ → Bool) (n : ℕ) : wordSum (fun i => 2^i) a n < 2^n :=
+theorem binary_unique (a b : ℕ → Bool) (n : ℕ)
+    (h : wordSum (fun i => 2^i) a n = wordSum (fun i => 2^i) b n) :
+    ∀ i < n, a i = b i :=
+theorem coin_orientation (k i : ℕ) (hi : i < k+3) :
+    (6 : ZMod (modulus k)) * coin k i = (2:ZMod (modulus k))^i ∨
+    (6 : ZMod (modulus k)) * coin k i = - (2:ZMod (modulus k))^i :=
+def flipWord (s a : ℕ → Bool) (i : ℕ) : Bool :=
+theorem signed_word (N n : ℕ) (w : ℕ → ℕ) (s a : ℕ → Bool)
+    (hw : ∀ i < n, (6:ZMod N) * w i = if s i then (2:ZMod N)^i else -(2:ZMod N)^i) :
+    (6:ZMod N) * wordSum w a n + wordSum (fun i => 2^i) (fun i => !(s i)) n =
+    wordSum (fun i => 2^i) (flipWord s a) n :=
+theorem witness_exact (k : ℕ) (a b : ℕ → Bool)
+    (h : (wordSum (coin k) a (k+3) : ZMod (modulus k)) =
+         (wordSum (coin k) b (k+3) : ZMod (modulus k))) :
+    ∀ i < k+3, a i = b i :=
+def orbit (N l : ℕ) : ℕ → ℕ
+  | 0 => l
+  | j+1 => let x :=
+theorem before_crossing (N l r : ℕ)
+    (h : ∀ j < r, 4*orbit N l j < N) :
+    orbit N l r = 2^r*l :=
+theorem tail_formula (k l r u : ℕ) (hh : ∀ j ≤ r+u, orbit (modulus k) l j ≤ 3*2^k)
+    (hr : modulus k ≤ 4*orbit (modulus k) l r) :
+    modulus k ≤ 4*orbit (modulus k) l (r+u) ∧
+    3*(orbit (modulus k) l (r+u):ℤ) - modulus k =
+      (-2:ℤ)^u * (3*(orbit (modulus k) l r:ℤ) - modulus k) :=
+theorem near_multiple {r l N : ℕ} {z d : ℤ} (h : z=(2:ℤ)^r*d-3)
+    (hn : z = 3*(l:ℤ)-N) (hmod : N%3≠0)
+    (hz : 2*|z| < (2:ℤ)^r) : r=2 ∧ z=1 :=
+theorem orbit_lower (k l : ℕ) (hl : 0 < l) :
+    ∃ j < k+3, radius k ≤ orbit (modulus k) l j :=
+theorem orbit_residue (N l i : ℕ) (hl : 2*l ≤ N) :
+    2 * orbit N l i ≤ N ∧
+    ((orbit N l i : ZMod N) = (2:ZMod N)^i*l ∨
+      (orbit N l i : ZMod N) = -((2:ZMod N)^i*l)) :=
+theorem centered_le {N y w : ℕ} (hN : 0 < N) (hy : 2*y ≤ N)
+    (h : (w:ZMod N) = y ∨ (w:ZMod N) = -(y:ZMod N)) : y ≤ w :=
+def SignedBinary (k : ℕ) (w : ℕ → ℕ) : Prop :=
+theorem signed_binary_lower {k : ℕ} {w : ℕ → ℕ} (hs : SignedBinary k w) :
+    ∃ j < k+3, radius k ≤ w j :=
+def Exact (k : ℕ) (w : ℕ → ℕ) : Prop :=
+def Attainable (k R : ℕ) : Prop :=
+theorem constructive_upper (k : ℕ) : Attainable k (radius k) :=
+theorem optimum_of_classification (k : ℕ)
+    (classification : ∀ w : ℕ → ℕ, Exact k w → SignedBinary k w) :
+    IsLeast {R : ℕ | Attainable k R} (radius k) :=

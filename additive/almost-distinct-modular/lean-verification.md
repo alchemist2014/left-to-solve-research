@@ -11,7 +11,7 @@ The source is [CarryLemmas.lean](CarryLemmas.lean). Its namespace is `ModularSub
 
 A second file proves that odd-weight binary words of length n have distinct encodings modulo 2^n. For the edited construction modulo 2^(L+H)+t, it also proves that any collision whose low carry clears has wrap count zero and identical words. Its hypotheses include the stated carry recurrence and a zero carry at position L. The proof allows arbitrary integer shifts and arbitrary edits determined by the upper bits. [Standalone source](ModularEncoding.lean) · [Five checked statements and axiom report](ModularEncoding.receipt.json)
 
-The carry lifetime estimate, the matching asymptotic bounds, the 2,048-coin certificate and the separate optimum modulo 2^n+3 remain outside these Lean files.
+The [complete deterministic carry development](lean/README.md) derives a trajectory directly from congruent sums, proves that zero is absorbing and bounds the number of colliding words by counts of surviving carries. A [separate proof at shift three](lean/shift-three/README.md) supplies an exact construction at every rank n ≥ 3 and the matching orbit lower bound. Its unrestricted optimum uses the published classification as an explicit hypothesis. The stochastic estimates, asymptotic bounds, 2,048-coin computation and enumeration of every optimizing multiplier remain outside these formalizations.
 
 ## Replay
 

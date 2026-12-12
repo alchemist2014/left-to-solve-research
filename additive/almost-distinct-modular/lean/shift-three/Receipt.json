@@ -1,0 +1,96 @@
+{
+  "utc": "2026-12-12T13:24:34.190688+00:00",
+  "source_sha256": "197e3e8216e8e67fb8bcada44adb12bd7f6ca837454a3e9ddc011e7ed3e93824",
+  "frozen_sha256": "04c3dad2b888cf958c6afa2eda002133e7c44898a5f97c37e9cc517bdb023728",
+  "lean_version": "leanprover/lean4:v4.33.1",
+  "formal_conjectures_revision": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "checker": "scripts/leanloop.py sanitize, frozen_statements, lint, compile_lean; isolated bubblewrap, no paid worker",
+  "warnings": 0,
+  "errors": 0,
+  "theorem_axioms": {
+    "ModularShiftThree.pow_two_mod_three": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ModularShiftThree.modulus_eq": [
+      "propext"
+    ],
+    "ModularShiftThree.coin_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularShiftThree.radius_attained": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ModularShiftThree.binary_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularShiftThree.binary_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularShiftThree.coin_orientation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularShiftThree.signed_word": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ModularShiftThree.witness_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularShiftThree.before_crossing": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ModularShiftThree.tail_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularShiftThree.near_multiple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularShiftThree.orbit_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularShiftThree.orbit_residue": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ModularShiftThree.centered_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularShiftThree.signed_binary_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularShiftThree.constructive_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularShiftThree.optimum_of_classification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
