@@ -1,0 +1,70 @@
+{
+  "cycles": [
+    {
+      "height": 7,
+      "unpaired_profiles": 4652,
+      "local_failures": 44,
+      "excluded_by_cyclic_parities": 28,
+      "first_remaining": {
+        "gaps": [
+          8,
+          120,
+          8,
+          125
+        ],
+        "mask": 8
+      }
+    },
+    {
+      "height": 8,
+      "unpaired_profiles": 9260,
+      "local_failures": 12,
+      "excluded_by_cyclic_parities": 12,
+      "first_remaining": null
+    }
+  ],
+  "ranks": [
+    {
+      "h": 4,
+      "q": 2,
+      "completions": 63,
+      "multi_odd": 6,
+      "kernel_and_predecessor_free_multi_odd": 3
+    },
+    {
+      "h": 4,
+      "q": 4,
+      "completions": 240,
+      "multi_odd": 30,
+      "kernel_and_predecessor_free_multi_odd": 9
+    },
+    {
+      "h": 4,
+      "q": 8,
+      "completions": 690,
+      "multi_odd": 87,
+      "kernel_and_predecessor_free_multi_odd": 12
+    },
+    {
+      "h": 5,
+      "q": 2,
+      "completions": 111,
+      "multi_odd": 6,
+      "kernel_and_predecessor_free_multi_odd": 3
+    },
+    {
+      "h": 5,
+      "q": 4,
+      "completions": 432,
+      "multi_odd": 30,
+      "kernel_and_predecessor_free_multi_odd": 9
+    },
+    {
+      "h": 5,
+      "q": 8,
+      "completions": 1266,
+      "multi_odd": 87,
+      "kernel_and_predecessor_free_multi_odd": 12
+    }
+  ]
+}

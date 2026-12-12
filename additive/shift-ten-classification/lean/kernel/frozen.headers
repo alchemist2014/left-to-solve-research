@@ -1,0 +1,10 @@
+def residue (M : ℕ) (a : ι → ℕ) (T : Finset ι) : ℕ :=
+def fiber (M : ℕ) (s : Finset ι) (a : ι → ℕ) (r : ℕ) : Finset (Finset ι) :=
+theorem root_evaluation {F : Type*} [Field F] (M : ℕ) (hM : 0 < M) (s : Finset ι) (a : ι → ℕ) (z : F) (hz : IsPrimitiveRoot z M) : (∏ i ∈ s, (1 + z^(a i))) = ∑ r ∈ range M, (fiber M s a r).card • z^r :=
+theorem paired_product_zero {F : Type*} [Field F] [CharP F 2] (M : ℕ) (hM : 0 < M) (s : Finset ι) (a : ι → ℕ) (z : F) (hz : IsPrimitiveRoot z M) (he : ∀ r < M, Even (fiber M s a r).card) : (∏ i ∈ s, (1 + z^(a i))) = 0 :=
+theorem paired_has_multiple (M : ℕ) (hM : Odd M) (s : Finset ι) (a : ι → ℕ) (he : ∀ r < M, Even (fiber M s a r).card) : ∃ i ∈ s, M ∣ a i :=
+theorem paired_has_kernel (M : ℕ) (hM : Odd M) (s : Finset ι) (a : ι → ℕ) (bounds : ∀ i ∈ s, 0 < a i ∧ a i < 2*M) (he : ∀ r < M, Even (fiber M s a r).card) : ∃ i ∈ s, a i = M :=
+theorem multiple_pairs_fibers (M : ℕ) (s : Finset ι) (a : ι → ℕ) (i : ι) (hi : i ∈ s) (hd : M ∣ a i) (r : ℕ) : Even (fiber M s a r).card :=
+theorem odd_pairing_iff_kernel (M : ℕ) (hM : Odd M) (s : Finset ι) (a : ι → ℕ) (bounds : ∀ i ∈ s, 0 < a i ∧ a i < 2*M) : (∀ r < M, Even (fiber M s a r).card) ↔ ∃ i ∈ s, a i = M :=
+def project (M : ℕ) : ZMod (2*M) →+* ZMod M :=
+theorem cyclic_kernel (M : ℕ) (hM : Odd M) (A : Finset (ZMod (2*M))) (hnz : 0 ∉ A) (paired : ∀ r : ZMod M, Even (A.powerset.filter (fun T => project M (∑ x ∈ T, x) = r)).card) : (M : ZMod (2*M)) ∈ A :=

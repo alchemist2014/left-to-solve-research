@@ -1,0 +1,10 @@
+{
+  "small_direct_mask_gap_cases": 86870,
+  "h16_gaps_covered_by_affine_digit_automaton": 65535,
+  "parity_masks_covered_per_h16_gap": 65536,
+  "four_start_feasible_spacing_profiles": 2359352,
+  "four_start_paired_profiles": 12,
+  "four_start_nonpaired_profiles": 2359340,
+  "least_forced_run_on_nonpaired_four_start_profiles": 7,
+  "small_odd_quotient_nonzero_factor_sets": 87380
+}

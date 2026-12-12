@@ -1,0 +1,45 @@
+{
+  "verified_utc": "2026-12-12T13:43:54.802400+00:00",
+  "source_sha256": "ca3009df37b814a2bffafd84eeb98036a42911c1b0a66bbd797a4ccb35108394",
+  "frozen_headers_sha256": "1907669a9edb7fe03bb4bdad72d6baa0f492c66841aa59250b6d5c14467b9ded",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sandbox": "scripts/leanloop.py sanitize, lint and compile_lean with two threads",
+  "dependencies": {
+    "PairedProjection.root_evaluation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.paired_product_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.paired_has_multiple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.paired_has_kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.multiple_pairs_fibers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.odd_pairing_iff_kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.cyclic_kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

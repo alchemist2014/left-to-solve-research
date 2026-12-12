@@ -1,0 +1,22 @@
+{
+  "verified_utc": "2026-12-12T13:42:08.633654+00:00",
+  "mode": "read-only sources, no network, clean temporary filesystem, compare entire stdout byte for byte",
+  "sha256": {
+    "sharp.py": "aab93e2a1c00c81f3e7ce4da87d9be3afaff301de5e39f222c351ca71680eb28",
+    "sharp.json": "4d9fed22bdef6c34992b793384831ae3eda843a891fe581b594b358e6f7bbb18",
+    "global.py": "63cd5150b018453a54c010bcf186d7efcb001014bb02ffd7780857a0383ee114",
+    "global.json": "76d42e487b666cf4e1152bf4b53e01106211a79effcf90235067d612801ffe6a",
+    "projection.py": "417d1af03ae62da816291f6106be0725f5b6e62706d5b70d416c99c633e97430",
+    "projection.json": "60f8245e31a5be575e14fa07c5f067340dac1526f17e9e95f9bfdc811044ba7a",
+    "physical.py": "d96dec8eada31a9ce77c91479c30fd8bad6582f37a0d6bf15e66d7cd7045b95c",
+    "physical.json": "a720e66f7b99096b86a83954349510ea5f66964a697f6cb831aaae546a6011e2",
+    "orbits.py": "6e036f7cfbdd9d28280305294eaae9d794c3b3705c8e4efc7187f70dde1acb9c",
+    "orbits.json": "ba7100db1b2fc07d1660fde7c5e09c82072b275f3b0864b6bee3b478b0bb550c",
+    "independent_orbits.py": "7a18635736cf713782e9707e1693fd1036533a62960638438b2cb0a9a0ec7098",
+    "independent_orbits.json": "cd7d0a301e6322bb5aaf27507f5e1828fda89715662641b5cf836cde76b1c5a2",
+    "overlap.cpp": "194bc7a712d209c2a19a748ae8fe05aabb0c8aa676b6834c5d0bd228359ae7a7",
+    "overlap.json": "e034083770b872e65e85c490f961cf8aa8782550003569b4cee4131e5520e689",
+    "small.py": "7726a69682cea03625e63eaaf027bef9c60831ef25dde6f2f3c4fc1bd25bc038",
+    "small.json": "d9e9df13b0b0ca7c19eb4c8d07e2f9278cf1ceef9c0aedce8343d42d5f00cfcc"
+  }
+}

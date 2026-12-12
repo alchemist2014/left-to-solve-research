@@ -1,0 +1,182 @@
+def sheet (a : ℕ → ZMod 2) : ℕ → ℕ → ZMod 2
+  | 0, _ => 0
+  | h+1, x => (x%2 : ℕ) * a 0 + sheet (fun j => a (j+1)) h (x/2)
+
+def prefixSum (a : ℕ → ZMod 2) (j : ℕ) :=
+theorem prefix_tail (a : ℕ → ZMod 2) (j : ℕ) :
+    prefixSum a (j+1) = a 0 + prefixSum (fun i => a (i+1)) j :=
+theorem bit_increment (a : ℕ → ZMod 2) {h e : ℕ} (he : e < h) (q : ℕ) :
+    sheet a h (2^e*(2*q+1)) - sheet a h (2^e*(2*q+1)-1) = prefixSum a e :=
+def Overlap (a : ℕ → ZMod 2) (h d : ℕ) : Prop :=
+theorem prefix_forced (a : ℕ → ZMod 2) {h d e q j : ℕ}
+    (hd : d=2^e*(2*q+1)) (hej : e<j) (hj : j<h)
+    (hfit : 2^j+d < 2^h) (ho : Overlap a h d) : prefixSum a j = prefixSum a e :=
+theorem zero_range (a : ℕ → ZMod 2) {h d e q b : ℕ} (hd : d=2^e*(2*q+1))
+    (hb : b<h) (hfit : 2^b+d<2^h) (ho : Overlap a h d) :
+    ∀ j, e<j → j≤b → a j=0 :=
+def Seven (a : ℕ → ZMod 2) (h : ℕ) : Prop :=
+theorem odd_gap (a : ℕ → ZMod 2) {h d : ℕ} (hh : 15≤h) (hd : Odd d)
+    (hfit : 128+d<2^h) (ho : Overlap a h d) : Seven a h :=
+theorem small_gap (a : ℕ → ZMod 2) {h d : ℕ} (hh : 15≤h) (hd : 0<d) (hsmall : d≤148)
+    (ho : Overlap a h d) : Seven a h :=
+theorem cross_bound (a b e f : ℕ → ℕ) (W q : ℕ)
+    (h1 : ∀ i≤q, a i+b i=W+e i) (h2 : ∀ i<q, b i+a (i+1)=W+f i) :
+    ∀ i≤q, ∀ j≤q, a i+b j ≤ W+
+      (∑ t ∈ Finset.range (q+1), e t) + ∑ t ∈ Finset.range q, f t :=
+theorem slack_total (a b e f : ℕ → ℕ) (W q S : ℕ)
+    (h1 : ∀ i≤q, a i+b i=W+e i) (h2 : ∀ i≤q, b i+a (i+1)=W+f i)
+    (hcycle : a (q+1)=a 0)
+    (hcirc : 2*(∑ i ∈ Finset.range (q+1), (a i+b i))=2*(q+1)*W+S) :
+    (∑ t ∈ Finset.range (q+1), e t) + (∑ t ∈ Finset.range (q+1), f t) = S :=
+theorem odd_entry (a b : ℕ → ℕ) (q : ℕ)
+    (h : Odd (∑ i ∈ Finset.range (q+1), (a i+b i))) :
+    (∃ i≤q, Odd (a i)) ∨ ∃ j≤q, Odd (b j) :=
+theorem class_dichotomy (c : ℕ → ZMod 2) {h q D : ℕ} (opposite : ℕ → ℕ)
+    (hh : 15≤h) (hodd : Odd D) (hOD : 0<D → D<2^h → Overlap c h D)
+    (hB : ∀ j≤q, D+opposite j≤2^h+10)
+    (hother : ∀ j≤q, 0<opposite j → opposite j<2^h → Overlap c h (opposite j)) :
+    Seven c h ∨ ∀ j≤q, opposite j=0 :=
+theorem shift_ten_dichotomy (c : ℕ → ZMod 2) (a b : ℕ → ℕ) (h q : ℕ)
+    (hh : 15≤h) (hcycle : a (q+1)=a 0)
+    (htripA : ∀ i≤q, 2^h ≤ a i+b i)
+    (htripB : ∀ i≤q, 2^h ≤ b i+a (i+1))
+    (hodd : Odd (∑ i ∈ Finset.range (q+1), (a i+b i)))
+    (hcirc : 2*(∑ i ∈ Finset.range (q+1), (a i+b i)) =
+      2*(q+1)*2^h+10)
+    (hovA : ∀ i≤q, 0<a i → a i<2^h → Overlap c h (a i))
+    (hovB : ∀ i≤q, 0<b i → b i<2^h → Overlap c h (b i)) :
+    Seven c h ∨ (∀ i≤q, a i=0) ∨ (∀ i≤q, b i=0) :=
+def sparse14 (j : ℕ) : ZMod 2 :=
+theorem sparse_sheet (x : ℕ) :
+    sheet sparse14 14 x = (↑(x%2):ZMod 2)+↑((x/128)%2) :=
+theorem overlap128 : Overlap sparse14 14 128 :=
+theorem overlap16258 : Overlap sparse14 14 16258 :=
+theorem overlap16259 : Overlap sparse14 14 16259 :=
+def gapA14 (i : ℕ) :=
+def gapB14 (_ : ℕ) :=
+theorem width14_profile :
+    gapA14 2=gapA14 0 ∧
+    (∀ i≤1, 2^14≤gapA14 i+gapB14 i ∧ 2^14≤gapB14 i+gapA14 (i+1)) ∧
+    Odd (∑ i ∈ Finset.range 2, (gapA14 i+gapB14 i)) ∧
+    2*(∑ i ∈ Finset.range 2, (gapA14 i+gapB14 i))=2*2*2^14+10 ∧
+    (∀ i≤1, Overlap sparse14 14 (gapA14 i) ∧ Overlap sparse14 14 (gapB14 i)) ∧
+    ¬(Seven sparse14 14 ∨ (∀ i≤1, gapA14 i=0) ∨ (∀ i≤1, gapB14 i=0)) :=
+def DisjointSheets (c : ℕ → ZMod 2) (h d : ℕ) : Prop :=
+theorem overlap_of_disjoint (c : ℕ → ZMod 2) {h d : ℕ} (hd : DisjointSheets c h d) :
+    Overlap c h d :=
+theorem disjoint_of_overlap (c : ℕ → ZMod 2) {h d : ℕ} (hd : Overlap c h d) :
+    DisjointSheets c h d :=
+theorem shift_ten_from_graphs (c : ℕ → ZMod 2) (a b : ℕ → ℕ) (h q : ℕ)
+    (hh : 15≤h) (hcycle : a (q+1)=a 0)
+    (htripA : ∀ i≤q, 2^h ≤ a i+b i)
+    (htripB : ∀ i≤q, 2^h ≤ b i+a (i+1))
+    (hcirc : 2*(∑ i ∈ Finset.range (q+1), (a i+b i)) = 2*(q+1)*2^h+10)
+    (hav : ∀ i≤q, 0<a i → a i<2^h → DisjointSheets c h (a i))
+    (hbv : ∀ i≤q, 0<b i → b i<2^h → DisjointSheets c h (b i)) :
+    Seven c h ∨ (∀ i≤q, a i=0) ∨ (∀ i≤q, b i=0) :=
+def Six (c : ℕ → ZMod 2) (h : ℕ) : Prop :=
+def LabelsDisjoint (c : ℕ → ZMod 2) (h d : ℕ) (u v : ZMod 2) : Prop :=
+def sparse12 (i : ℕ) : ZMod 2 :=
+theorem sheet_congr (a b : ℕ → ZMod 2) (h x : ℕ) (he : ∀ j<h, a j=b j) :
+    sheet a h x=sheet b h x :=
+theorem sparse12_sheet (x : ℕ) : sheet sparse12 12 x =
+    (↑(x%2):ZMod 2)+↑((x/64)%2) :=
+theorem two_one {z : ZMod 2} (hz : z≠0) : z=1 :=
+theorem small_exceptions {h d : ℕ} (c : ℕ → ZMod 2) (hh : 12≤h)
+    (hd : 0<d) (hs : d≤74) (ho : Overlap c h d) (hn : ¬Six c h) :
+    h=12 ∧ d=64 ∧ ∀ j, 7≤j → j≤11 → c j=0 :=
+theorem trap (c : ℕ → ZMod 2) {h q : ℕ} (large small : ℕ → ℕ)
+    (hh : 12≤h) (nn : ¬Six c h) (npos : ¬∀ j≤q, small j=0)
+    (ix : ℕ) (hix : ix≤q) (ho : Odd (large ix))
+    (hlow : ∀ j≤q, 2^h≤large j+small j)
+    (hcross : ∀ i≤q, ∀ j≤q, large i+small j≤2^h+10)
+    (hol : ∀ i≤q, 0<large i → large i<2^h → Overlap c h (large i))
+    (hos : ∀ j≤q, 0<small j → small j<2^h → Overlap c h (small j)) :
+    h=12 ∧ (∀ j<12, c j=sparse12 j) ∧
+    (∀ i≤q, 4032≤large i ∧ large i≤4042) ∧ ∀ i≤q, small i=64 :=
+theorem required_step (c : ℕ → ZMod 2) {d : ℕ} {u v : ZMod 2}
+    (hc : ∀ j<12, c j=sparse12 j) (hd : d=64 ∨ (4032≤d ∧ d≤4042))
+    (hs : LabelsDisjoint c 12 d u v) : v=u+(d:ZMod 2) :=
+theorem no_odd_circuit (a b : ℕ → ℕ) (p t : ℕ → ZMod 2) {q : ℕ}
+    (hp : p (q+1)=p 0)
+    (ha : ∀ i≤q, t i=p i+(a i:ZMod 2)) (hb : ∀ i≤q, p (i+1)=t i+(b i:ZMod 2))
+    (ho : Odd (∑ i ∈ Finset.range (q+1), (a i+b i))) : False :=
+def GapInputs (c : ℕ → ZMod 2) (a b : ℕ → ℕ) (p t : ℕ → ZMod 2) (h q : ℕ) : Prop :=
+def HasStep (c : ℕ → ZMod 2) (h d : ℕ) : Prop :=
+def TrapImpliesStep (c : ℕ → ZMod 2) (h q : ℕ) (P : Prop) : Prop :=
+theorem narrow_circuit (c : ℕ → ZMod 2) (a b : ℕ → ℕ) (p t : ℕ → ZMod 2) {h q : ℕ}
+    {P : Prop} (hpos : 0<h) (hg : GapInputs c a b p t h q) (htrap : TrapImpliesStep c h q P) :
+    P ∨ (∀ i≤q, a i=0) ∨ (∀ i≤q, b i=0) :=
+theorem twelve_six (c : ℕ → ZMod 2) (a b : ℕ → ℕ) (p t : ℕ → ZMod 2) {h q : ℕ}
+    (hh : 12≤h) (hg : GapInputs c a b p t h q) :
+    Six c h ∨ (∀ i≤q, a i=0) ∨ (∀ i≤q, b i=0) :=
+def Four (c : ℕ → ZMod 2) (h : ℕ) : Prop :=
+def sparse8 (i : ℕ) : ZMod 2 :=
+theorem sparse8_sheet (x : ℕ) : sheet sparse8 8 x =
+    (↑(x%2):ZMod 2)+↑((x/16)%2) :=
+theorem small_exceptions_four {h d : ℕ} (c : ℕ → ZMod 2) (hh : 8≤h)
+    (hd : 0<d) (hs : d≤26) (ho : Overlap c h d) (hn : ¬Four c h) :
+    h=8 ∧ d=16 ∧ ∀ j, 5≤j → j≤7 → c j=0 :=
+theorem trap_four (c : ℕ → ZMod 2) {h q : ℕ} (large small : ℕ → ℕ)
+    (hh : 8≤h) (nn : ¬Four c h) (npos : ¬∀ j≤q, small j=0)
+    (ix : ℕ) (hix : ix≤q) (ho : Odd (large ix))
+    (hlow : ∀ j≤q, 2^h≤large j+small j ∧ large j+small j≤2^h+5)
+    (hcross : ∀ i≤q, ∀ j≤q, large i+small j≤2^h+10)
+    (hol : ∀ i≤q, 0<large i → large i<2^h → Overlap c h (large i))
+    (hos : ∀ j≤q, 0<small j → small j<2^h → Overlap c h (small j)) :
+    h=8 ∧ (∀ j<8, c j=sparse8 j) ∧
+    (∀ i≤q, 240≤large i ∧ large i≤245) ∧ ∀ i≤q, small i=16 :=
+theorem required_step_four (c : ℕ → ZMod 2) {d : ℕ} {u v : ZMod 2}
+    (hc : ∀ j<8, c j=sparse8 j) (hd : d=16 ∨ (240≤d ∧ d≤245))
+    (hs : LabelsDisjoint c 8 d u v) : v=u+(d:ZMod 2) :=
+theorem eight_four (c : ℕ → ZMod 2) (a b : ℕ → ℕ) (p t : ℕ → ZMod 2) {h q : ℕ}
+    (hh : 8≤h) (hg : GapInputs c a b p t h q) :
+    Four c h ∨ (∀ i≤q, a i=0) ∨ (∀ i≤q, b i=0) :=
+def Run (c : ℕ → ZMod 2) (h r : ℕ) : Prop :=
+def point (p j : ℕ) : ZMod 2 :=
+theorem sheet_zero (h x : ℕ) : sheet (fun _ => 0) h x=0 :=
+theorem sheet_add (a b : ℕ → ZMod 2) (h x : ℕ) :
+    sheet (fun i => a i+b i) h x = sheet a h x+sheet b h x :=
+theorem sheet_point (p h x : ℕ) (hp : p<h) :
+    sheet (point p) h x = (↑((x/2^p)%2):ZMod 2) :=
+theorem power_step (r : ℕ) (hr : 0<r) : 2^r=2*2^(r-1) :=
+theorem short_forces_critical (c : ℕ → ZMod 2) {h d r : ℕ} (hr : 4≤r)
+    (hh : 2*r≤h) (hp : 0<d) (hd : d≤2^r+10) (ho : Overlap c h d)
+    (hn : ¬Run c h r) :
+    h=2*r ∧ d=2^r ∧ ∀ j, r<j → j<h → c j=0 :=
+theorem critical_trap (c : ℕ → ZMod 2) {h q r : ℕ} (large small : ℕ → ℕ)
+    (hr : 4≤r) (hh : 2*r≤h) (hn : ¬Run c h r) (npos : ¬∀ j≤q, small j=0)
+    (ix : ℕ) (hix : ix≤q) (ho : Odd (large ix))
+    (hlow : ∀ j≤q, 2^h≤large j+small j ∧ large j+small j≤2^h+5)
+    (hcross : ∀ i≤q, ∀ j≤q, large i+small j≤2^h+10)
+    (hol : ∀ i≤q, 0<large i → large i<2^h → Overlap c h (large i))
+    (hos : ∀ j≤q, 0<small j → small j<2^h → Overlap c h (small j)) :
+    h=2*r ∧ (∀ j<h, c j=point 0 j+point r j) ∧
+    (∀ i≤q, 2^h≤large i+2^r ∧ large i+2^r≤2^h+5) ∧ ∀ i≤q, small i=2^r :=
+theorem quotient_interval {x p q : ℕ} (hp : 0<p) (hl : q*p≤x) (hu : x<(q+1)*p) :
+    x/p=q :=
+theorem critical_step (c : ℕ → ZMod 2) {r d : ℕ} (hr : 4≤r)
+    (hc : ∀ j<2*r, c j=point 0 j+point r j)
+    (hd : d=2^r ∨ (2^(2*r)≤d+2^r ∧ d+2^r≤2^(2*r)+5)) :
+    HasStep c (2*r) d :=
+theorem sharp_upper (c : ℕ → ZMod 2) (a b : ℕ → ℕ) (p t : ℕ → ZMod 2) {h q r : ℕ}
+    (hr : 4≤r) (hh : 2*r≤h) (hg : GapInputs c a b p t h q) :
+    Run c h r ∨ (∀ i≤q, a i=0) ∨ (∀ i≤q, b i=0) :=
+theorem point_short_overlap (p h : ℕ) (hp : p<h) :
+    LabelsDisjoint (point p) h (2^p) 0 0 :=
+theorem point_long_overlap (p : ℕ) {d : ℕ}
+    (hl : 2^(2*p+1)≤d+2^p) :
+    LabelsDisjoint (point p) (2*p+1) d 0 0 :=
+def exampleSmall (p _ : ℕ) :=
+def exampleLarge (p i : ℕ) :=
+theorem sharp_profile (p : ℕ) (hp : 3≤p) :
+    GapInputs (point p) (exampleSmall p) (exampleLarge p) (fun _ => 0) (fun _ => 0) (2*p+1) 1 ∧
+    ¬(Run (point p) (2*p+1) (p+1) ∨ (∀ i≤1, exampleSmall p i=0) ∨
+      (∀ i≤1, exampleLarge p i=0)) :=
+theorem sharp_lower (r : ℕ) (hr : 4≤r) :
+    ∃ (c : ℕ → ZMod 2) (a b : ℕ → ℕ) (p t : ℕ → ZMod 2),
+      GapInputs c a b p t (2*r-1) 1 ∧
+      ¬(Run c (2*r-1) r ∨ (∀ i≤1, a i=0) ∨ (∀ i≤1, b i=0)) :=
+def GoodFrom (r H : ℕ) : Prop :=
+theorem sharp_threshold (r : ℕ) (hr : 4≤r) :
+    IsLeast {H : ℕ | GoodFrom r H} (2*r) :=

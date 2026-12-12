@@ -1,0 +1,39 @@
+{
+  "ranks": {
+    "3": {
+      "exact": 65,
+      "low_order_removals": 66,
+      "negative_coefficient_removals": 18
+    },
+    "4": {
+      "exact": 222,
+      "low_order_removals": 96
+    },
+    "5": {
+      "exact": 573,
+      "low_order_removals": 813,
+      "negative_coefficient_removals": 393
+    }
+  },
+  "exact_reduced_resultants": 66,
+  "signed_example": {
+    "coins": [
+      1,
+      3,
+      8
+    ],
+    "removed": 3,
+    "modulus": 9,
+    "reduced": [
+      -1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  }
+}

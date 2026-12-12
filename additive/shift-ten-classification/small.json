@@ -1,0 +1,68 @@
+[
+  {
+    "n": 4,
+    "modulus": 26,
+    "signed_sets": 222,
+    "ordinary_sets": 2784,
+    "multi_odd_no_kernel_first_kind": 54,
+    "other_multi_odd_no_kernel": 0,
+    "first_exception": null
+  },
+  {
+    "n": 5,
+    "modulus": 42,
+    "signed_sets": 573,
+    "ordinary_sets": 13728,
+    "multi_odd_no_kernel_first_kind": 72,
+    "other_multi_odd_no_kernel": 33,
+    "first_exception": [
+      1,
+      4,
+      7,
+      9,
+      18
+    ]
+  },
+  {
+    "n": 6,
+    "modulus": 74,
+    "signed_sets": 2925,
+    "ordinary_sets": 131904,
+    "multi_odd_no_kernel_first_kind": 216,
+    "other_multi_odd_no_kernel": 9,
+    "first_exception": [
+      1,
+      2,
+      12,
+      23,
+      27,
+      31
+    ]
+  },
+  {
+    "n": 7,
+    "modulus": 138,
+    "signed_sets": 6754,
+    "ordinary_sets": 594176,
+    "multi_odd_no_kernel_first_kind": 264,
+    "other_multi_odd_no_kernel": 22,
+    "first_exception": [
+      1,
+      2,
+      4,
+      24,
+      41,
+      49,
+      57
+    ]
+  },
+  {
+    "n": 8,
+    "modulus": 266,
+    "signed_sets": null,
+    "ordinary_sets": null,
+    "multi_odd_no_kernel_first_kind": 648,
+    "other_multi_odd_no_kernel": 0,
+    "first_exception": null
+  }
+]
