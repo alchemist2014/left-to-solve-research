@@ -1,0 +1,25 @@
+def Window (k : ℤ → ℕ) (M a b : ℕ) : Prop :=
+  ∀ j : ℕ, j < M → k ((a : ℤ) + j) = k ((b : ℤ) + j)
+
+theorem below_max (E : Finset ℕ) (M : ℕ) (hM : M ∈ E) (k : ℤ → ℕ)
+    (h : ∀ t : ℤ, ∑ e ∈ E, k (t + e) = if 0 ≤ t then 1 else 0) :
+    ∀ t : ℤ, t < M → k t = 0 :=
+
+theorem boolean_value (E : Finset ℕ) (h0 : 0 ∈ E) (k : ℤ → ℕ)
+    (h : ∀ t : ℤ, ∑ e ∈ E, k (t + e) = if 0 ≤ t then 1 else 0) :
+    ∀ t : ℤ, k t ≤ 1 :=
+
+theorem back (E : Finset ℕ) (M : ℕ) (hE : ∀ e ∈ E, e ≤ M) (h0 : 0 ∈ E)
+    (k : ℤ → ℕ) (h : ∀ t : ℤ, ∑ e ∈ E, k (t + e) = if 0 ≤ t then 1 else 0)
+    (a b : ℕ) (w : Window k M (a+1) (b+1)) : Window k M a b :=
+
+theorem zero_return (E : Finset ℕ) (M : ℕ) (hE : ∀ e ∈ E, e ≤ M)
+    (h0 : 0 ∈ E) (hM : M ∈ E) (k : ℤ → ℕ)
+    (h : ∀ t : ℤ, ∑ e ∈ E, k (t + e) = if 0 ≤ t then 1 else 0) :
+    ∃ P : ℕ, 0 < P ∧ ∀ j : ℕ, j < M → k ((P : ℤ) + j) = 0 :=
+
+theorem finite_direct_summand (E : Finset ℕ) (M : ℕ) (hE : ∀ e ∈ E, e ≤ M)
+    (h0 : 0 ∈ E) (hM : M ∈ E) (k : ℤ → ℕ)
+    (h : ∀ t : ℤ, ∑ e ∈ E, k (t + e) = if 0 ≤ t then 1 else 0) :
+    ∃ (P : ℕ) (D : Finset ℕ), 0 < P ∧ D ⊆ range P ∧
+      ∀ n : ℕ, (E.filter (fun e => e ≤ n ∧ n-e ∈ D)).card = if n < P then 1 else 0 :=

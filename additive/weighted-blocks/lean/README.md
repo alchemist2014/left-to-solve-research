@@ -1,0 +1,7 @@
+# A finite interval from the one-sided convolution recurrence
+
+Let E be a finite subset of the natural numbers, contained in [0,M], with both endpoints present. Let k be a natural-valued function on the integers for which Σ_{e∈E}k(t+e) equals 1 at t≥0 and 0 at t<0. The standalone file Prefix.lean imports Mathlib and proves that E is a direct summand of a finite consecutive interval starting at 0. There is a positive length P and a finite set D⊂[0,P) such that the number of pairs (e,d)∈E×D with e+d=n is exactly the indicator of n<P, for every natural n. The statement counts the possible first entries e because the required second entry is then uniquely n−e.
+
+First, the M term forces k=0 below M. The 0 term forces k≤1 everywhere. Pigeonhole on the Boolean windows of width M gives a repeated window. On the nonnegative integers, the 0 term of the recurrence is determined by the other terms. Hence equal windows one step ahead imply equal windows one step back. Rewind to get a positive P where the first M zeros recur. Reflect k restricted to [0,P) by setting d∈D exactly when k(P−1−d)=1. The initial and returning zero windows justify both ends of the interval in the representation count. The proof also covers M=0.
+
+All five frozen theorems were checked through the project's single-thread Lean sandbox. Prefix.json records the toolchain, Mathlib commit, source and frozen hashes, and per-theorem axioms. No Fourier, compression or analytic input is formalized here.
