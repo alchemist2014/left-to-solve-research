@@ -1,0 +1,25 @@
+def inside (W : Finset V) : Finset (Sym2 V) :=
+
+def chords {u v : V} (p : G.Walk u v) : Finset (Sym2 V) :=
+
+theorem induced_count (W : Finset V) :
+    (inside G W).card = (G.induce (W : Set V)).edgeFinset.card :=
+
+theorem trail_count {u v : V} (p : G.Walk u v) (hp : p.IsTrail) :
+    (chords G p).card + p.length = (inside G p.support.toFinset).card :=
+
+theorem cycle_vertex_count {v : V} (p : G.Walk v v) (hp : p.IsCycle) :
+    p.support.toFinset.card = p.length :=
+
+def locallySparse (L : ℕ) (eps : ℝ) : Prop :=
+
+theorem cycle_longer {L : ℕ} {eps : ℝ} (h : locallySparse G L eps)
+    (h0 : 0 ≤ eps) (hL : eps * L < 1) {v : V} (p : G.Walk v v) (hp : p.IsCycle) :
+    L < p.length :=
+
+theorem path_chord_ratio {L : ℕ} {delta C : ℝ} (h0 : 0 ≤ delta)
+    (hs : locallySparse G L delta) (hC : C + 1 ≤ (delta / 2) * L)
+    (hg : ∀ {u v : V} (p : G.Walk u v), p.IsPath →
+      ((inside G p.support.toFinset).card : ℝ) ≤ (1 + delta / 2) * p.support.toFinset.card + C)
+    {u v : V} (p : G.Walk u v) (hp : p.IsPath) :
+    ((chords G p).card : ℝ) ≤ delta * p.support.toFinset.card :=

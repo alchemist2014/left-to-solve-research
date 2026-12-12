@@ -1,0 +1,6 @@
+def excess (G : SimpleGraph V) : ℤ :=
+theorem components_of_connected {G : SimpleGraph V} (hG : G.Connected) : Nat.card G.ConnectedComponent = 1 :=
+theorem excess_change {G H : SimpleGraph V} (h : G ≤ H) : excess H - excess G = ((H.edgeSet \ G.edgeSet).ncard : ℤ) + Nat.card H.ConnectedComponent - Nat.card G.ConnectedComponent :=
+theorem bad_connected_induced_needs_edges {G H : SimpleGraph V} (h : G ≤ H) (W : Set V) (hc : (H.induce W).Connected) (a b : ℝ) (hold : (excess (G.induce W) : ℝ) ≤ a) (hbad : a + b < (excess (H.induce W) : ℝ)) : (Nat.card (G.induce W).ConnectedComponent : ℤ) + ⌊b⌋ ≤ (((H.induce W).edgeSet \ (G.induce W).edgeSet).ncard : ℤ) :=
+theorem tree_deletion_count {G T : SimpleGraph V} (hc : G.Connected) (h : T ≤ G) (ht : T.IsTree) : ((G.edgeSet \ T.edgeSet).ncard : ℤ) = excess G :=
+theorem min_feedback_connected {G : SimpleGraph V} (hc : G.Connected) : ∃ T ≤ G, T.IsTree ∧ ((G.edgeSet \ T.edgeSet).ncard : ℤ) = excess G ∧ ∀ F ≤ G, F.IsAcyclic → excess G ≤ ((G.edgeSet \ F.edgeSet).ncard : ℤ) :=

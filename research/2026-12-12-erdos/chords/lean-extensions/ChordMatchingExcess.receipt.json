@@ -1,0 +1,35 @@
+{
+  "verified_utc": "2026-12-12T13:01:01.366992+00:00",
+  "source_sha256": "c09f926e7348ccbd63b6309ac83785be5c90f49a46eff94fd5d99ca8e437d5df",
+  "frozen_headers_sha256": "304dd4cd2e7e8b9f491b76892c2f43598a045f0405a808f5c1fdbcde1c1dc42d",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sandbox": "scripts/leanloop.py sanitize, lint and compile_lean with two threads",
+  "dependencies": {
+    "ChordMatchingExcess.components_of_connected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChordMatchingExcess.excess_change": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChordMatchingExcess.bad_connected_induced_needs_edges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChordMatchingExcess.tree_deletion_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChordMatchingExcess.min_feedback_connected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

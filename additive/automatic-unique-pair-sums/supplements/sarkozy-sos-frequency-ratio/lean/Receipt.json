@@ -1,0 +1,80 @@
+{
+  "utc": "2026-12-12T13:01:35.993402+00:00",
+  "source_sha256": "850bb6f774ddb48bb94ff75be5455ecba697a0eeb859c11f5effc90a8120181f",
+  "frozen_sha256": "e027501a99a5abc3ef9f326c2aa0e37472b5ad49afc242e0dee23329303f699f",
+  "lean_version": "leanprover/lean4:v4.33.1",
+  "formal_conjectures_revision": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "checker": "scripts/leanloop.py sanitize, frozen_statements, lint, compile_lean; isolated bubblewrap, no paid worker",
+  "warnings": 0,
+  "errors": 0,
+  "theorem_axioms": {
+    "mark_as_powers": [
+      "propext"
+    ],
+    "code_add": [
+      "propext",
+      "Quot.sound"
+    ],
+    "code_mul": [
+      "propext"
+    ],
+    "code_indicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "recover": [
+      "propext",
+      "Quot.sound"
+    ],
+    "digits_lt": [],
+    "code_marks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sum_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "orderedPair_comm": [
+      "propext"
+    ],
+    "orderedPair_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "mark_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "representations_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exact_multiplicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cap_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "representations_as_sorted_pairs": [
+      "propext",
+      "Quot.sound"
+    ],
+    "finite_representations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

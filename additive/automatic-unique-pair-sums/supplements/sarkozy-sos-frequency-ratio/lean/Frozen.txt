@@ -1,0 +1,14 @@
+theorem mark_as_powers (i j : ℕ) : mark i j = 4^(2*i) + 4^(2*j+1) :=
+theorem sum_eq_iff (a b c d e f g h : ℕ) :
+    mark a b + mark c d = mark e f + mark g h ↔
+    ((a = e ∧ c = g) ∨ (a = g ∧ c = e)) ∧
+    ((b = f ∧ d = h) ∨ (b = h ∧ d = f)) :=
+theorem representations_eq (a b c d : ℕ) :
+    representations (mark a b + mark c d) =
+    {orderedPair (mark a b) (mark c d), orderedPair (mark a d) (mark c b)} :=
+theorem exact_multiplicity (a b c d : ℕ) :
+    (representations (mark a b + mark c d)).ncard = if a=c ∨ b=d then 1 else 2 :=
+theorem cap_two (s : ℕ) : (representations s).ncard ≤ 2 :=
+theorem representations_as_sorted_pairs (s : ℕ) :
+    representations s = {p | p.1 ∈ marks ∧ p.2 ∈ marks ∧ p.1 ≤ p.2 ∧ p.1 + p.2 = s} :=
+theorem finite_representations (s : ℕ) : (representations s).Finite :=
