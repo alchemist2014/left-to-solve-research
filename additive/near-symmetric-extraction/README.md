@@ -32,3 +32,7 @@ lake env lean Replay.lean
 ```
 
 The research director oversaw the project. OpenAI Codex (GPT-6) developed the mathematics, manuscript, proof code and tests. Separate AI passes searched for counterexamples and earlier work. Independent human review and priority remain unconfirmed. [License](LICENSE)
+
+## Follow-up on one deletion
+
+A [later preprint](https://doi.org/10.5281/zenodo.25132459) classifies the two-exterior failures without a span cutoff. For every k≥2 it also gives examples at difference cap k+1 with 3k+2 marks that require two deletions. Lean now proves the [midpoint theorem](https://github.com/alchemist2014/left-to-solve-research/blob/fd1a462102e9c55f311b4426b14506aebbf13825/additive/one-deletion/lean/OneDeletion.lean#L509) by an alternative argument and the [cap-two result for one excess representation](https://github.com/alchemist2014/left-to-solve-research/blob/fd1a462102e9c55f311b4426b14506aebbf13825/additive/one-deletion/lean/OneDeletion.lean#L764). The classification uses exact rational elimination. The general construction is written.
