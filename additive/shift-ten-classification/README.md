@@ -1,5 +1,9 @@
 # Distinct subset sums modulo a power of two plus ten
 
+[Finite supplement](finite/) · [Archive with both papers](https://doi.org/10.5281/zenodo.25126452)
+
+The supplement reduces the projected run criterion to five positions for n ≥ 7, assuming the half-period is absent and there are at least two odd coins. The rank-nine computation finds twelve classes in this branch. The general classification still has no numerical starting rank.
+
 [Manuscript](paper.pdf) · [LaTeX](paper.tex) · [Lean hypotheses and scope](lean/README.md) · [Exhaustive search results](small.json)
 
 This preprint treats the shift-ten case of the even-shift question in [Section 7 of Cambie, Gao, Kim and Liu](https://arxiv.org/abs/2308.03748). Write $N=2^n+10=2M$. An exact set has $n$ coins and all $2^n$ subset sums distinct modulo $N$, including the empty sum.

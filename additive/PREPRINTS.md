@@ -4,7 +4,7 @@ Each source directory contains the paper and its accompanying evidence. The Zeno
 
 | Paper | Source and verification | Archived version |
 | --- | --- | --- |
-| Distinct subset sums modulo a power of two plus ten | [Files](shift-ten-classification/) | [10.5281/zenodo.25126009](https://doi.org/10.5281/zenodo.25126009) |
+| Distinct subset sums modulo a power of two plus ten | [Files](shift-ten-classification/) | [10.5281/zenodo.25126009](https://doi.org/10.5281/zenodo.25126009) · [With finite supplement](https://doi.org/10.5281/zenodo.25126452) |
 | Large multiplicities in sums of two elements of a sparse automatic set | [Files](automatic-pair-multiplicity-tails/) | [10.5281/zenodo.25124826](https://doi.org/10.5281/zenodo.25124826) |
 | Uniquely represented pair sums in automatic sets | [Files](automatic-unique-pair-sums/) | [10.5281/zenodo.24810461](https://doi.org/10.5281/zenodo.24810461) · [Lean supplement](https://doi.org/10.5281/zenodo.25125149) |
 | Unique pair sums in bounded sumsets of smooth numbers | [Files](bounded-digit-singleton-sums/) | [10.5281/zenodo.24786749](https://doi.org/10.5281/zenodo.24786749) |
