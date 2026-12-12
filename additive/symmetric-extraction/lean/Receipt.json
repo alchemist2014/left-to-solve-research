@@ -1,0 +1,182 @@
+{
+  "utc": "2026-12-12T15:14:32.102117+00:00",
+  "source_sha256": "0337753c2c495d80e5527a57b45685714091bc49322797c8e82790a4ed8b01c0",
+  "frozen_sha256": "489ed8ab96a673f8fa75363b9c9eba1e64532cf17912937846168b3fd984d868",
+  "theorem_axioms": {
+    "SidonReflection.half_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SidonReflection.doubled_difference_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SidonReflection.unique_sums_of_unique_differences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SidonReflection.sidon_half_extraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SidonReflection.sidon_half_at_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SidonReflection.half_can_fail_at_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SymmetricCount.count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SymmetricCount.full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SymmetricCount.twice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SymmetricCount.with_center": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SymmetricCount.bound_of_center": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SymmetricCount.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SymmetricSidon.separated_insert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SymmetricSidon.extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SymmetricSidon.optimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Layers.fibers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Layers.reflect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Layers.off": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Layers.center_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Layers.high_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Layers.witness_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Layers.reduce": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OrbitChoice.room": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OrbitChoice.many": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OrbitChoice.choices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OrbitChoice.half_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OrbitChoice.enlarge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompleteSigns.deficit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CompleteSigns.complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GreedyOrientation.colors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GreedyOrientation.orient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OrientationCount.counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SymmetricExtraction.optimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SymmetricExtraction.on_fiber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

@@ -1,0 +1,114 @@
+def fiber (A : Finset ℤ) (s : ℤ) : Finset ℤ :=
+def half (A : Finset ℤ) (s : ℤ) : Finset ℤ :=
+def starts (A : Finset ℤ) (d : ℤ) : Finset ℤ :=
+theorem half_card (A : Finset ℤ) (s : ℤ) : (fiber A s).card ≤ 2*(half A s).card :=
+theorem doubled_difference_count (A : Finset ℤ) (s d : ℤ) (hd : 0 < d) : 2*(starts (half A s) d).card ≤ (starts A d).card :=
+theorem unique_sums_of_unique_differences (B : Finset ℤ) (h : ∀ d : ℤ, 0 < d → (starts B d).card ≤ 1) (t : ℤ) : (half B t).card ≤ 1 :=
+theorem sidon_half_extraction (A : Finset ℤ) (s : ℤ) (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ 2) : ∃ B ⊆ A, (fiber A s).card ≤ 2*B.card ∧ ∀ t : ℤ, (half B t).card ≤ 1 :=
+theorem sidon_half_at_three (A : Finset ℤ) (s : ℤ) (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ 3) : (fiber A s).card ≤ 2*(half A s).card ∧ ∀ t : ℤ, (half (half A s) t).card ≤ 1 :=
+theorem half_can_fail_at_four : ∃ (A : Finset ℤ) (s t : ℤ), (∀ d : ℤ, 0 < d → (starts A d).card ≤ 4) ∧ 1 < (half (half A s) t).card :=
+theorem count (B : Finset ℤ) (s : ℤ) :
+    2*(half B s).card = (fiber B s).card + (B.filter (fun x => 2*x=s)).card :=
+theorem full (F : Finset ℤ) (s : ℤ) (sym : ∀ x ∈ F, s-x ∈ F) : fiber F s = F :=
+theorem twice (F : Finset ℤ) (s : ℤ) (sym : ∀ x ∈ F, s-x ∈ F)
+    (absent : ¬ ∃ x ∈ F, 2*x=s) : 2*(half F s).card=F.card :=
+theorem with_center (F : Finset ℤ) (s x : ℤ) (sym : ∀ y ∈ F, s-y ∈ F)
+    (hx : x ∈ F) (cx : 2*x=s) : 2*(half F s).card=F.card+1 :=
+theorem bound_of_center (F : Finset ℤ) (s : ℤ) (sym : ∀ x ∈ F, s-x ∈ F)
+    (B : Finset ℤ) (sub : B ⊆ F) (g : ℕ) (bound : (half B s).card ≤ g) :
+    B.card ≤ min F.card (F.card/2+g) :=
+theorem upper (F : Finset ℤ) (s : ℤ) (sym : ∀ x ∈ F, s-x ∈ F) (B : Finset ℤ)
+    (sub : B ⊆ F) (bound : ∀ t, (half B t).card ≤ 1) :
+    B.card ≤ min F.card (F.card/2+1) :=
+theorem separated_insert (L : Finset ℤ) (v s : ℤ)
+    (low : ∀ x ∈ L, 2*x < s) (high : ∀ x ∈ L, s ≤ v+x) (above : ∀ x ∈ L, x≤v)
+    (sidon : ∀ t, (half L t).card ≤ 1) : ∀ t, (half (insert v L) t).card ≤ 1 :=
+theorem extreme (F : Finset ℤ) (s : ℤ) (nonempty : F.Nonempty)
+    (sym : ∀ x ∈ F, s-x ∈ F) (absent : ¬ ∃ x ∈ F, 2*x=s)
+    (cap : ∀ d : ℤ, 0<d → (starts F d).card≤3) :
+    (insert (F.max' nonempty) (half F s)) ⊆ F ∧ F.max' nonempty ∉ half F s ∧
+      ∀ t, (half (insert (F.max' nonempty) (half F s)) t).card ≤ 1 :=
+theorem optimum (F : Finset ℤ) (s : ℤ) (sym : ∀ x ∈ F, s-x ∈ F)
+    (cap : ∀ d : ℤ, 0 < d → (starts F d).card ≤ 3) :
+    IsGreatest {k : ℕ | ∃ B ⊆ F, (∀ t, (half B t).card ≤ 1) ∧ B.card=k}
+      (min F.card (F.card/2+1)) :=
+
+def high (F : Finset ℤ) (s : ℤ) : Finset ℤ :=
+def active (F : Finset ℤ) (s : ℤ) (g : ℕ) : Finset ℤ :=
+theorem fibers (F : Finset ℤ) (s t : ℤ) (sym : ∀ y ∈ F, s-y ∈ F) :
+    fiber F t = starts F (s-t) :=
+theorem reflect (F : Finset ℤ) (s t : ℤ) (sym : ∀ y ∈ F, s-y ∈ F) :
+    (fiber F t).image (fun y => s-y) = fiber F (2*s-t) :=
+theorem off (F : Finset ℤ) (s : ℤ) (g : ℕ) (sym : ∀ y ∈ F, s-y ∈ F)
+    (cap : ∀ d : ℤ, 0 < d → (starts F d).card ≤ 2*g+1)
+    (t : ℤ) (ne : t ≠ s) : (fiber F t).card ≤ 2*g+1 :=
+theorem center_bound (B : Finset ℤ) (s : ℤ) : (B.filter (fun x => 2*x=s)).card ≤ 1 :=
+theorem high_count (F : Finset ℤ) (s : ℤ) (sym : ∀ y ∈ F, s-y ∈ F) :
+    (high F s).card = F.card/2 :=
+theorem witness_count (F : Finset ℤ) (s : ℤ) (g : ℕ)
+    (x : ℤ) (hx : x ∈ active F s g) :
+    g ≤ ((fiber F (2*x)).filter (fun y => x < y)).card :=
+theorem reduce (F : Finset ℤ) (s : ℤ) (g : ℕ) (sym : ∀ y ∈ F, s-y ∈ F)
+    (cap : ∀ d : ℤ, 0 < d → (starts F d).card ≤ 2*g+1)
+    (B : Finset ℤ) (sub : B ⊆ F)
+    (safe : ∀ x ∈ active F s g, ¬ fiber F (2*x) ⊆ B ∧
+      ¬ (fiber F (2*x)).image (fun y => s-y) ⊆ B)
+    (central : (half B s).card ≤ g) : ∀ t, (half B t).card ≤ g :=
+
+theorem room (F : Finset ℤ) (s : ℤ) (g : ℕ)
+    (x : ℤ) (hx : x ∈ active F s g) :
+    ((fiber F (2*x)).filter (fun y => x < y)) ⊆ high F s :=
+theorem many (F : Finset ℤ) (s : ℤ) (g : ℕ)
+    (hne : (active F s g).Nonempty) :
+    (active F s g).card + g ≤ (high F s).card :=
+theorem choices (F : Finset ℤ) (s : ℤ) (g : ℕ)
+    (D : Finset ℤ) (small : D.card < g) (x : ℤ) (hx : x ∈ active F s g) :
+    ∃ y ∈ high F s, y ∉ D ∧ x < y ∧ y ∈ fiber F (2*x) :=
+theorem half_bound (s : ℤ) (B : Finset ℤ) (g : ℕ)
+    (h : (B ∩ B.image (fun x => s-x)).card ≤ 2*g) : (half B s).card ≤ g :=
+theorem enlarge (s v : ℤ) (C : Finset ℤ) :
+    ((insert v C) ∩ (insert v C).image (fun x => s-x)).card ≤
+      (C ∩ C.image (fun x => s-x)).card + 2 :=
+
+def flip (s : ℤ) (X : Finset ℤ) : Finset ℤ :=
+theorem deficit (s : ℤ) (B E : Finset ℤ) :
+    E.card ≤ (E \ B).card + (flip s E \ B).card + (B ∩ flip s B).card :=
+theorem complete {ι : Type*} (s : ℤ) (F B : Finset ℤ) (C : Finset ι) (E : ι → Finset ℤ)
+    (gap : ∀ i ∈ C, (B ∩ flip s B).card + 3 ≤ (E i).card)
+    (safe : ∀ i ∈ C, ¬ E i ⊆ B ∧ ¬ flip s (E i) ⊆ B)
+    (room : C.card < (F \ B).card) :
+    ∃ v ∈ F \ B, ∀ i ∈ C, ¬ E i ⊆ insert v B ∧ ¬ flip s (E i) ⊆ insert v B :=
+
+theorem colors (T : Finset ℤ) (next : ℤ → ℤ) (r : ℤ → ℕ)
+    (fall : ∀ x ∈ T, r (next x) < r x) :
+    ∃ f : ℤ → Bool, ∀ x ∈ T, f x = !(f (next x)) :=
+theorem orient (s : ℤ) (P D T : Finset ℤ) (E : ℤ → Finset ℤ)
+    (positive : ∀ x ∈ P, s < 2*x) (dsub : D ⊆ P) (tsub : T ⊆ P)
+    (single : ∀ x ∈ T, x ∉ D) (center : ∀ x ∈ T, x ∈ E x)
+    (larger : ∀ x ∈ T, ∃ y ∈ P, y ∉ D ∧ x < y ∧ y ∈ E x) :
+    ∃ B : Finset ℤ, B ⊆ P ∪ P.image (fun x => s-x) ∧
+    (∀ x ∈ P, x ∈ B ∨ s-x ∈ B) ∧
+    (B ∩ B.image (fun x => s-x) = D ∪ D.image (fun x => s-x)) ∧
+    ∀ x ∈ T, (∃ z ∈ E x, z ≠ s-z ∧ z ∉ B) ∧
+      (∃ z ∈ E x, z ≠ s-z ∧ s-z ∉ B) :=
+
+theorem counts (F : Finset ℤ) (s : ℤ) (sym : ∀ x ∈ F, s-x ∈ F)
+    (P D B : Finset ℤ) (pdef : P = F.filter (fun x => s < 2*x))
+    (dsub : D ⊆ P) (bsub : B ⊆ P ∪ P.image (fun x => s-x))
+    (cover : ∀ x ∈ P, x ∈ B ∨ s-x ∈ B)
+    (both : B ∩ B.image (fun x => s-x) = D ∪ D.image (fun x => s-x)) :
+    let H := F.filter (fun x => 2*x=s)
+    let C := B ∪ H
+    C ⊆ F ∧ (C ∩ C.image (fun x=>s-x)).card = 2*D.card+H.card ∧
+      C.card=P.card+D.card+H.card :=
+
+theorem optimum (F : Finset ℤ) (s : ℤ) (g : ℕ) (hg : 1 ≤ g)
+    (sym : ∀ x ∈ F, s-x ∈ F)
+    (cap : ∀ d : ℤ, 0 < d → (starts F d).card ≤ 2*g+1) :
+    IsGreatest {k : ℕ | ∃ B ⊆ F, (∀ t, (half B t).card ≤ g) ∧ B.card=k}
+      (min F.card (F.card/2+g)) :=
+
+theorem on_fiber (A : Finset ℤ) (s : ℤ) (g : ℕ) (hg : 1 ≤ g)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ 2*g+1) :
+    IsGreatest {k : ℕ | ∃ B ⊆ fiber A s, (∀ t, (half B t).card ≤ g) ∧ B.card=k}
+      (min (fiber A s).card ((fiber A s).card/2+g)) :=

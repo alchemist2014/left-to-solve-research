@@ -1,0 +1,46 @@
+{
+  "span_max": 24,
+  "counts": {
+    "symmetric_sets": 12286,
+    "cap_at_most_four": 2369,
+    "B22_subsets_checked": 859330,
+    "cap_at_most_three": 786,
+    "Sidon_subsets_checked": 72834
+  },
+  "first_cap_four_Sidon_shortfall": {
+    "points": [
+      0,
+      1,
+      2,
+      4,
+      7,
+      11,
+      14,
+      16,
+      17,
+      18
+    ],
+    "maximum": 5
+  },
+  "cap_five_half_counterexample": {
+    "parent": [
+      0,
+      4,
+      5,
+      6,
+      10,
+      30,
+      34,
+      35,
+      36,
+      40
+    ],
+    "lower_half": [
+      0,
+      4,
+      5,
+      6,
+      10
+    ]
+  }
+}

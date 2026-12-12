@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A sharp difference threshold for generalized Sidon subsets of symmetric sets}
+\author{Jamar Johnson}
+\date{December 12, 2026}
+\hypersetup{pdftitle={A sharp difference threshold for generalized Sidon subsets of symmetric sets},pdfauthor={Jamar Johnson}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $F$ be a centrally symmetric set of $n$ integers. If each positive difference occurs at most $2g+1$ times, the largest subset with at most $g$ unordered representations of every sum has exactly $\min(n,\lfloor n/2\rfloor+g)$ elements. The proof orients antipodal pairs and then counts the obstructions to adding one more element. We verify this formula in Lean~4. Increasing the difference bound by one changes the conclusion for every fixed $g\ge1$. We construct symmetric sets of every sufficiently large size for which the largest such subset has size $O_g(n^{1-\delta_g}\log n)$ with $\delta_g=1/((g+1)(2g+1))$, and give sharper logarithmic factors.
+\end{abstract}
+
+\section{The threshold}
+For a finite set $A\subset\Z$ write
+\[
+ d_A(t)=|\{x\in A:x+t\in A\}| \quad (t>0), \qquad
+ r_A(t)=|\{(x,y)\in A^2:x\le y,\ x+y=t\}|.
+\]
+In particular, $x+x$ counts once. A $B_2[g]$ set has $r_A(t)\le g$ for all $t$. Let $\alpha_g(A)$ be the largest size of such a subset of $A$. Throughout, $g$ is a positive integer.
+
+S\'ark\"ozy and S\'os \cite{ss} ask how much of a set with $d_A\le2$ can be retained under a Sidon or $B_2[2]$ constraint. Here we impose the symmetry $F=s-F$ and vary both caps. Such sets occur inside any $A$ as reflection fibers $A\cap(s-A)$. The fiber can be much smaller than $A$, so the results below leave the unrestricted order problem open.
+
+\begin{theorem}\label{thm:exact}
+Let $F=s-F$ be a set of $n$ integers, where $s$ is an integer. If $d_F(t)\le2g+1$ for all $t>0$, then
+\[
+ \alpha_g(F)=\min\{n,\lfloor n/2\rfloor+g\}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:upper}
+For each fixed $g\ge1$, write $\ell=g+1$. For every sufficiently large $n$ there is a symmetric set $F$ of $n$ integers with $d_F\le 2g+2$ and
+\[
+ \alpha_g(F)\ll_g n^{1-1/(\ell(2\ell-1))}
+               (\log n)^{1-(\ell-1)/(\ell(2\ell-1))}.
+\]
+For $g=1$ the bound can be improved to $O(n^{5/6}(\log n)^{1/6})$.
+\end{theorem}
+Thus $2g+1$ is the largest integer difference cap guaranteeing a positive fraction uniformly over symmetric sets. For example, at cap three every symmetric set of ten elements has a Sidon subset of size six. The cap-four set
+$\{0,1,2,4,7,11,14,16,17,18\}$ has Sidon number five, by exhaustive enumeration.
+
+\paragraph{Context.}
+For sets without the symmetry requirement, Lewko and Lewko \cite{ll} provide obstructions to positive-density extraction under bounded differences. The earlier manuscript \cite{previous} gives a finite implementation and the Sidon exponent $5/6$ using the constructions and estimates of \cite{ct,klrs}. Its reflection argument retains one side of a fiber under a small difference cap. Here we attain the central-sum upper bound even at the odd cap $2g+1$. For the obstruction we require a seed with bounded sums and differences simultaneously. We use the container method of Saxton and Thomason \cite{st} to obtain a quantitative estimate in the ambient sample. For sparse extremal results for homogeneous linear systems more generally, see Spiegel \cite{sp}.
+
+\section{Exact extraction by orienting pairs}
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+Translate by $-s/2$ so that $F=-F$, allowing half-integers. Translation preserves all multiplicity bounds. Write $n=2q+\delta$, with $\delta\in\{0,1\}$. There are $q$ pairs $\{\pm x\}$ with $x>0$ and, when $\delta=1$, the single point $0$. At sum zero these give $q+\delta$ disjoint representations. Each deletion eliminates at most one of them. This proves the upper bound. If $q<g$, all of $F$ works, since any sum has at most $\lceil n/2\rceil$ representations. Suppose $q\ge g$.
+
+For any nonzero sum $t$, reflection of the second summand identifies ordered representations with differences of signed value $t$. There are at most $2g+1$. Hence a violation of $r_F(t)\le g$ must consist of one diagonal $x+x=t$ and exactly $g$ other pairs. They use $2g+1$ distinct points, forming a support $E_x$. A subset violates the constraint at $t$ precisely when it contains $E_x$. The opposite support is $E_{-x}=-E_x$.
+
+Let $T$ consist of the positive centers $x$ for which $E_x$ exists. Each of the $g$ nondiagonal pairs contains a point strictly larger than $x$. These $g$ points are distinct and positive, so the largest $g$ positive points of $F$ lie outside $T$. In particular $|T|\le q-g$.
+
+Keep both signs of the largest $g-1$ positive points. Include zero if present. Process the remaining positive points in decreasing order, keeping exactly one sign of each. For $x\in T$, choose a larger positive point $y\in E_x$ for which only one sign was retained. Such a point exists because only $g-1$ pairs were kept intact. Give $x$ the opposite sign to the one kept at $y$. If $+x$ is kept, our selection omits $y\in E_x$ and $-x\in -E_x$. If $-x$ is kept, it omits $x\in E_x$ and $-y\in -E_x$. At points outside $T$ either sign works.
+
+The resulting set $B$ contains no forbidden nonzero-sum support and has $g-1+\delta$ representations of zero. Its size is $q+g-1+\delta$. For $\delta=1$ this attains the upper bound.
+
+For $\delta=0$, there are $q-g+1$ omitted points. Adding any one brings the central multiplicity to $g$. For each $x\in T$ both $E_x$ and $-E_x$ have a missing point. In fact
+\[
+ |E_x\setminus B|+|(-E_x)\setminus B|\ \ge\ (2g+1)-2(g-1)=3.
+\]
+Every element of $E_x$ outside the $g-1$ intact pairs contributes exactly one to the sum, according to which sign is absent. Thus at most one of these two supports is short of just one point. Together they can forbid at most one addition. There are at most $q-g$ such pairs of supports, fewer than the $q-g+1$ available additions. One addition is safe, as required.
+\end{proof}
+
+\begin{corollary}
+If $d_A\le2g+1$, then for every $s$ the fiber $F=A\cap(s-A)$ contains a $B_2[g]$ subset of size $\min(|F|,\lfloor |F|/2\rfloor+g)$, and none larger.
+\end{corollary}
+\begin{proof}
+The fiber is symmetric and inherits the cap.
+\end{proof}
+
+At the smaller cap $d_F\le2g$, no noncentral violation is possible. The size enumerator of admissible subsets is then
+\[
+ \sum_{j=0}^g [y^j](1+2z+yz^2)^q(1+yz)^\delta,
+\]
+since $y$ marks central representations and $z$ marks retained elements.
+\section{Symmetric sets above the density threshold}
+
+We prove Theorem~\ref{thm:upper}. Put $\ell=g+1$, and write
+$[N]=\{1,\ldots,N\}$. We first bound $\alpha_g$ in a random subset of
+$[N]$. Inside the same sample we then find a large set $B$ with both
+$d_B$ and $r_B$ bounded by $\ell$. The two bounds control different
+types of differences when we reflect $B$.
+
+\subsection{Containers for equal sums}
+
+Set $a=(\ell-1)/(2\ell-1)$ and $U=N^a$. For $X\subset[N]$, let
+$H_X$ be the simple $2\ell$-uniform hypergraph whose edges are the
+supports of $\ell$ distinct nondiagonal pairs in $X$ with a common sum.
+The pairs are disjoint. Their support determines the sum, since the sum
+of its $2\ell$ elements is $\ell$ times the common sum, and this in
+turn determines the pairing. Any $B_2[g]$ subset of $X$ is independent.
+
+Suppose $m=|X|\ge U^2$. Distributing $\binom m2$ pairs over at most $2N$
+sums and using discrete convexity of $t\mapsto\binom t\ell$ gives
+\[
+ e(H_X)\gg_\ell m^{2\ell}/N^{\ell-1},\qquad
+ D:=2\ell e(H_X)/m\gg_\ell m^{2\ell-1}/N^{\ell-1}.
+\]
+Indeed the average pair count tends to infinity uniformly, since
+$m^2/N\ge N^{4a-1}$ and $\ell\ge2$.
+For $2\le j\le2\ell$ the maximum number $\Delta_j$ of edges through
+$j$ fixed marks satisfies
+\[
+ \Delta_j\ll_\ell m^{\ell-\lceil j/2\rceil}
+      +\mathbf{1}_{j\le\ell}m^{\ell+1-j}.
+\]
+Assign the marks to slots in labeled pairs. A filled pair determines
+the sum, and at most $\ell-\lceil j/2\rceil$ pairs are empty. If every
+occupied pair has a single mark, its first partner in $X$ determines
+the sum, after which one choice per empty pair suffices.
+
+Take $\tau=C_\ell U/m$. Since $N^{\ell-1}=U^{2\ell-1}$, the preceding
+two terms, after division by $D\tau^{j-1}$, are bounded respectively
+by constants times $C_\ell^{1-j}$ times
+\[
+ \frac{U^{2\ell-j}}{m^{\ell-\lfloor j/2\rfloor}}\le 1,
+ \qquad
+ \mathbf{1}_{j\le\ell}\frac{U^{2\ell-j}}{m^{\ell-1}}
+ \le \mathbf{1}_{j\le\ell}U^{2-j}.
+\]
+The corresponding vertex-averaged codegrees in the container theorem
+are bounded by these maxima. Choose $C_\ell$ sufficiently large and
+then $N$ sufficiently large, so $\tau\le C_\ell/U<1/2$.
+Saxton and Thomason's Corollary~3.6 \cite{st}, with edge fraction
+$1/4$, covers every independent set by containers spanning at most a
+quarter of the current edges. The logarithm of the number of children
+at each node is $O_\ell(m\tau\log(1/\tau))=O_\ell(U\log N)$.
+Repeat inside each child of size at least $U^2$. Each such node has an
+edge by supersaturation. The initial edge count is polynomial in $N$,
+so every branch stops within $O_\ell(\log N)$ steps. We obtain at most
+$\exp(O_\ell(U(\log N)^2))$ terminal sets, each of size below $U^2$.
+
+\subsection{An upper tail in the random sample}
+
+Write $L=\ell+1$, $b=L/(2L-1)$ and $\delta=b-a>0$. Let $R$ contain
+each element of $[N]$ independently with probability
+$p=N^{-b+\varepsilon}$, for a sufficiently small fixed
+$0<\varepsilon<\delta/2$. In any terminal container the expected
+sample count is at most $pU^2=U N^{-\delta+\varepsilon}$.
+For $T=\lceil A_\ell U\log N\rceil$, the binomial upper tail is at most
+\[
+ (epU^2/T)^T\le \exp\bigl(-\tfrac12\delta T\log N\bigr)
+\]
+for sufficiently large $N$. The additional factor $\log N$ in this
+exponent pays for the depth of the container iteration. Choosing
+$A_\ell$ large enough and summing over the terminal sets gives
+\[
+ \alpha_g(R)\ll_\ell U\log N
+ \qquad\text{with probability tending to one.}
+\]
+
+\subsection{Imposing both representation caps}
+
+On $[N]$ form a simple $2L$-uniform hypergraph $J$ from the supports of
+$L$ disjoint pairs of the same positive difference or $L$ nondiagonal
+pairs of the same sum. Merge repeated supports, including coincidences
+between the two types. There are $O_L(N^{L+1})$ edges. Its maximum
+$j$-codegrees satisfy the bound for $H_X$ with $m=N$ and $L$ in place
+of $\ell$. For difference edges one can orient each pair first.
+A filled pair then specifies the difference, and in its absence one
+partner again suffices to specify it.
+
+For $2\le j\le2L-1$ the expected number of pairs of distinct edges of
+$J[R]$ meeting in exactly $j$ vertices is
+$O_L(N^{L+1}\Delta_jp^{4L-j})$. After division by $Np$, the exponents
+of $N$ in the two codegree terms at $\varepsilon=0$ are
+\[
+ \frac{L(j-1)-(2L-1)\lceil j/2\rceil}{2L-1},
+ \qquad
+ \frac{(L-1)(1-j)}{2L-1}\quad (j\le L).
+\]
+Both are strictly negative. In the first numerator $j=2k$ gives
+$k-L\le-1$, and $j=2k+1$ gives $k-(2L-1)<0$.
+
+It remains to exclude violations on fewer than $2L$ vertices. For a
+positive difference, the graph of $L$ selected edges consists of $c$
+disjoint paths. Choosing the difference, the $c$ starting marks and
+the component lengths gives $O_L(N^{c+1})$ choices on $L+c$ vertices.
+For $c<L$, the expected count relative to $Np$ at $\varepsilon=0$
+has exponent $(L-1)(c-L)/(2L-1)<0$. For sums, the only shorter
+possibility is a diagonal together with $L-1$ disjoint nondiagonal
+pairs. Its expected count is $O_L(N^Lp^{2L-1})$, with relative
+exponent $-(L-1)/(2L-1)$. Choose the fixed $\varepsilon$ sufficiently
+small to retain all these strict inequalities.
+
+Thus, with probability tending to one, deleting $o(Np)$ marks destroys
+every shorter violation and every pair of full edges meeting in at
+least two marks. The sample size is $(1+o(1))Np$. With probability at
+least $3/4$ its number of full edges is at most a sufficiently large
+constant times $N^{L+1}p^{2L}$, by Markov's inequality. We may
+therefore satisfy these bounds and the preceding estimate for
+$\alpha_g(R)$ simultaneously. On the surviving $\gg Np$ marks the
+full edges form a linear $2L$-uniform hypergraph of average degree at
+most $D_0=C_LN^Lp^{2L-1}$. This bound grows as a positive power of $N$.
+
+The linear-hypergraph independence theorem of Duke, Lefmann and
+R\"odl \cite{dlr} gives an independent set $B$ of size
+\[
+ |B|\gg_\ell Np\left(\frac{\log D_0}{D_0}\right)^{1/(2L-1)}
+ \gg_\ell N^{\ell/(2\ell+1)}(\log N)^{1/(2\ell+1)}.
+\]
+If the actual average degree is bounded, elementary random deletion
+gives a constant fraction of the vertices, which also suffices.
+Every positive difference and every unordered sum in $B$ now has at
+most $\ell$ representations. This extends the equal-difference
+alteration used for Sidon extraction in \cite{previous}, following
+Cilleruelo and Tesoro \cite{ct}, to simultaneous caps.
+
+\subsection{Reflection and prescribed cardinalities}
+
+Put $q=\ell/(2\ell+1)$. For each sufficiently large $n$, take
+$N=\lceil C n^{1/q}(\log n)^{-1/\ell}\rceil$, with $C$ large enough
+to trim $B$ to $\lfloor n/2\rfloor$ marks. Form
+$F=B\cup(10N-B)$, adjoining $5N$ if $n$ is odd. Positive differences
+within the halves have multiplicity $2d_B(t)$ and size less than $N$.
+A cross difference $10N-t$ counts the ordered representations of
+$t$ in $B+B$, at most $2r_B(t)\le2\ell$, and belongs to
+$[8N,10N-2]$. The midpoint introduces two pairs at each of its new
+distances, all in $[4N,5N)$. The ranges are disjoint, so $d_F\le2\ell$.
+Splitting any admissible subset between the halves and the possible
+midpoint gives $\alpha_g(F)\le2\alpha_g(B)+1\le2\alpha_g(R)+1$.
+Consequently
+\[
+ \alpha_g(F)\ll_g
+ n^{\,1-1/(\ell(2\ell-1))}
+ (\log n)^{\,1-(\ell-1)/(\ell(2\ell-1))},
+\]
+using $a/q=1-1/(\ell(2\ell-1))$. In particular
+$\alpha_g(F)=o(n)$ for every fixed $g$, along parents of every
+sufficiently large cardinality.
+
+When $g=1$, choose $\varepsilon$ smaller still if necessary, so
+$2N^{-2/3}\le p\le N^{-1/3-1/10}$. Theorem~2.5 of Kohayakawa, Lee,
+R\"odl and Samotij \cite{klrs} gives
+$\alpha_1(R)\ll(N\log N)^{1/3}$ with probability tending to one.
+Use this event in the same simultaneous construction. With $\ell=2$
+we have $N\asymp n^{5/2}(\log n)^{-1/2}$, and hence
+$\alpha_1(F)\ll n^{5/6}(\log n)^{1/6}$.
+\section{A lower estimate beyond the threshold}
+For comparison we record a consequence of the standard linearization method \cite{dlr,previous}. If $F$ is symmetric with $d_F\le b$ for a fixed $b$, then for fixed $g$ and large $n=|F|$,
+\[
+ \alpha_g(F)\gg_{b,g} n^{1-1/(2g+1)}(\log n)^{1/(2g+1)}.
+\]
+In particular the examples in Theorem~\ref{thm:upper} leave a gap in the power of $n$.
+
+To see this, center $F$ at zero and take just the positive half. It has $\lfloor n/2\rfloor$ points and at most $b$ ordered representations of each sum by reflection. Again write $\ell=g+1$. Forbid supports of $\ell$ pairs with a common sum. There are $O_{b,g}(n)$ supports involving a diagonal, each of size $2\ell-1$. The remaining supports have size $2\ell$ and number $O_{b,g}(n^2)$. Any two fixed distinct points $x,y$ lie together in $O_{b,g}(1)$ full supports. Indeed their partners at a common sum $t$ differ by $x-y$ up to sign, giving at most $b$ possible values of $t$, and each $t$ gives boundedly many supports. Thus only $O_{b,g}(n^2)$ pairs of distinct full supports intersect in two or more points.
+
+Sample with probability $p=n^{-1/(2\ell-1)+\varepsilon}$ for fixed $0<\varepsilon<1/(2\ell(2\ell-1))$. Short supports and intersecting pairs as above have total expectation
+\[
+ O_{b,g}(np^{2\ell-1}+n^2p^{2\ell+1})=o(np).
+\]
+The second term uses that distinct full supports have union of size at least $2\ell+1$. As before, concentration of the sample size and Markov's inequality allow deletion of $o(np)$ points to leave a linear $2\ell$-uniform hypergraph on $\gg np$ points with average degree $O_{b,g}(np^{2\ell-1})$. The same independence estimate as above gives the claim.
+
+\section*{Verification and AI-use disclosure}
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/symmetric-extraction-v1/additive/symmetric-extraction}{accompanying archive} contains the Lean~4.33.1 proofs of Theorem~\ref{thm:exact} and its fiber corollary, named \texttt{SymmetricExtraction.optimum} and \texttt{SymmetricExtraction.on\_fiber}. Theorem~\ref{thm:upper} and the comparison lower bound are written proofs. The computer checks establish finite instances and verify algebraic substitutions. They do not establish asymptotic estimates.
+
+We enumerated the 12,286 nonempty symmetric sets with minimum zero and maximum at most 24. The sign construction passed all 44,668 eligible tests with $1\le g\le\lceil n/2\rceil$. Among the 20,133 one-point extensions, 535 had at least one forbidden choice. A separate exhaustive subset program checked the Sidon optimum on all 786 parents at cap three and the entire $B_2[2]$ size enumerator on all 2,369 parents at cap four. Exact rational arithmetic checked the exponent inequalities for $2\le\ell\le200$.
+
+The author directed the research. OpenAI Codex (GPT-6) developed the arguments, drafted the paper, formalized the exact theorem and implemented the checks. Separate AI passes examined the proof and searched for prior work. Independent human review and priority remain unconfirmed.
+
+\begin{thebibliography}{99}
+\bibitem{ct} J. Cilleruelo and R. Tesoro, On sets free of sumsets with summands of prescribed size, Combinatorica. \href{https://arxiv.org/abs/1504.00137}{arXiv:1504.00137}.
+\bibitem{dlr} R. A. Duke, H. Lefmann and V. R\"odl, On uncrowded hypergraphs, Random Structures Algorithms \textbf{6} (1995), 209--212. \href{https://doi.org/10.1002/rsa.3240060208}{doi:10.1002/rsa.3240060208}.
+\bibitem{klrs} Y. Kohayakawa, S. J. Lee, V. R\"odl and W. Samotij, The number of Sidon sets and the maximum size of Sidon sets contained in a sparse random set of integers, Random Structures Algorithms \textbf{46} (2015), 1--25. \href{https://doi.org/10.1002/rsa.20496}{doi:10.1002/rsa.20496}.
+\bibitem{ll} A. Lewko and M. Lewko, On the structure of sets of large doubling. \href{https://arxiv.org/abs/1003.4561}{arXiv:1003.4561}.
+\bibitem{ss} A. S\'ark\"ozy and V. T. S\'os, On additive representation functions, in \emph{The Mathematics of Paul Erd\H{o}s I} (1997), 129--150. \href{https://doi.org/10.1007/978-3-642-60408-9_11}{doi:10.1007/978-3-642-60408-9\_11}.
+\bibitem{previous} J.~Johnson, Sidon subsets of sets with at most two representations of each difference, preprint (2026). \href{https://doi.org/10.5281/zenodo.24765948}{Zenodo record}.
+\bibitem{st} D.~Saxton and A.~Thomason, Hypergraph containers. \href{https://arxiv.org/abs/1204.6595}{arXiv:1204.6595}.
+\bibitem{sp} C.~Spiegel, A note on sparse supersaturation and extremal results for linear homogeneous systems. \href{https://arxiv.org/abs/1701.01631}{arXiv:1701.01631}.
+\end{thebibliography}
+\end{document}
