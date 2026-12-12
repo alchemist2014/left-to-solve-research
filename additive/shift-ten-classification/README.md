@@ -1,8 +1,12 @@
 # Distinct subset sums modulo a power of two plus ten
 
-[Finite supplement](finite/) · [Archive with both papers](https://doi.org/10.5281/zenodo.25126452)
+[Four projected positions and a computable bound](four/) · [Archive with all three papers](https://doi.org/10.5281/zenodo.25127093) · [Later Lean proof of the narrow case](narrow/)
 
-The supplement reduces the projected run criterion to five positions for n ≥ 7, assuming the half-period is absent and there are at least two odd coins. The rank-nine computation finds twelve classes in this branch. The general classification still has no numerical starting rank.
+Four projected powers suffice at every rank n ≥ 7 when the half-period is absent. The six-coin and seven-coin counterexamples give sharpness of the rank and the number of positions, respectively. The latest paper also gives a computable sufficient rank for the eventual classification. It is far too large to evaluate in practice. The least sufficient rank remains open.
+
+The [earlier finite supplement](finite/) proved the five-position result and enumerated the branch omitting the half-period with at least two odd coins through rank nine. Zenodo 1.2.0 includes 35 additional Lean theorem checks. The subsequent GitHub supplement proves the narrow-width lemma in 13 more checks, with no double counting of embedded proofs. The entire classification still has a written proof.
+
+## Original manuscript
 
 [Manuscript](paper.pdf) · [LaTeX](paper.tex) · [Lean hypotheses and scope](lean/README.md) · [Exhaustive search results](small.json)
 

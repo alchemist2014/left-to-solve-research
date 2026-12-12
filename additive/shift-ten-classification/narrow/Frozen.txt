@@ -1,0 +1,82 @@
+theorem transfer (m : ℕ) (a : ι → ℕ) (S : Finset ι) (r : ZMod m) [NeZero m] :
+    zFiber m a S r = RankUniform.fiber m a S r.val :=
+theorem split_fibers (m : ℕ) [NeZero m] (a : ι → ℕ) (S : Finset ι) (b : ι) (hb : b∈S)
+    (uniform : ∀ r < m, (RankUniform.fiber m a S r).card = 2) (r : ZMod m) :
+    (zFiber m a (S.erase b) r).card + (zFiber m a (S.erase b) (r-a b)).card = 2 :=
+theorem opposite_pair (t : ℕ) (ht : 1 ≤ t) (a : ι → ℕ) (S : Finset ι) (b : ι)
+    (size : S.card = t+1) (weights : ∀ i ∈ S, 0 < a i ∧ a i < 2^t)
+    (hb : b ∈ S) (half : a b = 2^(t-1))
+    (uniform : ∀ r < 2^t, (RankUniform.fiber (2^t) a S r).card = 2) :
+    ∃ X ⊆ S.erase b, ∃ Y ⊆ S.erase b,
+      ((∑ i ∈ insert b Y, a i : ℕ) : ZMod (2^t)) = ((∑ i ∈ X, a i : ℕ) : ZMod (2^t)) ∧
+      ((∑ i ∈ insert b X, a i : ℕ) : ZMod (2^t)) = ((∑ i ∈ Y, a i : ℕ) : ZMod (2^t)) :=
+theorem parity_impossible (M : ℕ) (x y z : ℤ)
+    (h : (x : ZMod M) + (y : ZMod M) = (z : ZMod M))
+    (hx : Even x) (hy : Even y) (hz : Odd z)
+    (hs : |x|+|y|+|z| < (M:ℤ)) : False :=
+theorem zero_rank (t M : ℕ) (ht : 1 ≤ t) (a : ι → ℕ) (p : ι → ZMod M) (S : Finset ι)
+    (size : S.card = t+1) (weights : ∀ i ∈ S, a i < 2^t)
+    (uniform : ∀ r < 2^t, (RankUniform.fiber (2^t) a S r).card = 2)
+    (W H : ℤ) (small : 2*W + H < (M:ℤ))
+    (pairs : ∀ X ⊆ S, ∀ Y ⊆ S,
+      ((∑ i ∈ X, a i : ℕ) : ZMod (2^t)) = ((∑ i ∈ Y, a i : ℕ) : ZMod (2^t)) →
+      ∃ x : ℤ, Even x ∧ |x| ≤ W ∧ (x : ZMod M) = ∑ i ∈ X, p i - ∑ i ∈ Y, p i)
+    (opposite : ∀ b ∈ S, a b = 2^(t-1) →
+      ∃ z : ℤ, Odd z ∧ |z| ≤ H ∧ (z : ZMod M) = p b + p b) :
+    ∃ b ∈ S, a b = 0 :=
+theorem all_ranks_paired (m M : ℕ) [NeZero m] (a : ι → ℕ) (p : ι → ZMod M)
+    (S : Finset ι) (b : ι) (hb : b ∈ S) (hzero : a b = 0)
+    (uniform : ∀ r < m, (RankUniform.fiber m a S r).card = 2) (r : ZMod m) :
+    ∃ X : Finset ι, X ⊆ S.erase b ∧ zFiber m a S r = {X, insert b X} ∧
+      (∑ i ∈ insert b X, p i) - (∑ i ∈ X, p i) = p b :=
+
+theorem strips {m : ℕ} [NeZero m] (a b : ZMod m) (x y : ℤ)
+    (hx : -4 ≤ x ∧ x ≤ 9) (hy : -4 ≤ y ∧ y ≤ 9)
+    (he : ((16 * (a.val : ℤ) + x : ℤ) : ZMod (16*m+5)) =
+      ((16 * (b.val : ℤ) + y : ℤ) : ZMod (16*m+5))) : a = b :=
+theorem additive {ι : Type*} [DecidableEq ι] (m : ℕ) [NeZero m]
+    (S : Finset ι) (p : ι → ZMod (16*m+5)) (r : Finset ι → ZMod m)
+    (zero : r ∅ = 0)
+    (strip : ∀ X ⊆ S, ∀ Y ⊆ S, ∃ z : ℤ, -4 ≤ z ∧ z ≤ 9 ∧
+      (∑ i ∈ X, p i) - (∑ i ∈ Y, p i) =
+        ((16 * ((r X-r Y).val : ℤ) + z : ℤ) : ZMod (16*m+5)))
+    (T : Finset ι) (hT : T ⊆ S) :
+    r T = ((∑ i ∈ T, (r {i}).val : ℕ) : ZMod m) :=
+
+theorem strip (m : ℕ) [NeZero m] (e : ℕ → ℤ) (he : Monotone e) (hb : ∀ j < m, 0 ≤ e j ∧ e j ≤ 5) (x y : ZMod m) (u v : ℤ) (hu : 0 ≤ u ∧ u ≤ 4) (hv : 0 ≤ v ∧ v ≤ 4) : ∃ z : ℤ, -4 ≤ z ∧ z ≤ 9 ∧ (((16 * (x.val : ℤ) + e x.val + u - (16 * (y.val : ℤ) + e y.val + v)) : ℤ) : ZMod (16*m+5)) = ((16 * ((x-y).val : ℤ) + z : ℤ) : ZMod (16*m+5)) :=
+
+theorem half_odd (t : ℕ) (ht : 1 ≤ t) (x : ZMod (16*2^t+5))
+    (d : ℤ) (lo : -4 ≤ d) (hi : d ≤ 9)
+    (hx : x = ((16 * ((2^(t-1) : ℕ) : ℤ) + d : ℤ) : ZMod (16*2^t+5))) :
+    ∃ z : ℤ, Odd z ∧ |z| ≤ 13 ∧ (z : ZMod (16*2^t+5)) = x+x :=
+theorem narrow_rigidity {ι : Type*} [DecidableEq ι] (t : ℕ) (ht : 1 ≤ t)
+    (S : Finset ι) (size : S.card = t+1) (p : ι → ZMod (16*2^t+5))
+    (r : Finset ι → ZMod (2^t)) (zero : r ∅ = 0)
+    (twice : ∀ j, (S.powerset.filter (fun X => r X = j)).card = 2)
+    (c : ZMod (16*2^t+5)) (e : ℕ → ℤ) (he : Monotone e)
+    (hb : ∀ j < 2^t, 0 ≤ e j ∧ e j ≤ 5)
+    (w : Finset ι → ℤ)
+    (hw : ∀ X ⊆ S, Even (w X) ∧ 0 ≤ w X ∧ w X ≤ 4)
+    (geom : ∀ X ⊆ S, ∑ i ∈ X, p i =
+      c + ((16 * ((r X).val : ℤ) + e (r X).val + w X : ℤ) : ZMod (16*2^t+5))) :
+    ∃ b ∈ S, r {b} = 0 ∧ ∀ j, ∃ X ⊆ S.erase b,
+      S.powerset.filter (fun Y => r Y = j) = {X, insert b X} ∧
+      (∑ i ∈ insert b X, p i) - (∑ i ∈ X, p i) = p b :=
+theorem constant_width (M : ℕ) (hM : 8 < M) (x y : ℤ)
+    (hx : |x| ≤ 4) (hy : |y| ≤ 4) (he : (x : ZMod M) = (y : ZMod M)) : x = y :=
+
+theorem uniform_width {ι : Type*} [DecidableEq ι] (t : ℕ) (ht : 1 ≤ t)
+    (S : Finset ι) (size : S.card = t+1) (p : ι → ZMod (16*2^t+5))
+    (r : Finset ι → ZMod (2^t)) (zero : r ∅ = 0)
+    (twice : ∀ j, (S.powerset.filter (fun X => r X = j)).card = 2)
+    (c : ZMod (16*2^t+5)) (e : ℕ → ℤ) (he : Monotone e)
+    (hb : ∀ j < 2^t, 0 ≤ e j ∧ e j ≤ 5)
+    (w : Finset ι → ℤ)
+    (hw : ∀ X ⊆ S, Even (w X) ∧ 0 ≤ w X ∧ w X ≤ 4)
+    (geom : ∀ X ⊆ S, ∑ i ∈ X, p i =
+      c + ((16 * ((r X).val : ℤ) + e (r X).val + w X : ℤ) : ZMod (16*2^t+5)))
+    (hn : ∀ i ∈ S, p i ≠ 0) :
+    ∃ b ∈ S, ∃ d : ℤ, (|d| = 2 ∨ |d| = 4) ∧ (d : ZMod (16*2^t+5)) = p b ∧
+      ∀ j, ∃ X ⊆ S.erase b,
+        S.powerset.filter (fun Y => r Y = j) = {X, insert b X} ∧
+        w (insert b X) - w X = d :=

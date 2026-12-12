@@ -1,0 +1,77 @@
+{
+  "utc": "2026-12-12T14:32:21.400389+00:00",
+  "source_sha256": "9bd296eeff2ccf4b31f612ea90b62b1efbb3204a9fff44f8bbcb23b2acb6b0f4",
+  "frozen_sha256": "2a8b3e5e2309f5804bf9bae9c9416fbfcdd3cd1a3f6e6ceb2aa10a4b1650fd6d",
+  "theorem_axioms": {
+    "NarrowPairs.transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowPairs.split_fibers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowPairs.opposite_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowPairs.parity_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowPairs.zero_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowPairs.all_ranks_paired": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowAdditive.strips": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowAdditive.additive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowGeometry.strip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowRigidity.half_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowRigidity.narrow_rigidity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowRigidity.constant_width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowRigidity.uniform_width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py, isolated bubblewrap",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}
