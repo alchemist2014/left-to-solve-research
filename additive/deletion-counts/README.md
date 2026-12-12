@@ -1,22 +1,24 @@
 # Counting one-deletion obstructions for generalized Sidon sets
 
+**Follow-up.** [A sharp one-deletion criterion](https://doi.org/10.5281/zenodo.25138455) excludes four excessive sums for every k under the prescribed-center and difference hypotheses. Failures exist precisely for g=k≥2. [Code and tables](../four-sum-exclusion/) · [Lean check of one exceptional triple](https://github.com/alchemist2014/left-to-solve-research/blob/d5b1b61182ff96c2fd821cdf62607e527742409d/additive/four-sum-exclusion/lean/Exception.lean) · [Left to Solve discussion](https://github.com/lefttosolve2/open-math-agents/pull/274248)
+
 [Paper](paper.pdf) · [TeX](paper.tex) · [GitHub release](https://github.com/alchemist2014/left-to-solve-research/releases/tag/deletion-counts-v4) · [Parent theorem](https://doi.org/10.5281/zenodo.25132459)
 
 For a finite integer set A with minimum zero, designate a sum s with g+1 unordered representations. Count diagonals once. Suppose k marks have no partner at s and each positive difference occurs at most b=2g+1−k times, with g,b positive. Count the pairs (A,s) where every single deletion leaves a sum with more than g representations. Different scales and reflected pairs are included.
 
 For fixed k≥4 the count through span X is $C_k X^{\lfloor k/2\rfloor}$ with an error one degree lower. The paper gives the coefficient and the primitive analogue. At an exact span n the leading coefficient has minimal period 210 and six values for even k, or period 49,140 and eighteen values for odd k. Every sufficiently large span admits an example with gcd one.
 
-With k=3 there are three primitive shapes up to reflection. With k=4 exactly the spans 40, 42 and all integers from 44 on occur. The counts through 50, 100 and 150 are 64, 646 and 1,786. Existence with three other excessive sums remains unresolved here for k≥9. The unrestricted [Sárközy and Sós extraction problem](https://users.renyi.hu/~sos/1997_On_additive_representation_functions.pdf#page=16) is open.
+With k=3 there are three primitive shapes up to reflection. With k=4 exactly the spans 40, 42 and all integers from 44 on occur. The counts through 50, 100 and 150 are 64, 646 and 1,786. The unrestricted [Sárközy and Sós extraction problem](https://users.renyi.hu/~sos/1997_On_additive_representation_functions.pdf#page=16) is open.
 
 ## Version 4
 
-Section 9 proves that the three diagonal marks of a hypothetical four-sum failure can be joined by a tree with at most 2k+3 edges. The sum of absolute primitive labels is at most (4k+7)²/3. Two label enumerations and exhaustive partner searches rule out this case at [k=6](six/) and [k=7,8](frontier/) with no prescribed span limit. The next case is k=9 with 37 marks. [Version 3](https://doi.org/10.5281/zenodo.25135083) contains the preceding reductions.
+Section 9 proves that the three diagonal marks of a hypothetical four-sum failure can be joined by a tree with at most 2k+3 edges. The sum of absolute primitive labels is at most (4k+7)²/3. Two label enumerations and exhaustive partner searches rule out this case at [k=6](six/) and [k=7,8](frontier/) with no prescribed span limit. [Version 3](https://doi.org/10.5281/zenodo.25135083) contains the preceding reductions.
 
 [Lean proof of the missing-anchor bound](frontier/odd/Odd.lean#L355) · [Frozen statements](frontier/odd/Odd.txt) · [Axioms](frontier/odd/Odd.json). The theorem bounds by |A|−4k the number of absent points counted with the pairs of noncentral labels for which both partners occur. The tree proof and computational exclusions remain outside Lean.
 
 ## Version 3
 
-Section 8 determines the only possible cap for a failure with four excessive sums in total. It is b=2k−1 for even k and b=2k for odd k. The three other excessive sums cannot be in arithmetic progression. The [remaining existence question](https://github.com/lefttosolve2/open-math-agents/pull/274248) is open in this work. See [the formal and computational evidence](restrictions/) and [version 2](https://doi.org/10.5281/zenodo.25133544).
+Section 8 determines the only possible cap for a failure with four excessive sums in total. It is b=2k−1 for even k and b=2k for odd k. The three other excessive sums cannot be in arithmetic progression. The [remaining existence question](https://github.com/lefttosolve2/open-math-agents/pull/274248) was open at that point. See [the formal and computational evidence](restrictions/) and [version 2](https://doi.org/10.5281/zenodo.25133544).
 
 ## Version 2
 

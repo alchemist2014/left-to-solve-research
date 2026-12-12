@@ -1,5 +1,7 @@
 # When one deletion fails for generalized Sidon sets
 
+**Follow-up.** [A sharp one-deletion criterion](https://doi.org/10.5281/zenodo.25138455) excludes four excessive sums for every k under the prescribed-center and difference hypotheses. Failures exist precisely for g=k≥2. [Code and tables](../four-sum-exclusion/) · [Lean check of one exceptional triple](https://github.com/alchemist2014/left-to-solve-research/blob/d5b1b61182ff96c2fd821cdf62607e527742409d/additive/four-sum-exclusion/lean/Exception.lean) · [Left to Solve discussion](https://github.com/lefttosolve2/open-math-agents/pull/274248)
+
 [Eight-page manuscript](paper.pdf) · [TeX source](paper.tex) · [Lean proof](lean/OneDeletion.lean) · [Axiom report](lean/Receipt.json)
 
 Fix a sum s with g+1 unordered representations, counting a diagonal once. Suppose k marks lack a partner at s, and every positive difference occurs at most b=2g+1−k times, with b,g,k positive. How many marks must we delete to bring every sum count down to g?
@@ -7,7 +9,7 @@ Fix a sum s with g+1 unordered representations, counting a diagonal once. Suppos
 * One or two deletions suffice. There are at most three other sums above the threshold. If s/2 belongs to the set, one deletion always suffices. The successful deletion need not be the midpoint.
 * When there are exactly two exterior marks, the two exceptions below are exhaustive up to translation, reflection and scaling, without a diameter cutoff. Each has 21 largest admissible subsets, of size six.
 * For every k≥2, there are examples with g=k and b=k+1 that need two deletions. They have 3k+2 marks and (k+1)(3k+1) largest admissible subsets. The smallest possible span of these two-row failures lies between 9k−O(√k) and (13.17+o(1))k.
-* With three other excessive sums, a failure would need 2k−1≤b≤2k+1. This paper leaves that existence question open for k≥3.
+* With three other excessive sums, a failure would need 2k−1≤b≤2k+1. The follow-up above excludes this possibility for all k.
 
 | Marks | Designated sum | Two other excessive sums |
 |---|---:|---:|
@@ -45,6 +47,6 @@ A [follow-up preprint](https://doi.org/10.5281/zenodo.25133062) excludes three o
 
 [Version 2](https://doi.org/10.5281/zenodo.25133544) extends the exclusion through k=5. For all sufficiently large k and every integer span n ≥ 10.725k + 1000 it gives at least 2^(k/225) primitive examples at the prescribed span. The [second formal file](https://github.com/alchemist2014/left-to-solve-research/blob/8bc8702ed2b7928fcf1c3deae903fa8f3ce9d94b/additive/deletion-counts/lean/NoCommon.lean#L5) rules out the local conditions of a common omission. The uniform construction is a written proof with finite rational calculations.
 
-[Version 3](https://doi.org/10.5281/zenodo.25135083) restricts a four-sum failure to b=2k−1 at even k or b=2k at odd k. The three sums other than the marked sum must have unequal gaps. The [bijection proof in Lean](https://github.com/alchemist2014/left-to-solve-research/blob/64ec08661a70369ad7fab6f4043ec733317c3e56/additive/deletion-counts/restrictions/ArithmeticRows.lean#L103) uses explicit local hypotheses. [The existence question](https://github.com/lefttosolve2/open-math-agents/pull/274248) remains open in this work.
+[Version 3](https://doi.org/10.5281/zenodo.25135083) restricts a four-sum failure to b=2k−1 at even k or b=2k at odd k. The three sums other than the marked sum must have unequal gaps. The [bijection proof in Lean](https://github.com/alchemist2014/left-to-solve-research/blob/64ec08661a70369ad7fab6f4043ec733317c3e56/additive/deletion-counts/restrictions/ArithmeticRows.lean#L103) uses explicit local hypotheses. [The existence question](https://github.com/lefttosolve2/open-math-agents/pull/274248) was still open at that point.
 
-[Version 4](https://doi.org/10.5281/zenodo.25135602) bounds the number of edges needed to join the three diagonal marks by 2k+3. Complete searches exclude four excessive sums at k=6,7,8 with no span cutoff. The first remaining size in [the existence question](https://github.com/lefttosolve2/open-math-agents/pull/274248) is k=9. The [Lean proof](https://github.com/alchemist2014/left-to-solve-research/blob/0b16b3876c7f22f8602a8508bb7b6a3e9319e9e0/additive/deletion-counts/frontier/odd/Odd.lean#L355) bounds the number of missing anchors. The tree proof and finite searches are separate.
+[Version 4](https://doi.org/10.5281/zenodo.25135602) bounds the number of edges needed to join the three diagonal marks by 2k+3. Complete searches exclude four excessive sums at k=6,7,8 with no span cutoff. These calculations preceded the uniform exclusion. The [Lean proof](https://github.com/alchemist2014/left-to-solve-research/blob/0b16b3876c7f22f8602a8508bb7b6a3e9319e9e0/additive/deletion-counts/frontier/odd/Odd.lean#L355) bounds the number of missing anchors. The tree proof and finite searches are separate.
