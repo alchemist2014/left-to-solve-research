@@ -1,0 +1,67 @@
+{
+  "utc": "2026-12-12T16:31:17.895432+00:00",
+  "source_sha256": "ba695614abf8f92e53db0b9db372a0f68fcbd7589fa3743b8101242606751048",
+  "frozen_sha256": "f01390785b5ab127927a699aaefaf5ffc3a1b1fe10543e36eeb7dbcc6d9f35d1",
+  "theorem_axioms": {
+    "IntervalLift.offset_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.same_color": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.small_carry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.interior_move": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.interval_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.start": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.block_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.unit_move": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.low_digits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.end_digits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IntervalLift.local_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

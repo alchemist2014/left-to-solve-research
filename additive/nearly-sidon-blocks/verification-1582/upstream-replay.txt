@@ -1,0 +1,4 @@
+signed modular covers 76
+full integer covers with a special point 4
+three-color signed carry corrections 124144
+complete sumset and difference-set identities 12

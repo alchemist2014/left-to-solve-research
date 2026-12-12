@@ -1,0 +1,77 @@
+import Mathlib
+namespace IntervalLift
+
+def Valid (m x : ℤ) : Prop := 0 ≤ x ∧ x < m
+
+def Edge (m R x : ℤ) : Prop := x < R ∨ m-R ≤ x
+
+def Offset (L e z : ℤ) : Prop :=
+  ∃ u v : ℤ, Valid L u ∧ Valid L v ∧ z=u+e*v
+
+def Mark {ι : Type} (m L : ℤ) (a P : ι → ℤ) (E : ι → ℤ → Set ℤ) (t : ℤ) : Prop :=
+  ∃ i x w, Valid m x ∧ w ∈ E i x ∧ t=L*(a i+P i*x)+w
+
+def Coarse {ι : Type} (m e : ℤ) (a P : ι → ℤ) (d : ℤ) : Prop :=
+  ∃ i j x y, Valid m x ∧ Valid m y ∧ d=a i+P i*x+e*(a j+P j*y)
+
+def Filled {ι : Type} (m L e : ℤ) (a P : ι → ℤ) (E : ι → ℤ → Set ℤ) (t : ℤ) : Prop :=
+  ∃ u v, Mark m L a P E u ∧ Mark m L a P E v ∧ t=u+e*v
+
+theorem offset_iff (L e z : ℤ) (pos : 0 < L) (sg : e=1 ∨ e= -1) :
+    Offset L e z ↔ (if e=1 then 0 else 1-L) ≤ z ∧ z ≤ (if e=1 then 2*(L-1) else L-1) :=
+
+theorem same_color (m R e x y : ℤ) (hr : 0 < R) (sg : e=1 ∨ e= -1)
+    (hx : Valid m x) (hy : Valid m y) :
+    ∃ u v, Valid m u ∧ Valid m v ∧ (Edge m R u ∨ Edge m R v) ∧ u+e*v=x+e*y :=
+
+theorem small_carry (L e z w k : ℤ) (pos : 0 < L) (sg : e=1 ∨ e= -1)
+    (hz : Offset L e z) (hw : Offset L e w) (eq : w=z+k*L) :
+    k= -1 ∨ k=0 ∨ k=1 :=
+
+theorem interior_move (m R x k c : ℤ) (inner : ¬Edge m R x)
+    (hc : -R ≤ c ∧ c ≤ R) (small : k= -1 ∨ k=0 ∨ k=1) :
+    Valid m (x-k*c) :=
+
+theorem interval_identity {ι : Type} (m R L e : ℤ) (a P : ι → ℤ) (C : ι → Set ℤ)
+    (E : ι → ℤ → Set ℤ) (pos : 0 < L) (hr : 0 < R) (sg : e=1 ∨ e= -1)
+    (size : ∀ i x, Valid m x → ∀ w ∈ E i x, Valid L w)
+    (base : ∀ i x, Valid m x → C i ⊆ E i x)
+    (ends : ∀ i j x y, Valid m x → Valid m y → (Edge m R x ∨ Edge m R y) →
+      ∀ z, Offset L e z → ∃ u ∈ E i x, ∃ v ∈ E j y, z=u+e*v)
+    (cover : ∀ i j, i ≠ j → ∀ z : ℤ, ∃ u ∈ C i, ∃ v ∈ C j, ∃ k : ℤ, u+e*v=z+k*L)
+    (move : ∀ i j, i ≠ j → ∃ c d : ℤ, (-R ≤ c ∧ c ≤ R) ∧ (-R ≤ d ∧ d ≤ R) ∧ P i*c+e*(P j*d)=1)
+    (t : ℤ) :
+    Filled m L e a P E t ↔ ∃ d z, Coarse m e a P d ∧ Offset L e z ∧ t=L*d+z :=
+
+theorem start {ι : Type} (m L e : ℤ) (a P : ι → ℤ) (E : ι → ℤ → Set ℤ)
+    (pos : 0 < L) (sg : e=1 ∨ e= -1)
+    (identity : ∀ t, Filled m L e a P E t ↔ ∃ d z, Coarse m e a P d ∧ Offset L e z ∧ t=L*d+z)
+    (t : ℤ) (ht : Filled m L e a P E t) (gap : ¬Filled m L e a P E (t-1)) :
+    ∃ d, Coarse m e a P d ∧ t=L*d+(if e=1 then 0 else 1-L) :=
+
+theorem block_bound {ι : Type} (m L e : ℤ) (a P : ι → ℤ) (E : ι → ℤ → Set ℤ)
+    (pos : 0 < L) (sg : e=1 ∨ e= -1)
+    (identity : ∀ t, Filled m L e a P E t ↔ ∃ d z, Coarse m e a P d ∧ Offset L e z ∧ t=L*d+z)
+    (D B : Finset ℤ) (domain : ∀ d, Coarse m e a P d → d ∈ D)
+    (starts : ∀ t ∈ B, Filled m L e a P E t ∧ ¬Filled m L e a P E (t-1)) :
+    B.card ≤ D.card :=
+
+theorem unit_move (a b K e u v : ℤ) (sg : e=1 ∨ e= -1) (dist : a ≠ b)
+    (first : (b-a)*u=b) (second : (a-b)*v=a) :
+    (1+K*a)*u+e*((1+K*b)*(e*v))=1 :=
+
+theorem low_digits (b L t : ℤ) (hb : 0 < b) (ht : Valid L t) :
+    ∃ x y, Valid b x ∧ Valid L y ∧ b ∣ y ∧ x+y=t :=
+
+theorem end_digits (b L e z : ℤ) (hb : 0 < b) (pos : 0 < L) (sg : e=1 ∨ e= -1)
+    (hz : Offset L e z) (U V : Set ℤ)
+    (small : ∀ x, Valid b x → Valid L x → x ∈ U ∧ L-1-x ∈ U)
+    (large : ∀ y, Valid L y → b ∣ y → y ∈ V ∧ L-1-y ∈ V) :
+    (∃ u ∈ U, ∃ v ∈ V, z=u+e*v) ∧ (∃ v ∈ V, ∃ u ∈ U, z=v+e*u) :=
+
+theorem local_mass {ι : Type} (m L e : ℤ) (a P : ι → ℤ) (E : ι → ℤ → Set ℤ)
+    (pos : 0 < L) (sg : e=1 ∨ e= -1)
+    (identity : ∀ t, Filled m L e a P E t ↔ ∃ d z, Coarse m e a P d ∧ Offset L e z ∧ t=L*d+z)
+    (D S : Finset ℤ) (domain : ∀ d ∈ D, Coarse m e a P d)
+    (sumset : ∀ t, Filled m L e a P E t → t ∈ S) :
+    D.card * L.toNat ≤ S.card :=

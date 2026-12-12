@@ -1,0 +1,406 @@
+{
+  "instances": [
+    {
+      "D": 2,
+      "H": 6,
+      "K": 43,
+      "L": 122499,
+      "R": 3,
+      "a": [
+        2,
+        3
+      ],
+      "added": 56481,
+      "carry_options": {
+        "-1": 249296,
+        "0": 498596,
+        "1": 249296
+      },
+      "covers": 4,
+      "direct": false,
+      "final_size": 178500,
+      "h": 2,
+      "initial_size": 122019,
+      "m": 85,
+      "ordinary": [
+        530,
+        709
+      ],
+      "p": 349,
+      "q": 2,
+      "records": [
+        {
+          "blocks": 756,
+          "cardinality": 1019068425,
+          "coarse_multisets": {
+            "endpoint": 984,
+            "interior": 6241,
+            "repeat": 7310
+          },
+          "distinct_coarse_sums": 7563,
+          "needs_neighbors": {
+            "coarse_centers": 6241,
+            "targets": 376638109
+          },
+          "r": 0,
+          "s": 2,
+          "shortest": 244997
+        },
+        {
+          "blocks": 1171,
+          "cardinality": 1954837871,
+          "coarse_multisets": {
+            "endpoint": 1968,
+            "interior": 12482,
+            "repeat": 14450
+          },
+          "distinct_coarse_sums": 14787,
+          "needs_neighbors": {
+            "coarse_centers": 12482,
+            "targets": 753213808
+          },
+          "r": 1,
+          "s": 1,
+          "shortest": 244997
+        },
+        {
+          "blocks": 756,
+          "cardinality": 1019068425,
+          "coarse_multisets": {
+            "endpoint": 984,
+            "interior": 6241,
+            "repeat": 7310
+          },
+          "distinct_coarse_sums": 7563,
+          "needs_neighbors": {
+            "coarse_centers": 6241,
+            "targets": 376638109
+          },
+          "r": 2,
+          "s": 0,
+          "shortest": 244997
+        }
+      ],
+      "special": [
+        1923,
+        2100
+      ],
+      "steps": [
+        87,
+        130
+      ],
+      "tags": [
+        5,
+        4
+      ]
+    },
+    {
+      "D": 2,
+      "H": 10,
+      "K": 8,
+      "L": 1443,
+      "R": 4,
+      "a": [
+        2,
+        3,
+        4
+      ],
+      "added": 0,
+      "carry_options": {
+        "-1": 11218,
+        "0": 22448,
+        "1": 11218
+      },
+      "covers": 12,
+      "direct": false,
+      "final_size": 8394,
+      "h": 2,
+      "initial_size": 8394,
+      "m": 15,
+      "ordinary": [
+        60,
+        81,
+        81
+      ],
+      "p": 37,
+      "q": 3,
+      "records": [
+        {
+          "blocks": 292,
+          "cardinality": 1520630,
+          "coarse_multisets": {
+            "endpoint": 528,
+            "interior": 147,
+            "repeat": 360
+          },
+          "distinct_coarse_sums": 762,
+          "needs_neighbors": {
+            "coarse_centers": 147,
+            "targets": 101185
+          },
+          "r": 0,
+          "s": 2,
+          "shortest": 2885
+        },
+        {
+          "blocks": 489,
+          "cardinality": 2775843,
+          "coarse_multisets": {
+            "endpoint": 1056,
+            "interior": 294,
+            "repeat": 675
+          },
+          "distinct_coarse_sums": 1435,
+          "needs_neighbors": {
+            "coarse_centers": 294,
+            "targets": 201978
+          },
+          "r": 1,
+          "s": 1,
+          "shortest": 2885
+        },
+        {
+          "blocks": 292,
+          "cardinality": 1520630,
+          "coarse_multisets": {
+            "endpoint": 528,
+            "interior": 147,
+            "repeat": 360
+          },
+          "distinct_coarse_sums": 762,
+          "needs_neighbors": {
+            "coarse_centers": 147,
+            "targets": 101185
+          },
+          "r": 2,
+          "s": 0,
+          "shortest": 2885
+        }
+      ],
+      "special": [
+        273,
+        291,
+        291
+      ],
+      "steps": [
+        17,
+        25,
+        33
+      ],
+      "tags": [
+        3,
+        9,
+        27
+      ]
+    },
+    {
+      "D": 6,
+      "H": 48,
+      "K": 1681,
+      "L": 49321,
+      "R": 16,
+      "a": [
+        2,
+        3,
+        4
+      ],
+      "added": 0,
+      "carry_options": {
+        "-2": 368912,
+        "-1": 763480,
+        "0": 1132408,
+        "1": 763480,
+        "2": 368912
+      },
+      "covers": 8,
+      "direct": false,
+      "final_size": 94536,
+      "h": 3,
+      "initial_size": 94536,
+      "m": 35,
+      "ordinary": [
+        136,
+        168,
+        168
+      ],
+      "p": 31,
+      "q": 3,
+      "records": [
+        {
+          "blocks": 32618,
+          "cardinality": 6061978874,
+          "coarse_multisets": {
+            "endpoint": 42848,
+            "interior": 27,
+            "repeat": 155610
+          },
+          "distinct_coarse_sums": 57674,
+          "needs_neighbors": {
+            "coarse_centers": 27,
+            "targets": 112860
+          },
+          "r": 0,
+          "s": 3,
+          "shortest": 147961
+        },
+        {
+          "blocks": 82218,
+          "cardinality": 15895106086,
+          "coarse_multisets": {
+            "endpoint": 128544,
+            "interior": 81,
+            "repeat": 455700
+          },
+          "distinct_coarse_sums": 157704,
+          "needs_neighbors": {
+            "coarse_centers": 81,
+            "targets": 338715
+          },
+          "r": 1,
+          "s": 2,
+          "shortest": 147961
+        },
+        {
+          "blocks": 82218,
+          "cardinality": 15895106086,
+          "coarse_multisets": {
+            "endpoint": 128544,
+            "interior": 81,
+            "repeat": 455700
+          },
+          "distinct_coarse_sums": 157704,
+          "needs_neighbors": {
+            "coarse_centers": 81,
+            "targets": 338715
+          },
+          "r": 2,
+          "s": 1,
+          "shortest": 147961
+        },
+        {
+          "blocks": 32618,
+          "cardinality": 6061978874,
+          "coarse_multisets": {
+            "endpoint": 42848,
+            "interior": 27,
+            "repeat": 155610
+          },
+          "distinct_coarse_sums": 57674,
+          "needs_neighbors": {
+            "coarse_centers": 27,
+            "targets": 112860
+          },
+          "r": 3,
+          "s": 0,
+          "shortest": 147961
+        }
+      ],
+      "special": [
+        949,
+        981,
+        980
+      ],
+      "steps": [
+        11306407,
+        25436893,
+        45218901
+      ],
+      "tags": [
+        4,
+        16,
+        64
+      ]
+    },
+    {
+      "D": 2,
+      "H": 6,
+      "K": 4,
+      "L": 63,
+      "R": 3,
+      "a": [
+        2,
+        3
+      ],
+      "added": 0,
+      "carry_options": {
+        "-1": 240,
+        "0": 484,
+        "1": 240
+      },
+      "covers": 4,
+      "direct": true,
+      "final_size": 561,
+      "h": 2,
+      "initial_size": 561,
+      "m": 7,
+      "ordinary": [
+        19,
+        26
+      ],
+      "p": 7,
+      "q": 2,
+      "records": [
+        {
+          "blocks": 55,
+          "cardinality": 8135,
+          "coarse_multisets": {
+            "endpoint": 48,
+            "interior": 1,
+            "repeat": 56
+          },
+          "distinct_coarse_sums": 75,
+          "needs_neighbors": {},
+          "r": 0,
+          "s": 2,
+          "shortest": 125
+        },
+        {
+          "blocks": 81,
+          "cardinality": 12771,
+          "coarse_multisets": {
+            "endpoint": 96,
+            "interior": 2,
+            "repeat": 98
+          },
+          "distinct_coarse_sums": 123,
+          "needs_neighbors": {},
+          "r": 1,
+          "s": 1,
+          "shortest": 125
+        },
+        {
+          "blocks": 55,
+          "cardinality": 8135,
+          "coarse_multisets": {
+            "endpoint": 48,
+            "interior": 1,
+            "repeat": 56
+          },
+          "distinct_coarse_sums": 75,
+          "needs_neighbors": {},
+          "r": 2,
+          "s": 0,
+          "shortest": 125
+        }
+      ],
+      "special": [
+        41,
+        45
+      ],
+      "steps": [
+        9,
+        13
+      ],
+      "tags": [
+        3,
+        9
+      ]
+    }
+  ],
+  "total": {
+    "covers": 28,
+    "identities": 13,
+    "missing_targets": 1507797524,
+    "multisets": 1628091
+  }
+}

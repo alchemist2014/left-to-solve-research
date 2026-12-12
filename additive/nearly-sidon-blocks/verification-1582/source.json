@@ -1,0 +1,25 @@
+{
+  "url": "https://raw.githubusercontent.com/1337isnot1337/solved-conjectures/830dca49cbc4ed0c1908702b8ac194e28962661e/results/johnson-nearly-sidon-blocks/",
+  "files": {
+    "README.md": {
+      "blob": "0d2cb39fb73d35a2d1b1e38b55137ab392997f71",
+      "sha256": "be923a2cbc1a8f5ae8e4640c16ab9e29618d9bcdb535928575262dd0c11b458d"
+    },
+    "REVIEW.md": {
+      "blob": "27e6b146fa8c7373577c46029278aed57c0e52d6",
+      "sha256": "e3c563802ba3a3dbd44c3da56888532ca08cc42e7c67d670e6673b941e44a1b7"
+    },
+    "construction.md": {
+      "blob": "14d75aaa6cffaa8f9220dd89eb2f60e867bb04cd",
+      "sha256": "53c11da5a8b63860ee7d3ed98776a610b0a5da2a74e48b79d9541c3d3ee1353c"
+    },
+    "divergence.md": {
+      "blob": "e7537ed87de7e24fde591f6ba1ea8ecb08382f29",
+      "sha256": "13ee36abf6f864e89032a18701f70ded1bcc7d7f0c186a4d8586e3280da32599"
+    },
+    "verify.py": {
+      "blob": "60c2034027cbaf974a54f9c0e0f78b69e85212c5",
+      "sha256": "6369f175ee8e3452a71c5c98ef48ab568997a880cd2c7d39bdfd4dc4015a3d26"
+    }
+  }
+}
