@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Large multiplicities in sums of two elements of a sparse automatic set}
+\author{Jamar Johnson}
+\date{December 12, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+If an automatic integer set has at most logarithmic growth of degree $d$, its unordered two-sum representation function is $O((\log t)^{d-1})$. For $1\le j<d$, the targets with more than $C(1+\log t)^{j-1}$ representations number $O((1+\log X)^{2d-2j})$ up to $X$. A single signed-digit family of each degree simultaneously attains the stated growth exponents. Fixed constants are allowed to depend on the presentation. The argument uses the sparse regular-language normal form and an elementary estimate for signed powers. We give a second proof of the upper bounds using the uniform unit-equation theorem.
+\end{abstract}
+
+Fix an integer $b\ge2$. For $A\subseteq\mathbb N_0$ put $L(t)=1+\log_b(1+t)$, $A(X)=|A\cap[0,X]|$, and $r_A(t)=|\{(x,y)\in A^2:x\le y,\ x+y=t\}|$. Automaticity in base $b$ means that the canonical base-$b$ words for $A$ form a regular language.
+
+\begin{theorem}\label{thm}
+Suppose $A$ is $b$-automatic and $A(X)=O(L(X)^d)$ for an integer $d\ge1$. There is a constant $C$ such that
+\[
+ r_A(t)\le C L(t)^{d-1}\qquad(t\ge0).
+\]
+For the same $C$, each $1\le j<d$ satisfies
+\[
+ \#\{t\le X:r_A(t)>C L(t)^{j-1}\}
+     = O_A(L(X)^{2d-2j}).
+\]
+For $d=1$ the first bound asserts uniform boundedness.
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+The sparse-language parametrization is classical; we use the presentation in Albayrak and Bell \cite[Propositions 2.1--2.2]{ab}. Their independent-base intersection arguments already partition vanishing sums and control their projective shapes \cite[Lemmas 4.3--4.4 and Proposition 4.5]{ab}. The uniform unit-equation theorem of Evertse, Schlickewei and Schmidt \cite[Theorem 1.1]{ess} also yields our upper estimates, as detailed below. Thus neither the normal form nor the unit-equation method is claimed as new. Our question here is the same-base hierarchy indexed by the growth degree, together with one family attaining all its exponents. Historical priority for that precise formulation remains unverified. This is distinct from Albayrak's automatic additive-basis result \cite[Chapter 5]{thesis} and from the general computability of polynomial ambiguity degrees for a fixed automaton \cite{ws}. In particular, the unrestricted S\'ark\"ozy singleton-sum question is not resolved here.
+
+\begin{lemma}\label{normal}
+There are an integer $D\ge1$, finite sets $R,K\subset\mathbb Z$, and a constant $c$ such that each $x\in A$ has a specified description
+\[
+ Dx=r+\sum_{h=1}^k a_h b^{e_h},
+ \qquad r\in R,\quad a_h\in K\setminus\{0\},\quad
+ k\le d,\quad 0\le e_h\le cL(x).
+\]
+\end{lemma}
+\begin{proof}
+Discard inaccessible states and states from which no word is accepted in a deterministic automaton for the canonical words. Any productive strongly connected component with a branching internal transition yields two distinct return words to a state, beginning with different letters. Repeating the first word by the length of the second, and the second by the length of the first, gives equal-length distinct return words; arbitrary concatenations give exponential growth in word length. This contradicts the assumed polynomial bound. Thus each cyclic productive component is one directed cycle. The condensation graph is acyclic. Fixing the finite choice of path, entry and exit data gives a word template
+\[
+ w_0 v_1^{n_1} w_1\cdots v_k^{n_k} w_k,\qquad n_i\ge0,\quad |v_i|>0 .
+\]
+On a fixed such deterministic path, different repetition counts yield different words: the accepting run is determined by the word and records the number of complete traversals before exiting each component. With all $n_i=O(N)$ the length is $O(N)$; the template therefore forces cumulative word growth at least of degree $k$. Hence $k\le d$.
+
+For a word $v$, let $[v]$ denote its base-$b$ value. The variable block contributes $[v](b^{n|v|}-1)/(b^{|v|}-1)$ multiplied by $b^{|w|}$, where $w$ is its suffix. Expanding the fixed intervening blocks and combining equal suffix repetition lengths gives one constant plus at most one term for each exponent $\sum_{h=i}^k n_h|v_h|$. Fixed powers of $b$ from the $w_i$ are absorbed in the coefficients. These exponents are bounded by the word length, hence by $cL(x)$ for canonical representatives (including zero separately). All denominators and coefficients come from finitely many path templates; clear denominators and choose a description if several apply. This is the standard sparse automatic normal form, here with its length bound made explicit; see also Albayrak and Bell \cite{ab}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Only represented targets matter. Fix $t$ and choose one reference representation $x+y=t$ using the descriptions in Lemma~\ref{normal}. Compare the resulting expression for $Dt$ with any other such representation. After moving one side to the other, the sum has at most $4d$ signed power terms and one bounded constant at exponent zero. Include a marker at exponent zero even if that constant vanishes. Choose $M$ so that $b^M$ exceeds $(4d+2)$ times the largest absolute coefficient or constant in any comparison. Split all the sorted exponents at successive gaps larger than $M$. Each resulting cluster has diameter bounded by $(4d+1)M$. Each sums to zero: below a splitting gap preceding exponent $h$, the lower sum has absolute value less than $b^h$ and is divisible by $b^h$, hence vanishes. Take successive differences of these zero partial sums.
+
+Call a cluster free if it contains neither a reference exponent nor the origin. It contains at least two input power terms because its signed sum is zero and all individual coefficients are nonzero. For $q$ free clusters, the remaining input terms have exponents within bounded distance of one of at most $2d+1$ fixed reference positions (including the origin). Specify the least exponent in each free cluster; all other exponents in it lie a bounded distance away. Since the competing summands are nonnegative and at most $t$, these $q$ choices give $O_A(L(t)^q)$ possibilities. Offsets, token coefficients, distances within clusters and assignment to the two summands cost uniformly bounded factors. This bounds the number of physical pairs, regardless of ambiguities of term descriptions.
+
+If $q=d$, the $2d$ input terms are exhausted in free clusters, all summing to zero, so $Dt$ is the sum of two fixed offsets. Excluding finitely many such targets leaves $q\le d-1$. This proves the first bound, enlarging the constant at those finitely many targets. Representations with $q<j$ contribute at most $C L(t)^{j-1}$ in total after one uniform enlargement over $j$. If the threshold is exceeded, choose a representation with $q\ge j$ and erase its free clusters. This leaves $Dt$ as two offsets plus at most $2d-2j$ signed terms with exponents at most $cL(t)$. Counting the possible expressions as $t$ ranges up to $X$ proves the second bound. Coincident values only improve this upper bound.
+\end{proof}
+
+\paragraph{Alternative derivation from unit equations.}
+Here is an independent derivation of both upper bounds, including the uniformity in the target. Fix the finitely many coefficients and offsets in two descriptions from Lemma~\ref{normal}, and put $T=Dt-r-s$. Exclude the finitely many targets for which $T=0$. Partition the power terms together with $-T$ into minimal vanishing subsums. In the block containing $-T$, division by $T$ gives a nondegenerate equation with right-hand side one. Its variables belong to a fixed product of cyclic groups generated by $b$. Theorem~1.1 of \cite{ess} bounds its solutions in terms of the number of variables and the group rank, independently of the coefficients and hence of $T$.
+
+In each other block, divide by one selected power term. Applying the same theorem to the resulting ratios leaves only a bounded number of relative exponent patterns. One common exponent remains free, with $O(L(t))$ possible values. Such a block contains at least two terms. Since the block containing $-T$ contains at least one power term, there are at most $d-1$ free blocks among the at most $2d$ power terms. Summing over the finitely many partitions proves the maximum bound. For the tail estimate, the representations with fewer than $j$ free blocks contribute at most $C L(t)^{j-1}$. If the threshold is exceeded, deleting $j$ or more free blocks from a remaining representation writes $Dt$ using two offsets and at most $2d-2j$ powers with exponents $O(L(t))$. There are $O(L(X)^{2d-2j})$ such expressions below $X$. The excluded fixed targets are absorbed by enlarging the constants. This argument is an application of the classical theorem; the elementary proof above avoids its much more general machinery.
+
+\begin{theorem}\label{sharp}
+For every $d\ge2$ there is an automatic set $A$ of exact logarithmic growth degree $d$ such that for every $1\le j<d$, and all sufficiently large $X$, at least $c_{d,j}(\log X)^{2d-2j}$ targets $t\le X$ satisfy
+\[
+ r_A(t)\ge c_{d,j}(\log X)^j .
+\]
+The targets counted here can be chosen with $\log t\asymp \log X$.
+\end{theorem}
+\begin{proof}
+Fix an integer $B\ge5$, and let $A$ consist of the nonnegative values of signed sums of at most $d$ distinct powers of $B$, each coefficient either $1$ or $-1$, including zero. Such a signed digit word has unique value among all words with digits $0,\pm1$ apart from leading zeros: at the least differing position the nonzero digit difference has absolute value below $B$. Every positive value with highest exponent $k$ is at least $B^k-\sum_{i<k}B^i$, so the exponent is $O(\log(2+x))$. This yields the degree-$d$ upper growth bound, matched by freely choosing $d$ distinct positive powers. The set is $B$-automatic: membership is expressed in $(\mathbb N_0,+,<)$ augmented by the regular predicate for powers of $B$, by choosing up to $d$ pairwise distinct powers, partitioning according to their signs, and equating $x$ plus the sum of the negative terms to the sum of the positive terms. This uses only fixed finite disjunctions and closure of automatic predicates under first-order formulas.
+
+For large $L$, choose $2(d-j)$ distinct exponents from $[\lceil L/2\rceil,L)$. Let $t$ be the sum of their powers. All these targets are different. Partition their powers in increasing order into two groups of $d-j$ terms with sums $H_1,H_2$, in that order. For each set of $j$ distinct lower exponents in $[0,\lceil L/2\rceil)$, write $S$ for the sum of their powers and form
+\[
+ (H_1+S,\ H_2-S).
+\]
+Both marks are positive by dominance of a highest power and each uses exactly $d$ distinct positions. Different $S$ give different unordered pairs: the mark $H_1+S$ has only positive coefficients, whereas the unique signed expansion of $H_2-S$ contains negative coefficients. There are $\gg_{d,j} L^j$ choices for $S$ and $\gg_{d,j}L^{2d-2j}$ distinct targets, with $B^{L/2}\le t<B^L$. Taking $L=\lfloor\log_B X\rfloor$ proves the claim for every sufficiently large $X$. For $j=d-1$ this also shows that the upper exponent $d-1$ for the maximum multiplicity cannot be decreased.
+\end{proof}
+
+\paragraph{Finite checks.} Direct unordered integer pair enumeration and a separate signed-column dynamic program agreed at each target from 0 to 699, in bases 5 and 7 at each rank from 1 to 4 (5,600 comparisons). For the sharpness construction the checker inspected every choice of the indicated high positions from a pool of $2(d-j)+2$ consecutive positions, independently choosing the low positions from seven consecutive places, in base 5 for $2\le d\le5$ and $1\le j<d$. This gave 170 targets and 2,632 exhibited unordered pairs; the dynamic program computed the complete multiplicity of each target. These finite checks exercise the construction and the digit arithmetic. The universal bounds are proved by Lemma~\ref{normal} and the cluster argument.
+
+\section*{AI-use disclosure and verification status}
+OpenAI Codex (GPT-family models) developed the proofs and computational checks under the author's direction. An independent AI-assisted mathematical audit and a separate enumeration of 80 sharpness targets were completed. Human mathematical review, historical priority, and Lean formalization remain outstanding. The finite checks do not replace the universal proofs. 
+
+\begin{thebibliography}{9}
+\bibitem{ab} Seda Albayrak and Jason P. Bell, \emph{Quantitative estimates for the size of an intersection of sparse automatic sets}, sparse regular-language numerical parametrizations in Propositions 2.1--2.2. \href{https://arxiv.org/abs/2304.09223}{arXiv:2304.09223}.
+\bibitem{ess} J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt, \emph{Linear equations in variables which lie in a multiplicative group}, Annals of Mathematics \textbf{155} (2002), 807--836, Theorem 1.1. \href{https://arxiv.org/abs/math/0409604}{arXiv:math/0409604}.
+\bibitem{thesis} Seda Albayrak, \emph{Sparse Automatic Sets}, Ph.D. thesis, University of Waterloo (2020), Chapter 5. \href{https://hdl.handle.net/10012/16514}{Institutional repository}.
+\bibitem{ws} Andreas Weber and Helmut Seidl, \emph{On the degree of ambiguity of finite automata}, Theoretical Computer Science \textbf{88} (1991), 325--349. \href{https://doi.org/10.1016/0304-3975(91)90381-B}{doi:10.1016/0304-3975(91)90381-B}.
+\end{thebibliography}
+\end{document}

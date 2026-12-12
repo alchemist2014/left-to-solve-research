@@ -1,0 +1,162 @@
+{
+  "integer_crosscheck": [
+    {
+      "base": 5,
+      "rank": 1,
+      "targets": 700,
+      "marks": 6,
+      "maximum": 1
+    },
+    {
+      "base": 5,
+      "rank": 2,
+      "targets": 700,
+      "marks": 25,
+      "maximum": 7
+    },
+    {
+      "base": 5,
+      "rank": 3,
+      "targets": 700,
+      "marks": 59,
+      "maximum": 18
+    },
+    {
+      "base": 5,
+      "rank": 4,
+      "targets": 700,
+      "marks": 87,
+      "maximum": 33
+    },
+    {
+      "base": 7,
+      "rank": 1,
+      "targets": 700,
+      "marks": 5,
+      "maximum": 1
+    },
+    {
+      "base": 7,
+      "rank": 2,
+      "targets": 700,
+      "marks": 17,
+      "maximum": 6
+    },
+    {
+      "base": 7,
+      "rank": 3,
+      "targets": 700,
+      "marks": 33,
+      "maximum": 12
+    },
+    {
+      "base": 7,
+      "rank": 4,
+      "targets": 700,
+      "marks": 41,
+      "maximum": 14
+    }
+  ],
+  "sharp_family_exact_counts": [
+    {
+      "rank": 2,
+      "j": 1,
+      "targets": 6,
+      "constructed_pairs_per_target": 7,
+      "true_multiplicity_range": [
+        16,
+        20
+      ]
+    },
+    {
+      "rank": 3,
+      "j": 1,
+      "targets": 15,
+      "constructed_pairs_per_target": 7,
+      "true_multiplicity_range": [
+        49,
+        61
+      ]
+    },
+    {
+      "rank": 3,
+      "j": 2,
+      "targets": 6,
+      "constructed_pairs_per_target": 21,
+      "true_multiplicity_range": [
+        107,
+        173
+      ]
+    },
+    {
+      "rank": 4,
+      "j": 1,
+      "targets": 28,
+      "constructed_pairs_per_target": 7,
+      "true_multiplicity_range": [
+        165,
+        205
+      ]
+    },
+    {
+      "rank": 4,
+      "j": 2,
+      "targets": 15,
+      "constructed_pairs_per_target": 21,
+      "true_multiplicity_range": [
+        358,
+        566
+      ]
+    },
+    {
+      "rank": 4,
+      "j": 3,
+      "targets": 6,
+      "constructed_pairs_per_target": 35,
+      "true_multiplicity_range": [
+        429,
+        917
+      ]
+    },
+    {
+      "rank": 5,
+      "j": 1,
+      "targets": 45,
+      "constructed_pairs_per_target": 7,
+      "true_multiplicity_range": [
+        581,
+        721
+      ]
+    },
+    {
+      "rank": 5,
+      "j": 2,
+      "targets": 28,
+      "constructed_pairs_per_target": 21,
+      "true_multiplicity_range": [
+        1221,
+        1921
+      ]
+    },
+    {
+      "rank": 5,
+      "j": 3,
+      "targets": 15,
+      "constructed_pairs_per_target": 35,
+      "true_multiplicity_range": [
+        1541,
+        3167
+      ]
+    },
+    {
+      "rank": 5,
+      "j": 4,
+      "targets": 6,
+      "constructed_pairs_per_target": 35,
+      "true_multiplicity_range": [
+        1129,
+        3269
+      ]
+    }
+  ]
+}
