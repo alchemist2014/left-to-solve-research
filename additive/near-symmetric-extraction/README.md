@@ -8,6 +8,10 @@ For example, for difference cap two and exactly three exterior points, a reflect
 
 [Forey, Fresán and Kowalski](https://people.math.ethz.ch/~kowalski/algebraic-sidon-sets.pdf#page=1) already select one mark per noncentral pair in a symmetric Sidon set. Earlier project papers treat [symmetric inputs](https://doi.org/10.5281/zenodo.25128416) and [the one-exterior Sidon case](https://doi.org/10.5281/zenodo.25128825). The point here is to meet all the noncentral deletion constraints simultaneously at the first value of b+k where they can arise.
 
+## One-deletion refinement
+
+A [subsequent written corollary](midpoint/) shows that one deletion always suffices when the midpoint s/2 belongs to the set. Every one-deletion failure must have k ≥ 2, no midpoint and k+1 ≤ b ≤ k²+1. This note and its separate checker postdate the [archived preprint](https://doi.org/10.5281/zenodo.25131730).
+
 ## Evidence
 
 The general proof uses an exact finite calculation of integer inequalities. It imposes no bound on the coordinates in A. On Linux with Python 3.10 or later and bubblewrap, run each from this directory.
