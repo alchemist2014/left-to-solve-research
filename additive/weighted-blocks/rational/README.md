@@ -1,0 +1,9 @@
+# Exact verification of the rational phase splice
+
+Run `sh check.sh` on Linux with bubblewrap and Python 3.9+. The calculation is offline and uses the standard library at nice 19. The phase of a rational number x is the fraction x modulo 1. For coprime a>b>1 put r=a/b. For each J≥2 the code computes the CRT multiplier s=1+a^J j, where a^(J+1)j≡b−a mod b^J.
+
+* For −J≤t≤0 the difference (s−1)r^t is integral.
+* For 1≤t≤J the difference s r^t−r^(t−1) equals a^(t−1)(as−b)/b^t and is integral.
+* Since s≡1 mod a and as≡b mod b², gcd(s,a)=gcd(s/b,b)=1. Thus the denominator of s r^t is a^(−t) on t<0 and b^(t−1) on t>0, including outside the chosen window. Consequently, if only finitely many roots of unity are zeros of the projected Laurent polynomial, J can be chosen large enough to cut off both tails. For analytic orders along a real multivariate frequency direction the literal phase equality in the window ensures equality of every derivative after rescaling the variable on the positive tail. A univariate root multiplicity alone need not measure those directional orders.
+
+The saved JSON covers 3,240 literal phase comparisons, 1,944 tail-order checks, and three nontrivial exact order profiles at r=3/2. For each profile first choose nonnegative integers m_u and an exponent set E, and form v_t=Σ_{e∈E}m_(t+e). Hence v_0=1 and the total is divisible by h=|E|. Form a product of cyclotomic polynomials at the exact denominators of r^t, raising them to these multiplicities. The program recomputes each order by monic polynomial division over the integers at both sets of phases. The first order at phase zero is duplicated. The sums of orders change from 6 to 7 for E={0,1}, from 8 to 9 for E={0,2}, and from 12 to 13 for E={0,1,3}. In each example zeros occur on both sides of t=0. These finite examples test the arithmetic and divisibility steps, without assuming their polynomials are transforms of actual probability laws.

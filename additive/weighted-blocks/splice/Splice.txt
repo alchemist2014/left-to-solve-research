@@ -1,0 +1,43 @@
+theorem finite_shift (f : ℤ → ℕ) (hf : (Function.support f).Finite) (d : ℤ) :
+    (Function.support (fun t => f (t+d))).Finite :=
+
+theorem finite_terms {h : ℕ} (e : Fin h → ℤ) (k M : ℤ → ℕ)
+    (finite : (Function.support M).Finite)
+    (profile : ∀ t : ℤ, ∑ i : Fin h, k (t + e i) = M t)
+    (i : Fin h) : (Function.support (fun t => k (t + e i))).Finite :=
+
+theorem finite_kernel {h : ℕ} (positive : 0 < h) (e : Fin h → ℤ) (k M : ℤ → ℕ)
+    (finite : (Function.support M).Finite)
+    (profile : ∀ t : ℤ, ∑ i : Fin h, k (t + e i) = M t) :
+    (Function.support k).Finite :=
+
+theorem total {h : ℕ} (e : Fin h → ℤ) (k M : ℤ → ℕ)
+    (finite : (Function.support M).Finite)
+    (profile : ∀ t : ℤ, ∑ i : Fin h, k (t + e i) = M t) :
+    (∑ᶠ t : ℤ, M t) = h * (∑ᶠ t : ℤ, k t) :=
+
+theorem finite_splice (p : ℤ) (M N : ℤ → ℕ) (finite : (Function.support M).Finite)
+    (left : ∀ t : ℤ, t ≤ p → N t = M t)
+    (right : ∀ t : ℤ, p < t → N t = M (t-1)) :
+    (Function.support N).Finite :=
+
+theorem duplicate_total (p : ℤ) (M N : ℤ → ℕ) (finite : (Function.support M).Finite)
+    (left : ∀ t : ℤ, t ≤ p → N t = M t)
+    (right : ∀ t : ℤ, p < t → N t = M (t-1)) :
+    (∑ᶠ t : ℤ, N t) = (∑ᶠ t : ℤ, M t) + M p :=
+
+theorem splice_divides {h : ℕ} (e e' : Fin h → ℤ) (k k' M N : ℤ → ℕ)
+    (p : ℤ) (finite : (Function.support M).Finite)
+    (profile : ∀ t : ℤ, ∑ i : Fin h, k (t + e i) = M t)
+    (profile' : ∀ t : ℤ, ∑ i : Fin h, k' (t + e' i) = N t)
+    (left : ∀ t : ℤ, t ≤ p → N t = M t)
+    (right : ∀ t : ℤ, p < t → N t = M (t-1)) :
+    h ∣ M p :=
+
+theorem no_unit_splice {h : ℕ} (many : 2 ≤ h) (e : Fin h → ℤ) (k k' M M' : ℤ → ℕ)
+    (finite : (Function.support M).Finite)
+    (profile : ∀ t : ℤ, ∑ i : Fin h, k (t + e i) = M t)
+    (profile' : ∀ t : ℤ, ∑ i : Fin h, k' (t + e i) = M' t)
+    (left : ∀ t : ℤ, t ≤ 0 → M' t = M t)
+    (right : ∀ t : ℤ, 0 < t → M' t = M (t-1))
+    (unit : M 0 = 1) : False :=

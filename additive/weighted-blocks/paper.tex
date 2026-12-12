@@ -14,11 +14,11 @@
 \DeclareMathOperator{\supp}{supp}
 \title{When nearly maximal weighted sumsets fill arithmetic progressions}
 \author{Jamar Johnson}
-\date{December 12, 2026}
+\date{Version 2, December 12, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Fix nonzero integer coefficients and use the same $n$-element integer set in every position of a linear form. Count the possible inputs up to permutations among equal coefficients. We characterize when the output can attain this bound asymptotically and differ from one arithmetic progression in only a vanishing proportion of entries. After removing a common factor the absolute coefficients must be distinct powers of a common integer base, with exponents tiling a finite initial interval. The scaled inputs then have a unique limiting digit law. For a bounded number of common-step progressions the criterion for powers changes to tiling the two-sided integers. A quantitative obstruction in terms of multiplicative translates of the coefficients gives a lower bound of order $(\log n)^{h/(h+1)}$ on the number of blocks when the relative loss in cardinality is polynomially small and the obstruction applies. For ordinary pair sums the exponent is $2/3$.
+Use the same finite set of integers in every position of a fixed integer linear form. Count inputs up to permutations among equal coefficients. When can the image approach this bound in cardinality and also approximate a bounded number of arithmetic progressions of a common step, up to vanishing relative symmetric difference? For a prime number of nonzero coefficients, or when the ratios of their magnitudes generate a cyclic group, the criterion is as follows. After removal of a common factor, the magnitudes must be distinct powers of a common integer base and the exponents must tile the integers. Whenever such a bounded approximation exists in arity $h$, the multiplicative rank of the ratios is at most the number of prime factors of $h$ counted with multiplicity. We describe the equality case. For just one progression we give a criterion for all arities, requiring a tiling of a finite initial interval, and determine the limiting input law. For ordinary pair sums of $n$ marks, if both the loss from the counting bound and the number of edits are $O(n^{2-\eta})$ for fixed $\eta>0$, at least a constant times $(\log n)^{2/3}$ blocks are required. The argument uses compression, simultaneous returns of exponential sums, and zero multiplicities at rational dilations.
 \end{abstract}
 
 \section{Two approximation problems}
@@ -51,9 +51,19 @@ Under condition 1, write $\ell_n$ for the number of terms of $P_n$, $d_n$ for th
 where the $V_{ju}$ are independent uniform digits in $[\lambda]$.
 \end{theorem}
 
-\begin{theorem}[Boundedly many blocks for powers]\label{power}
-Suppose $|c_i|=g\lambda^{e_i}$ with integers $\lambda\ge2$, $g\ge1$, $e_i\in\Z_{\ge0}$ and $\min_i e_i=0$. There is a nearly maximal sequence with $\min_{d\ge1}b_d(S)$ bounded if and only if the exponents are distinct and $E=\{e_i\}$ tiles $\Z$, that is, $E\oplus B=\Z$ for some $B\subseteq\Z$. In the positive direction one can have $|S|=n^h$ and fixed step $d=g\lambda^{\max E}$.
+Say that $S$ is \emph{approximated by boundedly many blocks} along a sequence if there are finite integer sets $S'$ with $|S\mathbin{\triangle} S'|=o(n^h)$ and steps $d\ge1$ with $b_d(S')$ bounded. Both the step and the block lengths can vary. Equivalently the approximants are unions of a bounded number of progressions of a common step.
+
+\begin{theorem}[Powers of a rational base]\label{power}
+Suppose $|c_i|=g R^{e_i}$ with $g\ge1$ an integer, $R>1$ rational, $e_i\in\Z_{\ge0}$ and $\min_i e_i=0$. A nearly maximal sequence approximated by boundedly many blocks exists if and only if $R$ is an integer, the exponents are distinct and $E=\{e_i\}$ tiles $\Z$, that is, $E\oplus B=\Z$ for some $B\subseteq\Z$. In the positive direction one can have $|S|=n^h$ and bounded $b_d(S)$ for the fixed step $d=gR^{\max E}$.
 \end{theorem}
+
+In particular for two nonzero weights such an approximation is possible exactly when one magnitude is a proper multiple of the other. In the unequal case take exponents 0 and 1. Equal magnitudes are excluded by repeated exponents. For example, for $2A+3A$ with nearly $n^2$ outputs the number of common-step blocks must diverge even if $o(n^2)$ edits are allowed. We write $cA$ for a dilate.
+
+\begin{theorem}[Prime number of summands]\label{prime}
+Suppose $h$ is prime. For arbitrary nonzero integer coefficients a nearly maximal sequence approximated by boundedly many blocks exists if and only if, after dividing their magnitudes by their gcd, we obtain distinct nonnegative integer powers of one integer $\lambda\ge2$ whose exponents tile $\Z$.
+\end{theorem}
+
+For any $h$, existence of the nearly maximal bounded approximation in Theorem~\ref{prime} imposes the following test. Write each magnitude as a vector of prime exponents. Project these vectors to distinct integers by any strictly positive integer linear functional. For each prime $p$ dividing $h$, the polynomial with these integers as exponents and unit coefficients must vanish at a primitive root of unity of some positive power of $p$. Theorem~\ref{rank} bounds the multiplicative rank of the ratios by $\Omega(h)$, the number of prime factors of $h$ counted with multiplicity. Equality requires the magnitudes to have a product structure.
 
 For example $\{0,1,5\}$ tiles $\Z$ by translates through $3\Z$. It cannot tile an initial interval. In a tiling of an initial interval, the length would be at least six. A complement must contain 0 and 2, exclude 1 and 3, and contain 4. The sum 5 then occurs twice. Thus $A+2A+32A$ can be maximal with boundedly many blocks, yet cannot even approximate one progression as in Theorem~\ref{one}. Here $2A$ and $32A$ denote dilates.
 
@@ -65,21 +75,28 @@ For general coefficients put $M=\max_i|c_i|$, $r_i=|c_i|/M$ and let $\Gamma$ be 
 In particular a repeated ratio is impossible in a solution, since any nonzero value would then be counted twice somewhere.
 
 \begin{theorem}[Quantitative obstruction]\label{quant}
-If \eqref{tile} has no solution, some constant $K>0$ depending only on $c$ satisfies, for every nonempty $A$ and every step $d\ge1$,
+If \eqref{tile} has no solution, some constant $K>0$ depending only on $c$ satisfies
 \[
- \frac1n+\frac{U-|S|}{n^h}\ \ge\ \exp\bigl(-K b_d(S)^{1+1/h}\bigr).
+ \frac1n+\frac{U-|S|+|S\mathbin{\triangle}S'|}{n^h}
+ \ \ge\ \exp\bigl(-K b^{1+1/h}\bigr)
 \]
+for every nonempty $A$, every $d\ge1$, every integer $b\ge1$ and every finite $S'\subseteq\Z$ with $b_d(S')\le b$.
 \end{theorem}
 
 \begin{corollary}
-For fixed $\eta>0$, if $\binom{n+1}{2}-|A+A|=O(n^{2-\eta})$, then $\min_d b_d(A+A)\gg_\eta(\log n)^{2/3}$ for all sufficiently large $n$. More generally the lower bound is $\gg_{c,\eta}(\log n)^{h/(h+1)}$ whenever \eqref{tile} is impossible and $U-|S|=O(n^{h-\eta})$.
+Let $\eta>0$ be fixed. If $\binom{n+1}{2}-|A+A|=O(n^{2-\eta})$, then after adding or removing $O(n^{2-\eta})$ values, the resulting set has $\gg_\eta(\log n)^{2/3}$ blocks at every step for all sufficiently large $n$. More generally the lower bound is $\gg_{c,\eta}(\log n)^{h/(h+1)}$ whenever \eqref{tile} is impossible and $U-|S|+|S\mathbin{\triangle}S'|=O(n^{h-\eta})$.
 \end{corollary}
-Indeed the ratios for the ordinary sum are both 1, and taking logarithms gives the assertion. The rate hypothesis is important.
+Indeed the ratios for the ordinary sum are both 1, and taking logarithms gives the assertion. The rate hypothesis is important. For the two distinct weights 2 and 3 the ratio equation has a solution by alternating along the powers of $3/2$. The additional obstruction needed for this case is proved in Section~\ref{splice}.
 
 \paragraph{Earlier work.}
 Problem 5 of Erd\H{o}s, S\'ark\"ozy and S\'os \cite{ess} asks about blocks of sums of nearly Sidon sets. The unsigned divergence proof in \cite{prior} uses compression. Davis \cite{davis} extended it to signs by translating a small disc to find one simple zero, and constructed examples with arbitrarily slow divergence. Those arguments motivate Section~\ref{quantsec}. We use simultaneous dilations of the disc and keep track of the cost of returning the phases. Our lower bound is in terms of the cardinality deficit. We make no assertion of an optimal rate.
 
 Kiss and S\'andor \cite[Theorem 1.1 and Lemma 2.1]{ks} classify the positive coefficients giving exact unique representations of every nonnegative integer by a common set and provide finite digit constructions. The exact positive interval problem is closely linked. If $A$ has minimum zero and a positive form represents $[L]$ uniquely with $L\ge2$ and no other outputs, representation of 1 forces a coefficient 1, so $A\subseteq[L]$. Finite base-$L$ strings with digits in $A$ give unique representations of every nonnegative integer by applying the form at each digit without carries. We credit the exact digit method to this earlier literature. Our inverse hypothesis allows missing values, collisions and arbitrarily remote extra values. The proof uses the classical description of convolution factors of a uniform distribution due to Lewis \cite{lewis}, as presented by Gabardo and Lai \cite{gl}.
+
+Ru\'e and Spiegel \cite{rs} study eventual constancy of representation counts for a fixed infinite set, building on earlier work of Cilleruelo and Ru\'e. Their use of multiplicities at roots of unity for products of dilated generating functions is particularly relevant here. We allow the finite input to vary with its size. For an example where the cardinality condition for $2A+3A$ holds exactly, take $A$ with digits 0 and 1 in $t$ base-four positions starting at zero. The output digits $0,2,3,5$ are distinct modulo four, so successive reduction gives $4^t$ different outputs. Scaling by $4^{-t}$ gives the finite truncations of the Guthrie-Nymann Cantorval \cite{mm}. The obstruction of Theorem~\ref{power} applies to every nearly maximal family for these two coefficients.
+
+\paragraph{Changes in this version.}
+Compared with the \href{https://doi.org/10.5281/zenodo.25138700}{first version}, we allow errors in the block decomposition, treat nonintegral rational bases, and give the prime-arity theorem and further necessary conditions. We retain the one-progression argument and the finite distance calculation.
 
 \section{From a near progression to a uniform law}
 There is a useful comparison of finite measures. If $X_1,\ldots,X_h$ are independent uniforms on $A$, the law of $\sum_i c_iX_i$ differs from mass $C/n^h$ at every distinct output by at most
@@ -156,33 +173,47 @@ There is at most one such law. In the $j$th moment of the weighted sum, its $j$t
 \section{Counting blocks by simultaneous returns}\label{quantsec}
 We prove Theorem~\ref{quant}. Suppose \eqref{tile} is impossible. There is a finite nonempty $Q\subset\Gamma$ such that the equations for $q\in Q$ alone are impossible. Otherwise take a diagonal subsequence of binary labelings satisfying longer finite lists in the countable group. Equivalently use compactness of the product of the two-point spaces. We can also forbid solutions in nonnegative integers on this finite list, since any entry appearing in an equation must be zero or one.
 
-Put $b=b_d(S)$, $N=n^h$ and $\Delta=1/n+(U-|S|)/N$. Constants in this section may depend on $c$ and the fixed $Q$. Write $X\ll Y$ for $|X|\le C_0Y$ with such a constant. It suffices to show that $\Delta<\exp(-K b^{1+1/h})$ leads to a contradiction for a sufficiently large fixed $K$.
+\subsection{Compression allowing missing values}\label{compress}
+Write $N=n^h$, $b\ge1$ and $\Delta=1/n+(U-|S|+|S\mathbin{\triangle} S'|)/N$, where $b_d(S')\le b$. Constants here depend only on $c$. Put $X=A/(dN)$, $Y=S'/(dN)$. For $\Delta<1$ each of the at most $b$ blocks of $Y$ has diameter less than two since $|S'|\le(1+\Delta)N$. By \eqref{tv} the output of independent uniforms on $X$ misses $Y$ with probability $O(\Delta)$.
 
-\subsection{Compression using few marks}
-Scale the inputs by $1/(dN)$, denoting the resulting set by $X$. In these coordinates each of the $b$ output blocks has diameter less than one. We first represent each input using a bounded number of members of a small set, up to an error of at most one.
-
-Set $L=2\sum_i|c_i|$. Choose a maximal subset $\{y_1,\ldots,y_r\}\subseteq X$ such that for every nonzero integer vector $v$ supported on at most $2h$ coordinates with $|v_j|\le L$ we have
+We will move the marks into a bounded region in such a way that, with small error in the output distribution, every block moves by translation. Put
 \[
- \left|\sum_j v_j y_j\right|>1.
+ L=2\sum_i |c_i|,\qquad
+ \theta=(K_0 b\Delta)^{1/h}
 \]
-Use the marks of each $h$-subset in increasing index order as inputs to the form. Two different subsets give outputs at distance greater than one. Indeed their difference uses at most $2h$ marks with coefficients bounded by $L$, and a mark belonging to only one subset has a nonzero coefficient. Thus $\binom rh\le b$, so $r\ll b^{1/h}$.
-
-For each $x\in X$ we may write
+with sufficiently large constant $K_0$, and suppose $\theta<1$. Call a list $y$ of distinct marks separated if
 \[
- x=t_x\cdot y+\epsilon_x,\qquad |\epsilon_x|\le1.
+ |v\cdot y|>2
 \]
-Take the trivial representation for selected marks. For any other mark maximality supplies a relation of magnitude at most one which must use that mark with nonzero coefficient. Solve for it. Thus each $t_x$ has at most $2h-1$ nonzero entries, of magnitude at most $L$ with denominators dividing $L!$.
+for every nonzero integral vector $v$ with at most $2h$ nonzero entries, each of magnitude at most $L$. Say that a mark is covered if it is already on the list or if appending it violates separation. Take $r$ least with $\binom rh>b$. Then $r\ll b^{1/h}$.
 
-Replace $y$ in these expressions by variables $y'$ and write $\psi(x)=t_x\cdot y'+\epsilon_x$. For every pair of input tuples $x,x'\in X^h$ whose original outputs belong to the same block, require
+\begin{lemma}\label{sample}
+There is a separated list of fewer than $r$ marks covering at least a proportion $1-\theta$ of $X$.
+\end{lemma}
+\begin{proof}
+Start with the empty list. As long as the uncovered proportion exceeds $\theta$, append a uniform uncovered mark. Stop once the uncovered proportion is at most $\theta$, or after $r$ draws. In the former case complete the sequence to $r$ draws by independent uniform marks of $X$, leaving the list unchanged.
+
+For every draw its conditional law given the past is bounded pointwise by $1/\theta$ times uniform. Thus the joint law on any $h$ fixed distinct draw indices in increasing order is bounded by $\theta^{-h}$ times the independent uniform law. This follows by conditioning first on the past of the last selected draw and iterating. With probability at least $1-O(\binom rh\Delta\theta^{-h})>0$ all such choices give an output in $Y$, by taking $K_0$ sufficiently large.
+
+On this event the separated list cannot have length $r$. The $\binom rh$ outputs from different index subsets would be at distances greater than two from each other, since a mark in the symmetric difference has a nonzero coefficient and subtracting the forms gives an allowed vector. Thus each output would need a different block. This proves the lemma.
+\end{proof}
+
+For a covered $x$ write $x=t_x\cdot y+\epsilon_x$ with $|\epsilon_x|\le2$. This is trivial for a selected mark. Otherwise the relation violating separation must use the new mark with nonzero coefficient, so solve for it. Each $t_x$ has at most $2h-1$ nonzero entries, of magnitude at most $L$ with denominators dividing $L!$.
+
+Replace $y$ in these expressions by variables $y'$ and set $\psi(x)=t_x\cdot y'+\epsilon_x$ on covered inputs, zero on others. A tuple is good if all inputs are covered and its output belongs to $Y$. For every two good tuples $x,x'$ whose original outputs belong to the same block, require
 \[
  \sum_i c_i\bigl(\psi(x_i)-\psi(x'_i)\bigr)=\sum_i c_i(x_i-x'_i).
 \]
-The system is consistent at $y'=y$. After clearing denominators by $L!$ the matrix is integral, each row has bounded absolute sum and the right side after moving the errors across is bounded. Indeed the original output difference has magnitude less than one. All bounds depend only on $c$.
+The system is consistent at $y'=y$. After clearing denominators by $L!$ the matrix is integral, every row has bounded absolute sum and the right side after moving the errors across is bounded. The original output difference has magnitude less than two.
 
-Choose a nonsingular minor of size equal to the rank $s$, set nonpivot variables to zero and solve those $s$ equations. The others follow by consistency. The determinant has absolute value at least one. Hadamard's inequality bounds each cofactor by $O_c(1)^s$. Cramer's rule therefore gives coordinates bounded by $\exp(O_c(r+1))$, also valid in rank zero by using zeroes. Each original output now has a well-defined compressed value, since the equations include all pairs of representations of one output. Each block was translated as a whole. All compressed outputs, including the right endpoints obtained by adding one more step $1/N$, lie in $[-R,R]$ for $R=\exp(C_1 b^{1/h})$. Different blocks may overlap.
+Choose a nonsingular minor of size the rank $s$, set nonpivot variables to zero and solve those $s$ equations. The others follow by consistency. The determinant has absolute value at least one. Hadamard's inequality bounds each cofactor by $O_c(1)^s$. Cramer's rule gives coordinates bounded by $\exp(O_c(r+1))$, also valid in rank zero by using zeroes.
+
+For every block containing a good output, the equations give one translation taking each good output of that block to its value after applying $\psi$ to its inputs. Translate the entire block by this amount. Start any unused block at zero. Different translated blocks may overlap. The compressed inputs, all their weighted outputs, and all translated blocks, including one extra step $1/N$ on the right, lie in $[-R_*,R_*]$ with $R_*=\exp(C_1 b^{1/h})$.
+
+The output law on the compressed inputs differs in total absolute mass by $O(\Delta+\theta)$ from putting mass $C/N$ at each translated point of $Y$, counted with multiplicity. Indeed, before translation the bound $O(\Delta)$ follows from \eqref{tv} by the cost of the edits. Extend the block map arbitrarily off $Y$ and push forward this comparison. The intended output and the pushed-forward one agree on every good tuple. The complement has probability $O(\Delta+h\theta)$, so changing its outputs costs at most twice this probability.
 
 \subsection{An entire function and its approximation}
-Use the complex variable $z$ and set
+To complete Theorem~\ref{quant} assume $\Delta<\exp(-K b^{1+1/h})$. Take $K$ sufficiently large to ensure $\theta<1$ and all the bounds below. Constants may now depend on $Q$ as well. Use the complex variable $z$ and set
 \[
  F(z)=\frac1n\sum_{x\in X}\exp(z\psi(x)),
  \qquad G(z)=\prod_\nu F(c_\nu z),\qquad H(z)=zG(z).
@@ -193,13 +224,13 @@ Thus $G$ is the exponential transform of the compressed output law. Write $a_j$ 
        =z\int e^{tz}\,d\nu(t),\quad
  d\nu=C\sum_j\one_{[a_j,b_j]}(t)\,dt .
 \]
-Here $\nu$ has mass $C|S|/N=1+O(\Delta)$. The comparison \eqref{tv} and spreading each atom of mass $C/N$ uniformly to its right over an interval of length $1/N$ show that
+Here $\nu$ has mass $C|S'|/N=1+O(\Delta)$. The last comparison in Section~\ref{compress} and spreading each atom of mass $C/N$ uniformly to its right over an interval of length $1/N$ show that
 \begin{equation}\label{approx}
- |H(z)-H_0(z)|\ll |z|e^{R|\Re z|}\bigl(\Delta+|z|/N\bigr).
+ |H(z)-H_0(z)|\ll |z|e^{R_*|\Re z|}\bigl(\Delta+\theta+|z|/N\bigr).
 \end{equation}
 For the spreading error integrate the derivative $ze^{tz}$ on the real segment between the atom and each point replacing it.
 
-Let $\rho=\kappa/R$ with fixed $0<\kappa<1/2$ so small that $(\max Q)\kappa<1/20$. For $|w|\le\rho$, $q\in Q$, the integral formula and $|e^u-1|\le |u|e^{|u|}$ give
+Let $\rho=\kappa/R_*$ with fixed $0<\kappa<1/2$ so small that $(\max Q)\kappa<1/20$. For $|w|\le\rho$, $q\in Q$, the integral formula and $|e^u-1|\le |u|e^{|u|}$ give
 \[
  |H_0(qw)-qw|\le |qw|/4
 \]
@@ -216,12 +247,12 @@ Since $\log H_*\ll b^{1/h}$, the stated upper bound on $T$ follows. On $|w|=\rho
 \[
  |H_0(q(iT+w))-H_0(qw)|\le 2C \tau e^{1/20}\rho < q\rho/4.
 \]
-By \eqref{approx}, $N^{-1}\le\Delta$ and the bound on $T$, the difference between $H$ and $H_0$ at $q(iT+w)$ is $\ll\exp(2C_2 b^{1+1/h})\Delta$. Increasing $K$ makes this less than $q\rho/4$ simultaneously for all $b\ge1$. Rouch\'e's theorem, comparing with $qw$, now gives one zero of $H$ in each disc $q(iT+\{|w|<\rho\})$. The discs avoid zero, so the same is true of $G$.
+By \eqref{approx}, $N^{-1}\le\Delta$ and the bound on $T$, the difference between $H$ and $H_0$ at $q(iT+w)$ is $\ll\exp(2C_2 b^{1+1/h})(\Delta+\theta)$. Increasing $K$ makes this less than $q\rho/4$ simultaneously for all $b\ge1$, since $\theta\le(K_0 b)^{1/h}\exp(-K b^{1+1/h}/h)$ and $1/\rho=\exp(O(b^{1/h}))$. Rouch\'e's theorem, comparing with $qw$, now gives one zero of $H$ in each disc $q(iT+\{|w|<\rho\})$. The discs avoid zero, so the same is true of $G$.
 
 Let $k(x)$ be the number of zeros of $F$, counted with multiplicity, in the disc $Mx(iT+\{|w|<\rho\})$ for $x\in\Gamma$. Negative coefficients reflect this disc to its complex conjugate, where the count agrees by reality of the input coordinates. The product for $G$ gives $\sum_i k(qr_i)=1$ for every $q\in Q$. The discs need not be disjoint. This contradicts the defining property of $Q$ and proves Theorem~\ref{quant}.
 
-\section{When the coefficients are powers}
-For $|c_i|=g\lambda^{e_i}$ let $l=\max E$. If the exponents repeat, \eqref{tile} is impossible. Otherwise it is equivalent to a translation tiling of $\Z$ by $E$. Indeed identify $r_i$ with $e_i-l$ in the subgroup $H$ of $\Z$ they generate. Under this identification \eqref{tile} asks for a complement of $l-E$ in $H$. A complement in $H$ can be copied to every coset. Conversely a complement in $\Z$ restricts to one in $H$ since $l-E\subseteq H$. Reflection and translation preserve tiling. Thus the necessity in Theorem~\ref{power} follows from Theorem~\ref{quant}.
+\section{Integer powers}\label{integerpowers}
+For $|c_i|=g\lambda^{e_i}$ let $l=\max E$. If the exponents repeat, \eqref{tile} is impossible. Otherwise it is equivalent to a translation tiling of $\Z$ by $E$. Indeed identify $r_i$ with $e_i-l$ in the subgroup $H$ of $\Z$ they generate. Under this identification \eqref{tile} asks for a complement of $l-E$ in $H$. A complement in $H$ can be copied to every coset. Conversely a complement in $\Z$ restricts to one in $H$ since $l-E\subseteq H$. Reflection and translation preserve tiling. Thus the necessity for integer bases in Theorem~\ref{power} follows from Theorem~\ref{quant}.
 
 Suppose $E\oplus B=\Z$. For $t>l$ take $A$ with arbitrary base-$\lambda$ digits at positions $B\cap[t]$ and zeroes elsewhere. These sets grow without bound since every interval of length $l+1$ contains a member of $B$. The occupied positions in the output with positive normalized coefficients are exactly $E+(B\cap[t])$, with all digits chosen freely and uniquely. They include all positions from $l$ through $t-1$ and lie in $[t+l]$. Fix the digits below $l$ and at or above $t$. Each of at most $\lambda^{2l}$ choices gives a single block of step $\lambda^l$. Signs translate the result, and the common factor scales the step by $g$. This proves sufficiency.
 
@@ -232,8 +263,283 @@ Take $E=\{0,1,5\}$, $B=3\Z$, $t=3j$, $N=\lambda^{3j}$ and $j\ge1$. In the unsign
 \]
 A progression of $N$ terms with step less than $\lambda^2$ can meet only one group. A larger step, including equality, gives at most $\lceil N/\lambda^2\rceil=N/\lambda^2$ hits per group. The best overlap is therefore exactly $N/\lambda$, attained by $[N]$. The distance in symmetric difference to any $N$-term progression is at least $2N(1-1/\lambda)$. For a progression of arbitrary length it is at least $N(1-1/\lambda)$, since resizing to $N$ costs at most the original distance. This explicit bound concerns the displayed construction. The impossibility in Theorem~\ref{one} applies to every sequence for these weights.
 
+\section{Limits of approximate block decompositions}\label{splice}
+Suppose there is a nearly maximal sequence approximated by boundedly many blocks. We derive a common analytic identity. Apply Section~\ref{compress} with fixed $b$ and $\Delta\to0$. Thus $\theta\to0$ and all supports stay in a fixed bounded interval. Pass to a subsequence on which the compressed input laws converge weakly, the number of blocks is fixed and all translated endpoints converge. By the comparison above, spreading each atom over its right-hand step, the output limit has density $C$ times a sum of finitely many interval indicators. The intervals can overlap and some may have length zero. The limit has mass one.
+
+Taking exponential transforms and denoting the transform of the limiting input law by $F$, we obtain
+\begin{equation}\label{identity}
+ H(z)=z\prod_i F(c_i z)=\sum_{\alpha\in I} d_\alpha e^{\alpha z},
+ \qquad H(0)=0,\quad H'(0)=1,
+\end{equation}
+where $I$ is a finite set of distinct real frequencies and $d_\alpha$ are nonzero integers. The coefficients come from interval endpoints. The functions are entire and $F(\bar z)=\overline{F(z)}$. By the quantitative obstruction all magnitudes are distinct.
+
+Write the frequencies as $\alpha=u_\alpha\cdot\beta$, with $u_\alpha\in\Z^m$ and the real entries of $\beta$ linearly independent over the rationals. This is possible by taking a basis of the rational span and clearing denominators. Put
+\[
+ P(X)=\sum_{\alpha\in I}d_\alpha X^{u_\alpha},\qquad
+ f(x)=P(\exp x),
+\]
+with vector arguments and coordinatewise exponential. Thus $H(z)=f(\beta z)$.
+
+\paragraph{Simultaneous phase limits.}
+For finitely many nonzero rationals $q$ and any real vector $\omega$, one can choose $T\to+\infty$ with
+\begin{equation}\label{phase}
+ H(q(iT+z))\longrightarrow f(iq\omega+q\beta z)
+\end{equation}
+locally uniformly. Indeed take a common denominator $D$ of the $q$. The continuous line $T\beta$ visits each neighborhood of $\omega$ modulo $2\pi D$ arbitrarily late. To see this, each nonconstant torus character has time average zero along the line by rational independence. Trigonometric polynomial approximation gives the corresponding assertion for continuous functions, in particular a nonnegative bump supported in the neighborhood with positive integral. Convergence in \eqref{phase} follows term by term. No limiting function here vanishes identically, by independence of the distinct exponential functions.
+
+\subsection{Nonintegral rational powers}
+We first give a direct argument for rational bases. Suppose $R=a/b>1$ with $a,b$ coprime and $b>1$, and $|c_i|=gR^{e_i}$ as in Theorem~\ref{power}. Choose $v\in\Z^m$ with distinct $u_\alpha\cdot v$, avoiding finitely many hyperplanes. Use $\omega=2\pi v$ and scales $q=R^t$, $t\in\Z$. Let
+\[
+ M_t=\operatorname{ord}_{z=0} f(2\pi i R^t v+R^t\beta z),
+\]
+where the order is zero if the value is nonzero. Then $M_0=1$. The profile $M_t$ has finite support. At zero the values are obtained by evaluating the nonzero Laurent polynomial $P(X^{v_1},\ldots,X^{v_m})$ at $X=e^{2\pi i R^t}$. Its argument has order $b^t$ for $t>0$ and $a^{-t}$ for $t<0$. Both grow without bound on their respective tails.
+
+For every $J$ we can realize a second profile on $-J\le t\le J$. Choose an integer $s$ such that
+\[
+ s\equiv 1\pmod{a^J},\qquad as\equiv b\pmod{b^J}.
+\]
+This is possible by coprimality and the Chinese remainder theorem. Use $2\pi sv$ for the target. For $-J\le t\le0$, $sR^t-R^t$ is an integer. For $1\le t\le J$, $sR^t-R^{t-1}$ is an integer. In the latter case rescaling the variable by $R$ preserves the order. Thus the second profile equals $M_t$ through zero and $M_{t-1}$ thereafter, duplicating the entry $M_0=1$.
+
+Each profile $L_t$ on such a window satisfies
+\begin{equation}\label{orders}
+ L_t=\sum_i k(t+e_i)\qquad(-J\le t\le J)
+\end{equation}
+for some nonnegative integer counts. Choose one small radius $\epsilon>0$ such that every limiting function has just its prescribed number of zeros in $|z|<\epsilon$ and none on the circle. By \eqref{phase} and Rouch\'e's theorem the same counts hold for one sufficiently large $T$ in the translated functions. In \eqref{identity} the prefactor does not vanish in these discs. Let $k(j)$ count zeros of $F$ on $gR^j(iT+\{|z|<\epsilon\})$. The signs make no difference by conjugation.
+
+Prescribe the two finitely supported profiles on $\Z$ in advance as $M_t$ and its duplication at zero. The multiplier $s$ only needs to realize this prescription on the chosen window. Choose $J$ larger than the support radii of both prescribed profiles plus $\max_i e_i$. Set to zero every $k(j)$ which contributes to no nonzero entry on the window. For each remaining $j$, every $j-e_i$ belongs to the window, so \eqref{orders} holds on all of $\Z$ after extension by zero. The sum over $t$ must be divisible by $h$. The two totals differ by one, a contradiction. Together with Section~\ref{integerpowers} this proves Theorem~\ref{power}.
+
+The same argument excludes a larger family. Partition the magnitudes into classes whose pairwise ratios are powers of a given nonintegral rational $R>1$. If the class sizes have a common divisor greater than one, no bounded approximation is possible. Indeed each class gives its own scale $g$ and counts $k$, and the total is a sum of multiples of the class sizes. Nonnegativity permits the same truncation in every class.
+
+\section{A test in prime exponent coordinates}\label{primesec}
+We prove Theorem~\ref{prime}. The use of cyclotomic multiplicities and prime valuations is related to work of Ru\'e and Spiegel \cite{rs} on eventually constant representation functions. Here we must first pass from a real exponential sum to a multiplicity rule on rational scales.
+
+\subsection{The local zero set must be a hyperplane}
+The smooth complex hypersurface $W$ defined locally by $f(x)=0$ near $x=0$ is transverse to the direction $\beta$, since $H'(0)=1$. For complex $\theta$ near zero there is a holomorphic $z(\theta)$ near zero such that
+\[
+ w(\theta)=i\theta+\beta z(\theta)\in W .
+\]
+These points cover a neighborhood of zero in $W$, since for $x\in W$ we may take $\theta=-ix$. We claim $W$ agrees locally with its tangent hyperplane.
+
+Otherwise, for every real $q$ with $|q|\ne1$ and $q\ne0$, the holomorphic function $f(qw(\theta))$ is not identically zero. Indeed vanishing identically would give $qW\subseteq W$ locally. Write $W$ as a graph over its tangent plane. The first nonzero term of its graph function has degree $j\ge2$. Comparing the graph function at $qx$ to $q$ times its value at $x$ forces $q^j=q$, impossible.
+
+Choose a small real $\theta$ avoiding these zeros for every $q=c_i/c_j$ with $i\ne j$. This is possible since the magnitudes are distinct and a holomorphic function vanishing on a real open set vanishes identically. The zero at $z(\theta)$ of $f(i\theta+\beta z)$ is simple by continuity. Apply \eqref{phase} with target $\theta$ at these ratios and at 1. For some small disc around $z(\theta)$ and sufficiently large return times, $H(iT+z)$ has one zero in the disc and all $H(q(iT+z))$ for these ratios have none. The linear prefactor does not vanish there for such large $T$. But if $F(c_i(iT+z))$ supplies the zero, then at $q=c_i/c_j$ the factor with index $j$ supplies one as well. This contradiction proves the claim.
+
+The hyperplane is of the form $v\cdot x=0$ with $v$ a primitive integral vector. Indeed restrict the exponentials in $f$ to that hyperplane. Two distinct exponent vectors must agree on it, since otherwise restriction to a generic line gives independent exponentials. For $m=1$ simply use $v=1$. Thus a nonzero difference of integral vectors supplies a normal, and $v\cdot\beta\ne0$.
+
+\subsection{Multiplicities depending only on the denominator}
+Complete $v$ to the rows of a unimodular matrix. In the resulting monomial coordinates $Y_1=X^v,Y_2,\ldots,Y_m$ write the same Laurent polynomial as $\widetilde P$. For a positive integer $d$ let $m_d$ be the multiplicity of the cyclotomic factor $\Phi_d(Y_1)$ in $\widetilde P$. Only finitely many are nonzero and $m_1=1$ by the hyperplane and transversality. For any primitive $d$th root $\xi$, the multiplicity of $Y_1-\xi$ is exactly $m_d$, by applying cyclotomic irreducibility to each coefficient in the other variables.
+
+Choose $u\in\Z^m$ with $v\cdot u=1$. For a finite list of positive rationals $q$, take $\theta$ real and small in $v^\perp$ and use $\omega=2\pi u+\theta$ in \eqref{phase}. In the limiting function at $z=0$ the first monomial coordinate is $e^{2\pi iq}$, while the remaining coordinates sweep an open patch of the unit torus as $\theta$ varies. Write $\xi=e^{2\pi iq}$ and let $d$ be the reduced denominator of $q$. After division by $(Y_1-\xi)^{m_d}$, evaluating the quotient at $Y_1=\xi$ gives a nonzero Laurent polynomial in the remaining coordinates. It cannot vanish identically on the patch, by uniqueness of trigonometric polynomials. Thus a single choice of $\theta$ avoids any further zero for every listed $q$. This includes $m=1$ when there are no remaining coordinates. As the first coordinate varies with nonzero derivative $qv\cdot\beta$ times its value, the order in $z$ is precisely $m_d$.
+
+Let $p_1,\ldots,p_s$ be the primes in the magnitudes, and write $v_i$ for the vector of prime exponents of $|c_i|$. The distinct magnitudes guarantee $s>0$. For $x\in\Z^s$ set
+\[
+ q_x=\prod_j p_j^{x_j},\qquad M(x)=m_{\prod_j p_j^{\max(0,-x_j)}}.
+\]
+The disc argument of \eqref{orders} at any finite list of these scales gives
+\begin{equation}\label{lattice}
+ M(x)=\sum_{i=1}^h k(x+v_i).
+\end{equation}
+Indeed $k(y)$ counts zeros of $F$ on the disc scaled by $q_y$, using conjugation for negative coefficients. A single nonnegative integer function $k$ works for all $x$ by a diagonal subsequence on growing boxes. Every count used is bounded by $\max_d m_d$ and unused entries can be set to zero.
+
+\subsection{Projection to one variable}
+Both $M$ and $k$ are bounded and supported in translates of the nonnegative orthant, the latter by \eqref{lattice}. The Laurent series
+\[
+ P_0(X)=\prod_{j=1}^s(1-X_j)\sum_x M(x)X^x
+\]
+is a Laurent polynomial over the integers, with $P_0(1,\ldots,1)=1$. Indeed on each coordinate $M$ is constant from zero onwards with the others fixed. The product takes one backward difference in each coordinate, giving finite support. Summing by telescoping gives the constant value on the nonnegative orthant, namely $m_1$.
+
+Take any $w\in\Z_{>0}^s$. Substitute $X_j=t^{w_j}$ to obtain
+\begin{equation}\label{proj}
+ P_0(t^w)=\prod_j(1-t^{w_j})\left(\sum_i t^{-w\cdot v_i}\right)\sum_x k(x)t^{w\cdot x}.
+\end{equation}
+There are finitely many terms per exponent. The last series converges absolutely for $0<|t|<1$. The gcd of the multiplicities of the distinct projected values $w\cdot v_i$ must be one, since it divides every coefficient on the left and hence their sum. In particular the projections cannot all agree.
+
+Suppose they are all distinct and set $a_i=\max_j(w\cdot v_j)-w\cdot v_i$. The polynomial $D(t)=\sum_i t^{a_i}$ is monic with constant coefficient one and $D(1)=h$. For each prime $p\mid h$ some monic irreducible factor $Q$ over the integers has $p\mid Q(1)$. It cannot have a root of modulus less than one. Such a root is nonzero and by \eqref{proj} would force $Q$ to divide $P_0(t^w)$ after clearing negative exponents, contradicting its value at 1 since the divisor is monic. Since $|Q(0)|=1$, all roots have modulus one. They are roots of unity by Kronecker's theorem. Indeed the monic polynomials whose roots are the $n$th powers of the roots have bounded integer coefficients, so the powers of each root take only finitely many values. As $\Phi_m(1)$ for $m>1$ is the prime $p$ for a power of $p$ and is one off prime powers, $Q=\Phi_{p^a}$ for some $a\ge1$. The values at one follow inductively from $\prod_{d\mid m,\,d>1}\Phi_d(1)=m$. Applying this argument to each factor whose value at 1 is divisible by $p$ gives exactly $\operatorname{ord}_p(h)$ factors of $p$-power order counted with multiplicity. Reciprocating $D$ gives the asserted projection test.
+
+\subsection{Prime arity}
+Now let $h=p$ be prime. Reduce the exponents of $D$ modulo $p^a$. The resulting polynomial is divisible by
+\[
+ \Phi_{p^a}(t)=\sum_{j=0}^{p-1} t^{jp^{a-1}} .
+\]
+The quotient has degree less than $p^{a-1}$, so its coefficients repeat without overlap in the product. They are nonnegative integers summing to one. Thus all $p$ exponents are congruent modulo $p^{a-1}$ and distinct modulo $p^a$. Every nonzero projected pair difference has the same $p$-adic valuation.
+
+If two differences $u,v$ of prime vectors are linearly independent, choose an integer vector $w_0$ with $w_0\cdot v=0$ and $w_0\cdot u\ne0$. Choose $b$ larger than the $p$-adic valuation of the latter. There is a positive separating vector $w$ congruent to $w_0$ coordinatewise modulo $p^b$, by adding a sufficiently large multiple of $p^b$ times a positive vector separating the finite set. This contradicts equality of valuations. Hence all vectors lie on one line.
+
+Take a primitive integral direction of this line. If it has both positive and negative entries, some strictly positive integral $w$ is perpendicular to it, giving the forbidden constant projection. Orient the direction to have nonnegative entries. The points differ by integer multiples of it. Removing their coordinatewise minimum corresponds to dividing by the gcd. The normalized magnitudes are therefore powers of a common integer base. Theorem~\ref{power} finishes the proof.
+
+\subsection{A rank bound for composite arity}
+
+Let $\Omega(h)$ count prime factors with multiplicity. The multiplicative
+rank of the ratios $|c_i|/|c_j|$ is the dimension over $\mathbb Q$ of the
+span of the differences $v_i-v_j$. Keep the prime coordinates above and put
+\[
+ V=\{v_1,\ldots,v_h\},\qquad D(X)=\sum_{v\in V}X^{-v}.
+\]
+
+\begin{theorem}[Rank and the equality case]\label{rank}
+Suppose a nearly maximal sequence is approximated by boundedly many blocks.
+The multiplicative rank $r$ of the ratios is at most $\Omega(h)$.
+More precisely, the irreducible factors of $D$ over the integer Laurent
+ring with absolute value greater than one at $\mathbf 1=(1,\ldots,1)$
+are, up to units, distinct factors
+\[
+ \Phi_{\ell^a}(X^d),\qquad \ell\ \text{prime},\quad a\ge1,\quad
+ d\in\Z_{\ge0}^s\ \text{primitive and nonzero}.
+\]
+Their values $\ell$ multiply to $h$ and their directions span the space
+of differences.
+
+If $r=\Omega(h)$, write these factors with indices $1\le j\le r$.
+Their directions $d_j$ are independent. There are sets
+$U_j\subset\Z_{\ge0}$ of size $\ell_j$ containing zero, with all members
+congruent modulo $\ell_j^{a_j-1}$ and distinct modulo $\ell_j^{a_j}$,
+such that, for $g=\gcd_i |c_i|$,
+\[
+ \{|c_i|/g:1\le i\le h\}
+   =\left\{\prod_{j=1}^r \lambda_j^{u_j}:u_j\in U_j\right\},
+ \qquad \lambda_j=\prod_{\nu=1}^s p_\nu^{(d_j)_\nu}.
+\]
+This is a necessary condition.
+\end{theorem}
+
+We first give an elementary factor argument. We use the rational case of
+Mann's theorem on roots of unity \cite{mann}, with its short proof included here.
+In a vanishing sum of $k$ roots of unity with nonzero rational
+coefficients and no proper nonempty vanishing subsum, every ratio of two
+roots has order dividing $L_k=\prod_{p\le k,\ p\ {\rm prime}}p$.
+Indeed divide by the first root and let $m$ be the least common multiple
+of the resulting orders. For a prime $p$ dividing $m$, write $p^a$ for
+the exact power dividing $m$ and $\xi$ for a primitive $p^a$th root.
+Group terms according to the exponent of $\xi$ modulo $p$ to obtain
+$\sum_{j=0}^{p-1} b_j\xi^j=0$ over $\mathbb Q(\zeta_{m/p})$, where
+$\zeta_l$ is a primitive $l$th root. At least two groups occur by the
+choice of $m$, and no occupied group vanishes by minimality. By the
+degrees of cyclotomic fields, the degree of $\xi$ over this field is
+$p$ if $a\ge2$, impossible, and $p-1$ if $a=1$. In the latter case
+its minimal polynomial is $\Phi_p$, so every group occurs and $p\le k$.
+
+The following lemma is a special multivariate Kronecker argument. See Boyd \cite{boyd} for the general theory relating cyclotomic factors and Mahler measure. We give a proof using the unit coefficients of $D$.
+
+\begin{lemma}\label{stablefactor}
+Let $Q$ be a nonunit irreducible factor of $D$ in
+$\Z[X_1^{\pm1},\ldots,X_s^{\pm1}]$. If $Q$ has no zero with
+$0<|X_j|<1$ for every $j$, then $Q$ is associated to $\Phi_m(X^d)$
+for a nonzero primitive $d\in\Z_{\ge0}^s$ and an integer $m\ge2$.
+\end{lemma}
+\begin{proof}
+Since $D$ has unit coefficients, $Q$ is primitive and has at least two
+terms. Write $Q=\sum_{a\in I}q_a X^a$. Choose positive integral vectors
+$u,v$ separating both $I$ and $V$ such that for any two independent
+differences $x,y$ from $I$,
+\[
+ (u\cdot x)(v\cdot y)-(u\cdot y)(v\cdot x)\ne0.
+\]
+After choosing $u$ separating the sets, these are just finitely many
+proper hyperplanes to avoid for $v$. For sufficiently large integers
+$N$, $w=u+Nv$ still separates both sets. Remove the lowest power of
+$t$ from $Q(t^w)$ and from $D(t^w)$. The former polynomial divides the
+latter over the integers, so its leading and constant coefficients have
+absolute value one. It has no roots of modulus less than one. All
+its roots are therefore roots of unity as in the projection argument.
+Its degree tends to infinity, whereas the multiplicity of any nonzero
+root is at most $|I|-1$, by applying $(t\,d/dt)^j$ for $0\le j<|I|$
+and using the Vandermonde determinant on the distinct exponents.
+Thus roots $\zeta$ of arbitrarily large order occur.
+
+Split $\sum_{a\in I} q_a\zeta^{w\cdot a}=0$ into minimal vanishing
+subsums. For every difference $x$ within one subsum, the order of
+$\zeta$ divides $L_{|I|}\, w\cdot x$. Two independent such differences,
+even from different subsums, would force this order to divide
+$L_{|I|}$ times the fixed nonzero determinant above, by eliminating
+$N$. Choose the order larger than all these absolute bounds. All
+within-subsum differences are then parallel to one primitive vector $d$.
+On each coset of $\Z d$, write the corresponding terms of $Q$ as
+$X^b Q_b(X^d)$ for a coset representative $b$. Each $Q_b$ vanishes at
+$\zeta^{w\cdot d}$ since each coset is a union of whole subsums.
+Writing $m$ for the order of this root, every $Q_b$ is divisible by
+$\Phi_m$, so $\Phi_m(X^d)$ divides $Q$. This gives association by
+irreducibility, and $m\ne1$ since $D(\mathbf 1)=h$.
+
+If $d$ had entries of both signs, there would be a strictly positive
+vector $y$ perpendicular to $d$. Choosing $|X_j|=e^{-y_j}$ and adjusting
+one argument would make $X^d$ a primitive $m$th root, a contradiction.
+Replace $d$ by $-d$ if needed, using reciprocity of $\Phi_m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rank}]
+Before specialization the identity \eqref{lattice} gives
+\[
+ P_0(X)=D(X)\prod_{j=1}^s(1-X_j)\sum_x k(x) X^x .
+\]
+The series is absolutely convergent on $0<|X_j|<1$ for all $j$.
+Any irreducible factor $Q$ of $D$ having a zero there divides $P_0$.
+Here is a direct justification of this last implication. Clear Laurent monomial
+factors, taking representatives with no coordinate variable as a factor, and suppose that the resulting polynomials $Q,P_0$ are coprime
+over $\mathbb Q$. In rational linear coordinates chosen so that the
+highest homogeneous part of $Q$ is nonzero on the first coordinate
+direction, $Q$ has constant nonzero leading coefficient in that variable.
+By univariate B\'ezout over the rational function field in the other
+coordinates and clearing denominators we have $A Q+B P_0=R$ with
+$R$ a nonzero polynomial in those other coordinates alone. Each nearby
+choice of the other coordinates still gives a nearby zero of $Q$ in the
+domain, by Rouch\'e's theorem on a small circle in the first variable.
+At each such zero $P_0$ vanishes by the identity. This forces $R$ to
+vanish on an open set, which is impossible. Divisibility over the
+integers follows by primitivity.
+
+Since $P_0(\mathbf 1)=1$, any factor of absolute value greater than one
+there must therefore satisfy Lemma~\ref{stablefactor}. The values of the
+cyclotomic polynomials at one give exactly the asserted prime powers and
+the product $h$, counting multiplicity.
+
+No such factor $B=\Phi_{\ell^a}(X^d)$ occurs twice. Otherwise write
+$P_0=B^2 L$, where $L$ is the series for $k$ multiplied by the Laurent
+polynomial $(D/B^2)\prod_j(1-X_j)$. Its coefficients are bounded and
+its support is bounded below in each coordinate. Restrict to one coset
+$b+\Z d$, using the variable $t$ for the index in $b+jd$. The resulting
+series $L_b(t)$ has only finitely many negative terms as $d\ge0$ is
+nonzero. At a primitive $\ell^a$th root $\xi$ it satisfies
+$L_b(\rho\xi)=O_b((1-\rho)^{-1})$ as $\rho\uparrow1$. The Laurent
+polynomial for the corresponding coset of $P_0$ equals
+$\Phi_{\ell^a}(t)^2L_b(t)$, so it vanishes at $\xi$. Thus $\Phi_{\ell^a}$
+divides every such Laurent polynomial. Evaluating at one and adding over
+the finitely many occupied cosets contradicts $P_0(\mathbf 1)=1$.
+
+List the factors in the theorem as $B_j=\Phi_{\ell_j^{a_j}}(X^{d_j})$.
+For any subset $J$ of indices reduce the exponents modulo the subgroup
+$H_J=\sum_{j\in J}\Z d_j$. In the integer group ring of
+$\Z^s/H_J$ the product $\prod_{j\in J} B_j$ becomes the integer
+$\prod_{j\in J}\ell_j$. Hence the number of members of $V$ in each
+coset of $H_J$ is divisible by this product, using $D$ and reversing
+signs. Taking all indices puts $V$ in one coset. Taking a singleton
+shows that each direction is parallel to an actual difference.
+Consequently the directions span the difference space and
+$r\le\Omega(h)$.
+
+In case of equality the directions are independent. Write $V$ in
+integer coordinates in its coset of $\sum_j\Z d_j$. Deleting coordinate
+$j$ leaves a set in which every occupied line parallel to any remaining
+axis $i$ still has at least $\ell_i$ points, by lifting one point and
+using the original line. Induction gives at least $\prod_{i\ne j}\ell_i$
+points in this projection. More generally, a finite nonempty set with
+at least $\ell_i$ points on each occupied line of axis $i$ has at least
+$\prod_i\ell_i$ points, by the same projection and the fiber bound.
+Here equality holds. Each fiber over the projection deleting $j$ has
+exactly $\ell_j$ points, and all projections satisfy equality. In
+particular each individual coordinate takes exactly $\ell_j$ values by
+successive projections. Cardinality now forces the full Cartesian product.
+
+Translate each coordinate set to minimum zero, giving the $U_j$.
+Because the directions are nonnegative, this removes exactly the
+coordinatewise minimum of the original prime exponents, corresponding
+to the gcd. Divisibility of $D$ by $B_j$ on each coset of $\Z d_j$
+gives $\Phi_{\ell_j^{a_j}}(t)\mid\sum_{u\in U_j}t^u$ by reciprocity.
+The reduction modulo $\ell_j^{a_j}$ in the prime arity argument gives
+the stated congruences.
+\end{proof}
+
 \paragraph{Scope.}
-We have not proved sufficiency of \eqref{tile} for a general multiplicative group of rank greater than one. Even for powers, the construction for two-sided tilings uses a common step which can exceed one. The optimal rate in the quantitative obstruction is left open.
+For instance, when $h=4$ and the ratios have rank two, Theorem~\ref{rank} forces the normalized magnitudes to be $1,r,s,rs$ with multiplicatively independent integers $r,s>1$. We leave open the general classification for composite arity with multiplicatively independent ratios, including whether $A+2A+3A+6A$ can be nearly maximal and approximated by boundedly many blocks. The optimal rate in Theorem~\ref{quant} is also open.
 
 \section{An exact distance for digit sets}
 Here is a finite strengthening of the separation calculation. For a finite set of nonnegative positions $F$, let $X_F$ consist of all integers with base-$\lambda$ digits arbitrary on $F$ and zero elsewhere. Let $u$ be the maximum length of a run of consecutive positions in $F$, taking $u=0$ if $F$ is empty.
@@ -266,18 +572,22 @@ Merge overlapping progressions of the same step to make them disjoint. Their sco
 \end{proof}
 
 \section*{Checks and AI use}
-The proofs are written arguments. The \href{https://github.com/alchemist2014/left-to-solve-research/tree/weighted-blocks-v1/additive/weighted-blocks}{verification package} tests all 256 exponent sets containing zero in $[9]$, including the singleton. A binary recurrence and separate exact covers agree. Of these, 24 tile an initial interval, 23 more tile only the two-sided integers and 209 do neither. The code also tests 511 sets of magnitudes, 136 signed constructions and the distance formula for 720 sets of digit positions and the multiple-block variant for 88. These finite checks do not certify the analytic inferences.
+The proofs are written arguments. The \href{https://github.com/alchemist2014/left-to-solve-research/tree/weighted-blocks-v2/additive/weighted-blocks}{verification package} tests all 256 exponent sets containing zero in $[9]$, including the singleton. A binary recurrence and separate exact covers agree. Of these, 24 tile an initial interval, 23 more tile only the two-sided integers and 209 do neither. The code also tests 511 sets of magnitudes, 136 signed constructions and the distance formula for 720 sets of digit positions and the multiple-block variant for 88. The rational phase checks include 3,240 comparisons and 1,944 denominator tests. The projection tests cover all 41,361 sets of distinct magnitudes in $\{1,\ldots,18\}$ of sizes 2, 3, 5 and 7. Of these, 48 pass the classification. These finite checks do not certify the analytic inferences.
 
-Lean checks the step from the one-sided recurrence to a finite direct summand. In the notation of \eqref{oneside}, extend $b$ by zero as indicated and put $k(s)=b_{s-l}$. Then $\sum_{e\in E}k(t+e)=\one_{\{t\ge0\}}$ for every integer $t$. This is the input to \texttt{Prefix.finite\_direct\_summand}. The analytic arguments, quantitative estimate and distance theorem are outside the formalization.
+Lean checks the step from the one-sided recurrence to a finite direct summand. In the notation of \eqref{oneside}, extend $b$ by zero as indicated and put $k(s)=b_{s-l}$. Then $\sum_{e\in E}k(t+e)=\one_{\{t\ge0\}}$ for every integer $t$. This is the input to \texttt{Prefix.finite\_direct\_summand}. The separate theorem \texttt{Splice.splice\_divides} checks that a duplicated value in two finitely supported profiles of the form \eqref{orders} must be divisible by the list length. In particular \texttt{Splice.no\_unit\_splice} rules out duplicating a one. The analytic arguments, quantitative estimate and distance theorem are outside the formalization.
 
-The author directed the research. OpenAI Codex (GPT-6) developed the extensions, proofs, manuscript, verification code and Lean file. Separate AI passes examined the arguments and computations. Independent human review has yet to be confirmed.
+The author directed the research. OpenAI Codex (GPT-6) developed the extensions, proofs, manuscript, verification code and Lean files. Separate AI passes examined the arguments and computations. Independent human review has yet to be confirmed.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{davis} C.~Davis, \href{https://github.com/1337isnot1337/solved-conjectures/tree/830dca49cbc4ed0c1908702b8ac194e28962661e/results/johnson-nearly-sidon-blocks}{Arbitrarily slow growth of the block count in almost maximal sumsets}, GitHub, commit \texttt{830dca49c} (2026).
 \bibitem{ess} P.~Erd\H{o}s, A.~S\'ark\"ozy and V.~T.~S\'os, \href{https://doi.org/10.1006/jnth.1994.1040}{On sum sets of Sidon sets, I}, \emph{J. Number Theory} 47 (1994), 329 to 347. Problem 5, p.~346.
 \bibitem{gl} J.-P.~Gabardo and C.-K.~Lai, \href{https://arxiv.org/abs/1311.2209}{Spectral measures associated with the factorization of the Lebesgue measure on a set via convolution}, Theorem 2.2.
 \bibitem{prior} J.~Johnson, \href{https://doi.org/10.5281/zenodo.24808802}{How many blocks can the sums of a nearly Sidon set form?}, preprint, version 2 (2026).
 \bibitem{ks} S.~Z.~Kiss and C.~S\'andor, \href{https://doi.org/10.1016/j.jcta.2025.106007}{Unique representations of integers by linear forms}. See also \href{https://arxiv.org/abs/2303.09878}{arXiv:2303.09878}, Theorem 1.1 and Lemma 2.1.
 \bibitem{lewis} T.~Lewis, \href{https://doi.org/10.2307/3212219}{The factorisation of the rectangular distribution}, \emph{J. Appl. Probab.} 4 (1967), 529 to 542.
+\bibitem{boyd} D.~W.~Boyd, \href{https://www.sciencedirect.com/science/article/pii/0022314X81900330}{Kronecker's theorem and Lehmer's problem for polynomials in several variables}, \emph{J. Number Theory} (1981).
+\bibitem{mann} H.~B.~Mann, \href{https://doi.org/10.1112/S0025579300005210}{On linear relations between roots of unity}, \emph{Mathematika} 12 (1965), 107 to 117.
+\bibitem{mm} J.~Marchwicki and P.~Miska, \href{https://doi.org/10.1007/s00025-021-01479-2}{On Kakeya Conditions for Achievement Sets}, \emph{Results Math.} 76, article 181 (2021).
+\bibitem{rs} J.~Ru\'e and C.~Spiegel, \href{https://arxiv.org/abs/1802.07597}{On a problem of S\'ark\"ozy and S\'os for multivariate linear forms}, arXiv:1802.07597.
 \end{thebibliography}
 \end{document}

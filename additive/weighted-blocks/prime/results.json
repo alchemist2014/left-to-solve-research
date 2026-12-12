@@ -1,0 +1,211 @@
+{
+  "arity4_1_to_18": {
+    "collinear_no_tile": 3,
+    "collinear_tile": 2,
+    "common_multiplicity": 38,
+    "integer_rectangle": 10,
+    "separating": 3007
+  },
+  "composite_1_to_12": {
+    "4": {
+      "missing_multiplicity": 31,
+      "missing_prime": 446,
+      "passes_sample": 18
+    },
+    "6": {
+      "missing_prime": 922,
+      "passes_sample": 2
+    },
+    "8": {
+      "missing_multiplicity": 30,
+      "missing_prime": 465
+    }
+  },
+  "composite_examples": {
+    "(1, 2, 3, 4)": [
+      "missing_prime",
+      [
+        [
+          [
+            2
+          ]
+        ],
+        [
+          []
+        ],
+        [
+          []
+        ]
+      ]
+    ],
+    "(1, 2, 3, 4, 6, 12)": [
+      "passes_sample",
+      [
+        [
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        [
+          [
+            4
+          ],
+          [
+            9
+          ]
+        ],
+        [
+          [
+            4
+          ],
+          [
+            9
+          ]
+        ]
+      ]
+    ],
+    "(1, 2, 3, 6)": [
+      "passes_sample",
+      [
+        [
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            4
+          ]
+        ],
+        [
+          [
+            2,
+            4
+          ]
+        ]
+      ]
+    ],
+    "(1, 2, 8, 16)": [
+      "passes_sample",
+      [
+        [
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ]
+        ]
+      ]
+    ]
+  },
+  "extra_projection": [
+    11,
+    17,
+    20,
+    1,
+    9,
+    5,
+    7
+  ],
+  "prime": {
+    "2": {
+      "first_obstruction": {},
+      "outcomes": {
+        "constant": 113,
+        "tiles": 40
+      },
+      "total": 153
+    },
+    "3": {
+      "first_obstruction": {
+        "1": 570,
+        "2": 204,
+        "3": 26
+      },
+      "outcomes": {
+        "constant": 3,
+        "no_tile": 6,
+        "separating": 800,
+        "tiles": 7
+      },
+      "total": 816
+    },
+    "5": {
+      "first_obstruction": {
+        "1": 7992,
+        "2": 575
+      },
+      "outcomes": {
+        "separating": 8567,
+        "tiles": 1
+      },
+      "total": 8568
+    },
+    "7": {
+      "first_obstruction": {
+        "1": 31176,
+        "2": 644,
+        "3": 4
+      },
+      "outcomes": {
+        "separating": 31824
+      },
+      "total": 31824
+    }
+  },
+  "primes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17
+  ],
+  "projections": [
+    [
+      1,
+      5,
+      8,
+      14,
+      12,
+      16,
+      17
+    ],
+    [
+      15,
+      18,
+      10,
+      6,
+      4,
+      20,
+      19
+    ],
+    [
+      15,
+      6,
+      17,
+      3,
+      8,
+      14,
+      9
+    ]
+  ],
+  "rows_sha256": "06608aa85d40b90c2f5052f4999f195ddd032129ac6851eaa1a0cedbb89610fd"
+}

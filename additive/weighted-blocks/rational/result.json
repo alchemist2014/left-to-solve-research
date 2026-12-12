@@ -1,0 +1,91 @@
+{
+  "exact_phase_comparisons": 3240,
+  "exact_tail_orders": 1944,
+  "polynomials": [
+    {
+      "exponents": [
+        0,
+        1
+      ],
+      "width": 5,
+      "scale": 5590,
+      "degree": 30,
+      "base_profile": {
+        "-3": 1,
+        "-2": 1,
+        "-1": 1,
+        "0": 1,
+        "1": 1,
+        "2": 1
+      },
+      "spliced_profile": {
+        "-3": 1,
+        "-2": 1,
+        "-1": 1,
+        "0": 1,
+        "1": 1,
+        "2": 1,
+        "3": 1
+      },
+      "original_sum": 6,
+      "spliced_sum": 7
+    },
+    {
+      "exponents": [
+        0,
+        2
+      ],
+      "width": 5,
+      "scale": 5590,
+      "degree": 31,
+      "base_profile": {
+        "-3": 1,
+        "-1": 2,
+        "0": 1,
+        "1": 2,
+        "2": 1,
+        "3": 1
+      },
+      "spliced_profile": {
+        "-3": 1,
+        "-1": 2,
+        "0": 1,
+        "1": 1,
+        "2": 2,
+        "3": 1,
+        "4": 1
+      },
+      "original_sum": 8,
+      "spliced_sum": 9
+    },
+    {
+      "exponents": [
+        0,
+        1,
+        3
+      ],
+      "width": 6,
+      "scale": 21142,
+      "degree": 80,
+      "base_profile": {
+        "-4": 1,
+        "-2": 2,
+        "-1": 3,
+        "0": 1,
+        "1": 3,
+        "2": 2
+      },
+      "spliced_profile": {
+        "-4": 1,
+        "-2": 2,
+        "-1": 3,
+        "0": 1,
+        "1": 1,
+        "2": 3,
+        "3": 2
+      },
+      "original_sum": 12,
+      "spliced_sum": 13
+    }
+  ]
+}
