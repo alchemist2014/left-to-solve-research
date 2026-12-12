@@ -1,0 +1,43 @@
+def row (A : Finset ℤ) (t : ℤ) : Finset ℤ :=
+  A.filter (fun x => t-x ∈ A)
+
+def step (Q : Finset ℤ) (c x : ℤ) : ℤ :=
+  if x ∈ Q then x+c else x
+
+theorem row_mass (A : Finset ℤ) (t : ℤ) :
+    2 * (∑ x ∈ row A t, x) = ((row A t).card : ℤ) * t :=
+
+theorem equal_mass (A : Finset ℤ) (t c : ℤ)
+    (size : (row A t).card = (row A (t+2*c)).card) :
+    ∑ y ∈ row A (t+2*c), y = (∑ x ∈ row A t, x) + ((row A t).card : ℤ) * c :=
+
+theorem inject_shift (P Q U : Finset ℤ) (n c : ℤ)
+    (start : ∀ x ∈ P, x ∈ Q → x+c ∈ Q ∧ x+c ∈ U ∧ x+c ≠ n)
+    (fixP : ∀ x ∈ P, x ≠ 0 → x ∉ Q → x ∈ U)
+    (non : n ∉ P) (hp : 0 ∈ P) (hu : n ∈ U) (size : P.card = U.card) :
+    (∀ x ∈ P.erase 0, step Q c x ∈ U.erase n) ∧
+    (∀ x ∈ P.erase 0, ∀ y ∈ P.erase 0, step Q c x = step Q c y → x=y) ∧
+    (∀ y ∈ U.erase n, ∃ x ∈ P.erase 0, step Q c x = y) :=
+
+theorem balance (P Q U : Finset ℤ) (n c : ℤ)
+    (odd : n%2=1) (even : c%2=0)
+    (hp : 0 ∈ P) (hu : n ∈ U)
+    (mass : ∑ y ∈ U, y = (∑ x ∈ P, x) + (P.card : ℤ) * c)
+    (f : ∀ x ∈ P.erase 0, step Q c x ∈ U.erase n)
+    (inj : ∀ x ∈ P.erase 0, ∀ y ∈ P.erase 0, step Q c x = step Q c y → x=y)
+    (onto : ∀ y ∈ U.erase n, ∃ x ∈ P.erase 0, step Q c x = y) :
+    False :=
+
+theorem ap_impossible (A : Finset ℤ) (n q c : ℤ)
+    (hn : n%2=1) (hq : q%2=1) (hc : c%2=0)
+    (pos : 0 < q) (cp : 0 < c) (dist : q < n)
+    (zero : 0 ∈ A) (top : n ∈ A) (z : n+q-c ∈ A)
+    (nonneg : ∀ x ∈ A, 0 ≤ x)
+    (size : (row A (n+q-c)).card = (row A (n+q-c+2*c)).card)
+    (use : ∀ x ∈ A, x ≠ 0 → n+q-x ∈ A ∨ n+q+c-x ∈ A)
+    (mid : ∀ x ∈ A, ∀ y ∈ A, n+q-c-x ∉ A → n+q+c-x ∉ A →
+      n+q-c-y ∉ A → n+q+c-y ∉ A → x=y)
+    (outer : ∀ x ∈ A, n-x ∉ A → n+q-c-x ∈ A ∧ n+q+c-x ∈ A)
+    (trans : ∀ x ∈ A, x+q ∈ A → n-x ∈ A)
+    (gap : ∀ x ∈ A, x+c ∈ A → n+q-x ∈ A) :
+    False :=

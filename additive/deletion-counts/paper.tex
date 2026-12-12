@@ -9,12 +9,12 @@
 \newcommand{\bad}{\mathcal N}
 \title{Counting one-deletion obstructions for generalized Sidon sets}
 \author{Jamar Johnson}
-\date{Version 2, December 12, 2026}
+\date{Version 3, December 12, 2026}
 \hypersetup{pdftitle={Counting one-deletion obstructions for generalized Sidon sets},pdfauthor={Jamar Johnson}}
 \begin{document}
 \maketitle
 \begin{abstract}
-A finite integer set has one more representation than allowed at a marked sum, and $k$ points have no partner there. At the critical difference cap, how many such sets require two deletions? For fixed $k\ge4$ we give the leading term with an explicit constant and an error one degree lower. The degree is $\lfloor k/2\rfloor$. The leading configurations come from two finite graphs for even $k$ and five for odd $k$, enlarged by independent six-cycles. For an exact span, the leading coefficient has least period 210 for even $k$ and 49140 for odd $k$. For all sufficiently large $k$ and every span $n\ge 10.725k+1000$ we give at least $2^{k/225}$ primitive examples, with a smaller threshold for odd $k$. We classify the failures with three exterior points and give an exact counting procedure with four. With five exterior points, exactly two other sums are excessive in any failure. The proof uses finite calculations on words and rational linear systems, together with stationary random sequences.
+A finite integer set has one more representation than allowed at a marked sum, and $k$ points have no partner there. At the critical difference cap, how many such sets require two deletions? For fixed $k\ge4$ we give the leading term with an explicit constant and an error one degree lower. The degree is $\lfloor k/2\rfloor$. The leading configurations come from two finite graphs for even $k$ and five for odd $k$, enlarged by independent six-cycles. For an exact span, the leading coefficient has least period 210 for even $k$ and 49140 for odd $k$. For all sufficiently large $k$ and every span $n\ge 10.725k+1000$ we give at least $2^{k/225}$ primitive examples, with a smaller threshold for odd $k$. We classify the failures with three exterior points and give an exact counting procedure with four. With five exterior points, exactly two other sums are excessive in any failure. If three other sums are excessive, we determine the difference cap from the parity of $k$ and exclude an arithmetic progression of those three sums. The proof uses finite calculations on words and rational linear systems, together with stationary random sequences.
 \end{abstract}
 
 \section{What is counted}
@@ -429,7 +429,7 @@ Given a specified choice of $h-3$ sites, greedily retain sites from left to righ
 
 
 \section{No common omission in three other sums}\label{parity}
-We finish with a necessary condition for the remaining case. The argument uses no bound on $k$.
+The next two sections give necessary conditions for the remaining case. The argument uses no bound on $k$.
 
 \begin{theorem}
 If one deletion fails and there are three other excessive sums, no mark is missing from all three of their supports.
@@ -470,12 +470,98 @@ The core mark $L_0(c)$ opposite $K_1(c)$ has no $r$-partner $K_0(c-d)$, by maxim
 Finally $L_2(0)$ is in $X$. Its $p$-partner $K_2(c)$ is absent, since adding $q$ would give $K_1(c)$ while its opposite $L_1(c)$ is absent. Thus its $r$-partner $K_2(-d)$ is present. Adding $p$ gives $K_1(c-d)=K_1(d)$, so $K_2(-d)$ is core. Its opposite $L_1(-d)$ is absent because $d<q$, a contradiction.
 \end{proof}
 
-Consequently exactly $2k+2-b$ distinct points are omitted twice, each by a different pair of rows. Existence of a three-row failure for some $k\ge6$ remains open here.
+Consequently exactly $2k+2-b$ distinct points are omitted twice, each by a different pair of rows.
+
+\section{Two restrictions on a four-sum obstruction}
+
+Suppose $|T|=3$ and one deletion fails. Keep the notation of Section 7, including $p<q<r$, $q>0$, $c=q-p$ and $d=r-q$. Say that a mark uses a row if it lies in that row's support. The minimum $-R$ is core and misses $q,r$, hence by Theorem~5 it uses $p$. By Section 2 every other mark uses $q$ or $r$. We use the two implications of Section 7. In particular the pair of rows $q,r$ saturates the gap $d$, so $-R+d$ is absent.
+
+\begin{theorem}\label{noone}
+We have $b=2k-1$ for even $k$ and $b=2k$ for odd $k$.
+\end{theorem}
+\begin{proof}
+By Section 2 and the parity of $b+k$ it suffices to rule out $b=2k+1$. In this case exactly one mark is omitted twice. It is $-R$. Every other core mark uses two noncentral rows. Every exterior mark uses all three.
+
+\paragraph{Endpoints.}
+In the parity class of $R$ the extreme marks sum to $q$. Indeed the smaller uses at least two of the three noncentral labels, all at most the sum of the extremes, and the larger uses at least two, all at least that sum. They use $p,q$ and $q,r$ respectively and are core. Thus the maximum is $R$ and the minimum is $q-R$.
+
+In the other parity class remove $-R$ temporarily. The remaining marks include $Z=R+p$ and $R-q$. Indeed $Z=-R$ would make the entire $p$-row a single diagonal. A mark above $Z$ misses $p$, so is core and at most $R-q$. The maximum is therefore $M=\max(Z,R-q)$. If $M>Z$ it uses $q,r$. Otherwise $M=Z>R-q$ since $p\ne-q$, and $M$ is exterior, so again uses $q,r$. The minimum is $q-M$, because every remaining mark has a partner at $q$ or $r$ distinct from the removed point. It uses $p,q$, possibly with $p$-partner $-R$.
+
+For even $z$ write
+\[
+ K(z)=R-z,\quad L(z)=-R+q+z,\quad
+ P(z)=M-z,\quad N(z)=-M+q+z.
+\]
+Negative offsets are impossible for $K,L,P$. For $N$ the only possible negative offset gives $-R$. In order $p,q,r$ the partner maps are
+\[
+\begin{array}{c|ccc}
+ K(z)&L(z-c)&L(z)&L(z+d)\\
+ L(z)&K(z+c)&K(z)&K(z-d)
+\end{array}
+\]
+with the same rules for $P,N$. All four zero offsets occur, as do $K(c),L(d),P(c),N(d)$.
+
+\paragraph{Case 1. $w=q+p>0$.}
+Here $M=R+p$, $-K(z)=N(z-c)$ and $-P(z)=L(z-w)$. No $K(z)$ occurs for $0<z<c$. Such a mark would be exterior with an impossible $p$-partner. Similarly $P(z)$ is impossible for $0<z<\min(c,w)$.
+
+Both $N(0)$ and $N(d)$ are core, the latter because $N(d)+p=L(d)$. Thus $K(c),K(c+d)$ are core and the gap $d$ between them forces $L(c+d)$. The core mark $K(c)$ already uses $L(0),L(c+d)$ at $p,r$, excluding $L(c)$. Thus $c\ne d$. Also $P(w+c)$ is impossible since its translate by $q$ is $K(c)$ but its opposite $L(c)$ is absent.
+
+\paragraph{Case 1a. $p<0$.}
+We have $0<w<c$. Now $P(w)=R-q$ occurs but lacks its $p$-partner $N(w-c)$. Thus $N(w),N(w+d)$ occur. The mark $N(w)$ lacks its $p$-partner $P(w+c)$ and needs $P(w-d)$ at $r$. The restriction on $P$ forces $w=d$.
+
+Since $L(c+d)+p=N(w+d)$, the mark $L(c+d)$ is core. Its $q,r$ partners $K(c+d),K(c)$ exclude $K(2c+d)$. Hence $N(c+d)$ is absent, since its translate by $p$ is $L(c+d)$ but its opposite is $K(2c+d)$. Thus $P(c)$ lacks its $r$-partner and is core, forcing $L(c-d)$. This mark has no $q$-partner $K(c-d)$ and needs $K(c-2d)$ at $r$. The restriction on $K$ forces $c=2d$.
+
+Since $w=d$ and $c=2d$, the labels are $(-u,3u,5u)$ for $u=d/2$. Their three diagonal marks $a=-u/2$, $e=3u/2$, $h=5u/2$ now suffice. The gap $e-a=d$ forces $y=q-a=7u/2$. Each of $y,h,a$ is core because $y+p=h$, $h+p=e$ and $a+q=h$. But $h$ has all three partners $-y,-a,h$, a contradiction.
+
+\paragraph{Case 1b. $p>0$.}
+Here $c<w$. The mark $P(c)$ is exterior since $L(c-w)$ is absent. Hence $N(c+d)$ occurs and is core since $N(c+d)+p=L(c+d)$. Thus $K(2c+d)$ occurs. Now $L(c+d)$ has all three partners $K(2c+d),K(c+d),K(c)$ and is exterior. Therefore $L(c+d)+p=N(w+d)$ is absent.
+
+The mark $P(w)$ now lacks its $r$-partner, hence needs $N(w-c)$. The $q$-partner $P(w-c)$ of $N(w-c)$ is impossible since $P(w-c)+p=K(0)$ but its opposite $L(-c)$ is absent. Thus $P(w-c-d)$ occurs, so $d\le w-c<w$. The mark $L(d)$ is exterior. Otherwise $P(w+d)$ would occur, and its gap $d$ to $P(w)$ would force $N(w+d)$. Hence $K(d)$ occurs.
+
+Choose the least positive even $z\le d$ for which $L(z)$ occurs but $P(z)$ does not. Such a $z$ exists. Indeed $L(d)$ occurs and $P(d)$ would be exterior since $d<w$, requiring its absent $p$-partner $-R+d$. Now $-R+z$ is absent. Otherwise it could not use $r$, since $r+R-z$ exceeds $M$, and so would need $P(z)$. The mark $K(z)$ occurs. For $z=d$ we just proved this, and for $z<d$ the mark $L(z)$ cannot use $r$ and must use $q$. Hence $K(z)$ is exterior and $L(z-c)$ occurs. This gives $z\ge c$, with equality excluded since $P(c)$ occurs. But $P(z-c)$ would be exterior since $z-c<w$ and would require its $q$-partner $-R+z$. Therefore $z-c$ is a smaller qualifying offset, a contradiction.
+
+\paragraph{Case 2. $w=q+p<0$.}
+Set $v=-w=c-2q>0$. Here $M=R-q$, $Z=P(v)$, $-K(z)=N(z-2q)$ and $-P(z)=L(z)$.
+Both $P(c)$ and $K(c)$ are core, since $P(c)+q=K(c)$ and $K(c)+q=Z$. Thus $L(c)$ occurs. The core $K(c)$ already uses $L(0),L(c)$ at $p,q$, so $L(c+d)$ is absent. Saturation at $d$ excludes $K(c+d)$. Hence $L(d)$ lacks its $p$-partner and needs $K(d)$. The latter is exterior since $-R+d$ is absent. Thus $L(d-c)$ is mandatory, so $d\ge c$, and equality is impossible since $K(c)$ is core.
+
+Now $N(v)=-K(c)$ occurs. The mark $N(v+d)$ is absent since $N(v+d)+p=L(d)$ but its opposite $K(c+d)$ is absent. Thus $P(v)=Z$ has no $r$-partner and is core, forcing $L(v)$. Since $0<v<c<d$, the mark $L(v)$ lacks its $r$-partner, forcing $K(v),K(c+v)$. The mark $K(v)$ lacks its $p$-partner, so is core and needs $L(v+d)$. Its opposite $N(v-2q)=-R+v$ is distinct from $-R$ and cannot use $r$. Hence its $p$-partner $P(2v)$ occurs. Since $K(c+v)+q=P(2v)$, the mark $K(c+v)$ is core.
+
+Yet $K(c+v)$ uses all three rows. Its $p$-partner $L(v)$ was forced above. The mark $N(v)$ cannot use $r$ and needs $P(c+v)$, which is core since $P(c+v)+q=K(c+v)$. Thus $L(c+v)$ occurs. Finally $P(v+d)$ is absent, since its gap $d$ to $P(v)$ would force $N(v+d)$. Thus $L(v+d)$ is exterior, forcing $K(c+v+d)$. Saturation of the gap to $K(c+v)$ forces $L(c+v+d)$, the last contradiction.
+\end{proof}
+
+\begin{theorem}\label{noap}
+The three noncentral excessive sums cannot form an arithmetic progression.
+\end{theorem}
+\begin{proof}
+Suppose $c=d$. Let $Y$ be the parity class containing $R$. It does not contain $-R$. Write $m,M$ for its extremes. Since $m$ uses $q$ or $r$, we have $m+M\ge q$. Thus $M$ lacks $p$, so is core and $M=R$. In particular $m\ge q-R$ and $R$ lacks $p$. The central pairs contribute $f/2>1$ marks to $Y$, so $m<R$ and $q<2R$.
+
+The mark $R-c$ is absent. Otherwise $(R-c)+q=R+p$ would force $-R+c$ by the central saturation rule, contradicting the gap rule at $d=c$. If $R$ uses $q$, we have $m=q-R$. The mark $m$ misses both $p$ and $r$, since its potential partners are $R-c$ and $R+c$. As the omissions of $p$ and $r$ intersect in at most one point, $R$ must use $r$. This also holds directly when $R$ misses $q$.
+
+Define a map from $E_p\setminus\{-R\}$ into $E_r\setminus\{R\}$ by
+\[
+ x\longmapsto
+ \begin{cases}
+ x+c & x\in E_q,\\
+ x & x\notin E_q .
+ \end{cases}
+\]
+Indeed, if $x$ uses $p,q$, its partners $p-x,q-x$ are at gap $c=d$. Saturation forces $q-(p-x)=x+c$. This mark uses $q,r$ with the same partners and differs from $R$ by the absence of $R-c$. If $x$ misses $q$, then $x\ne-R$ forces it to use $r$, and $x\ne R$ since $R$ misses $p$. The two parts have disjoint images distinguished by membership in $E_q$. Hence the map is injective, and is bijective by equal cardinalities.
+
+Reflection gives $\sum_{x\in E_i}x=(b+k)i/2$. Subtract the domain sum from the image sum in the bijection to obtain
+\[
+ (b+k)c-2R=|E_p\cap E_q|c.
+\]
+This is impossible since $2R$ is odd and $c$ is even.
+\end{proof}
+
+Thus the existence question for $k\ge6$ reduces to unequal gaps and the cap specified by Theorem~\ref{noone}. We have not settled it.
 
 \section*{Verification and AI-use disclosure}
-The \href{https://github.com/alchemist2014/left-to-solve-research/tree/deletion-counts-v2/additive/deletion-counts}{source package} includes all finite calculations above. A further lattice check compares consecutive cumulative counts to a generating function before exceptional parameters are removed. It tests $17262$ coefficients across $4\le k\le17$ and compares leading terms in each residue class. Version 2 adds the five-exterior exclusion, the uniform construction and the common-omission theorem. For $k=128,129,512,513,1024,1025$ the program checks every sum and positive difference at both spans $\lceil\mu k\rceil+1000$ and $\lceil\mu k\rceil+1001$ in one example each. The common-omission argument also has a bounded Boolean check of $9520$ relaxed configurations through doubled radius 31. These illustrations do not set an effective $k_*$.
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/deletion-counts-v3/additive/deletion-counts}{source package} includes all finite calculations above. A further lattice check compares consecutive cumulative counts to a generating function before exceptional parameters are removed. It tests $17262$ coefficients across $4\le k\le17$ and compares leading terms in each residue class. Version 2 added the five-exterior exclusion, the uniform construction and the common-omission theorem. For $k=128,129,512,513,1024,1025$ the program checks every sum and positive difference at both spans $\lceil\mu k\rceil+1000$ and $\lceil\mu k\rceil+1001$ in one example each. The common-omission argument also has a bounded Boolean check of $9520$ relaxed configurations through doubled radius 31. These illustrations do not set an effective $k_*$.
 
 Lean 4.33.1 verifies the connectedness statement in Section 2 in the chosen orientation, directly from the representation and difference bounds. That file reuses nine declarations from \cite{one}. A second Lean file verifies the local contradiction in Section 7. In that file translate the marks by $R$, put $n=2R$ and use labels $n,n+q-c,n+q,n+q+d$. It assumes the parity and order restrictions, endpoint and support conditions, and both implications listed at the start of Section 7. The deduction of these inputs from the original hypotheses is written. The rank argument, classification, span bounds, uniform construction and asymptotics use the written proofs and indicated finite calculations.
+
+Version 3 adds Section 8. Two further Lean files check the local contradictions in Theorems~\ref{noone} and~\ref{noap}, including the endpoint deductions and the bijection. For the latter, use the same translation with $d=c$. Both use consequences of the written structural and parity reductions. Two separate calculations enumerate $816414$ and $1574304$ candidate sets with label offsets of absolute value at most 11 and $n\le19$, in the ranges specified in the source package. These finite checks are independent of the proofs in Section 8.
 
 The author directed the research. OpenAI Codex (GPT-6) developed the proofs, manuscript, formalization and programs. Separate AI passes examined the arguments and supplied alternative computations. Independent human review and scientific priority remain unconfirmed.
 

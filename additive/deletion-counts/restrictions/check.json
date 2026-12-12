@@ -1,0 +1,22 @@
+{
+  "bounded": {
+    "positive": {
+      "labels": 120,
+      "sets": 666695,
+      "row_sizes": 376
+    },
+    "negative_inner": {
+      "labels": 114,
+      "sets": 45030
+    },
+    "negative_outer": {
+      "labels": 240,
+      "sets": 102805
+    },
+    "special": {
+      "labels": 6,
+      "sets": 1884,
+      "row_sizes": 8
+    }
+  }
+}

@@ -1,0 +1,79 @@
+theorem mixed_impossible (A : Finset ℤ) (n q c d : ℤ)
+    (hn : n%2 = 1) (hq : q%2 = 1) (hc : c%2 = 0) (hd : d%2 = 0)
+    (pos : 0 < q) (cp : 0 < c) (dp : 0 < d)
+    (degree : ∀ x ∈ A, x ≠ 0 →
+      (n+q-c-x ∈ A ∨ n+q-x ∈ A) ∧
+      (n+q-c-x ∈ A ∨ n+q+d-x ∈ A) ∧
+      (n+q-x ∈ A ∨ n+q+d-x ∈ A))
+    (exterior : ∀ x ∈ A, n-x ∉ A →
+      n+q-c-x ∈ A ∧ n+q-x ∈ A ∧ n+q+d-x ∈ A)
+    (cover : ∀ x ∈ A, n+q-c-x ∈ A → n+q-x ∈ A → n+q+d-x ∈ A → n-x ∉ A)
+    (translate : ∀ x ∈ A, x+(q-c) ∈ A ∨ x+q ∈ A ∨ x+(q+d) ∈ A → n-x ∈ A)
+    (gapD : ∀ x ∈ A, x+d ∈ A → n+q-x ∈ A)
+    (odd : ∀ x ∈ A, x%2=1 → q ≤ x ∧ x ≤ n)
+    (_noD : d ∉ A)
+    (kc : n-c ∈ A) (ld : q+d ∈ A) (rwq : n-q ∈ A)
+    (even : ∀ x ∈ A, x%2=0 → x=0 ∨ (c ≤ x ∧ x ≤ n+q-c))
+    (pc : n+q-c-c ∈ A) (nd : c+d ∈ A)
+    (hp : q < c) (hw : c < 2*q)
+    (l0 : q ∈ A) (z : n+q-c ∈ A)
+    (diag : ∃ a ∈ A, ∃ b ∈ A, ∃ e ∈ A,
+      2*a = n+q-c ∧ 2*b = n+q ∧ 2*e = n+q+d) :
+    False :=
+
+theorem positive_impossible (A : Finset ℤ) (n q c d : ℤ)
+    (hn : n%2 = 1) (hq : q%2 = 1) (hc : c%2 = 0) (hd : d%2 = 0)
+    (cp : 0 < c) (dp : 0 < d)
+    (degree : ∀ x ∈ A, x ≠ 0 →
+      (n+q-c-x ∈ A ∨ n+q-x ∈ A) ∧
+      (n+q-c-x ∈ A ∨ n+q+d-x ∈ A) ∧
+      (n+q-x ∈ A ∨ n+q+d-x ∈ A))
+    (exterior : ∀ x ∈ A, n-x ∉ A →
+      n+q-c-x ∈ A ∧ n+q-x ∈ A ∧ n+q+d-x ∈ A)
+    (cover : ∀ x ∈ A, n+q-c-x ∈ A → n+q-x ∈ A → n+q+d-x ∈ A → n-x ∉ A)
+    (translate : ∀ x ∈ A, x+(q-c) ∈ A ∨ x+q ∈ A ∨ x+(q+d) ∈ A → n-x ∈ A)
+    (gapD : ∀ x ∈ A, x+d ∈ A → n+q-x ∈ A)
+    (odd : ∀ x ∈ A, x%2=1 → q ≤ x ∧ x ≤ n)
+    (noD : d ∉ A)
+    (kc : n-c ∈ A) (ld : q+d ∈ A) (rwq : n-q ∈ A)
+    (even : ∀ x ∈ A, x%2=0 → x=0 ∨ (c ≤ x ∧ x ≤ n+q-c))
+    (pc : n+q-c-c ∈ A) (nd : c+d ∈ A)
+    (top : n ∈ A) (hp : c < q) : False :=
+
+theorem negative_impossible (A : Finset ℤ) (n q c d : ℤ)
+    (hn : n%2 = 1) (hq : q%2 = 1) (hc : c%2 = 0) (hd : d%2 = 0)
+    (pos : 0 < q) (dp : 0 < d)
+    (degree : ∀ x ∈ A, x ≠ 0 →
+      (n+q-c-x ∈ A ∨ n+q-x ∈ A) ∧
+      (n+q-c-x ∈ A ∨ n+q+d-x ∈ A) ∧
+      (n+q-x ∈ A ∨ n+q+d-x ∈ A))
+    (exterior : ∀ x ∈ A, n-x ∉ A →
+      n+q-c-x ∈ A ∧ n+q-x ∈ A ∧ n+q+d-x ∈ A)
+    (cover : ∀ x ∈ A, n+q-c-x ∈ A → n+q-x ∈ A → n+q+d-x ∈ A → n-x ∉ A)
+    (translate : ∀ x ∈ A, x+(q-c) ∈ A ∨ x+q ∈ A ∨ x+(q+d) ∈ A → n-x ∈ A)
+    (gapD : ∀ x ∈ A, x+d ∈ A → n+q-x ∈ A)
+    (odd : ∀ x ∈ A, x%2=1 → q ≤ x ∧ x ≤ n)
+    (noD : d ∉ A)
+    (kc : n-c ∈ A) (ld : q+d ∈ A)
+    (even : ∀ x ∈ A, x%2=0 → x=0 ∨ (2*q ≤ x ∧ x ≤ n-q))
+    (pc : n-q-c ∈ A) (z : n+q-c ∈ A)
+    (base : q ∈ A) (hp : 2*q < c) : False :=
+
+theorem single_impossible (A : Finset ℤ) (n q c d : ℤ)
+    (hn : n%2 = 1) (hq : q%2 = 1) (hc : c%2 = 0) (hd : d%2 = 0)
+    (pos : 0 < q) (cp : 0 < c) (dp : 0 < d)
+    (degree : ∀ x ∈ A, x ≠ 0 →
+      (n+q-c-x ∈ A ∨ n+q-x ∈ A) ∧
+      (n+q-c-x ∈ A ∨ n+q+d-x ∈ A) ∧
+      (n+q-x ∈ A ∨ n+q+d-x ∈ A))
+    (exterior : ∀ x ∈ A, n-x ∉ A →
+      n+q-c-x ∈ A ∧ n+q-x ∈ A ∧ n+q+d-x ∈ A)
+    (cover : ∀ x ∈ A, n+q-c-x ∈ A → n+q-x ∈ A → n+q+d-x ∈ A → n-x ∉ A)
+    (translate : ∀ x ∈ A, x+(q-c) ∈ A ∨ x+q ∈ A ∨ x+(q+d) ∈ A → n-x ∈ A)
+    (gapD : ∀ x ∈ A, x+d ∈ A → n+q-x ∈ A)
+    (nonneg : ∀ x ∈ A, 0 ≤ x)
+    (zero : 0 ∈ A) (top : n ∈ A) (z : n+q-c ∈ A)
+    (opp : c ≠ 2*q)
+    (diag : ∃ a ∈ A, ∃ b ∈ A, ∃ e ∈ A,
+      2*a = n+q-c ∧ 2*b = n+q ∧ 2*e = n+q+d) :
+    False :=

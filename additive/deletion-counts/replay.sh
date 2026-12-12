@@ -34,3 +34,10 @@ echo 'k=5 rank projections passed'
 sh five/full.sh > "$testdir/whole"
 diff -u five/full.txt "$testdir/whole"
 echo 'k=5 full propagation passed'
+
+sh restrictions/check.sh > "$testdir/parity"
+diff -u restrictions/check.json "$testdir/parity"
+echo 'single double omission passed'
+sh restrictions/ap.sh > "$testdir/parity"
+diff -u restrictions/ap.json "$testdir/parity"
+echo 'three sums in arithmetic progression passed'

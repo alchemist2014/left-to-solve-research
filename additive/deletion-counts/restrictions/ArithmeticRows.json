@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-12T19:45:34.576107+00:00",
+  "source_sha256": "8a23942ac7ce49386f0347984287143b125ea9a09304f6f0d819aab31b4d325a",
+  "frozen_sha256": "96a638bd5afdf667d99b50f5a23ec738193b733d957660ba59b6bbf4dc6447e6",
+  "theorem_axioms": {
+    "ArithmeticRows.row_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithmeticRows.equal_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithmeticRows.inject_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithmeticRows.balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithmeticRows.ap_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

@@ -1,12 +1,16 @@
 # Counting one-deletion obstructions for generalized Sidon sets
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [GitHub release](https://github.com/alchemist2014/left-to-solve-research/releases/tag/deletion-counts-v2) · [Parent theorem](https://doi.org/10.5281/zenodo.25132459)
+[Paper](paper.pdf) · [TeX](paper.tex) · [GitHub release](https://github.com/alchemist2014/left-to-solve-research/releases/tag/deletion-counts-v3) · [Parent theorem](https://doi.org/10.5281/zenodo.25132459)
 
 For a finite integer set A with minimum zero, designate a sum s with g+1 unordered representations. Count diagonals once. Suppose k marks have no partner at s and each positive difference occurs at most b=2g+1−k times, with g,b positive. Count the pairs (A,s) where every single deletion leaves a sum with more than g representations. Different scales and reflected pairs are included.
 
 For fixed k≥4 the count through span X is $C_k X^{\lfloor k/2\rfloor}$ with an error one degree lower. The paper gives the coefficient and the primitive analogue. At an exact span n the leading coefficient has minimal period 210 and six values for even k, or period 49,140 and eighteen values for odd k. Every sufficiently large span admits an example with gcd one.
 
 With k=3 there are three primitive shapes up to reflection. With k=4 exactly the spans 40, 42 and all integers from 44 on occur. The counts through 50, 100 and 150 are 64, 646 and 1,786. Existence with three other excessive sums remains unresolved here for k≥6. The unrestricted [Sárközy and Sós extraction problem](https://users.renyi.hu/~sos/1997_On_additive_representation_functions.pdf#page=16) is open.
+
+## Version 3
+
+Section 8 determines the only possible cap for a failure with four excessive sums in total. It is b=2k−1 for even k and b=2k for odd k. The three other excessive sums cannot be in arithmetic progression. The [remaining existence question](https://github.com/lefttosolve2/open-math-agents/pull/274248) is open in this work. See [the formal and computational evidence](restrictions/) and [version 2](https://doi.org/10.5281/zenodo.25133544).
 
 ## Version 2
 
