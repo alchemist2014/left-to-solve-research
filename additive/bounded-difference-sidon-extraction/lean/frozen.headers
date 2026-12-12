@@ -1,0 +1,9 @@
+def fiber (A : Finset ℤ) (s : ℤ) : Finset ℤ :=
+def half (A : Finset ℤ) (s : ℤ) : Finset ℤ :=
+def starts (A : Finset ℤ) (d : ℤ) : Finset ℤ :=
+theorem half_card (A : Finset ℤ) (s : ℤ) : (fiber A s).card ≤ 2*(half A s).card :=
+theorem doubled_difference_count (A : Finset ℤ) (s d : ℤ) (hd : 0 < d) : 2*(starts (half A s) d).card ≤ (starts A d).card :=
+theorem unique_sums_of_unique_differences (B : Finset ℤ) (h : ∀ d : ℤ, 0 < d → (starts B d).card ≤ 1) (t : ℤ) : (half B t).card ≤ 1 :=
+theorem sidon_half_extraction (A : Finset ℤ) (s : ℤ) (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ 2) : ∃ B ⊆ A, (fiber A s).card ≤ 2*B.card ∧ ∀ t : ℤ, (half B t).card ≤ 1 :=
+theorem sidon_half_at_three (A : Finset ℤ) (s : ℤ) (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ 3) : (fiber A s).card ≤ 2*(half A s).card ∧ ∀ t : ℤ, (half (half A s) t).card ≤ 1 :=
+theorem half_can_fail_at_four : ∃ (A : Finset ℤ) (s t : ℤ), (∀ d : ℤ, 0 < d → (starts A d).card ≤ 4) ∧ 1 < (half (half A s) t).card :=

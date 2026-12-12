@@ -1,0 +1,40 @@
+{
+  "verified_utc": "2026-12-12T13:12:06.351020+00:00",
+  "source_sha256": "de88b22b8ddf1dcf534cc5b0d2b25e6e05f91053bc7fad39de093e816c3341ff",
+  "frozen_headers_sha256": "adb7ef86a5493e772bc2e060fb654d363ee8d6ead6faa4017537b9a7638414cd",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sandbox": "scripts/leanloop.py sanitize, lint and compile_lean with two threads",
+  "dependencies": {
+    "SidonReflection.half_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SidonReflection.doubled_difference_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SidonReflection.unique_sums_of_unique_differences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SidonReflection.sidon_half_extraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SidonReflection.sidon_half_at_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SidonReflection.half_can_fail_at_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

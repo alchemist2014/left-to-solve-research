@@ -17,7 +17,7 @@ python3 -B interval.py | cmp - interval.json
 
 The first program checks all admissible translated sets of diameter at most 14, plus three larger symmetric examples. For 2,117 sets it checks reflection counts, truncation, and intersections of forbidden edges. It runs 12,945 truncation tests and 13,851 edge-pair comparisons. The second program enumerates the equal-difference configurations on intervals of lengths 4 through 25 and independently compares them with bit-shift difference multiplicities on all 16,368 subsets of intervals of lengths 4 through 13. The finite tests exercise the combinatorial identities. The asymptotic bounds are established by the written proofs.
 
-The principal directed the research. OpenAI Codex (GPT-6) developed the arguments, implemented the checks, and drafted the manuscript. External peer review and a Lean formalization remain outstanding.
+The principal directed the research. OpenAI Codex (GPT-6) developed the arguments, implemented the checks, and drafted the manuscript. Lean 4.33.1 verifies the reflection-fiber extraction step, its extension to input cap three, and an explicit failure of that selection rule at cap four. The asymptotic bounds have written proofs and await external peer review. [Formal proof and finite checks](lean/README.md)
 
 [Original problem, p. 144](https://real.mtak.hu/110610/1/10.1007978-3-642-60408-911.pdf#page=16) · [Duke–Lefmann–Rödl](https://doi.org/10.1002/rsa.3240060208) · [Kohayakawa–Lee–Rödl–Samotij](https://doi.org/10.1002/rsa.20496)
 
