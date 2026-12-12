@@ -473,3 +473,144 @@ theorem actual_frequency_limit :
   exact ⟨T,fun X hX => hT (X+1) (by omega)⟩
 
 end ErdosFrequency
+
+namespace ErdosFrequency
+
+theorem pow_odd_cutoff (a b c d n : ℕ) :
+    mark a b + mark c d < 4*16^n ↔ a<n+1 ∧ b<n ∧ c<n+1 ∧ d<n := by
+  constructor
+  · intro hs
+    unfold mark at hs
+    have high (u v w z T : ℕ) (hh : u+4*v+(w+4*z)<4*T) :
+        u<16*T ∧ v<T ∧ w<16*T ∧ z<T := by omega
+    obtain ⟨ha,hb,hc,hd⟩ := high _ _ _ _ _ hs
+    have sm (i k : ℕ) (h : (16:ℕ)^i < 16^k) : i < k := by
+      by_contra! hn
+      exact (Nat.not_le_of_lt h) (Nat.pow_le_pow_right (by decide) hn)
+    rw [Nat.mul_comm, ← pow_succ] at ha hc
+    exact ⟨sm _ _ ha, sm _ _ hb, sm _ _ hc, sm _ _ hd⟩
+  · rintro ⟨ha,hb,hc,hd⟩
+    cases n with
+    | zero => omega
+    | succ n =>
+      have sm (i k : ℕ) (h : i < k+1) : (16:ℕ)^i ≤ 16^k := Nat.pow_le_pow_right (by decide) (by omega)
+      have h₁ := sm _ _ ha
+      have h₂ := sm _ _ hb
+      have h₃ := sm _ _ hc
+      have h₄ := sm _ _ hd
+      have hp : 0 < (16:ℕ)^n := by positivity
+      simp only [mark, pow_succ] at *
+      omega
+
+theorem target_inj_odd (n : ℕ) : Set.InjOn target ↑(weakPairs (n+1) ×ˢ weakPairs n) := by
+  rintro ⟨⟨a,c⟩,⟨b,d⟩⟩ h₁ ⟨⟨e,g⟩,⟨f,h⟩⟩ h₂ heq
+  simp only [Finset.mem_coe, Finset.mem_product, mem_weak] at h₁ h₂
+  obtain ⟨hr,hc⟩ := (sum_eq_iff a b c d e f g h).mp heq
+  obtain ⟨⟨_,_,hac⟩,⟨_,_,hbd⟩⟩ := h₁
+  obtain ⟨⟨_,_,heg⟩,⟨_,_,hfh⟩⟩ := h₂
+  simp only [Prod.mk.injEq]
+  omega
+
+def allTargetsOdd (n : ℕ) : Finset ℕ := (weakPairs (n+1) ×ˢ weakPairs n).image target
+
+def doubleTargetsOdd (n : ℕ) : Finset ℕ := (strictPairs (n+1) ×ˢ strictPairs n).image target
+
+theorem mem_allTargetsOdd (n s : ℕ) : s ∈ allTargetsOdd n ↔ s<4*16^n ∧ (representations s).Nonempty := by
+  constructor
+  · intro hs
+    obtain ⟨⟨⟨a,c⟩,⟨b,d⟩⟩, h, rfl⟩ := Finset.mem_image.mp hs
+    obtain ⟨hr,hc⟩ := Finset.mem_product.mp h
+    have u := (mem_weak _ _ _).mp hr
+    have v := (mem_weak _ _ _).mp hc
+    exact ⟨(pow_odd_cutoff _ _ _ _ _).mpr ⟨u.1,v.1,u.2.1,v.2.1⟩, ⟨_,a,b,c,d,rfl,rfl⟩⟩
+  · rintro ⟨hs,⟨p,a,b,c,d,_,rfl⟩⟩
+    obtain ⟨ha,hb,hc,hd⟩ := (pow_odd_cutoff _ _ _ _ _).mp hs
+    by_cases hr : a≤c <;> by_cases hk : b≤d
+    · exact Finset.mem_image.mpr ⟨((a,c),(b,d)), Finset.mem_product.mpr
+        ⟨(mem_weak _ _ _).mpr ⟨ha,hc,hr⟩,(mem_weak _ _ _).mpr ⟨hb,hd,hk⟩⟩,rfl⟩
+    · exact Finset.mem_image.mpr ⟨((a,c),(d,b)), Finset.mem_product.mpr
+        ⟨(mem_weak _ _ _).mpr ⟨ha,hc,hr⟩,(mem_weak _ _ _).mpr ⟨hd,hb,by omega⟩⟩,by simp [target,mark]; omega⟩
+    · exact Finset.mem_image.mpr ⟨((c,a),(b,d)), Finset.mem_product.mpr
+        ⟨(mem_weak _ _ _).mpr ⟨hc,ha,by omega⟩,(mem_weak _ _ _).mpr ⟨hb,hd,hk⟩⟩,by simp [target,mark]; omega⟩
+    · exact Finset.mem_image.mpr ⟨((c,a),(d,b)), Finset.mem_product.mpr
+        ⟨(mem_weak _ _ _).mpr ⟨hc,ha,by omega⟩,(mem_weak _ _ _).mpr ⟨hd,hb,by omega⟩⟩,Nat.add_comm _ _⟩
+
+theorem double_sub_allOdd (n : ℕ) : doubleTargetsOdd n ⊆ allTargetsOdd n :=
+  Finset.image_subset_image (Finset.product_subset_product (strict_sub_weak (n+1)) (strict_sub_weak n))
+
+theorem mem_doubleTargetsOdd (n s : ℕ) : s ∈ doubleTargetsOdd n ↔
+    s < 4*16^n ∧ (representations s).ncard = 2 := by
+  constructor
+  · intro hs
+    have hlt := ((mem_allTargetsOdd n s).mp (double_sub_allOdd n hs)).1
+    obtain ⟨⟨⟨a,c⟩,⟨b,d⟩⟩,h,rfl⟩ := Finset.mem_image.mp hs
+    obtain ⟨hr,hk⟩ := Finset.mem_product.mp h
+    have u := (mem_strict _ _ _).mp hr
+    have v := (mem_strict _ _ _).mp hk
+    exact ⟨hlt, by simp [target,exact_multiplicity,u.2.2.ne,v.2.2.ne]⟩
+  · rintro ⟨hlt,hnum⟩
+    have hn := (Set.ncard_pos (finite_representations s)).mp (by omega : 0<(representations s).ncard)
+    obtain ⟨⟨⟨a,c⟩,⟨b,d⟩⟩,h,rfl⟩ := Finset.mem_image.mp ((mem_allTargetsOdd _ _).mpr ⟨hlt,hn⟩)
+    obtain ⟨hr,hk⟩ := Finset.mem_product.mp h
+    have u := (mem_weak _ _ _).mp hr
+    have v := (mem_weak _ _ _).mp hk
+    change (representations (mark a b + mark c d)).ncard = 2 at hnum
+    rw [exact_multiplicity] at hnum
+    have hne : ¬(a=c ∨ b=d) := by split at hnum <;> omega
+    exact Finset.mem_image.mpr ⟨((a,c),(b,d)), Finset.mem_product.mpr
+      ⟨(mem_strict _ _ _).mpr ⟨u.1,u.2.1,by omega⟩,(mem_strict _ _ _).mpr ⟨v.1,v.2.1,by omega⟩⟩,rfl⟩
+
+theorem double_countOdd (n : ℕ) : countBelow (4*16^n) 2 = ((n+1).choose 2)*(n.choose 2) := by
+  classical
+  have he : ((Finset.range (4*16^n)).filter (fun t => (representations t).ncard = 2)) = doubleTargetsOdd n := by
+    ext s
+    simp [mem_doubleTargetsOdd]
+  rw [countBelow, he, doubleTargetsOdd, Finset.card_image_of_injOn ((target_inj_odd n).mono
+    (Finset.product_subset_product (strict_sub_weak (n+1)) (strict_sub_weak n)))]
+  simp [card_strict]
+
+theorem singleton_countOdd (n : ℕ) : countBelow (4*16^n) 1 = (n+1)*n + (n+1)*(n.choose 2) + n*((n+1).choose 2) := by
+  classical
+  have he : ((Finset.range (4*16^n)).filter (fun t => (representations t).ncard = 1)) =
+      allTargetsOdd n \ doubleTargetsOdd n := by
+    ext s
+    simp only [Finset.mem_filter,Finset.mem_range,Finset.mem_sdiff,mem_allTargetsOdd,mem_doubleTargetsOdd]
+    rw [← Set.ncard_pos (finite_representations s)]
+    have := cap_two s
+    omega
+  have hd : (doubleTargetsOdd n).card = ((n+1).choose 2)*(n.choose 2) := by
+    rw [doubleTargetsOdd, Finset.card_image_of_injOn ((target_inj_odd n).mono
+      (Finset.product_subset_product (strict_sub_weak (n+1)) (strict_sub_weak n)))]
+    simp [card_strict]
+  have ha : (allTargetsOdd n).card = ((n+1).choose 2 + (n+1))*(n.choose 2+n) := by
+    rw [allTargetsOdd, Finset.card_image_of_injOn (target_inj_odd n)]
+    simp [card_weak]
+  rw [countBelow, he, Finset.card_sdiff_of_subset (double_sub_allOdd n), ha, hd]
+  have hh : ((n+1).choose 2 + (n+1))*(n.choose 2+n) = ((n+1).choose 2)*(n.choose 2) + ((n+1)*n + (n+1)*(n.choose 2) + n*((n+1).choose 2)) := by ring
+  omega
+
+
+theorem all_four_cutoffs (d : ℕ) :
+    let e := (d+1)/2
+    let o := d/2
+    countBelow (4^d) 1 = e*o + e*(o.choose 2) + o*(e.choose 2) ∧
+    countBelow (4^d) 2 = (e.choose 2)*(o.choose 2) := by
+  dsimp only
+  obtain ⟨k,hk|hk⟩ := Nat.even_or_odd' d
+  · subst d
+    have h1 : (2*k+1)/2=k := by omega
+    have h2 : (2*k)/2=k := by omega
+    rw [h1,h2,pow_mul]
+    norm_num only at *
+    change countBelow (16^k) 1 = _ ∧ countBelow (16^k) 2 = _
+    rw [singleton_count, double_count]
+    constructor <;> ring
+  · subst d
+    have h1 : (2*k+1+1)/2=k+1 := by omega
+    have h2 : (2*k+1)/2=k := by omega
+    rw [h1,h2,pow_succ,pow_mul]
+    change countBelow (16^k*4) 1 = _ ∧ countBelow (16^k*4) 2 = _
+    rw [Nat.mul_comm (16^k) 4,singleton_countOdd,double_countOdd]
+    exact ⟨rfl,rfl⟩
+
+end ErdosFrequency

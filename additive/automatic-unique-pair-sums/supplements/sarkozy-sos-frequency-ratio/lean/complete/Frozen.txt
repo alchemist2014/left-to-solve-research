@@ -8,3 +8,8 @@ theorem representations_zero : representations 0 = ∅ :=
 theorem actual_frequency_limit :
     Filter.Tendsto (fun X : ℕ => (countBelow (X+1) 1 : ℝ) / countBelow (X+1) 2)
       Filter.atTop (nhds 0) :=
+theorem all_four_cutoffs (d : ℕ) :
+    let e := (d+1)/2
+    let o := d/2
+    countBelow (4^d) 1 = e*o + e*(o.choose 2) + o*(e.choose 2) ∧
+    countBelow (4^d) 2 = (e.choose 2)*(o.choose 2) :=

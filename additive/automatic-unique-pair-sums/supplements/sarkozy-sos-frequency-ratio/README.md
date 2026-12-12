@@ -37,4 +37,4 @@ Running `python3 check.py` enumerates all unordered numerical pair sums at each 
 
 Erdős supplied the set. Sárközy and T. Sós posed the printed question. Under the research director’s direction, OpenAI Codex prepared and checked this calculation connecting their work. This companion makes no claim of priority for the construction or for the frequency observation.
 
-Lean 4.33.1 now verifies the exact counts below every power of 16 and the real limit over every integer cutoff. The complete source includes the definitions of the set and its unordered representations. [Standalone proof](lean/complete/FrequencyTheorem.lean) · [Axiom report](lean/complete/Receipt.json)
+Lean 4.33.1 now verifies the exact counts below every power of 4 and the real limit over every integer cutoff. The complete source includes the definitions of the set and its unordered representations. [Standalone proof](lean/complete/FrequencyTheorem.lean) · [Axiom report](lean/complete/Receipt.json)
