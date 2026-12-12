@@ -1,0 +1,82 @@
+def residue (M : ℕ) (a : ι → ℕ) (s : Finset ι) : ℕ :=
+def support (M : ℕ) (a : ι → ℕ) (I : Finset ι) : Finset ℕ :=
+theorem mem_support {M v : ℕ} {a : ι → ℕ} {I : Finset ι} :
+    v∈support M a I ↔ ∃ s⊆I, residue M a s=v :=
+theorem residue_mem {M : ℕ} {a : ι → ℕ} {I s : Finset ι} (hs : s⊆I) :
+    residue M a s∈support M a I :=
+theorem residue_singleton {M : ℕ} {a : ι → ℕ} {i : ι} (hi : a i<M) :
+    residue M a {i}=a i :=
+theorem no_single_wrap {M x y : ℕ} (hM : Odd M) (hx : x<M) (hy : y<M)
+    (hex : Even x) (hey : Even y) (hez : Even ((x+y)%M)) :
+    x+y<M :=
+theorem disjoint_no_wrap {M : ℕ} (hM : Odd M) {a : ι → ℕ} {I s t : Finset ι}
+    (hall : ∀ v∈support M a I, Even v) (hs : s⊆I) (ht : t⊆I) (hd : Disjoint s t) :
+    residue M a s+residue M a t<M ∧ residue M a (s∪t)=residue M a s+residue M a t :=
+theorem ordinary_sum {M : ℕ} (hM : Odd M) {a : ι → ℕ} {I s : Finset ι}
+    (hsmall : ∀ i∈I, a i<M) (hall : ∀ v∈support M a I, Even v) (hs : s⊆I) :
+    residue M a s=∑ i ∈ s, a i :=
+theorem even_support_iff {M : ℕ} (hM : Odd M) {a : ι → ℕ} {I : Finset ι}
+    (hsmall : ∀ i∈I, a i<M) :
+    (∀ v∈support M a I, Even v) ↔ (∀ i∈I, Even (a i)) ∧ (∑ i ∈ I, a i)<M :=
+theorem least_positive_is_coin {M w : ℕ} (hM : Odd M) {a : ι → ℕ} {I : Finset ι}
+    (ha : ∀ i∈I, 0<a i ∧ a i<M) (hall : ∀ v∈support M a I, Even v)
+    (hw : IsLeast {v : ℕ | v∈support M a I ∧ 0<v} w) :
+    ∃ i∈I, a i=w :=
+def toggle (i : ι) (s : Finset ι) :=
+theorem toggle_twice (i : ι) (s : Finset ι) : toggle i (toggle i s)=s :=
+theorem toggle_subset {i : ι} {s I : Finset ι} (hi : i∈I) (hs : s⊆I) : toggle i s⊆I :=
+theorem toggle_distance {M : ℕ} (hM : Odd M) {a : ι → ℕ} {I s : Finset ι} {i : ι}
+    (hsmall : ∀ j∈I, a j<M) (hall : ∀ v∈support M a I, Even v) (hi : i∈I) (hs : s⊆I) :
+    (i∈s → residue M a s=residue M a (toggle i s)+a i) ∧
+    (i∉s → residue M a (toggle i s)=residue M a s+a i) :=
+theorem all_starts_have_partner {M w : ℕ} (hM : Odd M) {a : ι → ℕ} {I : Finset ι}
+    (ha : ∀ i∈I, 0<a i ∧ a i<M) (hall : ∀ v∈support M a I, Even v)
+    (hw : IsLeast {v : ℕ | v∈support M a I ∧ 0<v} w) :
+    ∀ v∈support M a I, ∃ u∈support M a I, u≠v ∧ (u=v+w ∨ v=u+w) :=
+def circularDistance (M x y : ℕ) :=
+theorem circular_partners {M w : ℕ} (hM : Odd M) {a : ι → ℕ} {I : Finset ι}
+    (ha : ∀ i∈I, 0<a i ∧ a i<M) (hall : ∀ v∈support M a I, Even v)
+    (hw : IsLeast {v : ℕ | v∈support M a I ∧ 0<v} w) (hshort : 2*w≤M) :
+    ∀ v∈support M a I, ∃ u∈support M a I, u≠v ∧ circularDistance M u v=w :=
+theorem exists_least_and_partners {M : ℕ} (hM : Odd M) {a : ι → ℕ} {I : Finset ι}
+    (hI : I.Nonempty) (ha : ∀ i∈I, 0<a i ∧ a i<M)
+    (hall : ∀ v∈support M a I, Even v) :
+    ∃ w : ℕ, IsLeast {v : ℕ | v∈support M a I ∧ 0<v} w ∧
+      (∃ i∈I, a i=w) ∧
+      ∀ v∈support M a I, ∃ u∈support M a I, u≠v ∧ (u=v+w ∨ v=u+w) :=
+def forwardGap (M x y : ℕ) :=
+def consecutive (M : ℕ) (S : Finset ℕ) (x y : ℕ) : Prop :=
+theorem forward_pos {M x y : ℕ} (hx : x<M) (hne : x≠y) :
+    0<forwardGap M x y :=
+theorem before_endpoint {M x y z : ℕ} (hx : x<M) (hz : z<M)
+    (hne : z≠y) (hclose : forwardGap M z y < forwardGap M x y) :
+    0<forwardGap M x z ∧ forwardGap M x z<forwardGap M x y :=
+theorem immediate_successor_bound {M x y z : ℕ} {S : Finset ℕ}
+    (hs : ∀ u∈S, u<M) (ha : consecutive M S x y) (hz : z∈S) (hne : z≠x) :
+    forwardGap M x y ≤ forwardGap M x z :=
+theorem immediate_predecessor_bound {M x y z : ℕ} {S : Finset ℕ}
+    (hs : ∀ u∈S, u<M) (ha : consecutive M S x y) (hz : z∈S) (hne : z≠y) :
+    forwardGap M x y ≤ forwardGap M z y :=
+theorem adjacent_gap_bound {M w x v y : ℕ} (hM : Odd M) {a : ι → ℕ} {I : Finset ι}
+    (ha : ∀ i∈I, 0<a i ∧ a i<M) (he : ∀ u∈support M a I, Even u)
+    (hw : IsLeast {u : ℕ | u∈support M a I ∧ 0<u} w)
+    (hprev : consecutive M (support M a I) x v)
+    (hnext : consecutive M (support M a I) v y) :
+    forwardGap M x v ≤ w ∨ forwardGap M v y ≤ w :=
+theorem no_two_wide_gaps {M w x v y : ℕ} (hM : Odd M) {a : ι → ℕ} {I : Finset ι}
+    (ha : ∀ i∈I, 0<a i ∧ a i<M) (he : ∀ u∈support M a I, Even u)
+    (hw : IsLeast {u : ℕ | u∈support M a I ∧ 0<u} w)
+    (hprev : consecutive M (support M a I) x v)
+    (hnext : consecutive M (support M a I) v y)
+    (hwidePrev : w<forwardGap M x v) (hwideNext : w<forwardGap M v y) : False :=
+theorem inside_closer_to_end {M x y z : ℕ} (hx : x<M) (hy : y<M) (hz : z<M)
+    (hpos : 0<forwardGap M x z) (hshort : forwardGap M x z<forwardGap M x y) :
+    forwardGap M z y<forwardGap M x y :=
+theorem neighbors_exist {M v u : ℕ} {S : Finset ℕ} (hb : ∀ z∈S, z<M)
+    (hv : v∈S) (hu : u∈S) (hne : u≠v) :
+    ∃ x y, consecutive M S x v ∧ consecutive M S v y :=
+theorem every_start_has_short_adjacent_gap {M w : ℕ} (hM : Odd M) {a : ι → ℕ} {I : Finset ι}
+    (ha : ∀ i∈I, 0<a i ∧ a i<M) (he : ∀ u∈support M a I, Even u)
+    (hw : IsLeast {u : ℕ | u∈support M a I ∧ 0<u} w) :
+    ∀ v∈support M a I, ∃ x y, consecutive M (support M a I) x v ∧
+      consecutive M (support M a I) v y ∧ (forwardGap M x v≤w ∨ forwardGap M v y≤w) :=

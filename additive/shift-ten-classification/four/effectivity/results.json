@@ -1,0 +1,102 @@
+{
+  "odd_moduli": 19,
+  "coset_products": 13370,
+  "phase_distributions": 1172,
+  "by_modulus": [
+    {
+      "modulus": 3,
+      "coset_products": 12,
+      "phase_distributions": 6
+    },
+    {
+      "modulus": 5,
+      "coset_products": 30,
+      "phase_distributions": 10
+    },
+    {
+      "modulus": 7,
+      "coset_products": 56,
+      "phase_distributions": 14
+    },
+    {
+      "modulus": 9,
+      "coset_products": 117,
+      "phase_distributions": 27
+    },
+    {
+      "modulus": 11,
+      "coset_products": 132,
+      "phase_distributions": 22
+    },
+    {
+      "modulus": 13,
+      "coset_products": 182,
+      "phase_distributions": 26
+    },
+    {
+      "modulus": 15,
+      "coset_products": 360,
+      "phase_distributions": 60
+    },
+    {
+      "modulus": 17,
+      "coset_products": 306,
+      "phase_distributions": 34
+    },
+    {
+      "modulus": 19,
+      "coset_products": 380,
+      "phase_distributions": 38
+    },
+    {
+      "modulus": 21,
+      "coset_products": 672,
+      "phase_distributions": 84
+    },
+    {
+      "modulus": 23,
+      "coset_products": 552,
+      "phase_distributions": 46
+    },
+    {
+      "modulus": 25,
+      "coset_products": 775,
+      "phase_distributions": 75
+    },
+    {
+      "modulus": 27,
+      "coset_products": 1080,
+      "phase_distributions": 108
+    },
+    {
+      "modulus": 29,
+      "coset_products": 870,
+      "phase_distributions": 58
+    },
+    {
+      "modulus": 31,
+      "coset_products": 992,
+      "phase_distributions": 62
+    },
+    {
+      "modulus": 33,
+      "coset_products": 1584,
+      "phase_distributions": 132
+    },
+    {
+      "modulus": 35,
+      "coset_products": 1680,
+      "phase_distributions": 140
+    },
+    {
+      "modulus": 37,
+      "coset_products": 1406,
+      "phase_distributions": 74
+    },
+    {
+      "modulus": 39,
+      "coset_products": 2184,
+      "phase_distributions": 156
+    }
+  ]
+}

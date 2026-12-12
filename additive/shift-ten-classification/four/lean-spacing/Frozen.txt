@@ -1,0 +1,38 @@
+def used (W : ℕ) (w d : ℕ → ℕ) (j : ℕ) : ℕ :=
+theorem used_step (W : ℕ) (w d : ℕ → ℕ) (i : ℕ) (h : W ≤ w i + d i) :
+    used W w d (i+1) + W = used W w d i + w i + d i :=
+theorem used_mono (W : ℕ) (w d : ℕ → ℕ) : Monotone (used W w d) :=
+theorem used_total (W S q : ℕ) (w d : ℕ → ℕ)
+    (ha : ∀ i < q, W ≤ w i + d i)
+    (ht : ∑ i ∈ Finset.range q, (w i + d i) = q*W + S) :
+    used W w d q = S :=
+theorem balance (W q : ℕ) (w d : ℕ → ℕ)
+    (ha : ∀ i < q, W ≤ w i + d i)
+    (hb : ∀ i < q, W ≤ w (i+1) + d i) :
+    ∀ j ≤ q, used W w d j + w j = used W (fun i => w (i+1)) d j + w 0 :=
+theorem cross (W S q : ℕ) (w d : ℕ → ℕ)
+    (ha : ∀ i < q, W ≤ w i + d i)
+    (hb : ∀ i < q, W ≤ w (i+1) + d i)
+    (ht : ∑ i ∈ Finset.range q, (w i + d i) = q*W + S)
+    (j : ℕ) (hj : j < q) :
+    w 0 + d j ≤ W+S :=
+theorem tight (W S q : ℕ) (w d : ℕ → ℕ)
+    (ha : ∀ i < q, W ≤ w i + d i)
+    (hb : ∀ i < q, W ≤ w (i+1) + d i)
+    (ht : ∑ i ∈ Finset.range q, (w i + d i) = q*W + S)
+    (j : ℕ) (hj : j < q) (he : W+S ≤ w 0 + d j) :
+    w 0 + d j = W+S ∧
+    (∀ i < j, w (i+1) + d i = W) ∧
+    (∀ i, j < i → i < q → w i + d i = W) ∧
+    (∀ i ≤ q, min (w j) (w (j+1)) ≤ w i) :=
+theorem four_positions (q : ℕ) (w d : ℕ → ℕ)
+    (ha : ∀ i < q, 16 ≤ w i + d i)
+    (hb : ∀ i < q, 16 ≤ w (i+1) + d i)
+    (ht : ∑ i ∈ Finset.range q, (w i + d i) = q*16 + 5)
+    (_hc : w q = w 0)
+    (hw : ∀ i < q, Even (w i))
+    (j : ℕ) (hj : j < q) (_ho : Odd (d j))
+    (hcase : (6 ≤ w 0 ∧ 15 ≤ d j) ∨ (8 ≤ w 0 ∧ 13 ≤ d j)) :
+    ((w 0 = 6 ∧ d j = 15) ∨ (w 0 = 8 ∧ d j = 13)) ∧
+    (∀ i < q, i ≠ j → Even (d i)) ∧
+    (∀ i ≤ q, min (w j) (w (j+1)) ≤ w i) :=

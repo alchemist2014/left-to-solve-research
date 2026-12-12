@@ -1,0 +1,47 @@
+{
+  "utc": "2026-12-12T14:15:22.063763+00:00",
+  "source_sha256": "ac421969b0f1ce38f07281bbad63cc8c7b6699e161225114407517c84ce05970",
+  "frozen_sha256": "5a80126455473a6007d33d85646ea0cf6b3f72551ec0e3b2af0cd135bef8ec5d",
+  "theorem_axioms": {
+    "GapEquality.used_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GapEquality.used_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GapEquality.used_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GapEquality.balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GapEquality.cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GapEquality.tight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GapEquality.four_positions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py, isolated bubblewrap",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

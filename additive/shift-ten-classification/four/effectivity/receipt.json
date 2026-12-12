@@ -1,0 +1,26 @@
+{
+  "checked_utc": "2026-12-12T14:14:20.378325+00:00",
+  "python": "Python 3.14.4",
+  "sandbox": "bubblewrap 0.11.1",
+  "isolated_from_network": true,
+  "source_and_dependency_mounts_read_only": true,
+  "checks": {
+    "exact_cyclotomic_products": 13370,
+    "uniform_phase_distributions": 1172,
+    "odd_moduli": 19,
+    "case_counts_verified_by_divisor_sums": true,
+    "replay_matches_saved_json_byte_for_byte": true
+  },
+  "command": "python3 -I -B cosets.py",
+  "sha256": {
+    "cosets.py": "159e97abd09d428f87e8100b3860d1e826022580919e9e326dd0786155b4b59b",
+    "README.md": "7afc8a1cdf578cca09399da1da38efea73e3ebece5f7ff84bb6306cee8983507",
+    "results.json": "2f7ee9635c1428db64c96419b10211bcd792f8af66d9934c9d8488b1b00822ce"
+  },
+  "preflight": {
+    "cosets.py": "PASS",
+    "README.md": "PASS",
+    "results.json": "PASS"
+  },
+  "paid_expenditure_usd": 0
+}

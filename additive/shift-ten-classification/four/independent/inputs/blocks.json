@@ -1,0 +1,6 @@
+[
+{"n":6,"modulus":74,"normalized_systems":100,"no_even_triple":4,"at_least_two_odd":27,"multi_odd_without_unit_four":4,"by_mask":[57,15,7,5,3,3,2,1,6,0,0,0,0,1,0,0],"no_even_triple_by_mask":[0,0,1,0,0,1,1,0,0,0,0,0,0,1,0,0]},
+{"n":7,"modulus":138,"normalized_systems":282,"no_even_triple":0,"at_least_two_odd":47,"multi_odd_without_unit_four":0,"by_mask":[216,26,11,7,6,3,2,1,9,0,0,0,0,1,0,0],"no_even_triple_by_mask":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+{"n":8,"modulus":266,"normalized_systems":699,"no_even_triple":0,"at_least_two_odd":62,"multi_odd_without_unit_four":0,"by_mask":[618,32,14,7,9,3,2,1,12,0,0,0,0,1,0,0],"no_even_triple_by_mask":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+{"n":9,"modulus":522,"normalized_systems":1689,"no_even_triple":0,"at_least_two_odd":74,"multi_odd_without_unit_four":0,"by_mask":[1596,35,17,7,12,3,2,1,15,0,0,0,0,1,0,0],"no_even_triple_by_mask":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+]

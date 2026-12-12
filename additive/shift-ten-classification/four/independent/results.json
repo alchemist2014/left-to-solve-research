@@ -1,0 +1,223 @@
+{
+  "rank_comparisons": [
+    {
+      "rank": 6,
+      "literal_powerset_trials": 10080,
+      "all_parities": {
+        "normalized_marked_count": 100,
+        "per_mask": [
+          57,
+          15,
+          7,
+          5,
+          3,
+          3,
+          2,
+          1,
+          6,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "sorted_key_sha256": "b8c5b9996c7c2571b3f1003bbd5894b86d552e176857a99f3034cbdfa912a1cf"
+      },
+      "tested_no_even_triple": 4,
+      "tested_multi_odd_no_unit_four": 4,
+      "multi_odd": {
+        "normalized_marked_count": 27,
+        "per_mask": [
+          3,
+          9,
+          3,
+          5,
+          0,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "sorted_key_sha256": "07b8710d8aea0f6673911c39ee1485d29cdc06768bb1023b0e682d713476770d"
+      }
+    },
+    {
+      "rank": 7,
+      "source_orbits": 13,
+      "distinct_folded_dilations": 286,
+      "tested_no_even_triple": 0,
+      "tested_multi_odd_no_unit_four": 0,
+      "multi_odd": {
+        "normalized_marked_count": 47,
+        "per_mask": [
+          12,
+          17,
+          4,
+          7,
+          0,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "sorted_key_sha256": "746707480e8d61763db27bbf9a23f2b244b502225e7b60dfd756264644c42866"
+      }
+    },
+    {
+      "rank": 8,
+      "source_orbits": 12,
+      "distinct_folded_dilations": 648,
+      "tested_no_even_triple": 0,
+      "tested_multi_odd_no_unit_four": 0,
+      "multi_odd": {
+        "normalized_marked_count": 62,
+        "per_mask": [
+          24,
+          20,
+          4,
+          7,
+          0,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "sorted_key_sha256": "566b119e4e04462ea90d5f7cdf9a091b3b8278a6902d8eb880f74bc3b7d752d3"
+      }
+    },
+    {
+      "rank": 9,
+      "source_orbits": 12,
+      "distinct_folded_dilations": 1008,
+      "tested_no_even_triple": 0,
+      "tested_multi_odd_no_unit_four": 0,
+      "multi_odd": {
+        "normalized_marked_count": 74,
+        "per_mask": [
+          36,
+          20,
+          4,
+          7,
+          0,
+          3,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "sorted_key_sha256": "81443e575239371f1ac6a79e91c56a1a623c361d64499543d024e007dc0cce0f"
+      }
+    }
+  ],
+  "sharp_witnesses": [
+    {
+      "coins": [
+        1,
+        2,
+        8,
+        16,
+        29,
+        33
+      ],
+      "modulus": 74,
+      "distinct_sums": 64,
+      "projected_unit_run": {
+        "length": 5,
+        "example_folded": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ]
+      },
+      "physical_even_run": {
+        "length": 2,
+        "example_folded": [
+          8,
+          16
+        ]
+      },
+      "physical_unit_run": {
+        "length": 3,
+        "example_folded": [
+          33,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "coins": [
+        1,
+        2,
+        4,
+        24,
+        41,
+        49,
+        57
+      ],
+      "modulus": 138,
+      "distinct_sums": 128,
+      "projected_unit_run": {
+        "length": 3,
+        "example_folded": [
+          1,
+          2,
+          4
+        ]
+      },
+      "physical_even_run": {
+        "length": 2,
+        "example_folded": [
+          2,
+          4
+        ]
+      },
+      "physical_unit_run": {
+        "length": 3,
+        "example_folded": [
+          1,
+          2,
+          4
+        ]
+      }
+    }
+  ],
+  "inputs_sha256": {
+    "blocks.cpp": "ce80014102affa69ccbb833027616cee53f36f6868104a004239064cdd316074",
+    "blocks.json": "74f21fe5038a2e17968bde85b70f8f8314487c5cd0c942b1c5711656b8b73d40",
+    "rank7.json": "301efd62ba225e954b320aac29f09b820c7794bf1cbbb7bc2be678911e856770",
+    "rank8.json": "892f89150595307b09d5a0c6f0b69663ad4562bf2ba60ea73556cdbb32a07fa6",
+    "rank9-full.json": "e455aff9a8791802e09da53010425f6c5e9a50e70829b12ca476749b6a5f8502"
+  }
+}

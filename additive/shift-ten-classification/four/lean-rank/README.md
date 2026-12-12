@@ -1,0 +1,11 @@
+# Deleting a half-turn coin leaves an odd subset-sum fiber
+
+Let $t\ge1$ and take $t+1$ indexed coins with ranks strictly between $0$ and $2^t$. Suppose every residue modulo $2^t$ has exactly two representations by subsets of the coin indices. For **any** selected coin of rank $2^{t-1}$, deleting its index leaves at least one residue with an odd number of representations. Distinct indices remain distinguishable when their ranks agree.
+
+The standalone [Lean source](Deletion.lean) proves this statement as `HalfTurnDeletion.deletion_half_turn`. The theorem counts actual finite subsets of the original index set and of the index set after deletion. It applies at $t=1$ as well. Its five new declarations extend the [earlier rank formalization](https://doi.org/10.5281/zenodo.25126452).
+
+The earlier character argument supplies an index at each two-adic valuation below $t-1$. The new proof chooses a representative at every such valuation, proves these indices distinct, excludes the selected half-turn and identifies the one extra index left over. In any nonempty subset of representatives, the weight of least valuation prevents the sum from being divisible by $2^{t-1}$. Their fibers at zero and the half-turn thus have sizes one and zero. Restoring the extra index adds two translates of this fiber count. If all the counts became even, the two distinguished counts would have the same parity, because a multiple of the extra nonzero rank reaches the half-turn. The proof explicitly partitions subsets by membership of the extra index and transports the conclusion back to the original residue convention.
+
+The file embeds the earlier source byte for byte, including `RankUniform.inventory` and `RankParity.shift_obstruction`. The verifier checks that prefix against its pinned hash. The [receipt](Receipt.json) records the five new theorem names, their axioms, compiler version, Mathlib revision, and hashes of the new source and [frozen statements](Frozen.txt).
+
+For ordinary reproduction in the pinned Mathlib environment, run `lake env lean Deletion.lean`. The statement-only template in Frozen.txt is for auditing and is never compiled as a proof. For each name in goals.txt append a corresponding `#print axioms` command to a copy of the Lean file to inspect its dependencies. OpenAI Codex developed this formalization under the research director's direction.

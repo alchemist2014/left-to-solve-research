@@ -1,0 +1,22 @@
+theorem insert_count [DecidableEq ι] (m : ℕ) (a : ι → ℕ) (S : Finset ι) (e : ι)
+    (he : e ∉ S) (r : ZMod m) :
+    (zFiber m a (insert e S) r).card =
+      (zFiber m a S r).card + (zFiber m a S (r-a e)).card := by sorry
+theorem lower_nonempty [DecidableEq ι] (k : ℕ) (a : ι → ℕ) (g : Fin k → ι)
+    (hw : ∀ j : Fin k, 2^(j:ℕ) ∣ a (g j) ∧ ¬2^((j:ℕ)+1) ∣ a (g j))
+    (T : Finset ι) (ht : T ⊆ univ.image g) (hn : T.Nonempty) :
+    ¬ 2^k ∣ ∑ i ∈ T, a i := by sorry
+theorem chain_endpoints [DecidableEq ι] (k : ℕ) (a : ι → ℕ) (g : Fin k → ι)
+    (hw : ∀ j : Fin k, 2^(j:ℕ) ∣ a (g j) ∧ ¬2^((j:ℕ)+1) ∣ a (g j)) :
+    (zFiber (2^(k+1)) a (univ.image g) 0).card = 1 ∧
+    (zFiber (2^(k+1)) a (univ.image g) ((2:ZMod (2^(k+1)))^k)).card = 0 := by sorry
+theorem deletion [DecidableEq ι] (k : ℕ) (a : ι → ℕ) (S : Finset ι) (b : ι)
+    (size : S.card = k+2) (weights : ∀ i ∈ S, 0 < a i ∧ a i < 2^(k+1))
+    (hb : b ∈ S) (half : a b = 2^k)
+    (uniform : ∀ r < 2^(k+1), (RankUniform.fiber (2^(k+1)) a S r).card = 2) :
+    ∃ r < 2^(k+1), Odd (RankUniform.fiber (2^(k+1)) a (S.erase b) r).card := by sorry
+theorem deletion_half_turn [DecidableEq ι] (t : ℕ) (ht : 1 ≤ t) (a : ι → ℕ)
+    (S : Finset ι) (b : ι) (size : S.card = t+1)
+    (weights : ∀ i ∈ S, 0 < a i ∧ a i < 2^t) (hb : b ∈ S) (half : a b = 2^(t-1))
+    (uniform : ∀ r < 2^t, (RankUniform.fiber (2^t) a S r).card = 2) :
+    ∃ r < 2^t, Odd (RankUniform.fiber (2^t) a (S.erase b) r).card := by sorry

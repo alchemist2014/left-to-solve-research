@@ -1,0 +1,124 @@
+{
+  "utc": "2026-12-12T14:20:46.761084+00:00",
+  "source_sha256": "402b9e2ad8a44f93a74fe9d4404e9e7d6d6d2344623c55b787c07ff3890e725d",
+  "frozen_sha256": "4a74cbad7a8fc2ce8f3afdcbf486573afbf219bc22560f55f5f8cd5b470f0315",
+  "lean_version": "leanprover/lean4:v4.33.1",
+  "formal_conjectures_revision": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "checker": "scripts/leanloop.py sanitize, frozen_statements, lint, compile_lean; isolated bubblewrap, no paid worker",
+  "warnings": 0,
+  "errors": 0,
+  "theorem_axioms": {
+    "EvenSubsetStarts.mem_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.residue_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.residue_singleton": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.no_single_wrap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.disjoint_no_wrap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.ordinary_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.even_support_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.least_positive_is_coin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.toggle_twice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.toggle_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.toggle_distance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.all_starts_have_partner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.circular_partners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.exists_least_and_partners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.forward_pos": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.before_endpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.immediate_successor_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.immediate_predecessor_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.adjacent_gap_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.no_two_wide_gaps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.inside_closer_to_end": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.neighbors_exist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.every_start_has_short_adjacent_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

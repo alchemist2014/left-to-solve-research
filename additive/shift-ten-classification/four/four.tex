@@ -1,0 +1,575 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\F}{\mathbb F}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Four projected powers and an effective bound at shift ten}
+\author{Jamar Johnson}
+\date{December 12, 2026}
+\hypersetup{pdftitle={Four projected powers and an effective bound at shift ten},pdfauthor={Jamar Johnson}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $2M=2^n+10$. A set of $n$ coins with distinct subset sums
+modulo $2M$ projects to a list modulo $M$. At every $n\ge7$, if
+the set omits $M$, four consecutive doubles of a unit in this list,
+up to signs, force three consecutive even doubles in the original
+set. Both the rank and the projected length are sharp for this
+range. We also give a computable rank bound for the eventual
+twelve-class theorem at shift ten. The bound is impractically large.
+The least rank of stabilization remains open.
+\end{abstract}
+
+\section{What four positions imply}
+Call an $n$-element subset of $\Z/(2M)$ \emph{exact} if its
+$2^n$ subset sums, including the empty sum, are distinct. Write
+$[x]$ for a class up to sign. A run of length $l$ comprises
+$[u],[2u],\ldots,[2^{l-1}u]$ for a unit $u$ at the modulus in
+question. A projected run uses distinct classes modulo $M$.
+An even run comprises $[2u],\ldots,[2^lu]$ modulo $2M$.
+Equivalence allows independent signs and one common unit dilation.
+Negating a coin translates the subset sums. A unit modulo $M$
+has a unique odd lift modulo $2M$.
+
+\begin{theorem}\label{four}
+Suppose $n\ge7$, $M=2^{n-1}+5$, and an exact set omits $M$.
+A projected run of length four implies an even run of length three.
+If at least two coins are odd, the following conditions are equivalent.
+\begin{enumerate}
+\item There is a projected run of length four.
+\item There is an even run of length three.
+\item There is a run of length four modulo $2M$.
+\item The set is equivalent to a perturbation of the first kind
+of Cambie, Gao, Kim and Liu \cite[Section 7 of the preprint]{cgkl}.
+\item There is a run of length $n-3$ modulo $2M$.
+\end{enumerate}
+\end{theorem}
+The first implication occupies Sections 2 and 3. The next two are
+\cite[Theorem 1, part 2]{finite} and \cite[Theorem 2]{short}.
+For the fourth implication the first construction has coins $2^i+p_i$
+with nonnegative integer increments, $p_{i+1}\ge\sum_{j\le i}p_j$
+and $p_{n-1}<5$. Only the last four can be positive. If the fourth
+from last is positive the tail must be $1,1,2,4$.
+Multiplication by the unit $M-4$ replaces it up to signs by
+$0,0,1,1$, as checked in \cite[Section 1]{finite}. This gives
+the run of length $n-3$. Its first four classes project distinctly
+since $M\ge69$. This closes the cycle.
+
+At rank seven take $\{1,2,4,24,41,49,57\}$ modulo $138$. It is
+exact with three projected positions in succession and no even
+run of length three. At rank six take $\{1,2,8,16,29,33\}$
+modulo $74$. It has five projected positions in succession but no
+such even run. Testing each of the $128$ and $64$ subsets and each
+unit verifies these assertions. Thus neither parameter in the
+first implication can be lowered uniformly with the other fixed.
+
+\section{Alternating gaps}
+Normalize the projected block to $1,2,4,8$ by signs and a unit.
+The Chinese remainder coordinates are projection modulo $M$ and
+parity. Over $0\le x<16$ the block sums form the graph of
+\[
+ f(x)=\sum_{j=0}^3\alpha_j\operatorname{bit}_j(x)\quad\text{in }\F_2 ,
+\]
+where $\alpha_j$ is the parity of the coin above $2^j$.
+Write $m=2^{n-5}\ge4$, so $M=16m+5$. Subsets of the remaining
+external coins supply $2m$ labeled starts for translates of this
+graph. List the starts cyclically, retaining multiplicity. Two
+consecutive gaps sum to at least 16, since three translates cannot
+meet over one coordinate with only two lifts.
+
+Write the gaps alternately as $w_i,d_i$ with cyclic indices
+$0\le i<m$. The nonnegative excesses
+$e_i=w_i+d_i-16$ and $g_i=d_i+w_{i+1}-16$ each sum to five
+over their respective families. Put $F_j=\sum_{i<j}e_i$ and
+$G_j=\sum_{i<j}g_i$. Then
+\[
+ F_j+w_j=G_j+w_0,\qquad F_{j+1}=G_j+w_0+d_j-16 .
+\]
+Consequently $w_0+d_j\le21$. Rotation gives $w_i+d_j\le21$
+for every pair, and widths in the same alternating class differ
+by at most five, by using an adjacent gap as the other summand.
+
+At each gap $0<d<16$ disjointness forces $f(x+d)+f(x)$ to be
+constant for $0\le x<16-d$. The change in start label is $1+f(d)$.
+In particular
+\begin{equation}\label{carry}
+ \alpha_j=0\qquad\text{if}\qquad j>v_2(d),\quad 2^j<16-d.
+\end{equation}
+Indeed the change from $k-1$ to $k$ in $f$ is the prefix sum of the
+coefficients through index $v_2(k)$. Compare at $k=2^j$ and
+$k+d$. Each indicated prefix sum equals the prefix sum through
+$v_2(d)$, which gives the individual vanishings.
+
+Three consecutive zero coefficients already give the even run.
+Exclude this case. If $\alpha_1=\alpha_2=0$ we then have
+$\alpha_0=\alpha_3=1$. Every positive gap is at least eight by
+\eqref{carry}. A zero gap forces its entire alternating class to
+vanish, since its spread is at most five. All projected external
+multiplicities would be even. In the group ring over $\F_2$ evaluate
+their subset product at a primitive $M$th root, which exists over
+the algebraic closure since $M$ is odd. A factor must vanish, so a
+coin projects to zero. Exactness excludes zero and the hypotheses
+exclude $M$. Without a zero gap all gaps lie between 8 and 13 by
+the circumference. Bit three is always set and the label change
+is the gap parity. Summing round the cycle contradicts odd $M$.
+
+Some gap $D$ is odd. Call its class the $d$-gaps. We are left
+with two cases, both directly from \eqref{carry} and the cross bound.
+\[
+\begin{array}{c|c|c|c}
+ &D\text{ at least}&\text{possible }w_i&\text{cap }L\\ \hline
+ \alpha_1=1&15&0,2,4,6&6\\
+ \alpha_1=0,\ \alpha_2=1&13&0,4,8&8
+\end{array}
+\]
+We shall show that every $w_i$ is the same positive integer.
+
+\subsection{Widths at most four}
+Give the starts $Y_i,Y_i+w_i$ rank $i\bmod m$, with the empty
+subset in rank zero. Since $Y_{i+1}-Y_i=16+e_i$ in forward order,
+a displacement at rank difference $j$, $0\le j<m$, belongs modulo
+$M$ to $[16j-4,16j+9]$. These intervals are disjoint even across
+the cyclic boundary. Thus adding any given external coin to a
+subset omitting it has a fixed rank increment. The $t+1$ increments,
+$m=2^t$, have two subset sums at each rank.
+
+Suppose all increments are nonzero. Evaluation of the subset
+product at a primitive root of order $2^i$ forces an increment
+of valuation $i-1$ for $1\le i\le t$, since the twice-uniform
+polynomial vanishes there. Select one of each valuation. Remove
+the coin $b$ of selected rank $m/2$ and the one extra coin of
+rank $a$. The remaining $t-1$ increments occupy each residue modulo
+$m/2$ once, since a nonempty signed difference has a unique lowest
+valuation. Their support modulo $m$ contains zero and omits $m/2$.
+If adding back the extra increment left all multiplicities even,
+that support would be invariant under translation by $a$. This
+is impossible since every nonzero subgroup contains $m/2$.
+
+Hence, before restoring $b$, a rank and its opposite each have
+multiplicity one, since the two counts sum to two and one is odd.
+Writing $x,y$ for their projected starts and $b$ also for the
+coin projection in $[0,M)$ gives
+\[
+ y+b-x\equiv\pm w_i,\qquad x+b-y\equiv\pm w_{i+m/2}\pmod M.
+\]
+But $8m-4\le b\le8m+9$ by its rank. Therefore $2b-M$ is odd
+of magnitude at most 13, congruent to an even number of magnitude
+at most eight, impossible since $M\ge69$.
+
+A rank-zero coin thus exists. Deleting it leaves one subset in
+each rank. Restoring it shows that every width equals the same
+least absolute projected value, positive since zero and $M$ are
+excluded. The label change across each width is the parity of
+that coin.
+
+\subsection{When the cap is attained}
+Otherwise rotate so that $w_0=L$ and write $D=d_j$. The lower
+bound $w_0+d_j\ge21$ forces equality. The prefix identities give
+$G_j=0$ and $F_{j+1}=5$. Hence $d_i+w_{i+1}=16$ for $i<j$
+and $w_i+d_i=16$ for $i>j$. All gaps except $D$ are even.
+The widths weakly decrease through $w_j$ and weakly increase
+from $w_{j+1}$ to $w_m=w_0$. Thus $D$ touches a minimum width
+$v\ge L-5>0$.
+
+Cut after $D$ toward that minimum, reversing the external starts
+if necessary by negating all external coins. Then negate the coins
+in the external subset at the cut. This translates its start to
+zero and makes it the empty subset. All projected representatives
+in $[0,M)$ are even because all remaining gaps are even. Adding
+disjoint subsets cannot wrap, since subtracting the odd $M$ would
+give an odd representative. Every subset therefore adds as ordinary
+nonnegative integers. The least positive start $v$ is a singleton.
+Toggling this coin pairs every start with another at distance $v$.
+If any width exceeded $v$, each endpoint of that pair would have
+both adjacent gaps greater than $v$, since every $d_i\ge16-L\ge L$.
+This contradiction proves uniformity.
+
+\section{The four possible widths}
+Write $w$ for the common width. When we speak of an even lift of
+a projected class, it is unique up to sign. Three such consecutive
+doubles give an even run, since the starting projected unit can
+be halved modulo $M$ and lifted to an odd unit.
+\begin{itemize}
+\item For $w=2$, \eqref{carry} gives $\alpha_2=\alpha_3=0$,
+so $\alpha_1=1$. The rank-zero coin above $[2]$ is even since
+$1+f(2)=0$. This supplies $2,4,8$.
+\item For $w=4$, $\alpha_3=0$. Either $\alpha_2=0$ or the
+rank-zero coin above $[4]$ is even by the same label rule.
+If $\alpha_1=0$ we have $2,4,8$. Otherwise every odd gap is at
+least 15. The $d_i$ are $12+x_i$ with $\sum x_i=5$, $x_i\ge0$.
+There is just one odd gap, 15 or 17. All the other $d_i$ equal
+12 except possibly one 14. Since $m\ge4$, cutting after the odd
+gap in a suitable direction gives initial starts $0,4,16$.
+As above, ordinary addition holds. Both positive starts must be
+singletons, since the only smaller positive start for 16 is 4
+and starts are distinct. The two label changes cancel since
+$f(4)=f(12)$. Thus 16 is even, giving $4,8,16$.
+\item For $w=6$ the other gaps are 10 apart from the unique 15.
+The cut gives $0,6,16$. Again 16 is a singleton. Now
+$\alpha_2=\alpha_3=0$ by \eqref{carry}, so $f(6)=f(10)$.
+This supplies even $4,8,16$.
+\item For $w=8$ every gap except the unique 13 equals eight.
+The cut gives $0,8,16,24,32,\ldots$ since $2m\ge8$. Ordinary
+addition first forces singleton 8, then 16, then 32, because
+8 and 16 already account for all smaller positive starts.
+The labels of 16 and 32 are even after two and four identical
+changes. Either the original 8 is even or $1+f(8)=0$ and the
+external 8 is even. Thus we have $8,16,32$.
+\end{itemize}
+This proves Theorem~\ref{four}, including rank seven without a census.
+
+\section{A computable rank for the projection}
+\begin{theorem}\label{eff}
+For every integer $h\ge4$ the recursion below gives an integer
+$B(h)$ such that every exact system of rank $n\ge B(h)$ has a
+projected run of length $h$. For $n\ge\max(B(4),14001)$ the
+twelve-class conclusion of \cite[Theorem 1]{ten} holds, and the
+ordinary number of exact sets, including the two excluded families,
+is $3\cdot2^{n-1}(M+1)\varphi(M)$.
+\end{theorem}
+The qualitative proof in \cite[Appendix]{ten} extracts a subsequence
+on which a possible low-order coin can be removed. The size of the
+remaining signed mask then depends on that order. We instead set an
+order threshold from the original ten missing sums, and only then
+run a second recursion for the larger mask. This avoids asking the
+same threshold to dominate a function of itself. We adapt the
+effective argument for odd shifts \cite{effodd}.
+
+\subsection{The recursion}
+For an integer $S\ge10$ set $v=S+1$, $K=2^{S-1}$ and $A_0=1$.
+For each $i=0,\ldots,v-1$ put
+\[
+ d_i=v!A_i^v,\qquad \gamma_i=2^{-2^{5S^{d_i}}}.
+\]
+Take the least positive integer $L_i$ with
+$((1+4S)K+1)2^{-L_i}<\gamma_i/4$, and put
+$A_{i+1}=2S^2\,2^{(2K+1)L_i}$. Finally set
+\[
+ D=v!A_v^v,\quad H=vD^{v+1},\quad
+ C=16vD^6H^3,\quad \gamma=\min_{0\le i<v}\gamma_i .
+\]
+First perform these steps for $S=10$ and set $R=\lceil8/\gamma\rceil$
+using that value of $\gamma$. Perform them also for $S=5R$.
+For each of these choices of $S$, with its own $v,D,C,\gamma$ and
+the same $R$, take the least integer $b\ge16v+16$ satisfying
+\begin{align*}
+ E_v(b)&:=(100+10R)(b+1)^2\,2^{-(b-1)/(2v)}<\gamma/4,\\
+ 2^{b-1}&>D,\qquad 2^{(b-1)/4}>32D(b+1),\\
+ 2^{(b-1)/2}&>3(2^h+1),\qquad b-2>16(C+2)h.
+\end{align*}
+Let $B(h)$ be the larger of the two resulting integers. All tests
+are decidable in integer arithmetic by raising to positive integral
+powers. They eventually hold and persist, since $E_v$ decreases
+and $2^{(b-1)/4}/(b+1)$ increases on the prescribed range.
+The recursion is finite, though evaluating even its early steps
+would be prohibitive.
+
+\subsection{Two possible masks}
+Regard $A$ as the list of projected coins, with multiplicities.
+For $q\mid M$ and distinct indices $a,b$ we have
+\begin{equation}\label{gcd}
+ \gcd(a,q)\gcd(b,q)\le5q.
+\end{equation}
+Indeed if $g\mid M$ divides both coins, the occupied count in
+each residue class modulo $g$ is divisible by four by independent
+toggles. Each class has size $2M/g\equiv2\bmod4$, so each has at
+least two holes. Thus $g\le5$, proving \eqref{gcd} by taking the
+least common multiple of the two gcds. Also no prime dividing $M$
+divides four coins. Otherwise the hole counts modulo this prime
+are all congruent modulo 16, hence equal since they sum to ten.
+The prime would divide ten, whereas $M$ is coprime to ten.
+
+In $\Z[X]/(X^M-1)$ put $V=\sum_{j=0}^{M-1}X^j$ and
+$G_A=\prod_{a\in A}(1+X^a)$. Then $2V-G_A$ is nonnegative of
+mass ten. Let $r$ be the smallest projected additive order.
+\begin{itemize}
+\item If $r>R$, keep $A'=A$, $F=2V-G_A$, $S=10$.
+At most one gcd with $M$ exceeds $\sqrt{5M}$, and the maximum is $M/r$.
+\item If $r\le R$, delete one coin $a$ of order $r$ to obtain $A'$.
+Use $F=V-G_{A'}$, $S=5R$. This integral mask equals the original
+mask multiplied by $(1+X^a)^{-1}=\tfrac12\sum_{j=0}^{r-1}(-X^a)^j$
+over the rationals, since $r$ is odd. Its coefficient norm is
+at most $5r$. Every remaining gcd with $M$ is at most $5r$
+by \eqref{gcd}.
+\end{itemize}
+Thus $\|F\|_1\le S$. For $\zeta=\exp(2\pi i/M)$,
+\[
+ \sum_{j\bmod M}\log |F(\zeta^j)|
+ =\log F(1)+\log 2\sum_{a\in A'}(\gcd(a,M)-1).
+\]
+Each plus factor has product $2^{\gcd(a,M)}$ by odd order,
+and at the identity we substitute the mask mass, ten or five.
+The mean is bounded by $(\log10)/M+n\sqrt{5/M}\log2+1/R$
+in the first case and by $(\log5+5Rn\log2)/M$ in the second.
+In particular the larger mask incurs no residual $1/R$ term.
+
+\subsection{A finite test on a cyclic grid}
+Represent $F$ as a linear polynomial on $\T^v$ with one coordinate
+for each nonzero coefficient. Take the corresponding powers of
+$\zeta$ as coordinates of the generator of a cyclic grid $\Gamma$,
+add the coordinate $\zeta$ to ensure order $M$, and pad by ones.
+All means below use probability measure. For $n\ge B(h)$ we claim
+\begin{equation}\label{tail}
+ \Pr_\Gamma(|F|<\epsilon)\le(1+4S)\epsilon^{1/K}+32M^{-1/v}
+ \qquad(0<\epsilon<1).
+\end{equation}
+
+Divide each circle into $J_0=\lfloor(M-1)^{1/v}\rfloor$ equal
+arcs. Two points in the same box give a nonidentity step generating
+a subgroup of order $q\ge J_0\ge M^{1/v}/2$. Indeed the lifted
+exponents of the step are multiples of $M/q$ of magnitude at most
+$M/J_0$, with at least one nonzero. Dividing by $M/q$, each coset
+is sampled at $q$ equally spaced points of a circle with trigonometric
+degree $D'\le q/J_0$. On the coset of $b$ the factor of a coin $a$
+has product
+\[
+ \prod_{j=0}^{q-1}(1+\zeta^{a(b+jM/q)})
+ =(1+\zeta^{baq/e})^e,\qquad e=\gcd(a,q).
+\]
+Apart from one largest $e$, the total loss in the log mean is at
+most $\sqrt5\,n\log M/\sqrt q$ by \eqref{gcd} and the least distance
+$2/M$ from $-1$. Replacing the identity costs at most $n\log2/q$.
+Together these are bounded by $6(n+1)^2 2^{-(n-1)/(2v)}<1/2$.
+
+For the exceptional factor the phase $\zeta^{baq/e}$ is a character
+of the coset quotient, uniform on roots of some odd order $l$.
+At most a fraction $\eta$ lies within distance $\eta\in(0,1)$ of
+$-1$. The normalized arc length is $2\arcsin(\eta/2)/\pi\le\eta/2$.
+If the arc contains any root, the endpoint allowance $1/l$ is at
+most $\eta/2$ by the minimum distance $2/l$. On all other cosets
+the log mean is at least $\log\eta-1/2$. Thus the circle supremum
+exceeds $\eta/2$, and some merged coefficient has magnitude
+$c\ge\eta/(2S)$.
+
+The elementary differencing estimate in \cite[Section 2]{effodd}
+gives $\epsilon\ge c(\alpha/2)^{K-1}$ for the measure $\alpha$
+of the circle sublevel set. It holds for complex coefficients.
+Indeed for $s>1$ terms, difference against a translate canceling
+a term other than the distinguished one. The translations reducing
+the distinguished magnitude below $c\alpha$ have measure at most
+$\alpha/2$. The mean overlap is $\alpha^2$, so some remaining
+translation gives overlap at least $\alpha^2/2$. The new bound on
+that overlap is $2\epsilon$. Induction from one term gives exponent
+$2^{s-1}-1$. Unless the squared modulus is constant, it has at most
+$4D'$ crossings of the threshold, costing at most $8D'/q$ in the
+sampled proportion. Taking $\eta=\epsilon^{1/K}$ gives \eqref{tail}.
+
+Every grid value has magnitude at least $(2/M)^n$. Integrating
+\eqref{tail} below $-KL\log2$ shows that clipping the logarithm there
+adds at most $(1+4S)K2^{-L}+32n\log M\,M^{-1/v}$ to its mean.
+For a positive integer $L$ put $J=S^2 2^{(2K+1)L}$ and define
+\[
+ T_J=\log S-\tfrac12\sum_{j=1}^J(1-|F|^2/S^2)^j/j.
+\]
+This majorizes $\log|F|$. At $|F|\ge2^{-KL}$ the omitted tail is
+at most $S^2 2^{2KL}/(2(J+1))\le2^{-L}$. Below the cutoff compare
+by monotonicity with the value there. All frequency coordinates
+are bounded by $2J$ in magnitude. Combining these estimates with
+the two mean bounds and $2^{n-1}\le M\le2^n$ gives
+\begin{equation}\label{test}
+ \int_\Gamma T_J\le ((1+4S)K+1)2^{-L}+E_v(n)+\beta,
+\end{equation}
+where $\beta=1/R$ for the first mask and zero for the second.
+
+\subsection{A zero-measure group for each grid}
+Suppose $i<v$ independent relations on $\Gamma$ have been found,
+of maximum coordinate norm at most $A_i$. Let $U$ be their rational
+span, $T=\Gamma^\perp\cap U$ and $G=\operatorname{ann}(T)$, starting
+with the full torus at $i=0$. The dual of the component group is
+$(U\cap\Z^v)/T$. It embeds in the character group of $\Gamma$, so
+the grid visits every component and the number $d$ of components
+divides $M$. Also $d\le d_i$ by bounding the saturation index of
+the original rows by a nonzero maximal minor.
+
+In split coordinates the product $P$ of all component restrictions
+is an integral Laurent polynomial with at most $S^d$ terms. Its
+coefficients are algebraic integers fixed by Galois conjugation.
+Every component meets the nonvanishing grid, so $P\ne0$. Its
+logarithmic Mahler measure is $d\int_G\log|F|\ge0$.
+A positive measure for an integral Laurent polynomial with at most
+$u\ge2$ terms is at least $2^{-2^{4u}}$, by Dobrowolski
+\cite[Theorem 1]{dob} and Lawton specialization \cite{lawton}
+with the elementary weakening in \cite[Section 4]{effodd}.
+Indeed the univariate approximants eventually have positive measure
+and at most $u$ terms. No convergence rate is required. For a single monomial, positive
+measure means the integer coefficient has magnitude at least two.
+Accounting for division by $d$, the group mean if positive is at
+least $\gamma_i$.
+
+If zero, stop. Otherwise \eqref{test} at $L_i$ is strictly below
+$\gamma_i$, whereas $\int_G T_J\ge\gamma_i$. Some character in the
+finite expansion of $T_J$ distinguishes the means. It is trivial
+on $\Gamma$ but nontrivial on $G$, so lies outside $U$. Its norm
+is at most $2J=A_{i+1}$. This gives the next independent relation.
+Full rank would imply $M\le v!A_v^v=D$ by the determinant bound
+and the faithful grid, a contradiction. A zero-measure group is
+therefore reached for each grid. Computing $B(h)$ does not require
+a decision procedure for zero Mahler measure.
+
+\subsection{Reconstruction with a signed mask}
+We detail the constants to explain why the reconstruction in
+\cite[Appendix]{ten} applies here. The integral kernel of the
+relation matrix has a basis with entries bounded by $H$. Indeed,
+project away an invertible minor of absolute determinant
+$\delta\le D$. The image contains $\delta\Z^{v-i}$ by the adjugate
+formula. Its Hermite basis has entries bounded by $\delta^{v-i}$.
+Cramer's rule lifts it with entries bounded by
+$(v-i)D\delta^{v-i}\le H$. For $i=0$ use the standard basis.
+Thus each coordinate width of $P$ is at most $2dH$.
+
+By Boyd's theorem \cite{boyd}, $P$ factors up to a signed monomial
+into cyclotomic polynomials in primitive monomials. Widths add.
+Each order $l$ has $\varphi(l)\le2dH$, hence $l\le2(2dH)^2$.
+The sum of all widths bounds the total number of split binomials
+by $2vdH$. For a component of order $e$, regroup the factors over
+$\mathbb Q(\mu_e)$. In a primitive direction, the relative Galois
+orbit of a primitive $l$th root consists of unit exponents in a
+fixed class modulo $\gcd(e,l)$. Inserting the M\"obius indicator
+of coprimality gives at most $l$ numerator or denominator binomials
+per orbit, up to scalar and monomial. Indeed each imposed divisor
+coprime to $\gcd(e,l)$ leaves one full congruence class after
+division, giving one binomial with phase in $\mu_e$.
+This costs at most $16vd^3H^3$ in total absolute exponents.
+
+On doubling, the component phases square by Galois conjugacy
+since $d$ is odd. The rational identity
+$(1-z^2)/(1-z)=1+z$ thus represents the logarithmic ratio, up to
+component constants, by combinations of
+$L_\chi=\log|1+\chi|$ on the grid. Apply the identity before
+evaluation, so no division by a vanishing auxiliary binomial is
+needed. A phase specified on a component generator extends to a
+character on the component group. The same representation applies
+to all generators of the same subgroup by conjugacy.
+There are at most $d$ component order types. Isolating one exact
+order costs at most $d$ subgroup indicators by M\"obius inversion.
+The localization identity in \cite[Appendix]{ten} removes the
+indicator for a subgroup of order $e$ by successive prime steps
+$e\mapsto ep$ at cost at most $(p+1)/(p-1)$ each. Indeed if
+$J_e$ is this indicator and $\rho$ has order $p$ on the larger
+subgroup and is trivial on the smaller, then
+\[
+ J_e L_\chi=p^{-1}J_eL_{\chi^p}+
+ p^{-1}J_{ep}\left(\sum_{j=0}^{p-1}L_{\chi\rho^j}-L_{\chi^p}\right).
+\]
+Iterate the first term and sum the geometric series, rational
+by eventual periodicity on the finite grid. Since $p\ge3$ the
+product of costs is at most $d$. This proves a total rational
+coefficient norm bound $16vd^6H^3\le C$ without a positivity
+condition on the mask coefficients.
+
+Discard from $A'$ any remaining coin with gcd greater than
+$\sqrt{5M}$, at most one by \eqref{gcd}. Let $a_0$ count the
+remaining signed classes with multiplicity, $S_u$ denote the
+pushforward by multiplication by $u$, and $b_0=(S_2-I)a_0$.
+Since $F$ off the identity is $-G_{A'}$, the log combination
+for $b_0$ equals that for a rational vector $z$ of norm at most
+$C+2$ plus a component function. The extra two allow for the
+discarded coin. At the identity both doubling ratios equal one.
+
+For each unit $u\equiv1\bmod d$, subtract at frequencies $k,uk$.
+The combination for $(I-S_u)(b_0-z)$ vanishes identically.
+Clearing denominators and pairing every class with its negative
+gives equal subset-sum Fourier transforms by exponentiation.
+Glaudo and Kravitz \cite[Theorem 1.5]{gk} imply that the signed
+difference is constant along doubling orbits. Subtract the
+doubling-orbit average, which kills $b_0$, commutes with $S_u$,
+and contracts the norm. Subtracting this averaging operator from
+the identity costs at most a factor of two. Hence $\|(I-S_u)b_0\|_1\le4(C+2)$.
+
+Any supported class has order $r'\ge\sqrt{M/5}$. Under the indicated
+units its orbit has size at least
+$\varphi(r')/(2d)\ge (M/5)^{1/4}/(2\sqrt2D)>4n$ by the rank test.
+Here reduction of units to a divisor is surjective and the index
+restriction costs at most $d$. Since $\|b_0\|_1\le2n$, its unit
+average has magnitude below $1/2$ on the support. Integrality and
+the previous bound give $\|b_0\|_1\le8(C+2)$.
+At least $n-2$ coins remain with multiplicity at most two per
+signed class, by the two lifts and physical exactness. Any full
+occupied orbit has length at least $h$ since $r'>2^h+1$. Otherwise
+at most $8(C+2)$ positive runs cover at least $(n-2)/2$ positions,
+forcing a run of length $h$. A common prime divisor along its first
+four positions is impossible by the hole count. The run is a unit run.
+
+\subsection{Counting ordinary sets}
+Apply Theorem~\ref{four} at $h=4$. The explicit orbit computation
+of \cite{ten}, valid from rank nine, gives twelve first-kind
+classes with signed stabilizers $\{\pm1\}$ in the branch omitting
+$M$ with at least two odd coins. They contribute
+$12\cdot2^{n-1}\varphi(M)$ sets. By \cite[Theorem 1]{effodd}, at
+parent rank $n-1\ge14000$ there are only the three shift-five
+profiles. Their distinctness and stabilizers follow from
+\cite{five}. The centered pairs $(1,2),(1,3),(3,4)$ are distinct
+up to units and signs for $M>32$ by cross multiplication, and each
+has stabilizer $\{\pm1\}$. Thus $D_0=3\cdot2^{n-2}\varphi(M)$
+parents occur. Systems containing $M$ allow $2^{n-1}$ lifts per
+parent, and systems with one odd coin allow $M$ choices over the
+doubled parent. Their intersection has one choice per parent.
+All-even sets are impossible by cardinality. Adding
+$(2^{n-1}+M-1)D_0$ gives the claimed count and proves
+Theorem~\ref{eff}.
+
+\section*{AI-use disclosure and verification}
+The author directed the research. OpenAI Codex (GPT-6) developed
+the arguments, manuscript, formal proofs and programs, with separate
+AI checks. The question and construction are due to Cambie, Gao,
+Kim and Liu. The present paper strengthens the previous shift-ten
+preprints \cite{ten,finite}. Independent human review and scientific
+priority are outstanding.
+
+The search marked the four projected positions, oriented them
+toward $1,2,4,8$, tried all 16 parity choices and identified
+individual signs of the unordered external coins. It omitted $M$.
+These are marked systems, so one orbit can contribute many times.
+\[
+\begin{array}{c|rrrr}
+ n&6&7&8&9\\\hline
+ \text{marked systems}&100&282&699&1689\\
+ \text{lacking the even triple}&4&0&0&0\\
+ \text{with at least two odd coins}&27&47&62&74\\
+ \text{of these, lacking a physical unit four-run}&4&0&0&0
+\end{array}
+\]
+A coin was allowed exactly when it was absent from the differences
+of the current subset sums. After adding it we adjoined both signed
+translates of the difference set. A direct check compared the marked
+systems one by one with all $10080$ trials at rank six, and in the
+multi-odd branch with all markings of the earlier orbit lists
+at ranks seven through nine. A separate exact computation checked
+$13370$ coset products and $1172$ phase distributions for all odd
+$3\le M\le39$. These checks do not evaluate $B(h)$.
+
+Lean 4 checks the cross bound and its equality case, the odd fiber
+after deleting any selected half-turn from a twice-uniform family
+of nonzero ranks, and the impossibility of two adjacent gaps both
+exceeding the least positive start when the subset representatives
+are all even. The three files contain 35 newly checked declarations,
+excluding the earlier rank file embedded in one of them.
+The reduction to those hypotheses, the remaining lifting argument
+and the analytic theorem are written proofs.
+
+\begin{thebibliography}{10}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu,
+The Erd\H{o}s distinct subset sums problem in a modular setting,
+\emph{Acta Arith.} \textbf{217} (2025), 295--307.
+\href{https://arxiv.org/abs/2308.03748}{Preprint, Section 7}.
+\bibitem{short} J. Johnson, Short doubling runs in distinct modular
+subset sums at even shifts, \href{https://doi.org/10.5281/zenodo.24760785}{preprint}.
+\bibitem{ten} J. Johnson, Distinct subset sums modulo a power
+of two plus ten, \href{https://doi.org/10.5281/zenodo.25126009}{version 1.0.0}.
+\bibitem{finite} J. Johnson, Five projected powers suffice at shift ten,
+\href{https://doi.org/10.5281/zenodo.25126452}{version 1.1.0}.
+\bibitem{effodd} J. Johnson, Effective rank bounds for distinct modular
+subset sums at fixed odd shifts,
+\href{https://doi.org/10.5281/zenodo.24757927}{preprint}.
+\bibitem{five} J. Johnson, \emph{Exact binary subset sums modulo $2^n+5$}, 2026, \href{https://doi.org/10.5281/zenodo.24753738}{archived preprint}.
+\bibitem{dob} E. Dobrowolski, \emph{Mahler's measure of a polynomial in terms of the number of its monomials}, Acta Arith. 123 (2006), 201--231, \href{https://www.impan.pl/shop/publication/transaction/download/product/83526}{Theorem 1}.
+\bibitem{lawton} W. M. Lawton, \emph{A problem of Boyd concerning geometric means of polynomials}, J. Number Theory 16 (1983), 356--362, \href{https://doi.org/10.1016/0022-314X(83)90063-X}{journal article}.
+\bibitem{boyd} D. W. Boyd, \emph{Kronecker's theorem and Lehmer's problem for polynomials in several variables}, J. Number Theory 13 (1981), 116--121, \href{https://doi.org/10.1016/0022-314X(81)90033-0}{journal article}.
+\bibitem{gk} F. Glaudo and N. Kravitz, \emph{Reconstructing a set from its subset sums: 2-torsion-free groups}, Discrete Anal. (2024), paper 14, \href{https://doi.org/10.19086/da.125856}{journal article}.
+\end{thebibliography}
+\end{document}
