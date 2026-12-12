@@ -1,0 +1,157 @@
+{
+  "utc": "2026-12-12T17:32:46.862817+00:00",
+  "source_sha256": "da3751c46e78d38442de3625d8e2666cadf7cbba881e2b2330601ce34d875fa1",
+  "frozen_sha256": "f9beb74f383002c9aea8a081c82a0cc661edd31fbd03df577d5e4fe7434ea8f0",
+  "theorem_axioms": {
+    "SymmetricCount.count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.center_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.signed_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.contain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.central_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.no_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.saturated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.common": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.reduce": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExteriorCollision.signed_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExteriorCollision.three_starts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExteriorCollision.one_exterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OneDeletion.sub_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OneDeletion.drop_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OneDeletion.criterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OneDeletion.exterior_in": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OneDeletion.two_suffice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OneDeletion.overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OneDeletion.tight_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OneDeletion.block_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OneDeletion.cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OneDeletion.three_rows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OneDeletion.midpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OneDeletion.third_forces": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OneDeletion.dichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OneDeletion.optimal_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OneDeletion.second_row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OneDeletion.cap_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

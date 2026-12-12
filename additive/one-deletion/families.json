@@ -1,0 +1,282 @@
+[
+  {
+    "compact": [
+      {
+        "N": 1544,
+        "bad_sums": [
+          6959,
+          6962,
+          6964
+        ],
+        "center": 6959,
+        "k": 514,
+        "n": 256,
+        "positive_difference_cap": 515,
+        "span": 6962,
+        "trial": 0
+      },
+      {
+        "N": 3080,
+        "bad_sums": [
+          13725,
+          13728,
+          13730
+        ],
+        "center": 13725,
+        "k": 1026,
+        "n": 512,
+        "positive_difference_cap": 1027,
+        "span": 13728,
+        "trial": 0
+      }
+    ],
+    "first_peak": 5,
+    "first_positions": [
+      -9,
+      9
+    ],
+    "k0": 2,
+    "offsets_doubled": [
+      -2,
+      2,
+      8
+    ],
+    "renewal": {
+      "gaps": [
+        9,
+        11,
+        12,
+        13,
+        15,
+        19
+      ],
+      "max_at": [
+        15
+      ],
+      "mean": "79/6",
+      "table_times_216": [
+        0,
+        0,
+        0,
+        36,
+        0,
+        72,
+        72,
+        72,
+        180,
+        108,
+        180,
+        180,
+        186,
+        144,
+        198,
+        126,
+        138,
+        126,
+        168,
+        120,
+        138,
+        157,
+        120,
+        190
+      ]
+    },
+    "separated": [
+      {
+        "k": 2,
+        "keep_exterior": 9,
+        "optimal": 21,
+        "span": 14
+      },
+      {
+        "k": 4,
+        "keep_exterior": 25,
+        "optimal": 65,
+        "span": 276
+      },
+      {
+        "k": 6,
+        "keep_exterior": 49,
+        "optimal": 133,
+        "span": 2896
+      },
+      {
+        "k": 8,
+        "keep_exterior": 81,
+        "optimal": 225,
+        "span": 29096
+      },
+      {
+        "k": 10,
+        "keep_exterior": 121,
+        "optimal": 341,
+        "span": 291096
+      },
+      {
+        "k": 12,
+        "keep_exterior": 169,
+        "optimal": 481,
+        "span": 2911096
+      },
+      {
+        "k": 14,
+        "keep_exterior": 225,
+        "optimal": 645,
+        "span": 29111096
+      },
+      {
+        "k": 16,
+        "keep_exterior": 289,
+        "optimal": 833,
+        "span": 291111096
+      },
+      {
+        "k": 18,
+        "keep_exterior": 361,
+        "optimal": 1045,
+        "span": 2911111096
+      }
+    ]
+  },
+  {
+    "compact": [
+      {
+        "N": 1547,
+        "bad_sums": [
+          7375,
+          7378,
+          7382
+        ],
+        "center": 7375,
+        "k": 515,
+        "n": 256,
+        "positive_difference_cap": 516,
+        "span": 7378,
+        "trial": 0
+      },
+      {
+        "N": 3083,
+        "bad_sums": [
+          14535,
+          14538,
+          14542
+        ],
+        "center": 14535,
+        "k": 1027,
+        "n": 512,
+        "positive_difference_cap": 1028,
+        "span": 14538,
+        "trial": 0
+      }
+    ],
+    "first_peak": 5,
+    "first_positions": [
+      -19,
+      19
+    ],
+    "k0": 3,
+    "offsets_doubled": [
+      -4,
+      4,
+      10
+    ],
+    "renewal": {
+      "gaps": [
+        9,
+        12,
+        13,
+        15,
+        17,
+        18
+      ],
+      "max_at": [
+        15,
+        18
+      ],
+      "mean": "14",
+      "table_times_216": [
+        0,
+        36,
+        0,
+        0,
+        72,
+        72,
+        0,
+        72,
+        180,
+        72,
+        78,
+        180,
+        180,
+        90,
+        198,
+        108,
+        174,
+        198,
+        102,
+        115,
+        156,
+        156,
+        76,
+        154,
+        138
+      ]
+    },
+    "separated": [
+      {
+        "k": 3,
+        "keep_exterior": 16,
+        "optimal": 40,
+        "span": 26
+      },
+      {
+        "k": 5,
+        "keep_exterior": 36,
+        "optimal": 96,
+        "span": 398
+      },
+      {
+        "k": 7,
+        "keep_exterior": 64,
+        "optimal": 176,
+        "span": 4118
+      },
+      {
+        "k": 9,
+        "keep_exterior": 100,
+        "optimal": 280,
+        "span": 41318
+      },
+      {
+        "k": 11,
+        "keep_exterior": 144,
+        "optimal": 408,
+        "span": 413318
+      },
+      {
+        "k": 13,
+        "keep_exterior": 196,
+        "optimal": 560,
+        "span": 4133318
+      },
+      {
+        "k": 15,
+        "keep_exterior": 256,
+        "optimal": 736,
+        "span": 41333318
+      },
+      {
+        "k": 17,
+        "keep_exterior": 324,
+        "optimal": 936,
+        "span": 413333318
+      },
+      {
+        "k": 19,
+        "keep_exterior": 400,
+        "optimal": 1160,
+        "span": 4133333318
+      }
+    ]
+  }
+]

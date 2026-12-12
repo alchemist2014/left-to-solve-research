@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\title{When one deletion fails for generalized Sidon sets}
+\author{Jamar Johnson}
+\date{December 12, 2026}
+\hypersetup{pdftitle={When one deletion fails for generalized Sidon sets},pdfauthor={Jamar Johnson}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For positive integers $g,k,b$, suppose that a sum $s$ has $g+1$ unordered representations in a finite integer set, $k$ marks lack a partner at $s$, and each positive difference occurs at most $b=2g+1-k$ times. When can one bring all sum counts down to $g$ by deleting one mark? We bound the number of other excessive sums by three. If $s/2$ belongs to the set, one deletion always suffices. Without it, a failure requires $b=k+1$ or $2k-1\le b\le2k+1$. For $k=2$ an exact rational calculation leaves just two families up to scaling, translation and reflection. For every $k\ge2$ we construct failures at $b=k+1$ with $(k+1)(3k+1)$ largest admissible subsets. Using a renewal process to place the marks gives span at most $(13.17+o(1))k$.
+\end{abstract}
+
+\section{Results}
+For finite $A\subset\Z$ write
+\[
+ r_A(t)=\#\{x\in A:t-x\in A,\ 2x\le t\},\qquad
+ d_A(h)=\#\{x\in A:x+h\in A\}.
+\]
+Thus $r_A$ counts unordered pairs, including a diagonal once. Let $\alpha_g(A)$ be the largest cardinality of a $B_2[g]$ subset, one with all these counts at most $g$. At a specified sum $s$ put
+\[
+ F=A\cap(s-A),\quad O=A\setminus F,\quad k=|O|,\quad f=|F|.
+\]
+We call the points in $F$ core marks and those in $O$ exterior marks. Throughout assume
+\begin{equation}\label{setup}
+ g,k,b\ge1,\qquad b+k=2g+1,\qquad d_A(h)\le b\ (h>0),
+ \qquad r_A(s)=g+1 .
+\end{equation}
+Write $T=\{t\ne s:r_A(t)>g\}$, $L=|T|$, $E_t=A\cap(t-A)$ and $U_t=E_t\cap F$. We call $E_t$ the support of $t$. A failure means $\alpha_g(A)<|A|-1$.
+
+\begin{theorem}\label{struct}
+Under \eqref{setup}, $L\le3$. A failure occurs exactly when no mark in $F$ belongs to every $U_t$, $t\in T$. In that case $s/2\notin A$, $\alpha_g(A)=|A|-2$, and one of the following holds.
+\begin{enumerate}
+\item $L=2$, $b=k+1$, $g=k$, and the two core supports partition $F$.
+\item $L=3$ and $2k-1\le b\le2k+1$.
+\end{enumerate}
+In a failure the number of largest subsets retaining all of $O$ is
+\[
+ \binom f2-L\binom{k+1}2.
+\]
+There are $kf$ other largest subsets.
+\end{theorem}
+
+\begin{theorem}\label{two}
+For $k=2$ the complete list of failures consists of $g=2$ and
+$(A,s)=(c+dA_0,2c+ds_0)$ for integers $c,d$ with $d\ne0$, using either row below.
+\[
+\begin{array}{c|r|c|c}
+ A_0 & s_0 & O_0 & T_0\\ \hline
+ \{0,2,3,7,8,9,11,14\} &11&\{7,14\}&\{14,16\}\\
+ \{0,1,2,5,8,10,14,15\} &15&\{2,8\}&\{10,16\}
+\end{array}
+\]
+Each set has 21 largest subsets of size six. Nine retain both exterior marks.
+\end{theorem}
+
+\begin{theorem}\label{construction}
+For every $k\ge2$ there is a failure with $b=k+1$, $g=k$ and $L=2$. It has $3k+2$ marks, $\alpha_k(A)=3k$ and $(k+1)(3k+1)$ largest subsets. Write $\ell(k)$ for the least integer span $\max A-\min A$ of such failures. Then
+\[
+ 9k-O(\sqrt{k})\le\ell(k)\le (13.17+o(1))k .
+\]
+For even $k$ the upper coefficient can be replaced by $79/6$.
+\end{theorem}
+
+The earlier paper \cite{near} treats a central excess $m=r_A(s)-g$ of at least two under the same difference hypothesis. It proves that $m$ deletions suffice there, settles $k=1$ also at $m=1$ and gives the first example in Theorem~\ref{two}. Our earlier computation \cite{mid} found both examples and their reflections through span 18. The classification here has no span restriction. Section~\ref{red} gives another proof of the midpoint result in \cite{mid}.
+
+The general extraction question of S\'ark\"ozy and S\'os \cite[Problem 6.3]{ss} asks about difference multiplicity two without a prescribed center. Its sharp asymptotic order remains open. A related observation of Forey, Fres\'an and Kowalski \cite[\S1]{ffk} selects one mark per noncentral reflection pair for symmetric Sidon sets. Our input is also called a $b$-Golomb ruler. Gupta and O'Bryant \cite{go} study minimum diameters in a different high-multiplicity regime. The diameter problem in Theorem~\ref{construction} imposes the additional obstruction to deletion.
+
+\section{A bound of three on the other excessive sums}\label{red}
+Use coordinates $2x-s$ to center the problem at zero, retaining the notation for the transformed sets. Thus sums transform as $t\mapsto2(t-s)$, $F=-F$ and
+\[
+ f=b+k+1-\delta,\qquad \delta=\mathbf1_{\{0\in A\}}.
+\]
+We recall the support estimates in \cite[\S2]{near}. Replacing $t+A$ by $t-A$ discards $t+O$ and adds $t-O$. For $t\ne0$ this gives
+\[
+ |E_t|\le d_A(t)+k\le b+k=2g+1.
+\]
+For $t\in T$ equality holds since at most one representation is diagonal. Thus $r_A(t)=g+1$, $t/2\in A$, $O\subset E_t$, $|U_t|=b$ and $(t+O)\cap A=\varnothing$. Opposite sums cannot both belong to $T$. Otherwise $t-O$ lies in $O$, since its intersection with $F$ would give $(-t+O)\cap A\ne\varnothing$. Likewise $-t-O$ lies in $O$. These two reflections would preserve a nonempty finite set under composition, a nonzero translation.
+
+For distinct $t,u\in T$, each common point $x$ gives the ordered pair $(u-x,t-x)$ at difference $t-u$. Hence
+\begin{equation}\label{pairs}
+ |E_t\cap E_u|\le b,\qquad |U_t\cap U_u|\le b-k,\qquad
+ |C_t\cap C_u|\le1-\delta,\quad C_t=F\setminus U_t=A\setminus E_t.
+\end{equation}
+The last inequality uses $|C_t|=k+1-\delta$. When $\delta=0$ and the complements share a point, all three inequalities are equalities. Then \emph{every} ordered pair at difference $t-u$ arises as above. In particular every start of this difference lies in $E_u$.
+
+Deleting a mark destroys exactly one representation of each sum in whose support it lies. This proves the criterion in Theorem~\ref{struct}. A failure has $L\ge2$ since $b>0$. Deleting any one core mark and any one exterior mark always works.
+
+\subsection{The midpoint}
+When $\delta=1$, the complements are pairwise disjoint. If one deletion fails, they partition $F$ into sets of size $k$, so $Lk=f=2g+1$. In particular $L\ge3$. Take $t<u<v$ in $T$ and put $a=\min A$, $z=\max A$. Each mark is in at least two of these three supports. A sum using $a$ is at most $a+z$, and one using $z$ is at least $a+z$. Thus $u=a+z$. Now $a$ misses $v$ and $z$ misses $t$, so both lie in $F$. This forces $a+z=0$, impossible for $u\in T$. In fact the same extremal argument rules out $L\ge3$ whenever $\delta=1$.
+
+\subsection{No midpoint}
+Assume $\delta=0$. If $\max A$ is exterior, take any four sums $t_1<t_2<t_3<t_4$ in $T$. The two marks $t_i-\max A$, $i=1,2$, have no partner at either of the last two sums, contradicting \eqref{pairs}. Reflection handles an exterior minimum. Hence, if $L\ge4$, the extrema are $-R,R$, where $R>S$ are the largest two positive core radii. There are at least two since $g\ge1$.
+
+Every positive row misses $-R$. Any two positive rows therefore cover all other marks. If $p<q<r$ are positive rows, the second smallest mark $a'$ must miss $r$. Otherwise $y=r-a'$ has no partner at $p$ or $q$, since both partners would be below $a'$ and neither row uses $-R$. This forces $y=-R$, impossible. Thus four positive rows are impossible, as the last two would both miss $a'$ as well as $-R$. The same holds on the negative side.
+
+If there are at least two rows of each sign, all exterior marks have magnitude less than $S$. Indeed an exterior mark of largest magnitude has two distinct partners of still larger magnitude on the opposite side, both in the core. Some positive row must use $-S$, and some negative row must use $S$. The only possible partners are respectively $R$ and $-R$, which would give opposite sums in $T$.
+
+It remains, after reflection, to consider three positive rows and a negative row $u$. There is no exterior mark below $-S$. Otherwise choose the least such $z$. Any exterior mark above $|z|$ must have partner $-R$ at $u$, by minimality of $z$. There is at most one such exterior mark. Thus $z$ has at most two possible partners above $|z|$ including $R$, yet it needs three. Now at least two positive rows use $-S$, so at least two marks exceed $S$. Besides $R$ there can be only one such mark $w$, since each such exterior mark must pair with $-R$ at $u$. In particular
+\[
+ u=w-R,\qquad p=w-S\in T,\qquad -R<p-R=u-S<-S.
+\]
+Thus both $u$ and $p$ miss $R$. Equality in \eqref{pairs} forces every start of $p-u=R-S$ into $E_u$. In particular $S\in E_u$, contradicting $u-S\notin A$. This proves $L\le3$.
+
+\subsection{Consequences for deletion}
+Suppose that one deletion fails. The complements cover $F$. For $L=2$ the two $b$-element core supports are disjoint, so $2b\le f=b+k+1$. By \eqref{pairs} we have $k\le b$, and $b+k$ is odd. Thus $b=k+1$, with equality in $2b\le f$.
+
+For $L=3$, the union of the three core supports has size at least $3b-3(b-k)=3k$, hence $b\ge2k-1$. At least two complements share a mark. Indeed, if all three were pairwise disjoint, the extremal argument in the midpoint case would apply again. Therefore $f\le3(k+1)-1$, giving $b\le2k+1$.
+
+A pair of core deletions is unsuccessful exactly when both lie in some $C_t$. By \eqref{pairs} no pair is counted twice. Deleting two exterior marks always fails at zero. Together with the $kf$ mixed pairs this proves the count in Theorem~\ref{struct}. The second alternative is a necessary parameter range. We do not assert existence in that range with $L=3$.
+
+\subsection{Application at difference cap two}
+\begin{corollary}
+Under \eqref{setup} with $b=2$, one deletion always suffices.
+\end{corollary}
+\begin{proof}
+If $k\ge3$, \eqref{pairs} gives $L\le1$. Otherwise $k=g=1$. We may assume the midpoint is absent.
+
+Write $O=\{z\}$. Suppose $t\in T$ and $t\ne2z$. Its diagonal $p=t/2$ and $a=t-z$ are in $F$. As in \cite[Lemma 1]{gain}, $z+a=2p$ forces $p=-a$. Indeed the nonzero difference $z-p$ has starts $p,a,-p$, with respective ends $z,p,-a$. The first two starts are distinct, and $p\ne0$, so $a=-p$. Thus $3p=z$ and $U_t=\{p,-p\}$. There is at most one such row.
+
+A failure now requires this row and the row at $2z$. Their core supports would partition $F$, so the latter support would be the remaining opposite pair. These two marks must sum to $2z$ since the exterior point is the diagonal, a contradiction.
+\end{proof}
+This special case also follows from earlier results \cite{gain,near}. The formal argument here checks the optimum directly for every $g$ under \eqref{setup} with $b=2$. The midpoint theorem only guarantees some successful deletion. For example at $s=2$ in $\{0,1,2,4\}$ with $g=1$, deleting $1$ leaves two representations of $4$.
+
+\section{Two exterior marks at arbitrary span}
+We prove Theorem~\ref{two} by a finite calculation over $\mathbb Q$. With $k=2$, Theorem~\ref{struct} and the oddness of $b$ leave
+\[
+ (b,L)=(3,2),\ (3,3),\ (5,3).
+\]
+The unknowns $z_1<\cdots<z_{b+5}$ are the centered coordinates. For each choice of two exterior ranks, the remaining $b+3$ core ranks pair in reverse order. For each collection of $L$ distinct $b$-subsets $U_i$ of these ranks, adjoin the two exterior ranks to obtain $E_i$. Retain only collections with empty common core intersection, pairwise core intersections of size at most $b-2$, and distinct medians of the $E_i$. These tests are necessary by Theorem~\ref{struct}, \eqref{pairs} and the fact that the median of $E_i$ is its unique diagonal mark. Distinct supports cannot have the same sum.
+
+For each retained collection impose the linear equations
+\[
+ z_a+z_b=0 \quad\text{on core pairs},\qquad
+ z_a+z_b=2z_m \quad\text{on support pairs with median rank }m .
+\]
+Here $a,b$ are ranks paired in reverse order. Reflection reverses the order, so every example lies in the resulting kernel. The following table records the complete calculation in \texttt{ranks.py}.
+\[
+\begin{array}{rr|r|r|rrrr|r}
+ b&L&\text{initial}&\text{kernels}&\dim 0&1&2&3&\text{accepted}\\\hline
+3&2&5\,320&244&0&196&42&6&4\\
+3&3&31\,920&1\,440&1\,300&140&0&0&0\\
+5&3&1\,247\,400&16\,800&14\,374&2\,144&258&24&0
+\end{array}
+\]
+The initial count is $\binom{b+5}2\binom{\binom{b+3}b}{L}$. Compute a rational basis and put its vectors in rows of a matrix. Equal columns force coincident marks. If the negative of an exterior column occurs among the columns, the corresponding exterior mark has a central partner. These tests hold on the whole kernel, including every subspace. They exclude all 330 kernels of dimension at least two. The zero kernel is impossible.
+
+For a line orient its generator with the first entry below the last, require strict increase and test all positive difference multiplicities. Subtract the minimum and divide by the gcd of the differences. This also normalizes the central sum, which is the sum of two normalized mates. The normalized example is constant along each admissible ray. Four survive, the two displayed examples and their reflections. Conversely, direct counting in these two examples gives core supports $\{0,3,11\},\{2,8,9\}$ and $\{0,5,10\},\{1,14,15\}$ respectively, with the prescribed cap and no further excessive sums. Translation and any nonzero integral dilation preserve all counts with the stated change of center. This proves Theorem~\ref{two}.
+
+\section{Two more exterior marks at a time}\label{grow}
+We begin the proof of Theorem~\ref{construction}. We work on the half-integers $\Z+\tfrac12$ with central sum zero. A final translation by $\tfrac12$ gives integers without changing the span. Use the seed $A_0$ with $k_0=2$ or $3$ according to the parity of $k$. The lists below give \emph{twice} the seed marks. All sums and the offsets $D$ in the other columns are in the original half-integer coordinates.
+\[
+\begin{array}{c|l|c|c}
+ k_0&2A_0\ \text{(dilation)}&\text{excessive sums}&D\\ \hline
+ 2&-11,-7,-5,3,5,7,11,17&0,3,5&-1,1,4\\
+ 3&-23,-17,-15,-3,-1,3,7,15,17,23,29&0,3,7&-2,2,5
+\end{array}
+\]
+Write $v=5$ or $7$ for the last sum. For clarity the seed pairs are listed below with both coordinates doubled.
+\[
+\begin{array}{c|l|l}
+ &k_0=2&k_0=3\\\hline
+0&(-11,11),(-7,7),(-5,5)&(-23,23),(-17,17),(-15,15),(-3,3)\\
+3&(-11,17),(-5,11),(3,3)&(-23,29),(-17,23),(-1,7),(3,3)\\
+v&(-7,17),(3,7),(5,5)&(-15,29),(-3,17),(-1,15),(7,7)
+\end{array}
+\]
+Direct subtraction in the seeds gives difference cap $k_0+1$, attained at each of $3,v,v-3$. Each mark participates in exactly two displayed sums. The even seed is already covered by Theorem~\ref{two}.
+
+For a large positive half-integer $z$, adjoin
+\[
+ (z+D)\ \cup\ (-z+D).
+\]
+The three sums of distinct offsets are $0,3,v$. Each contributes two pairs, one for each order of the offsets on opposite sides. All other offset sums are different from these three, so every added mark belongs to exactly two designated supports. In particular the central support grows by four, and the exterior grows by two.
+
+To check the difference cap, take $z>5\max_{x\in A}|x|+50$. The old positive differences and those within one triple are separated from the differences near $z$ and $2z$, which also occupy disjoint intervals. Within the two triples each positive difference $3,v,v-3$ occurs twice. Near $2z$ a single difference occurs at most three times. Near $z$ at most six pairs contribute, three per side. The only step requiring a smaller bound is the first extension of the even seed. The multiset union of $D-A_0$ and $A_0-D$ then has maximum multiplicity five, attained at $\pm9/2$, by the displayed lists. Thus the cap rises by exactly two.
+
+Once $k\ge3$ the three designated sums are the only excessive ones. Indeed three noncentral excessive sums would require $b\ge2k-1$ by the three-support union estimate in Section~\ref{red}, whereas $b=k+1$. Consequently the seeds and all extensions have the claimed parameters, and the two noncentral core supports partition $F$. Theorem~\ref{struct} gives $\alpha_k(A)=3k$ and
+\[
+ (k+1)^2+k(2k+2)=(k+1)(3k+1)
+\]
+largest subsets. This construction establishes existence for every $k$. We next reduce its span.
+
+\section{A linear span by random spacing}\label{pack}
+Let $n=(k-k_0)/2$ tend to infinity. Use the same seed and add the triples $x+D$ at $2n$ half-integer centers occurring in opposite pairs. Put
+\[
+ K(e)=\#\{(a,b)\in D^2:a-b=e\}.
+\]
+Its weights are three at zero and one at $\pm3,\pm v,\pm(v-3)$. A count at displacement $d$ between triples at $x$ and $y$ has weight $K(d-(y-x))$. We choose spacings that keep the expected weight from all later centers strictly below one at each displacement. We then use independence between long blocks to obtain all the bounds simultaneously.
+
+\subsection{A finite estimate for one random sequence}
+Given a center, choose successive gaps independently with probabilities $p_j$ as follows. Let $\mu=\sum_j jp_j$.
+\[
+\begin{array}{c|l|c|c}
+ k_0&\text{gaps in order}&\text{probabilities in order}&\mu\\\hline
+ 2&9,11,12,13,15,19&1/6\text{ each}&79/6\\
+ 3&9,12,13,15,17&(60,57,62,68,53)/300&1317/100
+\end{array}
+\]
+Let $S_m$ be the sum of the first $m$ gaps and $H(d)=\sum_{m\ge1}\E K(d-S_m)$. Since $S_m\ge9m$ and $K$ is supported on $[-7,7]$, the sum is finite and $H(d)=0$ for $d\le0$. Conditioning on the first gap gives the entire certificate
+\begin{equation}\label{rec}
+ H(d)=\sum_j p_j\bigl(K(d-j)+H(d-j)\bigr),\qquad d\ge1.
+\end{equation}
+For $d>24$ all the $K$ terms vanish in both cases. For $1\le d\le24$ the following integers are obtained in order from \eqref{rec}, with the scale factors on the left.
+\[
+\setlength{\arraycolsep}{2.5pt}\begin{array}{c|rrrrrrrr}
+216 H,\ k_0=2&0&0&0&36&0&72&72&72\\
+ &180&108&180&180&186&144&198&126\\
+ &138&126&168&120&138&157&120&190\\\hline
+90\,000 H,\ k_0=3&0&18\,000&0&0&35\,100&36\,600&0&37\,500\\
+ &89\,700&34\,500&24\,000&89\,700&89\,700&26\,340&89\,340&53\,700\\
+ &84\,549&52\,548&55\,144&54\,381&66\,929&69\,634&31\,924&76\,103
+\end{array}
+\]
+Thus the bounds $H(d)\le11/12$ and $H(d)\le299/300$, respectively, propagate by averaging. In either case $H$ vanishes at every positive difference within $D$.
+
+\subsection{From expected counts to simultaneous bounds}
+Let $B=\lfloor n^{1/4}\rfloor$ and $N=\lceil\mu n+n^{7/8}\rceil$. Take $N$ successive positive half-integer sites starting at $40+\tfrac12$. Divide them into consecutive blocks of length $B$ and discard any final incomplete block. In each block independently sample a stationary sequence of centers with the designated gaps, keeping centers at least 20 sites from each end. Include their reflections in zero.
+
+Here is the stationary law explicitly. A state $(j,a)$ consists of a gap $j$ and an age $0\le a<j$. Give each state mass $p_j/\mu$. Increment the age until $j-1$, then pick a fresh gap with law $p$ and start at age zero. The distribution is invariant, since the total mass at a last age is $1/\mu$. Centers are the sites of age zero, of probability $1/\mu$. Conditional on a center, its following gaps have the specified independent law. In a reflected block the pair probabilities at any positive separation are the same by stationarity.
+
+Let $C$ be the random signed center set. For an integer $d>0$, the contribution to the difference count from distinct centers is
+\[
+ Z_d=\sum_{\substack{x,y\in C\\x\ne y}}K(d-(y-x)).
+\]
+For each possible start $x$, the possible ends are within seven sites of $x+d$. There are $O(N/B+1)$ starts for which this window crosses a block boundary, including the boundaries of the entire positive and negative ranges. The contribution per start is at most nine. For other starts, a window in the same block has expected contribution at most $H(d)/\mu$, by the conditional calculation, before any trimming. Earlier centers cannot contribute since gaps exceed seven. A window in the reflected copy of the starting block requires $|2x+d|\le B+7$, affecting only $O(B)$ starts for each $d$. For any other block the expected contribution is at most $9/\mu^2$ by independence, and windows outside all blocks contribute zero. Thus, uniformly in $d$,
+\[
+ \E Z_d\le \frac{2N}{\mu}\max\left\{\frac{299}{300},\frac9\mu\right\}
+                 +O(N/B+B).
+\]
+This is below $2n$ by a fixed positive multiple of $n$ for sufficiently large $n$. The expected number of retained positive centers before thinning is $N/\mu-O(N/B+B)$, exceeding $n$ by a positive multiple of $n^{7/8}$.
+
+Changing one independent block and its mirror changes $Z_d$ by $O(B)$ since each changed site can start or end pairs of total weight at most nine in each direction. It also changes the positive center count by at most $B$. The sum of squared change bounds is $O(NB)$. McDiarmid's inequality \cite{mc} bounds the probability of a deviation $a$ in either specified direction by $\exp(-\Omega(a^2/(NB)))$. With $a$ of order $n$ for $Z_d$ and $n^{7/8}$ for the center count, the probabilities tend to zero even after summing over all $O(N)$ relevant displacements. Hence we can keep exactly $n$ positive centers and their negatives, with every $Z_d\le2n-\eta n$ for a fixed $\eta>0$. Thinning can only decrease these counts.
+
+\subsection{Checking the local constraints}
+At $d=3,v,v-3$, there can be no inter-center contributions. Within a block this follows from $H(d)=0$ and positivity of the probability of each finite allowed gap string. Across blocks it follows from trimming and the distance from the origin. These three differences receive exactly $2n$ new pairs each from within triples. The seed is too far from the triples for a mixed pair at these differences. At any other positive difference the seed and all mixed pairs together cost at most $k_0+1+2|A_0|$, absorbed by the margin $\eta n$. This proves the desired cap.
+
+Opposite centers still give the three required sums. No unintended representations at those sums occur. Indeed, since $C=-C$, a nonzero sum of two centers has magnitude at least nine. For $k_0=2$ all shifts needed to turn an offset sum into $0,3,5$ have magnitude at most eight. For $k_0=3$ the offset sums are $-4,0,3,4,7,10$. The only possible shifts of magnitude at least nine to reach $0,3,7$ have magnitude ten or eleven. Neither is an allowed gap, and a sum of two gaps is at least eighteen. Centers across blocks are further apart. A mixed sum involving the seed is again too large in magnitude. Thus the local counts and supports are as in Section~\ref{grow}, giving a failure of span at most $2N+O(1)=(\mu+o(1))k$ after translation.
+
+For the converse, let $m=3k+2$ marks lie in $[0,\ell]$. Use the classical sliding-window argument for sets with bounded differences. For $h=\lceil\sqrt{k}\rceil$, convolve the indicator of the marks with that of $\{0,\ldots,h-1\}$. The convolution has total mass $mh$, occupies at most $\ell+h$ positions and has squared norm at most $mh+(k+1)h(h-1)$ by counting equal shifts. The Cauchy inequality gives
+\[
+ \ell\ \ge\ \frac{m^2 h}{m+(k+1)(h-1)}-h
+      \ =\ 9k-O(\sqrt{k}).
+\]
+
+
+\section*{Verification and AI-use disclosure}
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/one-deletion-v1/additive/one-deletion}{source package}
+contains the exact rank calculation and both gap calculations. The separate direct checks test all singleton and pair deletions in the separated examples for $2\le k\le19$. A bit-set checker counts every sum and difference in compact examples at $k=514,515,1026,1027$ using single random paths. These samples illustrate the construction. The existence proof uses the independent blocks above.
+
+Lean 4.33.1 checks the deletion criterion, sufficiency of a mixed pair, the midpoint theorem, the restriction imposed by a third row, the failure structure when $b+1<2k$, and the pair criterion for two complementary rows. The cap-two corollary includes existence and optimality. The self-contained replay uses ten previously checked declarations from \cite{near} and three from \cite{gain}. The general three-row bound, rational classification, construction, counts of optimal subsets and span estimates use the written arguments and indicated finite calculations. In particular, a complete classification when $k\ge3$ and $L=3$ remains open in this work.
+
+The author directed the research. OpenAI Codex (GPT-6) developed the proofs, manuscript, formalization and programs. Separate AI passes attacked the arguments and checked computations. Independent human review and scientific priority remain unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{ffk} A.~Forey, J.~Fres\'an and E.~Kowalski, \href{https://people.math.ethz.ch/~kowalski/algebraic-sidon-sets.pdf}{Sidon sets in algebraic geometry}, \S1.
+\bibitem{go} A.~Gupta and K.~O'Bryant, \href{https://arxiv.org/abs/2605.14229v2}{Optimal diameters of high multiplicity $g$-Golomb rulers}, preprint (2026).
+\bibitem{near} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25131730}{Optimal generalized Sidon subsets of nearly symmetric integer sets}, preprint (2026).
+\bibitem{gain} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25128825}{Sidon transversals of reflection pairs with a square-root gain outside the fiber}, preprint (2026).
+\bibitem{mid} J.~Johnson, \href{https://github.com/alchemist2014/left-to-solve-research/tree/e685f5d4cf77daf03bae3ee85d79c2e72882fd37/additive/near-symmetric-extraction/midpoint}{One deletion suffices if the midpoint is present}, proof note and computation (2026).
+\bibitem{mc} C.~McDiarmid, \href{https://www.cambridge.org/core/books/abs/surveys-in-combinatorics-1989/on-the-method-of-bounded-differences/AABA597B562BDA7D89C6077E302694FB}{On the method of bounded differences}, in \emph{Surveys in Combinatorics, 1989}, Cambridge University Press, pages 148 to 188. See also \href{https://www.cs.columbia.edu/~djhsu/coms4773-s24/lectures/mcdiarmid.pdf}{the bounded differences inequality, Theorem 1}.
+\bibitem{ss} A.~S\'ark\"ozy and V.~T.~S\'os, On additive representation functions, in \emph{The Mathematics of Paul Erd\H{o}s I} (1997), pages 129 to 150. \href{https://users.renyi.hu/~sos/1997_On_additive_representation_functions.pdf#page=16}{Problem 6.3}.
+\end{thebibliography}
+\end{document}

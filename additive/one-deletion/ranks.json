@@ -1,0 +1,197 @@
+[
+  {
+    "L": 2,
+    "after_filter": 244,
+    "b": 3,
+    "normalized": [
+      {
+        "A": [
+          0,
+          1,
+          2,
+          5,
+          8,
+          10,
+          14,
+          15
+        ],
+        "bad": [
+          10,
+          16
+        ],
+        "core_rows": [
+          [
+            0,
+            5,
+            10
+          ],
+          [
+            1,
+            14,
+            15
+          ]
+        ],
+        "keep_both": 9,
+        "optimal_pairs": 21,
+        "outside": [
+          2,
+          8
+        ],
+        "s": 15
+      },
+      {
+        "A": [
+          0,
+          1,
+          5,
+          7,
+          10,
+          13,
+          14,
+          15
+        ],
+        "bad": [
+          14,
+          20
+        ],
+        "core_rows": [
+          [
+            0,
+            1,
+            14
+          ],
+          [
+            5,
+            10,
+            15
+          ]
+        ],
+        "keep_both": 9,
+        "optimal_pairs": 21,
+        "outside": [
+          7,
+          13
+        ],
+        "s": 15
+      },
+      {
+        "A": [
+          0,
+          2,
+          3,
+          7,
+          8,
+          9,
+          11,
+          14
+        ],
+        "bad": [
+          14,
+          16
+        ],
+        "core_rows": [
+          [
+            0,
+            3,
+            11
+          ],
+          [
+            2,
+            8,
+            9
+          ]
+        ],
+        "keep_both": 9,
+        "optimal_pairs": 21,
+        "outside": [
+          7,
+          14
+        ],
+        "s": 11
+      },
+      {
+        "A": [
+          0,
+          3,
+          5,
+          6,
+          7,
+          11,
+          12,
+          14
+        ],
+        "bad": [
+          12,
+          14
+        ],
+        "core_rows": [
+          [
+            5,
+            6,
+            12
+          ],
+          [
+            3,
+            11,
+            14
+          ]
+        ],
+        "keep_both": 9,
+        "optimal_pairs": 21,
+        "outside": [
+          0,
+          7
+        ],
+        "s": 17
+      }
+    ],
+    "nullities": {
+      "1": 196,
+      "2": 42,
+      "3": 6
+    },
+    "outcomes": {
+      "accepted": 4,
+      "difference_cap": 12,
+      "forced_equal_marks": 174,
+      "forced_exterior_mate": 14,
+      "wrong_order": 40
+    },
+    "raw": 5320
+  },
+  {
+    "L": 3,
+    "after_filter": 1440,
+    "b": 3,
+    "normalized": [],
+    "nullities": {
+      "0": 1300,
+      "1": 140
+    },
+    "outcomes": {
+      "difference_cap": 2,
+      "forced_equal_marks": 138,
+      "zero_space": 1300
+    },
+    "raw": 31920
+  },
+  {
+    "L": 3,
+    "after_filter": 16800,
+    "b": 5,
+    "normalized": [],
+    "nullities": {
+      "0": 14374,
+      "1": 2144,
+      "2": 258,
+      "3": 24
+    },
+    "outcomes": {
+      "difference_cap": 2,
+      "forced_equal_marks": 2422,
+      "wrong_order": 2,
+      "zero_space": 14374
+    },
+    "raw": 1247400
+  }
+]
