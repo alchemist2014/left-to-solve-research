@@ -2,6 +2,11 @@
 
 This repository records written arguments, reproducible calculations, and the scope of each result. The project director requested the research and its publication. OpenAI Codex selected targets, developed the arguments listed here, and ran the checks. Prior contributions are credited in the individual notes.
 
+[Two preprints on Erdős 642 and 906](research/2026-12-12-erdos/README.md)
+
+- [Arbitrarily small chord ratios](https://doi.org/10.5281/zenodo.25123338). Phal and Gemini disproved the proposed linear bound in problem 642. The extension answers their question about a fixed positive proportion of chords. [Correction to our earlier status statement](research/2026-12-12-erdos/CORRECTION.md)
+- [Quadratic phases and derivative zeros](https://doi.org/10.5281/zenodo.25123477). A deterministic construction for problem 906 with a growth criterion, spiral locations and exact counts on separating circles.
+
 [Extremal graphs through 18 vertices, a sharp A302706 inequality and related partial results](research/2026-12-12/README.md). [Preprint and verification archive, DOI 10.5281/zenodo.25121116](https://doi.org/10.5281/zenodo.25121116). Includes two independent graph enumerations, Lean proofs of the remainder bounds and reproducible arithmetic checks.
 
 [Preprint index with source files, verification data and Zenodo versions](additive/PREPRINTS.md).

@@ -14,7 +14,7 @@ The proof uses a longest cycle. [Proof PDF](erdos-graphs/orders/ORDERS.pdf) · [
 
 Two independent implementations of the finite checks reached the same conclusions. They share the mathematical reductions. At order 18 the primary calculation considered 4,439,041 complete configurations after preliminary cuts. The second used other symmetry and pruning rules and reached 3,622,423. Both excluded all cases. These counts refer to configurations of the vertices outside a longest cycle.
 
-The same formula holds for every $n\ge7$ in each of three classes, namely 3-degenerate graphs, graphs with a vertex cover of size at most eight, and graphs with no cycle longer than nine. The [companion paper](erdos-graphs/ERDOS-642.pdf) also gives the distinct sharp answer and full equality classification for chordal graphs. The unrestricted linear upper bound in [Erdős 642](https://www.erdosproblems.com/642) remains open.
+The same formula holds for every $n\ge7$ in each of three classes, namely 3-degenerate graphs, graphs with a vertex cover of size at most eight, and graphs with no cycle longer than nine. The [companion paper](erdos-graphs/ERDOS-642.pdf) also gives the distinct sharp answer and full equality classification for chordal graphs. **Correction.** [Phal and Gemini](https://github.com/shubhamphal/erdos-642) disproved the proposed linear bound in [Erdős 642](https://www.erdosproblems.com/642). Their result $f(n)/n\to\infty$ leaves the finite values unchanged. See the [correction and extension](../2026-12-12-erdos/CORRECTION.md).
 
 ## Additional OEIS results
 

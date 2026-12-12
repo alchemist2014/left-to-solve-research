@@ -1,0 +1,3 @@
+'ChordRatios.size_adjustment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChordRatios.excess_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChordRatios.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+n=1024, m=16..64, 49 circles and roots, min radial gap 0.9391, max log-coordinate error 0.0434
+n=4096, m=16..128, 113 circles and roots, min radial gap 0.9705, max log-coordinate error 0.0189
+n=16384, m=16..256, 241 circles and roots, min radial gap 0.9845, max log-coordinate error 0.0123
+n=65536, m=16..512, 497 circles and roots, min radial gap 0.9921, max log-coordinate error 0.0119
