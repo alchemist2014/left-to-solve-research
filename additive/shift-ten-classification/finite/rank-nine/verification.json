@@ -1,0 +1,80 @@
+{
+  "ranks": [
+    {
+      "rank": 7,
+      "checked_orbits": 13,
+      "first_kind": 12,
+      "other_orbits": [
+        [
+          1,
+          2,
+          4,
+          24,
+          41,
+          49,
+          57
+        ]
+      ],
+      "disjoint_signed_sets": 286,
+      "ordinary_sets": 36608
+    },
+    {
+      "rank": 8,
+      "checked_orbits": 12,
+      "first_kind": 12,
+      "other_orbits": [],
+      "disjoint_signed_sets": 648,
+      "ordinary_sets": 165888
+    },
+    {
+      "rank": 9,
+      "checked_orbits": 12,
+      "first_kind": 12,
+      "other_orbits": [],
+      "disjoint_signed_sets": 1008,
+      "ordinary_sets": 516096
+    }
+  ],
+  "other_replays": {
+    "rank7-sieve": {
+      "visited_roots": 90,
+      "leaves": 22,
+      "states": 148022
+    },
+    "rank8-sieve": {
+      "visited_roots": 132,
+      "leaves": 23,
+      "states": 10919826
+    },
+    "rank9-full": {
+      "visited_roots": 316,
+      "leaves": 21,
+      "states": 1329185638
+    },
+    "rank9-high-nosieve": {
+      "visited_roots": 308,
+      "leaves": 0,
+      "states": 6657434711
+    },
+    "rank9-combined-nosieve": {
+      "visited_roots": 316,
+      "leaves": 21,
+      "states": 10101214002
+    }
+  },
+  "sha256": {
+    "isolated.sh": "793a151f888939b51308c8f2837331b176ef4b259315922160ae273279b990b0",
+    "rank7-sieve.json": "9ea94b7428f558997275ccdc721ce2209dd4d6f49f5ba8b019dd17f85348396b",
+    "rank7.json": "301efd62ba225e954b320aac29f09b820c7794bf1cbbb7bc2be678911e856770",
+    "rank8-sieve.json": "51908c08280e9ac7018e29bfd38d92520fc31416c4dde29e9a9573d953050eb6",
+    "rank8.json": "892f89150595307b09d5a0c6f0b69663ad4562bf2ba60ea73556cdbb32a07fa6",
+    "rank9-full.json": "e455aff9a8791802e09da53010425f6c5e9a50e70829b12ca476749b6a5f8502",
+    "rank9-high-nosieve.json": "5e00bba80eae1e5fc9f14a30e0dd767843124ae8f0fffdab49df171f7225b4ad",
+    "rank9-high.json": "f8bfcb77175443c922492f99ac8c78914f41f0f0ca83b8be0c39122b91dabb58",
+    "rank9-low.json": "6598290421ae90a697bce55074f55b8ab0e0d0ee5557b94bf1e064c9769c321d",
+    "recheck.sh": "db5765da4f8db38da95d308487f387746ad652a13c1a1818b4ef4801807e9131",
+    "search.cpp": "3d9fc75002a4a32f5e53af5bf8500883f7ffdb559d104d4d2b111ae5c4461d73",
+    "sieve.inc": "77227a201d487a19c8e7bb400a3c23e95637d6763c0c8f95c6362e1c7a7f825e",
+    "verify.py": "2ef964996d9312ac7b1210fa9c412fb9f3c4d7ff7080979fd93ff94e609a5bb7"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "checked_utc": "2026-12-12T14:00:08.355641+00:00",
+  "source_sha256": "d7119fbf4efb56cbc5daeb2d97e24e7a67b1939ad5eaa80b0712de10d70f6797",
+  "frozen_sha256": "f614919fc1ac9983b13d766ea6ec514e4fdc659f1eb9ef84c5c442a5c47ca4c8",
+  "frozen_declarations": 9,
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "checker": "scripts/leanloop.py sandbox",
+  "checked_goals": [
+    "RankParity.shift_obstruction",
+    "RankParity.fiber_special",
+    "RankParity.odd_fiber_of_valuation_chain",
+    "RankParity.actual_odd_fiber",
+    "ModularEncoding.split_value",
+    "ModularEncoding.odd_encoding_injective",
+    "RankParity.zero_word",
+    "RankUniform.inventory"
+  ],
+  "theorem_axioms": {
+    "RankParity.shift_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankParity.fiber_special": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankParity.odd_fiber_of_valuation_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankParity.actual_odd_fiber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularEncoding.split_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularEncoding.odd_encoding_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankParity.zero_word": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankUniform.inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "new_paid_spending_usd": 0
+}

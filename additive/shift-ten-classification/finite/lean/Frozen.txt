@@ -1,0 +1,32 @@
+theorem shift_obstruction (k a : ℕ) (ha : 0 < a) (ha' : a < 2^(k+1))
+    (f : ZMod (2^(k+1)) → ℕ) (hzero : Odd (f 0))
+    (hhalf : Even (f ((2 : ZMod (2^(k+1)))^k))) :
+    ∃ r, Odd (f r + f (r - (a : ZMod (2^(k+1))))) := by sorry
+
+theorem fiber_special (k : ℕ) (u : ℕ → ℤ) (hu : ∀ j < k, Odd (u j)) :
+    baseFiber k u 0 = 1 ∧ baseFiber k u ((2 : ZMod (2^(k+1)))^k) = 0 := by sorry
+
+theorem odd_fiber_of_valuation_chain (k a : ℕ) (ha : 0 < a) (ha' : a < 2^(k+1))
+    (u : ℕ → ℤ) (hu : ∀ j < k, Odd (u j)) :
+    ∃ r, Odd (baseFiber k u r + baseFiber k u (r - (a : ZMod (2^(k+1))))) := by sorry
+
+def extendedFiber (k a : ℕ) (u : ℕ → ℤ) (r : ZMod (2^(k+1))) : ℕ := by sorry
+
+theorem actual_odd_fiber (k a : ℕ) (ha : 0 < a) (ha' : a < 2^(k+1))
+    (u : ℕ → ℤ) (hu : ∀ j < k, Odd (u j)) : ∃ r, Odd (extendedFiber k a u r) := by sorry
+
+theorem inventory {ι : Type*} (k j : ℕ) (hj : j < k) (a : ι → ℕ) (S : Finset ι)
+    (h : ∀ r < 2^k, (fiber (2^k) a S r).card = 2) :
+    ∃ i ∈ S, 2^j ∣ a i ∧ ¬ 2^(j+1) ∣ a i := by sorry
+
+theorem split_value (L H : ℕ) (u : ℕ → ℤ) (x : ℕ → Bool) :
+    value (L+H) u x = value L u x + (2 : ℤ)^L *
+      value H (fun i => u (L+i)) (fun i => x (L+i)) := by sorry
+
+theorem odd_encoding_injective (n : ℕ) (u : ℕ → ℤ) (x y : ℕ → Bool)
+    (hu : ∀ i < n, Odd (u i))
+    (wrap : ∃ z : ℤ, value n u y - value n u x = z * (2 : ℤ)^n) :
+    ∀ i < n, x i = y i := by sorry
+
+theorem zero_word {k : ℕ} (u : ℕ → ℤ) (hu : ∀ j < k, Odd (u j))
+    (x : Fin k → Bool) (hx : (2 : ℤ)^k ∣ coinSum u x) : x = fun _ => false := by sorry

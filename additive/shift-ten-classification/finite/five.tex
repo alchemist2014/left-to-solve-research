@@ -1,0 +1,327 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Five projected powers suffice at shift ten}
+\author{Jamar Johnson}
+\date{December 12, 2026}
+\hypersetup{pdftitle={Five projected powers suffice at shift ten},pdfauthor={Jamar Johnson}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $n\ge7$ let $2M=2^n+10$. We shorten the sufficient run of
+projected unit doubles in the shift-ten classification from eight
+positions to five. A new rank argument recovers an external coin
+from paired short gaps. An exactly packed half of the odd row
+then handles three physical even doubles. Both steps can fail at
+rank six. An exhaustive search at rank nine gives twelve classes
+in the branch omitting $M$ and containing at least two odd coins.
+\end{abstract}
+
+\section{The finite criterion}
+A set of $n$ coins in $\Z/(2M)$ is exact if all $2^n$ subset sums
+are distinct. Write $[x]$ for the class up to sign at the modulus
+in use. A run of length $l$ consists of $[u],[2u],\ldots,
+[2^{l-1}u]$ for a unit $u$. A projected run uses the coins reduced
+modulo $M$. An even run of length $l$ uses $[2u],\ldots,[2^lu]$
+modulo $2M$. Changing individual signs translates the subset sums.
+A unit of $\Z/M$ has a unique odd lift to a unit of $\Z/(2M)$.
+
+\begin{theorem}\label{main}
+Suppose $n\ge7$ and an exact set modulo $2M=2^n+10$ omits $M$.
+\begin{enumerate}
+\item A projected run of length five implies an even run of length three.
+\item With at least two odd coins, an even run of length three
+implies a run of length four modulo $2M$.
+\end{enumerate}
+Consequently with at least two odd coins, five projected positions force
+equivalence to the first perturbation construction of Cambie, Gao,
+Kim and Liu \cite{cgkl} by the short-run theorem \cite[Theorem 2]{short}.
+\end{theorem}
+
+\paragraph{Equivalent criteria.}
+For $n\ge8$ in the branch omitting $M$ with at least two odd coins,
+one may use any of the following equivalent conditions.
+\begin{itemize}
+\item equivalence to the first construction,
+\item a projected run of length five,
+\item an even run of length three,
+\item a unit run of length four in $\Z/(2M)$,
+\item a unit run of length $n-3$ in $\Z/(2M)$.
+\end{itemize}
+Indeed in the first construction the nonnegative increments $p_i$ on
+$2^i$ satisfy $p_{i+1}\ge\sum_{j\le i}p_j$ with $p_{n-1}\le4$.
+Hence all increments before the last four vanish, and the only
+way the fourth from last can be positive is the tail $1,1,2,4$.
+Writing $P=2^n$, the odd unit $M-4$ takes that system to the
+system with tail $0,0,1,1$ up to signs. The four changed coins
+map to $[P/4+1],[1],[2],[4]$, the coin $1$ maps to $[P/2+1]$,
+and the other unchanged powers are multiplied by $-4$.
+This proves the long run. It projects to at least five distinct
+classes since $n-3\ge5$ and the first five normalized powers
+are distinct up to sign modulo $M$. Theorem~\ref{main} and
+\cite[Theorem 2]{short} close the cycle.
+
+The earlier paper \cite{ten} proved the implication from eight
+projected positions for $n\ge10$ and supplied those positions
+for all sufficiently large $n$. The finite criterion here places
+no new bound on the rank at which every system has such a run.
+
+\section{Recovering an external coin}
+Normalize the five projected powers by signs and dilation. In
+$\Z/M\times\mathbb F_2$ their subsets give the graph of
+$f(x)=\sum_{j=0}^4\alpha_j\operatorname{bit}_j(x)$ on $0\le x<32$,
+where $\alpha_j$ are the parities of the five coins. The
+remaining coins give $2m$ labeled translates, with
+$m=2^{n-6}\ge2$ and $M=32m+5$. Order their starts cyclically by
+projected coordinate, keeping ties. Two consecutive gaps sum to
+at least $32$, since otherwise three translates meet over one
+coordinate with only two lifts. The sum of the excesses over
+$32$ in either disjoint pairing of consecutive gaps is five.
+For gaps of opposite index parity their sum is at most $37$.
+Indeed, subtracting $32$ gives the alternating sum of the adjacent
+excesses along the odd-length path between them, whose positive
+terms lie in one pairing.
+
+At a gap $0<d<32$, disjointness means $f(x+d)+f(x)$ is constant
+for $0\le x<32-d$. The change in start label equals $1+f(d)$.
+We shall use
+\[
+ \alpha_j=0\quad\text{if}\quad j>v_2(d),\quad 2^j<32-d .
+\]
+To see this, the change in $f$ from $k-1$ to $k$ is the prefix sum
+through position $v_2(k)$. Compare the changes at $k=2^j$ and
+$k+d$ for each indicated $j$. All these prefix sums agree with
+the prefix sum through $v_2(d)$.
+
+If three consecutive coefficients vanish then the corresponding
+even lifts double in the original group and give the first
+assertion. Otherwise some gap $D$ is odd by the circumference, and
+$D\ge24$ by the preceding vanishing rule. Each gap of the other
+index parity is at most $13$. A positive such gap must have
+valuation at least two, or positions two through four vanish.
+Thus in cyclic order the starts form pairs
+\[
+ Y_i,\ Y_i+w_i,\qquad w_i\in\{0,4,8,12\},\qquad
+ Y_{i+1}-Y_i=32+x_i,\quad x_i\ge0,\quad\sum x_i=5 .
+\]
+Here the last difference is read forward across the origin.
+
+\begin{lemma}
+All $w_i$ are equal and positive. Some external coin projects to
+this common value up to sign.
+\end{lemma}
+\begin{proof}
+Give both starts of a pair rank $i\pmod m$, assigning rank zero
+to the pair containing the empty subset. A displacement with
+rank difference $j$, $0\le j<m$, lies modulo $M$ in
+$[32j-12,32j+17]$. These intervals are disjoint even at the
+cyclic boundary. Adding an external coin to subsets omitting it
+therefore always has the same rank increment. The $t+1$ external
+rank increments, where $m=2^t$, have two subset sums of each rank.
+
+Suppose no increment is zero. Evaluating the subset product at
+a primitive $2^i$th root for $1\le i\le t$ forces an increment
+of valuation $i-1$. Take one of each, calling the one of rank
+$m/2$ the coin $b$. Denote the remaining extra increment by $a$.
+Remove $b$ and the extra coin. The remaining $t-1$ increments
+give each residue modulo $m/2$ exactly once, since their
+valuations are $0,\ldots,t-2$. Indeed a nonempty signed
+difference cannot vanish modulo $m/2$ by its unique least
+valuation. In $\Z/m$ the occupied set therefore contains zero
+and omits $m/2$. If restoring $a$ made every multiplicity even,
+this set would be invariant under translation by $a$. Every
+nonzero element of the cyclic group of order $2^t$ generates
+a subgroup containing $m/2$, a contradiction.
+
+Some rank thus has odd multiplicity before restoring $b$. That
+rank and its opposite have one start each, since the two counts
+sum to two. Write $x,y$ for their projected coordinates and use
+$b$ also for the projected coin in $[0,M)$. Adding it supplies
+the other member in each pair. Thus
+\[
+ y+b-x\equiv\pm w_i,\qquad x+b-y\equiv\pm w_{i+m/2}\pmod M .
+\]
+Consequently $2b$ is congruent to an even integer of absolute
+value at most $24$. But $16m-12\le b\le16m+17$ by its rank.
+So $2b-M$ is odd, with absolute value at most $29$. Since
+$29+24<M$, the congruence is impossible.
+
+There is a coin of rank zero. Removing it leaves one subset in each
+rank, and restoring it shows that every $w_i$ is the magnitude
+of the same projected coin up to sign. If zero, this coin would
+be zero or $M$, both excluded.
+\end{proof}
+
+Write $w$ for the common width.
+For $w=4$ the overlap forces $\alpha_3=\alpha_4=0$, hence
+$\alpha_2=1$. The label change across four is zero. The external
+coin projecting to $[4]$ is even and completes the even run
+$4,8,16$. For $w=12$ the same vanishing gives $\alpha_2=1$,
+but the other gaps lie in $[20,25]$ and an odd one forces
+$\alpha_2=0$.
+
+For $w=8$, $\alpha_4=0$ and the other gaps are $24+x_i$.
+If an odd one is at most $27$, then $\alpha_1=\alpha_2=0$,
+forcing $\alpha_0=\alpha_3=1$. Every gap has bit three set,
+so each label change is the parity of the gap. Summing round
+the circle contradicts the odd circumference. Thus the only
+odd gap is $29$, and the others in its class are $24$.
+
+Flip signs on the external subset just after gap $29$, making
+that start the origin. The projected starts are now precisely
+$32j,32j+8$ for $0\le j<m$. No compatible addition of external
+starts can wrap, since after subtracting $M$ its residue modulo
+$32$ would be $27,3$ or $11$. Hence both $8$ and $32$ are
+singleton projections. For $32$ the only smaller positive start
+is $8$, and the starts are distinct. The label changes across
+$8$ and $24$ are equal since $\alpha_4=0$. Thus the external
+$32$ is even. The block coin at $16$ is even, and either the
+block coin at $8$ is even or $\alpha_3=1$ so the external coin
+at $8$ is even. This proves part one.
+
+\section{A packed interval of odd starts}
+Normalize the even run to $2,4,8$. If $[M-1]$ occurs, multiplication
+by the odd unit $M+2$ extends the even run to four. Repeat while the predecessor occurs,
+as at the end of Section 2 of \cite{ten}. Sections 3 and 4 of that
+paper now settle the claim. Otherwise use those same
+sections with $h=3$. The disjoint ordinal intervals require only
+$W=2^h>5$. In the interlacing argument the last grid width is
+at least $W$, also greater than five. The two centered
+completions of the common prefix differ by one or two. A difference
+of one gives the odd coin $[1]$ and we are done. The only way to
+obtain two is the empty prefix with offsets $0,2$. Put
+$K=2^{n-1}=M-5$. The two halved classes are then $[K/2]$ and
+$[K/2+2]$ modulo $M$. Doubling, adding and subtracting the classes
+of the original two odd sums gives $[4]$ and $[6]$ for the doubled
+odd coins modulo $2M$. Their odd lifts have classes $[K+3]$ and
+$[3]$.
+
+Orient these odd coins as $3,K+3$ and call the other coins
+outside $2,4,8$ the extras, excluding these two anchors.
+Put $L=K/16=2^{n-5}\ge4$. Starts are the subset sums after
+removing $2,4,8$. Same-parity starts have gaps of at least
+$16$ in physical coordinates, with total excess ten per parity.
+The interval from $3$ to $K+3$ spans exactly $L$ odd-row gaps,
+since $16j\le K\le16j+10$ implies $j=L$. All are of length
+$16$. This argument works after any sign changes to the extras.
+
+For any nonempty subset of extras choose its sign so that its sum
+has centered representative $z$ in $[0,M]$. If even, $z+3$ is
+an odd start. If odd, $z$ itself is one. In both cases this
+start lies strictly between $3$ and $K+3$, by exactness and
+the spacing at the endpoints. Thus
+\[
+ z=16j\quad\text{or}\quad z=16j+3,\qquad 0<j<L.
+\]
+Center all extra coins individually. Two odd extras would sum
+to $6$ modulo $16$, or after reflection to $4$ modulo $16$,
+contradicting the even rule. Thus there is at most one.
+All ordinary sums of extras are below $K$. A first crossing
+would be below $2K$ and give a residue $0$ or $3$ modulo
+$16$. If reflected about $2M$ it gives $10$ or $7$ modulo
+$16$, impossible. Without reflection it violates $j<L$.
+
+The indices $j$ are therefore ordinary subset sums of the
+individual indices. They occur once each from zero to $L-1$,
+since each gives the distinct odd start $16j+3$ and there are
+$L$ subsets. The individual indices must be $1,2,4,\ldots,L/2$
+by repeatedly taking the first uncovered integer. Write $p_j$
+for the parity of the subset giving $j$. Then $16j+6p_j$ are
+even starts, adjoining the coin $3$ in the odd case. The required
+spacing makes $p_j$ nondecreasing. If there is one odd extra,
+its binary digit can therefore occur only at index weight $L/2$.
+In particular the coin of index one equals $16$. The existing anchor $[K+3]=[M-2]$
+is a unit and its successive doubles have classes $[4],[8],[16]$,
+proving part two.
+
+\section{Sharpness and enumeration}
+Both rank restrictions in Theorem~\ref{main} matter. Modulo $74$
+the exact set $1,2,8,16,29,33$ has the projected five positions
+but just the even coins $2,8,16$, with no three-term even run.
+Also modulo $74$, the exact set $2,3,4,8,19,35$ has the three
+even doubles but no four-term unit run. The possible odd starters
+$3,19,35$ double to classes $[6],[36],[4]$ respectively. Only
+the last continues and $[16]$ is missing. Each example can be
+checked by enumerating its $64$ subsets. These are counterexamples
+to the run implications, without any claim about failure of the
+first construction for either example.
+
+We enumerated the branch omitting $M$ with at least two odd coins.
+\[
+\begin{array}{c|r|r|r|r}
+ n & \text{modulus} & \text{sign and unit classes} &
+ \text{sign classes} & \text{ordinary sets}\\\hline
+ 7&138&13&286&36\,608\\
+ 8&266&12&648&165\,888\\
+ 9&522&12&1\,008&516\,096
+\end{array}
+\]
+The extra class at rank seven is represented by
+$1,2,4,24,41,49,57$. All twelve first-kind classes occur at
+each rank. Ranks seven and eight serve as controls for the
+new rank-nine search.
+
+Here is the coverage argument at rank nine. Fold signs and use
+a common unit to place $1$ first whenever a unit is available.
+Otherwise one may place $2$ first. Indeed at most two coins are
+divisible by three, since three such coins force occupancy divisible
+by eight in each of three classes of size $174$, accommodating
+at most $504$ subsets. At most one coin is divisible by $29$,
+since two would force occupancy divisible by four in every class
+of size $18$. Thus at least six coins are units modulo $261$.
+Among normalized forms take one with least second coin. The
+search discards a pair whenever renormalizing a member to the
+first coin would give a smaller second coin. It discards any
+two coins divisible by $g\mid261$ with $g>5$, since each of the
+$g$ classes would have at least two holes by the same divisibility
+argument. An even coin of gcd $g$ with $522$ needs at least
+$g$ holes, since the class capacities are odd and the occupancies
+even.
+
+From a prefix with difference set $D$ of its subset sums, every
+larger candidate $x$ outside $D$ preserves distinctness and gives
+difference set $D\cup(D+x)\cup(D-x)$. Recursing on increasing
+coins covers all remaining normalized candidates. Each accepted
+leaf is reduced under all unit dilations and signs. In one run we
+additionally sieved by projected occupancy capacities modulo $29$
+and $18$. For each divisor we tabulated the admissible multisets of
+nine projected sign classes and retained their submultisets.
+Changing a projected sign only translates the counts. The two
+runs share the difference and normalization code. They visit
+$1\,329\,185\,638$ and $10\,101\,214\,002$ recursive states
+with and without the sieve, respectively, and give the same twelve
+orbits. A separate program checks every subset sum of all $1\,008$
+representatives up to independent signs directly. The agreement at ranks eight
+and nine does not settle the least eventual rank.
+
+\section*{AI-use disclosure and verification}
+The author directed the research. OpenAI Codex (GPT-6) developed
+the proof, software and manuscript and performed separate adversarial
+checks. The attached programs check the run implications on the
+enumerated orbits, both six-coin examples, and every centered
+completion of the five fixed coins $2,4,8,3,K+3$ at ranks six
+through ten with the half-period excluded. They find exactly the
+two predicted completions at each rank.
+Lean 4 verifies the valuation inventory from twice-uniform subset
+counts and the odd-multiplicity obstruction in the lemma
+for a chain of odd multiples of $2^j$, $0\le j<k$, with an
+additional nonzero increment modulo $2^{k+1}$. The full proof
+of Theorem~\ref{main} is written.
+Independent human review and scientific priority remain open.
+
+\begin{thebibliography}{9}
+\bibitem{cgkl} S. Cambie, J. Gao, Y. Kim and H. Liu,
+The Erd\H{o}s distinct subset sums problem in a modular setting,
+\emph{Acta Arith.} \textbf{217} (2025), 295--307.
+\href{https://arxiv.org/abs/2308.03748}{Preprint, Section 7}.
+\bibitem{short} J. Johnson, Short doubling runs in distinct modular
+subset sums at even shifts, \href{https://doi.org/10.5281/zenodo.24760785}{preprint}.
+\bibitem{ten} J. Johnson, Distinct subset sums modulo a power
+of two plus ten, \href{https://doi.org/10.5281/zenodo.25126009}{version 1.0.0}.
+\end{thebibliography}
+\end{document}

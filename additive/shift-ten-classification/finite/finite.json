@@ -1,0 +1,148 @@
+{
+  "boundary": [
+    {
+      "coins": [
+        2,
+        3,
+        4,
+        8,
+        19,
+        35
+      ],
+      "projected": 3,
+      "even": 3,
+      "unit": 3
+    },
+    {
+      "coins": [
+        1,
+        2,
+        8,
+        16,
+        29,
+        33
+      ],
+      "projected": 5,
+      "even": 2,
+      "unit": 3
+    }
+  ],
+  "orbits": [
+    {
+      "n": 7,
+      "checked": 13,
+      "five_projected": 9,
+      "three_even": 12,
+      "four_physical": 12,
+      "nonimplications": [
+        {
+          "coins": [
+            1,
+            2,
+            4,
+            24,
+            41,
+            49,
+            57
+          ],
+          "projected": 3,
+          "even": 2,
+          "unit": 3
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "checked": 12,
+      "five_projected": 12,
+      "three_even": 12,
+      "four_physical": 12,
+      "nonimplications": []
+    },
+    {
+      "n": 9,
+      "checked": 12,
+      "five_projected": 12,
+      "three_even": 12,
+      "four_physical": 12,
+      "nonimplications": []
+    }
+  ],
+  "anchored": [
+    {
+      "n": 6,
+      "completions": [
+        [
+          16
+        ],
+        [
+          19
+        ]
+      ]
+    },
+    {
+      "n": 7,
+      "completions": [
+        [
+          16,
+          32
+        ],
+        [
+          16,
+          35
+        ]
+      ]
+    },
+    {
+      "n": 8,
+      "completions": [
+        [
+          16,
+          32,
+          64
+        ],
+        [
+          16,
+          32,
+          67
+        ]
+      ]
+    },
+    {
+      "n": 9,
+      "completions": [
+        [
+          16,
+          32,
+          64,
+          128
+        ],
+        [
+          16,
+          32,
+          64,
+          131
+        ]
+      ]
+    },
+    {
+      "n": 10,
+      "completions": [
+        [
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        [
+          16,
+          32,
+          64,
+          128,
+          259
+        ]
+      ]
+    }
+  ]
+}
