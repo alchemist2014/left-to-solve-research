@@ -9,12 +9,12 @@
 \newcommand{\bad}{\mathcal N}
 \title{Counting one-deletion obstructions for generalized Sidon sets}
 \author{Jamar Johnson}
-\date{Version 3, December 12, 2026}
+\date{Version 4, December 12, 2026}
 \hypersetup{pdftitle={Counting one-deletion obstructions for generalized Sidon sets},pdfauthor={Jamar Johnson}}
 \begin{document}
 \maketitle
 \begin{abstract}
-A finite integer set has one more representation than allowed at a marked sum, and $k$ points have no partner there. At the critical difference cap, how many such sets require two deletions? For fixed $k\ge4$ we give the leading term with an explicit constant and an error one degree lower. The degree is $\lfloor k/2\rfloor$. The leading configurations come from two finite graphs for even $k$ and five for odd $k$, enlarged by independent six-cycles. For an exact span, the leading coefficient has least period 210 for even $k$ and 49140 for odd $k$. For all sufficiently large $k$ and every span $n\ge 10.725k+1000$ we give at least $2^{k/225}$ primitive examples, with a smaller threshold for odd $k$. We classify the failures with three exterior points and give an exact counting procedure with four. With five exterior points, exactly two other sums are excessive in any failure. If three other sums are excessive, we determine the difference cap from the parity of $k$ and exclude an arithmetic progression of those three sums. The proof uses finite calculations on words and rational linear systems, together with stationary random sequences.
+A finite integer set has one more representation than allowed at a marked sum, and $k$ points have no partner there. At the critical difference cap, how many such sets require two deletions? For fixed $k\ge4$ we give the leading term with an explicit constant and an error one degree lower. The degree is $\lfloor k/2\rfloor$. The leading configurations come from two finite graphs for even $k$ and five for odd $k$, enlarged by independent six-cycles. For an exact span, the leading coefficient has least period 210 for even $k$ and 49140 for odd $k$. For all sufficiently large $k$ and every span $n\ge 10.725k+1000$ we give at least $2^{k/225}$ primitive examples, with a smaller threshold for odd $k$. We classify the failures with three exterior points and give an exact counting procedure with four. For $5\le k\le8$ exactly two other sums are excessive in any failure. A short tree connecting three diagonal marks gives a finite search without an imposed span cutoff. If three other sums are excessive, we determine the difference cap from the parity of $k$ and exclude an arithmetic progression of those three sums. The proof uses finite calculations on words and rational linear systems, together with stationary random sequences.
 \end{abstract}
 
 \section{What is counted}
@@ -554,14 +554,98 @@ Reflection gives $\sum_{x\in E_i}x=(b+k)i/2$. Subtract the domain sum from the i
 This is impossible since $2R$ is odd and $c$ is even.
 \end{proof}
 
-Thus the existence question for $k\ge6$ reduces to unequal gaps and the cap specified by Theorem~\ref{noone}. We have not settled it.
+\section{A shorter tree and three more exclusions}\label{short}
+Use the primitive coordinates of Section~\ref{parity}. Let $p<q<r$ be the noncentral labels, $q>0$, and put $\lambda=(p,q,r)$. Write $N=b+2k+1$ for the number of marks. In the connected partner graph delete the three loops but retain their vertices $p/2,q/2,r/2$ as terminals. Let $H$ be the minimum number of edges in a tree joining them. This is the Steiner distance of these three vertices, in the terminology of \cite{mao}.
+
+\begin{theorem}\label{steiner}
+If a failure has three other excessive sums, then
+\[
+ H\le 2k+3,\qquad \|\lambda\|_1\le (4k+7)^2/3 .
+\]
+Its primitive span is at most $(N-1)(4k+7)^2/3$.
+\end{theorem}
+\begin{proof}
+Every mark is in three supports except the doubly omitted marks, each in two. Their number is $3(k+1)-f=2k+2-b$, by Section~\ref{parity}. The graph has maximum degree three and total degree deficit from three
+\[
+ \delta=3+(2k+2-b).
+\]
+The first term counts the loss of one partner at each terminal, including when a terminal is also doubly omitted.
+
+The four labels form a Sidon set with diagonals. This follows from parity, nonopposition and Theorem~\ref{noap}. A simple four-cycle would give an equality of alternating label sums with adjacent labels distinct, which is impossible. A triangle must have distinct labels. The central reflection switches parity class and the others preserve it, so a triangle must use $p,q,r$. Its edge equations determine its vertices uniquely. There is at most one triangle.
+
+Take a minimizing tree. It consists of three arms from a junction, possibly with one arm empty. The junction has no unused incidence, since if of tree degree two it is a terminal. Every other tree vertex has at most one unused incidence, as leaves are terminals. Measure depth from the junction. A chord on one arm would shorten the tree. Between two arms it can only join vertices of depth one, since otherwise we can replace the deeper segment back to the junction by the chord. Thus a chord uses the unique possible triangle. Write $t\in\{0,1\}$ for the number of chords.
+
+Let $w$ count boundary edges beyond the first at each outside neighbor. Two contacts of an outside vertex on one arm must be consecutive. Separation two gives a four-cycle and a larger separation allows a shortcut. A consecutive pair gives a triangle. If the outside vertex touches two or more arms, all its contacts have depth at most two, since a longer segment back to the junction can be replaced by the two-edge path to the other arm.
+
+If $t=0$, an outside vertex meeting $a$ distinct arms has at least $a-1$ contacts at depth two when $a\ge2$, since two depth-one contacts would make a four-cycle. Across all such vertices this accounts for at most three repeats, one per depth-two vertex. Repeats within an arm add at most one by triangle uniqueness. Hence $w\le4$. If $t=1$, there are no same-arm repeats and the chord consumes two of the at most six spare incidences at depths one and two. At most four incidences remain for multiple contacts, giving $w\le2$ since each outside degree is at most three. Thus $2t+w\le4$ in either case.
+
+The number of distinct outside neighbors is at least
+\[
+ 3(H+1)-\delta-2(H+t)-w\ge H-1-\delta.
+\]
+Adding the tree gives $N\ge2H-\delta$, hence $H\le2k+3$.
+
+At least one tree edge is central. Indeed put $\ell=\gcd(q-p,r-q)$. The noncentral reflections preserve $p/2+\ell\Z$. If both other terminals were in this class, both gaps would be divisible by $2\ell$. In the three coefficient vectors $b_i$ of Section 2 the central edge contributes zero, so $\sum_i\|b_i\|_1\le 2H+1$. Expanding the cross product as there and bounding the sum of the three pair products by one third of the squared sum gives the label bound. The same even walk argument yields the span bound.
+\end{proof}
+
+\begin{theorem}[Computer-assisted]\label{next}
+For $k=6,7,8$, every one-deletion failure in \eqref{setup} has exactly two other excessive sums. In particular $g=k$ and $b=k+1$.
+\end{theorem}
+\begin{proof}
+Assume there are three other excessive sums. Double the centered marks so the terminals are $p,q,r$ and the moves are $x\mapsto 2i-x$ for $i\in\{0,p,q,r\}$. We describe an exhaustive search for a necessary system. There is no chosen span cutoff.
+
+\paragraph{Generating the labels.}
+Use a budget $B\ge 2k+3$. In a minimum tree the three pair distances $u\le v\le w$ sum to $2H$, so $u+2v\le 2B$. Each is at most $B$. A path from terminal $i$ to $j$ is encoded by starting at $e_i$ and updating a vector $z$ to $2e_a-z$ for each edge label $a$, with $e_0=0$. At its end $(z-e_j)\cdot\lambda=0$. The two shortest paths give independent relations by their distinct parity patterns. Thus their cross product divided by the gcd of its coordinates gives $\lambda$ up to sign.
+
+For each terminal pair generate symbolic vectors by breadth-first search through depth $B$. Keeping the shortest distance for each vector suffices. Combine relations from different pairs when their lengths plus the larger length total at most $2B$. Orient the primitive normal by $q>0$ and check order, oddness, nonopposition and unequal gaps. Finally compute distances from the three terminals in the unrestricted integer reflection graph through depth $B$. Keep a triple only if some point has distance sum at most $B$, as a tree junction must. Conversely the union of three shortest paths to such a point contains a tree within budget.
+
+A second enumeration restores the zero-label coefficient as minus the sum of the others. In this four-coordinate description $e_0$ is the fourth unit vector. Each reflection now preserves total coefficient one, so subtracting the target gives total zero. Half the absolute coefficient sum of a path relation of length $u$ is at most $u+1$, also after dividing by its odd gcd. Enumerating these bounded relations with the endpoint parities, followed by the distance test, gives the same lists. The supplement for $k=6$ permits a slightly larger pool of relation pairs before this test.
+
+\paragraph{Counting absent points.}
+For distinct noncentral labels $i,j$ let $m_{ij}$ count absent $x$ with both $2i-x$ and $2j-x$ present. In fact
+\[
+ 4k+\sum_{i<j}m_{ij}\le N,
+\]
+where the sum is over noncentral pairs. For each pair the number of directed gaps $2(j-i)$ equals $m_{ij}+|E_i\cap E_j|$, using $E_i$ here for the support at doubled label $2i$. This follows by sending the left endpoint $y$ to $2i-y$. Each count is at most $b$. Inclusion-exclusion on the three supports bounds the sum of their pairwise intersections below by $3(b+k)+k-N$, since their triple intersection contains the $k$ exterior marks. This proves the inequality.
+
+\paragraph{Assigning partners.}
+Write a mask using bits of weights $1,2,4,8$ for the four labels in order $0,p,q,r$. The minimum has mask 3, since it misses $q,r$ and there is no triple omission. No other mark misses both. For even $k$ each pair of noncentral omissions meets once. For odd $k$ there is just one more double omission, of mask 5 or 9. Subtracting these contributions from the three omission sizes $k+1$ gives the required counts.
+\[
+\begin{array}{c|rrrrrrr|c}
+ &14&13&11&7&3&5&9& \text{short pair}\\ \hline
+ k\text{ even}& k&k-1&k-1&k-1&1&1&1&\text{none}\\
+ k\text{ odd}& k&k&k&k-1&1&1&0&p,q\\
+ k\text{ odd}& k&k&k-1&k&1&0&1&p,r
+\end{array}
+\]
+Two supports meet in $b$ marks except for the indicated short pair, which meets in $b-1$. Indeed the noncentral intersection sizes equal $N-2(k+1)+|C_i\cap C_j|$. If $2i-x,2j-x$ are present, then $x$ is forced, except that for the short pair at most one such $x$ can be absent. Each absent $x$ supplies a distinct additional pair at gap $2|i-j|$ beyond those supplied by the intersection.
+
+Begin with the three terminals. Assign a present mark any remaining mask consistent with known presences and absences, fixing all four partner positions and debiting that mask. Enforce the minimum condition and the preceding implication whenever a new partner or absence is recorded. For the short pair charge the exception only when both partners and the absence are known. A third partner forces presence. Reject an excess over $N$ or a contradictory assignment. Try all surviving choices at the selected mark. Once all present marks have masks, any additional ones would be disconnected. Thus it suffices to test connected completions of size $N$.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$k$&$b$&$g$&$N$&$B$&Label triples&Calls in relaxed search\\
+\midrule
+6&11&8&24&16&15,834&62,041,419\\
+7&14&10&29&17&21,731&563,878,045\\
+8&15&11&32&20&52,789&1,612,102,199\\
+\bottomrule
+\end{tabular}
+\end{center}
+No assignment survives, even leaving all unrelated difference multiplicities unchecked. The calls count recursive entries, with both odd cases included in the middle row. For $k=6$ two further searches using additional tests give the same exclusion. Theorem~\ref{next} follows from the dichotomy in Section 2.
+\end{proof}
+
+The first case left by these arguments is $k=9$, $b=18$, $g=13$ and $N=37$. Whether any four-sum failure exists remains open in this work.
 
 \section*{Verification and AI-use disclosure}
-The \href{https://github.com/alchemist2014/left-to-solve-research/tree/deletion-counts-v3/additive/deletion-counts}{source package} includes all finite calculations above. A further lattice check compares consecutive cumulative counts to a generating function before exceptional parameters are removed. It tests $17262$ coefficients across $4\le k\le17$ and compares leading terms in each residue class. Version 2 added the five-exterior exclusion, the uniform construction and the common-omission theorem. For $k=128,129,512,513,1024,1025$ the program checks every sum and positive difference at both spans $\lceil\mu k\rceil+1000$ and $\lceil\mu k\rceil+1001$ in one example each. The common-omission argument also has a bounded Boolean check of $9520$ relaxed configurations through doubled radius 31. These illustrations do not set an effective $k_*$.
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/deletion-counts-v4/additive/deletion-counts}{source package} includes all finite calculations above. A further lattice check compares consecutive cumulative counts to a generating function before exceptional parameters are removed. It tests $17262$ coefficients across $4\le k\le17$ and compares leading terms in each residue class. Version 2 added the five-exterior exclusion, the uniform construction and the common-omission theorem. For $k=128,129,512,513,1024,1025$ the program checks every sum and positive difference at both spans $\lceil\mu k\rceil+1000$ and $\lceil\mu k\rceil+1001$ in one example each. The common-omission argument also has a bounded Boolean check of $9520$ relaxed configurations through doubled radius 31. These illustrations do not set an effective $k_*$.
 
 Lean 4.33.1 verifies the connectedness statement in Section 2 in the chosen orientation, directly from the representation and difference bounds. That file reuses nine declarations from \cite{one}. A second Lean file verifies the local contradiction in Section 7. In that file translate the marks by $R$, put $n=2R$ and use labels $n,n+q-c,n+q,n+q+d$. It assumes the parity and order restrictions, endpoint and support conditions, and both implications listed at the start of Section 7. The deduction of these inputs from the original hypotheses is written. The rank argument, classification, span bounds, uniform construction and asymptotics use the written proofs and indicated finite calculations.
 
 Version 3 adds Section 8. Two further Lean files check the local contradictions in Theorems~\ref{noone} and~\ref{noap}, including the endpoint deductions and the bijection. For the latter, use the same translation with $d=c$. Both use consequences of the written structural and parity reductions. Two separate calculations enumerate $816414$ and $1574304$ candidate sets with label offsets of absolute value at most 11 and $n\le19$, in the ranges specified in the source package. These finite checks are independent of the proofs in Section 8.
+
+Version 4 adds Section~\ref{short}. Lean verifies the implication from two partners at a saturated gap, the exact count of absent points and the bound on their total. The tree argument is written. The finite searches, including the two independent calculations of the label lists, run outside Lean. The files \texttt{six/} and \texttt{frontier/} contain the programs and results by label triple.
 
 The author directed the research. OpenAI Codex (GPT-6) developed the proofs, manuscript, formalization and programs. Separate AI passes examined the arguments and supplied alternative computations. Independent human review and scientific priority remain unconfirmed.
 
@@ -569,6 +653,7 @@ The author directed the research. OpenAI Codex (GPT-6) developed the proofs, man
 \begin{thebibliography}{9}
 \bibitem{bbp} M.~Beck, T.~Bogart and T.~Pham, \href{https://arxiv.org/abs/1110.6154}{Enumeration of Golomb rulers and acyclic orientations of mixed graphs}.
 \bibitem{bc} T.~Bogart and D.~F.~Cu\'ellar, \href{https://cdm.ucalgary.ca/article/view/78009}{An Ehrhart theoretic approach to generalized Golomb rulers}, \emph{Contributions to Discrete Mathematics} 20 (2025), no.~2, 481 to 496.
+\bibitem{mao} Y.~Mao, \href{https://arxiv.org/abs/1708.05779}{Steiner distance in graphs: a survey}, Section 3.
 \bibitem{one} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25132459}{When one deletion fails for generalized Sidon sets}, preprint (2026).
 \bibitem{ss} A.~S\'ark\"ozy and V.~T.~S\'os, On additive representation functions, in \emph{The Mathematics of Paul Erd\H{o}s I} (1997), pages 129 to 150. \href{https://users.renyi.hu/~sos/1997_On_additive_representation_functions.pdf#page=16}{Problem 6.3}.
 \end{thebibliography}

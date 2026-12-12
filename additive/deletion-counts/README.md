@@ -1,12 +1,18 @@
 # Counting one-deletion obstructions for generalized Sidon sets
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [GitHub release](https://github.com/alchemist2014/left-to-solve-research/releases/tag/deletion-counts-v3) · [Parent theorem](https://doi.org/10.5281/zenodo.25132459)
+[Paper](paper.pdf) · [TeX](paper.tex) · [GitHub release](https://github.com/alchemist2014/left-to-solve-research/releases/tag/deletion-counts-v4) · [Parent theorem](https://doi.org/10.5281/zenodo.25132459)
 
 For a finite integer set A with minimum zero, designate a sum s with g+1 unordered representations. Count diagonals once. Suppose k marks have no partner at s and each positive difference occurs at most b=2g+1−k times, with g,b positive. Count the pairs (A,s) where every single deletion leaves a sum with more than g representations. Different scales and reflected pairs are included.
 
 For fixed k≥4 the count through span X is $C_k X^{\lfloor k/2\rfloor}$ with an error one degree lower. The paper gives the coefficient and the primitive analogue. At an exact span n the leading coefficient has minimal period 210 and six values for even k, or period 49,140 and eighteen values for odd k. Every sufficiently large span admits an example with gcd one.
 
-With k=3 there are three primitive shapes up to reflection. With k=4 exactly the spans 40, 42 and all integers from 44 on occur. The counts through 50, 100 and 150 are 64, 646 and 1,786. Existence with three other excessive sums remains unresolved here for k≥6. The unrestricted [Sárközy and Sós extraction problem](https://users.renyi.hu/~sos/1997_On_additive_representation_functions.pdf#page=16) is open.
+With k=3 there are three primitive shapes up to reflection. With k=4 exactly the spans 40, 42 and all integers from 44 on occur. The counts through 50, 100 and 150 are 64, 646 and 1,786. Existence with three other excessive sums remains unresolved here for k≥9. The unrestricted [Sárközy and Sós extraction problem](https://users.renyi.hu/~sos/1997_On_additive_representation_functions.pdf#page=16) is open.
+
+## Version 4
+
+Section 9 proves that the three diagonal marks of a hypothetical four-sum failure can be joined by a tree with at most 2k+3 edges. The sum of absolute primitive labels is at most (4k+7)²/3. Two label enumerations and exhaustive partner searches rule out this case at [k=6](six/) and [k=7,8](frontier/) with no prescribed span limit. The next case is k=9 with 37 marks. [Version 3](https://doi.org/10.5281/zenodo.25135083) contains the preceding reductions.
+
+[Lean proof of the missing-anchor bound](frontier/odd/Odd.lean#L355) · [Frozen statements](frontier/odd/Odd.txt) · [Axioms](frontier/odd/Odd.json). The theorem bounds by |A|−4k the number of absent points counted with the pairs of noncentral labels for which both partners occur. The tree proof and computational exclusions remain outside Lean.
 
 ## Version 3
 
@@ -26,6 +32,8 @@ On Linux with Python 3.10 or later, GNU C++17 and bubblewrap, run the following 
 
 ~~~sh
 sh replay.sh
+sh six/replay.sh 6
+sh frontier/replay.sh
 ~~~
 
 * [Bounded word calculation](growth/words.py) and [full parameters](growth/words.json). The residual inventories have 0, 2 and 5 survivors for j=1,2,3. This finite classification and the written arguments cover arbitrary fixed k.
@@ -57,4 +65,4 @@ The graph rank, primitive span bound, classification and asymptotic analysis rel
 
 ## Six exterior marks
 
-A [subsequent computational supplement](six/) excludes the four-sum case for k=6 with no span cutoff. It gives the tree bound, two independent enumerations, exact data and a [Lean proof of the rule forcing a point from two partners](six/Closure.lean#L246). The tree and exhaustive computations are outside that formalization. The first remaining case is k=7. The archived version 3 paper above is unchanged.
+A [subsequent computational supplement](six/) excludes the four-sum case for k=6 with no span cutoff. It gives the tree bound, two independent enumerations, exact data and a [Lean proof of the rule forcing a point from two partners](six/Closure.lean#L246). The tree and exhaustive computations are outside that formalization. [Section 9](paper.pdf) also covers seven and eight exterior marks.

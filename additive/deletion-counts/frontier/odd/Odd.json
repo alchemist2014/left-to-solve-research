@@ -1,0 +1,107 @@
+{
+  "utc": "2026-12-12T20:12:54.193768+00:00",
+  "source_sha256": "96b9e42f119b281b2addaf3a6e5944d1ff984feb2d858b32b1115669da1217b7",
+  "frozen_sha256": "0510990fa84f0269cb8bd184dcc2f2e9da7e1cbd9856ed31f3b44bdd65fd0816",
+  "theorem_axioms": {
+    "SymmetricCount.count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.center_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.signed_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.contain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.central_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.no_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.saturated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.common": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FourSumClosure.tight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FourSumClosure.force": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FourSumClosure.three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddClosure.mem_missing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddClosure.exact_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddClosure.unique_absent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddClosure.overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddClosure.global_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddClosure.one_spare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OddClosure.seven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

@@ -2,7 +2,7 @@
 
 **Theorem.** Let A be a finite set of integers. Write r(t) for the number of representations t=x+y with x,y in A and x≤y. Fix a positive integer g and a sum s with r(s)=g+1. Suppose exactly six marks have no partner in A at s and each positive difference occurs at most b=2g+1−6 times, b≥1. If deleting any one mark leaves some sum with more than g representations, **exactly three** sums in A have more than g representations, including s. In particular g=6 and b=7.
 
-This is a computer-assisted finite exclusion without a diameter cutoff. It extends the small cases of [the counting paper, version 3](https://doi.org/10.5281/zenodo.25135083). The [general existence question](https://github.com/lefttosolve2/open-math-agents/pull/274248) remains open here. A possible four-sum failure would need k≥7 exterior marks, starting at k=7, b=14, g=10 and |A|=29.
+This is a computer-assisted finite exclusion without a diameter cutoff. It extends the small cases of [the counting paper, version 3](https://doi.org/10.5281/zenodo.25135083). The [general existence question](https://github.com/lefttosolve2/open-math-agents/pull/274248) remains open here. This supplement alone excludes k=6. The [follow-up](../frontier/) excludes k=7,8 as well.
 
 ## From marks to a graph
 
