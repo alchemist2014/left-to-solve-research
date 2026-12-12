@@ -1,0 +1,48 @@
+def fiber (A : Finset ℤ) (s : ℤ) : Finset ℤ :=
+
+def half (A : Finset ℤ) (s : ℤ) : Finset ℤ :=
+
+def starts (A : Finset ℤ) (d : ℤ) : Finset ℤ :=
+
+theorem count (B : Finset ℤ) (s : ℤ) :
+    2*(half B s).card = (fiber B s).card + (B.filter (fun x => 2*x=s)).card :=
+
+theorem center_bound (B : Finset ℤ) (s : ℤ) : (B.filter (fun x => 2*x=s)).card ≤ 1 :=
+
+theorem signed_bound (A : Finset ℤ) (b : ℕ)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ b)
+    (d : ℤ) (hd : d ≠ 0) : (starts A d).card ≤ b :=
+
+theorem contain (A : Finset ℤ) (s t : ℤ) :
+    fiber A t ⊆ (A \ fiber A s) ∪ (starts A (t-s)).image (fun y => s-y) :=
+
+theorem ordered (A : Finset ℤ) (s t : ℤ) (b : ℕ)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ b) (ne : t ≠ s) :
+    (fiber A t).card ≤ b + (A \ fiber A s).card :=
+
+theorem central_upper (A B : Finset ℤ) (s : ℤ) (sub : B ⊆ A) :
+    B.card + (half A s).card ≤ A.card + (half B s).card :=
+
+theorem no_other (A : Finset ℤ) (s : ℤ) (b g : ℕ)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ b)
+    (small : b + (A \ fiber A s).card ≤ 2*g)
+    (t : ℤ) (ne : t ≠ s) : (half A t).card ≤ g :=
+
+theorem saturated (A : Finset ℤ) (s t : ℤ) (b g : ℕ)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ b)
+    (bound : b + (A \ fiber A s).card ≤ 2*g+1)
+    (ne : t ≠ s) (bad : g < (half A t).card) :
+    (fiber A t).card = 2*g+1 ∧ (half A t).card=g+1 ∧
+    (∃ x ∈ A, 2*x=t) ∧ (fiber A t ∩ fiber A s).card=b ∧
+    ∀ z ∈ A \ fiber A s, t-z ∈ A ∧ z+(t-s) ∉ A :=
+
+theorem common (A : Finset ℤ) (b : ℕ)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ b)
+    (t u : ℤ) (ne : t ≠ u) : (fiber A t ∩ fiber A u).card ≤ b :=
+
+theorem reduce (A B : Finset ℤ) (s : ℤ) (b g : ℕ)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ b)
+    (bound : b + (A \ fiber A s).card ≤ 2*g+1)
+    (sub : B ⊆ A) (center : (half B s).card ≤ g) :
+    (∀ t, (half B t).card ≤ g) ↔
+      ∀ t, t ≠ s → g < (half A t).card → ∃ z ∈ fiber A t, z ∉ B :=

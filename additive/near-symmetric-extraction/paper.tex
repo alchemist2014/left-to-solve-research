@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\title{Optimal generalized Sidon subsets of nearly symmetric integer sets}
+\author{Jamar Johnson}
+\date{December 12, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $k$ elements of a finite integer set have no partner at a fixed sum $s$. Suppose each positive difference occurs at most $2g+1-k$ times. If $s$ has at least $g+2$ unordered representations, one can reduce its count to $g$ by the minimum possible number of deletions and simultaneously bring every other sum within the same bound. One excess representation suffices when $k=1$, but can fail when $k=2$. The proof combines the positions of forbidden midpoints with an incidence argument and a finite check of numerical inequalities.
+\end{abstract}
+
+\section{The deletion question}
+For $A\subset\Z$ finite put
+\[
+ r_A(t)=\#\{x\in A:t-x\in A,\ 2x\le t\},\qquad
+ d_A(u)=\#\{x\in A:x+u\in A\}.
+\]
+A $B_2[g]$ set has $r_A(t)\le g$ for every $t$. Diagonals count once. Write $\alpha_g(A)$ for the largest size of such a subset of $A$. Fix $s\in\Z$ and write
+\[
+ F=A\cap(s-A),\quad O=A\setminus F,\quad k=|O|,\quad
+ r=r_A(s),\quad m=r-g .
+\]
+Since each deletion destroys at most one representation of $s$, we have $\alpha_g(A)\le |A|-m$. The question is when the bound can be attained.
+
+\begin{theorem}\label{th}
+Let $g,k\ge1$ and $b=2g+1-k\ge1$. Assume $d_A(u)\le b$ for $u>0$. If $m\ge2$, or if $m\ge1$ and either $k=1$ or $k>b$, then
+\[
+ \alpha_g(A)=|A|-m .
+\]
+Every subset attaining this bound contains $O$. For $k=2$ and $m=1$ equality can fail.
+\end{theorem}
+
+The last claim holds for $A=\{0,2,3,7,8,9,11,14\}$ at $s=11$ with $g=2$. Here $O=\{7,14\}$, $d_A(u)\le3$ for $u>0$, and the three central pairs require a core deletion. The sums 14 and 16 each have three representations. Their core supports are respectively $\{0,3,11\}$ and $\{2,8,9\}$, so no single deletion suffices.
+
+S\'ark\"ozy and S\'os \cite[Problem 6.3]{ss} ask for bounds on extraction with difference multiplicity two. Theorem~\ref{th} concerns a prescribed reflection fiber and leaves the unrestricted order question open. At difference cap two, $F$ has unique noncentral unordered sums, by reflection. Choosing one point of every noncentral pair in a symmetric Sidon set is the observation of Forey, Fres\'an and Kowalski \cite[\S1]{ffk}. For $k=0$ the symmetric optimum at cap $2g+1$ is treated in \cite{sym}. The case $g=k=1$ here also follows from the one-point result in \cite{gain}. We give a direct argument including this case. For example, the other cap-two case $g=2$, $k=3$ gives $\alpha_2(A)=\lfloor |F|/2\rfloor+5$ as soon as $|F|\ge5$, since $k>b$. The intersection estimate below also appears in the earlier work on difference multiplicity two \cite{bounded}.
+
+\section{The constraints at equality}
+Replace each mark $x$ by $2x-s$, and use the same letters for the new sets. Thus $F=-F$, $O\cap(-A)=\varnothing$ and the central sum is zero. Write
+\[
+ f=|F|=2q+\delta,\quad \delta\in\{0,1\},\qquad
+ r=q+\delta=g+m .
+\]
+Reflection partitions $F$ into $q$ pairs and possibly the singleton zero. Call a subset legal if it takes at most one point from each orbit. Attaining the bound requires exactly $m$ deletions, all in $F$ and legal, which proves the assertion about $O$.
+
+Let $T$ be the set of nonzero sums $t$ with $r_A(t)>g$, and put $L=|T|$. For each $t\ne0$ put $E_t=A\cap(t-A)$. Replacing $t+A$ by $t-A$ discards $t+O$ and adds $t-O$. Thus
+\[
+ |E_t|\le d_A(t)+k\le b+k=2g+1 .
+\]
+When $b+k\le 2g$ instead, this comparison alone rules out every forbidden noncentral sum. At the stated boundary, $t\in T$ forces equality since at most one representation is diagonal. Thus $t/2\in A$, $r_A(t)=g+1$, $t-O\subset A$ and $(t+O)\cap A=\varnothing$. In particular $O\subset E_t$, and
+\[
+ U_t=E_t\cap F,\qquad |U_t|=b.
+\]
+It suffices to hit every row $U_t$ with a legal set of at most $m$ points. Extend it to $m$ by adding points from unused orbits. The central count drops by $m$ and every excessive count drops by at least one.
+
+Both $t$ and $-t$ cannot be in $T$. Otherwise $t-z\in F$ for $z\in O$ would imply $-t+z\in F$, which is impossible. Hence $t-O\subset O$ and likewise $-t-O\subset O$. Composing these reflections preserves a nonempty finite set by a nonzero translation.
+
+Every bad midpoint has at least $g$ marks strictly on either side. The eligible band of ranks has $|A|-2g=k+2m-\delta$ positions. It contains both signs of the $m-\delta$ smallest positive core radii, as there are $g$ larger radii. It also contains the possible central singleton. Each such pair contributes at most one midpoint and the singleton contributes none. Hence
+\begin{equation}\label{band}
+ L\le k+m-\delta .
+\end{equation}
+
+\section{One exterior mark}
+Suppose $O=\{z\}$ with $z>0$ after reflection. For each $t\in T$ other than $2z$ provisionally choose its midpoint in $U_t$. These choices are legal. If $2z\in T$, choose a point $y>z$ from a nondiagonal core pair summing to $2z$. If $-y$ has already been chosen, replace it by $y$ and cover its displaced row, of sum $-2y$, by $-2y-z$. This is in $F$ by saturation. Repeat with the new candidate in place of $y$. At each step its magnitude strictly increases since $|y|>z$. Thus any conflicting choice is still an original midpoint, and the process terminates. An already chosen point with the same sign can be reused.
+
+By \eqref{band} it remains to handle $L=m+1$ and $\delta=0$. Suppose every compatible choice of representatives requires $L$ distinct points. In any such choice $p_i\in U_i$, indexing rows by $i$, no $p_i$ belongs to another row, since it could be reused. No mark of an unused orbit lies in two rows either. There are $g-1$ unused orbits. A row of size $2g$ must therefore contain some $-p_j$. Draw an arrow $i\to j$ for each such occurrence.
+
+Every vertex has an outgoing edge. Along a directed cycle, including a loop, replace each $p_i$ by $-p_j$ for its successor $j$. The new choices are legal. A second edge into any cycle vertex would make a newly selected point serve two rows. Thus every cycle vertex has indegree one. Every vertex reaches a cycle, and none can enter a cycle from outside. All vertices are on cycles. Consequently the negative representatives also have degree one in the rows, so the rows are disjoint. This requires $2g(m+1)\le2(g+m)$, impossible for $g>1$.
+
+For $g=1$ these two-point rows would partition $F$ and $L=q=m+1\ge2$. For $t=2u\ne2z$ the row is $\{u,a\}$ with $z+a=2u$. The nonzero difference $z-u=u-a$ has starts $u,a,-u$ in $A$. The cap two forces $a=-u$, so $3u=z$. There is at most one such row. Thus $L=2$ and the other row would have to be the remaining antipodal pair with sum $2z\ne0$, a contradiction.
+
+\section{Several exterior marks}
+Assume $k\ge2$. For $u<v$ in $O$, the $L$ starts $t-v$ of $v-u$ give $L\le b$. If $L=b$, the starts are exactly $T-v$. Any two different pairs giving the same difference would identify different translates of $T$. Also $u$ is a start, so every restricted pair sum of $O$ belongs to $T$. Distinct positive differences imply distinct restricted pair sums. In particular
+\begin{equation}\label{exterior}
+ L=b\quad\Longrightarrow\quad \binom k2\le b .
+\end{equation}
+For distinct $t,v\in T$ the points $x\in E_t\cap E_v$ yield different starts $v-x$ of $t-v$, so $|U_t\cap U_v|\le b-k$. If $k>b$ then $L\le1$.
+
+If $L\le m$, choose a point independently and uniformly in each orbit. Each row has probability at most $2^{-b}$ of being missed, zero if it contains a full orbit. As $L\le b<2^b$, some orientation hits all rows. Keep one witness per row. Henceforth assume $m<L\le b$ and $k\le b$. By Cauchy--Schwarz on the degrees of points in the rows,
+\[
+ (Lb)^2/f\le Lb+L(L-1)(b-k).
+\]
+In particular, writing $f_0=2r=b+k+2m-1$, we have
+\begin{equation}\label{inc}
+ L\{b^2-f_0(b-k)\}\le f_0k.
+\end{equation}
+
+Choose $m$ distinct orbits uniformly and a fair endpoint in each. If there is a singleton, adding an artificial second endpoint outside the row can only increase the miss probability. The latter is at most $(a_0/f_0)^m$, where $a_0=f_0-b$, by the elementary symmetric mean inequality for the single-orbit miss probabilities. For a direct proof, averaging a pair of probabilities at fixed sum can only increase the elementary symmetric sum, by its nonnegative coefficient on their product. Iterating on the extremes gives the equal-probability bound. With integer occupancies, spreading two complementary marks in a double and an empty orbit into two single marks likewise maximizes the miss count. Put $u=\min(a_0,b)$ and $v=(a_0-u)/2$. The probability is at most
+\begin{equation}\label{exact}
+ \frac{\sum_j\binom{u}{m-j} \binom vj 2^j}{2^m\binom rm}.
+\end{equation}
+Here and below a binomial coefficient outside its range is zero. If $L$ times either bound is less than one, we are done.
+
+\subsection{Removing large parameters}
+Since $m<b$ and $k\le b$, $a_0/f_0\le3/4$. Thus $m\ge4\lceil\log_2 b\rceil$ suffices by $L\le b$. Suppose $b\ge1600$.
+
+For $m=2,3$ and $k\le3\sqrt b$, both $L$ and $a_0$ are at most $(25/8)\sqrt b$ by \eqref{band}. The miss union bound is at most $(25/8)^3/\sqrt b<1$. When $k>3\sqrt b$, put $c=2m-1$. The coefficient of $L$ in \eqref{inc} is $k^2-c(b-k)>(1-c/9)k^2$. The union bound is then at most
+\[
+ (1-c/9)^{-1}(a_0/k)(a_0/f_0)^{m-1}<1,
+\]
+since $a_0/k\le25/24$ and $a_0/f_0<51/100$.
+
+For $4\le m<4\lceil\log_2 b\rceil$ we have $m\le b/27$ (check at 1600 and at the starts of subsequent dyadic intervals). If $k\le2\sqrt{mb}$ then $a_0/f_0\le3\sqrt{m/b}$. The resulting bound $b(3\sqrt{m/b})^m$ decreases with $m$ since its logarithmic derivative is $(1+\log(9m/b))/2<0$. Its value at four is $1296/b<1$. Otherwise the coefficient in \eqref{inc} exceeds $k^2/2$. The bound is then at most $2(a_0/k)(a_0/f_0)^{m-1}<1$, since $a_0/k<6/5$ and $a_0/f_0\le29/56$.
+
+\subsection{The finite calculation}
+We give full details of the numerical test. Loop over
+\[
+ 3\le b<1600,\quad 2\le k\le b,\quad b+k\text{ odd},\quad
+ 2\le m<\min(b,4\lceil\log_2 b\rceil).
+\]
+Start with $L\le\min(b,k+m)$ and apply \eqref{inc} if its coefficient is positive. Discard an upper bound at most $m$. For $m\ge4$, apply \eqref{exterior} and the two miss bounds ending at \eqref{exact}. This leaves no cases with $m\ge4$.
+
+For $m=2,3$ try each $\delta=0,1$ and each remaining $L$ satisfying \eqref{band}. Write $C_t=F\setminus U_t$, $a=f-b$, $c=a-k=2m-1-\delta$. Each block $C_t$ has size $a$ and any two intersect in at most $c$ marks. Failure requires that the blocks cover all legal $m$-sets. Hence every legal $j$-set lies in at least $h_j$ blocks, where
+\[
+ h_m=1,\qquad h_j=\left\lceil\frac{(f-2j)h_{j+1}}{a-j}\right\rceil
+ \quad(1\le j<m).
+\]
+Indeed there are at least $f-2j$ legal extensions and at most $a-j$ in a given incident block. Every point also lies in at least $\lceil(a-1)/c\rceil$ blocks. To see this choose a point of minimum block degree and a block omitting it. All but possibly its mate in that block must co-occur with it in another block, since every legal pair extends to a legal $m$-set. Each incident block accounts for at most $c$ such points. We therefore require
+\[
+ La\ge f\max(h_1,\lceil(a-1)/c\rceil).
+\]
+Finally if $Lb=fQ+u$ with $0\le u<f$, balancing the row degrees over the $f$ points gives the necessary condition
+\[
+ (f-u)Q(Q-1)+uQ(Q+1)\le(b-k)L(L-1).
+\]
+The left side lower-bounds twice the total intersection size of row pairs.
+
+The integer calculation in \texttt{filter.py} checks $25{,}418{,}589$ triples $(b,k,m)$. The output below lists all remaining $(b,k,L)$. All have $\delta=0$. Braces abbreviate options for $L$.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$m$ & $(b,k,L)$\\
+\midrule
+3 & $(8,5,8), (10,5,8), (11,6,\{8,9\})$\\
+2 & $(4,3,4), (5,2,4), (6,3,\{4,5\}), (7,4,\{4,5,6\})$\\
+  & $(10,5,7), (13,6,8), (15,6,8), (16,7,8), (18,7,9)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A separate implementation for $m\ge4$ stops at $b=1535$. The same large-parameter estimates for this range of $m$ work from 1536, since $4\lceil\log_2 b\rceil\le b/27$ and $1296/b<1$ there. This calculation bounds parameters only. There is no coordinate cutoff on $A$ in the proof.
+
+\section{Excluding the remaining cases}
+Unless explicitly stated otherwise, degrees in this section count blocks $C_t$. Write $J_{ij}=|C_i\cap C_j|$.
+
+\subsection{Three deletions}
+The case $(8,5,8)$ contradicts \eqref{exterior}. In the other cases $f=2a$ and each legal pair belongs to at least two blocks by the extension count. Every point has degree at least four. The four blocks of a degree-four point $x$ have $4a=2f$ incidences. They therefore cover $x$ four times, its mate zero times, and every other point twice. Their indicator vectors sum to
+\[
+ 2\mathbf{1}+2e_x-2e_{-x}.
+\]
+Choosing one such sum per represented orbit gives independent vectors, by taking differences of coordinates in each orbit. For $L=8$ all degrees are four. This would give at least ten independent vectors in the span of eight. For $L=9$ at least eleven points have degree four, since there are 99 incidences on 22 points. They cannot be in distinct orbits. For a pair of degree-four mates their two lists of four blocks are disjoint, and every other point lies in two blocks of each list. The ninth block therefore meets the other eight in $4\cdot11$ incidences, exceeding $8c=40$.
+
+\subsection{Two deletions: intersection deficits}
+Here $c=3$. Put $D=\sum_{i<j}(3-J_{ij})$. Balancing the degrees $d_x$ of the $La$ incidences gives an upper bound $D_0$ on $D$ via
+\[
+ D=3\binom L2-\sum_x\binom{d_x}2.
+\]
+For $(5,2,4),(6,3,4),(6,3,5),(7,4,4),(7,4,5)$ we have $f=2a$. The two blocks at a degree-two point cover at least $f-1$ points, so they intersect in just that point. Each such point consumes two deficit units on a different block pair. Since every degree is at least two, there are at least $3f-La$ such points. In the order displayed these bounds are $10,12,6,14,7$, whose doubles exceed the respective $D_0$ values $8,6,6,4,2$.
+
+For $(10,5,7),(13,6,8),(15,6,8),(16,7,8),(18,7,9)$ all degrees are at least three, at least $4f-La$ of them exactly three. Let $H$ be the incident triple of blocks at such a point, with triple intersection size $w$. Its union has size at least $f-1$, so
+\[
+ \sum_{i<j\text{ in }H} J_{ij}\le3a+w-f+1,\qquad 1\le w\le3.
+\]
+Summing deficits on these triples over the degree-three points gives at most $\sum_{i<j} J_{ij}(3-J_{ij})\le2D_0$, since any deficient pair has $J_{ij}\le2$. For the last three tuples the required totals are at least $24\cdot2$, $24\cdot1$ and $22\cdot3$, exceeding $24,0,12$ respectively.
+
+For $(13,6,8)$ every intersection is three. Thus $w=3$ and the union has size $f-1$. Two degree-three points cannot share a triple since the missing mark would have to be the mate of both. Two different triples of this kind cannot share a block pair either, since the entire intersection of that pair belongs to both triples, giving the witness degree at least four. At most $\lfloor28/3\rfloor=9$ degree-three points are possible, though at least 16 are required.
+
+For $(10,5,7)$ we have $f=18$, $a=8$, $D_0=3$. At most six degree-three points have a deficient block pair. Each remaining triple has $w\ge2$. If $w=3$, the triple covers $F$ and its pair intersections coincide. Each other block then meets it in $8+2j$ incidences where $j$ is the number of common intersection marks it takes. This cannot exceed nine. Thus all four other blocks consume at least one deficit unit each, impossible. So $w=2$, and the triple covers $f-1$ points. Again it has a unique degree-three witness. The other common mark must have higher degree. There are just two surplus incidences above degree three. Two degree-four points support at most eight triples, and one degree-five point at most ten. Including the six earlier points gives at most 14 or 16 witnesses against 16 or 17 required, respectively.
+
+\subsection{Two deletions: exterior sums and extreme radii}
+We now count degrees in the rows $U_t$, writing $d(x)$ for these degrees.
+
+In $(4,3,4)$ the ten degrees sum to 16, and $\sum_x\binom{d(x)}2\le6$. The inequality $\binom d2\ge d-1$ forces equality, so every row pair meets in one point and all degrees are one or two. Write $O=\{u,v,w\}$ with $v>w$. As $L=b$, the starts of $v-w$ are exactly $T-v$, and $T$ consists of the three restricted sums of $O$ and one further sum $\tau$. Let $x$ be the common core point of rows $u+v,u+w$. Then $u+w-x$ is a start of $v-w$. Thus $x=u+v+w-t$ for some $t\in T$. Any restricted sum would put $x$ in $O$, so $t=\tau$. Repeating with each common summand gives the same $x$ in three rows, impossible.
+
+In $(7,4,6)$ we have $f=14$. Suppose no legal pair hits every row. No degree exceeds four, since a mark in five rows can be supplemented by any nonmate in the remaining row. The degrees sum to 42, and
+\[
+ \sum_{t<v}(3-|U_t\cap U_v|)=3-\tfrac12\sum_x(d(x)-3)^2\ge0 .
+\]
+If no degree is four, all are three. If $d(x)=4$, the two rows missing $x$ intersect only possibly at $-x$, so the left side is at least two. Thus exactly one point has degree four and one has degree two. The deficit equals two. The two rows missing $x$ meet in one point and all other row pairs meet in three. Each of these two rows has total intersection 13 with the other five, one below the 14 it would have without the degree-two point. Both contain that point, which must be $-x$. In either case
+\[
+ d(y)\ge2,\qquad d(y)+d(-y)=6\quad(y\in F).
+\]
+
+Write $R>S$ for the two largest positive core radii. If all rows have positive sums, let $a=\min A$ and $t_0=\min T$. Whenever $a\in E_t$ for $t>t_0$, its partner $t-a>R$ is exterior. Membership of this partner in $E_{t_0}$ would put $t_0-(t-a)<a$ in $A$. Thus $a$ occurs in at most one support, impossible whether core or exterior. Reflection rules out all negative sums.
+
+Choose $z\in O$ of maximum magnitude. A row with sum of sign opposite to $z$ sends it to a partner of greater magnitude, necessarily in $F$. Thus $|z|<R$. Now $R$ can occur only in positive rows and $-R$ only in negative rows. Their degrees sum to six, so each occurs in every row of its sign. There are at least two rows of each sign. Therefore $|z|<S$ as well, since two opposite-sign sums send $z$ to distinct core points on the same side beyond $|z|$.
+
+If $P$ rows are positive, $S$ misses at least one of them, since otherwise $\{-R,S\}$ would work. It occurs in at most one negative row since its partner would have to be $-R$. Thus $d(S)\le P$, and likewise $d(-S)\le6-P$. Equality holds in both. Consequently $S$ occurs in a negative row with partner $-R$, and $-S$ in a positive row with partner $R$. This forces the opposite sums $\pm(R-S)$ into $T$, the final contradiction. This proves Theorem~\ref{th}.
+
+\section*{Verification and AI-use disclosure}
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/near-symmetric-extraction-v1/additive/near-symmetric-extraction}{source archive} includes an integer filter and an independent check of its residual list. The proof uses the finite numerical filter. A separate enumeration of all $2^{21}$ sets with minimum zero and span at most 21 verified the bound directly in 82,488 cases with $k=1$, $m\ge1$ and 10,766 with $k\ge2$, $m\ge2$. The latter sample had $m=2$ only. Four failures occurred among 253,062 cases with $k\ge2$ and $m=1$, all with $k\le b$.
+
+Lean 4.33.1 checks the central upper bound, the ordered count comparison, saturation, the two-support intersection estimate and the reduction to hitting forbidden supports. The rank, incidence and case arguments and the proof of the lower bound are written mathematics. The author directed the project. OpenAI Codex (GPT-6) developed the proofs, manuscript and software. Separate AI passes supplied adversarial checks and alternative arguments. Independent human review and priority remain unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{ffk} A.~Forey, J.~Fres\'an and E.~Kowalski, \href{https://people.math.ethz.ch/~kowalski/algebraic-sidon-sets.pdf}{Sidon sets in algebraic geometry}, \S1.
+\bibitem{bounded} J.~Johnson, \href{https://doi.org/10.5281/zenodo.24765948}{Sidon subsets of sets with at most two representations of each difference}, preprint (2026).
+\bibitem{sym} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25128416}{A sharp difference threshold for generalized Sidon subsets of symmetric sets}, preprint (2026).
+\bibitem{gain} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25128825}{Sidon transversals of reflection pairs with a square-root gain outside the fiber}, preprint (2026).
+\bibitem{ss} A.~S\'ark\"ozy and V.~T.~S\'os, On additive representation functions, in \emph{The Mathematics of Paul Erd\H{o}s I} (1997), 129--150. \href{https://users.renyi.hu/~sos/1997_On_additive_representation_functions.pdf#page=16}{Problem 6.3}.
+\end{thebibliography}
+\end{document}
