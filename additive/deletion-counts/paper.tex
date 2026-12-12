@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bad}{\mathcal N}
+\title{Counting one-deletion obstructions for generalized Sidon sets}
+\author{Jamar Johnson}
+\date{December 12, 2026}
+\hypersetup{pdftitle={Counting one-deletion obstructions for generalized Sidon sets},pdfauthor={Jamar Johnson}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite integer set has one more representation than allowed at a marked sum, and $k$ points have no partner there. At the critical difference cap, how many such sets require two deletions? For fixed $k\ge4$ we give the leading term with an explicit constant and an error one degree lower. The degree is $\lfloor k/2\rfloor$. The leading configurations come from two finite graphs for even $k$ and five for odd $k$, enlarged by independent six-cycles. For an exact span, the leading coefficient has least period 210 for even $k$ and 49140 for odd $k$. Every sufficiently large span has a primitive example. We also classify the failures with three exterior points and give an exact counting procedure with four. The proof uses finite calculations on words and rational linear systems.
+\end{abstract}
+
+\section{What is counted}
+For a finite set $A$ of integers let $r_A(t)$ count unordered pairs in $A$ of sum $t$, including a diagonal once. A $B_2[g]$ set has all $r_A(t)\le g$. Let $d_A(u)$ count marks $x\in A$ with $x+u\in A$. Fix a sum $s$ and put
+\[
+ F=A\cap(s-A),\qquad O=A\setminus F,\qquad k=|O|,\qquad f=|F|.
+\]
+Call the members of $O$ exterior. For an integer $X\ge1$ define $\bad_k(X)$ to count pairs $(A,s)$ with $\min A=0$, $\max A\le X$ such that
+\begin{equation}\label{setup}
+ g=r_A(s)-1\ge1,\quad b=2g+1-k\ge1,\quad d_A(u)\le b\ (u>0)
+\end{equation}
+and no deletion of one mark makes $A$ a $B_2[g]$ set. All scales are included. Reflections count separately whenever the resulting marked pairs differ. The parameters $b,g$ are determined by the marked pair. Write $\bad_k^{\rm prim}(X)$ for the count with $\gcd(A)=1$.
+
+\begin{theorem}\label{main}
+Fix $k\ge4$, write $h=\lfloor k/2\rfloor$ and define
+\[
+ W_h(L,m)=\frac{1-(1-m/L)^h}{m},\qquad
+ D_h=\frac{2}{2^{h-1}h!}.
+\]
+Then $\bad_k(X)=C_k X^h+O_k(X^{h-1})$, where
+\[
+\begin{aligned}
+ C_{2h}&=D_h\bigl(W_h(14,5)+W_h(15,6)\bigr),\\
+ C_{2h+1}&=D_h\bigl(\tfrac12 W_h(14,5)+\tfrac12 W_h(15,6)
+            +2W_h(26,7)+W_h(27,8)\bigr).
+\end{aligned}
+\]
+The primitive count has leading coefficient $C_k/\zeta(h)$, with the same order of error for $h\ge3$ and error $O_k(X\log X)$ for $h=2$.
+\end{theorem}
+
+For example $C_4=3293/29400$ and $C_5=372163331/2414739600$. A separate computation gives $\bad_4(50)=64$, $\bad_4(100)=646$ and $\bad_4(150)=1786$.
+
+\begin{theorem}\label{small}
+For $k=3$ all failures have $b=4$, $g=3$. Up to translation, reflection and positive integer dilation, the complete list is
+\[
+\begin{array}{c|r|c}
+ A&s& O\\\hline
+ \{0,2,4,9,10,11,16,20,21,28,30\}&30&4,11,16\\
+ \{0,3,4,6,11,13,16,18,22,23,26\}&29&0,4,22\\
+ \{0,3,4,10,11,13,15,19,20,23,26\}&23&11,15,26
+\end{array}
+\]
+The shortest spans at $k=3,4$ are $26,40$, respectively.
+\end{theorem}
+In particular $\bad_3(X)=2\lfloor X/30\rfloor+4\lfloor X/26\rfloor$.
+The earlier two-exterior classification \cite[Theorem 2]{one} gives
+$\bad_2(X)=2\lfloor X/14\rfloor+2\lfloor X/15\rfloor$.
+
+Beck, Bogart and Pham \cite{bbp} use inside-out polytopes to enumerate Golomb rulers. Bogart and Cu\'ellar \cite{bc} extend that approach to generalized rulers. Linear equality and inequality descriptions also apply here. Our question is to identify which lower-dimensional families contribute to the first term when a prescribed sum and a deletion failure are both required. The setup is related to the extraction question of S\'ark\"ozy and S\'os \cite[Problem 6.3]{ss}. That unrestricted problem remains open.
+
+\section{The two possibilities for a failure}
+We use the structural theorem of \cite[Theorem 1 and Section 2]{one}. In the doubled coordinates $2x-s$ the center is zero. Denote the transformed marks again by $A$. Every mark is between $-2X$ and $2X$, all have the same parity, and the original pair is recovered by subtracting the minimum, dividing by two and setting $s$ equal to the negative of that minimum before subtraction. Put
+\[
+ T=\{t\ne0:r_A(t)>g\},\quad E_t=A\cap(t-A),\quad U_t=F\cap E_t.
+\]
+A failure has no central midpoint, $f=b+k+1$, and either two or three sums in $T$. Each $E_t$ for $t\in T$ consists of $O$ and $b$ core marks and includes its diagonal. Opposite sums cannot both occur in $T$. The sets $F\setminus U_t$ cover $F$, have size $k+1$ and meet pairwise in at most one mark.
+
+When $|T|=2$, we have $b=k+1$, $g=k$ and the core supports partition $F$. When $|T|=3$, we have $2k-1\le b\le2k+1$. We first bound the latter contribution.
+
+\subsection{Three other sums}
+For fixed $k$ there are finitely many incidence graphs. For each label in $\{0\}\cup T$ join the marks that sum to it, with a loop for a diagonal. This graph is connected. Indeed, after reflection at least two labels are positive. Write $p<q$ for the two greatest. In any component, let $x$ and $y$ be its least and greatest marks. If $x+y\le0$, $x$ misses both $p,q$. If $x+y>0$, $y$ cannot have a central partner and is exterior. Thus $y$ has a partner at the third noncentral sum $u<p$, giving $x+y\le u$. Again $x$ misses $p,q$. Every component would therefore contribute a distinct member of $(F\setminus U_p)\cap(F\setminus U_q)$, of size at most one.
+
+Consider the homogeneous edge equations on the vertex coordinates and the three nonzero labels. There is a loop at each nonzero label. Join one of these loops to each of the others by paths. Along an edge of label $t$ the next coordinate is $t$ minus the previous one. Starting and ending at half the respective loop labels and multiplying by two gives a relation whose coefficient vector modulo two has ones at precisely those two labels. The two relations are independent modulo two and therefore over the rationals. Thus the label rank is at most one. All coordinates are determined by the labels, starting at a loop.
+
+Consequently only finitely many primitive pairs with three other excessive sums exist for fixed $k$. Their dilates contribute $O_k(X)$ to the count and $O_k(1)$ at any exact span. We do not assume such pairs exist. Section~\ref{smallsec} excludes them for $k=3,4$ by finite calculations.
+
+There is also a polynomial bound on the span of any such primitive pair. For this argument use coordinates $x-s/2$ and write $\lambda$ for the three original noncentral sums minus $s$. Their gcd is one. Starting at a loop every coordinate has the form $\pm\lambda_1/2$ plus an integral combination of the labels, so their gcd divides all differences. In particular $s$ must be odd, since the three original noncentral sums have diagonals and are even.
+
+Write $N=|A|\le4k+2$. In a spanning tree join the three loop vertices to their common junction by edge-disjoint paths of lengths $d_i$ with $\sum_i d_i\le N-1$. The junction is the intersection of the three pairwise tree paths and can be a loop vertex. Twice its coordinate equals $b_i\cdot\lambda$ for each arm, with $b_i$ integral, $\|b_i\|_1\le2d_i+1$ and $b_i\equiv e_i\bmod 2$ for the corresponding unit vector. Thus $(b_1-b_2)\times(b_1-b_3)$ is a nonzero integral multiple of $\lambda$. Expanding the cross product yields
+\[
+ \|\lambda\|_1\le\sum_{i<j}(2d_i+1)(2d_j+1)\le(2N+1)^2/3 .
+\]
+Join any two marks by a walk through one fixed loop vertex with at most $2(N-1)$ steps. If its length is odd traverse the loop once, still within the bound. Each pair of successive reflections shifts the coordinate by at most $\|\lambda\|_1$. Consequently the span is at most $(N-1)(2N+1)^2/3$.
+
+\section{Two other sums as paths and cycles}
+By reflection and ordering the two sums we may write them as $2a d$ and $2B d$, with $0<a<|B|$, $a,B$ coprime integers and $d$ a positive integer. This is possible since the midpoints are marks and the sums cannot be opposite. The two orientations are distinct, as symmetry of the marked pair would make $O$ empty. For now divide the doubled coordinates by $d$.
+
+Label the three reflections $o,a,B$, with $o=0$. Letter $i$ sends a mark $x$ to $2i-x$. Drop the two loops. Each mark now has degree two except $a$ and $B$, which have degree one. Thus the graph is a path from $a$ to $B$ and disjoint cycles. There are $k+1$ letters $o$ and $k$ each of $a,B$. Adjacent letters differ, also cyclically, and the path cannot start with $a$ or end with $B$.
+
+The path endpoint minus $B$ has odd coefficients on $a,B$. Therefore the path fixes their ratio, and $a,B$ are odd. There is no one-edge path, since it would give $a=-B$. A four-cycle would make two opposite letter sums equal. Adjacent letters differ, so this would put one of the three labels at the average of the other two. Oddness and nonopposition preclude this. Odd cycles determine their initial mark uniquely, since their composite is a reflection. An even cycle must have zero net translation and leaves at most one free mark.
+
+Let $e$ be the number of even cycles. There are $3k+2$ marks. Each even cycle costs at least six vertices, and the path costs at least three. For $k=2h$, $e\le h-1$, and for $k=2h+1$, $e\le h$. A graph contributes at most $O_k(X^{1+e})$ by choosing the integer scale and one original doubled coordinate per even cycle.
+
+\subsection{A bounded word calculation}\label{words}
+Every even cycle uses all three labels, since alternating two distinct labels gives a nonzero translation. The alternating sum of its letters vanishes, so it uses an even number of $o$ letters by oddness of $a,B$. A six-cycle therefore has two $o$ letters. If a letter occurs three times, it occupies one parity of the word. Closure forces $B=3a$ with $a$ tripled, as $a=3B$ violates the chosen order. Otherwise each letter occurs twice, once at each parity by closure and $a\ne\pm B$. Up to rotation and reversal these two types are
+\[
+ \mathtt{aoaoaB}\quad\text{and}\quad\mathtt{BaoBao}.
+\]
+Call the latter balanced. Its marks in doubled coordinates are
+\begin{equation}\label{tile}
+ (dH+z)\cup(dH-z),\qquad H=\{a-B,B-a,a+B\},
+\end{equation}
+for some $z>0$, as follows by composing the six reflections. Here $dH$ denotes dilation. Each balanced cycle contributes two pairs at each of the three distances $2ad,2|B|d,2|B-a|d$.
+
+The following enumeration has a bound independent of $k$. Set $j=k-2e$. The cases of interest are $j=1$ (the possible extra cycle for odd $k$), $j=2$ (even $k$ at $e=h-1$) and $j=3$ (odd $k$ at $e=h-1$). Reserve six vertices for each even cycle. There are $3j+2$ vertices left to pay for the path, odd cycles and excess lengths of even cycles longer than six.
+
+\begin{enumerate}
+\item Enumerate path words of lengths $2$ through $3j+1$, with the endpoint rules above. Solve the odd-coefficient endpoint relation and retain $0<a<|B|$. Spend the remaining $3j+1$ minus the path length on a multiset of cycles. An odd cycle costs its length and a longer even cycle costs its length minus six. Use the least cyclic rotation in either direction and sort the cycles to avoid repetitions of the same description.
+\item Let $q$ be the number of longer even cycles and let $r$ count unbalanced six-cycles. After stripping all six-cycles the letters must have counts
+\[
+   (j+1+2q,\ j+2q-r,\ j+2q+r)
+   \quad\text{in the order }(o,a,B).
+\]
+Thus the second count determines $r$. Require $r\ge0$ and check the other counts. This allows all numbers of balanced cycles simultaneously.
+\item Restore the $r$ unbalanced six-cycles. Check every even word for zero translation. Collect the path and odd cycles as fixed marks. For each free cycle evaluate it from zero, keeping its two parity classes separate. Within each class all distances are independent of its initial mark. Count distances within the fixed list and within each separate class, adding these counts. Reject a forced coincidence or a multiplicity over $j+1+2(q+r)$ at any of $2a,2|B|,2|B-a|$. This is necessary because each stripped balanced cycle adds two to the cap and at least two to each of these counts.
+\end{enumerate}
+
+The program also checks that the fixed marks have no extra edge at a prescribed sum, including no zero mark. On a free cycle it tests for excess edges between the two parity classes. These tests leave the counts unchanged. The complete enumeration in \texttt{growth/words.py} gives the following totals after the inventory tests. Rejections are counted at the first failed test.
+\[
+\begin{array}{c|rrrr}
+ j&\text{translation}&\text{coincidence}&\text{forced gap excess}&\text{retained}\\\hline
+ 1&6&0&1&0\\
+ 2&222&2&9&2\\
+ 3&14948&28&46&5
+\end{array}
+\]
+There is no surviving longer even cycle or unbalanced six-cycle. Thus $e\le h-1$ in both parities. Graphs with $e<h-1$ contribute $O_k(X^{h-1})$.
+
+\subsection{The leading families}\label{leading}
+The table lists all survivors. Let $S$ be the fixed marks at scale one, including the indicated triangle when present. Let $2L$ and $2m$ be the diameters of $S$ and $H$, respectively. Write $P$ for the largest positive difference multiplicity in $S$ and $M$ for the largest multiplicity in the list of all $x-y$ and $y-x$ for $(x,y)\in H\times S$. The column $p$ is the required divisor of $d$.
+\[
+\begin{array}{c|lc|rr|rrr|rr}
+ j &\text{path}&\text{cycle}&a&B&L&m&p&P&M\\\hline
+ 2&\mathtt{BoBaoao}&-&3&5&14&5&1&3&5\\
+ 2&\mathtt{BaoaoBo}&-&1&-5&15&6&1&3&4\\\hline
+ 3&\mathtt{BoBaoao}&\mathtt{Bao}&3&5&14&5&2&5&6\\
+ 3&\mathtt{BaoaoBo}&\mathtt{Bao}&1&-5&15&6&2&4&6\\
+ 3&\mathtt{oBoaoaBoBa}&-&3&7&26&7&1&4&5\\
+ 3&\mathtt{oBoaoaBaBo}&-&3&7&26&7&1&4&4\\
+ 3&\mathtt{oBoBoaoaBa}&-&1&-7&27&8&1&5&4
+\end{array}
+\]
+Use the two $j=2$ rows for even $k$, the five $j=3$ rows for odd $k$. In each case take $dS$ and $h-1$ copies of \eqref{tile} with integer parameters
+\[
+ p\mid d,\quad d>0,\qquad 0<z_1<\cdots<z_{h-1},\qquad z_i\equiv d\pmod 2 .
+\]
+These are exactly the integrality and parity restrictions. The path marks are odd at scale one, the elements of $H$ are even, and the triangle when present has vertices $H$. Each $z_i$ is integral in an actual realization since one class is $dH+z_i$. The extremes of $S$ have the same sum as those of $H$, as checked directly for each row. The original span is therefore
+\begin{equation}\label{span}
+ \max\{Ld,md+z_{h-1}\}.
+\end{equation}
+
+We verify that all these parameters outside finitely many proper linear hyperplanes give failures. Exclude accidental coincidences of distinct linear forms for marks, unintended edges at the three prescribed sums, and equalities of formally different directed differences. Identical forms need separate checks. In the fixed part these are covered by the calculation above. In one cycle the three sums of distinct elements of $H$ are precisely $0,2a,2B$, and no doubled element is among them. Thus the only prescribed edges in that cycle come from the two opposite translates as intended. No prescribed edge between distinct components involving a free cycle can hold identically.
+
+For difference forms there are four cases.
+\begin{enumerate}
+\item Those depending only on $d$ come from $S$ or from a single translate of $H$. At the three distances in Section~\ref{words} there are at most $j+1$ fixed pairs and two more per cycle. This is at most $k+1$. Other such distances have multiplicity at most $P$.
+\item For a term involving just one $z_i$ with coefficient $1$ or $-1$, a pair joins the fixed part to that cycle. Each multiplicity is at most $M$.
+\item Coefficient $\pm2$ on $z_i$ means a pair between two translates within one cycle. For a given directed difference its multiplicity is at most three.
+\item With two free variables and fixed signs there are two choices of which cycle contains the start of the directed difference. Each permits at most three pairs. Here $k\ge6$.
+\end{enumerate}
+In each case the bound is at most $b=k+1$. The prescribed edges give $k+1$ unordered representations at each of three sums, counting the two loops. Every mark belongs to exactly two supports. The central support contains $2k+2$ marks, leaving $k$ exterior marks. Hence no single deletion works. In a valid realization no fourth excessive sum is possible, since the three-row case would require $b\ge2k-1>k+1$.
+
+The parametrization has no multiplicity beyond the two orientations. The marked pair determines the two noncentral sums and their midpoints, hence $a,B,d$ in our orientation. The labeled graph determines the fixed part. Its six-cycles give their $z_i$ individually by subtracting $d\max H$ from the largest mark in each cycle. Ordering them removes permutations. Each exceptional hyperplane has $O_k(X^{h-1})$ integral parameter choices of span at most $X$.
+
+\subsection{Counting to a span bound}
+For one row and fixed $d\le X/L$, the number of choices before exceptional exclusions is
+\[
+ \binom{(X-md)/2+O(1)}{h-1},
+\]
+where the top is the number of positive integers up to $X-md$ of the prescribed parity. Summing the leading term over multiples of $p$, with factor two for orientation, gives
+\[
+ \frac{2}{p\,2^{h-1}(h-1)!}\int_0^{X/L}(X-mt)^{h-1}\,dt
+   =\frac{D_h}{p}W_h(L,m) X^h.
+\]
+The error from the lower powers and replacing the sum by an integral is $O_k(X^{h-1})$. Summing the rows proves the first assertion of Theorem~\ref{main}.
+
+If all marks are divisible by $v$, the designated sum is too. Dividing by $v$ preserves every condition. M\"obius inversion now gives the primitive count as $\sum_{v\le X}\mu(v)\bad_k(\lfloor X/v\rfloor)$. The main term extends to the infinite series at cost $O_k(X)$, and rounding and lower terms cost $O_k(\sum_{v\le X}(X/v)^{h-1})$. This proves the remaining assertion.
+
+\section{Oscillation at an exact span}
+Let $D_k(n)=\bad_k(n)-\bad_k(n-1)$ for $n\ge1$, with $\bad_k(0)=0$. The error in Theorem~\ref{main} is too large to give the next result by subtraction. Write $[Q]$ for the indicator of $Q$.
+
+\begin{theorem}\label{osc}
+For $k\ge4$ let $r=h-1$. Then $D_k(n)=n^r J_k(n)+O_k(n^{r-1})$ with
+\[
+ J_k(n)=\frac{2}{2^r r!}\sum_{(L,m,p)}
+ \left[\left(1-\frac mL\right)^r [Lp\mid n]
+       +\frac{\gamma}{p}\,W_r(L,m)[\gamma\mid n]\right],
+ \qquad \gamma=\gcd(2,Lp)
+\]
+where $\gamma$ is taken separately in each term and the rows of Section~\ref{leading} for the given parity are counted with multiplicity. The least period of $J_k$ is $210$ for even $k$ and $49140$ for odd $k$. Every sufficiently large span occurs.
+\end{theorem}
+\begin{proof}
+For a lower-dimensional graph the span condition fixes a nonzero linear form on its parameter space once the extreme marks are chosen. This saves one dimension, since the equations are homogeneous and the span is positive. The same holds on any exceptional hyperplane. More explicitly one projects a space of dimension $v$ injectively onto $v$ independent coordinates chosen from the bounded integer variables. Prescribing the span then determines at least one of these from the others, or is impossible. There are only finitely many choices for fixed $k$. Thus the error for these parts is $O_k(n^{r-1})$.
+
+First count the contribution with $Ld=n$ in \eqref{span}. This is possible precisely when $Lp\mid n$, and in that case there are
+\[
+ 2\binom{\lceil(L-m)d/2\rceil}{r}
+ =\frac{2n^r}{2^r r!}(1-m/L)^r+O_k(n^{r-1})
+\]
+choices including reflection. Here $L-m$ is odd in every row.
+
+For $Ld<n$ the largest shift is forced to be $n-md$, which requires $n\equiv Ld\bmod 2$. Together with $p\mid d$ this selects a set of density $\gamma[\,\gamma\mid n\,]/(2p)$ among all integers $d$, by solving a single congruence for $d/p$. The other $r-1$ shifts have $\binom{(n-md)/2+O(1)}{r-1}$ choices. For $r=1$ this is exactly one. Sum over $0<d<n/L$ in the allowed progression, including both orientations. The leading contribution is
+\[
+ \frac{2}{2^{r-1}(r-1)!}\frac{\gamma[\gamma\mid n]}{2p}
+ \int_0^{n/L}(n-mt)^{r-1}\,dt
+ =
+ \frac{2n^r}{2^r r!}\frac{\gamma}{p}[\gamma\mid n]W_r(L,m).
+\]
+The endpoint, lower powers and sum-to-integral errors are $O_k(n^{r-1})$.
+
+Every coefficient of a divisibility indicator is positive. The maximum therefore occurs precisely on multiples of the least common multiple of the $Lp$, proving minimality. Each parity has a row with $\gamma=1$, giving a uniform positive lower bound.
+\end{proof}
+
+In particular
+\[
+ \frac{D_4(n)}n=\frac1{15}+\frac35[15\mid n]+\frac17[2\mid n]
+              +\frac9{14}[14\mid n]+O(1/n).
+\]
+The lower and upper limits are $1/15$ and $61/42$. The periods above concern the leading coefficient. Lower terms can have additional divisibility conditions.
+\subsection{How many different limits?}
+The sequence $D_k(n)/n^r$ has exactly six subsequential limits for even $k$ and eighteen for odd $k$. Indeed these are the numbers of distinct values of $J_k$. We give the details because a period alone would not determine these numbers.
+
+Ignore an additive constant and the common positive prefactor. In the even case we have
+\[
+ 2W_r(14,5)[2\mid n]+(9/14)^r[14\mid n]+(3/5)^r[15\mid n].
+\]
+The last indicator is determined by the value, since only its coefficient has denominator divisible by five in lowest terms. Here the denominator of $W_r(L,m)$ divides $L^r$ by the difference of powers. The first two terms have three strictly ordered states. All combinations occur, for instance on $1,2,14$ and their multiples by $15$.
+
+In the odd case put $E=W_r(14,5)+W_r(15,6)+4W_r(26,7)$. The variable part is
+\[
+ E[2\mid n]+(9/14)^r[28\mid n]+(3/5)^r[30\mid n]
+ +2(19/26)^r[26\mid n]+(19/27)^r[27\mid n].
+\]
+In a difference of two values, the last term if nonzero has $3$-adic valuation $-3r$. The first coefficient has valuation $-1$, since $W_r(15,6)=(1-(3/5)^r)/6$ and the other summands have denominators prime to three. All remaining coefficients have nonnegative valuation at three. Thus equality forces the last and then the first indicators to agree. The primes seven, five and thirteen distinguish the other three in turn. Odd $n$ gives two states. For even $n$ take twice the least common multiple of any subset of $\{14,15,13,27\}$, with the empty value one. None of these numbers divides the least common multiple of the other three, so all sixteen states occur.
+
+\subsection{Primitive pairs at every large span}
+Write $J_k(n)=\sum_{t\mid n}c_t$ with the nonnegative, finitely supported coefficients of Theorem~\ref{osc}, in particular $c_1>0$. By inversion the number at span exactly $n$ with coprime marks is
+\[
+ n^r\sum_{t\mid n}c_t\prod_{\substack{\ell\mid n/t\\\ell\ {\rm prime}}}
+  (1-\ell^{-r})+
+ O_k\left(n^{r-1}\sum_{d\mid n}d^{1-r}\right).
+\]
+Indeed the divisors $d$ contributing to the $t$-term have $td\mid n$. For $r\ge2$ the main term is at least $c_1n^r/\zeta(r)$. For $r=1$ it is at least $c_1\varphi(n)\ge c_1\sqrt{n/2}$ by applying the prime-power formula. In either case the error is smaller, since the number of divisors is $O(n^{1/3})$. To see this last bound use $a+1\le2^a\le\ell^{a/3}$ for primes $\ell\ge 8$ and absorb the finite suprema of $(a+1)/\ell^{a/3}$ for the smaller primes. Thus every sufficiently large span has a primitive example.
+
+\section{Small exterior sizes}\label{smallsec}
+We give details of the finite calculations for Theorem~\ref{small} and the exact four-exterior count. The package supplies the equations, enumerators, rejected-case counts and surviving parameters. None of the classification searches imposes a bound on the marks.
+
+\subsection{Excluding three other sums}
+Choose the $k$ exterior ranks among $b+2k+1$ increasing coordinates. The core pairs in reverse order. For each candidate core support of size $b$, its union with the exterior ranks pairs in reverse order about its median $i$. Impose $x_u+x_v=2x_i$ for each such pair, and zero sum for central pairs. Distinct sums require distinct medians. If one sum is larger than another, the partner of every shared mark must have larger rank. Apply this comparison also with the central partners, allowing either consistent direction for each noncentral sum.
+
+For $k=3$ parity forces $b=6$. At each exterior placement select three compatible rows in median order, with empty common core intersection and pairwise core intersections at most $b-k$. Of $19196$ systems, $19142$ have zero kernel. Among the $54$ lines, $28$ identify marks, $16$ force an exterior mark to have a central mate and ten violate the difference cap. An integer calculation omitting both partner-order filters gives the same final ten violations from $3892000$ systems.
+
+For $k=4$, $b=7$ or $9$. Order the noncentral sums increasingly. After reflection the last two are positive, so their omissions meet exactly at the minimum by the component argument above. Each omission has size five. When $b=9$ the first omission is forced by coverage. When $b=7$ there are three surplus incidences and each pair of omissions meets at most once. A point in all three would account for only two and use all pair intersections. Hence there are three distinct double occurrences. Complete the first omission by adjoining one nonminimum mark from each later omission to the uncovered core ranks.
+
+The resulting systems number $571114$ and $391568$ at $b=7,9$, respectively. A full column rank test modulo $1009$ certifies zero rational kernel by a nonvanishing minor. Rebuilding all other systems over the rationals gives $330$ and $252$ lines, respectively. All but six force a collision or an exterior mate. The last six at $b=7$ have maximum difference multiplicities $10,11,11,11,12,12$. Details and witnesses are in \texttt{three/triple.md} and \texttt{four/triple.md}.
+
+\subsection{Two other sums with three exterior marks}
+Choose three exterior ranks among eleven and four of the eight core ranks including the least core rank for the first support. The other four go to the second. This avoids counting the interchange twice. Impose the reverse-pair equations as above. Of $5775$ choices, $5115$ force a coincidence or a central mate for an exterior mark. On $46$ remaining spaces of dimension greater than one, at least five positive differences are identical as linear forms in the prescribed order. Among lines, $538$ fail the order test and $70$ exceed the cap. The last six give the three rows of Theorem~\ref{small} and their reflections. Translate each generator to zero and divide by the gcd of differences, transforming the designated sum accordingly. Every integral realization with minimum zero is a positive integer multiple of this primitive one. Recomputing sums and differences and testing all single and double deletions gives exactly $40$ optimal pairs of deletions in each example. A separate calculation in \texttt{three/paths.md} obtains the same list from $281$ path and cycle descriptions.
+
+\subsection{Two other sums with four exterior marks}
+There are $\binom{14}4\binom94=126126$ rank choices. As before choose the core support containing the least core rank first. The partner-order test rejects $111620$, and $12830$ more force coincidences or exterior mates. Of $1346$ lines only $16$ are valid, since $1022$ fail order and $308$ exceed the cap. The other $330$ spaces are planes. In $276$ a difference form is repeated at least six times, and $14$ have empty strict order cone. This leaves $40$ open cones.
+
+In each plane intersect the weak order inequalities and obtain the two boundary rays of a nonempty strict order cone by setting each adjacent gap to zero in turn and trying both signs. The cone is pointed since a vector constant across all marks has to vanish by the central equations. Translation to minimum zero is linear on this cone and injective by the same argument. Normalize the translated rays to primitive integral vectors $V,W$. Every strict realization in translated coordinates has the form $\alpha V+\beta W$ with both coefficients positive. The designated sum is recovered by adding the extreme core coordinates.
+
+Let $I$ be the gcd of the two-row minors of the matrix with columns $V,W$. If the combination is integral, Cramer's rule for each nonzero minor and B\'ezout's identity give $I\alpha,I\beta\in\Z$. Enumerate $1\le u,v\le I$ with $uV+vW$ divisible coordinatewise by $I$. The calculation checks that there are exactly $I$ such residue pairs in each cone. All integral points are obtained exactly once with
+\[
+  \alpha=i+u/I,\qquad \beta=j+v/I,\qquad i,j\in\Z_{\ge0}.
+\]
+Changing the equality pattern of sums can only happen when two positive differences agree, by rearranging the sum equation. Compare each pair of different difference forms, keeping every positive slope $\alpha/\beta$ where they coincide. Check one generic point and all those slopes directly. Outside the slopes every equality test is constant. All generic tests pass and there are $84$ excluded rays in total across the cones.
+
+For a residue pair the generating series by exact span is
+\[
+ \frac{z^{(uV_*+vW_*)/I}}{(1-z^{V_*})(1-z^{W_*})},
+\]
+where the star denotes the final coordinate. Subtract $z^d/(1-z^d)$ for each excluded primitive span $d$ and add this term for each of the $16$ isolated generators. The cumulative quadratic coefficient is $\sum I/(2V_*W_*)=3293/29400$ over the cones, by the elementary area estimate or summing over one coefficient first.
+
+\subsection{A second exact count and the attainable spans}
+As a check we also enumerate the entire two-row edge inventory $o^5a^4B^4$ without ranks. The path and cycle procedure, this time retaining even the rigid configurations, leaves eight individual primitive shapes before reflection with spans $40,44,44,45,45,52,52,54$. There are two moving families, exactly those of Section~\ref{leading}. For each one, represent every mark and pair sum as a linear form in $d,z_1$. Test all positive ratios $z_1/d$ where two distinct forms coincide, and one generic ratio. For each ratio take the relatively prime positive parameters, doubling them if they differ in parity. There are respectively $29$ and $31$ excluded rays. Each contributes both orientations at all multiples of its first parity-compatible span.
+
+For either moving family $L-m=9$. Before exclusions, the choices $z_1\le9d$ give $9d+(d\bmod2)$ pairs including reflections of span $Ld$, and larger $z_1$ have the form $9d+2j$ with $j\ge1$. The resulting series for that row is
+\[
+ \frac{9z^L}{(1-z^L)^2}+\frac{z^L}{1-z^{2L}}+
+ \frac{2z^{L+2}}{(1-z^L)(1-z^2)} .
+\]
+Adjust for the isolated shapes and excluded rays as above, this time doubling each adjustment. The package compares this series with the cone series by clearing a denominator of degree $1081$ across $224$ terms. Every coefficient of the resulting difference polynomial is zero.
+
+Both calculations also test actual pairs through span $150$, giving $1786$ pairs. The first attainable spans are $40$ and $42$, with $41$ and $43$ absent. For instance a shortest example has $s=33$ and
+\[
+ A=\{0,2,5,7,11,12,20,21,22,28,31,33,35,40\}.
+\]
+At $d=1$ the largest excluded odd $z_1$ is $37$ in either moving family. For even $n\ge44$ use $L=14$, $d=1$, $z_1=n-5$. For odd $n\ge45$ use $L=15$, $d=1$, $z_1=n-6$. Hence the span set is exactly $\{40,42\}\cup\{n:n\ge44\}$.
+
+\section*{Verification and AI-use disclosure}
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/deletion-counts-v1/additive/deletion-counts}{source package} includes all finite calculations above. A further lattice check compares consecutive cumulative counts to a generating function before exceptional parameters are removed. It tests $17262$ coefficients across $4\le k\le17$ and compares leading terms in each residue class. Lean 4.33.1 verifies the connectedness statement in Section 2 in the chosen orientation, directly from the representation and difference bounds. The formal file reuses nine declarations from \cite{one}. The rank argument, classification, span bounds and asymptotics use the written proofs and indicated finite calculations.
+
+The author directed the research. OpenAI Codex (GPT-6) developed the proofs, manuscript, formalization and programs. Separate AI passes examined the arguments and supplied alternative computations. Independent human review and scientific priority remain unconfirmed.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{bbp} M.~Beck, T.~Bogart and T.~Pham, \href{https://arxiv.org/abs/1110.6154}{Enumeration of Golomb rulers and acyclic orientations of mixed graphs}.
+\bibitem{bc} T.~Bogart and D.~F.~Cu\'ellar, \href{https://cdm.ucalgary.ca/article/view/78009}{An Ehrhart theoretic approach to generalized Golomb rulers}, \emph{Contributions to Discrete Mathematics} 20 (2025), no.~2, 481 to 496.
+\bibitem{one} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25132459}{When one deletion fails for generalized Sidon sets}, preprint (2026).
+\bibitem{ss} A.~S\'ark\"ozy and V.~T.~S\'os, On additive representation functions, in \emph{The Mathematics of Paul Erd\H{o}s I} (1997), pages 129 to 150. \href{https://users.renyi.hu/~sos/1997_On_additive_representation_functions.pdf#page=16}{Problem 6.3}.
+\end{thebibliography}
+\end{document}

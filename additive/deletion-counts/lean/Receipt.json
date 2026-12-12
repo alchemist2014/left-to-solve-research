@@ -1,0 +1,72 @@
+{
+  "utc": "2026-12-12T17:57:21.696997+00:00",
+  "source_sha256": "32740a3146680a5797c3326f8fa0205f9529441ddfb2b0cd6b3c270848ba01ba",
+  "frozen_sha256": "1fd329adb1926dc06ae3e7ae34da3a3ce2f71113d3b5d1b34cd9bc8f04b9d331",
+  "theorem_axioms": {
+    "SymmetricCount.count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.center_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.signed_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.contain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.central_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.no_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.saturated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.common": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DeletionCounts.omitted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DeletionCounts.extremum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DeletionCounts.connected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

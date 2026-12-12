@@ -1,0 +1,14 @@
+cover templates 28000
+dimension 8 count 0
+dimension 7 count 0
+dimension 6 count 0
+dimension 5 count 0
+dimension 4 count 540
+dimension 3 count 9172
+dimension 2 count 81808
+dimension 1 count 571984
+dimension 0 count 3228496
+equal 663112 exterior_mate 380 disorder 2 difference 10
+max 9 cases 6
+max 10 cases 2
+max 11 cases 2
