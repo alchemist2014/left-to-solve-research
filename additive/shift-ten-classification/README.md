@@ -1,6 +1,6 @@
 # Distinct subset sums modulo a power of two plus ten
 
-[Four projected positions and a computable bound](four/) · [Archive with all three papers](https://doi.org/10.5281/zenodo.25127093) · [Later Lean proof of the narrow case](narrow/)
+[Combined Lean replay, 110 named theorems](LEAN.md) · [Four projected positions and a computable bound](four/) · [Archive with all three papers](https://doi.org/10.5281/zenodo.25127093) · [Later Lean proof of the narrow case](narrow/)
 
 Four projected powers suffice at every rank n ≥ 7 when the half-period is absent. The six-coin and seven-coin counterexamples give sharpness of the rank and the number of positions, respectively. The latest paper also gives a computable sufficient rank for the eventual classification. It is far too large to evaluate in practice. The least sufficient rank remains open.
 
@@ -20,7 +20,7 @@ The search found 22 exceptions after identifying signs in the specified branch a
 
 The paper also proves a sharp spacing lemma. At odd slack $0<\sigma<2^{r-1}$ a block of $2r$ binary positions suffices for $r$ consecutive even lifts or complete pairing of starts with consistent parity labels. The examples one position earlier have one odd coin. They do not establish sharpness after that family is excluded.
 
-## Scope of machine verification
+## Machine verification of the original paper
 
 * [ShiftTenSharp.lean](lean/ShiftTenSharp.lean) proves the exact spacing threshold $2r$ for slack five and every $r\ge4$, including failure at $2r-1$. It also checks the separate local version for seven coefficients and its local obstruction. The file includes 47 checked declarations.
 * [PairedProjection.lean](lean/kernel/PairedProjection.lean) proves that for odd $M$ and coins strictly between zero and $2M$, every subset-sum fiber modulo $M$ has even cardinality if and only if a coin equals $M$. Seven declarations include the primitive-root argument over the algebraic closure of the field with two elements.

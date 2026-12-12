@@ -1,0 +1,572 @@
+{
+  "utc": "2026-12-12T14:36:10.274159+00:00",
+  "commit": "799828e5f970763221f4eef2b3ca7171d16a5fd1",
+  "source_base": "https://raw.githubusercontent.com/alchemist2014/left-to-solve-research/799828e5f970763221f4eef2b3ca7171d16a5fd1/additive/shift-ten-classification/",
+  "checker": "scripts/leanloop.py sandbox, frozen declarations and all theorem axiom reports",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "leanprover/lean4:v4.33.1",
+  "sources_sha256": {
+    "lean/ShiftTenSharp.lean": "f0f879fd8082f14bd5224e0a193f26a0df4d5b8b886408841ff0d39f9d79eabf",
+    "lean/kernel/PairedProjection.lean": "ca3009df37b814a2bffafd84eeb98036a42911c1b0a66bbd797a4ccb35108394",
+    "four/lean-spacing/GapEquality.lean": "ac421969b0f1ce38f07281bbad63cc8c7b6699e161225114407517c84ce05970",
+    "four/lean-pairing/EvenSubsetStarts.lean": "402b9e2ad8a44f93a74fe9d4404e9e7d6d6d2344623c55b787c07ff3890e725d",
+    "narrow/NarrowRigidity.lean": "9bd296eeff2ccf4b31f612ea90b62b1efbb3204a9fff44f8bbcb23b2acb6b0f4"
+  },
+  "combined_sha256": "61af1d590f2d3d5fa6912c1ad62a8f83c373bc15c4b713132c809a383b0d7013",
+  "frozen_headers": 141,
+  "theorems": 110,
+  "warnings": 0,
+  "errors": 0,
+  "embedded_rank_sources_already_included": [
+    "finite/lean/RankParity.lean",
+    "four/lean-rank/Deletion.lean"
+  ],
+  "axioms": {
+    "ShiftTen.prefix_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.bit_increment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.prefix_forced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.zero_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.odd_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.small_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.cross_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.slack_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.odd_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.class_dichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.shift_ten_dichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sparse_sheet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.overlap128": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.overlap16258": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.overlap16259": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.width14_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.overlap_of_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.disjoint_of_overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.shift_ten_from_graphs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sheet_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sparse12_sheet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.two_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.small_exceptions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.trap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.required_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.no_odd_circuit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.narrow_circuit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.twelve_six": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sparse8_sheet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.small_exceptions_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.trap_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.required_step_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.eight_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sheet_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sheet_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sheet_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.power_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.short_forces_critical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.critical_trap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.quotient_interval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ShiftTen.critical_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sharp_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.point_short_overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.point_long_overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sharp_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sharp_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ShiftTen.sharp_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.root_evaluation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.paired_product_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.paired_has_multiple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.paired_has_kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.multiple_pairs_fibers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.odd_pairing_iff_kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairedProjection.cyclic_kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GapEquality.used_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GapEquality.used_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GapEquality.used_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GapEquality.balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GapEquality.cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GapEquality.tight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GapEquality.four_positions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.mem_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.residue_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.residue_singleton": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.no_single_wrap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.disjoint_no_wrap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.ordinary_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.even_support_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.least_positive_is_coin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.toggle_twice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.toggle_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.toggle_distance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.all_starts_have_partner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.circular_partners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.exists_least_and_partners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.forward_pos": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.before_endpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.immediate_successor_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.immediate_predecessor_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.adjacent_gap_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.no_two_wide_gaps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.inside_closer_to_end": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.neighbors_exist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenSubsetStarts.every_start_has_short_adjacent_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankParity.shift_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankParity.fiber_special": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankParity.odd_fiber_of_valuation_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankParity.actual_odd_fiber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularEncoding.split_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ModularEncoding.odd_encoding_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankParity.zero_word": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RankUniform.inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HalfTurnDeletion.insert_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HalfTurnDeletion.lower_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HalfTurnDeletion.chain_endpoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HalfTurnDeletion.deletion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "HalfTurnDeletion.deletion_half_turn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowPairs.transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowPairs.split_fibers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowPairs.opposite_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowPairs.parity_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowPairs.zero_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowPairs.all_ranks_paired": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowAdditive.strips": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowAdditive.additive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowGeometry.strip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowRigidity.half_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowRigidity.narrow_rigidity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowRigidity.constant_width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NarrowRigidity.uniform_width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "compiled_input_sha256": "8a75d9cb75b3dd1371b36399ef65e0f8b82062c062eafe81135a1cbbdfb25365"
+}
