@@ -31,3 +31,7 @@ lake env lean Replay.lean
 ~~~
 
 The graph rank, primitive span bound, classification and asymptotic analysis rely on written arguments and the indicated exact computations. The research director oversaw the work. OpenAI Codex (GPT-6) developed the mathematics, paper, formalization and programs. Separate AI passes tested the proofs. Independent human review and priority remain unconfirmed. [License](LICENSE)
+
+## Five exterior marks
+
+[Supplement](five/). For k=5 a one-deletion failure must have exactly two other excessive sums. Two exhaustive calculations rule out the alternative at b=10. This extends the range of the three-row exclusion through k=5.

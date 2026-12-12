@@ -1,0 +1,14 @@
+placements 15504
+consistent 37858403
+later 278665673
+triples 139506577
+rank_three 77642611
+median 61856091
+disconnected 0
+coincidence 7763
+order 1
+exterior_mate 91
+multiplicity 14 count 3
+multiplicity 15 count 4
+multiplicity 16 count 7
+multiplicity 17 count 6
