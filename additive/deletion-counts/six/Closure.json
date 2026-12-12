@@ -1,0 +1,72 @@
+{
+  "utc": "2026-12-12T20:04:10.653465+00:00",
+  "source_sha256": "520bef83e462e2f9b26289c482e5be4277f02f2110df614db087a7be9cf0778c",
+  "frozen_sha256": "05ed4a9d3c4214f5a79713d936f8c18415b812209c831b7b095c13381e176850",
+  "theorem_axioms": {
+    "SymmetricCount.count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.center_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.signed_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.contain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.central_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.no_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.saturated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NearSymmetry.common": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FourSumClosure.tight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FourSumClosure.force": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FourSumClosure.three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

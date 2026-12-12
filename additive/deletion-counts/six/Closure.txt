@@ -1,0 +1,66 @@
+def fiber (A : Finset ℤ) (s : ℤ) : Finset ℤ :=
+
+def half (A : Finset ℤ) (s : ℤ) : Finset ℤ :=
+
+def starts (A : Finset ℤ) (d : ℤ) : Finset ℤ :=
+
+theorem count (B : Finset ℤ) (s : ℤ) :
+    2*(half B s).card = (fiber B s).card + (B.filter (fun x => 2*x=s)).card :=
+
+theorem center_bound (B : Finset ℤ) (s : ℤ) : (B.filter (fun x => 2*x=s)).card ≤ 1 :=
+
+theorem signed_bound (A : Finset ℤ) (b : ℕ)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ b)
+    (d : ℤ) (hd : d ≠ 0) : (starts A d).card ≤ b :=
+
+theorem contain (A : Finset ℤ) (s t : ℤ) :
+    fiber A t ⊆ (A \ fiber A s) ∪ (starts A (t-s)).image (fun y => s-y) :=
+
+theorem ordered (A : Finset ℤ) (s t : ℤ) (b : ℕ)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ b) (ne : t ≠ s) :
+    (fiber A t).card ≤ b + (A \ fiber A s).card :=
+
+theorem central_upper (A B : Finset ℤ) (s : ℤ) (sub : B ⊆ A) :
+    B.card + (half A s).card ≤ A.card + (half B s).card :=
+
+theorem no_other (A : Finset ℤ) (s : ℤ) (b g : ℕ)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ b)
+    (small : b + (A \ fiber A s).card ≤ 2*g)
+    (t : ℤ) (ne : t ≠ s) : (half A t).card ≤ g :=
+
+theorem saturated (A : Finset ℤ) (s t : ℤ) (b g : ℕ)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ b)
+    (bound : b + (A \ fiber A s).card ≤ 2*g+1)
+    (ne : t ≠ s) (bad : g < (half A t).card) :
+    (fiber A t).card = 2*g+1 ∧ (half A t).card=g+1 ∧
+    (∃ x ∈ A, 2*x=t) ∧ (fiber A t ∩ fiber A s).card=b ∧
+    ∀ z ∈ A \ fiber A s, t-z ∈ A ∧ z+(t-s) ∉ A :=
+
+theorem common (A : Finset ℤ) (b : ℕ)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ b)
+    (t u : ℤ) (ne : t ≠ u) : (fiber A t ∩ fiber A u).card ≤ b :=
+
+theorem tight (A P Q R O : Finset ℤ) (b : ℕ)
+    (size : A.card ≤ 4*O.card)
+    (pa : P ⊆ A) (qa : Q ⊆ A) (ra : R ⊆ A)
+    (op : O ⊆ P) (oq : O ⊆ Q) (orr : O ⊆ R)
+    (p : P.card=b+O.card) (q : Q.card=b+O.card) (r : R.card=b+O.card)
+    (pq : (P ∩ Q).card ≤ b) (pr : (P ∩ R).card ≤ b) (qr : (Q ∩ R).card ≤ b) :
+    (P ∩ Q).card = b ∧ (P ∩ R).card = b ∧ (Q ∩ R).card = b :=
+
+theorem force (A : Finset ℤ) (i j : ℤ) (b : ℕ)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ b)
+    (ne : i ≠ j) (tightness : (fiber A i ∩ fiber A j).card = b)
+    (x : ℤ) (xi : i-x ∈ A) (xj : j-x ∈ A) : x ∈ A :=
+
+theorem three (A : Finset ℤ) (s p q r : ℤ) (b g : ℕ)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ b)
+    (bound : b + (A \ fiber A s).card = 2*g+1)
+    (size : A.card ≤ 4*(A \ fiber A s).card)
+    (ps : p ≠ s) (qs : q ≠ s) (rs : r ≠ s)
+    (pq : p ≠ q) (pr : p ≠ r) (qr : q ≠ r)
+    (bp : g < (half A p).card) (bq : g < (half A q).card) (br : g < (half A r).card) :
+    ∀ x : ℤ, (p-x ∈ A → s-x ∈ A → x ∈ A) ∧
+      (q-x ∈ A → s-x ∈ A → x ∈ A) ∧ (r-x ∈ A → s-x ∈ A → x ∈ A) ∧
+      (p-x ∈ A → q-x ∈ A → x ∈ A) ∧ (p-x ∈ A → r-x ∈ A → x ∈ A) ∧
+      (q-x ∈ A → r-x ∈ A → x ∈ A) :=

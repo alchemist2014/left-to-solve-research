@@ -54,3 +54,7 @@ The graph rank, primitive span bound, classification and asymptotic analysis rel
 ## Five exterior marks
 
 [Supplement](five/). For k=5 a one-deletion failure must have exactly two other excessive sums. Two exhaustive calculations rule out the alternative at b=10. This extends the range of the three-row exclusion through k=5.
+
+## Six exterior marks
+
+A [subsequent computational supplement](six/) excludes the four-sum case for k=6 with no span cutoff. It gives the tree bound, two independent enumerations, exact data and a [Lean proof of the rule forcing a point from two partners](six/Closure.lean#L246). The tree and exhaustive computations are outside that formalization. The first remaining case is k=7. The archived version 3 paper above is unchanged.
