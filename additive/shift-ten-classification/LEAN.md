@@ -29,8 +29,12 @@ lake env lean ShiftTenReplay.lean
 
 The compiler must exit successfully. Compare each axiom report with the corresponding entry in [the inventory](LeanReplay.json). The separate frozen header files are statement templates, outside the compiled source. The 141 frozen headers include definitions.
 
+## Further formal results
+
+The [marked parity paper](../last-marked-power/) and its [archive](https://doi.org/10.5281/zenodo.25127937) give the proof from the physical coins to a projected profile, a lifting theorem for h ≥ 2r with n ≥ h+2 and r ≥ 4, and a separate sharp parity criterion for all odd half-shifts. The standalone file has 102 checked theorems, reusing 54 from this collection. Taken together these two collections cover 158 distinct theorem declarations.
+
 ## What remains written
 
-The [four-position theorem](four/four.pdf) still requires the reduction from the original coins to ordered projected starts and the full case analysis that recovers the physical doubles. The formalized spacing lemma concerns an explicitly stated profile model. Its sharp examples alone do not give a classification of coin systems. The analytic projection estimate, computable cutoff and eventual twelve-class count remain written proofs.
+The [four-position theorem](four/four.pdf) still requires the full case analysis that recovers the physical doubles from four positions. The formalized spacing lemma concerns an explicitly stated profile model. Its sharp examples alone do not give a classification of coin systems. The analytic projection estimate, computable cutoff and eventual twelve-class count remain written proofs.
 
 OpenAI Codex developed and checked these proofs under the research director's direction. The public replay can be repeated independently. Neither academic review nor acceptance of this development by Left to Solve is claimed.

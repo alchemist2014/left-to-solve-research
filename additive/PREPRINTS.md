@@ -4,6 +4,7 @@ Each source directory contains the paper and its accompanying evidence. The Zeno
 
 | Paper | Source and verification | Archived version |
 | --- | --- | --- |
+| A sharp parity threshold for projected powers in distinct modular subset sums | [Files and complete threshold proof in Lean](last-marked-power/) | [10.5281/zenodo.25127937](https://doi.org/10.5281/zenodo.25127937) |
 | Distinct subset sums modulo a power of two plus ten | [Files](shift-ten-classification/) | [10.5281/zenodo.25126009](https://doi.org/10.5281/zenodo.25126009) · [Five positions](https://doi.org/10.5281/zenodo.25126452) · [Four positions and computable bound](https://doi.org/10.5281/zenodo.25127093) |
 | Large multiplicities in sums of two elements of a sparse automatic set | [Files](automatic-pair-multiplicity-tails/) | [10.5281/zenodo.25124826](https://doi.org/10.5281/zenodo.25124826) |
 | Uniquely represented pair sums in automatic sets | [Files](automatic-unique-pair-sums/) | [10.5281/zenodo.24810461](https://doi.org/10.5281/zenodo.24810461) · [Lean supplement](https://doi.org/10.5281/zenodo.25125149) |
