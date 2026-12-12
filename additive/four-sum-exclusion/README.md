@@ -1,6 +1,6 @@
 # A sharp one-deletion criterion for generalized Sidon sets
 
-[Zenodo preprint](https://doi.org/10.5281/zenodo.25138455) · [Subsequent Lean supplement](terminal-lean/) for the 987-state computation. The tagged release and Zenodo files preserve the original two-declaration formalization. The supplement adds 13 declarations. The passage from integer sets to legal words and the main searches remain outside Lean.
+[Zenodo preprint](https://doi.org/10.5281/zenodo.25138455) · [Extended Lean supplement](terminal-census/) for the 987-state computation. The tagged release and Zenodo files preserve the original two-declaration formalization. The supplement contains 19 further declarations, including the first 13, with an exact state and transition census. The passage from integer sets to legal words and the main searches remain outside Lean.
 
 [Paper](paper.pdf) · [TeX](paper.tex) · [Release and downloads](https://github.com/alchemist2014/left-to-solve-research/releases/tag/four-sum-exclusion-v1) · [Left to Solve proposal 274248](https://github.com/lefttosolve2/open-math-agents/pull/274248)
 
