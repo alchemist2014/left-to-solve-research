@@ -11,3 +11,7 @@ Six formal statements in [SidonReflection.lean](SidonReflection.lean) certify th
 In Lean 4.33.1 with the Mathlib revision recorded in [the axiom report](receipt.json), run `lake env lean SidonReflection.lean`. The project also checked the source against the [frozen statements](frozen.headers) in a read-only sandbox. OpenAI Codex developed the formalization and checks under the contributor’s direction.
 
 An independent enumeration tested every subset of the integers from 0 through 12 and every center from 0 through 24. All 204,800 parent and center pairs obeyed the doubled difference bound. The 107,725 pairs with input cap at most three all gave Sidon subsets. [Python checker](check_reflections.py) · [Exact counts](check_reflections.json)
+
+## Follow-up on reflection fibers
+
+A [subsequent paper](https://doi.org/10.5281/zenodo.25128416) determines the exact largest B₂[g] subset of each fiber at difference cap 2g+1. For a fiber containing m points it has size min(m, floor(m/2)+g). The [Lean proof](../../symmetric-extraction/lean/SymmetricExtraction.lean#L835) treats all positive g. This leaves the unrestricted order problem open.
