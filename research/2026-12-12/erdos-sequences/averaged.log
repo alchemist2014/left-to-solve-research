@@ -1,0 +1,7 @@
+p=3 branches=2 rate=79703/100000 residual <= -51504/10^10
+p=3 branches=3 rate=2026/3125 residual <= -46534/10^10
+p=3 power=1 verified 0.577166248 < theta < 0.577166249
+p=5 branches=2 rate=91887/100000 residual <= -103848/10^10
+p=5 branches=5 rate=32051/50000 residual <= -66070/10^10
+p=5 power=1 verified 0.410722592 < theta < 0.410722593
+p=3 power=2 verified 0.594774906 < theta < 0.594774907

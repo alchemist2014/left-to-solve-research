@@ -1,0 +1,4 @@
+base 3: certified residual upper bound -0.00086549 (rounded), interval exponent 0.5892112808
+base 5: certified residual upper bound -0.00068055 (rounded), interval exponent 0.4155366467
+variable ternary masks: two-step upper 0.73931666, interval exponent 0.6037810631
+All five modular orbit, affine lift, and tree checks passed.

@@ -1,0 +1,14 @@
+n=2 target=1 examined=1 classes=1 labeled=1
+n=3 target=3 examined=1 classes=1 labeled=1
+n=4 target=6 examined=1 classes=1 labeled=1
+n=5 target=9 examined=10 classes=1 labeled=10
+n=6 target=11 examined=1365 classes=3 labeled=585
+n=7 target=13 examined=203490 classes=15 labeled=28665
+n=8 verified construction instances=1
+n=9 verified construction instances=22
+n=10 verified construction instances=1
+n=11 verified construction instances=24
+n=12 verified construction instances=1
+n=13 verified construction instances=30
+cover=5 outside=4 K4,4=5 alternating=121
+cover=5 outside=5 K4,4=30 alternating=222

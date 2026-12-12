@@ -1,0 +1,26 @@
+Largest prime used 1307
+Maximum ratio 6074831503211166002570887657089549144242375209/3043468834851493001784183553943142400000000000
+r 1 nodes 2183
+r 2 nodes 1711
+r 3 nodes 183
+r 4 nodes 25
+r 5 nodes 17
+r 6 nodes 17
+r 7 nodes 17
+r 8 nodes 7
+r 9 nodes 5
+r 10 nodes 5
+r 11 nodes 5
+r 12 nodes 5
+r 13 nodes 3
+r 14 nodes 3
+r 15 nodes 3
+r 16 nodes 3
+r 17 nodes 3
+r 18 nodes 3
+r 19 nodes 3
+r 20 nodes 3
+r 21 nodes 3
+r 22 nodes 3
+r 23 nodes 3
+{'roots': 69, 'nodes': 4213, 'leaves': 2141}

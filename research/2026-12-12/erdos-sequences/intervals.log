@@ -1,0 +1,7 @@
+p=3 g=2 s=1 depth=5 step=19 digits=2 cases=496
+p=3 g=8 s=2 depth=5 step=2 digits=2 cases=496
+p=3 g=80 s=4 depth=5 step=23 digits=2 cases=496
+p=5 g=2 s=1 depth=4 step=12 digits=2 cases=20
+p=5 g=7 s=2 depth=4 step=21 digits=3 cases=20
+p=7 g=6 s=1 depth=3 step=32 digits=4 cases=30
+Passed 1558 interval cases covering 395316 grouped nonzero frequencies.

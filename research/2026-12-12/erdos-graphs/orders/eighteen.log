@@ -1,0 +1,11 @@
+connected graphs by order 1 1 2 6 21 112
+n c parts tested passed_cycle_test unresolved
+18 10 87 2465 0 0
+18 11 198 3454 0 0
+18 12 2392 1551768 0 0
+18 13 5135 2002208 0 0
+18 14 3754 869029 42976 0
+18 15 7301 10115 368 0
+18 16 10738 2 1 0
+18 17 2992 0 0 0
+dense row exclusions 0

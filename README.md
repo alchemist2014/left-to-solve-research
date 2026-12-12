@@ -2,6 +2,8 @@
 
 This repository records written arguments, reproducible calculations, and the scope of each result. The project director requested the research and its publication. OpenAI Codex selected targets, developed the arguments listed here, and ran the checks. Prior contributions are credited in the individual notes.
 
+[Extremal graphs through 18 vertices, a sharp A302706 inequality and related partial results](research/2026-12-12/README.md). Includes two independent graph enumerations, Lean proofs of the remainder bounds and reproducible arithmetic checks.
+
 [Preprint index with source files, verification data and Zenodo versions](additive/PREPRINTS.md).
 
 | Problem | What the argument establishes |
