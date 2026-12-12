@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Sidon transversals of reflection pairs with a square-root gain outside the fiber}
+\author{Jamar Johnson}
+\date{December 12, 2026}
+\hypersetup{pdftitle={Sidon transversals of reflection pairs with a square-root gain outside the fiber},pdfauthor={Jamar Johnson}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose every positive difference of a finite set of integers has at most two representations. Fix a sum $s$. If $q$ distinct two-element pairs represent $s$ and $k$ points have no partner at this sum, there is a Sidon subset containing one point from each pair and at least $\sqrt{k}/14$ of the unpaired points. The choice of representatives is part of the conclusion. The proof selects a sparse set of exterior points and orients a multigraph of the remaining constraints. We also describe the obstructions to extending a maximum subset of the fiber by one or two exterior points.
+\end{abstract}
+
+\section{A prescribed coverage condition}
+A set is Sidon if each sum has at most one unordered representation, allowing equal summands. Let $\alpha_1(A)$ denote the largest size of a Sidon subset. S\'ark\"ozy and S\'os \cite[Problem 6.3]{ss} ask about extraction under a cap of two on positive difference multiplicities. We add a coverage condition.
+
+\begin{theorem}\label{main}
+Let $A\subset\Z$ be finite with $|\{x\in A:x+d\in A\}|\le2$ for all $d>0$. Fix $s\in\Z$, let $F=A\cap(s-A)$ and $R=A\setminus F$. Put $q=\lfloor |F|/2\rfloor$ and $k=|R|$. There is a Sidon subset $B\subseteq A$ with
+\[
+ |B\cap R|\ge\sqrt{k}/14,\qquad
+ |B\cap\{x,s-x\}|=1 \quad (x\in F,\ 2x\ne s),
+\]
+and $s/2\notin B$. In particular $\alpha_1(A)\ge q+\lceil\sqrt{k}/14\rceil$.
+\end{theorem}
+
+The unrestricted order problem remains open. Square-root extraction from $R$ alone is classical, with a stronger constant available for arbitrary integer sets \cite{br}. For our difference hypothesis the unrestricted estimate in \cite{unrestricted} also applies to $R$. Co-Sidon extraction \cite{co} concerns uniqueness of mixed sums. Here the entire union must be Sidon and the chosen points from $F$ must cover every noncentral reflection pair. Inside $F$ alone the exact Sidon optimum is $\min(|F|,q+1)$ \cite{sym}. Theorem~\ref{main} uses one mark per pair in exchange for controlling the exterior contribution.
+
+Translate by $-s/2$, retaining the notation $A,F,R$ for the translated sets. All points may be doubled to restore integer coordinates. Now $F=-F$, $0\notin R$ and $R\cap(-R)=\varnothing$. A \emph{transversal} chooses one sign of each positive radius in $F$ and omits zero. The difference cap holds equally for negative nonzero differences.
+
+\begin{lemma}\label{mix}
+Every nonzero sum has at most one unordered representation in $F$. For $r,t\in R$ and $a,b,u,v\in F$ the following hold.
+\begin{enumerate}
+\item If $r+a=u+v$, then $u=v=-a$ and $r=-3a$.
+\item If $r+a=t+b$ with $r\ne t$, then $a=-b$.
+\item For fixed $r$ and $u$, there is at most one $t\in R$ for which $r+t=u+v$ with $v\in F$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The ordered representations of a nonzero sum in $F$ correspond by reflection to representations of a nonzero difference. Two distinct unordered representations would give at least three ordered ones. For (1), the difference $r-u=v-a$ has the representations $(u,r)$, $(a,v)$ and $(-v,-a)$, written as start and end. The last two must agree. Interchange $u,v$ to obtain the other equality. In (2) use the representations $(t,r)$, $(a,b)$ and $(-b,-a)$ of $r-t$. In (3), one representation of $r-u$ is $(u,r)$, leaving room for at most one distinct representation $(t,v)$.
+\end{proof}
+In particular every transversal is Sidon, and neither (1) nor (2) gives a nontrivial collision on its union with any exterior subset. This proves the theorem when $k=0$.
+
+\section{Choosing the exterior points}
+Assume $k\ge1$. We first choose a provisional transversal by independent fair signs. An exterior point $r$ is eligible if $2r$ is not the sum of two chosen core points. There is at most one relevant pair by Lemma~\ref{mix}, and a pair containing zero can be ignored. Its two radii are distinct since $r\notin F$ and $r\ne0$. Thus we may fix provisional signs leaving at least $3k/4$ eligible points. For each eligible $r$ with a relevant pair, call its two radii the protected radii of $r$.
+
+If $1\le k\le196$, at least one point is eligible. Together with the provisional transversal that point gives a Sidon set by Lemma~\ref{mix} and eligibility, as required. Now let $k>196$.
+Independently sample each eligible exterior point with probability $p=1/(6\sqrt{k})$. We will delete one sampled point per forbidden configuration. All counts of configurations refer to the original sets before deletion. We bound the expected total cost, allowing repeated charges for a deletion.
+
+\paragraph{Collisions with three or four exterior summands.}
+A nontrivial collision entirely in $R$ has at least three distinct points. In $r+t=u+v$ fix $r\ne u$. The second representation of $r-u=v-t$ is unique if it exists. Thus at most $k^2$ configurations cost at most $k^2p^3$ in expectation. Likewise $r+t=v+x$ for three distinct exterior points and $x\in F$ costs at most $k^2p^3$ by fixing $r,v$. If $r=t$ instead, the equation $2r=v+x$ gives the representation $(-x,v)$ of $2r$, so there are at most $2k$ choices. These cost at most $2kp^2$. If $v$ equals just one of the two summands on the left the equation is impossible.
+
+\paragraph{The graph of remaining conflicts.}
+For each unordered pair of distinct exterior points $r,t$ with $r+t=x+y$ for nonzero $x,y\in F$, draw an edge on the positive radii $|x|,|y|$. Keep its label $\{r,t\}$ and the two forbidden signed endpoints $x,y$. Allow parallel edges and a loop if $x=y$. No label is repeated because $r+t\ne0$. An edge is sampled when both exterior points are sampled.
+
+At a given radius, at most two incident edges can use a given exterior point by Lemma~\ref{mix}(3), one per sign. Hence at most $k$ edges are incident to a radius, counting each loop once. Remove conflicts between sampled edges and radii protected by sampled points. For each protecting point, at most $2k$ edges touch its protected radii, of which at most four use that point itself. The expected cost is at most $2k^2p^3+4kp^2$.
+
+\paragraph{Disjointness of labels within components.}
+Consider sequences of $j+1$ distinct edges, $j\ge1$, with consecutive edges sharing a radius. Count those in which the first $j$ labels are disjoint and the last label has one point in common with the first and none in common with the intervening labels. The first edge has at most $k^2/2$ choices. The next $j-1$ have at most $2k$ choices each. For the last, choose one of the two exterior points of the first edge and a radius of the penultimate edge. There are at most eight choices in all. The expected cost of breaking every such sampled sequence is at most
+\[
+ 4k^2p^3\sum_{j\ge1}(2kp^2)^{j-1}=\frac{4k^2p^3}{1-2kp^2}.
+\]
+Every remaining connected component has pairwise disjoint labels. Otherwise choose two edges with intersecting labels at minimum distance in the edge adjacency graph. A shortest path between them would have the counted property, since distinct labels cannot share both exterior points. This argument counts sequences even if shortcuts existed before deletion.
+
+\section{Removing cycles and assigning signs}
+Let $W$ be the symmetric matrix of edge counts between distinct radii in the original graph, with zero diagonal. Let $l$ be the vector of loop counts. Write $m(t)$ for the number of unordered pairs of distinct points of $R$ with sum $t$. If $d_R(d)$ counts positive differences, additive energy gives
+\[
+ \sum_t m(t)^2\le k^2+2\sum_{d>0} d_R(d)^2\le 3k^2.
+\]
+Indeed the first right-hand side counts equal sums with both pairs ordered, by moving two summands across the equality. Each unordered pair of radii, including repeated radii, allows at most four signed sums. A nonzero sum occurs for at most one pair of radii. Cauchy--Schwarz and the two matrix entries per nonloop edge give
+\[
+ \|W\|_{\mathrm F}^2\le24k^2,\qquad \|l\|_2^2\le12k^2.
+\]
+For the second estimate we count loops only.
+
+Count simple cycles of $j\ge2$ distinct nonloop edges, including parallel pairs for $j=2$. Also count two distinct loops joined by a simple path of $j\ge0$ nonloop edges, allowing two loops on the same radius for $j=0$. In both counts restrict to configurations with pairwise disjoint labels, since only these can remain. The numbers of candidate configurations are at most $\operatorname{tr}(W^j)$ and $l^{\mathsf T}W^jl$, respectively. These walk counts may include extra terms. We apply the sampling probabilities only to the distinct, disjointly labeled configurations. Their expected deletion costs sum to at most
+\[
+ \sum_{j\ge2}p^{2j}(5k)^j+
+ \sum_{j\ge0}p^{2j+4}\,12k^2(5k)^j
+ =\frac{37k^2p^4}{1-5kp^2}.
+\]
+Here $|\operatorname{tr}(W^j)|\le\|W\|_{\mathrm F}^j$ for $j\ge2$ by the real eigenvalues, and the operator norm is at most the Frobenius norm.
+
+Every remaining component is a tree with at most one loop. If there is a loop, root the tree there and choose the sign avoiding the loop. Otherwise choose any root and either sign. For every nonloop edge choose the sign at its child opposite to the forbidden sign there. Protected radii of surviving exterior points are isolated, so retain their provisional signs. The chosen transversal together with the surviving exterior set is Sidon by the preceding collision analysis.
+
+Finally, the expected number of surviving exterior points divided by $kp$ is at least
+\[
+ \frac34-6p-4kp^2-\frac{4kp^2}{1-2kp^2}
+             -\frac{37kp^3}{1-5kp^2}>\frac37.
+\]
+Indeed $p\le1/84$ and $kp^2=1/36$ give a lower bound of $28925/66402>3/7$. Some outcome therefore retains at least $\sqrt{k}/14$ exterior points. This completes the proof of Theorem~\ref{main}.
+\section{One and two exterior marks}
+
+\begin{theorem}\label{one-exterior}
+Suppose $R=\{z\}$. Then $\alpha_1(A)=1+\min(|F|,q+1)$, except when $|F|=2$ and $A$ is a three-term arithmetic progression. In that case $\alpha_1(A)=2$. Some maximum Sidon subset contains $z$ in every case.
+\end{theorem}
+\begin{proof}
+The central sum permits at most one intact pair $\{u,-u\}$ or the midpoint $0$. All other core sums are unique by Lemma~\ref{mix}. Adjoining $z$ forbids doubling at most one radius, namely $|z|/3$, and requires breaking the core pair of sum $2z$ if it exists. Its endpoints lie in distinct orbits, since $z\notin F$ and $z\ne0$.
+If $0\in F$, keep it and one sign per nonzero orbit, omitting a nonzero endpoint of that pair. If $0\notin F$ and $q\ge2$, double any radius other than the forbidden one and omit an endpoint outside it. In these instructions a nonexistent pair imposes no omission. The empty core is immediate. For $F=\{\pm u\}$ the sole obstruction is $z=\pm3u$, in which case any two marks are Sidon.
+\end{proof}
+
+\begin{theorem}\label{two-exterior}
+Suppose $R=\{z,w\}$ and $q\ge7$. Then $\alpha_1(A)=q+3$ except in the following two cases, up to interchanging $z,w$. In both cases $\alpha_1(A)=q+2$.
+\[
+\begin{aligned}
+ &w=5z             &&\text{and }3z\in F,\\
+ &3w=-5z           &&\text{and }2z-w,\ (z+w)/2\in F.
+\end{aligned}
+\]
+Both exceptions occur for arbitrarily large $q$.
+\end{theorem}
+\begin{proof}
+Equality in the central upper bound $q+3$ requires both outsiders and a core subset of size $q+1$ meeting every nonzero orbit. For the construction omit $0$ even when it is present, choose one sign per orbit, and later double one orbit.
+
+By Lemma~\ref{mix}, mixed pairs can collide with core pairs or other mixed pairs only if one of at most three radii $|z|/3$, $|w|/3$ or $|z-w|/2$ is doubled. The three exterior-only sums $2z,z+w,2w$ are distinct and nonzero. Their collisions with mixed pairs require omitting $a=2z-w$ or $a'=2w-z$ when present. At most one is present since $a,z,w,a'$ would be four equally spaced marks. Relabel so that any such requirement concerns $a$. If $a\in F$, a core pair of sum $2z=w+a$ would have both endpoints equal to $z$ by Lemma~\ref{mix}, so no such pair exists. Each exterior-only sum requires breaking at most one core pair. Discard any pair using $0$, which is already omitted. The only possible diagonal is $m+m=z+w$, where $m=(z+w)/2$. Every other pair uses distinct orbits. These conditions exhaust the collisions.
+
+A required omission of a nonzero $a$ or $m$ fixes one sign. With neither sign fixed, at most three forbidden pairs each occur with probability $1/4$ under independent fair choices. With one sign fixed, say $v$ retained, at most two forbidden pairs remain. Each occurs with probability at most $1/2$. Together they can exclude all choices only if they are $\{v,t\}$ and $\{v,-t\}$, since both events must have probability $1/2$ and be complementary. If $v=-m$, adding their sums gives $2(z+w)=2v=-(z+w)$, impossible. If $v=-a$, it gives $z+3w=2v=-2(2z-w)$, hence $w=-5z$. The pairs would require $\pm7z,\pm3z\in F$. But the edges from $-7z$ to $-5z$, from $-5z$ to $-3z$ and from $z$ to $3z$ have the same nonzero displacement.
+
+With two required omissions, $a=m$ would imply $z=w$. If $a=-m$, both signs of an orbit must be omitted, giving the first exception. Otherwise $-a$ and $-m$ must be kept. The only remaining forbidden pair has sum $2w$ and blocks all choices exactly when it is $\{-a,-m\}$. The equation $-a-m=2w$ gives the second exception. Both obstructions also exclude a core optimum containing the midpoint, because every core optimum must meet each nonzero orbit.
+
+In a feasible orientation protect one omitted witness for each required omission or forbidden pair. At most three radii need protection, since a linear omission removes the core pair condition for its corresponding exterior sum. Protect also the three possible doubling obstructions from Lemma~\ref{mix}. A seventh radius is available to double, giving the upper bound. In either exception Theorem~\ref{one-exterior} applied after discarding one outsider gives $q+2$.
+
+For the first exception take $(z,w)=(1,5)$ and $F=\{\pm3\}$. For the second take $(3,-5)$ and $F=\{\pm1,\pm11\}$. Direct difference counts are at most two in each example. To increase $q$, adjoin $\pm U$ with $U>3\max_{x\in A}|x|$. New distances are separated from the old ones, and each intermediate distance has at most one representation incident to each new mark. The distance $2U$ occurs once.
+\end{proof}
+\section*{Verification and AI-use disclosure}
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/reflection-gain-v1/additive/reflection-gain}{source archive} includes a Lean~4.33.1 verification of the collision lemma, the bound on partners in $2r=v+x$, the criterion that the remaining conditions imply a Sidon union, and the final numerical inequality. The selection and deletion argument in Theorem~\ref{main} and the exact classifications in Theorems~\ref{one-exterior} and~\ref{two-exterior} are written proofs.
+
+We examined all 2,114 nonempty sets of minimum zero and span at most 14 satisfying the difference cap. For every occupied center and a representative empty fiber, when the exterior was nonempty, the checker tried every exterior subset. Among 517,182 trials, 436,999 passed its sufficient conditions. Each resulting union was checked by direct pair sums. In these small tests $k\le7$, so the numerical guarantee rounds to one. A separate constructed example with 128 radii, a loop and a path of 127 edges permits all 256 exterior points. Its 384 selected points give 73,920 different sums. Neither calculation proves asymptotic growth.
+
+A separate check of one exterior point through span 13 found 640 extensions and precisely 12 exceptions, all three-term progressions. With two exterior points the test in the archive compared 9,642 centered instances at radii up to 12 against the sign constraints, and 26 instances at nine radii against the exact optimum criterion.
+
+The author directed the project. OpenAI Codex (GPT-6) developed the proofs, manuscript, formal lemmas and programs. Separate AI passes sought counterexamples, checked the reasoning and examined prior work. The results await independent human review and no priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{br} A.~Bailleul and R.~Riblet, On the largest Sidon subset in a finite subset of $\mathbb R^N$. \href{https://arxiv.org/abs/2605.03181}{arXiv:2605.03181}.
+\bibitem{co} A.~Dubickas, T.~Schoen, M.~Silva and P.~\v{S}arka, Finding large co-Sidon subsets in sets with a given additive energy, European J. Combin. \textbf{34} (2013), 1144--1157. \href{https://doi.org/10.1016/j.ejc.2013.04.002}{Journal article}.
+\bibitem{unrestricted} J.~Johnson, Sidon subsets of sets with at most two representations of each difference, preprint (2026). \href{https://doi.org/10.5281/zenodo.24765948}{Zenodo record}.
+\bibitem{sym} J.~Johnson, A sharp difference threshold for generalized Sidon subsets of symmetric sets, preprint (2026). \href{https://doi.org/10.5281/zenodo.25128416}{Zenodo record}.
+\bibitem{ss} A.~S\'ark\"ozy and V.~T.~S\'os, On additive representation functions, in \emph{The Mathematics of Paul Erd\H{o}s I} (1997), 129--150. \href{https://users.renyi.hu/~sos/1997_On_additive_representation_functions.pdf#page=16}{Problem 6.3}.
+\end{thebibliography}
+\end{document}

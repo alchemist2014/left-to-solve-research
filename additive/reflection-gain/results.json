@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "certificates": 436999,
+    "constructed_nonempty_components": 10146,
+    "exterior_subsets": 517182,
+    "labeled_edges": 5666,
+    "loops": 5426,
+    "max_exterior": 7,
+    "parent_center_pairs": 32598,
+    "parents": 2114,
+    "screened_diagonals": 380,
+    "single_extensions_tested": 192040
+  },
+  "max_span": 14
+}

@@ -1,0 +1,11 @@
+{
+  "parent_size": 512,
+  "reflection_pairs": 128,
+  "exterior": 256,
+  "pure_path_edges": 127,
+  "loops": 1,
+  "attained": 384,
+  "distinct_sums": 73920,
+  "max_difference_count": 2,
+  "lower_bound_on_survival_ratio": "28925/66402"
+}

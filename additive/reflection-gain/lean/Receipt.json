@@ -1,0 +1,92 @@
+{
+  "utc": "2026-12-12T15:31:15.375692+00:00",
+  "source_sha256": "da1f46120d0a1fda24667e4444f27678de27eaba5523d1230cc5ad2eebed21b2",
+  "frozen_sha256": "c44e9392652fa33f32b3fbfe4baf24a0756f842038cbcb122fab6b6feda5edb6",
+  "theorem_axioms": {
+    "SidonReflection.half_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SidonReflection.doubled_difference_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SidonReflection.unique_sums_of_unique_differences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SidonReflection.sidon_half_extraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SidonReflection.sidon_half_at_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SidonReflection.half_can_fail_at_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExteriorCollision.signed_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExteriorCollision.three_starts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExteriorCollision.one_exterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExteriorCollision.opposite_sides": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExteriorCollision.fixed_partner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transversal.off_center": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transversal.diagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transversal.union_ok": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExteriorGain.survival": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ExteriorGain.square_root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

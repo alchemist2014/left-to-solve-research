@@ -1,0 +1,72 @@
+def fiber (A : Finset ℤ) (s : ℤ) : Finset ℤ :=
+
+def half (A : Finset ℤ) (s : ℤ) : Finset ℤ :=
+
+def starts (A : Finset ℤ) (d : ℤ) : Finset ℤ :=
+
+theorem half_card (A : Finset ℤ) (s : ℤ) : (fiber A s).card ≤ 2*(half A s).card :=
+
+theorem doubled_difference_count (A : Finset ℤ) (s d : ℤ) (hd : 0 < d) : 2*(starts (half A s) d).card ≤ (starts A d).card :=
+
+theorem unique_sums_of_unique_differences (B : Finset ℤ) (h : ∀ d : ℤ, 0 < d → (starts B d).card ≤ 1) (t : ℤ) : (half B t).card ≤ 1 :=
+
+theorem sidon_half_extraction (A : Finset ℤ) (s : ℤ) (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ 2) : ∃ B ⊆ A, (fiber A s).card ≤ 2*B.card ∧ ∀ t : ℤ, (half B t).card ≤ 1 :=
+
+theorem sidon_half_at_three (A : Finset ℤ) (s : ℤ) (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ 3) : (fiber A s).card ≤ 2*(half A s).card ∧ ∀ t : ℤ, (half (half A s) t).card ≤ 1 :=
+
+theorem half_can_fail_at_four : ∃ (A : Finset ℤ) (s t : ℤ), (∀ d : ℤ, 0 < d → (starts A d).card ≤ 4) ∧ 1 < (half (half A s) t).card :=
+
+theorem signed_cap (A : Finset ℤ)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ 2)
+    (d : ℤ) (hd : d ≠ 0) : (starts A d).card ≤ 2 :=
+
+theorem three_starts (A : Finset ℤ)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ 2)
+    (d : ℤ) (hd : d ≠ 0) (x y z : ℤ)
+    (hx : x ∈ A) (hy : y ∈ A) (hz : z ∈ A)
+    (hxd : x+d ∈ A) (hyd : y+d ∈ A) (hzd : z+d ∈ A) :
+    x=y ∨ x=z ∨ y=z :=
+
+theorem one_exterior (A F : Finset ℤ) (s : ℤ) (sub : F ⊆ A)
+    (sym : ∀ x ∈ F, s-x ∈ F)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ 2)
+    {z a u v : ℤ} (hz : z ∈ A \ F) (ha : a ∈ F) (hu : u ∈ F) (hv : v ∈ F)
+    (eq : z+a=u+v) : u=s-a ∧ v=s-a :=
+
+theorem opposite_sides (A F : Finset ℤ) (s : ℤ) (sub : F ⊆ A)
+    (sym : ∀ x ∈ F, s-x ∈ F)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ 2)
+    {z w a b : ℤ} (hz : z ∈ A \ F) (hw : w ∈ A \ F) (hne : z ≠ w)
+    (ha : a ∈ F) (hb : b ∈ F) (eq : z+a=w+b) : a=s-b :=
+
+theorem fixed_partner (A F : Finset ℤ) (sub : F ⊆ A)
+    (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ 2)
+    {z x : ℤ} (hz : z ∈ A \ F) (hx : x ∈ F) :
+    ((A \ F).filter (fun t => ∃ y ∈ F, z+t=x+y)).card ≤ 1 :=
+
+def UniquePairs (B : Finset ℤ) : Prop :=
+
+theorem off_center (A F : Finset ℤ) (s : ℤ) (sub : F ⊆ A)
+    (sym : ∀ x ∈ F, s-x ∈ F) (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ 2)
+    {a b c d : ℤ} (ha : a ∈ F) (hb : b ∈ F) (hc : c ∈ F) (hd : d ∈ F)
+    (sum : a+b=c+d) (ne : a+b≠s) : (a=c ∧ b=d) ∨ (a=d ∧ b=c) :=
+
+theorem diagonal (A F : Finset ℤ) (s : ℤ) (sub : F ⊆ A)
+    (sym : ∀ x ∈ F, s-x ∈ F) (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ 2)
+    (r : ℤ) (outside : 2*r ≠ s) :
+    ((A \ F).filter (fun t => 2*r-t ∈ F)).card ≤ 2 :=
+
+theorem union_ok (A F T R : Finset ℤ) (s : ℤ) (sub : F ⊆ A)
+    (sym : ∀ x ∈ F, s-x ∈ F) (cap : ∀ d : ℤ, 0 < d → (starts A d).card ≤ 2)
+    (inside : T ⊆ F) (single : ∀ x ∈ T, s-x ∉ T) (outside : R ⊆ A \ F)
+    (sid : UniquePairs R)
+    (cross : ∀ r ∈ R, ∀ t ∈ R, ∀ x ∈ T, ∀ y ∈ T, r+t ≠ x+y)
+    (three : ∀ r ∈ R, ∀ t ∈ R, ∀ v ∈ R, ∀ x ∈ T, r+t ≠ v+x) :
+    UniquePairs (T ∪ R) :=
+
+theorem survival (k p : ℝ) (hp : p ≤ 1/84) (scale : k*p^2=1/36) :
+    3/7 < 3/4 - 6*p - 4*k*p^2 - (4*k*p^2)/(1-2*k*p^2) - (37*k*p^3)/(1-5*k*p^2) :=
+theorem square_root (k : ℝ) (hk : 196 ≤ k) :
+    let p := 1/(6*Real.sqrt k)
+    Real.sqrt k/14 < (3/4 - 6*p - 4*k*p^2 - (4*k*p^2)/(1-2*k*p^2)
+      - (37*k*p^3)/(1-5*k*p^2))*(k*p) :=
