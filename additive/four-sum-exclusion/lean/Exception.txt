@@ -1,0 +1,15 @@
+theorem affine (A : Finset ℤ) (m d : ℤ)
+    (p : m-d ∈ A) (q : m+3*d ∈ A) (r : m+5*d ∈ A)
+    (op : ∀ x : ℤ, 2*m-x ∈ A → 2*(m-d)-x ∈ A → x ∈ A)
+    (oq : ∀ x : ℤ, 2*m-x ∈ A → 2*(m+3*d)-x ∈ A → x ∈ A)
+    (qr : ∀ x : ℤ, 2*(m+3*d)-x ∈ A → 2*(m+5*d)-x ∈ A → x ∈ A)
+    (mask : ∀ x ∈ A, 2*m-x ∈ A → 2*(m-d)-x ∈ A →
+      2*(m+3*d)-x ∈ A → 2*(m+5*d)-x ∈ A → False) : False :=
+
+theorem primitive (A : Finset ℤ)
+    (p : -1 ∈ A) (q : 3 ∈ A) (r : 5 ∈ A)
+    (op : ∀ x : ℤ, -x ∈ A → -2-x ∈ A → x ∈ A)
+    (oq : ∀ x : ℤ, -x ∈ A → 6-x ∈ A → x ∈ A)
+    (qr : ∀ x : ℤ, 6-x ∈ A → 10-x ∈ A → x ∈ A)
+    (mask : ∀ x ∈ A, -x ∈ A → -2-x ∈ A → 6-x ∈ A → 10-x ∈ A → False) :
+    False :=

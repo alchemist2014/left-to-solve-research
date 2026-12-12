@@ -1,0 +1,2 @@
+reachable 5179 coaccessible 73 finals 1 max_deficit 7
+language_check_product_states 73 motif_offsets 0 1 4 9 10 12 13

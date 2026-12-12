@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\title{A sharp one-deletion criterion for generalized Sidon sets}
+\author{Jamar Johnson}
+\date{December 12, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a sum has exactly $g+1$ unordered representations in a finite integer set, counting a diagonal once. Let $k\ge1$ elements have no partner at this sum. Assume that each positive difference occurs at most $2g+1-k$ times. For which positive integers $g,k$ can every deletion of one element leave a sum with more than $g$ representations? The answer is precisely $g=k\ge2$. The remaining step in the classification was to decide whether four sums could exceed $g$ in a failure. We exclude that case by a computer-assisted proof with no bound on the size or span of the set. We lift a neighborhood of the minimum to a bipartite graph with three formal increments. Two successive coincidences of coordinates reduce the problem to finitely many label triples. Two triples survive a local test. A short reflection argument and a finite automaton exclude them.
+\end{abstract}
+
+\section{The question}
+For a finite set $A\subset\Z$ let
+\[
+ r_A(t)=|\{x\in A:t-x\in A,\ 2x\le t\}|,\qquad
+ D_A(d)=|\{x\in A:x+d\in A\}|.
+\]
+Thus $r_A$ counts unordered pairs and includes each diagonal once. Call $t$ excessive if $r_A(t)>g$. Suppose $s\in\Z$ and
+\begin{equation}\label{hyp}
+ r_A(s)=g+1,\quad k=|A\setminus(s-A)|,\quad
+ b=2g+1-k,\quad D_A(d)\le b\quad(d>0),
+\end{equation}
+where $g,k,b$ are positive integers. A \emph{failure} means that for every $x\in A$ at least one sum is excessive in $A\setminus\{x\}$. The surviving sum may depend on $x$.
+
+\begin{theorem}\label{main}
+Every failure under \eqref{hyp} has exactly three excessive sums in $A$, including $s$. For fixed $g,k$ subject to $2g+1-k\ge1$, a failure exists if and only if $g=k\ge2$.
+\end{theorem}
+
+The first assertion answers in the negative the question in this project's \href{https://github.com/lefttosolve2/open-math-agents/pull/274248}{Left to Solve proposal 274248}, which asks for a failure with exactly four excessive sums at some $k\ge6$. The prescribed sum and the relation between the two caps matter here. The unrestricted extraction problem of S\'ark\"ozy and S\'os \cite[Problem 6.3]{ss} remains open in this work.
+
+\paragraph{Previous results.}
+Theorem 1 of \cite{one} gives either three or four excessive sums in a failure. In the three-sum case $g=k$ and $b=k+1$. More precisely, the supports of the two sums other than $s$, restricted to the support of $s$, partition it. This partition also suffices for failure, since a successful deletion must belong to every excessive support. Theorem 3 of \cite{one} gives examples for every $g=k\ge2$. The one-exterior case is excluded by \cite{near}. Earlier calculations covered $2\le k\le8$ \cite{one,count}. The four-sum exclusion below uses the structural lemmas of those papers and works at every $k$ without their small-case enumerations.
+
+\section{The four labels}
+Assume henceforth that a failure has four excessive sums. We give the structural inputs explicitly. The reductions are from \cite[Section 2]{one} and \cite[Sections 2, 7 and 8]{count}.
+
+Translate the minimum to zero and divide by the gcd of differences, transforming the sums accordingly. Subtract half the transformed designated sum from each mark. In these primitive coordinates the designated label is zero and the marks are strict half-integers. After reflection the other three labels $p<q<r$ satisfy $q>0$. They are odd integers of gcd one. Each has a diagonal mark at half its label. No two labels among $p,q,r$ are opposite. By Theorem 7 of \cite{count}, $q-p\ne r-q$. Consequently the four labels form a Sidon set even for sums with diagonals. Indeed parity separates a sum with just one zero from sums of two odd labels, nonopposition handles two zeroes, and an equality among pairs of the other three labels would require equal successive gaps.
+
+For a label $i$ let $E_i$ be the marks having partner $i-x$ in the set. Write $F=E_0$, and call marks outside $F$ exterior. We have
+\[
+ |F|=b+k+1,\quad N=|A|=b+2k+1,\qquad
+ b=\begin{cases}2k-1& k\text{ even},\\2k& k\text{ odd}.\end{cases}
+\]
+In particular $N=4k$ for even $k$ and $N=4k+1$ for odd $k$. Each noncentral support has size $b+k$ and contains all $k$ exterior marks. The three omissions $A\setminus E_i$ for $i=p,q,r$ cover $F$, each has size $k+1$, any two meet in at most one mark, and no mark belongs to all three omissions. Thus $2k+2-b$ marks are doubly omitted. Every other mark has exactly three partners, counting its own diagonal once. The minimum $m$ misses $q,r$ by the extremal argument of \cite[Section 2]{count}, so its only labels are $0,p$.
+
+When $k$ is even the three double omissions use respectively the pairs $\{0,p\},\{0,q\},\{0,r\}$. When $k$ is odd they use $\{0,p\}$ and $\{0,h\}$ for one $h\in\{q,r\}$. Each allowed double omission occurs just once. Every two supports meet in $b$ points, except that for odd $k$ the supports at $p,h$ meet in $b-1$ points. For two noncentral supports this follows by subtracting their two omissions from $N$ and restoring the overlap. For a central and a noncentral support it follows by removing the $k$ exterior points.
+
+\paragraph{Missing anchors.}
+Suppose $i\ne j$ and $i-x,j-x$ are marks. If $x$ is absent these two partners supply a pair at distance $|i-j|$ in addition to the $|E_i\cap E_j|$ pairs from common support points. Distinct anchors give distinct pairs. Thus an absent point has at most one partner, except that for odd $k$ one absent point may have precisely the two labels $p,h$. This is an upper bound, with no requirement that the exception occur. The argument also applies at an absent point beyond the extreme marks.
+
+\section{Two copies of the marks}
+Order the four labels as $\alpha<\beta<\gamma<\delta$. The low labels are $0,p$ in some order, and $\gamma=q,\ \delta=r$. Put
+\[
+ u=\beta-\alpha,\quad v=\gamma-\beta,\quad w=\delta-\gamma.
+\]
+The six positive differences of the four labels are distinct. In particular $v,u,w$ are positive and pairwise distinct. The maximum mark is $\beta-m$. Indeed each mark uses at least one low label, and the minimum uses both. Write $T=\beta-2m$ for the span.
+
+Use two tracks $X,Y$. A mark $x$ occupies $X_{x-m}$ and $Y_{\beta-m-x}$. Thus both tracks run from 0 to $T$ and $Y_z=X_{T-z}$ in occupancy. The four possible neighbors of $X_z$, in the order $\beta,\alpha,\gamma,\delta$, are
+\[
+ Y_z,\quad Y_{z+u},\quad Y_{z-v},\quad Y_{z-v-w}.
+\]
+The opposite track has the inverse shifts. Join occupied neighbors. The original partner graph is connected by \cite[Section 2]{count}. Its double cover here is connected too, since we can lift a walk to a diagonal, switch copies there and lift the return walk.
+
+Orient low edges from $X$ to $Y$, high edges from $Y$ to $X$. The coordinate never decreases and strictly increases in every two steps. Every occupied $X$ other than $X_0$ receives a high edge. Every occupied $Y$ receives a low edge. Thus $X_0$ is the unique source, and every occupied position is reachable from it. In particular all occupied positions except $X_0,Y_0,Y_u$ have coordinate at least $v$.
+
+Let $e=0$ when $\beta=0$ and $e=1$ when $\alpha=0$. The parity of $(v,u,w)$ is $(1-e,1,0)$, and $T$ has parity $1-e$. Also $T\ge u$ from the two low partners at the minimum and $T\ge v+w$ from the diagonal at $\delta$. The unique position using only the two low labels on $Y$ is $Y_T$. If the same exceptional pair of labels occurs on both tracks at positions $z,z'$, then $T=z+z'$ by uniqueness. This holds for exceptional absences as well, since reflecting the tracks preserves all labels.
+
+\section{A finite test at the minimum}
+We build the \emph{undirected} ball of radius nine about $X_0$ using all possible edges, including unoccupied positions. There are three types of calculation. At first replace the numerical coordinate by its formal coefficients $(n,i,j)$ in $nv+iu+jw$. The four increments out of $X$ are
+\[
+ (0,0,0),\quad(0,1,0),\quad(-1,0,0),\quad(-1,0,-1).
+\]
+Later we identify vectors differing by multiples of a specified primitive relation. Finally we use integer coordinates directly. Track names are always retained.
+
+\subsection{The local test}
+Suppose evaluation on each track is injective on the chosen ball. We enforce the following necessary conditions. A formal coordinate is called positive only if it is strictly positive for every choice of gaps under consideration.
+
+\begin{enumerate}
+\item Fix $X_0$ and its exact four neighbor bits. Set every site provably below $v$ absent apart from $X_0,Y_0,Y_u$.
+\item At every site of distance less than nine list the possible five bits for itself and its four neighbors. A present site has three partners or one of the specified double omissions. The two-low pattern is reserved for the root and one possible position on $Y$. Apply the missing-anchor rule at every absent site. Each exceptional pattern may occur at most once per track.
+\item When $T$ is determined by the two-low pattern on $Y$ or by the same exceptional pattern on both tracks, impose the parity and lower bounds above and forbid all positions provably above $T$.
+\item Remove patterns incompatible with fixed bits or exhausted exceptional types. Set every bit shared by all remaining patterns. Reject an empty list. After propagation choose a site in the known occupied component of $X_0$ with several surviving patterns and branch on all of them. The root component is found by following fixed occupied neighbors at interior sites.
+\item If that component reaches the boundary and no further choice is made, retain the case as unresolved. Otherwise, once all its sites have fixed patterns it is closed. Under the injectivity hypothesis, a closed component maps bijectively to the full connected cover. Indeed every neighbor of every site in it is tested, so any path starting at the root in the actual cover can be lifted within this component. Its size must therefore be $2N$, congruent to $0$ modulo eight for even $k$ or $2$ modulo eight for odd $k$. Reject if this congruence fails and otherwise retain the case.
+\end{enumerate}
+
+Unknown sites outside the root component need not be decided. Every branch fixes more bits, so the search terminates. In any genuine example the actual occupancies give a consistent choice at every branch. The only use of a closure rejection is when all neighbors of the component are accounted for. This proves that rejection excludes a witness under the stated injectivity hypothesis.
+
+\subsection{Why two coincidences suffice}
+For a relation $nv+iu+jw=0$ put
+\[
+ H(n,i,j)=\tfrac12\bigl(|i|+|i-n|+|n-j|+|j|\bigr).
+\]
+These absolute values come from the coefficients $(-i,i-n,n-j,j)$ of $\alpha,\beta,\gamma,\delta$. Their signed sum is zero.
+
+\begin{lemma}
+If evaluation identifies distinct same-track sites in the formal ball, there is a nonzero primitive relation of height at most nine. In the ball modulo one primitive relation, such an identification supplies a second, linearly independent relation of height at most nine.
+\end{lemma}
+\begin{proof}
+Take the two walks from the root, each of length at most nine. In the quotient lift the walks by retaining their edge labels and using the original formal increments. In the evaluated graph follow the first walk and reverse the second. The two walks have the same length parity. A step out of $X$ at label $t$ contributes $\beta-t$, and a step out of $Y$ contributes its negative. The $\beta$ terms cancel between the two directions of the even walk. At most nine positive and nine negative terms remain. Hence the difference vector gives a relation of the required height. It is nonzero and in the quotient case lies outside the subgroup already factored out. A primitive vector generates every integral point of its rational line. Dividing the new relation by its gcd therefore preserves independence.
+\end{proof}
+
+\paragraph{First calculation.}
+Use each of the six strict orders of the positive gaps, both values of $e$ and all three omission cases (even, odd with $h=q$, odd with $h=r$). To certify a positive linear form it suffices that the prefix sums of its coefficients in descending gap order be nonnegative, with at least one positive. Indeed the three indicators of these prefixes generate the cone, with coefficients given by successive differences and the least gap. All 36 tests reject. The lemma supplies a first relation.
+
+\paragraph{Second calculation.}
+Enumerate primitive relations of height at most nine up to sign. Each of $n,i,j$ is a subsum up to sign of the four coefficients and hence has magnitude at most nine. Require mixed signs, $n(1-e)+i$ even and height at least three, the last by the Sidon property. These tests also apply after division by the gcd because the primitive vector still annihilates the integer gaps.
+
+For a strict order let $P_1,P_2,P_3$ be the prefix indicators and $a_t$ the dot products of the relation with them. A positive combination can lie in the plane exactly when there are both positive and negative $a_t$. They cannot all be zero. Its intersection with the closed cone has two extreme rays, obtained by keeping any $P_t$ with $a_t=0$ and combining opposite-sign pairs as $|a_j|P_i+|a_i|P_j$. This follows by balancing the positive and negative contributions to the single equation. A point of the strict order in the plane is a positive combination of the two rays. Thus nonnegative evaluation on both and positive evaluation on at least one certifies positivity.
+
+Work modulo integer multiples of the chosen primitive relation. If no independent short relation exists, evaluation on the ball is injective by the lemma. All 1,200 combinations of relation, orientation and order reject in all three omission cases. Hence there are two independent short relations.
+
+\paragraph{Third calculation.}
+Take the cross product of each pair of relations of height at most nine for the same $e$. Discard zero normals, divide by the gcd and choose the sign giving positive coordinates, if possible. This recovers the actual gap triple since the gaps have gcd one. Indeed the labels include zero and their nonzero members have gcd one. Impose the parity of $(v,u,w)$ and distinctness of the six gaps $u,v,w,u+v,v+w,u+v+w$. Delete duplicate triples within each orientation. Use actual integer coordinates in the final ball, with no remaining injectivity assumption.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Coordinates & Inputs & Cases & Recursive calls & Retained cases\\
+\midrule
+Formal & 12 & 36 & 511 & 0\\
+One relation & 1,200 & 3,600 & 25,228 & 0\\
+Integer & 4,946 & 14,838 & 47,700 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each input is tested with the three possible omission types. The four retained cases all have $e=0$. The triple $(v,u,w)=(3,1,2)$ occurs in all three types and $(1,3,8)$ only in the even case. These correspond to $(p,q,r)=(-1,3,5)$ and $(-3,1,9)$ respectively. The radius bounds the size of a local calculation only. It puts no restriction on the diameter of a hypothetical example.
+
+\section{The two remaining triples}
+\paragraph{The triple $(-1,3,5)$.}
+Double the centered marks for this paragraph. Thus the labels are $0,-2,6,10$ and the diagonals give marks $-1,3,5$. For the label pairs $(0,-2),(0,6),(6,10)$, the missing-anchor rule has no exception. In each row of the following table the two marks in the last column force the anchor in the first.
+\[
+\begin{array}{r|c|c}
+ x & (i,j)&(i-x,j-x)\\ \hline
+ -5&(0,-2)&(5,3)\\
+ 1&(0,6)&(-1,5)\\
+ 7&(6,10)&(-1,3)\\
+ 11&(6,10)&(-5,-1)
+\end{array}
+\]
+But $-1$ now has all four partners $1,-1,7,11$, contrary to the omission cover.
+
+\paragraph{The triple $(-3,1,9)$.}
+Only even $k$ remains. Return to the undoubled track indices of Section 3. Shift one track by writing $C_j=Y_{j+3}$. We also use $X_i,C_j$ for occupancy bits. In label order $p,0,q,r$ the neighbors of $X_i$ are
+\[
+ C_i,\ C_{i-3},\ C_{i-4},\ C_{i-12}.
+\]
+The neighbors of $C_j$ are $X_j,X_{j+3},X_{j+4},X_{j+12}$. Give the four neighbors weights $1,2,4,8$ respectively. An absent center has at most one occupied neighbor. A present center has three, except for the three two-partner masks $3,6,10$, each used exactly once per track. Mask $3$ occurs at $X_0$.
+
+We show that every finite connected realization of these necessary conditions with the given starting bits satisfies
+\begin{equation}\label{last}
+ N-D_A(14)\le7,\qquad N\equiv0\pmod7 .
+\end{equation}
+It suffices to check a finite directed graph. Append $X_i,C_i$ simultaneously for $i=-3,-2,\ldots$, with all earlier bits zero. Through time zero fix $X_{-3}=X_{-2}=X_{-1}=0$, $X_0=C_{-3}=C_0=1$. Leave $C_{-2},C_{-1}$ free. Treating both as zero would need separate justification.
+
+On each step check the complete neighborhoods of $X_i$ and $C_{i-12}$ against the rules above. Record the last fourteen $X$ bits and twelve $C$ bits, including the bits just read, and five flags for the exceptional masks other than the prescribed one at $X_0$. Forbid any reuse. Earlier centers outside these checks have only zero neighbors. For $i>0$ try every pair of bits. Set the edge reward to $X_i(1-X_{i-14})$, and count $X_i$ itself modulo seven. At time zero the accumulated reward and count are both one. No reflection equality between the two tracks is needed for these tests.
+
+Stop at twelve consecutive columns of double zeroes, accepting exactly when all flags are set. No edge can cross such a gap, since the offsets have magnitude at most twelve. Thus every genuine set, padded on the right by zeroes, yields an accepting path. The last occupied $C$ site has been checked by then. Any further unchecked $C$ centers and all later $X$ centers have no occupied neighbors. The total reward equals $N-D_A(14)$ because every pair at gap fourteen cancels the contribution at its right endpoint.
+
+\paragraph{Finite certificate.}
+Starting from the four states at time zero, breadth-first enumeration gives 987 states and 1,020 arcs. One state accepts. Keep just the 44 states from which acceptance is reachable, found by following reversed arcs. Every accepting path stays in this list. The file \texttt{data/terminal.txt} gives, for each state $x$ in it, an integer $P(x)$ and a residue $R(x)$ modulo seven. On retained initial states $P\ge1$ and $R=1$. For every retained arc $x\to y$ appending an $X$ bit $a$ with reward $w$, the program checks
+\[
+ P(y)\ge P(x)+w,\qquad R(y)\equiv R(x)+a\pmod7.
+\]
+The accepting state has $P=7$ and $R=0$. Induction gives \eqref{last} for any path length, including paths that traverse cycles arbitrarily often.
+
+Since $N=4k$ and $D_A(14)\le 2k-1$, we have $2k+1\le7$ and hence $N\le12$. But $N$ is a positive multiple of both four and seven. This contradiction finishes the four-sum exclusion. The alternatives and constructions in Section 1 now prove Theorem~\ref{main}.
+
+\section*{Reproduction and AI use}
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/four-sum-exclusion-v1/additive/four-sum-exclusion}{source package} includes the programs, input tables and exact output. Run \texttt{sh replay.sh} with the dependencies in the README. The main search uses integer representatives modulo a relation and branches on whole neighborhoods. A second implementation generates the relations in label coordinates, stores evaluations on cone rays and branches on individual bits. The two agree on all 18,474 decisions. Two further calculations of the last case, one using unshifted tracks and one reconstructing the second track from the first, both give the same upper bound of seven.
+
+Lean checks the contradiction for $(-1,3,5)$ under the stated diagonal, closure and missing-partner assumptions, also in affine coordinates. The structural reductions, local search and finite automaton are outside that formalization. The author directed the research. OpenAI Codex (GPT-6) developed the arguments, programs, formalization and manuscript. Separate Codex passes examined the reductions and wrote additional checkers after seeing the main approach. Independent human review has yet to be confirmed.
+
+\begin{thebibliography}{9}
+\bibitem{near} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25131730}{Optimal generalized Sidon subsets of nearly symmetric integer sets}, preprint (2026).
+\bibitem{one} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25132459}{When one deletion fails for generalized Sidon sets}, preprint (2026).
+\bibitem{count} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25135602}{Counting one-deletion obstructions for generalized Sidon sets}, preprint, version 4 (2026).
+\bibitem{ss} A.~S\'ark\"ozy and V.~T.~S\'os, On additive representation functions, in \emph{The Mathematics of Paul Erd\H{o}s I} (1997), pages 129 to 150. \href{https://users.renyi.hu/~sos/1997_On_additive_representation_functions.pdf#page=16}{Problem 6.3}.
+\end{thebibliography}
+\end{document}
