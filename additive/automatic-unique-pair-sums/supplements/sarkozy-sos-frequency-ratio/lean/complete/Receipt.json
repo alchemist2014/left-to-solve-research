@@ -1,7 +1,7 @@
 {
-  "utc": "2026-12-12T13:08:55.991424+00:00",
-  "source_sha256": "d8bdaa4743c23449f94190a88db23f6ed756e15ebfc9687235fc639256240958",
-  "frozen_sha256": "496786b9c29022660cf1769ed8486021e9e29b9fda0e2b57f524ac9620e96d39",
+  "utc": "2026-12-12T13:15:13.404947+00:00",
+  "source_sha256": "0309493fd3be535f37095cae6f2e618dc561cbfcd9c5df87f3f543b70ce9e4f1",
+  "frozen_sha256": "c34d6823b77f05c9462db262dc0fdb139fed2f9f602e04a24cbef3e034337e4f",
   "lean_version": "leanprover/lean4:v4.33.1",
   "formal_conjectures_revision": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
@@ -222,6 +222,26 @@
       "Quot.sound"
     ],
     "ErdosFrequency.all_four_cutoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.choose_two_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.normalized_envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.sharp_frequency_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ErdosFrequency.real_sharp_frequency_limit": [
       "propext",
       "Classical.choice",
       "Quot.sound"

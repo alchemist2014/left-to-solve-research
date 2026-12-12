@@ -8,4 +8,4 @@ This file formalizes a property of Erdős’s 1980 construction. OpenAI Codex wr
 
 The project checked the file with Lean 4.33.1 plus Mathlib in its read-only bubblewrap verifier. Frozen.txt contains the application-level statements. Receipt.json records the hashes, exact environment revisions and the axiom report for every theorem. Under the pinned Mathlib environment, the source can also be rechecked with `lake env lean Frequency.lean`.
 
-Lean 4.33.1 now verifies the exact counts below every power of 4 and the real limit over every integer cutoff. The complete source includes the definitions of the set and its unordered representations. [Standalone proof](complete/FrequencyTheorem.lean) · [Axiom report](complete/Receipt.json)
+Lean 4.33.1 now verifies the exact counts below every power of 4 and the real limit over every integer cutoff, including the leading constant 8 after scaling by the base-four logarithm. The complete source includes the definitions of the set and its unordered representations. [Standalone proof](complete/FrequencyTheorem.lean) · [Axiom report](complete/Receipt.json)

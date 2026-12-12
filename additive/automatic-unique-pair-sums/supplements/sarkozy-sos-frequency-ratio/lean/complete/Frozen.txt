@@ -13,3 +13,16 @@ theorem all_four_cutoffs (d : ℕ) :
     let o := d/2
     countBelow (4^d) 1 = e*o + e*(o.choose 2) + o*(e.choose 2) ∧
     countBelow (4^d) 2 = (e.choose 2)*(o.choose 2) :=
+theorem choose_two_real (n : ℕ) :
+    (n.choose 2 : ℝ) = n * ((n:ℝ)-1) / 2 :=
+theorem normalized_envelope {X n : ℕ} (hn : n = Nat.log 16 (X+1)) (h2 : 2 ≤ n) :
+    8 / (1 + (n:ℝ)⁻¹)^2 ≤
+      (Nat.log 4 (X+1):ℝ) * countBelow (X+1) 1 / countBelow (X+1) 2 ∧
+    (Nat.log 4 (X+1):ℝ) * countBelow (X+1) 1 / countBelow (X+1) 2 ≤
+      4*(2+(n:ℝ)⁻¹)*(1+(n:ℝ)⁻¹)^3 / (1-(n:ℝ)⁻¹)^2 :=
+theorem sharp_frequency_limit :
+    Filter.Tendsto (fun X : ℕ => (Nat.log 4 (X+1):ℝ) *
+      countBelow (X+1) 1 / countBelow (X+1) 2) Filter.atTop (nhds 8) :=
+theorem real_sharp_frequency_limit :
+    Filter.Tendsto (fun X : ℕ => Real.logb 4 X *
+      countBelow (X+1) 1 / countBelow (X+1) 2) Filter.atTop (nhds 8) :=

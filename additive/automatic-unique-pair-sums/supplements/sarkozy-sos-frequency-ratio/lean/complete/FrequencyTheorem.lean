@@ -614,3 +614,115 @@ theorem all_four_cutoffs (d : ℕ) :
     exact ⟨rfl,rfl⟩
 
 end ErdosFrequency
+
+namespace ErdosFrequency
+
+theorem choose_two_real (n : ℕ) :
+    (n.choose 2 : ℝ) = n * ((n:ℝ)-1) / 2 := by
+  have ht : (2:ℝ)*(n.choose 2 : ℝ)+(n:ℝ)=(n:ℝ)*n := by exact_mod_cast tri_identity n
+  linarith
+
+theorem normalized_envelope {X n : ℕ} (hn : n = Nat.log 16 (X+1)) (h2 : 2 ≤ n) :
+    8 / (1 + (n:ℝ)⁻¹)^2 ≤
+      (Nat.log 4 (X+1):ℝ) * countBelow (X+1) 1 / countBelow (X+1) 2 ∧
+    (Nat.log 4 (X+1):ℝ) * countBelow (X+1) 1 / countBelow (X+1) 2 ≤
+      4*(2+(n:ℝ)⁻¹)*(1+(n:ℝ)⁻¹)^3 / (1-(n:ℝ)⁻¹)^2 := by
+  have hlow : 16^n ≤ X+1 := hn ▸ Nat.pow_log_le_self 16 (by omega)
+  have hhigh : X+1 < 16^(n+1) := hn ▸ Nat.lt_pow_succ_log_self (by decide) _
+  have hp (k : ℕ) : 4^(2*k)=16^k := by rw [pow_mul]; norm_num
+  have hl : 2*n ≤ Nat.log 4 (X+1) := Nat.le_log_of_pow_le (by decide) ((hp n) ▸ hlow)
+  have hu : Nat.log 4 (X+1) ≤ 2*n+1 := by
+    have hh : Nat.log 4 (X+1)<2*(n+1) := Nat.log_lt_of_lt_pow (by omega) ((hp (n+1)) ▸ hhigh)
+    omega
+  have sl := countBelow_mono 1 hlow
+  have su := countBelow_mono 1 hhigh.le
+  have dl := countBelow_mono 2 hlow
+  have du := countBelow_mono 2 hhigh.le
+  simp only [singleton_count_cube] at sl su
+  simp only [double_count] at dl du
+  have pl : (2*n:ℝ)*(n:ℝ)^3 ≤ (Nat.log 4 (X+1):ℝ)* countBelow (X+1) 1 := by
+    exact_mod_cast Nat.mul_le_mul hl sl
+  have pu : (Nat.log 4 (X+1):ℝ)* countBelow (X+1) 1 ≤ (2*n+1:ℝ)*((n:ℝ)+1)^3 := by
+    exact_mod_cast Nat.mul_le_mul hu su
+  have ql : (n.choose 2 : ℝ)^2 ≤ countBelow (X+1) 2 := by exact_mod_cast dl
+  have qu : (countBelow (X+1) 2 :ℝ) ≤ ((n+1).choose 2 : ℝ)^2 := by exact_mod_cast du
+  have hr : (2 : ℝ) ≤ n := by exact_mod_cast h2
+  have hn0 : (n:ℝ) ≠ 0 := by linarith
+  have hm0 : (n:ℝ)-1 ≠ 0 := by linarith
+  have hp0 : (n:ℝ)+1 ≠ 0 := by linarith
+  have hq : 0 < (n.choose 2 : ℝ)^2 := by
+    rw [choose_two_real]
+    exact sq_pos_of_pos (div_pos (mul_pos (by linarith) (by linarith)) (by norm_num))
+  constructor
+  · calc
+      _ = (2*n:ℝ)*(n:ℝ)^3 / ((n+1).choose 2 : ℝ)^2 := by
+        rw [choose_two_real, Nat.cast_add, Nat.cast_one, add_sub_cancel_right]
+        field_simp [hn0,hp0]
+        ring
+      _ ≤ _ := div_le_div₀ (by positivity) pl (lt_of_lt_of_le hq ql) qu
+  · calc
+      _ ≤ (2*n+1:ℝ)*((n:ℝ)+1)^3 / (n.choose 2 : ℝ)^2 :=
+        div_le_div₀ (by positivity) pu hq ql
+      _ = _ := by
+        rw [choose_two_real]
+        field_simp
+        ring
+
+theorem sharp_frequency_limit :
+    Filter.Tendsto (fun X : ℕ => (Nat.log 4 (X+1):ℝ) *
+      countBelow (X+1) 1 / countBelow (X+1) 2) Filter.atTop (nhds 8) := by
+  have hlog : Filter.Tendsto (fun X : ℕ => Nat.log 16 (X+1)) Filter.atTop Filter.atTop := by
+    apply Filter.tendsto_atTop.2
+    intro k
+    filter_upwards [Filter.eventually_ge_atTop (16^k)] with X hX
+    exact Nat.le_log_of_pow_le (by decide) (by omega)
+  have hinv : Filter.Tendsto (fun X : ℕ => (Nat.log 16 (X+1):ℝ)⁻¹)
+      Filter.atTop (nhds 0) :=
+    tendsto_inv_atTop_zero.comp (tendsto_natCast_atTop_atTop.comp hlog)
+  have hlo : ContinuousAt (fun z : ℝ => 8/(1+z)^2) 0 := by fun_prop (disch := norm_num)
+  have hhi : ContinuousAt (fun z : ℝ => 4*(2+z)*(1+z)^3/(1-z)^2) 0 := by
+    fun_prop (disch := norm_num)
+  have h1 := hlo.tendsto.comp hinv
+  have h2 := hhi.tendsto.comp hinv
+  norm_num only [add_zero,sub_zero,one_pow,div_one,Nat.reduceMul,Int.reduceMul] at h1 h2
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' h1 h2
+  · filter_upwards [hlog.eventually (Filter.eventually_ge_atTop 2)] with X hX
+    exact (normalized_envelope rfl hX).1
+  · filter_upwards [hlog.eventually (Filter.eventually_ge_atTop 2)] with X hX
+    exact (normalized_envelope rfl hX).2
+
+theorem real_sharp_frequency_limit :
+    Filter.Tendsto (fun X : ℕ => Real.logb 4 X *
+      countBelow (X+1) 1 / countBelow (X+1) 2) Filter.atTop (nhds 8) := by
+  have hlo := sharp_frequency_limit.sub actual_frequency_limit
+  have hhi := sharp_frequency_limit.add actual_frequency_limit
+  norm_num at hlo hhi
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' hlo hhi
+  · filter_upwards [Filter.eventually_ge_atTop 1] with X hX
+    have hx : (1:ℝ) ≤ X := by exact_mod_cast hX
+    have hh : Real.logb 4 ((X+1:ℕ):ℝ) ≤ Real.logb 4 (4*(X:ℝ)) := by
+      apply Real.logb_le_logb_of_le (by norm_num) (by positivity)
+      push_cast
+      linarith
+    rw [Real.logb_mul (by norm_num) (by linarith), Real.logb_self_eq_one (by norm_num)] at hh
+    have hf := Real.natLog_le_logb (X+1) 4
+    norm_num only [Nat.cast_ofNat] at hf
+    have hn : (Nat.log 4 (X+1):ℝ)-1 ≤ Real.logb 4 X := by linarith
+    have hmul := mul_le_mul_of_nonneg_right hn
+      (show 0 ≤ (countBelow (X+1) 1 : ℝ) / countBelow (X+1) 2 by positivity)
+    simpa only [sub_div, sub_mul, one_mul, ← mul_div_assoc] using hmul
+  · filter_upwards [Filter.eventually_ge_atTop 1] with X hX
+    have hx : (1:ℝ) ≤ X := by exact_mod_cast hX
+    have hh : Real.logb 4 (X:ℝ) ≤ Real.logb 4 ((X+1:ℕ):ℝ) := by
+      apply Real.logb_le_logb_of_le (by norm_num) (by linarith)
+      push_cast
+      linarith
+    have hf := Nat.lt_floor_add_one (Real.logb (4:ℕ) ((X+1:ℕ):ℝ))
+    rw [Real.natFloor_logb_natCast] at hf
+    norm_num only [Nat.cast_ofNat] at hf
+    have hn : Real.logb 4 X ≤ (Nat.log 4 (X+1):ℝ)+1 := by linarith
+    have hmul := mul_le_mul_of_nonneg_right hn
+      (show 0 ≤ (countBelow (X+1) 1 : ℝ) / countBelow (X+1) 2 by positivity)
+    simpa only [add_div, add_mul, one_mul, ← mul_div_assoc] using hmul
+
+end ErdosFrequency
