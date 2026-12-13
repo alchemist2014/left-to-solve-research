@@ -1,0 +1,45 @@
+theorem low_alternation (a : ℕ → ℕ → ℕ)
+    (step : ∀ i y, a (i+1) (y+1) + a i y = 1)
+    (fixed : ∃ B, ∀ i, B ≤ i → a (i+1) 1 = a i 1) :
+    ∃ B, ∀ i, B ≤ i → a i 0 + a i 1 = 1 :=
+
+theorem one_tail (a : ℕ → ℕ → ℕ)
+    (step : ∀ i y, a (i+1) (y+1) + a i y = 1)
+    (stable : ∀ i, ∃ N, ∀ y, N ≤ y → a i y = a i N)
+    (start : ℕ) :
+    ∃ i, start ≤ i ∧ ∃ N, ∀ y, N ≤ y → a i y = 1 :=
+
+theorem last_zero (f : ℕ → ℕ)
+    (binary : ∀ y, f y ≤ 1)
+    (low : f 0 + f 1 = 1)
+    (N : ℕ) (tail : ∀ y, N ≤ y → f y = 1) :
+    ∃ y, f y = 0 ∧ ∀ t, f (y+1+t) = 1 :=
+
+theorem propagate (a : ℕ → ℕ → ℕ)
+    (step : ∀ i y, a (i+1) (y+1) + a i y = 1)
+    (i y k : ℕ) :
+    a (i+2*k) (y+2*k) = a i y :=
+
+theorem transition (a : ℕ → ℕ → ℕ)
+    (step : ∀ i y, a (i+1) (y+1) + a i y = 1)
+    (low : ∃ B, ∀ i, B ≤ i → a i 0 + a i 1 = 1)
+    (stable : ∀ i, ∃ N, ∀ y, N ≤ y → a i y = a i N)
+    (start : ℕ) :
+    ∃ i y, start ≤ i ∧ a i y = 0 ∧
+      ∀ k, (∀ t, a (i+2*k) (y+1+2*k+t) = 1) ∧
+        a (i+2*k+1) (y+1+2*k) = 1 :=
+
+theorem digit_residue (u v z : ℤ)
+    (hu : u = 0 ∨ u = 1 ∨ u = 4 ∨ u = 5)
+    (hv : v = 0 ∨ v = 1 ∨ v = 4 ∨ v = 5)
+    (hne : u ≠ v) :
+    (u-v+144*z) % 2 = 1 ∨
+      ((u-v+144*z) % 8 = 4 ∧ (u-v+144*z) % 3 ≠ 0) :=
+
+theorem digit_difference (m : ℕ) (s t : ℕ → ℤ)
+    (hs : ∀ i, s i = 0 ∨ s i = 1 ∨ s i = 4 ∨ s i = 5)
+    (ht : ∀ i, t i = 0 ∨ t i = 1 ∨ t i = 4 ∨ t i = 5)
+    (distinct : ∃ i, i < m ∧ s i ≠ t i) :
+    ∃ k, k < m ∧ ∃ u : ℤ,
+      (∑ i ∈ Finset.range m, (144 : ℤ)^i * (s i - t i)) = 144^k * u ∧
+      (u % 2 = 1 ∨ (u % 8 = 4 ∧ u % 3 ≠ 0)) :=

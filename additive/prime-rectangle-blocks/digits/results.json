@@ -1,0 +1,167 @@
+{
+  "profiles": [
+    {
+      "depth": 0,
+      "maximum": 1,
+      "tested": 1,
+      "nonnegative": 1,
+      "last_zero_above_one": 1
+    },
+    {
+      "depth": 1,
+      "maximum": 3,
+      "tested": 64,
+      "nonnegative": 4,
+      "last_zero_above_one": 2
+    },
+    {
+      "depth": 2,
+      "maximum": 2,
+      "tested": 6561,
+      "nonnegative": 43,
+      "last_zero_above_one": 41
+    },
+    {
+      "depth": 3,
+      "maximum": 1,
+      "tested": 32768,
+      "nonnegative": 122,
+      "last_zero_above_one": 120
+    }
+  ],
+  "base144": [
+    {
+      "m": 1,
+      "modulus": 144,
+      "peak": 4,
+      "unordered_pairs": 6
+    },
+    {
+      "m": 2,
+      "modulus": 20736,
+      "peak": 16,
+      "unordered_pairs": 120
+    },
+    {
+      "m": 3,
+      "modulus": 2985984,
+      "peak": 64,
+      "unordered_pairs": 2016
+    },
+    {
+      "m": 4,
+      "modulus": 429981696,
+      "peak": 256,
+      "unordered_pairs": 32640
+    },
+    {
+      "m": 5,
+      "modulus": 61917364224,
+      "peak": 1024,
+      "unordered_pairs": 523776
+    }
+  ],
+  "extension": [
+    {
+      "a": 1,
+      "H": 2,
+      "patterns": 1,
+      "windows": 12,
+      "prime_pairs": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "difference_tests": 93
+    },
+    {
+      "a": 1,
+      "H": 4,
+      "patterns": 3,
+      "windows": 72,
+      "prime_pairs": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "difference_tests": 2649
+    },
+    {
+      "a": 2,
+      "H": 4,
+      "patterns": 6,
+      "windows": 144,
+      "prime_pairs": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "difference_tests": 5298
+    },
+    {
+      "a": 1,
+      "H": 6,
+      "patterns": 8,
+      "windows": 432,
+      "prime_pairs": [
+        [
+          2,
+          3
+        ]
+      ],
+      "difference_tests": 960
+    },
+    {
+      "a": 2,
+      "H": 8,
+      "patterns": 40,
+      "windows": 5184,
+      "prime_pairs": [
+        [
+          2,
+          3
+        ]
+      ],
+      "difference_tests": 19840
+    }
+  ]
+}

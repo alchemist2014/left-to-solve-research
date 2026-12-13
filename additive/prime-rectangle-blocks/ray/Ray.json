@@ -1,0 +1,55 @@
+{
+  "utc": "2026-12-13T16:39:05.631749+00:00",
+  "source_sha256": "57a3eb9e3af48c2c48830adf360cdd069708664e9ceaba48a296160e927328d3",
+  "frozen_sha256": "e853b73a91106b2d26cd91fbcfb0f0c67743292353bc996470ad07289c4992bb",
+  "theorem_axioms": {
+    "Ray.slide": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ray.reduce_period": [
+      "propext"
+    ],
+    "Ray.two_sites": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ray.disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ray.forced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ray.ray": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ray.sum_ray": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ray.window_period": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ray.orbit_divides": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

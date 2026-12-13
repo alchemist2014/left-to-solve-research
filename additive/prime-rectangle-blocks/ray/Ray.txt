@@ -1,0 +1,61 @@
+theorem slide (f : ℕ → ℕ) (r : ℕ) :
+    (∑ j ∈ Finset.range r, f (j+1)) + f 0 =
+      (∑ j ∈ Finset.range r, f j) + f r :=
+
+theorem reduce_period (f : ℕ → ℕ) (r : ℕ)
+    (periodic : ∀ i, f (i+r) = f i) (n : ℕ) :
+    f n = f (n % r) :=
+
+theorem two_sites (f : ℕ → ℕ) (r : ℕ)
+    (unit : (∑ i ∈ Finset.range r, f i) = 1)
+    (i : ℕ) (hi : i < r) (hne : i ≠ 0) :
+    f i + f 0 ≤ 1 :=
+
+theorem disjoint (r : ℕ) (hr : 2 ≤ r) (X₀ X₁ : ℕ → ℕ)
+    (period₀ : ∀ i, X₀ (i+r) = X₀ i)
+    (period₁ : ∀ i, X₁ (i+r) = X₁ i)
+    (one₀ : (∑ i ∈ Finset.range r, X₀ i) = 1)
+    (one₁ : (∑ i ∈ Finset.range r, X₁ i) = 1)
+    (change : X₀ 0 ≠ X₁ 0) (i : ℕ) :
+    X₀ i = 0 ∨ X₁ i = 0 :=
+
+theorem forced (r : ℕ) (hr : 2 ≤ r) (X₀ X₁ g₀ gₛ : ℕ → ℕ)
+    (period₀ : ∀ i, X₀ (i+r) = X₀ i)
+    (period₁ : ∀ i, X₁ (i+r) = X₁ i)
+    (one₀ : (∑ i ∈ Finset.range r, X₀ i) = 1)
+    (one₁ : (∑ i ∈ Finset.range r, X₁ i) = 1)
+    (change : X₀ 0 ≠ X₁ 0)
+    (bound : ∀ i, g₀ i ≤ X₀ i)
+    (difference : ∀ i, (X₀ i : ℤ) - X₁ i = (g₀ i : ℤ) - gₛ i)
+    (i : ℕ) : g₀ i = X₀ i :=
+
+theorem ray (r : ℕ) (hr : 2 ≤ r) (X₀ X₁ g₀ gₛ Y : ℕ → ℕ)
+    (period₀ : ∀ i, X₀ (i+r) = X₀ i)
+    (period₁ : ∀ i, X₁ (i+r) = X₁ i)
+    (one₀ : (∑ i ∈ Finset.range r, X₀ i) = 1)
+    (one₁ : (∑ i ∈ Finset.range r, X₁ i) = 1)
+    (change : X₀ 0 ≠ X₁ 0)
+    (bound : ∀ i, g₀ i ≤ X₀ i)
+    (difference : ∀ i, (X₀ i : ℤ) - X₁ i = (g₀ i : ℤ) - gₛ i)
+    (initial : Y 0 = ∑ i ∈ Finset.range r, g₀ i)
+    (shift : ∀ i, (Y i : ℤ) - Y (i+1) = (g₀ i : ℤ) - g₀ (i+r))
+    (i : ℕ) : Y i = 1 :=
+
+theorem sum_ray (r : ℕ) (hr : 2 ≤ r) (X₀ X₁ g₀ gₛ : ℕ → ℕ)
+    (period₀ : ∀ i, X₀ (i+r) = X₀ i)
+    (period₁ : ∀ i, X₁ (i+r) = X₁ i)
+    (one₀ : (∑ i ∈ Finset.range r, X₀ i) = 1)
+    (one₁ : (∑ i ∈ Finset.range r, X₁ i) = 1)
+    (change : X₀ 0 ≠ X₁ 0)
+    (bound : ∀ i, g₀ i ≤ X₀ i)
+    (difference : ∀ i, (X₀ i : ℤ) - X₁ i = (g₀ i : ℤ) - gₛ i)
+    (i : ℕ) : (∑ j ∈ Finset.range r, g₀ (i+j)) = 1 :=
+
+theorem window_period (f : ℕ → ℕ) (s d : ℕ)
+    (windows : ∀ t, (∑ k ∈ Finset.range s, f (t+k*d)) = 1)
+    (t : ℕ) : f (t+s*d) = f t :=
+
+theorem orbit_divides (f : ℕ → ℕ) (s d c y : ℕ) (hs : 2 ≤ s)
+    (ones : ∀ n, f (y+n*c) = 1)
+    (windows : ∀ t, (∑ k ∈ Finset.range s, f (t+k*d)) = 1) :
+    s ∣ c / Nat.gcd c d :=

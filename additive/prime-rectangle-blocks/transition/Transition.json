@@ -1,0 +1,44 @@
+{
+  "utc": "2026-12-13T16:35:48.568847+00:00",
+  "source_sha256": "03b2269592da8403640712b5fdf5944ee0c8784fbc84bc32a7ff4f2da3eb6889",
+  "frozen_sha256": "bc2c87adc0d08cd8956179093d778cbb8e0f5ecc12e73edd169c1205b8bdcbfc",
+  "theorem_axioms": {
+    "Transition.low_alternation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Transition.one_tail": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Transition.last_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transition.propagate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Transition.transition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transition.digit_residue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Transition.digit_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

@@ -14,11 +14,11 @@
 \DeclareMathOperator{\supp}{supp}
 \title{Bounded unions of progressions cannot approximate nearly maximal sums of prime dilates}
 \author{Jamar Johnson}
-\date{Version 4, December 13, 2026}
+\date{Version 5, December 13, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For every fixed $K$, if $A$ is a sufficiently large set of $n$ integers, then the loss from $n^4$ distinct elements in $A+2A+3A+6A$ plus the number of edits needed to reach a union of $K$ arithmetic progressions is at least $\delta_K n^4$, for some $\delta_K>0$. Each progression can have a different step. The proof allows independent signs. We prove a more general obstruction when the valuations of the weights at a list of primes form a Cartesian product and the remaining factors satisfy an explicit size condition. A finite Fourier argument with linear programming duality covers all pairwise coprime integer bases greater than one, with arbitrary finite exponent sets containing zero and at least two elements on each of at least two axes. A size criterion also permits some shared factors. We compress the finite sets to a compact probability law. From a hypothetical step density we extract an array of Fourier zeros. These force a uniform upper bound on interval masses with an exponent strictly larger than the value allowed by the density at the edge of its support. Separately, for ordinary pair sums with deficit $\binom{n+1}{2}-|A+A|$ and edit count both $O(n^{2-\eta})$ for fixed $\eta>0$, we prove that at least a constant times $(\log n)^{2/3}$ progressions are needed, also with unrelated steps.
+For every fixed $K$, if $A$ is a sufficiently large set of $n$ integers, then the loss from $n^4$ distinct elements in $A+2A+3A+6A$ plus the number of edits needed to reach a union of $K$ arithmetic progressions is at least $\delta_K n^4$, for some $\delta_K>0$. Each progression can have a different step. The proof allows independent signs. We prove a more general obstruction when the valuations of the weights at a list of primes form a Cartesian product and the remaining factors satisfy an explicit size condition. A finite Fourier argument with linear programming duality covers all pairwise coprime integer bases greater than one, with arbitrary finite exponent sets containing zero and at least two elements on each of at least two axes. For two bases it suffices that each have a prime divisor absent from the other. We also give necessary divisibilities ordered by the ratios of prime valuations, and exclude $1,p,p^2q,p^3q$ for every pair of distinct primes $p,q$. We compress the finite sets to a compact probability law. From a hypothetical step density we extract an array of Fourier zeros. These force a uniform upper bound on interval masses with an exponent strictly larger than the value allowed by the density at the edge of its support. Separately, for ordinary pair sums with deficit $\binom{n+1}{2}-|A+A|$ and edit count both $O(n^{2-\eta})$ for fixed $\eta>0$, we prove that at least a constant times $(\log n)^{2/3}$ progressions are needed, also with unrelated steps.
 \end{abstract}
 
 \section{The block question}
@@ -44,7 +44,7 @@ Kiss and S\'andor \cite{ks} study exact unique representations of all nonnegativ
 
 The \href{https://doi.org/10.5281/zenodo.25153088}{first version} treated progressions of one common step. Section~\ref{steps} removes this restriction by bounding the reduced ratios of the steps of long progressions. For the quantitative pair-sum estimate, splitting progressions after taking a least common multiple would cost too many pieces. Section~\ref{quantsec} instead works directly with the periodic density on each interval between endpoints.
 
-The \href{https://doi.org/10.5281/zenodo.25153683}{second version} added the unrelated steps and the quantitative pair estimate. The \href{https://doi.org/10.5281/zenodo.25154228}{third version} added the Cartesian criterion in Section~\ref{cartesian} and the comparison at two shared primes in Section~\ref{coupled}. Section~\ref{groups} now handles all prime factors of a base jointly. The short interval argument for the original four weights remains in the main text.
+The \href{https://doi.org/10.5281/zenodo.25153683}{second version} added the unrelated steps and the quantitative pair estimate. The \href{https://doi.org/10.5281/zenodo.25154228}{third version} added the Cartesian criterion in Section~\ref{cartesian} and the comparison at two shared primes in Section~\ref{coupled}. The \href{https://doi.org/10.5281/zenodo.25154559}{fourth version} grouped prime factors in Section~\ref{groups}. Starting in Section~\ref{ray}, we now treat further overlapping bases by comparing the two marginal arrays and by constructing orthogonal exponential systems. The short interval argument for the original four weights remains in the main text.
 
 \section{Rectangular arrays of prime powers}
 Let $p,q$ be distinct primes and $r,s\ge2$. Let $T$ be a nonempty finite list of positive integers. Consider all the coefficients
@@ -793,8 +793,301 @@ by \eqref{groupcost}. For $0<|I|$ sufficiently small truncate to $u(k)\le T=(\lo
 \]
 Undoing the fixed scaling and using independence gives $o(\epsilon)$ mass within $\epsilon$ of the lower endpoint of the weighted sum, contradicting the first positive step. The finite conclusion follows by the same compression and grouping as in Theorem~\ref{general}. This proves Theorem~\ref{grouped}.
 
+\section{Ordering the prime valuations}\label{ray}
+
+Consider $P^i Q^j$ with integers $P,Q>1$ and $0\le i<r$, $0\le j<s$, where $r,s\ge2$. At each prime $p$ of $PQ$ put $a_p=v_p(P)$, $b_p=v_p(Q)$ and order the primes by slope $b_p/a_p$, allowing $+\infty$ when $a_p=0$. We strengthen Theorem~\ref{two} by following the array along an entire ray.
+
+\begin{theorem}\label{orientation}
+Suppose the weighted sum of independent compact real variables with identical Fourier magnitudes has a finite step density with rational ratios of nonzero heights. If primes $p,q$ have strictly increasing slopes, write $(a,b)=(a_p,b_p)$ and $(c,d)=(a_q,b_q)$. Then both conditions
+\begin{equation}\label{oriented}
+                  r\mid b/\gcd(a,b),\qquad s\mid c/\gcd(c,d)
+\end{equation}
+are necessary. Failure of either gives the finite obstruction of Theorem~\ref{finite}, including signs and a fixed further list of multipliers.
+\end{theorem}
+
+In particular if $\gcd(r,s)>1$ there can be at most two different slopes. A prime at a strictly intermediate slope would have a reduced numerator divisible by $r$ and a reduced denominator divisible by $s$. For $r=s=2$ this rules out all pairs with at least three slopes. Two slopes require the lower reduced numerator and higher reduced denominator to be even. For example $P=6,Q=20$ have slopes $0,2,\infty$ and pass the separate tests at each prime. They fail \eqref{oriented}.
+
+\begin{proof}
+We have $ad>bc$, so $a,d>0$. We prove the assertion about $s$. If $c=0$ it holds automatically. Suppose $c>0$. Use the projected inverse at $p,q$ with $U=(a,c)$, $V=(b,d)$. The top corner is uniquely maximal as a vector, which suffices even if $b=0$. As in Section~\ref{coupled}, put
+\[
+ X(z)=\sum_{j<s}g(z+jV),\qquad Y(z)=\sum_{i<r}g(z+iU).
+\]
+On the whole lattice $\sum_{i<r} X(z+iU)=\sum_{j<s}Y(z+jV)=M(z)$. Both marginals have a lower cutoff on their respective backward lines. In particular $X(x,y)=0$ if $x$ or $y$ is sufficiently negative, with a fixed adjustment for the bounded shifts. The same holds for $Y$.
+
+Here are the needed stabilization facts. Solve the first recurrence for the last term, working back in steps of $U$. This expresses $X(x,y)$ through the values $M(x-ha,y-hc)$ at positive integers $h$, stopping when the cutoff is passed. Equivalently the coefficients are those of $t^{r-1}(1-t)/(1-t^r)$ at $t^h$. Indeed multiplying the recurrence by the backward shift of length $r-1$ gives this geometric inverse, and the cutoff makes the expansion finite at each point. Thus for $x,y\ge0$ and $y\ge c\lfloor(x+L)/a\rfloor$, the answer depends only on $x$, since larger $h$ give zero and smaller ones, including the boundary, have nonnegative second coordinate. Similarly, for each fixed $y$ the value for large $x$ depends only on $y$ and is denoted by $X_q(y)$. It satisfies $\sum_{i<r}X_q(y+ic)=1$ for $y\ge0$. The corresponding statement for $Y$ gives $Y(x,y)=Y_q(y)$ whenever $x\ge b\lfloor(y+L)/d\rfloor$, and
+\[
+                        \sum_{j<s}Y_q(y+jd)=1\quad(y\ge0) .
+\]
+
+There is some $z$ in the nonnegative quadrant with $X(z)\ne X(z+V)$. Otherwise compare any two points with the same first coordinate after adding $nV$ to both. Since $ad>bc$, the first stabilization inequality holds for both for large $n$. Invariance would make $X(x,y)$ independent of $y$. Taking $x$ large for each pair of fixed second coordinates now makes $X_q$ constant, impossible for an integer sequence with the stated window sums.
+
+Fix such a $z$. The sequences $X(z+iU)$ and $X(z+V+iU)$ for $i\ge0$ each have one mark per period $r$ and have different phases. Their supports are disjoint. Wherever $X(z+iU)=1$,
+\[
+        1=X(z+iU)-X(z+V+iU)=g(z+iU)-g(z+iU+sV).
+\]
+This forces $g(z+iU)=1$. At all other indices $0\le g(z+iU)\le X(z+iU)=0$. Consequently
+\[
+                     Y(z+nU)=\sum_{i<r}g(z+(n+i)U)=1
+                         \qquad(n\ge0).
+\]
+By $ad>bc$ the second stabilization inequality holds along this ray for large $n$. Thus $Y_q(y_0+nc)=1$ for all $n\ge0$ for some $y_0$. In steps of $d$ from $y_0$, the ones occur exactly every $s$ positions. The point $y_0+\operatorname{lcm}(c,d)$ is a one, proving $s\mid c/\gcd(c,d)$. Interchange both the primes and the axes for the other assertion. Compression and grouping give the finite conclusion.
+\end{proof}
+
+\section{When one base has a prime absent from the other}\label{wedge}
+
+We return to possibly gapped finite sets $F,G\subset\Z_{\ge0}$ containing zero, with $r=|F|\ge2$, $s=|G|\ge2$. Take the weights $P^i Q^j$ for $(i,j)\in F\times G$. Factor $Q=CB$ where all prime divisors of $C$ divide $P$ and $\gcd(P,B)=1$.
+
+\begin{theorem}\label{overlap}
+Suppose $B>1$. If independent compact real variables with equal Fourier magnitudes have a sum with these weights and a finite step density with rational ratios of nonzero heights, then
+\[
+ \frac{v_p(C)}{v_p(P)}\ \text{constant over all primes }p\mid P,
+ \qquad B^{r-1}\le C .
+\]
+Failure of either condition gives the same finite obstruction. In particular it suffices that each base have a prime divisor absent from the other, with no size condition.
+\end{theorem}
+
+Indeed if each base has such a divisor, the constant ratio would have to be zero. Then $C=1$, contrary to the size condition. If the common ratio is positive and written in lowest terms as $b/a$, then $P=D^a$, $C=D^b$ for an integer $D>1$ by prime factorization. Theorem~\ref{overlap} includes all coprime pairs. Section~\ref{groups} also treats higher dimensions and more general lists of weights.
+
+\subsection{Eliminating unequal ratios}
+
+Track all primes of $PQ$ and put
+\[
+ A=(v_p(P))_{p\mid P},\qquad U=(v_p(C))_{p\mid P},\qquad
+ V=(v_t(B))_{t\mid B}.
+\]
+The list of shifts is $(iA+jU,jV)$. Write $(v,w)$ for lattice points in these two groups. If a step density exists, Section~\ref{projection} gives the nonnegative integer array $g$ with
+\[
+ \sum_{i\in F,j\in G}g(v+iA+jU,w+jV)=M(v,w).
+\]
+There are no outside denominators. For nonnegative $w$ the marginal
+\[
+ X(v)=\sum_{j\in G}g(v+jU,w+jV)
+\]
+is independent of $w$ by subtracting two windows on the full $A$ line and using the lower cutoff. Since $0\in F$, $X(v)\le M(v,0)$ and it inherits the cutoff. It satisfies \eqref{groupwindow} with group $P$ and exponent set $F$. Put $Y(v,w)=\sum_{i\in F}g(v+iA,w)$. Then
+\[
+ \sum_{j\in G}Y(v+jU,w+jV)=M(v,w).
+\]
+At nonnegative $(v,w)$, a single unit occurs in the product window. Hence
+\begin{equation}\label{both}
+                  g(v,w)=X(v)Y(v,w).
+\end{equation}
+
+For fixed $w$ the eventual value $Y_\infty(w)$ as every component of $v$ grows exists. For $w\ge0$ a sufficient condition for stabilization is
+\begin{equation}\label{margin}
+ v\ge(k+L+1)U,\qquad k=\min_{t\mid B}\lfloor w_t/V_t\rfloor .
+\end{equation}
+Indeed, as in Section~\ref{groups}, solve for the largest shift in the recurrence for $Y$. At displacement $-h(U,V)$ with $h\ge k+L+1$ both $Y$ and $M$ vanish by the cutoff in the second group. At smaller nonnegative $h$ the right sides ignore the first group under \eqref{margin}. This also proves eventual constancy for fixed signed $w$ by using any sufficiently large cutoff for $h$. Taking eventual values yields \eqref{groupwindow} for $Y_\infty$ with group $B$ and exponents $G$.
+
+Fix $j_0\in G$. Choose $w\ge0$ with $Y_\infty(w+j_0V)=1$, possible by the sum-one equation arbitrarily far along the ray. Indeed take $n\ge j_0$, find $j\in G$ with $Y_\infty((n+j)V)=1$, and set $w=(n+j-j_0)V$. Let $R$ be a common period in direction $A$ of $X$ on the orthant as in Section~\ref{groups}. For any $v\ge0$ replace $v$ in the definition of $X$ by $v+nRA$ with $n$ large. By \eqref{both} and stabilization,
+\[
+ X(v)=\sum_{j\in G}X(v+jU)Y_\infty(w+jV)=X(v+j_0U).
+\]
+Take $j_0>0$. We claim $X(v)$ depends only on the coordinates minimizing $U_p/A_p$. To compare two nonnegative vectors agreeing there, translate both by $nj_0U$. In the backward recurrence for $X$ the only displacements $-hA$ that can contribute have
+\[
+              h\le\min_{p\mid P}\lfloor(v_p+nj_0U_p+L)/A_p\rfloor .
+\]
+For large $n$ all nonminimizing coordinates remain nonnegative at every such displacement, so the two recurrences give the same value.
+
+If there is a nonminimizing coordinate, fix it at zero. The same cutoff now bounds $h$ by a constant independently of the other coordinates. Thus $X$ is constant once the minimizing coordinates are all sufficiently large, since the nonminimizing coordinates can be fixed arbitrarily and every minimizing coordinate then contributes no denominator. This contradicts $\sum_{i\in F}X(v+iA)=1$. The common ratio $\tau$ therefore exists, and $C=P^\tau$.
+
+\subsection{A restricted sum of grid identities}
+
+Suppose $B^{r-1}>P^\tau$. Choose
+\[
+       \frac1{rs}<\alpha<\frac1r,\qquad (BP^\tau)^\alpha<B^{1/s}.
+\]
+Apply the finite kernel construction of Section~\ref{groups} to $X$ and $Y_\infty$. Choose arbitrarily large admissible periods $R_P,R_B$ such that $\ell=\tau R_B/R_P$ is a nonnegative integer. This is possible by rationality of $\tau$. Put $N=P^{R_P}$ and $M_0=B^{R_B}$. Translate the two nonnegative mean-one kernels $\Phi,\Psi$ on their respective groups so their maxima occur at zero, preserving the allowed frequencies. The lower bounds on their peaks allow the periods to be fixed so that
+\[
+ \beta=N^\alpha<\Phi(0),\qquad
+ \gamma=M_0^\alpha,\qquad \gamma\beta^\ell=(BP^\tau)^{R_B\alpha}<\Psi(0).
+\]
+
+Use the two signed grids of Section~\ref{groups} at levels $i,j\ge0$ for these two kernels. Restrict to the indices
+\[
+                 i\ge K_0+\ell j,\qquad
+                 K_0\ge \tau(R_B+L+1)/R_P
+\]
+with $K_0$ a fixed integer. Every frequency surviving both multipliers has $X(v)=Y_\infty(w)=1$, $v\ge R_P i A$ and $k<R_B(j+1)$ in \eqref{margin}. Thus \eqref{margin} and \eqref{both} give the required site zero at $n/\xi$. The signed convolution identity holds at every retained pair.
+
+At a fixed center the two spatial factors $u_i,v_j$ separate by coprimality as before. The sequence $u_i$ is zero before first membership, takes a value between $-1$ and $\Phi(0)-1$ at first membership, and equals $\Phi(0)-1$ afterwards. It follows that
+\[
+ H_l=\sum_{i\ge l}\beta^{-i}u_i\ge0,\qquad H_{l+1}\ge\beta^{-1}H_l .
+\]
+The first assertion is the discounted tail bound already proved. The second is equality after first membership, follows from nonnegativity before it, and uses the upper bound at first membership. Hence the weights $w_j=\gamma^{-j}H_{K_0+\ell j}$ satisfy $w_{j+1}\ge(\gamma\beta^\ell)^{-1}w_j$. At the first membership in the second grid $v_j\ge-1$, and all later terms equal $\Psi(0)-1$. Since $\Psi(0)>\gamma\beta^\ell$, this proves
+\[
+            \sum_{j\ge0}\sum_{i\ge K_0+\ell j}\beta^{-i}\gamma^{-j}u_i v_j\ge0.
+\]
+Only scalar coefficients are summed on the infinite region. The series is absolutely convergent.
+
+Truncate at $i\log N+j\log M_0\le T=\log(1/|I|)-C_1$. For sufficiently short arcs and large fixed $C_1$, the translates in each grid are disjoint. The coefficient at zero is at least $\beta^{-K_0}(\Phi(0)-1)(\Psi(0)-1)$ and each omitted tail is $O((1+T)e^{-\alpha T})$. As in Section~\ref{simplex} the $O((1+T)^2)$ grids give an interval mass bound $O((1+T)^3 e^{-\alpha T})$. This gives every exponent strictly between $1/(rs)$ and $\alpha$, contradicting the lower endpoint mass. The finite conclusion follows by compression and grouping, proving Theorem~\ref{overlap}.
+
+\section{An extra digit for a shared prime}\label{digitsec}
+
+For $P=p$ and $Q=p^2q$ with distinct primes $p,q$, the previous section disposes of $q>p^2$. At smaller $q$ a transition in the order array provides additional orthogonal exponentials.
+
+\begin{theorem}\label{digit}
+For all distinct primes $p,q$ the weights $1,p,p^2q,p^3q$ admit neither the step density under the stated site hypotheses nor a bounded progression approximation with vanishing relative losses as in Theorem~\ref{finite}. More generally the same conclusions hold for $1,P,Q,PQ$ with $P=p^a$, $Q=p^b q$, $a,b\ge1$, whenever
+\[
+         2\nmid b/\gcd(a,b),\qquad\text{or}\qquad
+         q>p^b,\qquad\text{or}\qquad q<p^2 .
+\]
+The finite conclusions include independent signs and fixed additional multipliers.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{orientation} excludes the first case by comparing $p$ with $q$ of infinite slope. Theorem~\ref{overlap} excludes the second. We assume $b/\gcd(a,b)$ even and $q<p^2$ and argue from the putative density.
+
+\paragraph{A transition.}
+Write $(x,y)$ for the valuations at $p,q$. With the notation of Section~\ref{wedge}, on $x,y\ge0$ we have
+\[
+ X(x)=g(x,y)+g(x+b,y+1),\qquad
+ X(x)+X(x+a)=1,\qquad X(x+b)=X(x).
+\]
+The last equality is the invariance proved there with $j_0=1$. Call $x$ active if $X(x)=1$. There are $b/2$ active columns in every interval of $b$ consecutive columns, by summing the second equality over a period. On active columns
+\begin{equation}\label{diag}
+       g(x+b,y+1)=1-g(x,y),\qquad g(x+2b,y+2)=g(x,y).
+\end{equation}
+For each fixed $x$ the value $B(x)$ of $g(x,y)$ for all sufficiently large $y$ exists. Indeed all nonleading inverse steps decrease $x$ strictly, so only finitely many steps can matter and all have nonnegative second coordinate once $y$ is large. Call a column selected if $B(x)=1$. Inactive columns are never selected. The selected columns have period $2b$ and number $b/2$ in each such period since exactly one column of each active pair $x,x+b$ is selected.
+
+At every sufficiently large active $x$, $g(x,0)$ and $g(x,1)$ are opposite. In fact they equal $Y_\infty(0)$ and $Y_\infty(1)$ by \eqref{margin} and \eqref{both}, and these sum to one. For sufficiently large selected $x$ set
+\[
+             t_x=1+\max\{y\ge0:g(x,y)=0\}.
+\]
+Thus $t_x$ exists and $t_{x+2b}=t_x+2$ by \eqref{diag}. Choose an arbitrarily large selected $x$ maximizing $t_x-x/b$ among the eventual selected classes modulo $2b$. Every selected $z\in[x-b+1,x+b]$ satisfies $t_z\le t_x$, since $x+b$ is unselected and $t_z-t_x\le(z-x)/b<1$. Moreover $g(x+b,t_x)=1$ from the preceding zero at $(x,t_x-1)$.
+
+\paragraph{The digits.}
+Put $x_*=x-b+1$, $D=p^{2b}q^2$, and scale each site law by $p^{x_*}q^{t_x}/\xi$. Write $E$ for the positions $z-x_*$ of the selected columns of the above interval. For every $k\ge0$ the scaled law has Fourier zeros at $D^k n$ whenever $n\ne0$ satisfies
+\[
+              v_p(n)\in E\quad\text{or}\quad \big(v_p(n)=2b-1\ \text{and}\ q\nmid n\big).
+\]
+This follows from \eqref{diag} and Section~\ref{projection}, tracking both primes.
+
+Set $h=\min(p,q)$. Use the base-$D$ digit set
+\[
+ \mathcal D=\left\{\sum_{e\in E}u_e p^e+u_*p^{2b-1}:
+                       0\le u_e<p,\quad 0\le u_*<h\right\},
+\]
+with integer digits. A difference of two distinct digits has $p$-valuation equal to the least differing position. If this is $2b-1$ then only the last digit differs and the difference is coprime to $q$. Both alternatives persist on adding any multiple of $D$.
+
+Let $\mathcal A_m$ consist of all $m$-digit sums using $\mathcal D$ in base $D$. The first differing digit, starting at the least significant end, shows that all nonzero pair differences are Fourier zeros. Thus the exponentials indexed by $\mathcal A_m$ are orthonormal for the scaled law. For context on exponential systems for singular measures see \cite{dhw}. We need only the following direct estimate. Since all frequencies are in $[0,D^m)$, on an interval of length at most $1/(3D^m)$, centering the exponentials at its midpoint makes each real part at least $1/2$. Integrating the squared modulus of their sum gives exactly $|\mathcal A_m|$, so the interval mass is at most $4/|\mathcal A_m|$. Now
+\[
+             |\mathcal A_m|=(p^{b/2}h)^m,\qquad
+               p^{b/2}h>p^{b/2}\sqrt q=D^{1/4}.
+\]
+Choosing the largest admissible $m$ gives a uniform power bound with exponent $\log(p^{b/2}h)/\log D>1/4$. This contradicts the positive first step as before. Compression gives the finite conclusion. For $a=1,b=2$ the two ranges of $q$ exhaust the possibilities since $p^2$ is composite.
+\end{proof}
+
+\paragraph{A four-digit example and a sharp finite bound.}
+For $p=2,q=3,a=1,b=2$ one can use $\{0,1,4,5\}$ in base $144$. Start at the selected $x$ itself, scaling by $2^x3^{t_x}/\xi$. The differences at the first differing position are odd or $\pm4$. This gives interval exponent $\log 4/\log 144$. On $G_{144^m}$ the maximum atom among probabilities whose Fourier transforms vanish on the specified frequencies $144^k n$ for $0\le k<m$, with $n$ odd or $v_2(n)=2$ and $3\nmid n$, is exactly $4^{-m}$. The orthogonal sum centered at one point gives the upper bound. For equality use the law of $\sum_{j=0}^{m-1}144^{-j}Z_j$ with independent $Z_j$ uniform on $\{0,1/8,1/2,5/8\}$. The $k$th digit cancels the indicated frequency by a half-turn, and the all-zero choice has probability $4^{-m}$. This optimality assertion concerns just the specified finite Fourier conditions.
+
+\section{Two groups of shared primes}\label{conesec}
+
+Both bases can have the same prime divisors. In this case the region where both marginal equations simplify may be bounded on two sides. We show how to impose both restrictions without losing the strict exponent in the mass estimate.
+
+Keep the exponent sets $F,G$ of Section~\ref{wedge}. Partition the primes of $PQ$ into two nonempty groups $I,J$ with every member of $I$ dividing $P$ and every member of $J$ dividing $Q$. Write
+\[
+ D=\prod_{p\in I}p^{v_p(P)},\quad E=\prod_{q\in J}q^{v_q(Q)},\quad
+ \ell=\max_{p\in I}\frac{v_p(Q)}{v_p(P)},\quad
+ h=\max_{q\in J}\frac{v_q(P)}{v_q(Q)} .
+\]
+
+\begin{theorem}\label{cone}
+For $P^iQ^j$ with $(i,j)\in F\times G$, the analytic and finite obstructions of Theorem~\ref{general} hold if
+\[
+               h\ell<1,\qquad E^h<D^{s-1},\qquad D^\ell<E^{r-1}.
+\]
+\end{theorem}
+
+For coprime integers $D_0,E_0>1$ take $P=D_0^a E_0^c$, $Q=D_0^b E_0^d$ with $a,d>0$ and $b,c\ge0$ integers. The conditions for the corresponding groups are
+\[
+           ad>bc,\qquad E_0^c<D_0^{a(s-1)},\qquad D_0^b<E_0^{d(r-1)} .
+\]
+For example $P=2^5 3^2=288$ and $Q=2^2 3^5=972$ pass the necessary divisibilities in Theorem~\ref{orientation} for $r=s=2$. Theorem~\ref{cone} excludes a bounded approximation for $1,288,972,279936$.
+
+\begin{proof}
+Use the projected inverse at all primes as before. Write $A,C$ for the valuation vectors of $P,Q$ on $I$, and $U,B$ for those of $P,Q$ on $J$. Thus $C\le\ell A$, $U\le hB$. For a contradiction to the analytic assertion we obtain
+\[
+             \sum_{i\in F,j\in G}g(v+iA+jC,w+iU+jB)=M(v,w).
+\]
+Write $X(v,w)$ for the sum with $i=0$ and $Y(v,w)$ for the sum with $j=0$. On the orthant $g=XY$. Put $k_D(v)=\min_{p\in I}\lfloor v_p/A_p\rfloor$ and $k_E(w)=\min_{q\in J}\lfloor w_q/B_q\rfloor$. The backward substitution of \eqref{margin} gives
+\[
+ \begin{aligned}
+ X(v,w)&=X_0(v) &&\text{if } w\ge(k_D(v)+L+1)U,\\
+ Y(v,w)&=Y_0(w) &&\text{if } v\ge(k_E(w)+L+1)C
+ \end{aligned}
+\]
+for nonnegative $v,w$. Indeed $X,Y\le M$ on the full lattice by nonnegativity and the initial shifts, so the same cutoff applies. For fixed signed $v$ the eventual value as $w$ grows defines $X_0(v)$, and similarly for $Y_0$. They satisfy \eqref{groupwindow} for $D,F$ and $E,G$ by taking eventual values in the marginal recurrences.
+
+\paragraph{A common scale.}
+Choose
+\[
+ \frac1{rs}<\alpha<\min\left\{
+ \frac{\log D}{r(\log D+h\log E)},\
+ \frac{\log E}{s(\log E+\ell\log D)}\right\}.
+\]
+The assumed size inequalities make this possible. Take a sufficiently large common admissible period $R$ and put $N=D^R$, $M_0=E^R$. As before obtain mean-one kernels $\Phi,\Psi$ for $X_0,Y_0$, translated to attain their maxima at zero. For large enough $R$ we have
+\[
+ \beta=N^\alpha,\quad \gamma=M_0^\alpha,\qquad
+ \Phi(0)>\beta\gamma^h,\quad \Psi(0)>\gamma\beta^\ell.
+\]
+Use the convolutions of the signed grids of Section~\ref{groups} at levels $i,j$. At a frequency surviving both multipliers the limiting marginals are one, the valuation vectors are at least $RiA,RjB$, and the respective depths are less than $R(i+1),R(j+1)$.
+
+For a large fixed positive integer $K$ to be specified, use only indices
+\begin{equation}\label{region}
+              i>\ell j-K-1,\qquad j>hi-K-1,\qquad i,j\ge0 .
+\end{equation}
+Choose nonnegative integers $u,v'$ satisfying
+\[
+ \begin{aligned}
+ u-\ell v'&>K+1+\ell(1+(L+1)/R),\\
+ v'-hu&>K+1+h(1+(L+1)/R).
+ \end{aligned}
+\]
+Since $h\ell<1$ we can scale a positive rational vector satisfying both strict homogeneous inequalities with right sides zero. Scale each law by $N^u M_0^{v'}/\xi$ before projecting to the circle. The added valuation shifts preserve the limiting marginals by periodicity. The first new valuation vector dominates $(R(j+1+v')+L+1)C$ and the second dominates $(R(i+1+u)+L+1)U$. Thus both stabilization conditions hold and $g=1$. Each signed convolution in \eqref{region} therefore gives an exact zero identity for the translated arc masses.
+
+\paragraph{One boundary with a real slope.}
+At any possible center let $f_i,g_j'$ be the two spatial factors, $i_0,j_0$ their first grid indices, and $F_*=\Phi(0)-1$, $G_*=\Psi(0)-1$. Recall that $f_i$ is zero before $i_0$, belongs to $[-1,F_*]$ there, and equals $F_*$ afterwards, with the corresponding description for $g_j'$. For $n\in\Z$ put
+\[
+ H_n=\sum_{i\ge\max(0,n)}\beta^{-i}f_i,\qquad B_n=\beta^nH_n.
+\]
+As in Section~\ref{wedge}, $B_n$ is nondecreasing and $H_n\ge c\beta^{-\max(n,i_0)}$ for some $c>0$ independent of the center. For $n\le i_0$ use $-1+F_*/(\beta-1)>0$.
+
+Give $z\in[0,1)$ density proportional to $\beta^z$. For $x=n+t$ with integer $n$ and $0\le t<1$, splitting the integral at $1-t$ gives
+\[
+ \beta^x\mathbb E_z H_{\lfloor x+z\rfloor}
+ =\frac{B_n\int_t^1\beta^u\,du+B_{n+1}\int_0^t\beta^u\,du}
+         {\int_0^1\beta^u\,du}.
+\]
+This is nondecreasing in $x$, including at the integers. Thus $W_j=\gamma^{-j}\mathbb E_z H_{\lfloor\ell j+z\rfloor-K}$ satisfies $W_{j+1}\ge(\gamma\beta^\ell)^{-1}W_j$. With $I_0=\max(i_0,\lfloor\ell j_0\rfloor-K)$,
+\begin{equation}\label{oneside}
+ \sum_{j\ge0}g_j' W_j\ \ge\
+ W_{j_0}\left(-1+\frac{G_*}{\gamma\beta^\ell-1}\right)
+ \ \ge\ c_1\beta^{-I_0}\gamma^{-j_0} .
+\end{equation}
+Here $c_1>0$ is fixed, since the rounded cutoff differs by at most one from its lower choice. The other boundary alone, using independent $z'$ with density proportional to $\gamma^{z'}$, similarly gives at least $c_2\beta^{-i_0}\gamma^{-J_0}$ with $J_0=\max(j_0,\lfloor hi_0\rfloor-K)$.
+
+\paragraph{The cost of the second boundary.}
+Weight the identities by
+\[
+ \beta^{-i}\gamma^{-j}\Pr\{i\ge\lfloor\ell j+z\rfloor-K,\
+                             j\ge\lfloor hi+z'\rfloor-K\}.
+\]
+Every pair with positive weight lies in \eqref{region}. The series at one center converges absolutely. If $j_0-hI_0+K\ge K/2$, compare with \eqref{oneside}. Any removed nonzero term has $i\ge I_0$, $j\ge j_0$ and $j<hi+1-K$, so $h(i-I_0)>K/2-1$. For $h=0$ nothing is removed. Otherwise the absolute cost is at most
+\[
+             C_3\beta^{-I_0}\gamma^{-j_0}\beta^{-(K/2-1)/h}
+\]
+by the two geometric tails. This is smaller than half the lower bound in \eqref{oneside} for sufficiently large $K$, uniformly in the center.
+
+In the other case $I_0=i_0$, since otherwise $hI_0\le h\ell j_0\le j_0$. Thus $hi_0>j_0+K/2$ and $J_0\le hi_0$, giving $i_0-\ell J_0+K\ge K$. Interchanging the roles of the two boundaries now gives the same conclusion. Hence a single sufficiently large $K$ makes every complete coefficient nonnegative.
+
+Finally truncate to $i\log N+j\log M_0\le\log(1/|I'|)-C_4$ for short arcs $I'$ and sufficiently large fixed $C_4$. The zero center has coefficient at least $F_*G_*$ from $(0,0)$. The same shell count and disjointness estimate as in Section~\ref{wedge} give mass $O((1+\log(1/|I'|))^3 |I'|^\alpha)$. This contradicts the required endpoint mass. The usual compression and grouping give the finite conclusion.
+\end{proof}
+
+\paragraph{Finite survey.}
+There are $32\,334$ multiplicatively independent pairs $2\le P<Q\le256$, after removing 51 pairs of a single slope. With $r=s=2$, the following tests give the obstruction for $32\,278$ of them. Theorem~\ref{grouped} covers $19\,692$ coprime pairs. Of the remaining pairs, $7\,870$ fail a single-prime test and another $4\,520$ fail the ordered comparison of Theorem~\ref{orientation}. The $252$ left have exactly two slopes and so have the form $P=D_0^aE_0^c$, $Q=D_0^bE_0^d$ above, using the reduced vectors $(a,b),(c,d)$ and collecting the common powers within each group. Theorem~\ref{cone} applies to $159$ of them with this partition. The small-$q$ condition of Theorem~\ref{digit} gives another 37, allowing interchange of the bases. The remaining 56 pairs, beginning with $(2,80)$, are listed in the archive. This counts sufficient tests only. In particular we make no assertion of existence for those pairs.
+
 \section*{Verification and AI use}
-The \href{https://github.com/alchemist2014/left-to-solve-research/tree/prime-rectangle-blocks-v4/additive/prime-rectangle-blocks}{source and verification archive} contains twelve Lean theorems for the case $p=2,q=3,r=s=2$. Four verify the finite inverse identity, cutoff, stabilization and recovery of the window equation. Three check periodicity and the existence of an active parity class under the stated nonnegativity and boundary hypotheses. Five check the real inequalities from the sixth-root relation through the iteration with exponent $2/7$. In the last formal statement $x$ is a normalized length and the lower bound is $cx\le M(1)^4$. For different site laws one may take the largest of their four endpoint interval masses and use that site's entire array at each length, with the interval length enlarged to the same common upper bound. More precisely, take $x=6\lambda\epsilon$ and the common length $\lambda\epsilon$ in the scaled laws. The linear mass bound from below at the output edge implies that at least one of those four interval masses has fourth power at least $cx$ for a fixed $c>0$. This gives the formal witness at arbitrarily small positive $x$. The compression, the holomorphic and Fourier arguments, and the general prime and rectangle parameters are written proofs.
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/prime-rectangle-blocks-v5/additive/prime-rectangle-blocks}{source and verification archive} contains twelve Lean theorems for the case $p=2,q=3,r=s=2$. Four verify the finite inverse identity, cutoff, stabilization and recovery of the window equation. Three check periodicity and the existence of an active parity class under the stated nonnegativity and boundary hypotheses. Five check the real inequalities from the sixth-root relation through the iteration with exponent $2/7$. In the last formal statement $x$ is a normalized length and the lower bound is $cx\le M(1)^4$. For different site laws one may take the largest of their four endpoint interval masses and use that site's entire array at each length, with the interval length enlarged to the same common upper bound. More precisely, take $x=6\lambda\epsilon$ and the common length $\lambda\epsilon$ in the scaled laws. The linear mass bound from below at the output edge implies that at least one of those four interval masses has fourth power at least $cx$ for a fixed $c>0$. This gives the formal witness at arbitrarily small positive $x$. The compression, the holomorphic and Fourier arguments, and the general prime and rectangle parameters are written proofs.
 
 Five further Lean theorems prove divisibility and minimality of the reduced step index, the multiplicative triangle inequality for $R_{ij}$, and the pigeonhole and real inequalities used in Lemma~\ref{ratio}. The hypotheses of the last two are expressed as bounds on counts divided by $N$. The combinatorial derivation of those hypotheses and the quantitative proof in Section~\ref{quantsec} are outside the formalization.
 
@@ -804,12 +1097,19 @@ Fourteen additional Lean theorems treat selected parts of the extensions. Seven 
 
 Two inversions of arrays with specified boundaries agree on $5\,167\,116$ tested entries. Exact arithmetic tests cover $581\,373$ local differences for the clipped power in dimensions two through four and 519 two-dimensional center coefficients with geometric tails. The corner tests cover all $1\,100$ legal binary arrays in the specified four-window experiments for $2\le r,s\le6$. Some test families include controls from earlier versions. The source archive gives the ranges and overlap.
 
-Seven further Lean theorems, bringing the total to 38, include the estimate $N\pi(0)^r\le |T|$ for a finite cyclic group, any list of $r$ dilations and an exceptional set $T$ outside which at least one dilated frequency is a prescribed zero. The duality, extraction of stable residues and infinite argument in Section~\ref{groups} are written proofs. Exact finite tests check 288 cases with valuation offsets, 14 phase patterns and 512 tests from all unions of nonzero order classes modulo 36 for $r=2,3$. They verify feasible probabilities and matching kernels. These finite tests make no assertion about the limiting law.
+Seven further Lean theorems, bringing the count through version 4 to 38, include the estimate $N\pi(0)^r\le |T|$ for a finite cyclic group, any list of $r$ dilations and an exceptional set $T$ outside which at least one dilated frequency is a prescribed zero. The duality, extraction of stable residues and infinite argument in Section~\ref{groups} are written proofs. Exact finite tests check 288 cases with valuation offsets, 14 phase patterns and 512 tests from all unions of nonzero order classes modulo 36 for $r=2,3$. They verify feasible probabilities and matching kernels. These finite tests make no assertion about the limiting law.
+
+Sixteen further Lean theorems bring the total to 54. Nine include propagation of the all-one ray from the binary window hypotheses and the divisibility from an all-one arithmetic progression. Seven include the transition and its persistence in the $2,12$ case, and the residue condition on differences of arbitrary distinct base-144 words with digits $0,1,4,5$. They assume the indicated recurrences and stability conditions. The order extraction, kernel arguments and interval estimates in these sections remain written proofs.
+
+Among the $32\,385$ pairs $2\le P<Q\le256$, there are $4\,520$ passing the individual prime tests but failing \eqref{oriented} for $r=s=2$. This comparison measures only these criteria. Exact tests also compare $38\,400$ stabilized values with a one-dimensional inverse, check $5\,200$ orbit parameters and compute $6\,912$ signed coefficients for the restricted grid sums. Moving the maximum of a kernel away from zero can reverse the sign. For $2,12$ the tests include $39\,394$ boundary tables, of which 170 gave nonnegative windows in the reported range, and all $558\,558$ unordered differences of distinct words of the same length from one to five. The archive specifies the ranges, including synthetic arrays and negative controls.
+
+The two-boundary tests compare $4\,392$ complete coefficients with finite sums and explicit tail bounds. In one control with slope $1/2$, replacing the exponential tilt by uniform rounding changes the coefficient from $4/45$ to $-11/25$. A separate enumeration by reduced exponents and coprime factors reproduces the list of 56 pairs in the finite survey.
 
 The author directed the research. OpenAI Codex (GPT-6) developed the arguments, programs, Lean files and manuscript. Separate AI passes tested and reviewed the proofs. The work has no confirmed independent human review. The public problem proposal and this paper come from the same research programme.
 
 \begin{thebibliography}{10}
 \bibitem{davis} C.~Davis, \href{https://github.com/1337isnot1337/solved-conjectures/tree/830dca49cbc4ed0c1908702b8ac194e28962661e/results/johnson-nearly-sidon-blocks}{Arbitrarily slow growth of the block count in almost maximal sumsets}, GitHub, commit \texttt{830dca49c} (2026).
+\bibitem{dhw} D.~E.~Dutkay, D.~Han and E.~Weber, \href{https://arxiv.org/abs/1008.4304}{Bessel sequences of exponentials on fractal measures}, arXiv:1008.4304.
 \bibitem{ess} P.~Erd\H{o}s, A.~S\'ark\"ozy and V.~T.~S\'os, \href{https://doi.org/10.1006/jnth.1994.1040}{On sum sets of Sidon sets, I}, \emph{J. Number Theory} 47 (1994), 329 to 347. Problem 5, p.~346.
 \bibitem{ess2} P.~Erd\H{o}s, A.~S\'ark\"ozy and V.~T.~S\'os, \href{https://users.renyi.hu/~sos/1995_On_Sum_Sets_of_Sidon_Sets_II.pdf}{On sum sets of Sidon sets, II}, \emph{Israel J. Math.} 90 (1995), 221 to 233. Theorem 3, p.~229.
 \bibitem{prior} J.~Johnson, \href{https://doi.org/10.5281/zenodo.24808802}{How many blocks can the sums of a nearly Sidon set form?}, preprint, version 2 (2026).
