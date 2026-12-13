@@ -1,0 +1,38 @@
+{
+  "cells": {
+    "tested": 117649,
+    "vanishing": 1225,
+    "mixed": 870,
+    "last_empty": 140
+  },
+  "orders": {
+    "samples": 447840,
+    "required_zero_samples": 24670,
+    "new_zeros": 1320,
+    "preserved_nonzeros": 2888,
+    "digit_counts": 728,
+    "negative_at_first_omission": 363
+  },
+  "base_nine_depth_size_outputs": [
+    [
+      1,
+      3,
+      9
+    ],
+    [
+      2,
+      9,
+      81
+    ],
+    [
+      3,
+      27,
+      729
+    ],
+    [
+      4,
+      81,
+      6561
+    ]
+  ]
+}

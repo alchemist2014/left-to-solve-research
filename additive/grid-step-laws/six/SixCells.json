@@ -1,0 +1,57 @@
+{
+  "utc": "2026-12-13T02:49:37.746836+00:00",
+  "source_sha256": "a2bddd89a3f59f0b444e2c1e89566233fae23e9e1e7c8df63f03745bd2561343",
+  "frozen_sha256": "a7fc74f39fc4b17571d842149e871355253193e3a8a4fbfe4476eff52cd5c81c",
+  "theorem_axioms": {
+    "SixCells.decompose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SixCells.diameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SixCells.center": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SixCells.pair_sign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SixCells.triplet_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SixCells.triple_sign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SixCells.nine_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SixCells.nine_shrink": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SixCells.nine_exclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

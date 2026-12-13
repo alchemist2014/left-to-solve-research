@@ -14,15 +14,15 @@
 \DeclareMathOperator{\supp}{supp}
 \title{Grid step densities for sums of dilates of one probability law}
 \author{Jamar Johnson}
-\date{Version 2, December 13, 2026}
+\date{Version 3, December 13, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let independent copies of a compactly supported real random variable be scaled by distinct powers of a single integer, then added. Suppose the sum has a step density on a finite grid, with rational ratios of its nonzero heights. For $r$ summands we show that the input support has dimension $1/r$. After rescaling, its projection to the circle is invariant under an integer power of the base. A period of a finite linear recurrence determines the dilation. The proof removes common zeros of a Laplace transform and counts cells using integral polynomials. By the Furstenberg intersection theorem, two multiplicatively independent product directions are impossible for such a density. In particular no common input law works for the four magnitudes $1,2,3,6$, with any choice of signs. For prime or semiprime arity we characterize which nonzero integer coefficients can give such densities. For the four weights above, a nearly maximal sumset cannot even approximate three arithmetic progressions of a common step, with no restriction on their locations. For every sign pattern we exclude four progressions by classifying a four-term polynomial and using a rigidity property of a base-four Cantor set.
+Let independent copies of a compactly supported real random variable be scaled by distinct powers of a single integer, then added. Suppose the sum has a step density on a finite grid, with rational ratios of its nonzero heights. For $r$ summands we show that the input support has dimension $1/r$. After rescaling, its projection to the circle is invariant under an integer power of the base. A period of a finite linear recurrence determines the dilation. The proof removes common zeros of a Laplace transform and counts cells using integral polynomials. By the Furstenberg intersection theorem, two multiplicatively independent product directions are impossible for such a density. In particular no common input law works for the four magnitudes $1,2,3,6$, with any choice of signs. For prime or semiprime arity we characterize which nonzero integer coefficients can give such densities. For these four weights, a nearly maximal weighted sumset cannot approximate a union of at most five common-step progressions, even with arbitrary endpoints. For a limiting law made from equally spaced translates of one uniform interval we rule out every finite number of translates by a six-cell Fourier argument.
 \end{abstract}
 
 \paragraph{Revision.}
-Section~\ref{four} and the associated algebraic tests and Lean proof are added in this version. The three-progression conclusion in the \href{https://doi.org/10.5281/zenodo.25140471}{first version} holds for every choice of signs. The new four-progression conclusion also holds for every choice of signs.
+The \href{https://doi.org/10.5281/zenodo.25140471}{first version} excluded three progressions. The \href{https://doi.org/10.5281/zenodo.25140726}{second version} excluded four. Sections~\ref{sec:equally} and~\ref{sec:five} give the new probability-law and five-progression results. All three bounds allow every choice of signs on $1,2,3,6$.
 
 \section{The grid condition}
 For a random variable $X$ of compact support write $F(z)=\mathbb E e^{zX}$. All sums of random variables below use independent copies, even when all their laws agree. A \emph{grid step density} is a probability density constant on the cells of some grid $a+\delta\Z$, $\delta>0$, zero outside a bounded interval, with rational ratios among nonzero heights. Values at endpoints are immaterial. After translation to minimum support point zero and rescaling by $1/\delta$, the Laplace transform of such a law has the form
@@ -722,16 +722,272 @@ opposite cell, this contradicts $a<b<c$.
 \end{proof}
 
 \paragraph{Scope.}
-For the four magnitudes $1,2,3,6$ this leaves open whether some fixed number of at least five common-step progressions gives a vanishing relative loss and edit count. Theorem~\ref{fourblocks} uses the fixed signs in \eqref{fourdivide} to control roots of infinite multiplicative order. We give no numerical lower bound on the loss fraction.
+Theorem~\ref{fourblocks} uses the fixed signs in \eqref{fourdivide} to control roots of infinite multiplicative order. We give no numerical lower bound on the loss fraction.
+
+\section{Arbitrarily many equally spaced translates}\label{sec:equally}
+The following obstruction handles an unbounded range of finite digit counts. The intervals may overlap. Their lengths and offsets need not be commensurable.
+
+\begin{theorem}\label{thm:equal}
+Let $m\ge2$ be an integer and $a,b>0$. A sum of four independent copies of a compactly supported real law with respective coefficients
+$\epsilon_1,2\epsilon_2,3\epsilon_3,6\epsilon_6$, where $\epsilon_j=\pm1$,
+cannot have the law, up to translation, of
+\[
+ U+D,\qquad U\sim\operatorname{Unif}[0,a],\quad
+ D\sim\operatorname{Unif}\{0,b,\ldots,(m-1)b\},
+\]
+where $U,D$ are independent.
+\end{theorem}
+
+\begin{proof}
+For rational $b/a$ the density has grid breakpoints and rational ratios of its nonzero heights. Use Theorem~\ref{rectangle}. Suppose henceforth $b/a$ is irrational. Signs may be erased up to translation. Indeed center each input at its mean. The centered output is symmetric. Inductively all odd input moments vanish. For each odd $j\ge3$ the coefficient of the $j$th moment in the output expansion is nonzero since $6^j>3^j+2^j+1$, and every other term involves a lower odd moment. Compact support gives symmetry by moment uniqueness. Write $F$ for the input Laplace transform after translating the minimum to zero.
+
+\subsection{Six cells}
+
+For context, Lam and Leung \cite{ll} study vanishing sums of roots of unity with integer multiplicities. The elementary six-cell identity below uses positive measures as coefficients.
+
+For a finite positive measure $\sigma$, use
+$\widehat\sigma(t)=\int e^{2\pi i t y}\,d\sigma(y)$. Say the measure
+has the following samples:
+\[
+ \widehat\sigma(9^j n)=0\quad(j\ge0,\ \gcd(n,6)=1),\qquad
+ \widehat\sigma(3\cdot 9^j)\ne0\quad(j\ge0).                 \tag{S}
+\]
+These conditions are unaffected by translation.
+
+First consider a positive measure in $[0,L]$ with $L<1$ satisfying
+just the vanishing conditions at $n$ coprime to 6. Split it into the
+six half-open cells of mesh $1/6$, translating the restrictions back
+onto $[0,1/6)$ to obtain positive measures $w_0,\ldots,w_5$. For
+$\zeta=e^{2\pi i/6}$,
+\[
+ \sum_{j=0}^5\zeta^j w_j=0 .
+\]
+Indeed multiply this measure by $e^{2\pi i t}$ and apply Fourier
+uniqueness on the circle of length $1/6$, using the frequencies $1+6k$.
+Real and imaginary parts give
+\[
+ w_0-w_3=w_2-w_5=w_4-w_1.
+\]
+Subtract the positive part of the common signed measure from cells
+0,2,4 and its negative part from cells 1,3,5. The remainders are
+nonnegative and equal on opposite cells. Thus $\sigma$ is a positive
+mixture of pairs spaced $1/2$ apart and triples spaced $1/3$ apart,
+with equal weights within each pair or triple. Almost every component
+lies in the original interval because no negative mass is used.
+
+Every measure satisfying (S) has support diameter at least $3/4$.
+Otherwise translate its support into $[0,L]$ for $L<3/4$.
+Cell 5 is empty, so the only possible triples occupy cells 0,2,4.
+Let $\tau$ denote their common weight measure on the first cell. For each
+odd multiple $t$ of three the pairs cancel, giving
+$\widehat\sigma(t)=3\widehat\tau(t)$. In particular $\tau\ne0$,
+and it is supported in $[0,L-2/3]$. Its image by multiplication by 9
+again satisfies (S), since $9^{j+1}n$ is an odd multiple of three for
+$n$ coprime to 6. Repeat. At each stage the new containing interval
+has length $9(L-2/3)$, so its deficit below $3/4$ is multiplied by
+nine. Eventually the interval is too short for any triple, contradicting
+the nonzero sample at three.
+
+We will also use a consequence for an atomless nonzero measure with the
+vanishing at integers coprime to 6. If $1<t<2$ and the support lies
+in an interval of length at most $(1+1/t)/2$, then
+$\widehat\sigma(t)\ne0$. To prove this, center that interval at zero
+and apply the same decomposition after translation. A pair center $u$
+satisfies $|u|\le 1/(4t)$ and a triple center $v$ satisfies
+$|v|\le1/(4t)-1/12$. Their respective sums of cosines at frequency $t$
+are
+\[
+ 2\cos(\pi t/2)\cos(2\pi t u),\qquad
+ (1+2\cos(2\pi t/3))\cos(2\pi t v).
+\]
+The pair sum is strictly negative except at two possible centers,
+which carry no mass by atomlessness. The triple sum is strictly
+negative for $1<t<2$. The real part after translation is therefore
+strictly negative.
+
+\subsection{The two frequency scales}
+
+Translate the minimum support point of the input $X$ to zero. Its
+maximum is $(a+(m-1)b)/12$ by independence and compactness. It has
+no atom because any atom would give an atom of the output. Put
+\[
+ x=mb/a,\quad c=1-1/m,\quad Y=6X/a,\quad
+ L=(1+cx)/2,\quad K(t)=\mathbb E\exp(2\pi i tY).
+\]
+The product $M(t)=K(t)K(t/2)K(t/3)K(t/6)$ is the characteristic
+function of the output scaled by $1/a$, up to a nonzero phase.
+Its real zeros are precisely the nonzero integers and $n/x$ for
+integers $n$ not divisible by $m$. They are simple and disjoint by
+irrationality.
+
+The law of $Y$ satisfies (S). Indeed at $t=3^j n$ for $n$ coprime to
+six, the arguments divided by 2 or 6 cannot be zeros of $K$, being
+nonintegral rationals. The argument divided by 3 also cannot be a zero
+at $j=0$. Thus the orders of $K$ along $3^j n$ alternate $1,0,1,0,\ldots$
+since $M$ has a simple zero at every such point. We conclude
+$L\ge3/4$, so $x\ge1/(2c)>1/2$. If $x<1$, take $t=1/x\in(1,2)$.
+We have $L<(1+1/t)/2$. But $K(1/x)=0$ because only the first factor
+can supply the zero of $M$ at $1/x$. This contradicts the cosine test.
+
+Suppose now $x>1$ and $m$ is not a power of three. Add to $Y/x$ an
+independent fair Bernoulli variable taking values $0,1/(2m)$.
+The resulting atomless law $\sigma$ is supported in an interval of
+length
+\[
+ L/x+1/(2m)=(1+1/x)/2.
+\]
+Its transform is $J(t)(1+e^{\pi it/m})/2$ where $J(t)=K(t/x)$.
+For $n$ coprime to 6 and $N=3^j n$ not divisible by $m$, none of
+$n,3n,\ldots,N$ is divisible by $m$. Applying the same simple-zero
+recursion to $M(t/x)$ shows that $J(N)$ has order one for even $j$
+and zero for odd $j$. Here division of these odd integers by 2 or 6
+cannot produce any zero of $J$, and neither can division of $n$ by 3.
+If $m$ divides $9^j n$, the quotient is odd and the Bernoulli factor
+vanishes. Since $m$ divides no power of three, the factor is nonzero
+at all $3\cdot9^j$. This proves (S) for $\sigma$.
+Consequently $(1+1/x)/2\ge3/4$, or $x\le2$. Irrationality makes the
+inequality strict. The cosine test at $t=x$ now contradicts
+$\widehat\sigma(x)=0$, which holds since $J(x)=K(1)=0$.
+
+\subsection{Powers of three}
+
+If $m=3^{2s+1}$, the preceding recursion before the first omitted zero
+gives $J(3^{2s})=0$, whence $M(m/x)=0$, impossible. If $m=9^s$ with
+$s\ge1$, put $G(z)=F(z)F(2z)$ for the Laplace transform $F$ of the
+input. Then $G(z)G(3z)$ is the output transform. There is at most one
+analytic solution with $G(0)=1$ since a first differing coefficient
+in degree $j$ changes the product coefficient by $1+3^j$ times the
+difference.
+
+In fact that solution is the transform of
+\[
+ a\sum_{j\ge1} U_j9^{-j}+b\sum_{j=0}^{s-1} V_j9^j,
+\]
+where all digits are independent uniform on $0,1,2$. Combining two
+copies with weights $1,3$ gives independent uniform base-nine digits
+for the continuous and discrete parts respectively. Both the original
+and constructed outputs have minimum zero. Thus for the input support
+$S$ we have
+\[
+ (S+2S)\cap[0,b)\subset a\mathcal C,\qquad
+ \mathcal C=\left\{\sum_{j\ge1}u_j9^{-j}:u_j\in\{0,1,2\}\right\}.
+\]
+Since $0\in S$ and the law is atomless, choose $0<y<b/3$ in $S$.
+Then $y/a$ and $3y/a$ both lie in $\mathcal C$. A first nonzero
+digit puts $y/a$ in $[1,9/4]9^{-k}$ for some $k\ge1$, whence
+$3y/a\in[3,27/4]9^{-k}$, disjoint from $\mathcal C$. \end{proof}
+
+\section{Five progressions with arbitrary endpoints}\label{sec:five}
+
+\begin{theorem}\label{thm:five}
+Theorem~\ref{fourblocks} holds with five in place of four. In particular there are $\delta>0$ and $n_0$ such that for all $n\ge n_0$, every $n$-element integer set $A$, any signs, and every union $S'$ of at most five finite progressions of one common positive integer step,
+\[
+  n^4-|S|+|S\mathbin{\triangle} S'|\ \ge\ \delta n^4,\qquad
+  S=\epsilon_1 A+2\epsilon_2 A+3\epsilon_3 A+6\epsilon_6 A .
+\]
+Here each scalar multiple denotes a dilate.
+\end{theorem}
+
+\begin{proof}
+If the conclusion fails, fix the signs along a subsequence giving normalized loss tending to zero. The compression in Section~\ref{four} gives $H$ for at most five intervals, with $H'(0)=1$. After cancellation the differences of the remaining endpoints generate a free abelian group of rank $h\ge2$ by Theorem~\ref{rectangle}. Use a $\Z$-basis of the full difference group for the exponential coordinates of $P$, removing one common exponential. Thus differences of exponents generate all of $\Z^h$. This last property will matter modulo three.
+
+We retain \eqref{fourdivide}, and strengthen \eqref{test} to
+\begin{equation}\label{eq:double}
+ P(Z^d)P(Z^{-d})\ \mid\
+ P(Z)P(Z^{-1})P(Z^{d^2})P(Z^{-d^2})\qquad(d=2,3).
+\end{equation}
+Indeed $H(z)H(-z)$ uses both orientations of each input. Match the two orientations of a smaller magnitude in the denominator at scale $d$ to those of its larger partner at scale one, and the two orientations of the larger magnitude to those of the smaller at scale $d^2$. These use distinct occurrences and the scalar powers of $z$ give no pole at zero. Apply the real-exponential quotient argument in Section~\ref{three}.
+
+By the hyperplane argument in Section~\ref{four}, a unimodular coordinate change gives
+\[
+ P(X,Y)=\sum_{j=1}^k A_j(X)Y^{u_j},\qquad
+ A_j(1)=0,\qquad W(Y)=\sum_j A'_j(1)Y^{u_j},\qquad W(\mathbf1)\ne0.
+\]
+Here $2\le k\le5$. An uncancelled pair counts one positive and one negative term in the same group. Multiplicities count separately. A single-pair group has nonzero derivative. The two-group argument in Section~\ref{three} excludes $k=2$ for any group sizes.
+
+\subsection*{A possible loss of terms}
+When $k=3$ the derivative $W$ could a priori have only one term. Project $Y_i=t^{w_i}$ for an integral vector $w$ separating the three $u_j$. Remove the lowest $t$-power and divide exponent differences by their gcd to get a trinomial $Q(X,t)$ in $t$ of exponent gcd one. Its coefficients are nonzero for sufficiently small $0<|\log X|$ with $X>0$. Write $r_j=j\epsilon_j/\epsilon_1$ for $j=2,3,6$.
+Every root $y$ at such $X$ has at least one forward image $(X^{r_j},y^{r_j})$ which is a zero of $Q$. Otherwise \eqref{fourdivide} with $d=3$ forces all solutions of $v^{r_3}=y$ to be zeros at $X^{1/r_3}$. In fact one tests all sixth roots in the second variable and raises to $6/r_3$, taking a further gcd-th root before testing if needed. With three terms in at least two residue classes modulo three, the singleton class makes such simultaneous vanishing impossible by reduction modulo $t^3-y^{\epsilon_3/\epsilon_1}$.
+
+Fix small $\eta>0$ so the coefficients are nonzero for $0<|\log X|\le6\eta$. Iterate one available forward image until $\eta\le|\log X_{\rm end}|\le6\eta$. All final root moduli are bounded above and away from zero by compactness and the two nonvanishing end coefficients. The absolute exponent of the composite power tends to infinity as $X\to1$, so every initial root modulus tends uniformly to one. A monomial limit of $Q(X,t)/(X-1)$ is impossible by taking a convergent subsequence of roots. This excludes the one-term case.
+
+For $k\ge4$ at least three groups consist of a single pair. Thus $W$ always has at least two terms. As in Section~\ref{four}, remove all factors $X-1$ and specialize at $X=1$ to inherit \eqref{eq:double} and \eqref{fourdivide}. A separating projection, monomial removal and gcd normalization now give $T(t)$ as before. Both divisibilities persist, including multiplicities at nonzero arguments, since taking a gcd-th root before testing is locally unramified. With at most four terms Lemma~\ref{foursparse} leaves only $1+t+t^2+t^3$ up to scale. This eliminates $k=3$ and for $k=4$ requires all four derivatives to be equal and nonzero.
+
+\subsection*{The ten terms modulo three}
+For $k=5$ all groups are single pairs. Fix a separating integral projection. Before gcd normalization suppose $W(t^w)$ has a root $\alpha$ of infinite order. We may take one with none of $\alpha^{r_2},\alpha^{r_3},\alpha^{r_6}$ a root, since along any forward path the distinct absolute exponents grow. For real $X>1$ tending to one, lift $\alpha$ to roots $y\to\alpha$ of $P(X,y^w)/(X-1)$ by continuity of zeros. The polynomial $P$ is nonzero at all three forward images for $X$ close enough to one, by taking the corresponding derivative limits. Thus \eqref{fourdivide} with $d=3$ forces every coordinatewise signed cube preimage of $(X,y^w)$ under the power $r_3$ to be a zero of $P$.
+
+Finite Fourier inversion over $(\Z/3\Z)^h$ separates the joint exponent classes modulo three. Each class must vanish individually at a fixed preimage. A singleton is impossible. A two-term class with distinct $Y$ exponents would give $\alpha^{w\cdot(u_i-u_j)}=\pm1$ on raising the ratio to $r_3$ and taking limits. Two terms in the same pair cannot cancel since $X>1$. Each class therefore uses at least three terms. The differences span the entire lattice modulo three, so at least $h+1$ classes occur. With ten terms we get $h=2$ and sizes $4,3,3$.
+
+The $Y$ exponent alone takes at least two residue classes and their sizes are even by pairing. Consequently the class of four contains two whole pairs, while the two triples together contain the other three pairs. Write $x=X^{1/r_3}$ and take the second coordinate $t$ with $t^{r_3}=y^w$ (now $w$ is a scalar). In a triple no pair occurs twice. Its two terms would cancel as $x\to1$, leaving a nonzero singleton along a convergent subsequence of $t$. Thus each triple has three distinct $t$ powers.
+
+The four-term equation gives $t^r=R(x)$ for some $r>0$, where $R$ is a signed ratio of two unit-coefficient binomial differences. Its limit at one has infinite multiplicative order since $R(x)^{r_3}\to\alpha^{wr}$. Such a ratio, if a Laurent monomial, has multiplier $\pm1$. So $R$ has a finite nonzero zero or pole. After removing the lowest $t$-power a triple gives a polynomial $B(x,t)$ with signed monomial coefficients and nonzero constant term. The product of $B(x,t)$ over all roots of $t^r=R(x)$ is rational in $x$ by symmetry. It vanishes at infinitely many distinct $x$ and so vanishes identically. But near that zero or pole of $R$ all the roots approach zero or all diverge in modulus. The constant or leading term of $B$ then dominates uniformly. This contradiction excludes every root of infinite order.
+
+\subsection*{The five-term polynomial}
+All roots of $T$ are now roots of unity. Normalize its constant coefficient to one. It is reciprocal by reality and $T(1)\ne0$, hence monic and integral by algebraic integrality. Write
+\[
+ T(t)=t^v\big(t^v+t^{-v}+B(t^r+t^{-r})+C\big),
+ \qquad 0<r<v,\quad \gcd(r,v)=1,
+\]
+where $B,C$ are nonzero integers. By reciprocity, both denominator factors in \eqref{eq:double} have equal orders at each nonzero test point, as do the corresponding pairs on the right. Dividing orders by two gives
+\begin{equation}\label{eq:full}
+ T(t^d)\mid T(t)T(t^{d^2})\qquad(d=2,3)
+\end{equation}
+with multiplicity.
+
+For every odd prime $\ell$ the centered exponents $0,\pm r,\pm v$ have a singleton modulo $\ell$. Use zero if neither positive exponent is divisible by $\ell$, and otherwise a class of the other exponent. In particular every root has its cube among the roots by \eqref{eq:full}, since all three cube roots would contradict the singleton.
+
+Suppose a root has order $m$ and $\ell^a$ exactly divides $m$ for an odd prime $\ell$, $a\ge1$. Write the root as the product of a primitive $\ell^a$th root and a primitive $(m/\ell^a)$th root. Group its five terms by powers modulo $\ell$ of the first root over the field of the $(m/\ell)$th roots of unity. For $a\ge2$ the degree of the first root over this field is $\ell$, by the cyclotomic degree formula. All grouped coefficients would vanish, contradicting the singleton. For $a=1$ the degree is $\ell-1$ and the minimal polynomial is $\Phi_\ell$. Thus the groups have equal nonzero coefficients and $\ell\le5$.
+
+Choose a root $\alpha$ of least order $m$. Then $3\nmid m$ by cubing. If $m$ is even, $\alpha^2$ is absent, so both square roots $\beta,-\beta$ are roots by \eqref{eq:full}. The exponents $v,r$ must have opposite parity, since otherwise the even part of the centered expression is just $C$. Write $s$ for the odd exponent and $q$ for the even. The odd part gives $\beta^{2s}=-1$, whence $m=2n$ with $n\mid s$ odd and $\beta$ of order $4n$. The even part gives $\beta^q+\beta^{-q}\in\mathbb Q$. Thus $\beta^q$ has degree at most two and order $1,2,3,4$ or $6$. Its order is $n$ or $2n$ as $q$ is even and coprime to $s$. Hence $n=1$ or $3$, with $3$ excluded.
+
+For $m=2$, use $T(-1)=T(i)=0$. If $v$ is odd we get
+$-2+2B+C=2B(-1)^{r/2}+C=0$, incompatible with integrality. If $v$ is even we get $2-2B+C=2(-1)^{v/2}+C=0$, forcing $B=C=2$ since $B\ne0$. Then $T(1)=8$. The multiplicity of $-1$ is at least two by differentiating reciprocity there. At $i$, \eqref{eq:full} forces at least that multiplicity since $T(1)\ne0$. Hence $\Phi_2^2\Phi_4^2\mid T$ over $\Z$, which forces $16\mid T(1)$.
+
+Thus the least order is five. At order five the five terms occupy distinct classes and have equal coefficients. In particular $B=C=1$. The only possible odd orders are $5,15$. At order $15$, grouping modulo five requires the five cube-root coefficients to agree, contrary to the exponent gcd. If there is an even order take the least such, again prime to three by cubing. If the square of this root is absent, the same square-root argument forces order two. Otherwise the square has odd order five by minimality among even orders. Order ten likewise requires all five signs to agree upon grouping modulo five, contrary to the exponent gcd. Thus every root has order five. Since $T(1)=5$, we have $T=\Phi_5$.
+
+\subsection*{Returning to the endpoints}
+For $k=4,5$ the vectors $u_j$ themselves lie in arithmetic progression, since their ordered second differences vanish on a full-dimensional cone of separating projections as in Section~\ref{four}. Take the common difference for the $Y$ direction and index from zero. After a monomial change,
+\[
+  P(X,Y)=(X-1)Q(X,Y),\qquad
+  Q(1,Y)=p(1+\cdots+Y^{k-1}),\qquad p\ne0.
+\]
+Let $f_\zeta(z)$ denote the root of $Q(e^z,Y)$ near a nontrivial $k$th root of unity $\zeta$. The same cube-root branch argument as in Section~\ref{four} applies to both $k$, since a cube root outside the $k$th roots is available. We get $f_{\zeta^s}(sz)=f_\zeta(z)^s$ for $s=3$ or $-3$ depending on the branch. Contraction along the finite graph gives $f_\zeta(z)=\zeta e^{\lambda_\zeta z}$. For $k=4$ the same square-root argument at $i,-i$ as before links each slope to that at $-1$. This used only $Q(1,Y)$ and the divisibility, so a double group is allowed so far.
+
+For $k=5$ each $A_j=X^{m_j}(X^p-1)$ since the groups are single pairs with the same signed length $p$. Vieta gives
+\[
+ \sum_{\zeta^5=1,\ \zeta\ne1} \zeta e^{\lambda_\zeta z}
+      =-e^{(m_3-m_4)z}.
+\]
+No nonempty subset of the four nontrivial fifth roots has sum zero by the minimal polynomial $\Phi_5$. Linear independence of distinct exponentials forces all slopes to agree.
+
+In either case comparison with the constant term gives $A_j(e^z)=A_0(e^z)e^{-j\lambda z}$ for the common slope $\lambda$. At least two consecutive groups are single pairs of signed length $p$, so their ratio gives $-\lambda\in\Z$. Thus every group is a monomial times $X^p-1$. A double group after cancellation has absolute coefficient sum four and cannot occur. Restoring frequencies and reversing the offsets if needed gives
+\[
+ H(z)=e^{\tau z}(e^{az}-1)\sum_{j=0}^{k-1}e^{jbz},
+ \qquad ka=H'(0)=1,\quad b>0.
+\]
+Here $a$ lies in the first rational direction and $b$ has nonzero projection to the second, so $b/a$ is irrational. Dividing by $z$ exhibits the output law forbidden by Theorem~\ref{thm:equal}. This proves the assertion.
+\end{proof}
+
+A bound of six or more progressions with arbitrary locations would require further arguments. Theorem~\ref{thm:equal} addresses a structured family of limiting laws for every finite digit count. Theorem~\ref{thm:five} answers only the part with at most five blocks of the \href{https://github.com/lefttosolve2/open-math-agents/pull/278243}{question about an arbitrary fixed bound}.
 
 \section*{Verification and AI use}
 A finite directed-graph check covers all 255 exponent sets containing zero with maximum 1 through 8. It found 3,190 cycles among 1,007,769 ternary states. For each set the least common multiple of cycle lengths matches that of the cyclotomic orders by independent polynomial division. For 11 sets no single cycle attains that common period. The two-block check covers 10,860 combinations of coprime signed exponents of magnitude at most 12 and signed reduced scale ratios of opposite numerator and denominator parity with both absolute values at most 8. The trinomial test covers 6,138 reduced trinomials of degree at most 10 with all three coefficients nonzero of magnitude at most three, nonzero sum and coprime positive exponents. None passes both root tests. The four-term example passes both. A separate test for the original positive-sign divisibilities $T(t^d)\mid T(t)T(t^{d^2})$ for $d=2,3$ over 127,966 four-term polynomials with the same coefficient and degree bounds and exponent gcd one leaves just the six scalar multiples of $1+t+t^2+t^3$. The signed checker verifies the denominator matching for all 16 sign patterns. For each of the eight patterns up to global reversal, the joint tests on 4,180 polynomials of degree at most six with nonzero coefficients of absolute value at most two leave only four multiples of the same polynomial.
 
-The \href{https://github.com/alchemist2014/left-to-solve-research/tree/grid-step-laws-v2/additive/grid-step-laws}{source archive} includes the checker and a partial Lean formalization. Five declarations verify the finite-window argument for bounded integer recurrences with constant right side. In particular \texttt{Orbit.same\_jump} proves equality of increments for bounded nonnegative sequences with matching moving sums, using a common factorial period. Eight further declarations in \texttt{DigitBound} check the final geometric obstruction. The definition uses a sequence of remainders in $[0,1/3]$ with $r_0=x$ and $r_{n+1}=4r_n$ or $4r_n-1$. Every point of $\mathcal C$ satisfies this by taking its successive digit tails. The theorem \texttt{DigitBound.sum\_obstruction} excludes even a translate of $B+3B$ in that set of admissible remainders when $B$ has three distinct elements. The least-period calculation, analytic transfer, polynomial classification and dimension theorems remain written proofs.
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/grid-step-laws-v3/additive/grid-step-laws}{source archive} includes the checker and a partial Lean formalization. Five declarations verify the finite-window argument for bounded integer recurrences with constant right side. In particular \texttt{Orbit.same\_jump} proves equality of increments for bounded nonnegative sequences with matching moving sums, using a common factorial period. Eight further declarations in \texttt{DigitBound} check the final geometric obstruction. The definition uses a sequence of remainders in $[0,1/3]$ with $r_0=x$ and $r_{n+1}=4r_n$ or $4r_n-1$. Every point of $\mathcal C$ satisfies this by taking its successive digit tails. The theorem \texttt{DigitBound.sum\_obstruction} excludes even a translate of $B+3B$ in that set of admissible remainders when $B$ has three distinct elements. Nine declarations in \texttt{SixCells} verify the six-weight decomposition over nonnegative reals, the implication from the support recursion to the diameter bound, the pair and triple cosine inequalities, and the base-nine digit exclusion. The measure decomposition, analytic transfer, least-period calculation, polynomial classification, dimension theorems and full sumset conclusions remain written proofs.
+
+The new finite tests cover $7^6=117\,649$ six-cell vectors, $447\,840$ frequency samples including every digit count $2\le m\le729$, and four base-nine digit depths. A separate exact polynomial check tests $12\,319$ reciprocal five-term candidates of the form in Section~\ref{sec:five} with $v\le20$ and $1\le|B|,|C|\le5$, retaining the gcd and nonvanishing conditions. Only $\Phi_5$ passes both divisibilities \eqref{eq:full}.
+
+For $m=5$ the source includes another check of the final obstruction. Center the input at its mean and multiply by two. Its odd moments vanish by symmetry. For the output after the same operations the moments are those of a uniform law on $[-a,a]$ plus an independent uniform choice from $\{-4b,-2b,0,2b,4b\}$. For a sum $V+dV'$ of independent copies, recover their even moments $u_{2n}$ from the output moments $v_{2n}$ by
+\[
+ (1+d^{2n})u_{2n}=v_{2n}-
+  \sum_{j=1}^{n-1}\binom{2n}{2j}d^{2j}u_{2j}u_{2n-2j}.
+\]
+Invert first $d=3$ and then $d=2$. For each $n=2,\dots,10$ take the Gram determinant on the monomials of degrees $j,j+2,\ldots,n$ with $j\in\{0,1\}$ of the same parity as $n$. It must be nonnegative. By homogeneity divide by the corresponding power of $a^2+b^2$ and put $x=b^2/(a^2+b^2)$. The checker partitions $[0,1]$ into twelve closed dyadic intervals with disjoint interiors. On each one some determinant has strictly negative Bernstein coefficients, proving negativity throughout. The Fourier proof is independent of this calculation.
 
 The author directed the research. OpenAI Codex (GPT-6) developed the proofs, programs, formalization and manuscript. Separate AI passes examined the arguments. Independent human review has yet to be confirmed.
 
 \begin{thebibliography}{9}
+\bibitem{ll} T.~Y.~Lam and K.~H.~Leung, \href{https://arxiv.org/abs/math/9511209}{On vanishing sums for roots of unity}, arXiv:math/9511209.
 \bibitem{gl} J.-P.~Gabardo and C.-K.~Lai, \href{https://arxiv.org/abs/1311.2209}{Spectral measures associated with the factorization of the Lebesgue measure on a set via convolution}, Theorem 2.2.
 \bibitem{lewis} T.~Lewis, \href{https://doi.org/10.2307/3212219}{The factorisation of the rectangular distribution}, \emph{J. Appl. Probab.} 4 (1967), 529 to 542.
 \bibitem{weighted} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25138893}{When nearly maximal weighted sumsets fill arithmetic progressions}, version 2 (2026).

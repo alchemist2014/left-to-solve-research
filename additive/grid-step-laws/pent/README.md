@@ -1,0 +1,9 @@
+# Five-term divisibilities and a second proof for five digits
+
+Run `sh replay.sh` on Linux with Bubblewrap, Python 3.9 or later and GNU cmp. The runner uses only the standard library inside a network-isolated sandbox. It compares its output byte for byte with results.json. The option `--print` prints the JSON.
+
+The polynomial test uses the reciprocal form from Theorem 11. Its exponents are 0, v−r, v, v+r, 2v and the coefficients are 1, B, C, B, 1. It takes 1 ≤ r < v ≤ 20, gcd(r,v)=1, 1 ≤ |B|, |C| ≤ 5 and excludes a zero at one. Exact monic long division checks whether T(t^d) divides T(t)T(t^(d²)) for d=2 and d=3. The only joint survivor of 12,319 candidates is the fifth cyclotomic polynomial. This is a finite test of a step in the written proof.
+
+The separate moment calculation has no mesh approximation. The file moments.py solves for the even moments through degree 20 for the hypothetical centered input with the factor of two specified in the manuscript. The coefficient arrays for moment 2j are indexed by k for a^(2j−2k)b^(2k). A common positive denominator is cleared from all moments, so a determinant of size r is multiplied by its rth power.
+
+For the minor indexed by n, the monomials have the parity of n and degrees from zero or one up to n. Every determinant term has the same total degree D in a²,b². After division by (a²+b²)^D, the coefficient of x^k(1−x)^(D−k), where x=b²/(a²+b²), becomes a Bernstein coefficient on division by binomial(D,k). Exact midpoint subdivision produces the left and right coefficient lists. Each saved triple (depth, index, n) certifies strictly negative coefficients for the indicated determinant on the closed interval [index/2^depth, (index+1)/2^depth]. Recursing into both halves until a certificate is found gives a cover of [0,1]. The twelve rows exclude a positive law for every ratio of the two lengths in the five-digit case. Theorem 10 gives a separate analytic proof for all finite digit counts.
