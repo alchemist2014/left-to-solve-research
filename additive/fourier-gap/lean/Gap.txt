@@ -1,0 +1,32 @@
+theorem spaced (R x : ℝ) (hR : 0 < R) (i j : ℕ)
+    (hi : |(2*R)*i-x| < R) (hj : |(2*R)*j-x| < R) : i = j :=
+
+theorem avoid (s : Finset ℝ) (R : ℝ) (hR : 0 < R) :
+    ∃ j : ℕ, j ≤ s.card ∧ ∀ x ∈ s, R ≤ |(2*R)*j-x| :=
+
+theorem gap (s : Finset ℝ) (H : ℝ) (hH : 0 ≤ H) :
+    ∃ j : ℕ, j ≤ s.card^2 ∧ ∀ a ∈ s, ∀ b ∈ s, ∀ x y : ℝ,
+      |x-a| ≤ H → |y-b| ≤ H → 2 ≤ |(2*(2*H+2))*j-(x-y)| :=
+
+theorem one_interval (s t : Finset ℝ) (p : ℝ → ℝ) (H : ℝ)
+    (mass : ∑ x ∈ t, p x = 1) (pos : ∀ x ∈ t, 0 ≤ p x)
+    (cover : ∀ x ∈ t, ∃ a ∈ s, |x-a| ≤ H) :
+    ∃ a ∈ s, 1 ≤ s.card * ∑ x ∈ t, (if |x-a| ≤ H then p x else 0) :=
+
+theorem diff_mass (s : Finset ℝ) (p : ℝ → ℝ) (a H : ℝ)
+    (pos : ∀ x ∈ s, 0 ≤ p x) :
+    (∑ x ∈ s, (if |x-a| ≤ H then p x else 0))^2 ≤
+      ∑ x ∈ s, ∑ y ∈ s, (if |x-y| ≤ 2*H then p x*p y else 0) :=
+
+theorem detect (s : Finset ℝ) (p f : ℝ → ℝ) (r c : ℝ)
+    (pos : ∀ x ∈ s, 0 ≤ p x) (outside : ∀ x ∈ s, f x ≤ 0)
+    (inside : ∀ x ∈ s, |x| ≤ r → f x ≤ -c) :
+    (∑ x ∈ s, p x * f x) ≤ -c * ∑ x ∈ s, (if |x| ≤ r then p x else 0) :=
+
+theorem vanish (s : Finset ℝ) (p : ℝ → ℂ) (f : ℝ → ℂ) (z : ℝ)
+    (cut : ∀ x : ℝ, 1 ≤ |x| → f x = 0) (off : ∀ x ∈ s, 2 ≤ |z-x|) :
+    ∑ x ∈ s, p x * f (z-x) = 0 :=
+
+theorem transfer (T t u v b e : ℝ) (pos : 0 < T) (small : |t| ≤ T/2)
+    (bound : |v| ≤ b) (err : |(T+t)*u-v| ≤ e) :
+    |T*u-v| ≤ 2*e + 2*|t| * b/T :=

@@ -1,0 +1,52 @@
+{
+  "utc": "2026-12-13T23:48:42.997437+00:00",
+  "source_sha256": "cf8a92db4eb4758aa4741222b1369d83207ad7ad33c73fcf7b691aaec5d94349",
+  "frozen_sha256": "84fdcfc191f120c5114e1d39bd33587b56daa4746acac8682eba55243ce85a15",
+  "theorem_axioms": {
+    "Gap.spaced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gap.avoid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gap.gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gap.one_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gap.diff_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gap.detect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gap.vanish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gap.transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

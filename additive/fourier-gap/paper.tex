@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\supp}{supp}
+\title{A Fourier gap bound for the block count of nearly maximal sumsets}
+\author{Jamar Johnson}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A$ be a set of $n$ integers. Suppose that $A+A$ falls short of $\binom{n+1}{2}$ by $O(n^{2-\eta})$ values, for a fixed $\eta>0$. Even after $O(n^{2-\eta})$ insertions and deletions, expressing the result as a union of arithmetic progressions requires $\gg_\eta \log n/\log\log n$ progressions. The steps can all differ. The same rate holds for signed sums of any fixed order at least two and, more generally, for integer linear forms whose absolute coefficient multiplicities have a common divisor greater than one. We use a test function in a gap of a difference set. Its Fourier pairing with a shifted squared characteristic function vanishes, while a fractional power of the frequency gives a strictly negative pairing. This lets us use simultaneous approximation to polynomial precision, irrespective of the distances between the progressions.
+\end{abstract}
+
+\section{The quantitative question}
+
+For an $n$-element set $A\subset\Z$ and a union $U$ of $K\ge1$ finite arithmetic progressions put
+\[
+ D=\binom{n+1}{2}-|A+A|,\qquad E=|(A+A)\triangle U|.
+\]
+Any positive integer steps are allowed, with arbitrary integer starting points, lengths and overlaps.
+
+\begin{theorem}\label{pair}
+There is an absolute $B>0$ such that for every $n\ge1$,
+\[
+              \frac1n+\frac{D+E}{n^2}\ \ge\ (K+1)^{-BK}.
+\]
+In particular, for fixed $\eta>0$ and $D+E=O(n^{2-\eta})$, we have
+$K\gg_\eta\log n/\log\log n$ for all sufficiently large $n$.
+\end{theorem}
+
+Erd\H{o}s, S\'ark\"ozy and S\'os \cite[Problem 5]{ess} asked about blocks of consecutive integers in nearly Sidon sumsets. Exact Sidon sets have a much stronger quadratic lower bound for blocks with a common step \cite[Theorem 1]{ess}. In the regime $D=o(n^2)$, the question in \cite{prior} about a linear number of blocks was answered affirmatively by Cinna Davis \cite{davis}. For any prescribed rate tending to infinity one can keep the number of consecutive blocks below that rate for all large $n$, with $D=o(n^2)$. Thus the power saving in Theorem~\ref{pair} matters. Davis's construction and signed extension are distinct from the estimate here.
+
+The earlier quantitative estimates \cite[Theorem 4]{weighted} and \cite[Theorem 10]{rectangle} give $(\log n)^{2/3}$ for the pair problem, the latter allowing unrelated steps. We reuse the initial covering argument of \cite{rectangle} and give it here for completeness. We replace the compression of large gaps and the complex zero count by a calculation on the real frequency axis.
+
+\subsection*{Linear forms}
+Fix $h\ge2$ and nonzero integers $c_1,\ldots,c_h$. Write $S=\{\sum_i c_i x_i:x_i\in A\}$ with independent choices. Let $m_u$ be the multiplicity of the \emph{signed} coefficient $u$, and put
+\[
+ N=n^h,\quad C=\prod_u m_u!,\quad
+ V=\prod_{u:m_u>0}\binom{n+m_u-1}{m_u},\quad
+ D=V-|S|,\quad E=|S\triangle U|.
+\]
+The product for $V$ counts orbits under permutations of positions having identical coefficients. In particular $D\ge0$.
+
+\begin{theorem}\label{general}
+Suppose an integer $m\ge2$ divides $m_u+m_{-u}$ for every $u>0$. Then for some $B$ depending only on the list of coefficients,
+\[
+ \Delta:=\frac1n+\frac{D+E}{N}\ \ge\ (K+1)^{-BK}.
+\]
+Consequently $D+E=O(n^{h-\eta})$ for any fixed $\eta>0$ implies
+$K\gg_{c,\eta}\log n/\log\log n$ for large $n$.
+\end{theorem}
+
+Indeed, the last implication follows by taking logarithms and considering $K<\log n$, the other case being immediate. For $r$ plus signs and $s$ minus signs with $r+s=h$ we can take $m=h$. The benchmark is $\binom{n+r-1}{r}\binom{n+s-1}{s}$. In particular $r=2,s=0$ gives Theorem~\ref{pair}. For the weights $1,-1,2,2$ take $m=2$ and $V=n^2\binom{n+1}{2}$. The list $1,2,3,6$ does not satisfy the hypothesis.
+
+\section{A Fourier test on an empty interval}\label{fourier}
+
+Use $\widehat\phi(t)=\int e^{-itx}\phi(x)\,dx$ for functions, and the positive sign for characteristic functions. In estimates below write $k=K+1\ge2$. A polynomial bound means at most $k^b$ for a fixed exponent $b$, enlarged as necessary. All such exponents are independent of $B$ in Theorem~\ref{general}.
+
+\begin{lemma}\label{gap}
+Let $F$ be the characteristic function of a probability law $\zeta$ carried by $M$ closed intervals of radius $H\ge1$. Let $\sigma$ be the law of the difference of two independent samples, so its characteristic function is $|F|^2$. Fix $0<\alpha\le1$ and a nonnegative smooth function $\psi$ supported in $[-1,1]$ with integral one. Some translate $\phi$ of $\psi$ satisfies, for all $T>0$,
+\[
+ \frac{1}{2\pi}\int_\R\widehat\phi(t)\,T^\alpha |F(T+t)|^2\,dt=0,\qquad
+ \frac{1}{2\pi}\int_\R\widehat\phi(t)\,|t|^\alpha |F(t)|^2\,dt\le-\delta,
+\]
+where $\delta^{-1}$ is bounded by a polynomial in $M,H$ for fixed $\alpha$.
+\end{lemma}
+
+\begin{proof}
+The support of $\sigma$ lies within $2H$ of at most $M^2$ differences of centers. Set $R=2H+2$. Each such difference is within distance strictly less than $R$ of at most one of $0,2R,\ldots,2RM^2$. Choose a remaining point $z$ and set $\phi(x)=\psi(x-z)$. Its support stays at distance at least one from $\supp\sigma$. Also $\sigma([-2H,2H])\ge M^{-2}$ since one covering interval has mass at least $1/M$.
+
+Fourier inversion gives the first integral as $\int e^{iTy}\phi(y)\,d\sigma(y)=0$ before multiplication by $T^\alpha$. For the second use
+\[
+ c_\alpha=\int_0^\infty\frac{1-\cos u}{u^{1+\alpha}}\,du\in(0,\infty),\qquad
+ |t|^\alpha=c_\alpha^{-1}\int_0^\infty\frac{1-\cos(tu)}{u^{1+\alpha}}\,du.
+\]
+This is the usual fractional Laplacian calculation, cf.~\cite{kw}. Inversion changes the numerator into $\phi(y)-(\phi(y+u)+\phi(y-u))/2$ at a point $y$ of the difference law. The first term vanishes. The second integral in the assertion is therefore
+\[
+ -\frac{1}{2c_\alpha}\iint\frac{\phi(x)}{|x-y|^{1+\alpha}}\,dx\,d\sigma(y)
+ \ \le\ -\frac{1}{2c_\alpha M^2(z+2H+1)^{1+\alpha}} .
+\]
+This gives the stated bound. The interchange before inversion is justified by $\int |\widehat\phi(t)||t|^\alpha\,dt<\infty$ and $1-\cos(tu)\ge0$. After inversion the supports are separated. This covers $\alpha=1$ as well.
+\end{proof}
+
+\begin{lemma}\label{return}
+Fix $b\ge1$ and $m\ge2$. Suppose $M,H\le k^b$ in Lemma~\ref{gap}, and let
+\[
+ P(t)=\sum_{j=1}^J a_j e^{itb_j},\qquad J\le4K,\qquad
+ b_j\in\R,\quad \sum_j |a_j|\le k^b.
+\]
+If for all real $t$
+\[
+          \big|\,|t|\, |F(t)|^m-|P(t)|\,\big|\le \lambda(1+|t|)^2 ,
+\]
+then $\lambda\ge k^{-A K}$ for some $A$ depending only on $b,m$.
+\end{lemma}
+
+\begin{proof}
+Take $\alpha=2/m$ and $\phi,\delta$ from Lemma~\ref{gap}. All absolute moments of $|\widehat\phi|$ are independent of the translation. In particular $\delta\ge k^{-d}$ for some $d$ depending only on $b,m$. Assume $\lambda<k^{-A K}$. We first choose a sufficiently large integer $D_0$ depending on $b,m,d$ and the fixed test function and then choose $A$ sufficiently large in terms of these constants.
+
+For $T_0=k^{D_0}$ choose an integer multiple $T$ of $T_0$ with
+\[
+ T_0\le T\le T_0\lceil 2\pi k^{D_0+b}\rceil^{4K},
+ \qquad |P(T+t)-P(t)|\le k^{-D_0}\quad(t\in\R).
+\]
+Indeed put the fractional parts of the multiples of $(T_0 b_j/(2\pi))_j$ in equal boxes with $\lceil 2\pi k^{D_0+b}\rceil$ divisions per coordinate and subtract two in the same box. The coefficient bound gives the uniform estimate. This needs no control of $|b_j|$.
+
+We have $T\le k^{O_{b,D_0}(K)}$, so $\lambda(1+2T)^2\le k^{-D_0}$ by the choice of $A$. On $|t|\le T/2$ the two nonnegative quantities
+\[
+           (T+t)|F(T+t)|^m,\qquad |t|\,|F(t)|^m
+\]
+differ by at most $3k^{-D_0}$. Taking powers $\alpha$ costs at most $(3k^{-D_0})^\alpha$ in absolute difference by subadditivity. Multiply both powered terms by $(T/(T+t))^\alpha\le2$. Since $|u^\alpha-1|\le|u-1|$ for $u\ge0$, we obtain
+\[
+ \left|T^\alpha |F(T+t)|^2-|t|^\alpha |F(t)|^2\right|
+ \le 2(3k^{-D_0})^\alpha + 2|t|^{1+\alpha}/T.
+\]
+For $|t|>T/2$ the left side is at most $(2^\alpha+1)|t|^\alpha$. Integrating against $|\widehat\phi|/(2\pi)$ thus bounds the difference of the two integrals in Lemma~\ref{gap} by $O_\psi(k^{-\alpha D_0}+T^{-1})$, using $1<2|t|/T$ on the tail. This is less than $\delta$ for sufficiently large $D_0$, a contradiction.
+\end{proof}
+
+\section{Reduction from arbitrary progressions}
+
+We prove Theorem~\ref{general}. Suppose $\Delta<k^{-BK}$, for a sufficiently large constant $B$ to be fixed at the end. This makes any fixed polynomial in $k$ times $\Delta^{1/h}$ uniformly small. The constants below can depend on the fixed coefficients. We spell out the finite reduction, adapted from the proof of \cite[Theorem 10]{rectangle}, since a bound uniform in the progression steps is essential. Let $L=\sum_i|c_i|$.
+
+\subsection*{One progression covers a large slice}
+At most $C(|W|+D)$ ordered tuples give values in a set $W$, by orbit counting. In particular at most $C(E+D)$ tuples miss $U$. If $B'\subset A$ lies in a progression of $\ell$ terms, summing the ranges of the signed indices gives
+\[
+                   |B'|^h\le C(1+L(\ell-1)+D).
+\]
+Write $U=\bigcup_{j=1}^K P_j$ with steps $d_j>0$, choosing a longest progression $P_1$ of step $d$. Every $P_j$ has at most $2N$ points. Since $V\ge N/C$, the first has $\gg N/K$ points, and deleting the $E$ possible errors still leaves $\gg N/K$ distinct outputs. Fixing all but the first input by averaging, we find $B_1\subset A$, $|B_1|\ge an/K$ for some fixed $a>0$, and $c_1 B_1+b_0\subset P_1$ for a fixed $b_0$.
+
+Call $j$ compatible if $\max(d,d_j)/\gcd(d,d_j)\le R_0=A_0K^{2h}$ for a sufficiently large constant $A_0$. For any fixed remaining inputs and any incompatible $j$, the first inputs in $B_1$ giving an output in $P_j$ lie in a progression of at most $1+2N/R_0$ terms. Indeed intersect the two translated progressions in the $c_1 x_1$ coordinate. The spacing is the least common multiple and the span is bounded by the smaller span. Pulling back through $c_1$ can only shorten the progression. By the last display all incompatible progressions together account for at most
+\[
+ K n\left[C\left((1+D)/N+2L/R_0\right)\right]^{1/h}
+         \le an/(2K)
+\]
+choices in $B_1$. A fibre with no compatible hit from $B_1$ thus loses at least $an/(2K)$ tuples. Averaging over $x_3,\ldots,x_h$ (an empty list if $h=2$), we can fix their contribution $b'$ so that for all but $O(K\Delta)n$ marks $x$ in position two,
+\[
+                      c_2 x\in P_j-P_1+b_0-b'
+                  \quad\text{for some compatible } j.
+\]
+These sets lie in at most $K$ intervals of length $2(1+R_0)dN$ and at most $K R_0$ residue classes modulo $d$, using the single class modulo $\gcd(d_j,d)$ for each $j$.
+
+\subsection*{Trimming the target}
+Consequently all but $O(K\Delta)N$ points of $c_2 S$ lie in a cover of $m_0=K^h$ intervals of length $W=2L(1+R_0)dN$ and also in a cover of at most $R_1=(K R_0)^h$ classes modulo $d$. Just form the weighted sums of the two input covers. The fraction of tuples using a discarded mark is at most $h$ times the fraction of exceptional marks. The same two covers work for $c_2 U$ with the same order of error.
+
+A progression in $c_2 U$ with length $\ell$ and step $t<d/(2R_1)$ meets these classes in at most $R_1(1+\ell\gcd(t,d)/d)\le R_1+\ell/2$ points. Hence $\ell\le 2R_1+O(K\Delta)N$. Discard every such progression. Merge the covering intervals across gaps at most $W$. Each component has length at most $2m_0 W$. If a progression of step $t$ meets two components, it has at least $W/t-1$ terms outside the cover, and at most $m_0(1+W/t)$ inside. Its size is therefore at most a polynomial times $\Delta N$, using $1\le\Delta N$. Discard it too. Clip each remaining progression to the sole component it meets, discarding it if it meets none. This gives $U'$ consisting of at most $K$ progressions of steps at least $d/(2R_1)$, with
+\[
+              |c_2 S\triangle U'|\le k^{O(1)}\Delta N.
+\]
+
+\subsection*{The real-frequency estimate}
+Scale the input marks to $c_2 A/(dN)$. Move every exceptional mark to one covered mark, which exists by smallness. Let $f$ be the characteristic function of a uniform draw with these multiplicities retained. Its law is carried by $K$ intervals of polynomial length, with unrestricted locations.
+
+The weighted output law differs in total absolute mass from the measure giving weight $C/N$ to each point of $U'/(dN)$ by at most $k^{O(1)}\Delta$. Indeed, before moving marks compare ordered tuple counts with $C$ times the orbit counts. Their absolute discrepancy sums to $CV-N=O(N/n)$ since each orbit has size at most $C$. Collapsing multiple orbits at a value costs $CD$ and changing the support costs $C|c_2S\triangle U'|$. Divide by $N$. The change of marks then costs at most twice the probability of using any exceptional mark.
+
+In each component cut the integer line at the first point and one past the last point of every retained progression. In the resulting half-open pieces with active progressions the target is a union of residue classes. Their union has a periodic density $\rho\le 2K R_1/d$. The count on any subinterval differs from its length times $\rho$ by at most $2^K$, by inclusion-exclusion, since every nonempty intersection is one residue class. There are at most $2K$ active pieces and each has polynomial length after division by $dN$, including the extra mesh at its right end.
+
+On these scaled pieces use constant densities $Cd\rho$ to define a measure $\nu$. Thus
+\[
+ P(t)=it\int e^{itx}\,d\nu(x)
+\]
+is a sum of at most $4K$ endpoint exponentials with polynomial total absolute coefficient sum. Within any one piece the cumulative mass discrepancy with the scaled counting measure is at most $C2^K/N$. Integration by parts costs at most this bound times $1+|t|$ times a polynomial, independently of the location of the piece. Consequently for all $t\in\R$,
+\[
+       \left|it\prod_{i=1}^h f(c_i t)-P(t)\right|
+                   \le k^{O(1)} 2^K\Delta(1+|t|)^2.
+\]
+
+Now put $F(t)=\prod_{u>0}f(ut)^{(m_u+m_{-u})/m}$, omitting zero exponents. This is the characteristic function of a sum of $h/m$ independent dilated inputs, supported on at most $K^{h/m}$ intervals of polynomial length. Conjugation at negative frequencies gives $\prod_i |f(c_i t)|=|F(t)|^m$. Apply Lemma~\ref{return} by the reverse triangle inequality to get
+\[
+                       k^{O(1)}2^K\Delta\ge k^{-A K}.
+\]
+Here $A$ is independent of $B$. Taking $B$ sufficiently large gives the contradiction and proves Theorem~\ref{general}.\hfill$\square$
+
+\section*{Scope, verification and AI use}
+
+The proof leaves open the optimal rate under power-saving loss. It does not provide a quantitative estimate for every list covered by the earlier obstruction in \cite{rectangle}. The restriction $m\ge2$ ensures a nonlocal kernel. For $m=1$ the power would be two and the operator would be local.
+
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/fourier-gap-v1/additive/fourier-gap}{verification archive} includes eight Lean theorems. These cover the choice of a gap, mass within twice the interval radius, a finite weighted inequality, vanishing on the gap and the real transfer estimate for $\alpha=1$. The separate cyclic check tests all $2\,032$ nonempty subsets for orders 3 through 10, including $50\,800$ signed identities and $8\,128$ identities with nonunit coefficients. It also tests 100 half-period returns on larger cycles. These are finite analogues. The Fourier inversion, recurrence argument and full theorem are written proofs.
+
+The author directed the research. OpenAI Codex (GPT-6) developed the arguments, code, partial Lean formalization and manuscript. Separate AI passes examined the proof and designed the cyclic checks. Independent human review has not been confirmed.
+
+\begin{thebibliography}{9}
+\bibitem{davis} C.~Davis, \href{https://github.com/1337isnot1337/solved-conjectures/tree/830dca49cbc4ed0c1908702b8ac194e28962661e/results/johnson-nearly-sidon-blocks}{Arbitrarily slow growth of the block count in almost maximal sumsets}, GitHub, commit \texttt{830dca49c} (2026).
+\bibitem{ess} P.~Erd\H{o}s, A.~S\'ark\"ozy and V.~T.~S\'os, \href{https://doi.org/10.1006/jnth.1994.1040}{On sum sets of Sidon sets, I}, \emph{J. Number Theory} 47 (1994), 329 to 347. Problem 5, p.~346.
+\bibitem{prior} J.~Johnson, \href{https://doi.org/10.5281/zenodo.24808802}{How many blocks can the sums of a nearly Sidon set form?}, preprint, version 2 (2026).
+\bibitem{weighted} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25138893}{When nearly maximal weighted sumsets fill arithmetic progressions}, version 2 (2026).
+\bibitem{rectangle} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25168371}{Bounded unions of progressions cannot approximate nearly maximal sums of prime dilates}, version 8 (2026).
+\bibitem{kw} M.~Kwa\'snicki, \href{https://arxiv.org/abs/1507.07356}{Ten equivalent definitions of the fractional Laplace operator}, arXiv:1507.07356.
+\end{thebibliography}
+\end{document}
