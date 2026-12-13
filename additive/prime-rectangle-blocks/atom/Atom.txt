@@ -1,0 +1,31 @@
+def wave {N : ℕ} [NeZero N] (f : ZMod N → ℝ) (k : ZMod N) : ℂ :=
+
+def move {N : ℕ} [NeZero N] (a : ZMod N) (f g : ZMod N → ℝ) (x : ZMod N) : ℝ :=
+
+def law {N : ℕ} [NeZero N] (f : ZMod N → ℝ) (w : List (ZMod N)) : ZMod N → ℝ :=
+
+theorem wave_move {N : ℕ} [NeZero N] (a : ZMod N) (f g : ZMod N → ℝ) (k : ZMod N) :
+    wave (move a f g) k = wave f (a*k) * wave g k :=
+
+theorem vanish {N : ℕ} [NeZero N] (f : ZMod N → ℝ) (w : List (ZMod N)) (k : ZMod N)
+    (hit : ∃ a ∈ w, wave f (a*k) = 0) : wave (law f w) k = 0 :=
+
+theorem characteristic {N : ℕ} [NeZero N] (f : ZMod N → ℝ)
+    (pos : ∀ x, 0 ≤ f x) (prob : ∑ x, f x = 1) (k : ZMod N) :
+    ‖wave f k‖ ≤ 1 :=
+
+theorem bounded {N : ℕ} [NeZero N] (f : ZMod N → ℝ) (w : List (ZMod N))
+    (pos : ∀ x, 0 ≤ f x) (prob : ∑ x, f x = 1) (k : ZMod N) :
+    ‖wave (law f w) k‖ ≤ 1 :=
+
+theorem nonneg {N : ℕ} [NeZero N] (f : ZMod N → ℝ) (w : List (ZMod N))
+    (pos : ∀ x, 0 ≤ f x) : ∀ x, 0 ≤ law f w x :=
+
+theorem source {N : ℕ} [NeZero N] (f : ZMod N → ℝ) (w : List (ZMod N))
+    (pos : ∀ x, 0 ≤ f x) : f 0 ^ w.length ≤ law f w 0 :=
+
+theorem atom_bound {N : ℕ} [NeZero N] (f : ZMod N → ℝ) (w : List (ZMod N))
+    (S T : Finset (ZMod N)) (pos : ∀ x, 0 ≤ f x) (prob : ∑ x, f x = 1)
+    (spectral : ∀ k ∈ S, wave f k = 0)
+    (cover : ∀ k, k ∉ T → ∃ a ∈ w, a*k ∈ S) :
+    (N : ℝ) * f 0 ^ w.length ≤ T.card :=

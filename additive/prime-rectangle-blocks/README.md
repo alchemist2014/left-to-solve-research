@@ -12,7 +12,15 @@ Theorem 2 applies to rectangular arrays of powers of two distinct primes, with a
 
 Theorem 3 is the underlying probability result. Independent compactly supported variables having the same Fourier magnitude at each frequency cannot give a finite step density with rational ratios of nonzero heights when summed with these prime rectangle weights. The proof permits arbitrary real breakpoints.
 
-## Version 3 extends the range of weights
+## Version 4 covers every pair of coprime bases
+
+For example, take 1, 30, 1001 and 30030. Neither 30 nor 1001 has a prime power divisor exceeding its square root. Theorem 15 uses every prime of each base together and gives the same obstruction for this example as for 1, 2, 3 and 6.
+
+* **Theorem 15** covers all products of powers of two or more pairwise coprime integer bases greater than one. For each base take a finite set of nonnegative exponents containing zero and at least one other exponent. Include every combination. The result permits fixed further multipliers and separate signs. The theorem also gives a sufficient condition for weights with additional factors.
+* **Corollary 16** allows some factors shared between bases. For each base P take its largest divisor B coprime to all the other bases. If there are m products and r exponents on this axis, require B > 1 and P < B^(m/r) on every axis. The general classification remains open.
+* The proof turns a pattern of forced Fourier zeros into a nonnegative function on a finite cyclic group. Its value at zero is large enough to control the signs when the resulting identities are combined. See the [finite tests](kernels/), [Lean point probability bound](atom/Atom.lean#L99) and [Matolcsi and Ruzsa on finite duality](https://arxiv.org/pdf/1207.1781#page=6).
+
+## [Version 3](https://doi.org/10.5281/zenodo.25154228) extends the range of weights
 
 * **Theorem 12** applies when the powers of selected primes in the weights run over a Cartesian product. The largest weight must be the top corner and the other prime factors must satisfy the size conditions in the paper. The proof sums Fourier identities over a simplex. For primes shared among several directions, averaging over additional powers restores a sign that can otherwise fail.
 * **Corollary 13** includes 1, 4, 9, 36 and the eight subset products of 26,000, 9,504 and 34,425. For four weights 1, P, Q, PQ it suffices that P and Q each have a prime power divisor exceeding the square root of that base, with the corresponding prime absent from the other base. For instance take P = 20, Q = 14.
@@ -46,9 +54,10 @@ sh periodic/replay.sh
 sh strides/replay.sh
 sh composite/replay.sh
 sh shared/replay.sh
+sh kernels/replay.sh
 ~~~
 
-The check compares two order calculations across 39,393 tables in the two-by-two setting and 4,096 cases for rectangles with each side from 2 through 5. It also verifies finite Fourier mass identities and strict growth bounds. See [exact ranges and methods](checks/README.md) and [results](checks/results.json). The [step checks](steps/) include 157,248 preimages and 32,952 conditional tests across six examples. Three satisfy the full hypothesis of Lemma 4. The [periodic checks](periodic/) cover 970,786 residue prefixes, both gap conventions and 17,849 pieces across 2,327 progression families. The [stride tests](strides/) compare 5,167,116 entries and test cumulative gaps. The [composite tests](composite/) include 581,373 local checks of the clipped power rule and 519 exact center coefficients in two dimensions. The [shared-prime tests](shared/) include all 1,100 legal binary arrays in the stated four-window range. The arithmetic checks cover specified finite cases. Some include controls from earlier versions.
+The check compares two order calculations across 39,393 tables in the two-by-two setting and 4,096 cases for rectangles with each side from 2 through 5. It also verifies finite Fourier mass identities and strict growth bounds. See [exact ranges and methods](checks/README.md) and [results](checks/results.json). The [step checks](steps/) include 157,248 preimages and 32,952 conditional tests across six examples. Three satisfy the full hypothesis of Lemma 4. The [periodic checks](periodic/) cover 970,786 residue prefixes, both gap conventions and 17,849 pieces across 2,327 progression families. The [stride tests](strides/) compare 5,167,116 entries and test cumulative gaps. The [composite tests](composite/) include 581,373 local checks of the clipped power rule and 519 exact center coefficients in two dimensions. The [shared-prime tests](shared/) include all 1,100 legal binary arrays in the stated four-window range. The [kernel tests](kernels/) cover 288 offset cases, 14 phase masks and 512 arbitrary order-mask tests on the group of order 36. Each gives matching feasible probability and kernel values using exact arithmetic. The arithmetic checks cover specified finite cases. Some include controls from earlier versions.
 
 The partial Lean 4.33.1 formalization uses Mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. In an existing project with this setup run the following commands from the extracted archive, with the project environment available.
 
@@ -67,16 +76,19 @@ python3 -I boundary/replay_lean.py > ReplayBoundary.lean
 lake env lean -j1 ReplayBoundary.lean
 python3 -I corners/replay_lean.py > ReplayCorners.lean
 lake env lean -j1 ReplayCorners.lean
+python3 -I atom/replay_lean.py > ReplayAtom.lean
+lake env lean -j1 ReplayAtom.lean
 ~~~
 
-Each reader checks source and statement hashes and emits the source with axiom queries. Compare the reports with [Inverse.json](inverse/Inverse.json), [Orders.json](orders/Orders.json) and [MassLimit.json](masslimit/MassLimit.json). Those 12 theorems concern the two-by-two case. They verify stabilization and recovery of the window recurrence, existence of an active parity class under the stated hypotheses, and the mass inequalities through the contradiction at arbitrarily small lengths. Five more theorems in [Capture.json](capture/Capture.json) verify the reduced indices, their multiplicative triangle inequality, the counting step and the final real inequality in Lemma 4. These use the stated bounds as hypotheses. Version 3 adds 14 theorems.
+Each reader checks source and statement hashes and emits the source with axiom queries. Compare the reports with [Inverse.json](inverse/Inverse.json), [Orders.json](orders/Orders.json) and [MassLimit.json](masslimit/MassLimit.json). Those 12 theorems concern the two-by-two case. They verify stabilization and recovery of the window recurrence, existence of an active parity class under the stated hypotheses, and the mass inequalities through the contradiction at arbitrarily small lengths. Five more theorems in [Capture.json](capture/Capture.json) verify the reduced indices, their multiplicative triangle inequality, the counting step and the final real inequality in Lemma 4. These use the stated bounds as hypotheses. Version 3 adds the first 14 theorems in the table. Version 4 adds the last seven.
 
 | Source | Count | Scope |
 | --- | ---: | --- |
 | [Profile](profile/Profile.lean#L80) | 7 | Two axes with arbitrary positive strides and window sizes, including factorization under the cutoff and stability conditions |
 | [Boundary](boundary/Boundary.lean#L53) | 4 | Finite telescoping and truncation in two dimensions before averaging over additional primes |
 | [Corners](corners/Corners.lean#L32) | 3 | Local incompatibility of two changes in a binary array with one mark per window |
+| [Atom](atom/Atom.lean#L99) | 7 | Point probability bound for arbitrary finite cyclic groups and any list of dilations satisfying the Fourier covering condition |
 
-The 31 Lean theorems verify parts of the proofs. The input-set arguments, compression, complex analysis, general averaging and final asymptotic bounds remain written mathematics.
+The 38 Lean theorems verify parts of the proofs. The input-set arguments, compression, complex analysis, general averaging, linear programming duality and final asymptotic bounds remain written mathematics.
 
 The author directed the research. OpenAI Codex (GPT-6) developed the proofs, code, partial formalization and manuscript. Separate AI passes examined the arguments. No independent human review has been confirmed. [License](LICENSE)
