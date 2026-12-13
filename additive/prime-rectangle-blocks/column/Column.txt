@@ -1,0 +1,20 @@
+theorem finish (f : ℕ → ℕ) (binary : ∀ i, f i ≤ 1)
+    (early : ∃ i, f i = 0) (tail : ∃ N, ∀ i, N ≤ i → f i = 1) :
+    ∃ k, f k = 0 ∧ ∀ u, f (k+1+u) = 1 :=
+
+theorem ray_shift (a : ℕ → ℕ → ℕ) (h : ℕ)
+    (rec : ∀ i j, a (i+h) (j+1) + a i j = 1)
+    (i j k : ℕ) :
+    a (i+2*h*k) (j+2*k) = a i j :=
+
+theorem column (a : ℕ → ℕ → ℕ) (h : ℕ)
+    (rec : ∀ i j, a (i+h) (j+1) + a i j = 1)
+    (y : ℕ) (early : ∃ i, a i y = 0)
+    (tail : ∃ N, ∀ i, N ≤ i → a i y = 1) :
+    ∃ i, a i y = 0 ∧ ∀ k,
+      (∀ u, a (i+1+u+2*h*k) (y+2*k) = 1) ∧
+      a (i+h+2*h*k) (y+1+2*k) = 1 :=
+
+theorem peak (p b q : ℕ) (two : 2 ≤ p) (size : 2 ≤ b)
+    (lo : p^(b-2) < q) (hi : q < p^b) :
+    p^b * q < (p * min q (p^(b-1)))^2 :=

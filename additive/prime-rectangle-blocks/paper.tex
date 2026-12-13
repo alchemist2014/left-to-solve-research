@@ -14,11 +14,11 @@
 \DeclareMathOperator{\supp}{supp}
 \title{Bounded unions of progressions cannot approximate nearly maximal sums of prime dilates}
 \author{Jamar Johnson}
-\date{Version 5, December 13, 2026}
+\date{Version 6, December 13, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For every fixed $K$, if $A$ is a sufficiently large set of $n$ integers, then the loss from $n^4$ distinct elements in $A+2A+3A+6A$ plus the number of edits needed to reach a union of $K$ arithmetic progressions is at least $\delta_K n^4$, for some $\delta_K>0$. Each progression can have a different step. The proof allows independent signs. We prove a more general obstruction when the valuations of the weights at a list of primes form a Cartesian product and the remaining factors satisfy an explicit size condition. A finite Fourier argument with linear programming duality covers all pairwise coprime integer bases greater than one, with arbitrary finite exponent sets containing zero and at least two elements on each of at least two axes. For two bases it suffices that each have a prime divisor absent from the other. We also give necessary divisibilities ordered by the ratios of prime valuations, and exclude $1,p,p^2q,p^3q$ for every pair of distinct primes $p,q$. We compress the finite sets to a compact probability law. From a hypothetical step density we extract an array of Fourier zeros. These force a uniform upper bound on interval masses with an exponent strictly larger than the value allowed by the density at the edge of its support. Separately, for ordinary pair sums with deficit $\binom{n+1}{2}-|A+A|$ and edit count both $O(n^{2-\eta})$ for fixed $\eta>0$, we prove that at least a constant times $(\log n)^{2/3}$ progressions are needed, also with unrelated steps.
+For every fixed $K$, if $A$ is a sufficiently large set of $n$ integers, then the loss from $n^4$ distinct elements in $A+2A+3A+6A$ plus the number of edits needed to reach a union of $K$ arithmetic progressions is at least $\delta_K n^4$, for some $\delta_K>0$. Each progression can have a different step. The proof allows independent signs. We prove a more general obstruction when the valuations of the weights at a list of primes form a Cartesian product and the remaining factors satisfy an explicit size condition. A finite Fourier argument with linear programming duality covers all pairwise coprime integer bases greater than one, with arbitrary finite exponent sets containing zero and at least two elements on each of at least two axes. For two bases it suffices that each have a prime divisor absent from the other. We also give necessary divisibilities ordered by the ratios of prime valuations, and exclude $1,p,p^2q,p^3q$ for every pair of distinct primes $p,q$. A Chinese remainder construction also excludes $1,p^a,p^4q,p^{a+4}q$ for all positive integers $a$. We compress the finite sets to a compact probability law. From a hypothetical step density we extract an array of Fourier zeros. These force a uniform upper bound on interval masses with an exponent strictly larger than the value allowed by the density at the edge of its support. Separately, for ordinary pair sums with deficit $\binom{n+1}{2}-|A+A|$ and edit count both $O(n^{2-\eta})$ for fixed $\eta>0$, we prove that at least a constant times $(\log n)^{2/3}$ progressions are needed, also with unrelated steps.
 \end{abstract}
 
 \section{The block question}
@@ -44,7 +44,7 @@ Kiss and S\'andor \cite{ks} study exact unique representations of all nonnegativ
 
 The \href{https://doi.org/10.5281/zenodo.25153088}{first version} treated progressions of one common step. Section~\ref{steps} removes this restriction by bounding the reduced ratios of the steps of long progressions. For the quantitative pair-sum estimate, splitting progressions after taking a least common multiple would cost too many pieces. Section~\ref{quantsec} instead works directly with the periodic density on each interval between endpoints.
 
-The \href{https://doi.org/10.5281/zenodo.25153683}{second version} added the unrelated steps and the quantitative pair estimate. The \href{https://doi.org/10.5281/zenodo.25154228}{third version} added the Cartesian criterion in Section~\ref{cartesian} and the comparison at two shared primes in Section~\ref{coupled}. The \href{https://doi.org/10.5281/zenodo.25154559}{fourth version} grouped prime factors in Section~\ref{groups}. Starting in Section~\ref{ray}, we now treat further overlapping bases by comparing the two marginal arrays and by constructing orthogonal exponential systems. The short interval argument for the original four weights remains in the main text.
+The \href{https://doi.org/10.5281/zenodo.25153683}{second version} added the unrelated steps and the quantitative pair estimate. The \href{https://doi.org/10.5281/zenodo.25154228}{third version} added the Cartesian criterion in Section~\ref{cartesian} and the comparison at two shared primes in Section~\ref{coupled}. The \href{https://doi.org/10.5281/zenodo.25154559}{fourth version} grouped prime factors in Section~\ref{groups}. The \href{https://doi.org/10.5281/zenodo.25160623}{fifth version} treated overlapping bases starting in Section~\ref{ray}. Section~\ref{horizontal} adds a construction with two prescribed valuations per digit difference. The short interval argument for the original four weights remains in the main text.
 
 \section{Rectangular arrays of prime powers}
 Let $p,q$ be distinct primes and $r,s\ge2$. Let $T$ be a nonempty finite list of positive integers. Consider all the coefficients
@@ -1086,8 +1086,65 @@ Finally truncate to $i\log N+j\log M_0\le\log(1/|I'|)-C_4$ for short arcs $I'$ a
 \paragraph{Finite survey.}
 There are $32\,334$ multiplicatively independent pairs $2\le P<Q\le256$, after removing 51 pairs of a single slope. With $r=s=2$, the following tests give the obstruction for $32\,278$ of them. Theorem~\ref{grouped} covers $19\,692$ coprime pairs. Of the remaining pairs, $7\,870$ fail a single-prime test and another $4\,520$ fail the ordered comparison of Theorem~\ref{orientation}. The $252$ left have exactly two slopes and so have the form $P=D_0^aE_0^c$, $Q=D_0^bE_0^d$ above, using the reduced vectors $(a,b),(c,d)$ and collecting the common powers within each group. Theorem~\ref{cone} applies to $159$ of them with this partition. The small-$q$ condition of Theorem~\ref{digit} gives another 37, allowing interchange of the bases. The remaining 56 pairs, beginning with $(2,80)$, are listed in the archive. This counts sufficient tests only. In particular we make no assertion of existence for those pairs.
 
+\section{A second construction using the last active zero}\label{horizontal}
+
+In Theorem~\ref{digit} we found a final run of ones in a column. Looking along a row instead gives a different range. We use the Chinese remainder theorem to arrange two valuations of each difference.
+
+\begin{theorem}\label{second}
+Let $P=p^a$ and $Q=p^b q$ where $p,q$ are distinct primes and $a,b$ are positive integers. The conclusions of Theorem~\ref{digit} also hold for
+\[
+                       p<q,\qquad p^{b-2}<q<p^b.
+\]
+In particular they hold for every $a\ge1$ and every pair of distinct primes when $b=4$.
+\end{theorem}
+
+\begin{proof}
+We may assume $b/\gcd(a,b)$ even by Theorem~\ref{orientation}. Then $b$ is even. Use the notation and diagonal recurrence \eqref{diag} in the proof of Theorem~\ref{digit}. There is an active column whose eventual value as $y$ grows is zero, since the eventual values on active columns alternate under adding $b$. Fix such a column. Choose $y$ large enough that its entry is zero and $Y_\infty(y)=1$. This is possible because $Y_\infty(y)+Y_\infty(y+1)=1$. At this fixed $y$, by \eqref{margin} and \eqref{both}, every sufficiently large active column has entry one. Let $x_0$ be the last \emph{active} column with entry zero at $y$.
+
+There are $b$ active columns in $[x_0+1,x_0+2b]$, all with value one at $y$. One of them, $x_0+b$, also has value one at $y+1$ by \eqref{diag}. Let $E$ be the positions of the active columns relative to $x_0+1$, so $e_*=b-1\in E$. Put $D=p^{2b}q^2$ and scale each site law by $p^{x_0+1}q^y/\xi$. The zeros of each scaled transform include all $D^k n$ for $k\ge0$ where $n\ne0$ satisfies
+\begin{equation}\label{crtdiff}
+ \big(v_p(n)\in E,\ v_q(n)=0\big)
+       \qquad\text{or}\qquad
+ \big(v_p(n)=e_*,\ v_q(n)=1\big).
+\end{equation}
+Indeed the two sites of the valuation array used here shift by $(2b,2)$ at every scale.
+
+Put $L_0=\min(q,p^{b-1})$. Choose $L_0$ distinct vectors of base-$p$ digits on $E\setminus\{e_*\}$ and label them by $0\le u<L_0$. Write $d_e(u)$ for their entries. For each $u$ and each $0\le j<p$, take the unique integer $0\le t<D$ satisfying
+\[
+ \begin{aligned}
+ t&\equiv j p^{e_*}+\sum_{e\in E\setminus\{e_*\}} d_e(u)p^e
+                       &&\pmod {p^{2b}},\\
+ t&\equiv (L_0-1-u)+q\big((u+j)\bmod q\big)&&\pmod {q^2}.
+ \end{aligned}
+\]
+If the labels $u$ differ, the difference is a unit at $q$ and its $p$-valuation is the least differing digit position, which lies in $E$. If only $j$ differs, then $p<q$ ensures different second digits at $q$, so the valuations are $e_*$ and one. This gives $pL_0$ distinct digits. Both alternatives in \eqref{crtdiff} persist on adding any multiple of $D$. Therefore all nonzero differences of distinct base-$D$ words give orthogonal exponentials as in Theorem~\ref{digit}.
+
+The needed inequality is $(pL_0)^2>p^b q$. For $L_0=q$ this follows from $q>p^{b-2}$, and for $L_0=p^{b-1}$ from $q<p^b$. The same interval estimate and endpoint contradiction prove the assertion. For $b=4$, Theorem~\ref{digit} covers $q<p^2$ and $q>p^4$, and neither boundary is prime. This leaves exactly the range just proved.
+\end{proof}
+
+\paragraph{Higher powers of the second prime.}
+More generally take $Q=p^b q^h$ for any positive integer $h$. We claim the same obstruction when
+\[
+                       p<q,\qquad p^{b-2}<q^h<p^b .
+\]
+As above we can assume $b/\gcd(a,b)$ even. The proof of Theorem~\ref{digit} now has vertical shift $h$ in place of one. In particular $X$ is $b$-periodic by Section~\ref{wedge}. On active columns $g(x+b,y+h)=1-g(x,y)$, and $g(x+2b,y+2h)=g(x,y)$. The limit $B(x)$ at large $y$ exists for the same first-coordinate reason, alternating under $x\mapsto x+b$ on the active columns. The eventual value $Y_\infty(y)$ along active columns as $x$ grows satisfies $Y_\infty(y)+Y_\infty(y+h)=1$.
+
+Call a row $y$ selected when $Y_\infty(y)=1$. On each sufficiently large selected row the last active zero $m(y)$ exists by the preceding argument. We have $m(y+2h)=m(y)+2b$. Indeed the right side gives an active zero, and any later one would have a later predecessor on row $y$. Choose a sufficiently large selected $y_*$ maximizing $m(y)-by/h$ among the eventual selected residue classes modulo $2h$. There are exactly $h$ selected rows in $[y_*-h+1,y_*+h]$. None is the final row. For each such $y$,
+\[
+                m(y)-m(y_*)\le b(y-y_*)/h < b .
+\]
+Let $M$ be the maximum of these $h$ last positions. On all the selected rows every active column in $[M+1,M+2b]$ has entry one. These $b$ active columns include $m(y_*)+b$, since $m(y_*)\le M<m(y_*)+b$. At that column the final row $y_*+h$ also has entry one.
+
+Use the modulus $D=p^{2b}q^{2h}$ and the scale $p^{M+1}q^{y_*-h+1}/\xi$. On the $p$ side encode up to $L_0=\min(q^h,p^{b-1})$ different vectors on the ordinary positions, with an additional digit $0\le j<p$ at the distinguished column $m(y_*)+b$, using positions relative to $M+1$. On the $q$ side encode the same labels injectively in the $h$ selected positions relative to $y_*-h+1$, placing $j$ at the last position $2h-1$ and zero elsewhere. This is possible since $p<q$. Take the Chinese remainder representatives in $[0,D)$. For different labels the least differing $q$ position is selected and the least differing $p$ position is active. For equal labels the two valuations pick the distinguished column and final row. This persists under adding any multiple of $D$, and the diagonal shift gives the required zeros for all scales. Now $(pL_0)^2>p^b q^h$ by the same two cases. The interval argument and the finite reduction apply.
+
+For the first construction with $P=2$ and $Q=80$ the positions are $1,3,5,7$. Taking the first five binary vectors in increasing numerical order with the lowest position least significant gives the following ten base-$6400$ digits in sorted order.
+\[
+        258,\ 1312,\ 1920,\ 2304,\ 2346,\ 3338,\ 4392,\ 5000,\ 5384,\ 5666 .
+\]
+Here $10^4>6400$, giving the interval exponent $\log 10/\log 6400>1/4$. For the preceding survey this construction covers another 24 pairs. One base is $2^a$ for $a\in\{1,2,3,5,6,7\}$ and the other is $16q$ for $q\in\{5,7,11,13\}$, in either order with the smaller base listed first. The higher-power argument further covers $2^a,144$ for the same six exponents, since $144=2^4 3^2$. This brings the count to $32\,308$ of $32\,334$ independent pairs. The remaining 26 are simply the ones left by these tests.
+
 \section*{Verification and AI use}
-The \href{https://github.com/alchemist2014/left-to-solve-research/tree/prime-rectangle-blocks-v5/additive/prime-rectangle-blocks}{source and verification archive} contains twelve Lean theorems for the case $p=2,q=3,r=s=2$. Four verify the finite inverse identity, cutoff, stabilization and recovery of the window equation. Three check periodicity and the existence of an active parity class under the stated nonnegativity and boundary hypotheses. Five check the real inequalities from the sixth-root relation through the iteration with exponent $2/7$. In the last formal statement $x$ is a normalized length and the lower bound is $cx\le M(1)^4$. For different site laws one may take the largest of their four endpoint interval masses and use that site's entire array at each length, with the interval length enlarged to the same common upper bound. More precisely, take $x=6\lambda\epsilon$ and the common length $\lambda\epsilon$ in the scaled laws. The linear mass bound from below at the output edge implies that at least one of those four interval masses has fourth power at least $cx$ for a fixed $c>0$. This gives the formal witness at arbitrarily small positive $x$. The compression, the holomorphic and Fourier arguments, and the general prime and rectangle parameters are written proofs.
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/prime-rectangle-blocks-v6/additive/prime-rectangle-blocks}{source and verification archive} contains twelve Lean theorems for the case $p=2,q=3,r=s=2$. Four verify the finite inverse identity, cutoff, stabilization and recovery of the window equation. Three check periodicity and the existence of an active parity class under the stated nonnegativity and boundary hypotheses. Five check the real inequalities from the sixth-root relation through the iteration with exponent $2/7$. In the last formal statement $x$ is a normalized length and the lower bound is $cx\le M(1)^4$. For different site laws one may take the largest of their four endpoint interval masses and use that site's entire array at each length, with the interval length enlarged to the same common upper bound. More precisely, take $x=6\lambda\epsilon$ and the common length $\lambda\epsilon$ in the scaled laws. The linear mass bound from below at the output edge implies that at least one of those four interval masses has fourth power at least $cx$ for a fixed $c>0$. This gives the formal witness at arbitrarily small positive $x$. The compression, the holomorphic and Fourier arguments, and the general prime and rectangle parameters are written proofs.
 
 Five further Lean theorems prove divisibility and minimality of the reduced step index, the multiplicative triangle inequality for $R_{ij}$, and the pigeonhole and real inequalities used in Lemma~\ref{ratio}. The hypotheses of the last two are expressed as bounds on counts divided by $N$. The combinatorial derivation of those hypotheses and the quantitative proof in Section~\ref{quantsec} are outside the formalization.
 
@@ -1099,11 +1156,13 @@ Two inversions of arrays with specified boundaries agree on $5\,167\,116$ tested
 
 Seven further Lean theorems, bringing the count through version 4 to 38, include the estimate $N\pi(0)^r\le |T|$ for a finite cyclic group, any list of $r$ dilations and an exceptional set $T$ outside which at least one dilated frequency is a prescribed zero. The duality, extraction of stable residues and infinite argument in Section~\ref{groups} are written proofs. Exact finite tests check 288 cases with valuation offsets, 14 phase patterns and 512 tests from all unions of nonzero order classes modulo 36 for $r=2,3$. They verify feasible probabilities and matching kernels. These finite tests make no assertion about the limiting law.
 
-Sixteen further Lean theorems bring the total to 54. Nine include propagation of the all-one ray from the binary window hypotheses and the divisibility from an all-one arithmetic progression. Seven include the transition and its persistence in the $2,12$ case, and the residue condition on differences of arbitrary distinct base-144 words with digits $0,1,4,5$. They assume the indicated recurrences and stability conditions. The order extraction, kernel arguments and interval estimates in these sections remain written proofs.
+Sixteen further Lean theorems bring the count through version 5 to 54. Nine include propagation of the all-one ray from the binary window hypotheses and the divisibility from an all-one arithmetic progression. Seven include the transition and its persistence in the $2,12$ case, and the residue condition on differences of arbitrary distinct base-144 words with digits $0,1,4,5$. They assume the indicated recurrences and stability conditions. The order extraction, kernel arguments and interval estimates in these sections remain written proofs.
 
 Among the $32\,385$ pairs $2\le P<Q\le256$, there are $4\,520$ passing the individual prime tests but failing \eqref{oriented} for $r=s=2$. This comparison measures only these criteria. Exact tests also compare $38\,400$ stabilized values with a one-dimensional inverse, check $5\,200$ orbit parameters and compute $6\,912$ signed coefficients for the restricted grid sums. Moving the maximum of a kernel away from zero can reverse the sign. For $2,12$ the tests include $39\,394$ boundary tables, of which 170 gave nonnegative windows in the reported range, and all $558\,558$ unordered differences of distinct words of the same length from one to five. The archive specifies the ranges, including synthetic arrays and negative controls.
 
 The two-boundary tests compare $4\,392$ complete coefficients with finite sums and explicit tail bounds. In one control with slope $1/2$, replacing the exponential tilt by uniform rounding changes the coefficient from $4/45$ to $-11/25$. A separate enumeration by reduced exponents and coprime factors reproduces the list of 56 pairs in the finite survey.
+
+Four more Lean theorems bring the count to 58. They check the last zero among enumerated active columns, propagation from the diagonal recurrence, the additional entry and the strict size inequality, taking the array hypotheses as inputs. Here the active columns in increasing order have indices $i=0,1,\ldots$, and adding $b$ to a column advances this index by $b/2$. The encoding, stability and analytic arguments are written proofs. Tests for the first construction in Section~\ref{horizontal} include $4\,496$ synthetic arrays, $530$ codes with $11\,089\,945$ unordered digit pairs and all $499\,500$ pairs of distinct three-digit words in the base-$6400$ example. The archive includes separate tests of higher powers and reconciles the new survey with the previous list.
 
 The author directed the research. OpenAI Codex (GPT-6) developed the arguments, programs, Lean files and manuscript. Separate AI passes tested and reviewed the proofs. The work has no confirmed independent human review. The public problem proposal and this paper come from the same research programme.
 

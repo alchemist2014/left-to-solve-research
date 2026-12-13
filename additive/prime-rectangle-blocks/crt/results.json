@@ -1,0 +1,353 @@
+{
+  "transitions": [
+    {
+      "b": 2,
+      "activity_patterns": 2,
+      "arrays": 16,
+      "relative_masks": 1
+    },
+    {
+      "b": 4,
+      "activity_patterns": 6,
+      "arrays": 384,
+      "relative_masks": 3
+    },
+    {
+      "b": 6,
+      "activity_patterns": 8,
+      "arrays": 4096,
+      "relative_masks": 4
+    }
+  ],
+  "crt": [
+    {
+      "p": 2,
+      "b": 2,
+      "primes": [
+        3
+      ],
+      "at_next_y": 2,
+      "later_block": 0,
+      "at_y": 4,
+      "codes": 1
+    },
+    {
+      "p": 3,
+      "b": 2,
+      "primes": [
+        5,
+        7
+      ],
+      "at_next_y": 18,
+      "later_block": 0,
+      "at_y": 54,
+      "codes": 2
+    },
+    {
+      "p": 5,
+      "b": 2,
+      "primes": [
+        7,
+        11,
+        13,
+        17,
+        19,
+        23
+      ],
+      "at_next_y": 300,
+      "later_block": 0,
+      "at_y": 1500,
+      "codes": 6
+    },
+    {
+      "p": 7,
+      "b": 2,
+      "primes": [
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47
+      ],
+      "at_next_y": 1617,
+      "later_block": 0,
+      "at_y": 11319,
+      "codes": 11
+    },
+    {
+      "p": 2,
+      "b": 4,
+      "primes": [
+        5,
+        7,
+        11,
+        13
+      ],
+      "at_next_y": 84,
+      "later_block": 0,
+      "at_y": 1044,
+      "codes": 12
+    },
+    {
+      "p": 3,
+      "b": 4,
+      "primes": [
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79
+      ],
+      "at_next_y": 3906,
+      "later_block": 0,
+      "at_y": 141912,
+      "codes": 54
+    },
+    {
+      "p": 2,
+      "b": 6,
+      "primes": [
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61
+      ],
+      "at_next_y": 1372,
+      "later_block": 0,
+      "at_y": 78448,
+      "codes": 48
+    },
+    {
+      "p": 2,
+      "b": 8,
+      "primes": [
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97,
+        101,
+        103,
+        107,
+        109,
+        113,
+        127,
+        131,
+        137,
+        139,
+        149,
+        151,
+        157,
+        163,
+        167,
+        173,
+        179,
+        181,
+        191,
+        193,
+        197,
+        199,
+        211,
+        223,
+        227,
+        229,
+        233,
+        239,
+        241,
+        251
+      ],
+      "at_next_y": 45793,
+      "later_block": 0,
+      "at_y": 10802572,
+      "codes": 396
+    }
+  ],
+  "example_80": {
+    "modulus": 6400,
+    "positions": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "code": [
+      258,
+      1312,
+      1920,
+      2304,
+      2346,
+      3338,
+      4392,
+      5000,
+      5384,
+      5666
+    ],
+    "word_count": 1000,
+    "at_next_y": 55500,
+    "later_block": 49500,
+    "at_y": 444000
+  },
+  "square_rows": {
+    "periodic_masks": 4,
+    "arrays": 24576,
+    "both": 8196,
+    "only_y2": 8190,
+    "only_y3": 8190
+  },
+  "square_codes": [
+    {
+      "p": 2,
+      "b": 4,
+      "primes": [
+        3
+      ],
+      "q_valuation_2": 24,
+      "pairs": 720,
+      "q_valuation_0": 504,
+      "q_valuation_1": 168,
+      "codes": 6,
+      "q_valuation_3": 24
+    },
+    {
+      "p": 3,
+      "b": 4,
+      "primes": [
+        5,
+        7
+      ],
+      "q_valuation_2": 468,
+      "pairs": 36090,
+      "q_valuation_0": 30348,
+      "q_valuation_1": 4806,
+      "codes": 12,
+      "q_valuation_3": 468
+    },
+    {
+      "p": 2,
+      "b": 6,
+      "primes": [
+        5,
+        7
+      ],
+      "q_valuation_2": 228,
+      "pairs": 25928,
+      "q_valuation_0": 22016,
+      "q_valuation_1": 3456,
+      "codes": 16,
+      "q_valuation_3": 228
+    },
+    {
+      "p": 2,
+      "b": 8,
+      "primes": [
+        11,
+        13
+      ],
+      "q_valuation_2": 2739,
+      "pairs": 1359622,
+      "q_valuation_0": 1251008,
+      "q_valuation_1": 103136,
+      "codes": 44,
+      "q_valuation_3": 2739
+    }
+  ],
+  "example_144": [
+    {
+      "modulus": 20736,
+      "bonus_exponent": 2,
+      "code": [
+        0,
+        10,
+        904,
+        1064,
+        3490,
+        6408,
+        8834,
+        8994,
+        9888,
+        9898,
+        14338,
+        15232,
+        15242,
+        15392,
+        15402,
+        16296
+      ],
+      "word_count": 256,
+      "later_block": 1920,
+      "q_valuation_2": 2176,
+      "pairs": 32640,
+      "q_valuation_0": 22848,
+      "q_valuation_1": 7616
+    },
+    {
+      "modulus": 20736,
+      "bonus_exponent": 3,
+      "code": [
+        0,
+        682,
+        3490,
+        6026,
+        6186,
+        7080,
+        8834,
+        8994,
+        9888,
+        11530,
+        12424,
+        12584,
+        14338,
+        15232,
+        15392,
+        17928
+      ],
+      "word_count": 256,
+      "later_block": 1920,
+      "q_valuation_3": 2176,
+      "pairs": 32640,
+      "q_valuation_0": 22848,
+      "q_valuation_1": 7616
+    }
+  ],
+  "cubic_slope": {
+    "slope_maximizers": 14950,
+    "assignments": 13824,
+    "q_valuation_5": 864,
+    "pairs": 45792,
+    "q_valuation_0": 13608,
+    "q_valuation_2": 15984,
+    "q_valuation_4": 2160,
+    "codes": 32,
+    "q_valuation_3": 4104,
+    "q_valuation_1": 9072
+  }
+}

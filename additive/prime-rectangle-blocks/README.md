@@ -12,7 +12,15 @@ Theorem 2 applies to rectangular arrays of powers of two distinct primes, with a
 
 Theorem 3 is the underlying probability result. Independent compactly supported variables having the same Fourier magnitude at each frequency cannot give a finite step density with rational ratios of nonzero heights when summed with these prime rectangle weights. The proof permits arbitrary real breakpoints.
 
-## Version 5 compares the prime factors of the bases
+## Version 6 uses two valuations of each difference
+
+For **1, 2, 80 and 160**, the ten digits 258, 1312, 1920, 2304, 2346, 3338, 4392, 5000, 5384 and 5666 in base 6400 produce an orthogonal family. The Chinese remainder theorem prescribes two residues for each digit. Ten choices per position give an interval exponent log(10)/log(6400) greater than 1/4.
+
+Theorem 21 and the earlier results cover 1, P, Q, PQ when P = p^a and Q = p⁴q, for every pair of distinct primes p and q and every positive integer a. The proof also covers Q = p^b q^h in the range p < q and p^(b−2) < q^h < p^b.
+
+The new construction rules out a bounded approximation for another 30 of the 56 pairs left in version 5. The combined tests cover **32,308 of the 32,334** multiplicatively independent pairs with 2 ≤ P < Q ≤ 256. The [current list](crt/remaining.json) includes the 30 new matches and the 26 pairs left by these tests. It gives no assertion of existence. [Exact checks](crt/) · [Lean](column/Column.lean#L41)
+
+## [Version 5](https://doi.org/10.5281/zenodo.25160623) compares the prime factors of the bases
 
 For 1, P, Q, PQ with P and Q greater than one, **it suffices that each base have a prime divisor absent from the other**. The bases may share other factors of any size. Theorem 18 proves this even with gapped exponent sets on two axes.
 
@@ -21,7 +29,7 @@ For 1, P, Q, PQ with P and Q greater than one, **it suffices that each base have
 * Theorem 19 handles 1, p, p²q, p³q for any distinct primes p and q. For 1, 2, 12, 24, choose the digits 0, 1, 4 and 5 in base 144. Every difference of two distinct words belongs to the forced Fourier zeros. This gives the strict exponent log(4)/log(144) > 1/4 and an exact finite optimum for the specified frequencies. The [digit tests](digits/) include the matching probability law.
 * Theorem 20 treats some cases in which all primes are shared. For 1, 288, 972, 279936 both divisibility tests pass. Two tilted averages over the boundaries of the allowed region still force the obstruction. See [checks for the two boundaries](cone/).
 
-For 2 ≤ P < Q ≤ 256 there are 32,334 multiplicatively independent pairs. These tests rule out a bounded progression approximation with vanishing relative losses for **32,278** of them. The [56 remaining pairs](rays/results.json) begin with 2 and 80. Two calculations agree on the list. It gives no evidence of existence for any remaining pair.
+For 2 ≤ P < Q ≤ 256 there are 32,334 multiplicatively independent pairs. The version 5 tests ruled out a bounded progression approximation with vanishing relative losses for 32,278 of them. The [56 pairs left in that version](rays/results.json) begin with 2 and 80. Two calculations agree on the list. It gives no evidence of existence for any remaining pair.
 
 These theorems give obstructions. The full classification of bases with shared factors remains open in this work.
 
@@ -72,6 +80,7 @@ sh rays/replay.sh
 sh wedge/replay.sh
 sh digits/replay.sh
 sh cone/replay.sh
+sh crt/replay.sh
 ~~~
 
 The check compares two order calculations across 39,393 tables in the two-by-two setting and 4,096 cases for rectangles with each side from 2 through 5. It also verifies finite Fourier mass identities and strict growth bounds. See [exact ranges and methods](checks/README.md) and [results](checks/results.json). The [step checks](steps/) include 157,248 preimages and 32,952 conditional tests across six examples. Three satisfy the full hypothesis of Lemma 4. The [periodic checks](periodic/) cover 970,786 residue prefixes, both gap conventions and 17,849 pieces across 2,327 progression families. The [stride tests](strides/) compare 5,167,116 entries and test cumulative gaps. The [composite tests](composite/) include 581,373 local checks of the clipped power rule and 519 exact center coefficients in two dimensions. The [shared-prime tests](shared/) include all 1,100 legal binary arrays in the stated four-window range. The [kernel tests](kernels/) cover 288 offset cases, 14 phase masks and 512 arbitrary order-mask tests on the group of order 36. Each gives matching feasible probability and kernel values using exact arithmetic. The arithmetic checks cover specified finite cases. Some include controls from earlier versions.
@@ -99,9 +108,11 @@ python3 -I ray/replay_lean.py > ReplayRay.lean
 lake env lean -j1 ReplayRay.lean
 python3 -I transition/replay_lean.py > ReplayTransition.lean
 lake env lean -j1 ReplayTransition.lean
+python3 -I column/replay_lean.py > ReplayColumn.lean
+lake env lean -j1 ReplayColumn.lean
 ~~~
 
-Each reader checks source and statement hashes and emits the source with axiom queries. Compare the reports with [Inverse.json](inverse/Inverse.json), [Orders.json](orders/Orders.json) and [MassLimit.json](masslimit/MassLimit.json). Those 12 theorems concern the two-by-two case. They verify stabilization and recovery of the window recurrence, existence of an active parity class under the stated hypotheses, and the mass inequalities through the contradiction at arbitrarily small lengths. Five more theorems in [Capture.json](capture/Capture.json) verify the reduced indices, their multiplicative triangle inequality, the counting step and the final real inequality in Lemma 4. These use the stated bounds as hypotheses. Version 3 adds the first 14 theorems in the table. Version 4 adds Atom. Version 5 adds Ray and Transition.
+Each reader checks source and statement hashes and emits the source with axiom queries. Compare the reports with [Inverse.json](inverse/Inverse.json), [Orders.json](orders/Orders.json) and [MassLimit.json](masslimit/MassLimit.json). Those 12 theorems concern the two-by-two case. They verify stabilization and recovery of the window recurrence, existence of an active parity class under the stated hypotheses, and the mass inequalities through the contradiction at arbitrarily small lengths. Five more theorems in [Capture.json](capture/Capture.json) verify the reduced indices, their multiplicative triangle inequality, the counting step and the final real inequality in Lemma 4. These use the stated bounds as hypotheses. Version 3 adds the first 14 theorems in the table. Version 4 adds Atom. Version 5 adds Ray and Transition. Version 6 adds Column.
 
 | Source | Count | Scope |
 | --- | ---: | --- |
@@ -111,7 +122,8 @@ Each reader checks source and statement hashes and emits the source with axiom q
 | [Atom](atom/Atom.lean#L99) | 7 | Point probability bound for arbitrary finite cyclic groups and any list of dilations satisfying the Fourier covering condition |
 | [Ray](ray/Ray.lean#L73) | 9 | From distinct phases to a ray of ones and from a ray to an orbit divisibility |
 | [Transition](transition/Transition.lean#L71) | 7 | The transition under the array hypotheses and the arbitrary-length base-144 digit difference rule |
+| [Column](column/Column.lean#L41) | 4 | Last active zero, propagation to the additional row and the strict inequality for the code size |
 
-The 54 Lean theorems verify parts of the proofs. The input-set arguments, compression, complex analysis, general averaging, linear programming duality and final asymptotic bounds remain written mathematics.
+The 58 Lean theorems verify parts of the proofs. The input-set arguments, compression, complex analysis, general averaging, linear programming duality and final asymptotic bounds remain written mathematics.
 
 The author directed the research. OpenAI Codex (GPT-6) developed the proofs, code, partial formalization and manuscript. Separate AI passes examined the arguments. No independent human review has been confirmed. [License](LICENSE)
