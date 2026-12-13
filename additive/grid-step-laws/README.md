@@ -6,7 +6,7 @@
 
 Take n distinct integers in A and use the same A in every position. There are n⁴ input tuples. If the weighted sumset A+2A+3A+6A has n⁴−o(n⁴) different values, it cannot be changed into at most five arithmetic progressions of one common step by adding or removing o(n⁴) values. Theorem 11 allows arbitrary locations, any positive integer step and every choice of signs. Theorem 7 gives the shorter argument for three progressions. The proof gives no numerical value for the positive loss constant.
 
-A further obstruction applies to any bounded number of blocks if their rescaled endpoints converge to points on a common grid. A [subsequent proof](https://doi.org/10.5281/zenodo.25162980) rules out every fixed block bound for the weights 1, 2, 3, 6 with arbitrary endpoints, any signs and a different step allowed in each progression. Corollary 11 also extends the logarithmic pair-sum estimate to unrelated steps under the power-saving hypothesis. [Paper, code and partial Lean proofs](../prime-rectangle-blocks/).
+A further obstruction applies to any bounded number of blocks if their rescaled endpoints converge to points on a common grid. A [subsequent proof](https://doi.org/10.5281/zenodo.25168371) rules out every fixed block bound for the weights 1, 2, 3, 6 with arbitrary endpoints, any signs and a different step allowed in each progression. Corollary 11 also extends the logarithmic pair-sum estimate to unrelated steps under the power-saving hypothesis. [Paper, code and partial Lean proofs](../prime-rectangle-blocks/).
 
 ## What changed
 
