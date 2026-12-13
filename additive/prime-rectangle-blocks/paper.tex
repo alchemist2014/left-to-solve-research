@@ -14,11 +14,11 @@
 \DeclareMathOperator{\supp}{supp}
 \title{Bounded unions of progressions cannot approximate nearly maximal sums of prime dilates}
 \author{Jamar Johnson}
-\date{Version 1, December 13, 2026}
+\date{Version 2, December 13, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For every fixed $K$, if $A$ is a sufficiently large set of $n$ integers, then the loss from $n^4$ distinct elements in $A+2A+3A+6A$ plus the number of edits needed to reach a union of $K$ common-step progressions is at least $\delta_K n^4$, for some $\delta_K>0$. The step and endpoints can vary arbitrarily. The proof allows independent signs. More generally it treats rectangles of powers of two distinct primes, including products with an arbitrary further list of coefficients. We compress the finite sets to a compact probability law. From a hypothetical step density we extract an array of Fourier zeros. These force a uniform upper bound on interval masses with an exponent strictly larger than the value allowed by the density at the edge of its support.
+For every fixed $K$, if $A$ is a sufficiently large set of $n$ integers, then the loss from $n^4$ distinct elements in $A+2A+3A+6A$ plus the number of edits needed to reach a union of $K$ arithmetic progressions is at least $\delta_K n^4$, for some $\delta_K>0$. Each progression can have a different step. The proof allows independent signs. More generally it treats rectangles of powers of two distinct primes, including products with an arbitrary further list of coefficients. We compress the finite sets to a compact probability law. From a hypothetical step density we extract an array of Fourier zeros. These force a uniform upper bound on interval masses with an exponent strictly larger than the value allowed by the density at the edge of its support. Separately, for ordinary pair sums with deficit $\binom{n+1}{2}-|A+A|$ and edit count both $O(n^{2-\eta})$ for fixed $\eta>0$, we prove that at least a constant times $(\log n)^{2/3}$ progressions are needed, also with unrelated steps.
 \end{abstract}
 
 \section{The block question}
@@ -33,14 +33,16 @@ satisfies
 \[
  n^4-|S|+|S\mathbin{\triangle}U|\ \ge\ \delta_K n^4
 \]
-for every union $U$ of at most $K$ finite arithmetic progressions of one common positive integer step. The step and all locations and lengths may depend on $A$.
+for every union $U$ of at most $K$ finite arithmetic progressions of arbitrary positive integer steps. The steps, locations and lengths may all depend on $A$.
 \end{theorem}
 
-In particular, if $|S|=n^4-o(n^4)$ then adding or removing $o(n^4)$ elements cannot keep the number of such blocks bounded, even on a subsequence. We do not obtain a numerical value of $\delta_K$ or a rate in $K$.
+In particular, if $|S|=n^4-o(n^4)$ then adding or removing $o(n^4)$ elements cannot keep the number of such blocks bounded, even on a subsequence. For these weights we do not obtain a numerical value of $\delta_K$ or a rate in $K$.
 
-The ordinary pair-sum question of Erd\H{o}s, S\'ark\"ozy and S\'os \cite[Problem 5]{ess} motivated the earlier compression argument \cite{prior}. Davis \cite{davis} treated signs and arbitrarily slow growth in the pair problem. The weighted paper \cite{weighted} treats powers of one rational base and all prime arities, and its rank analysis permits the four magnitudes in Theorem~\ref{main}. The subsequent paper \cite{grid} excludes a grid of limiting endpoints and, separately, up to five progressions without this grid assumption. Here the key point is that one rational direction in a finite list of real frequencies suffices, even if the other frequencies are incommensurable. The proof does not require the dimension theorems or the sparse polynomial classifications used in \cite{grid}.
+The ordinary pair-sum question of Erd\H{o}s, S\'ark\"ozy and S\'os \cite[Problem 5]{ess} motivated the earlier compression argument \cite{prior}. Davis \cite{davis} treated signs and arbitrarily slow growth in the pair problem. The weighted paper \cite{weighted} treats powers of one rational base and all prime arities, and its rank analysis permits the four magnitudes in Theorem~\ref{main}. The subsequent paper \cite{grid} excludes a grid of limiting endpoints and, separately, up to five common-step progressions without this grid assumption. Here the key point is that one rational direction in a finite list of real frequencies suffices, even if the other frequencies are incommensurable. The proof does not require the dimension theorems or the sparse polynomial classifications used in \cite{grid}.
 
 Kiss and S\'andor \cite{ks} study exact unique representations of all nonnegative integers. Ru\'e and Spiegel \cite{rs} use multiplicities at roots of unity in the study of eventual constancy for infinite sets. The finite sets here may change with $n$. The targets may have gaps, and a vanishing relative error in both the number of sums and the target set is allowed.
+
+The \href{https://doi.org/10.5281/zenodo.25153088}{first version} treated progressions of one common step. Section~\ref{steps} removes this restriction by bounding the reduced ratios of the steps of long progressions. For the quantitative pair-sum estimate, splitting progressions after taking a least common multiple would cost too many pieces. Section~\ref{quantsec} instead works directly with the periodic density on each interval between endpoints.
 
 \section{The general statement}
 Let $p,q$ be distinct primes and $r,s\ge2$. Let $T$ be a nonempty finite list of positive integers. Consider all the coefficients
@@ -76,8 +78,58 @@ cannot have a finite step density as defined above.
 
 For \eqref{rectangle}, take $Y_{ij}=\sum_{t\in T}\epsilon_{ijt}t X_{ijt}$ with independent copies $X_{ijt}$ of a single compact law. Their Fourier magnitudes agree because changing a sign conjugates an individual characteristic function.
 
+\section{Allowing a separate step in every progression}\label{steps}
+
+Here and in Section~\ref{quantsec} take \emph{any} fixed nonzero integer coefficients $c_1,\ldots,c_h$ with $h\ge2$. Define $S,C,V$ as above, using the signed coefficients. Put
+\[
+ N=n^h,\quad L=\sum_\nu |c_\nu|,\quad D=V(n)-|S|,\quad
+ U=\bigcup_{i=1}^K P_i,\quad E=|S\triangle U|.
+\]
+We may pad the list by empty progressions. Each $P_i$ has positive integer step $d_i$. A singleton may be assigned any positive step. Write
+\[
+ R_{ij}=\frac{\max(d_i,d_j)}{\gcd(d_i,d_j)}.
+\]
+This is the larger of the numerator and denominator of $d_i/d_j$ in lowest terms.
+
+For any set $W$ of outputs, at most $C(|W|+D)$ ordered tuples land in $W$. Indeed, the total number of permutation orbits beyond one per occupied value is $D$. In particular, if $B\subset A$ is contained in a progression of $m\ge1$ terms, then
+\begin{equation}\label{local}
+ |B|^h\le C(1+L(m-1)+D).
+\end{equation}
+The outputs on $B^h$ lie in a translate of a progression of at most $1+L(m-1)$ terms, by summing the ranges of the signed indices.
+
+Suppose $E\le N$, so $|P_i|\le2N$. If $c_\nu B$ lies in a translate of $P_i$, then with the other inputs fixed, the fraction of all $n$ marks that belong to $B$ and give an output in $P_j$ is at most
+\begin{equation}\label{conditional}
+ t_{ij}=\left(C\left(\frac{1+D}{N}+\frac{2L}{R_{ij}}\right)\right)^{1/h}.
+\end{equation}
+Indeed, two translates of the progressions intersect, if at all, in a progression of step $\operatorname{lcm}(d_i,d_j)$ and at most $1+2N/R_{ij}$ terms. Use the shorter of the two bounds obtained by dividing their spans by this step. The integer preimage under multiplication by $c_\nu$ is empty or a progression of no greater cardinality, since the admissible indices form one residue class. Apply \eqref{local}.
+
+\begin{lemma}\label{ratio}
+Let $0<\gamma\le1$. If $|P_i|,|P_j|\ge\gamma N$ and
+\[
+ \frac{C(1+D+E)}{N}\le \tfrac12\left(\frac{\gamma}{4K}\right)^h,
+ \quad\text{then}\quad
+ R_{ij}\le\left(4CL(4K/\gamma)^h\right)^2 .
+\]
+\end{lemma}
+\begin{proof}
+There are at least $\gamma N-E$ distinct outputs of $S$ in each progression. Fixing all inputs but the first by averaging gives a set $B_1\subset A$ of proportion $a\ge\gamma/2$ with $c_1B_1$ contained in a translate of $P_i$. Independently, fixing all but the second gives $B_2$ of proportion $b\ge\gamma/2$ for $c_2$ and $P_j$. Here $E/N\le\gamma/2$ by hypothesis. Among the $abN$ tuples with first two entries in $B_1,B_2$, at most $C(D+E)\le abN/2$ miss $U$. Thus one $P_k$ receives at least $abN/(2K)$ of these tuples, even if the progressions overlap. Applying \eqref{conditional} in each position gives
+\[
+ ab/(2K)\le b t_{ik},\qquad ab/(2K)\le a t_{jk}.
+\]
+Consequently $t_{ik},t_{jk}\ge\gamma/(4K)$. Subtracting the contribution $C(1+D)/N$ after raising to the $h$th power gives $R_{ik},R_{jk}\le4CL(4K/\gamma)^h$. Multiply the two reduced ratios through $k$ and cancel to get $R_{ij}\le R_{ik}R_{kj}$.
+\end{proof}
+
+\begin{corollary}\label{transfer}
+For a sequence with $n\to\infty$ and $D=o(N)$, if $E=o(N)$ for boundedly many progressions with arbitrary steps, then on some subsequence the same holds for boundedly many progressions of one common step.
+\end{corollary}
+\begin{proof}
+Take a subsequence on which each $|P_i|/N$ converges. Discard terms of this list with limit zero, at a cost of $o(N)$ edits. At least one positive limit remains since $V(n)/N\to1/C$. Choose $\gamma>0$ below every positive limit. Lemma~\ref{ratio}, applied to the original union, bounds every $R_{ij}$ for retained progressions by a constant $B$. Let $d$ be the least common multiple of their steps. For each retained $i$ the index $d/d_i$ is the least common multiple of $d_j/\gcd(d_i,d_j)$ over retained $j$, by comparing prime exponents. Hence $d/d_i\le B^{K-1}$. Split the indices of $P_i$ into residue classes modulo $d/d_i$. Each class gives a progression of step $d$.
+\end{proof}
+
+The corollary preserves existence of a bounded approximation, with a possible increase in the bound. Thus the prime-arity and rational-base criteria in \cite{weighted} carry over to arbitrary steps. In particular, for two coefficients a nearly maximal sequence with a bounded approximation exists exactly when one magnitude is a proper multiple of the other. Theorem~3 of Erd\H{o}s, S\'ark\"ozy and S\'os \cite{ess2} concerns coverings of a $B_2[g]$ set itself by generalized progressions. Here the approximated set is the image of the form, and the hypothesis on collisions is an aggregate one.
+
 \section{From boundedly many progressions to a step density}\label{compress}
-We give a direct fixed-$K$ form of the compression in \cite{weighted}. Suppose Theorem~\ref{finite} fails. With fixed signs after a subsequence, both losses are $o(N)$ along a sequence $n\to\infty$, where $N=n^h$. Let $d$ be the common step, divide the inputs and outputs by $dN$, and write $B=U/(dN)$. Merge overlapping or adjacent blocks within the same residue class before rescaling. Thus $B$ has at most $K$ disjoint blocks of mesh $1/N$. Their diameters are less than two for large $n$, since $C V(n)=N+O(n^{h-1})$.
+We give a direct fixed-$K$ form of the compression in \cite{weighted}. Suppose Theorem~\ref{finite} fails. With fixed signs after a subsequence, both losses are $o(N)$ along a sequence $n\to\infty$, where $N=n^h$. By Corollary~\ref{transfer} pass to a further subsequence with a common step, renaming the new fixed upper bound $K$ and the approximants $U$. Let $d$ be that step, divide the inputs and outputs by $dN$, and write $B=U/(dN)$. Merge overlapping or adjacent blocks within the same residue class before rescaling. Thus $B$ has at most $K$ disjoint blocks of mesh $1/N$. Their diameters are less than two for large $n$, since $C V(n)=N+O(n^{h-1})$.
 
 The output law for independent uniform inputs on $A/(dN)$ differs by $o(1)$ in total absolute mass from the measure assigning mass $C/N$ to every point of $B$. Indeed each orbit of permutations of equal coefficients has at most $C$ elements. Replacing its mass by $C/N$ costs $(CV(n)-N)/N$. Keeping just one such mass per image value costs $C(V(n)-|S|)/N$, and editing the image costs $C|S\triangle U|/N$.
 
@@ -248,18 +300,114 @@ Let $\lambda=p^{b_0}q^{c_0}/a>0$. Lemmas~\ref{order} and~\ref{period} give $G(2\
 Write $a_{ij}$ for the minimum of the support of $Y_{ij}$. Independence implies that $L=\sum p^i q^j a_{ij}$ is the minimum of the support of the output. If the output is in $[L,L+\epsilon]$, every $Y_{ij}$ must lie in $[a_{ij},a_{ij}+\epsilon/(p^i q^j)]$ almost surely on that event. Independence bounds its probability by $O(\epsilon^{rs\alpha})$. But the first positive interval of the step density gives exactly $c\epsilon$ for all sufficiently small $\epsilon>0$, with $c>0$. This contradicts \eqref{gap}.
 \end{proof}
 
-This completes Theorems~\ref{finite} and~\ref{main} by Section~\ref{compress}. The argument does not classify arbitrary lists of coefficients, or progressions allowed to have unrelated steps. In the Fourier argument the primality of both bases ensures that each mixed frequency is coprime to $pq$.
+This completes Theorems~\ref{finite} and~\ref{main} by Section~\ref{compress}. The argument does not classify arbitrary lists of coefficients. In the Fourier argument the primality of both bases ensures that each mixed frequency is coprime to $pq$.
+
+\section{A quantitative bound for unrelated steps}\label{quantsec}
+
+For nearly maximal ordinary pair sums the mere divergence of the number of progressions can be arbitrarily slow, even with step one \cite{davis}. A power saving on the losses changes the conclusion. We extend the estimate of \cite[Theorem 4]{weighted} without a common step. This is a separate result. The four coefficients in Theorem~\ref{main} do admit the labeling below.
+
+Use the notation of Section~\ref{steps}. Write $M=\max_i|c_i|$, $r_i=|c_i|/M$ and let $\Gamma$ be the multiplicative subgroup of the positive rationals generated by the $r_i$.
+\begin{theorem}\label{quant}
+Suppose there is no function satisfying
+\begin{equation}\label{tile}
+ k:\Gamma\to\{0,1\},\qquad \sum_{i=1}^h k(qr_i)=1\quad(q\in\Gamma).
+\end{equation}
+Then for some $B>0$ depending only on the coefficients, every $n\ge1$ and every union $U$ of $K\ge1$ progressions with arbitrary steps satisfy
+\[
+ \Delta:=\frac1n+\frac{D+E}N\ \ge\ \exp(-B K^{1+1/h}).
+\]
+\end{theorem}
+\begin{corollary}\label{ordinary}
+If $\binom{n+1}{2}-|A+A|+|(A+A)\triangle U|=O(n^{2-\eta})$ for some fixed $\eta>0$, then $K\gg_\eta(\log n)^{2/3}$ for all sufficiently large $n$. More generally $D+E=O(n^{h-\eta})$ implies $K\gg_{c,\eta}(\log n)^{h/(h+1)}$ under the hypothesis of Theorem~\ref{quant}.
+\end{corollary}
+Indeed $2k(1)=1$ is impossible, and the estimates follow by taking logarithms. In contrast, for $1,2,3,6$ take the indicator of the subgroup generated by 4 and 9 in \eqref{tile}.
+
+\begin{proof}[Proof of Theorem~\ref{quant}]
+Some finite nonempty $Q\subset\Gamma$ already makes the equations in \eqref{tile} impossible, by compactness of the binary product space. Nonnegative integer labels cannot solve these finitely many equations either, as every label used would be at most one. In what follows constants may depend on the coefficients and $Q$. We write $\mathcal P(K)$ for polynomial upper bounds that may change from line to line and are independent of $B$. Assume $\Delta<\exp(-B K^{1+1/h})$ with $B$ sufficiently large. Every fixed polynomial in $K$ times $\Delta^{1/h}$ can thus be made uniformly small.
+
+\paragraph{One progression controls most inputs.}
+Choose $P_1$ of largest cardinality, with step $d$. Since $V(n)\ge N/C$, we have $|P_1|\gg N/K$. As in Lemma~\ref{ratio}, there is a set $B_1\subset A$ of at least $a n/K$ marks, for some fixed $a>0$, such that $c_1B_1+b_0\subset P_1$. Call $j$ compatible if $R_{1j}\le R_0=A_0K^{2h}$, with $A_0$ sufficiently large. For every fixed $(x_2,\ldots,x_h)$, all incompatible progressions combined receive at most
+\[
+ K n\,[C((1+D)/N+2L/R_0)]^{1/h}\le a n/(2K)
+\]
+choices of $x_1\in B_1$, by \eqref{conditional}. Each such fibre without a compatible hit from $B_1$ thus accounts for at least $a n/(2K)$ tuples missing $U$. At most $C(D+E)$ tuples miss $U$ in all.
+
+Fix $x_3,\ldots,x_h$ by averaging, with the empty list allowed. For some fixed integer $b'$ and all but $O(K\Delta)n$ marks $x$,
+\[
+ c_2x\in P_j-P_1+b_0-b' \quad\text{for some compatible }j .
+\]
+Each difference set here has diameter at most $2N(d_j+d)\le 2(1+R_0)dN$. It lies in one class modulo $\gcd(d_j,d)$, hence at most $R_0$ classes modulo $d$. Consequently all but $O(K\Delta)N$ points of $c_2S$ lie both in a union of at most $m=K^h$ closed intervals of length $W=2L(1+R_0)dN$ and in a union of at most $R=(KR_0)^h$ residue classes modulo $d$. Indeed, form the weighted sum of the input covers, and count at most $h$ times the number of exceptional marks times $n^{h-1}$ exceptional tuples. The same two covers miss at most $O(K\Delta)N$ points of $c_2U$, since scaling by $c_2$ is injective.
+
+\paragraph{Removing large gaps and excessive local density.}
+Consider one progression of $c_2U$, of length $\ell$ and positive step $t=|c_2|d_j$ for the corresponding index $j$. If $t<d/(2R)$ it hits the listed residue classes at most
+\[
+ R(1+\ell\gcd(t,d)/d)\le R+\ell/2
+\]
+times. Thus $\ell\le 2R+O(K\Delta)N$. Discard such progressions.
+
+Merge the covering intervals across gaps of length at most $W$. Each resulting component has length at most $2mW$. If a progression meets two components, it has at least $W/t-1$ points outside the original cover while at most $m(1+W/t)$ points lie inside. Its cardinality is therefore at most $\mathcal P(K)\Delta N$, using $1\le\Delta N$. Discard it. Intersect each remaining progression with the sole component it meets, dropping it if it meets none. Even counting overlaps repeatedly, these operations cost at most $\mathcal P(K)\Delta N$ points.
+
+Write $U'$ for the remaining union in integer units. We have
+\[
+ |c_2S\triangle U'|\le \mathcal P(K)\Delta N.
+\]
+There are at most $K$ progressions, each of step at least $d/(2R)$. After division by $dN$, each occupied component has diameter at most $H=\mathcal P(K)$, taken at least one. We use only occupied components, so their number is at most $K$.
+
+\paragraph{Compression.}
+Let $X=c_2A/(dN)$. The output law for independent uniform inputs from $X$ differs in total absolute mass by at most $\delta=\mathcal P(K)\Delta$ from counting measure on $U'/(dN)$ with weight $C/N$, by the orbit estimate of Section~\ref{compress}. Take the polynomial large enough that $\delta\ge\Delta$.
+
+For clarity we give the sparse compression argument of \cite{weighted} with this new diameter bound. Call a list $y$ of distinct marks from $X$ separated if $|v\cdot y|>H$ for every nonzero integral vector $v$ of support at most $2h$ with entries bounded by $2L$ in absolute value. A mark is covered if on the list or if appending it breaks separation. Let $r$ be least with $\binom rh>K$, so $r=O(K^{1/h})$. Put $\theta=(2\binom rh\delta)^{1/h}<1$.
+
+Build a separated list by drawing uniformly among uncovered marks until their fraction is at most $\theta$ or $r$ draws have been made. Complete early stops to $r$ draws with independent uniform marks without changing the list. At each draw the conditional distribution is bounded by $1/\theta$ times uniform. By successive conditioning, any fixed $h$ draw indices in increasing order have joint law bounded by $\theta^{-h}$ times the product law. With probability at least $1-\binom rh\delta\theta^{-h}=1/2$, all such outputs belong to the scaled target. On this event the sampled separated list cannot reach length $r$. The outputs of two different index subsets would differ by more than $H$, since the coefficient on an index in the symmetric difference is nonzero, requiring more than $K$ components. Thus a list of fewer than $r$ covers all but a fraction $\theta$.
+
+Write each covered $x=u_x\cdot y+e_x$, with $|e_x|\le H$, by solving a failed separation condition for $x$, or using its own coordinate. The vectors $u_x$ have bounded support and bounded rational entries with denominators dividing $(2L)!$. Replace $y$ by variables and send uncovered marks to zero. Require the output differences to be preserved for all pairs of covered-input tuples landing in the same component. As in Section~\ref{compress}, these equations are consistent. After clearing denominators the rows have bounded norm, and the right sides are $O(H)$. Hadamard's inequality bounds each cofactor of a maximal nonsingular minor by $\exp(O(r))$. Setting nonpivot variables to zero and applying Cramer's rule therefore bounds all new coordinates by $O(H)\exp(O(r))$.
+
+Translate each component in scaled units to match all such outputs, placing any unused component at zero by its left endpoint. Write $\psi$ for the resulting input map. All new inputs, outputs and translated occupied components, extended one mesh $1/(dN)$ to the right, lie in $[-R_*,R_*]$ with $R_*=\exp(C_1K^{1/h})$. This absorbs polynomial factors in $K$. The output law differs by $O(\delta+\theta)$ from the translated target masses, counted with multiplicity across components. This follows by pushing forward the original comparison, since tuples failing to match have probability at most $\delta+h\theta$.
+
+\paragraph{An integral with few endpoints.}
+Within each component cut the original integer line at the first and one past the last point of each retained progression. On each half-open piece the target is a union of residue classes of the active progressions. Write $\sigma$ for its periodic density. Then $0\le d\sigma\le 2KR$ by the step lower bound. On any subinterval the count differs from its length times $\sigma$ by at most $2^K$, by inclusion-exclusion. Each nonempty intersection of congruences is one residue class modulo the least common multiple, contributing error at most one.
+
+Divide the pieces by $dN$ and translate with their components. Give each piece constant density $Cd\sigma$, adding across overlaps, to obtain a measure $\nu$. There are at most $2K$ pieces of positive length with active progressions. Its mass is $1+O(\delta+K2^K/N)$ by the count estimate. Put
+\[
+ F(z)=n^{-1}\sum_{x\in X}e^{z\psi(x)},\qquad
+ H_1(z)=z\prod_i F(c_i z),\qquad H_0(z)=z\int e^{tz}\,d\nu(t).
+\]
+On each piece the discrepancy in cumulative mass is at most $C2^K/N$. Integrating by parts on each piece and using the output comparison gives
+\[
+ |H_1(z)-H_0(z)|\ll |z|e^{R_*|\Re z|}
+ \left(\delta+\theta+\frac{K2^K}{N}(1+2R_*|z|)\right).
+\]
+Importantly, the exponential factor $2^K$ occurs in this error, while $H_0$ is a sum of at most $4K$ endpoint exponentials with total absolute coefficient sum at most $8CK^2R$.
+
+\paragraph{A single return time.}
+Put $\rho=\kappa/R_*$ for a fixed $0<\kappa<1/2$ with $\kappa\max Q<1/20$. For $q\in Q$ and $|w|=\rho$ the integral formula gives $|H_0(qw)-qw|<q\rho/4$ since $\nu$ has mass close to one and $|e^u-1|\le |u|e^{|u|}$. Choose an integer $T\ge1$ for which
+\[
+ |e^{iTqt}-1|\le \frac{\tau\rho}{8CK^2R}
+ \quad\text{for every endpoint }t\text{ and }q\in Q,\qquad
+ T\le\exp(C_2 K^{1+1/h}).
+\]
+Indeed use the pigeonhole principle on fractional parts of multiples of the at most $4K|Q|$ numbers $qt/(2\pi)$ with boxes of side at most $\tau\rho/(16\pi CK^2R)$. The logarithm of the number of divisions per coordinate is $O(K^{1/h})$. For sufficiently small fixed $\tau>0$ we get $|H_0(q(iT+w))-H_0(qw)|<q\rho/4$ on every circle. At $z=q(iT+w)$ the approximation error above is bounded by
+\[
+ \exp(C_3 K^{1+1/h})\Delta^{1/h}<q\rho/4
+\]
+after increasing $B$, since $1/N\le\Delta$ and $C_1,C_2,C_3$ are independent of $B$.
+
+Rouch\'e's theorem comparing with $qw$ gives one zero of $H_1$ in each disc $q(iT+\{|w|<\rho\})$, counted with multiplicity. The discs avoid zero. Let $k(x)$ count zeros of $F$ in $Mx(iT+\{|w|<\rho\})$ for $x\in\Gamma$. Negative coefficients yield the conjugate discs with equal counts since $\psi$ is real. The product for $H_1$ gives \eqref{tile} on $Q$, a contradiction.
+\end{proof}
 
 \section*{Verification and AI use}
-The \href{https://github.com/alchemist2014/left-to-solve-research/tree/prime-rectangle-blocks-v1/additive/prime-rectangle-blocks}{source and verification archive} contains twelve Lean theorems for the case $p=2,q=3,r=s=2$. Four verify the finite inverse identity, cutoff, stabilization and recovery of the window equation. Three check periodicity and the existence of an active parity class under the stated nonnegativity and boundary hypotheses. Five check the real inequalities from the sixth-root relation through the iteration with exponent $2/7$. In the last formal statement $x$ is a normalized length and the lower bound is $cx\le M(1)^4$. For different site laws one may take the largest of their four endpoint interval masses and use that site's entire array at each length, with the interval length enlarged to the same common upper bound. More precisely, take $x=6\lambda\epsilon$ and the common length $\lambda\epsilon$ in the scaled laws. The linear mass bound from below at the output edge implies that at least one of those four interval masses has fourth power at least $cx$ for a fixed $c>0$. This gives the formal witness at arbitrarily small positive $x$. The compression, the holomorphic and Fourier arguments, and the general prime and rectangle parameters are written proofs.
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/prime-rectangle-blocks-v2/additive/prime-rectangle-blocks}{source and verification archive} contains twelve Lean theorems for the case $p=2,q=3,r=s=2$. Four verify the finite inverse identity, cutoff, stabilization and recovery of the window equation. Three check periodicity and the existence of an active parity class under the stated nonnegativity and boundary hypotheses. Five check the real inequalities from the sixth-root relation through the iteration with exponent $2/7$. In the last formal statement $x$ is a normalized length and the lower bound is $cx\le M(1)^4$. For different site laws one may take the largest of their four endpoint interval masses and use that site's entire array at each length, with the interval length enlarged to the same common upper bound. More precisely, take $x=6\lambda\epsilon$ and the common length $\lambda\epsilon$ in the scaled laws. The linear mass bound from below at the output edge implies that at least one of those four interval masses has fourth power at least $cx$ for a fixed $c>0$. This gives the formal witness at arbitrarily small positive $x$. The compression, the holomorphic and Fourier arguments, and the general prime and rectangle parameters are written proofs.
 
-The finite checks compare two implementations of order inversion on $39\,393$ tables for the two-by-two case and on $4\,096$ further cases spanning $2\le r,s\le5$. Among the latter, the 194 nonnegative inverses on the tested windows exhibited the predicted active class. Additional tests check masses of translated arcs on finite grids, including all binary arrays of length 30 by splitting the array and matching cyclotomic remainders. The three-prime checks are supplementary. The proof above needs only two prime directions.
+Five further Lean theorems prove divisibility and minimality of the reduced step index, the multiplicative triangle inequality for $R_{ij}$, and the pigeonhole and real inequalities used in Lemma~\ref{ratio}. The hypotheses of the last two are expressed as bounds on counts divided by $N$. The combinatorial derivation of those hypotheses and the quantitative proof in Section~\ref{quantsec} are outside the formalization.
+
+The finite checks compare two implementations of order inversion on $39\,393$ tables for the two-by-two case and on $4\,096$ further cases spanning $2\le r,s\le5$. Among the latter, the 194 nonnegative inverses on the tested windows exhibited the predicted active class. Additional tests check masses of translated arcs on finite grids, including all binary arrays of length 30 by splitting the array and matching cyclotomic remainders. The three-prime checks are supplementary. The proof above needs only two prime directions. The additional checks for unrelated steps cover $157\,248$ progression preimages and $32\,952$ conditional tests on six examples, three meeting the full threshold of Lemma~\ref{ratio}. A separate program tests the residue counts, gaps and periodic discrepancies in Section~\ref{quantsec}. The archive records the finite ranges.
 
 The author directed the research. OpenAI Codex (GPT-6) developed the arguments, programs, Lean files and manuscript. Separate AI passes tested and reviewed the proofs. The work has no confirmed independent human review. The public problem proposal and this paper come from the same research programme.
 
 \begin{thebibliography}{9}
 \bibitem{davis} C.~Davis, \href{https://github.com/1337isnot1337/solved-conjectures/tree/830dca49cbc4ed0c1908702b8ac194e28962661e/results/johnson-nearly-sidon-blocks}{Arbitrarily slow growth of the block count in almost maximal sumsets}, GitHub, commit \texttt{830dca49c} (2026).
 \bibitem{ess} P.~Erd\H{o}s, A.~S\'ark\"ozy and V.~T.~S\'os, \href{https://doi.org/10.1006/jnth.1994.1040}{On sum sets of Sidon sets, I}, \emph{J. Number Theory} 47 (1994), 329 to 347. Problem 5, p.~346.
+\bibitem{ess2} P.~Erd\H{o}s, A.~S\'ark\"ozy and V.~T.~S\'os, \href{https://users.renyi.hu/~sos/1995_On_Sum_Sets_of_Sidon_Sets_II.pdf}{On sum sets of Sidon sets, II}, \emph{Israel J. Math.} 90 (1995), 221 to 233. Theorem 3, p.~229.
 \bibitem{prior} J.~Johnson, \href{https://doi.org/10.5281/zenodo.24808802}{How many blocks can the sums of a nearly Sidon set form?}, preprint, version 2 (2026).
 \bibitem{weighted} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25138893}{When nearly maximal weighted sumsets fill arithmetic progressions}, version 2 (2026).
 \bibitem{grid} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25141245}{Grid step densities for sums of dilates of one probability law}, version 3 (2026).

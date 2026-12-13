@@ -1,0 +1,34 @@
+{
+  "utc": "2026-12-13T12:00:21.878204+00:00",
+  "source_sha256": "8355091d8af322fb4222dafe89499e7148a04058bdb0605ad692e57086ec4dba",
+  "frozen_sha256": "b4440b19daee8449e27c4714cae13cb1860a093e077e69d4482d332c4799a6a5",
+  "theorem_axioms": {
+    "Capture.multiple": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Capture.minimal": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Capture.triangle": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Capture.capture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Capture.ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

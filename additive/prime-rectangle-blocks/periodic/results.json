@@ -1,0 +1,30 @@
+{
+  "residue": {
+    "prefixes": 970786,
+    "more_than_half": 60046,
+    "past_first_period": 518519
+  },
+  "inclusive_gap": {
+    "threshold_gaps": 312,
+    "families": 2300,
+    "prefixes": 1472000,
+    "crossing": 117622,
+    "crossing_step_below_gap": 60518
+  },
+  "strict_gap": {
+    "threshold_gaps": 470,
+    "families": 2300,
+    "prefixes": 1472000,
+    "crossing": 346130,
+    "crossing_step_below_gap": 56588
+  },
+  "periodic": {
+    "sweeps": 4656,
+    "pieces": 17849,
+    "pieces_with_period_enumerated": 17823,
+    "overlapping_active": 6912,
+    "pieces_with_marks": 13888,
+    "max_period": 1000000000000000000000000000006000000000000000000000000000011000000000000000000000000000006,
+    "families": 2327
+  }
+}

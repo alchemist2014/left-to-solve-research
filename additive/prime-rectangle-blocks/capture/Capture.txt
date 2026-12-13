@@ -1,0 +1,22 @@
+def idx (a b : ℕ) : ℕ :=
+
+def height (a b : ℕ) : ℕ :=
+
+theorem multiple (a b : ℕ) : a ∣ b * idx a b :=
+
+theorem minimal (a b m : ℕ) (ha : 0 < a) (hm : 0 < m)
+    (hd : a ∣ b * m) : idx a b ≤ m :=
+
+theorem triangle (a b c : ℕ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
+    height a c ≤ height a b * height b c :=
+
+theorem capture (K : ℕ) (k : 0 < K) (f : Fin K → ℝ) (a b e : ℝ)
+    (loss : 2*e ≤ a*b) (hits : a*b - e ≤ ∑ i, f i) :
+    ∃ i, a*b/(2*K) ≤ f i :=
+
+theorem ratio (h : ℕ) (K a b γ e C L R t : ℝ)
+    (k : 0 < K) (g : 0 < γ) (r : 0 < R) (y : 0 < b)
+    (x : γ/2 ≤ a) (small : 2*e ≤ (γ/(4*K))^h)
+    (hits : a*b/(2*K) ≤ b*t)
+    (bound : t^h ≤ e + 2*C*L/R) :
+    R ≤ 4*C*L*(4*K/γ)^h :=

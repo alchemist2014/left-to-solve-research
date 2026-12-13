@@ -1,0 +1,172 @@
+[
+  {
+    "name": "one extra point",
+    "n": 128,
+    "coefficients": [
+      1,
+      2
+    ],
+    "K": 3,
+    "gamma": "1/4",
+    "retained": [
+      0,
+      1,
+      2
+    ],
+    "D": 0,
+    "E": 1,
+    "threshold": true,
+    "max_reduced_ratio": 2,
+    "common_step": 4,
+    "split_classes": [
+      2,
+      1,
+      1
+    ],
+    "fiber_AP_tests": 2304,
+    "capture_bounds": 54,
+    "retained_pairs": 9
+  },
+  {
+    "name": "five residue classes",
+    "n": 512,
+    "coefficients": [
+      -1,
+      2
+    ],
+    "K": 5,
+    "gamma": "1/16",
+    "retained": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "D": 0,
+    "E": 0,
+    "threshold": true,
+    "max_reduced_ratio": 8,
+    "common_step": 16,
+    "split_classes": [
+      8,
+      4,
+      2,
+      1,
+      1
+    ],
+    "fiber_AP_tests": 25600,
+    "capture_bounds": 250,
+    "factor_below_one": 40,
+    "retained_pairs": 25,
+    "positive_below_one": 8
+  },
+  {
+    "name": "collisions and a missing midpoint",
+    "n": 576,
+    "coefficients": [
+      1,
+      -575
+    ],
+    "K": 2,
+    "gamma": "49/100",
+    "retained": [
+      0,
+      1
+    ],
+    "D": 575,
+    "E": 1,
+    "threshold": true,
+    "max_reduced_ratio": 1,
+    "common_step": 1,
+    "split_classes": [
+      1,
+      1
+    ],
+    "fiber_AP_tests": 4608,
+    "pairs_with_misses": 4,
+    "capture_bounds": 16,
+    "retained_pairs": 4
+  },
+  {
+    "name": "equal negative coefficients",
+    "n": 3,
+    "coefficients": [
+      -1,
+      -1
+    ],
+    "K": 2,
+    "gamma": "2/9",
+    "retained": [
+      0,
+      1
+    ],
+    "D": 0,
+    "E": 0,
+    "threshold": false,
+    "max_reduced_ratio": 1,
+    "common_step": 2,
+    "split_classes": [
+      1,
+      1
+    ],
+    "fiber_AP_tests": 24,
+    "capture_bounds": 16,
+    "retained_pairs": 4
+  },
+  {
+    "name": "three summands",
+    "n": 2,
+    "coefficients": [
+      1,
+      1,
+      4
+    ],
+    "K": 2,
+    "gamma": "3/8",
+    "retained": [
+      0,
+      1
+    ],
+    "D": 0,
+    "E": 0,
+    "threshold": false,
+    "max_reduced_ratio": 1,
+    "common_step": 1,
+    "split_classes": [
+      1,
+      1
+    ],
+    "fiber_AP_tests": 32,
+    "capture_bounds": 16,
+    "retained_pairs": 4
+  },
+  {
+    "name": "short overlapping AP",
+    "n": 32,
+    "coefficients": [
+      1,
+      2
+    ],
+    "K": 3,
+    "gamma": "1/4",
+    "retained": [
+      0,
+      1
+    ],
+    "D": 0,
+    "E": 0,
+    "threshold": false,
+    "max_reduced_ratio": 1,
+    "common_step": 2,
+    "split_classes": [
+      1,
+      1
+    ],
+    "fiber_AP_tests": 384,
+    "capture_bounds": 24,
+    "factor_below_one": 8,
+    "positive_below_one": 8,
+    "retained_pairs": 4
+  }
+]
