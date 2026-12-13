@@ -14,11 +14,11 @@
 \DeclareMathOperator{\supp}{supp}
 \title{Bounded unions of progressions cannot approximate nearly maximal sums of prime dilates}
 \author{Jamar Johnson}
-\date{Version 2, December 13, 2026}
+\date{Version 3, December 13, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For every fixed $K$, if $A$ is a sufficiently large set of $n$ integers, then the loss from $n^4$ distinct elements in $A+2A+3A+6A$ plus the number of edits needed to reach a union of $K$ arithmetic progressions is at least $\delta_K n^4$, for some $\delta_K>0$. Each progression can have a different step. The proof allows independent signs. More generally it treats rectangles of powers of two distinct primes, including products with an arbitrary further list of coefficients. We compress the finite sets to a compact probability law. From a hypothetical step density we extract an array of Fourier zeros. These force a uniform upper bound on interval masses with an exponent strictly larger than the value allowed by the density at the edge of its support. Separately, for ordinary pair sums with deficit $\binom{n+1}{2}-|A+A|$ and edit count both $O(n^{2-\eta})$ for fixed $\eta>0$, we prove that at least a constant times $(\log n)^{2/3}$ progressions are needed, also with unrelated steps.
+For every fixed $K$, if $A$ is a sufficiently large set of $n$ integers, then the loss from $n^4$ distinct elements in $A+2A+3A+6A$ plus the number of edits needed to reach a union of $K$ arithmetic progressions is at least $\delta_K n^4$, for some $\delta_K>0$. Each progression can have a different step. The proof allows independent signs. We prove a more general obstruction when the valuations of the weights at a list of primes form a Cartesian product and the remaining factors satisfy an explicit size condition. This includes arbitrary finite exponent sets for pure prime axes and certain composite bases, even with shared factors. We compress the finite sets to a compact probability law. From a hypothetical step density we extract an array of Fourier zeros. These force a uniform upper bound on interval masses with an exponent strictly larger than the value allowed by the density at the edge of its support. Separately, for ordinary pair sums with deficit $\binom{n+1}{2}-|A+A|$ and edit count both $O(n^{2-\eta})$ for fixed $\eta>0$, we prove that at least a constant times $(\log n)^{2/3}$ progressions are needed, also with unrelated steps.
 \end{abstract}
 
 \section{The block question}
@@ -44,7 +44,9 @@ Kiss and S\'andor \cite{ks} study exact unique representations of all nonnegativ
 
 The \href{https://doi.org/10.5281/zenodo.25153088}{first version} treated progressions of one common step. Section~\ref{steps} removes this restriction by bounding the reduced ratios of the steps of long progressions. For the quantitative pair-sum estimate, splitting progressions after taking a least common multiple would cost too many pieces. Section~\ref{quantsec} instead works directly with the periodic density on each interval between endpoints.
 
-\section{The general statement}
+The \href{https://doi.org/10.5281/zenodo.25153683}{second version} added the unrelated steps and the quantitative pair estimate. In this version Section~\ref{cartesian} treats arbitrary Cartesian sets of valuations. Section~\ref{coupled} compares valuation constraints at two shared primes. The short interval argument for the original four weights remains in the main text.
+
+\section{Rectangular arrays of prime powers}
 Let $p,q$ be distinct primes and $r,s\ge2$. Let $T$ be a nonempty finite list of positive integers. Consider all the coefficients
 \begin{equation}\label{rectangle}
  c_{ijt}=\epsilon_{ijt}p^i q^j t,\qquad
@@ -395,16 +397,281 @@ after increasing $B$, since $1/N\le\Delta$ and $C_1,C_2,C_3$ are independent of 
 Rouch\'e's theorem comparing with $qw$ gives one zero of $H_1$ in each disc $q(iT+\{|w|<\rho\})$, counted with multiplicity. The discs avoid zero. Let $k(x)$ count zeros of $F$ in $Mx(iT+\{|w|<\rho\})$ for $x\in\Gamma$. Negative coefficients yield the conjugate discs with equal counts since $\psi$ is real. The product for $H_1$ gives \eqref{tile} on $Q$, a contradiction.
 \end{proof}
 
+\section{Cartesian sets of prime valuations}\label{cartesian}
+
+We now allow the exponents on each axis to have gaps and other primes to occur in the coefficients. The proof uses a sum of Fourier identities in place of the single path of Lemma~\ref{mass}. Write $v_p$ for the usual prime valuation.
+
+Choose $d\ge2$ distinct primes $p_1,\ldots,p_d$ and finite sets $E_i$ of nonnegative integers, each containing zero. Write
+\[
+ r_i=|E_i|\ge2,\quad \mathcal E=\prod_{i=1}^d E_i,\quad
+ m=\prod_{i=1}^d r_i,\quad e_*=(\max E_1,\ldots,\max E_d).
+\]
+For each $e\in\mathcal E$ let $w_e$ be a positive integer satisfying
+\[
+ v_{p_i}(w_e)=e_i,\qquad w_*:=w_{e_*}>w_e\quad(e\ne e_*),
+\]
+where the valuation condition includes $e_*$. Let $S_0$ be the primes dividing $w_*$ outside the chosen list. Suppose there is a simultaneous choice of real numbers $c_{ti}\ge0$ for $t\in S_0$ and $1\le i\le d$ such that
+\begin{align}
+ v_t(w_*)-v_t(w_e)&\le\sum_i c_{ti}(e_{*,i}-e_i)
+                  &&(e\in\mathcal E), \label{pay}\\
+ \Lambda&:=\max_i r_i\left(1+\sum_{t\in S_0}c_{ti}
+                       \frac{\log t}{\log p_i}\right)<m. \label{cost}
+\end{align}
+An outside prime may occur with positive $c_{ti}$ for several $i$.
+
+\begin{theorem}\label{general}
+Under these hypotheses, let $(Y_e)_{e\in\mathcal E}$ be independent compactly supported real random variables with identical Fourier magnitudes. Then $\sum_e w_eY_e$ cannot have a finite step density with rational ratios of nonzero heights. The conclusion of Theorem~\ref{finite} holds with the list of coefficients $\epsilon_{eu} w_e u$ for any nonempty fixed list of positive integer multipliers $u$ and arbitrary signs, with $h$ the full list size.
+\end{theorem}
+
+For example all the weights $\prod_i p_i^{e_i}$ with $e\in\mathcal E$ satisfy the hypotheses since $\max_i r_i<m$. This includes $1,4,9,36$, and there is no consecutive-exponent requirement. Even when $S_0$ is empty, individual weights other than $w_*$ may have further factors.
+
+\begin{corollary}\label{axis}
+Let $P_i>1$ be integers such that each has a prime divisor $p_i$ dividing none of the other $P_j$. Write $a_i=v_{p_i}(P_i)$. For finite sets $F_i\subset\Z_{\ge0}$ containing zero with sizes $r_i\ge2$, take the weights $\prod_i P_i^{f_i}$ with $f_i\in F_i$. The conclusions of Theorem~\ref{general} hold provided
+\[
+              P_i < p_i^{a_i m/r_i}\quad\text{for all }i .
+\]
+\end{corollary}
+\begin{proof}
+Take $E_i=a_i F_i$ and $c_{ti}=v_t(P_i)/a_i$. Then \eqref{pay} is an equality and the quantity inside the maximum in \eqref{cost} is $r_i\log P_i/(a_i\log p_i)$.
+\end{proof}
+
+In particular the four magnitudes $1,P,Q,PQ$ are excluded if $P,Q$ have respective exclusive prime powers $p^a>\sqrt P$, $q^b>\sqrt Q$. They can share other factors. For $P=20,Q=14$ take $p=5,q=7$. This example will illustrate why the averaging in the proof is useful.
+
+\subsection{Orders on a projected lattice}\label{projection}
+
+We record the extraction of orders a little more generally for later use. Let $w_j$ be a finite list of positive integer weights with a unique largest element $w_*$ and at least two entries. Use any list of distinct primes $p_i$, writing $e(j)$ for the vector of their valuations in $w_j$. Suppose that
+\[
+ e(j)\le e_*=e(*) \text{ coordinatewise},\qquad e(j)\ne e_* \quad (j\ne *).
+\]
+Assume for a contradiction to the relevant obstruction that the weighted sum has the specified step density.
+
+As in \eqref{basic}, form $H,J$ from the site transforms and the common product $G$. We still have an integral Laurent polynomial after removing one exponential and a scalar, and a simple factor in one direction. Indeed for each $j$ choose a weight $w_{j'}\ne w_j$. Then
+\[
+            \frac{\prod_j J((w_j/w_{j'})z)}{J(z)}
+\]
+is entire, since the copy indexed by $j$ supplies $G(w_jz)$ and the numerator cancels the denominator factor $z^2$. Clear the finitely many rational denominators in the frequency coordinates. Lemma~\ref{rittlemma} puts the quotient in the corresponding Laurent ring. The argument following \eqref{match} applies with dilations $\pm w_j/w_{j'}$, all of absolute value different from one. Denote the distinguished positive frequency by $\xi$ and the pure cyclotomic multiplicities by $m_b$, with $m_1=1$.
+
+Write $[u]$ for dilation by a positive rational $u$, with the multiplicative action on functions used in Lemma~\ref{order}. Form
+\[
+ \mathcal A=\sum_j[w_j],\quad
+ \mathcal B=[1/w_*]\mathcal A-1,\quad
+ \mathcal E_k=[1/w_*]\sum_{l=0}^{2k}(-\mathcal B)^l.
+\]
+Thus $\mathcal E_k\mathcal A=1+\mathcal B^{2k+1}$. If
+$\mathcal E_k=\sum_u b_{k,u}[u]$, then for any fixed nonzero rational $x$ and all sufficiently large $k$,
+\begin{equation}\label{generalorder}
+ 0\le 2\sum_u b_{k,u}m_{\operatorname{den}(ux)}
+ \le \operatorname{ord}_{z=2\pi i x/\xi} G(z),
+\end{equation}
+where $\operatorname{den}$ is the reduced positive denominator. Indeed the quotient made from $J$ is entire as before, and its pure first-coordinate order is the middle expression, by clearing denominators and specializing the Laurent variable. The other factors can only raise this order on the exponential line. Every ratio in $\mathcal B$ is strictly below one, so the extra $G$ factors from $\mathcal B^{2k+1}$ are nonvanishing at this fixed point for large $k$.
+
+Now let $[u]$ act additively on arrays by shifting the index by $(v_{p_i}(u))_i$. Set
+\[
+ M(z)=m_{\prod_i p_i^{\max(0,-z_i)}}\qquad(z\in\Z^d).
+\]
+Fix an integer $L\ge1$ with $m_b=0$ if any $p_i^{L+1}$ divides $b$. The arrays $\mathcal E_k M$ stabilize pointwise because each shift from $\mathcal B$ decreases at least one coordinate and increases none. The limit $g$ is integer-valued, vanishes whenever a coordinate is below $-L$, and satisfies
+\begin{equation}\label{windowall}
+                    \sum_j g(z+e(j))=M(z).
+\end{equation}
+
+We justify both nonnegativity and the actual zeros that this formal inverse detects. For a given $z$ take $x=(\prod_i p_i^{z_i})H_z n$, where $H_z$ is a positive integer prime to the chosen primes and $n$ is any integer coprime to their product. Each monomial of the inverse has dilation
+\[
+               u=\frac1{w_*}\prod_{\nu=1}^l\frac{w_{j_\nu}}{w_*},
+               \qquad j_\nu\ne *.
+\]
+Unless one of the resulting tracked valuations of $ux$ is below $-L$, we have
+\begin{equation}\label{survive}
+ \sum_{\nu=1}^l(e_{*,i}-e(j_\nu)_i)\le z_i-e_{*,i}+L \quad\text{for every }i.
+\end{equation}
+This bounds $l$ for fixed $z$, so a single $H_z$ can clear all remaining denominators of these monomials. The other terms give zero on both sides of the comparison with $M$. Thus the middle expression in \eqref{generalorder} is eventually $2g(z)$. In particular $g\ge0$ and, wherever it is positive, every site law has a Fourier zero at $x/\xi$. These zeros persist if $H_z$ is multiplied by any integer prime to all the chosen primes.
+
+For the weights of Theorem~\ref{general} and $z_i\ge0$ we may take
+\begin{equation}\label{hz}
+ H_z=\prod_{t\in S_0} t^{v_t(w_*)+\sum_i\lceil c_{ti}(z_i+L)\rceil}.
+\end{equation}
+Indeed \eqref{pay} summed over the factors and \eqref{survive} bound the needed exponent. The initial $1/w_*$ accounts for the separate fixed contribution $v_t(w_*)$.
+
+\subsection{Which frequencies vanish?}
+
+For the Cartesian list, \eqref{windowall} is a sum over $e\in\mathcal E$. Fix an axis $i$. The marginal sum of $g$ over all shifts in the other axes is a function $X_i(z_i)$ independent of the other base indices when they are nonnegative. To see this, subtract the two marginals for two such choices of those indices. As a function $f$ on the whole $i$-line the difference satisfies
+$\sum_{a\in E_i} f(u+a)=0$ for all $u\in\Z$, since $M$ is independent of those choices. It vanishes far to the left. Solving for the unique largest shift shows that it vanishes identically. The negative boundary is essential in this argument.
+
+Every product window starting in the nonnegative orthant contains a single unit of mass. Thus $X_i$ is binary there and $\sum_{a\in E_i} X_i(u+a)=1$ for $u\ge0$. In particular
+\[
+                g(z)=\prod_i X_i(z_i)\qquad(z_i\ge0),
+\]
+since the unique unit lies at the starting corner precisely when each coordinate marginal selects its initial slice. List the nonnegative indices where $X_i=1$ as $z_i(0)<z_i(1)<\cdots$. Summing the one-dimensional equation for $0\le u<N$ and allowing at most $2\sum_{a\in E_i}a$ boundary terms gives
+\begin{equation}\label{average}
+                         z_i(k)=r_i k+O(1).
+\end{equation}
+For $E_i=a\{0,\ldots,r_i-1\}$ the ones have period $ar_i$, with one selected position in each residue class modulo $a$ per period. The gaps need not be constant.
+
+Write $z(k)=(z_i(k_i))_i$ for $k\in\Z_{\ge0}^d$. Let $\lambda=(\prod_i p_i^{z_i(0)})H_{z(0)}/\xi$. After scaling any one site law by $\lambda$, it has Fourier zeros at all
+\begin{equation}\label{mixedzeros}
+ D_k n,\qquad
+ D_k=\left(\prod_i p_i^{z_i(k_i)-z_i(0)}\right)H_{z(k)}/H_{z(0)},
+ \qquad \gcd(n,\prod_i p_i)=1 .
+\end{equation}
+The integer $D_k$ is multiplied by an integer greater than one when any index increases by one. Its $p_i$ valuation depends only on $k_i$ and increases strictly there. For $t\in S_0$ its valuation is a sum of nondecreasing one-variable functions with bounded successive differences, by \eqref{hz} and \eqref{average}. Lastly, for $u(k)=\sum_i k_i\log p_i$ we have
+\begin{equation}\label{diameter}
+                      \log D_k\le \Lambda u(k)+O(1).
+\end{equation}
+
+\subsection{A sum of Fourier identities over a simplex}\label{simplex}
+
+Let $\mu$ be the law of the scaled variable modulo one. We prove the interval estimate from \eqref{mixedzeros}. The issue is that $H_{z(k)}$ may contain a single prime whose exponent depends on several indices. Separating the grids as a direct product without accounting for that prime can give a wrong sign.
+
+Put $P_0=\prod_i p_i$. Let $[B](x)$ now denote the indicator of $Bx=0$ on the circle, for a positive integer $B$. For $B=D_k H$ with $H$ supported on $S_0$, put
+\[
+ Z_B(x)=\sum_{J\subseteq\{1,\ldots,d\}}(-1)^{|J|}
+           \left(\prod_{i\notin J}p_i\right)[B\prod_{i\in J}p_i](x).
+\]
+For every Borel set $I$ on the circle,
+\begin{equation}\label{mixedidentity}
+                         \sum_x Z_B(x)\mu(I+x)=0.
+\end{equation}
+The sum is over the finite grid of denominator $P_0 B$. Indeed its Fourier multiplier at $n$ is zero unless $B\mid n$ and $\gcd(n/B,P_0)=1$, when it is $P_0 B$. In the latter case \eqref{mixedzeros} applies since $H$ is prime to $P_0$. Use uniqueness of Fourier coefficients of finite measures.
+
+Let $b=|S_0|$ and write $|k|_1=\sum_i k_i$. Fix $\theta>1$ close enough to one that
+\[
+ \gamma=1-\frac{b\log\theta}{\min_i\log p_i}>\Lambda/m.
+\]
+For a sufficiently large fixed integer $W$, define
+\[
+ \psi(y)=\min(1,(\max(0,1-y/W))^d).
+\]
+Average \eqref{mixedidentity} over $H=\prod_{t\in S_0}t^{j_t}$ with independent exponents having probabilities $\Pr(j_t=j)=\psi(j)-\psi(j+1)$ for $0\le j<W$. Call the averaged coefficients $\overline Z_k$. For $S_0$ empty simply take $H=1$.
+
+\paragraph{Sign of the infinite coefficient at one center.}
+For each fixed rational center $x$ we claim
+\begin{equation}\label{sign}
+                \sum_{k\in\Z_{\ge0}^d}\theta^{b|k|_1} e^{-u(k)}
+                         \overline Z_k(x)\ \ge\ 0 .
+\end{equation}
+This series of numbers converges absolutely. We will sum measures only over finite sets of indices.
+
+Write $n$ for the denominator of $x$. If it contains a prime outside the tracked primes and $S_0$, every coefficient vanishes. Otherwise put
+\[
+ f_i(k_i)=\one_{\{v_{p_i}(n)\le v_{p_i}(D_k)\}},\qquad
+ h_i(k_i)=\one_{\{v_{p_i}(n)\le v_{p_i}(D_k)+1\}} .
+\]
+For $t\in S_0$ define
+\[
+ L_t(k)=\theta^{|k|_1}\psi(v_t(n)-v_t(D_k)).
+\]
+Independence of the exponent choices and expansion over $J$ give
+\begin{equation}\label{factor}
+ \theta^{b|k|_1}\overline Z_k(x)
+   =\prod_{i=1}^d\big(p_i f_i(k_i)-h_i(k_i)\big)
+            \prod_{t\in S_0}L_t(k).
+\end{equation}
+
+Each $L_t$ is a nonnegative linear combination of indicators of upper orthants $\{k:k_i\ge l_i\ \forall i\}$. To see this, extend it by zero when any index is negative. The coefficients in the expansion are the mixed backward differences, by telescoping once per coordinate. On a boundary face only differences in the positive coordinates remain. We verify nonnegativity for any subset of $a$ such coordinates, $1\le a\le d$. Put $y=v_t(n)-v_t(D_k)$. Decreasing the selected coordinates by one increases $y$ by respective amounts $0\le b_i\le J_*$, independent of the other coordinates. A single $J_*$ works by the bounded increments following \eqref{mixedzeros}. After factoring out $\theta^{|k|_1-a}$ the difference is
+\[
+                  \prod_{i\ {\rm selected}}(\theta-\mathcal T_{b_i})\psi(y),
+                     \qquad \mathcal T_c\psi(y)=\psi(y+c).
+\]
+For $y\ge0$, all differences $\prod(1-\mathcal T_{b_i})\psi(y)$ through order $d$ are nonnegative. Indeed use the truncated power $(1-y/W)_+^d$ on this half-line and integrate its signed derivatives over the corresponding boxes. The derivative of order $d-1$ is locally absolutely continuous. Expand each factor as $(\theta-1)+(1-\mathcal T_{b_i})$. For $y<0$, all sampled values of $\psi$ differ from one by at most $d^2 J_*/W$, by its Lipschitz bound. The expression is at least
+\[
+                (\theta-1)^a-(\theta+1)^a d^2J_*/W,
+\]
+which is nonnegative for $W$ sufficiently large, uniformly over the finitely many possible orders. This proves the expansion.
+
+Products of these expansions also have nonnegative coefficients since intersections of upper orthants are upper orthants. For every $l\ge0$,
+\[
+ \sum_{k_i\ge l}p_i^{-k_i}\big(p_i f_i(k_i)-h_i(k_i)\big)
+       \ge p_i^{1-l} f_i(l)\ge0,
+\]
+by telescoping, using $h_i(k_i)\le f_i(k_i+1)$. Expand the last product of \eqref{factor} in orthants and apply this inequality on every axis. The interchange is valid by absolute convergence, since the same expansion against the absolute values is bounded by a constant times $\sum_k e^{-\gamma u(k)}<\infty$. This proves \eqref{sign}.
+
+For example, without averaging, take $D_{k,l}=20^{2k}14^{2l}$ with $p_1=5,p_2=7$. At $x=1/70$ the full coefficient with weights $5^{-k}7^{-l}$ is $-1$. The open axes each contribute $-1$, the strictly positive quadrant contributes $1$ and the origin contributes zero. The last term would have been $1$ if the common factor 2 needed by the denominator at that point were ignored.
+
+\paragraph{Truncation and the edge.}
+Take an interval of small positive length $\epsilon$ on the original real line, and let $I$ be the projection of its $\lambda$-dilate to the circle. Put
+\[
+       T=\frac{\log(1/\epsilon)-C_1}{\Lambda}.
+\]
+For a sufficiently large fixed $C_1$, \eqref{diameter} guarantees that whenever $u(k)\le T$,
+\[
+           P_0 D_k\left(\prod_{t\in S_0}t^{W-1}\right)\lambda\epsilon<1.
+\]
+Hence within each such enlarged grid the translated arcs of $I$ are disjoint.
+
+Sum the averaged identities \eqref{mixedidentity} with the weights of \eqref{sign} over $u(k)\le T$. Every center coefficient is at least $-O((1+T)^{d-1} e^{-\gamma T})$, by \eqref{sign} and the absolute tail bound. In fact the strip $T+j<u(k)\le T+j+1$ contains $O((1+T+j)^{d-1})$ points by fixing all but one coordinate. The coefficient of zero is at least $\prod_i(p_i-1)$ from $k=0$, since $\overline Z_k(0)=\prod_i(p_i-1)$ for every $k$. Over the union of retained grids the sum of $\mu(I+x)$ is $O((1+T)^d)$, by disjointness within each grid and the number of grids. No disjointness across different grids is used. Consequently
+\[
+              \mu(I)\ll (1+T)^{2d-1}e^{-\gamma T}
+                    \ll \epsilon^\alpha
+\]
+for any fixed $1/m<\alpha<\gamma/\Lambda$. This bounds the original interval probability for every site. Independence now gives $O(\epsilon^{m\alpha})=o(\epsilon)$ at the lower endpoint of the output, a contradiction as in the proof of Theorem~\ref{analytic}. For the finite conclusion use the arbitrary-step reduction and compression of Sections~\ref{steps} and~\ref{compress}. Group the copies by $e$, as after Theorem~\ref{analytic}. This proves Theorem~\ref{general}.
+
+\paragraph{A three-axis example.}
+Consider the eight subset products of $26000=13\cdot2^4\cdot5^3$, $9504=11\cdot2^5\cdot3^3$ and $34425=17\cdot3^4\cdot5^2$. Each of the outside primes 2, 3 and 5 occurs on two axes. The three bases are respectively smaller than $13^4,11^4,17^4$. Thus Corollary~\ref{axis} excludes a bounded progression approximation at nearly maximal size for these eight weights. The criterion does not decide all products, for example it gives no conclusion from the two given axes $30,7$ with $r_1=r_2=2$.
+
+\section{Two shared prime divisors}\label{coupled}
+
+There is a different obstruction even when neither base has an exclusive prime. Take integers $P,Q>1$ and weights $P^iQ^j$ for $0\le i<r$, $0\le j<s$ with $r,s\ge2$. For a prime $p$ dividing both bases put $a=v_p(P)$ and $b=v_p(Q)$. The one-dimensional projection in Section~\ref{projection} gives a nonnegative integer $g$ satisfying
+\[
+ \sum_{i<r,j<s}g(x+ia+jb)=1\qquad (x\in\Z_{\ge0})
+\]
+if the step law exists. Here and below the indices in such sums start at zero. A repeated shift would force $g$ to vanish eventually, which is impossible. Translating to the left along a subsequence tending to infinity gives a binary solution on the entire line by diagonal selection. Thus the shifts, up to reflection, tile $\Z$. Restrict the tiling to one residue class modulo $\gcd(a,b)$ and rescale. The two-factor case of Konyagin and \L aba \cite[Theorem 4.3]{kl} gives the necessary condition
+\begin{equation}\label{KL}
+             r\mid b/\gcd(a,b) \qquad\text{or}\qquad s\mid a/\gcd(a,b).
+\end{equation}
+This is the known test for the projected tile. The next argument compares two such projections.
+
+\begin{theorem}\label{two}
+Suppose distinct primes $p,q$ divide both bases. Write
+\[
+ (a,c)=(v_p(P),v_q(P)),\qquad (b,d)=(v_p(Q),v_q(Q)).
+\]
+If
+\[
+ ad>bc,\qquad r\nmid b/\gcd(a,b),\qquad s\nmid c/\gcd(c,d),
+\]
+then the step law is impossible under the hypotheses on the site variables in Theorem~\ref{analytic}, with $P,Q$ in place of the prime bases. The same finite obstruction as in Theorem~\ref{finite} follows, also with signs and a list of further multipliers.
+\end{theorem}
+
+For $P=12$, $Q=18$ and $r=s=2$ we get $(a,c)=(2,1)$ and $(b,d)=(1,2)$. Each separate list of projected exponents is exactly $0,1,2,3$. They pass \eqref{KL}, but the theorem excludes $1,12,18,216$.
+
+\begin{proof}
+Apply Section~\ref{projection} at $p,q$ and put $U=(a,c)$, $V=(b,d)$. The largest weight is the top corner, strictly larger in both valuations than every other weight. On the nonnegative quadrant we have a binary array $g$ with
+\[
+ \sum_{i<r,j<s}g(z+iU+jV)=1,\qquad
+ X(z)=\sum_{j<s}g(z+jV),\quad Y(z)=\sum_{i<r}g(z+iU).
+\]
+Consecutive window sums imply $X(z+rU)=X(z)$ and $Y(z+sV)=Y(z)$.
+
+The two changes $X(z)\ne X(z+V)$ and $Y(z)\ne Y(z+U)$ cannot occur at the same $z$. Indeed
+\[
+ X(z)-X(z+V)=g(z)-g(z+sV)=g(z+rU)-g(z+rU+sV).
+\]
+If this is nonzero, the binary entries force $g(z)=g(z+rU)$. Hence $Y(z)-Y(z+U)=0$.
+
+For every fixed $x\ge0$, the value of $g(x,y)$ is independent of $y$ for all sufficiently large $y$. In the inverse defining $g$, the first-coordinate bound in \eqref{survive} alone bounds the number of factors, since each nonleading term decreases the first coordinate. For the finitely many remaining terms the second coordinate is nonnegative for all sufficiently large $y$, and $M$ is constant in that coordinate there. The roles may be interchanged.
+
+Let $X_p(x)$ be the eventual value of $X(x,y)$ as $y\to\infty$. It satisfies $\sum_{i<r}X_p(x+ia)=1$. It cannot have period $b$, since summing over an orbit of addition by $a$ modulo $b$ would imply that $r$ divides the orbit size $b/\gcd(a,b)$. Choose $x$ with $X_p(x)\ne X_p(x+b)$. In the same way the eventual value $Y_q(y)$ at large first coordinate differs from $Y_q(y+c)$ at some $y$.
+
+For a large integer $t$ set
+\[
+ k=rs(b+d)t,\qquad l=rs(a+c)t,\qquad H=rs(ad-bc)t .
+\]
+At $z_1=(x,y+H)$ there is a change of $X$ across $V$, and at $z_2=(x+H,y)$ a change of $Y$ across $U$. But $z_1+kU=z_2+lV$. The first change persists to that point by $r\mid k$ and the second by $s\mid l$. This contradicts the incompatibility just proved. The finite conclusion follows by compression and grouping as in Theorem~\ref{general}.
+\end{proof}
+
 \section*{Verification and AI use}
-The \href{https://github.com/alchemist2014/left-to-solve-research/tree/prime-rectangle-blocks-v2/additive/prime-rectangle-blocks}{source and verification archive} contains twelve Lean theorems for the case $p=2,q=3,r=s=2$. Four verify the finite inverse identity, cutoff, stabilization and recovery of the window equation. Three check periodicity and the existence of an active parity class under the stated nonnegativity and boundary hypotheses. Five check the real inequalities from the sixth-root relation through the iteration with exponent $2/7$. In the last formal statement $x$ is a normalized length and the lower bound is $cx\le M(1)^4$. For different site laws one may take the largest of their four endpoint interval masses and use that site's entire array at each length, with the interval length enlarged to the same common upper bound. More precisely, take $x=6\lambda\epsilon$ and the common length $\lambda\epsilon$ in the scaled laws. The linear mass bound from below at the output edge implies that at least one of those four interval masses has fourth power at least $cx$ for a fixed $c>0$. This gives the formal witness at arbitrarily small positive $x$. The compression, the holomorphic and Fourier arguments, and the general prime and rectangle parameters are written proofs.
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/prime-rectangle-blocks-v3/additive/prime-rectangle-blocks}{source and verification archive} contains twelve Lean theorems for the case $p=2,q=3,r=s=2$. Four verify the finite inverse identity, cutoff, stabilization and recovery of the window equation. Three check periodicity and the existence of an active parity class under the stated nonnegativity and boundary hypotheses. Five check the real inequalities from the sixth-root relation through the iteration with exponent $2/7$. In the last formal statement $x$ is a normalized length and the lower bound is $cx\le M(1)^4$. For different site laws one may take the largest of their four endpoint interval masses and use that site's entire array at each length, with the interval length enlarged to the same common upper bound. More precisely, take $x=6\lambda\epsilon$ and the common length $\lambda\epsilon$ in the scaled laws. The linear mass bound from below at the output edge implies that at least one of those four interval masses has fourth power at least $cx$ for a fixed $c>0$. This gives the formal witness at arbitrarily small positive $x$. The compression, the holomorphic and Fourier arguments, and the general prime and rectangle parameters are written proofs.
 
 Five further Lean theorems prove divisibility and minimality of the reduced step index, the multiplicative triangle inequality for $R_{ij}$, and the pigeonhole and real inequalities used in Lemma~\ref{ratio}. The hypotheses of the last two are expressed as bounds on counts divided by $N$. The combinatorial derivation of those hypotheses and the quantitative proof in Section~\ref{quantsec} are outside the formalization.
 
 The finite checks compare two implementations of order inversion on $39\,393$ tables for the two-by-two case and on $4\,096$ further cases spanning $2\le r,s\le5$. Among the latter, the 194 nonnegative inverses on the tested windows exhibited the predicted active class. Additional tests check masses of translated arcs on finite grids, including all binary arrays of length 30 by splitting the array and matching cyclotomic remainders. The three-prime checks are supplementary. The proof above needs only two prime directions. The additional checks for unrelated steps cover $157\,248$ progression preimages and $32\,952$ conditional tests on six examples, three meeting the full threshold of Lemma~\ref{ratio}. A separate program tests the residue counts, gaps and periodic discrepancies in Section~\ref{quantsec}. The archive records the finite ranges.
 
+Fourteen additional Lean theorems treat selected parts of the extensions. Seven check one-dimensional cancellation, periodicity and the product of the marginals for two axes with arbitrary positive integer strides and window lengths. Four give a finite version of coefficient telescoping and truncation for two axes, before the outside-prime averaging. Three prove the corner argument for Theorem~\ref{two} by pulling the array back along $U,V$. These bring the total to 31. The general mixed differences and Fourier argument are written proofs.
+
+Two inversions of arrays with specified boundaries agree on $5\,167\,116$ tested entries. Exact arithmetic tests cover $581\,373$ local differences for the clipped power in dimensions two through four and 519 two-dimensional center coefficients with geometric tails. The corner tests cover all $1\,100$ legal binary arrays in the specified four-window experiments for $2\le r,s\le6$. Some test families include controls from earlier versions. The source archive gives the ranges and overlap.
+
 The author directed the research. OpenAI Codex (GPT-6) developed the arguments, programs, Lean files and manuscript. Separate AI passes tested and reviewed the proofs. The work has no confirmed independent human review. The public problem proposal and this paper come from the same research programme.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \bibitem{davis} C.~Davis, \href{https://github.com/1337isnot1337/solved-conjectures/tree/830dca49cbc4ed0c1908702b8ac194e28962661e/results/johnson-nearly-sidon-blocks}{Arbitrarily slow growth of the block count in almost maximal sumsets}, GitHub, commit \texttt{830dca49c} (2026).
 \bibitem{ess} P.~Erd\H{o}s, A.~S\'ark\"ozy and V.~T.~S\'os, \href{https://doi.org/10.1006/jnth.1994.1040}{On sum sets of Sidon sets, I}, \emph{J. Number Theory} 47 (1994), 329 to 347. Problem 5, p.~346.
 \bibitem{ess2} P.~Erd\H{o}s, A.~S\'ark\"ozy and V.~T.~S\'os, \href{https://users.renyi.hu/~sos/1995_On_Sum_Sets_of_Sidon_Sets_II.pdf}{On sum sets of Sidon sets, II}, \emph{Israel J. Math.} 90 (1995), 221 to 233. Theorem 3, p.~229.
@@ -412,6 +679,7 @@ The author directed the research. OpenAI Codex (GPT-6) developed the arguments, 
 \bibitem{weighted} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25138893}{When nearly maximal weighted sumsets fill arithmetic progressions}, version 2 (2026).
 \bibitem{grid} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25141245}{Grid step densities for sums of dilates of one probability law}, version 3 (2026).
 \bibitem{ks} S.~Z.~Kiss and C.~S\'andor, \href{https://doi.org/10.1016/j.jcta.2025.106007}{Unique representations of integers by linear forms}. See also \href{https://arxiv.org/abs/2303.09878}{arXiv:2303.09878}, Theorem 1.1 and Lemma 2.1.
+\bibitem{kl} S.~Konyagin and I.~\L aba, \href{https://arxiv.org/abs/math/0209204}{Spectra of certain types of polynomials and tiling of integers with translates of finite sets}, arXiv:math/0209204, Theorem 4.3.
 \bibitem{ritt} J.~F.~Ritt, \href{https://www.jstor.org/stable/1989556}{On the zeros of exponential polynomials}, \emph{Trans. Amer. Math. Soc.} 31 (1929), 680 to 686.
 \bibitem{rs} J.~Ru\'e and C.~Spiegel, \href{https://arxiv.org/abs/1802.07597}{On a problem of S\'ark\"ozy and S\'os for multivariate linear forms}, arXiv:1802.07597.
 \end{thebibliography}

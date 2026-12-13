@@ -1,0 +1,18 @@
+def col (g : ℕ → ℕ → ℕ) (s i j : ℕ) : ℕ :=
+
+def row (g : ℕ → ℕ → ℕ) (r i j : ℕ) : ℕ :=
+
+def grid (g : ℕ → ℕ → ℕ) (r s i j : ℕ) : ℕ :=
+
+theorem slide (f : ℕ → ℕ) (r i : ℕ) :
+    (∑ u ∈ Finset.range r, f (i+1+u)) + f i =
+      (∑ u ∈ Finset.range r, f (i+u)) + f (i+r) :=
+
+theorem repeat_col (g : ℕ → ℕ → ℕ) (r s : ℕ)
+    (one : ∀ i j, grid g r s i j = 1) (i j : ℕ) :
+    col g s (i+r) j = col g s i j :=
+
+theorem incompatible (g : ℕ → ℕ → ℕ) (r s : ℕ) (binary : ∀ i j, g i j ≤ 1)
+    (one : ∀ i j, grid g r s i j = 1) (i j : ℕ)
+    (change : col g s i j ≠ col g s i (j+1)) :
+    row g r i j = row g r (i+1) j :=

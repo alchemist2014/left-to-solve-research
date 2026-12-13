@@ -1,0 +1,37 @@
+def band (f : ℤ → ℕ) (a : ℤ) (r : ℕ) (i : ℤ) : ℕ :=
+
+def box (g : ℤ → ℤ → ℕ) (a b : ℤ) (r s : ℕ) (i j : ℤ) : ℕ :=
+
+def marginal (g : ℤ → ℤ → ℕ) (b : ℤ) (s : ℕ) (i : ℤ) : ℕ :=
+
+theorem slide (f : ℤ → ℕ) (a : ℤ) (r : ℕ) (i : ℤ) :
+    band f a r (i+a) + f i = band f a r i + f (i+a*r) :=
+
+theorem unique (f g : ℤ → ℕ) (a : ℤ) (r : ℕ) (ha : 0 < a) (hr : 0 < r)
+    (L : ℤ) (cut : ∀ i, i ≤ L → f i = g i)
+    (same : ∀ i, band f a r i = band g a r i) : ∀ i, f i = g i :=
+
+theorem transpose (g : ℤ → ℤ → ℕ) (a b : ℤ) (r s : ℕ) (i j : ℤ) :
+    box g a b r s i j = box (fun x y => g y x) b a s r j i :=
+
+theorem head_le (f : ℤ → ℕ) (a : ℤ) (r : ℕ) (hr : 0 < r) (i : ℤ) :
+    f i ≤ band f a r i :=
+
+theorem horizontal (g : ℤ → ℤ → ℕ) (a b : ℤ) (r s : ℕ) (ha : 0 < a) (hr : 0 < r)
+    (L : ℤ) (cut : ∀ i j, i ≤ L → g i j = 0)
+    (stable : ∀ i j, 0 ≤ j → box g a b r s i j = box g a b r s i 0)
+    (i j : ℤ) (hj : 0 ≤ j) :
+    band (g i) b s j = marginal g b s i :=
+
+theorem period (f : ℤ → ℕ) (a : ℤ) (r : ℕ) (ha : 0 < a)
+    (one : ∀ i, 0 ≤ i → band f a r i = 1) (i : ℤ) (hi : 0 ≤ i) :
+    f (i+a*r) = f i :=
+
+theorem rectangle (g : ℤ → ℤ → ℕ) (a b : ℤ) (r s : ℕ)
+    (ha : 0 < a) (hb : 0 < b) (hr : 0 < r) (hs : 0 < s)
+    (L : ℤ) (cut : ∀ i j, i ≤ L ∨ j ≤ L → g i j = 0)
+    (rows : ∀ i j, 0 ≤ i → box g a b r s i j = box g a b r s 0 j)
+    (cols : ∀ i j, 0 ≤ j → box g a b r s i j = box g a b r s i 0)
+    (origin : box g a b r s 0 0 = 1)
+    (i j : ℤ) (hi : 0 ≤ i) (hj : 0 ≤ j) :
+    g i j = marginal g b s i * marginal (fun x y => g y x) a r j :=

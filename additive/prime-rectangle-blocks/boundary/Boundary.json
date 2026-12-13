@@ -1,0 +1,32 @@
+{
+  "utc": "2026-12-13T12:23:05.182043+00:00",
+  "source_sha256": "e2ea761b2f3e040dcc704f7002cfdbbc84d65d28c409173d40b3e1a6b6ad61c2",
+  "frozen_sha256": "36f90cea650914f77634f7f142e24ce6a694dac651e0205205f86a7e5494d2a7",
+  "theorem_axioms": {
+    "Boundary.telescoping": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Boundary.bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Boundary.cut_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Boundary.triangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

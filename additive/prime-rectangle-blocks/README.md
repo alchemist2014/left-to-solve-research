@@ -12,13 +12,20 @@ Theorem 2 applies to rectangular arrays of powers of two distinct primes, with a
 
 Theorem 3 is the underlying probability result. Independent compactly supported variables having the same Fourier magnitude at each frequency cannot give a finite step density with rational ratios of nonzero heights when summed with these prime rectangle weights. The proof permits arbitrary real breakpoints.
 
+## Version 3 extends the range of weights
+
+* **Theorem 12** applies when the powers of selected primes in the weights run over a Cartesian product. The largest weight must be the top corner and the other prime factors must satisfy the size conditions in the paper. The proof sums Fourier identities over a simplex. For primes shared among several directions, averaging over additional powers restores a sign that can otherwise fail.
+* **Corollary 13** includes 1, 4, 9, 36 and the eight subset products of 26,000, 9,504 and 34,425. For four weights 1, P, Q, PQ it suffices that P and Q each have a prime power divisor exceeding the square root of that base, with the corresponding prime absent from the other base. For instance take P = 20, Q = 14.
+* **Theorem 14** covers 1, 12, 18, 216 by comparing the exponents of 2 and 3. Each separate projection passes the known [Konyagin and Łaba test, Theorem 4.3](https://arxiv.org/pdf/math/0209204#page=8). The two required patterns cannot coexist.
+* These are sufficient conditions for an obstruction. The results leave other weight lists open. The earlier [version 2](https://doi.org/10.5281/zenodo.25153683) contains the two separate results about progression steps below.
+
 ## Why different steps matter
 
 If A+A attains the maximum n(n+1)/2 up to O(n^(2−η)) missing values for fixed η>0, it still takes at least a constant times (log n)^(2/3) progressions to describe the output, even after O(n^(2−η)) edits. Each progression may have its own step. This is Corollary 11. The rate hypothesis matters in light of [Davis’s construction](https://itsdavis.com/solved-conjectures/results/johnson-nearly-sidon-blocks/).
 
 Theorem 10 proves the corresponding estimate with exponent h/(h+1) for a list of h nonzero integer coefficients when the multiplicative labeling equation has no solution. The list 1, 2, 3, 6 admits such a labeling. Theorem 1 gives a separate qualitative obstruction for it.
 
-[Version 1](https://doi.org/10.5281/zenodo.25153088) required a common step. Lemma 4 in this version bounds the reduced ratio between steps of any two long progressions. For fixed K, discard progressions of negligible length on a subsequence and split the rest at their least common multiple. Corollary 5 allows the block bound to increase. For the quantitative estimate we keep the steps distinct, remove excessive gaps and work with periodic densities between consecutive endpoints.
+[Version 1](https://doi.org/10.5281/zenodo.25153088) required a common step. Lemma 4 bounds the reduced ratio between steps of any two long progressions. For fixed K, discard progressions of negligible length on a subsequence and split the rest at their least common multiple. Corollary 5 allows the block bound to increase. For the quantitative estimate we keep the steps distinct, remove excessive gaps and work with periodic densities between consecutive endpoints.
 
 ## Proof and prior work
 
@@ -36,9 +43,12 @@ Run the finite checker on Linux with Python 3.9 or later, GNU cmp and Bubblewrap
 sh checks/replay.sh
 sh steps/replay.sh
 sh periodic/replay.sh
+sh strides/replay.sh
+sh composite/replay.sh
+sh shared/replay.sh
 ~~~
 
-The check compares two order calculations across 39,393 tables in the two-by-two setting and 4,096 cases for rectangles with each side from 2 through 5. It also verifies finite Fourier mass identities and strict growth bounds. See [exact ranges and methods](checks/README.md) and [results](checks/results.json). The [step checks](steps/) include 157,248 preimages and 32,952 conditional tests across six examples. Three satisfy the full hypothesis of Lemma 4. The [periodic checks](periodic/) cover 970,786 residue prefixes, both gap conventions and 17,849 pieces across 2,327 progression families. These are finite checks of parts of the proof.
+The check compares two order calculations across 39,393 tables in the two-by-two setting and 4,096 cases for rectangles with each side from 2 through 5. It also verifies finite Fourier mass identities and strict growth bounds. See [exact ranges and methods](checks/README.md) and [results](checks/results.json). The [step checks](steps/) include 157,248 preimages and 32,952 conditional tests across six examples. Three satisfy the full hypothesis of Lemma 4. The [periodic checks](periodic/) cover 970,786 residue prefixes, both gap conventions and 17,849 pieces across 2,327 progression families. The [stride tests](strides/) compare 5,167,116 entries and test cumulative gaps. The [composite tests](composite/) include 581,373 local checks of the clipped power rule and 519 exact center coefficients in two dimensions. The [shared-prime tests](shared/) include all 1,100 legal binary arrays in the stated four-window range. The arithmetic checks cover specified finite cases. Some include controls from earlier versions.
 
 The partial Lean 4.33.1 formalization uses Mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. In an existing project with this setup run the following commands from the extracted archive, with the project environment available.
 
@@ -51,8 +61,22 @@ python3 -I masslimit/replay_lean.py > ReplayMass.lean
 lake env lean -j1 ReplayMass.lean
 python3 -I capture/replay_lean.py > ReplayCapture.lean
 lake env lean -j1 ReplayCapture.lean
+python3 -I profile/replay_lean.py > ReplayProfile.lean
+lake env lean -j1 ReplayProfile.lean
+python3 -I boundary/replay_lean.py > ReplayBoundary.lean
+lake env lean -j1 ReplayBoundary.lean
+python3 -I corners/replay_lean.py > ReplayCorners.lean
+lake env lean -j1 ReplayCorners.lean
 ~~~
 
-Each reader checks source and statement hashes and emits the source with axiom queries. Compare the reports with [Inverse.json](inverse/Inverse.json), [Orders.json](orders/Orders.json) and [MassLimit.json](masslimit/MassLimit.json). Those 12 theorems concern the two-by-two case. They verify stabilization and recovery of the window recurrence, existence of an active parity class under the stated hypotheses, and the mass inequalities through the contradiction at arbitrarily small lengths. Five more theorems in [Capture.json](capture/Capture.json) verify the reduced indices, their multiplicative triangle inequality, the counting step and the final real inequality in Lemma 4. These use the stated bounds as hypotheses. The input-set arguments, compression, Laurent polynomial argument, Fourier transfer and quantitative proof remain written mathematics. None of the 17 Lean theorems asserts an end-to-end formal proof of the main results.
+Each reader checks source and statement hashes and emits the source with axiom queries. Compare the reports with [Inverse.json](inverse/Inverse.json), [Orders.json](orders/Orders.json) and [MassLimit.json](masslimit/MassLimit.json). Those 12 theorems concern the two-by-two case. They verify stabilization and recovery of the window recurrence, existence of an active parity class under the stated hypotheses, and the mass inequalities through the contradiction at arbitrarily small lengths. Five more theorems in [Capture.json](capture/Capture.json) verify the reduced indices, their multiplicative triangle inequality, the counting step and the final real inequality in Lemma 4. These use the stated bounds as hypotheses. Version 3 adds 14 theorems.
+
+| Source | Count | Scope |
+| --- | ---: | --- |
+| [Profile](profile/Profile.lean#L80) | 7 | Two axes with arbitrary positive strides and window sizes, including factorization under the cutoff and stability conditions |
+| [Boundary](boundary/Boundary.lean#L53) | 4 | Finite telescoping and truncation in two dimensions before averaging over additional primes |
+| [Corners](corners/Corners.lean#L32) | 3 | Local incompatibility of two changes in a binary array with one mark per window |
+
+The 31 Lean theorems verify parts of the proofs. The input-set arguments, compression, complex analysis, general averaging and final asymptotic bounds remain written mathematics.
 
 The author directed the research. OpenAI Codex (GPT-6) developed the proofs, code, partial formalization and manuscript. Separate AI passes examined the arguments. No independent human review has been confirmed. [License](LICENSE)

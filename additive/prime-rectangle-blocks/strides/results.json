@@ -1,0 +1,35 @@
+{
+  "unit_stride": {
+    "shapes": 16,
+    "tables": 4096,
+    "compared_entries": 331776,
+    "nonnegative": 194,
+    "nonzero_negative_strip": 73
+  },
+  "strided": {
+    "shapes": 72,
+    "tables": 18432,
+    "compared_entries": 3916800,
+    "nonnegative": 1152,
+    "nonzero_negative_strip": 192
+  },
+  "ternary": {
+    "shapes": 1,
+    "tables": 6561,
+    "compared_entries": 918540,
+    "nonnegative": 16,
+    "nonzero_negative_strip": 0
+  },
+  "gaps": {
+    "selections": 26212,
+    "gap_exceeds_average": 26157,
+    "largest_gap": 69,
+    "partial_sums": 1885798,
+    "positive_extremum": 568
+  },
+  "realized": {
+    "pairs": 2811,
+    "move_count_pairs": 107515,
+    "unit_constant_fails": 2409
+  }
+}

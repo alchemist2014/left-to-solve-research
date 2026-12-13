@@ -1,0 +1,47 @@
+{
+  "utc": "2026-12-13T12:16:38.789354+00:00",
+  "source_sha256": "bb7c331775c3673bc6e1e2fedc70d10d44e1799c9c3dab152e830ff1ca30117e",
+  "frozen_sha256": "0f8596cf28746a34af22858f03cbea0596525c52a7ad4d31a70840f0192606bc",
+  "theorem_axioms": {
+    "Profile.slide": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Profile.unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Profile.transpose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Profile.head_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Profile.horizontal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Profile.period": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Profile.rectangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

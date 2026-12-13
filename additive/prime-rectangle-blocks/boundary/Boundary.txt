@@ -1,0 +1,22 @@
+def coeff (u : ℝ) (f g : ℕ → ℝ) (m k : ℕ) : ℝ :=
+
+theorem telescoping (u : ℝ) (hu : 0 ≤ u) (f g : ℕ → ℝ)
+    (ordered : ∀ k, g k ≤ f (k+1)) (m : ℕ) :
+    f 0 ≤ ∑ k ∈ Finset.range (m+1), coeff u f g m k :=
+
+theorem bound (u : ℝ) (hu : 0 ≤ u) (hu' : u ≤ 1) (f g : ℕ → ℝ)
+    (hf : ∀ k, 0 ≤ f k ∧ f k ≤ 1) (hg : ∀ k, 0 ≤ g k ∧ g k ≤ 1)
+    (m k : ℕ) : |coeff u f g m k| ≤ u^k :=
+
+theorem cut_loss (A T : Finset (ℕ × ℕ)) (sub : T ⊆ A) (z w : ℕ × ℕ → ℝ) (c : ℝ)
+    (start : c ≤ ∑ t ∈ A, z t) (bounds : ∀ t, |z t| ≤ w t) :
+    c - ∑ t ∈ A \ T, w t ≤ ∑ t ∈ T, z t :=
+
+theorem triangle (u v : ℝ) (hu : 0 ≤ u) (hu' : u ≤ 1) (hv : 0 ≤ v) (hv' : v ≤ 1)
+    (f g h j : ℕ → ℝ)
+    (hf : ∀ k, 0 ≤ f k ∧ f k ≤ 1) (hg : ∀ k, 0 ≤ g k ∧ g k ≤ 1)
+    (hh : ∀ k, 0 ≤ h k ∧ h k ≤ 1) (hj : ∀ k, 0 ≤ j k ∧ j k ≤ 1)
+    (hfg : ∀ k, g k ≤ f (k+1)) (hhj : ∀ k, j k ≤ h (k+1))
+    (m n : ℕ) (T : Finset (ℕ × ℕ)) (sub : T ⊆ Finset.range m ×ˢ Finset.range n) :
+    f 0 * h 0 - ∑ t ∈ (Finset.range (m+1) ×ˢ Finset.range (n+1)) \ T, u^t.1 * v^t.2 ≤
+      ∑ t ∈ T, u^t.1 * (f t.1 - u*g t.1) * (v^t.2 * (h t.2 - v*j t.2)) :=
