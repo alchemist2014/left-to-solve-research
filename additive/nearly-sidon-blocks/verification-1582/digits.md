@@ -38,12 +38,12 @@ This changes only the modular part of the external argument. For fixed q and h t
 ## Scope of the checks
 
 * [Combined Lean file](square/Combined.lean#L294). Seventeen checks include the eleven earlier interval lemmas. The specialization uses the slightly larger coefficient interval [−D,p+D) and p=tD+1. It proves the exact sum and difference interval identity from elementary conditions on the supplied digit sets and progression data.
-* [Sharp width](sharp/SharpWindow.lean#L97) and [rectangular coverage](sharp/SharpWindow.lean#L104). Ten further checks cover the equivalence for arbitrary coprime parameters and the pointwise criterion for hits. The missing-count formula follows by the written coordinate count above.
+* [Sharp width](sharp/SharpWindow.lean#L97) and [rectangular coverage](sharp/SharpWindow.lean#L104). Ten further checks cover the equivalence for arbitrary coprime parameters and the pointwise criterion for hits. The [extended Lean file](count/Count.lean#L182) retains these ten theorems and adds three more to prove the exact missing count for both signs. See the [bijection and replay instructions](count/README.md).
 * [Signed covers and interval identities](square/tests.md) and [width and complement checks](sharp/tests.md) describe the independent computations. The general order h argument, the parameter selection and the limit are written mathematics.
 
 The [higher-order checker](order/test.py) verifies the kernel congruences and directly forms the residues with the factorial denominator. It covered [488 signed choices on ten examples of orders 3 to 5](order/results.json), including 8,903,592 residue targets counted with multiplicity across tests. This tests the modular step only. Some small examples have substantial coefficient overhead. Run `sh order/replay.sh | diff - order/results.json` from this directory on Linux with bubblewrap.
 
-For the two formal files use Lean 4.33.1 with Mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. From this directory, replay each separately.
+For the original two formal files use Lean 4.33.1 with Mathlib at 0df444a360eaa60ab8c11dca51a86af692955474. From this directory, replay each separately.
 
 ```sh
 python3 -I square/replay.py > CheckSquare.lean

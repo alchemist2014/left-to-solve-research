@@ -1,0 +1,77 @@
+{
+  "utc": "2026-12-13T18:19:41.942936+00:00",
+  "source_sha256": "56cb930b7dc9afb949c1dd16de39998d70bb45debbdd765aac3cc3cfc15ff6bd",
+  "frozen_sha256": "eb1778c0fc655d8d416adbae82b13348aea121b45c8ed4f861504340ccfb6ff6",
+  "theorem_axioms": {
+    "SharpWindow.split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpWindow.coordinates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpWindow.box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpWindow.multiple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpWindow.obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpWindow.missing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpWindow.positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpWindow.sign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpWindow.threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpWindow.rectangular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpWindow.unique_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpWindow.signed_hit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpWindow.missing_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

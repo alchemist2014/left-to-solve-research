@@ -1,0 +1,75 @@
+import Mathlib
+namespace SharpWindow
+
+def Covers (p v g e w : ℤ) : Prop :=
+  ∀ z : ℤ, ∃ x y k : ℤ, (0 ≤ x ∧ x < w) ∧ (0 ≤ y ∧ y < w) ∧
+    (v+g*p)*x+e*(v*y)=z+k*(p*p)
+
+theorem split (v p z : ℤ) (pos : 0 < p) (unit : IsCoprime p v) :
+    ∃ a k : ℤ, (0 ≤ a ∧ a < p) ∧ v*a+p*k=z :=
+
+theorem coordinates (p v g d a b x y : ℤ) (pos : 0 < p)
+    (u : IsCoprime p v) (f : IsCoprime p g) (step : p ∣ v-g*d) :
+    (∃ n, (v+g*p)*x+v*y=v*a+g*p*b+n*(p*p)) ↔
+      ∃ k r : ℤ, x+y=a+k*p ∧ x+k*d=b+r*p :=
+
+theorem box (p d a b : ℤ) (hd : 0 < d) (le : 2*d ≤ p)
+    (ha : 0 ≤ a ∧ a < p) (hb : 0 ≤ b ∧ b < p) :
+    ∃ x y k r : ℤ, (0 ≤ x ∧ x < p+d) ∧ (0 ≤ y ∧ y < p+d) ∧
+      x+y=a+k*p ∧ x+k*d=b+r*p :=
+
+theorem multiple (p x k : ℤ) (pos : 0 < p) (eq : x=k*p) (lo : -p < x) (hi : x < 2*p) :
+    k=0 ∨ k=1 :=
+
+theorem obstruction (p d x y k r : ℤ) (hd : 0 < d) (le : 2*d ≤ p)
+    (hx : 0 ≤ x ∧ x < p+d-1) (hy : 0 ≤ y ∧ y < p+d-1)
+    (sum : x+y=p-2+k*p) (col : x+k*d=p-1+r*p) : False :=
+
+theorem missing (p v g d : ℤ) (hd : 0 < d) (le : 2*d ≤ p)
+    (u : IsCoprime p v) (f : IsCoprime p g) (step : p ∣ v-g*d)
+    (x y n : ℤ) (hx : 0 ≤ x ∧ x < p+d-1) (hy : 0 ≤ y ∧ y < p+d-1) :
+    (v+g*p)*x+v*y ≠ v*(p-2)+g*p*(p-1)+n*(p*p) :=
+
+theorem positive (p v g d w : ℤ) (hd : 0 < d) (le : 2*d ≤ p)
+    (u : IsCoprime p v) (f : IsCoprime p g) (step : p ∣ v-g*d) :
+    Covers p v g 1 w ↔ p+d ≤ w :=
+
+theorem sign (p v g w : ℤ) : Covers p v g (-1) w ↔ Covers p v g 1 w :=
+
+theorem threshold (p v g d e w : ℤ) (hd : 0 < d) (le : 2*d ≤ p)
+    (u : IsCoprime p v) (f : IsCoprime p g) (step : p ∣ v-g*d) (sg : e=1 ∨ e= -1) :
+    Covers p v g e w ↔ p+d ≤ w :=
+
+theorem rectangular (p v g d a b l r : ℤ) (hd : 0 < d) (le : 2*d ≤ p)
+    (u : IsCoprime p v) (f : IsCoprime p g) (step : p ∣ v-g*d)
+    (ha : 0 ≤ a ∧ a < p) (hb : 0 ≤ b ∧ b < p)
+    (hl : 0 ≤ l ∧ l ≤ p-d) (hr : 0 ≤ r ∧ r ≤ d) :
+    (∃ x y n : ℤ, (0 ≤ x ∧ x < p+l) ∧ (0 ≤ y ∧ y < p+r) ∧
+       (v+g*p)*x+v*y=v*a+g*p*b+n*(p*p)) ↔
+       b < d+l ∨ b ≤ a ∨ d-r < b-a :=
+
+theorem unique_pair (p v g a b c d k : ℤ) (pos : 0 < p)
+    (u : IsCoprime p v) (f : IsCoprime p g)
+    (ha : 0 ≤ a ∧ a < p) (hb : 0 ≤ b ∧ b < p)
+    (hc : 0 ≤ c ∧ c < p) (he : 0 ≤ d ∧ d < p)
+    (eq : v*a+g*p*b = v*c+g*p*d+k*(p*p)) :
+    a=c ∧ b=d :=
+
+theorem signed_hit (p v g d a b l r e z k : ℤ) (hd : 0 < d) (le : 2*d ≤ p)
+    (u : IsCoprime p v) (f : IsCoprime p g) (step : p ∣ v-g*d)
+    (ha : 0 ≤ a ∧ a < p) (hb : 0 ≤ b ∧ b < p)
+    (hl : 0 ≤ l ∧ l ≤ p-d) (hr : 0 ≤ r ∧ r ≤ d)
+    (sg : e=1 ∨ e= -1)
+    (rel : v*a+g*p*b+(if e=1 then 0 else -v*(p+r-1)) = z+k*(p*p)) :
+    (∃ x y n : ℤ, (0 ≤ x ∧ x < p+l) ∧ (0 ≤ y ∧ y < p+r) ∧
+       (v+g*p)*x+e*(v*y)=z+n*(p*p)) ↔
+       b < d+l ∨ b ≤ a ∨ d-r < b-a :=
+
+theorem missing_count (p v g d l r e : ℤ) (hd : 0 < d) (le : 2*d ≤ p)
+    (u : IsCoprime p v) (f : IsCoprime p g) (step : p ∣ v-g*d)
+    (hl : 0 ≤ l ∧ l ≤ p-d) (hr : 0 ≤ r ∧ r ≤ d)
+    (sg : e=1 ∨ e= -1) :
+    ((Finset.Ico (0:ℤ) (p*p)).filter (fun z =>
+      ¬ ∃ x y n : ℤ, (0 ≤ x ∧ x < p+l) ∧ (0 ≤ y ∧ y < p+r) ∧
+        (v+g*p)*x+e*(v*y)=z+n*(p*p))).card =
+      (p-d-l).toNat * (d-r).toNat :=

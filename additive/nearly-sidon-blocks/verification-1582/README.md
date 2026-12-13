@@ -23,7 +23,7 @@ lake env lean Replay.lean
 
 ## A different modular cover
 
-[Perfect-power moduli and a sharp two-color width](digits.md) give an alternate implementation of the digit step. The combined formalization checks an interval identity with explicit modular digits. The rectangular width test derives from a classical rotation-gap calculation. These supplements retain the attribution above.
+[Perfect-power moduli and a sharp two-color width](digits.md) give an alternate implementation of the digit step. The combined formalization checks an interval identity with explicit modular digits. The rectangular width test derives from a classical rotation-gap calculation. The [exact missing count in Lean](count/Count.lean#L182) treats both signs and arbitrary admissible rectangular widths. The [proof guide](count/) explains how the 17 interval and digit lemmas and 13 width and counting results fit together. These supplements retain the attribution above.
 
 ## Further evidence
 
