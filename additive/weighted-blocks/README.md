@@ -16,7 +16,7 @@ Version 2 strengthens the [original block results](https://doi.org/10.5281/zenod
 
 ## Subsequent progress
 
-[Theorem 11 of the grid paper, version 3](https://doi.org/10.5281/zenodo.25141245) excludes approximation by five common-step progressions for the weights 1, 2, 3, 6 with any signs, even with unrestricted endpoints. It also rules out every fixed number of blocks when the limiting endpoints lie on a common grid. A [subsequent proof](https://doi.org/10.5281/zenodo.25160623) rules out every fixed block bound for the weights 1, 2, 3, 6 with arbitrary endpoints, any signs and a different step allowed in each progression. Corollary 11 also extends the logarithmic pair-sum estimate to unrelated steps under the power-saving hypothesis. [Paper, code and partial Lean proofs](../prime-rectangle-blocks/). [Proof and reproducible checks](../grid-step-laws/).
+[Theorem 11 of the grid paper, version 3](https://doi.org/10.5281/zenodo.25141245) excludes approximation by five common-step progressions for the weights 1, 2, 3, 6 with any signs, even with unrestricted endpoints. It also rules out every fixed number of blocks when the limiting endpoints lie on a common grid. A [subsequent proof](https://doi.org/10.5281/zenodo.25161036) rules out every fixed block bound for the weights 1, 2, 3, 6 with arbitrary endpoints, any signs and a different step allowed in each progression. Corollary 11 also extends the logarithmic pair-sum estimate to unrelated steps under the power-saving hypothesis. [Paper, code and partial Lean proofs](../prime-rectangle-blocks/). [Proof and reproducible checks](../grid-step-laws/).
 
 ## Earlier work
 
