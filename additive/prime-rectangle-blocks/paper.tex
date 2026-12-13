@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\supp}{supp}
+\title{Bounded unions of progressions cannot approximate nearly maximal sums of prime dilates}
+\author{Jamar Johnson}
+\date{Version 1, December 13, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed $K$, if $A$ is a sufficiently large set of $n$ integers, then the loss from $n^4$ distinct elements in $A+2A+3A+6A$ plus the number of edits needed to reach a union of $K$ common-step progressions is at least $\delta_K n^4$, for some $\delta_K>0$. The step and endpoints can vary arbitrarily. The proof allows independent signs. More generally it treats rectangles of powers of two distinct primes, including products with an arbitrary further list of coefficients. We compress the finite sets to a compact probability law. From a hypothetical step density we extract an array of Fourier zeros. These force a uniform upper bound on interval masses with an exponent strictly larger than the value allowed by the density at the edge of its support.
+\end{abstract}
+
+\section{The block question}
+For an integer $d$ write $dA=\{da:a\in A\}$. Sums of sets use independent choices from each summand. The following answers the \href{https://github.com/lefttosolve2/open-math-agents/pull/278243}{bounded-block question for four dilates} posed in the course of the work in \cite{weighted,grid}. It is a question about four distinct coefficients.
+
+\begin{theorem}\label{main}
+Fix $K\ge1$. There are $\delta_K>0$ and $n_K$ such that for every $n\ge n_K$, every $A\subset\Z$ of size $n$ and every choice of signs, the set
+\[
+ S=\epsilon_1 A+2\epsilon_2 A+3\epsilon_3 A+6\epsilon_6 A
+\]
+satisfies
+\[
+ n^4-|S|+|S\mathbin{\triangle}U|\ \ge\ \delta_K n^4
+\]
+for every union $U$ of at most $K$ finite arithmetic progressions of one common positive integer step. The step and all locations and lengths may depend on $A$.
+\end{theorem}
+
+In particular, if $|S|=n^4-o(n^4)$ then adding or removing $o(n^4)$ elements cannot keep the number of such blocks bounded, even on a subsequence. We do not obtain a numerical value of $\delta_K$ or a rate in $K$.
+
+The ordinary pair-sum question of Erd\H{o}s, S\'ark\"ozy and S\'os \cite[Problem 5]{ess} motivated the earlier compression argument \cite{prior}. Davis \cite{davis} treated signs and arbitrarily slow growth in the pair problem. The weighted paper \cite{weighted} treats powers of one rational base and all prime arities, and its rank analysis permits the four magnitudes in Theorem~\ref{main}. The subsequent paper \cite{grid} excludes a grid of limiting endpoints and, separately, up to five progressions without this grid assumption. Here the key point is that one rational direction in a finite list of real frequencies suffices, even if the other frequencies are incommensurable. The proof does not require the dimension theorems or the sparse polynomial classifications used in \cite{grid}.
+
+Kiss and S\'andor \cite{ks} study exact unique representations of all nonnegative integers. Ru\'e and Spiegel \cite{rs} use multiplicities at roots of unity in the study of eventual constancy for infinite sets. The finite sets here may change with $n$. The targets may have gaps, and a vanishing relative error in both the number of sums and the target set is allowed.
+
+\section{The general statement}
+Let $p,q$ be distinct primes and $r,s\ge2$. Let $T$ be a nonempty finite list of positive integers. Consider all the coefficients
+\begin{equation}\label{rectangle}
+ c_{ijt}=\epsilon_{ijt}p^i q^j t,\qquad
+ 0\le i<r,\quad 0\le j<s,\quad t\in T,\quad \epsilon_{ijt}\in\{-1,1\}.
+\end{equation}
+Each occurrence has its own sign. Write $h=rs|T|$. For each distinct signed coefficient $u$ let $m_u$ be its multiplicity, and put
+\[
+ C=\prod_u m_u!,\qquad V(n)=\prod_u\binom{n+m_u-1}{m_u}.
+\]
+For the image $S$ of all $h$-tuples from $A$ under this linear form we have $|S|\le V(n)$ by permuting equal coefficients.
+
+\begin{theorem}\label{finite}
+For \eqref{rectangle} and fixed $K\ge1$ there are $\delta>0$ and $n_0$ such that
+\[
+ V(n)-|S|+|S\mathbin{\triangle} U|\ \ge\ \delta n^h
+\]
+for all $n\ge n_0$, all $n$-element integer sets $A$ and all $U$ as in Theorem~\ref{main}. The constants can be taken uniformly over the signs for fixed $p,q,r,s,T,K$.
+\end{theorem}
+
+Taking $p=2,q=3,r=s=2,T=(1)$ gives Theorem~\ref{main}. Taking $T$ to be all divisors of an integer coprime to $pq$ shows that the same conclusion holds with the list of all positive divisors of any integer with at least two distinct prime factors, each with an arbitrary sign. In this example $V(n)=n^h$.
+
+A \emph{finite step density} below is a probability density on $\R$ that is zero off a bounded interval and constant on each of finitely many subintervals partitioning that interval. We require rational ratios of nonzero heights and impose no arithmetic conditions on the breakpoints. Values at the breakpoints are immaterial. For a compactly supported real random variable $Y$ write $\widehat\mu_Y(t)=\mathbb E e^{2\pi i tY}$.
+
+\begin{theorem}\label{analytic}
+Let $Y_{ij}$ be independent compactly supported real random variables for $0\le i<r,0\le j<s$. Suppose $|\widehat\mu_{Y_{ij}}(t)|$ is the same for all $(i,j)$ at each $t\in\R$. The sum
+\[
+                \sum_{i,j}p^i q^j Y_{ij}
+\]
+cannot have a finite step density as defined above.
+\end{theorem}
+
+For \eqref{rectangle}, take $Y_{ij}=\sum_{t\in T}\epsilon_{ijt}t X_{ijt}$ with independent copies $X_{ijt}$ of a single compact law. Their Fourier magnitudes agree because changing a sign conjugates an individual characteristic function.
+
+\section{From boundedly many progressions to a step density}\label{compress}
+We give a direct fixed-$K$ form of the compression in \cite{weighted}. Suppose Theorem~\ref{finite} fails. With fixed signs after a subsequence, both losses are $o(N)$ along a sequence $n\to\infty$, where $N=n^h$. Let $d$ be the common step, divide the inputs and outputs by $dN$, and write $B=U/(dN)$. Merge overlapping or adjacent blocks within the same residue class before rescaling. Thus $B$ has at most $K$ disjoint blocks of mesh $1/N$. Their diameters are less than two for large $n$, since $C V(n)=N+O(n^{h-1})$.
+
+The output law for independent uniform inputs on $A/(dN)$ differs by $o(1)$ in total absolute mass from the measure assigning mass $C/N$ to every point of $B$. Indeed each orbit of permutations of equal coefficients has at most $C$ elements. Replacing its mass by $C/N$ costs $(CV(n)-N)/N$. Keeping just one such mass per image value costs $C(V(n)-|S|)/N$, and editing the image costs $C|S\triangle U|/N$.
+
+Fix the values in all but one input position so that a proportion $1-o(1)$ of the remaining choices yield an output in $B$. This is possible by averaging. Since the remaining coefficient is nonzero and integral, a proportion $1-o(1)$ of the common input set is covered by at most $K$ real intervals of diameter at most two. Assign each covered input $x$ to one interval and write $x=y_{a(x)}+e_x$, with $y_a$ the left endpoint and $0\le e_x\le2$.
+
+Replace the $y_a$ by variables $z_a$, sending $x$ to $\psi(x)=z_{a(x)}+e_x$. Send uncovered points to zero. For every pair of tuples of covered points whose outputs belong to the same block of $B$, require that the difference of the two outputs be preserved. This linear system is consistent at $z=y$. Its matrix entries are bounded integers and its right sides are bounded, since within a block the output difference is bounded by two and the $e_x$ are bounded. There are at most $K$ columns. Choose a nonsingular minor of size the rank, set the other variables to zero, and solve the selected rows. The determinant has absolute value at least one and the cofactors are bounded in terms of the coefficients and $K$. Consistency gives a uniformly bounded solution of every row, including the trivial rank-zero case.
+
+Each block can now be translated as a whole to match the new outputs on every tuple of covered points originally landing in that block. Translate any unused block to start at zero. The translated blocks lie in a bounded region and may overlap. The output law on the new inputs differs in total absolute mass by $o(1)$ from the translated point masses counted with multiplicity. In fact pushing the earlier comparison forward by the block translations, extended arbitrarily outside $B$, does not increase the error. The new and pushed-forward outputs agree except on a set of tuples of probability $o(1)$.
+
+Pass to a subsequence on which the common input law converges weakly, the block count is fixed, and each translated start and each block cardinality divided by $N$ converges. Compactness of the containing intervals permits all these choices. Independence passes to the product limit. Riemann sums on each block give the limiting output density as $C$ times a sum of interval indicators, with zero lengths discarded. This density has mass one and satisfies the stated rationality condition. Group the limiting independent inputs as after Theorem~\ref{analytic} to reach a contradiction once that theorem is proved. Uniformity follows from the finite number of sign choices.
+
+\section{One family of Fourier zeros forces small interval masses}
+For a probability measure $\mu$ write $\widehat\mu(t)=\int e^{2\pi i tx}\,d\mu(x)$. Set
+\[
+  \Psi(u)=\frac{p^{ru}-1}{p-1}+\frac{q^{su}-1}{q-1}.
+\]
+Let $\alpha$ be the unique positive solution of $\Psi(\alpha)=1$. It satisfies
+\begin{equation}\label{gap}
+ \alpha>\frac1{rs},\qquad
+ \Psi(1/(rs))\le\frac1{\sqrt p+1}+\frac1{\sqrt q+1}<1.
+\end{equation}
+
+\begin{lemma}\label{mass}
+Suppose a probability measure $\mu$ satisfies
+\begin{equation}\label{zeros}
+ \widehat\mu(Dn)=0,\qquad D=p^{rk}q^{s\ell},\quad k,\ell\ge0,\quad
+ n\in\Z,\quad \gcd(n,pq)=1 .
+\end{equation}
+Then $\mu(I)\le(pq|I|)^\alpha$ for every interval $I$ of positive length.
+\end{lemma}
+
+\begin{proof}
+Let $\mu_D$ be the law on $\R/\Z$ of $Dx\bmod 1$ for $x$ of law $\mu$. Put $M_D=\mu_D(DI\bmod 1)$. Assume first $D|I|<1/(pq)$. Write $B=DI\bmod1$ and
+\[
+ w_{ij}=\mu_D(B+i/p+j/q),\qquad 0\le i<p,\quad 0\le j<q .
+\]
+The translated arcs are disjoint. Every mixed Fourier coefficient of this array vanishes. Indeed for $0<u<p$ and $0<v<q$ the complex measure on the circle sending $E$ to
+\[
+ \sum_{i,j} e^{2\pi i (ui/p+vj/q)}\,\mu_D(E+i/p+j/q)
+\]
+has all Fourier coefficients zero. At frequency $n$ the geometric sums vanish unless $n\equiv u\bmod p$ and $n\equiv v\bmod q$, and in that case \eqref{zeros} applies. Use uniqueness of Fourier coefficients of finite measures and evaluate at $B$.
+
+Finite Fourier inversion leaves only functions of $i$ alone or $j$ alone. Thus
+\[
+  w_{ij}=w_{i0}+w_{0j}-w_{00}.
+\]
+Summing over $i,j\ne0$ and using nonnegativity gives
+\[
+ \frac{\sum_{i\ne0}w_{i0}}{p-1}+\frac{\sum_{j\ne0}w_{0j}}{q-1}\ \ge\ w_{00}.
+\]
+Under multiplication by $p^r$ the $p$ arcs $B+i/p$ all have the same image. Use the corresponding fact for $q^s$. Since $w_{00}=M_D$ we obtain
+\begin{equation}\label{growth}
+ \frac{M_{p^rD}-M_D}{p-1}+\frac{M_{q^sD}-M_D}{q-1}\ \ge\ M_D .
+\end{equation}
+By the equation for $\alpha$, at least one of the next two masses is at least the current mass multiplied by the corresponding scale factor to the power $\alpha$. Starting with $D=1$, take any such step until $D|I|\ge1/(pq)$. This takes finitely many steps and includes the case of no steps. Then
+\[
+ 1\ge M_D\ge D^\alpha M_1\ge D^\alpha\mu(I).
+\]
+This yields the assertion.
+\end{proof}
+
+For $p=2,q=3,r=s=2$, the real part of the vanishing sixth-root relation alone gives the inequality $2M_{4D}+M_{9D}\ge5M_D$. In this case $\alpha$ solves $2\cdot4^\alpha+9^\alpha=5$. One can use the slightly smaller exponent $2/7$ by observing that at least one multiplier is at least $3/2$ for the scale 4 or at least $2$ for the scale 9. Indeed $(3/2)^7>4^2$ and $2^7>9^2$. This rational version is convenient for formal verification.
+
+\section{A direction in the exponential polynomial}
+We now work under the contrary hypothesis in Theorem~\ref{analytic}. Write $F_{ij}(z)=\mathbb E e^{zY_{ij}}$. The products $F_{ij}(z)F_{ij}(-z)$ all equal a common entire function $G(z)$, by equality on the imaginary axis. Define
+\begin{equation}\label{basic}
+ H(z)=z\prod_{i,j} F_{ij}(p^i q^j z),\qquad
+ J(z)=H(z)H(-z)=-z^2\prod_{i,j}G(p^i q^j z).
+\end{equation}
+By integration over the intervals of constancy, $H$ is a finite sum of exponentials with real frequencies. Its coefficients, after a common scaling, are integers by the height hypothesis. Also $H(0)=0$ and $H'(0)=1$.
+
+We use the following real-frequency case of Ritt's quotient theorem \cite{ritt} and give the argument to specify the frequency group exactly.
+\begin{lemma}\label{rittlemma}
+If a quotient of two finite sums of exponentials with real frequencies extends to an entire function, it is a finite exponential sum with frequencies in the additive group generated by those of the two sums.
+\end{lemma}
+\begin{proof}
+The quotient is bounded on each closed vertical strip. Otherwise translate along the imaginary axis by the imaginary parts of an unbounded sample sequence there. The translated numerator and denominator converge along a subsequence locally uniformly, by compactness of the phases. The limiting denominator is not identically zero by independence of distinct exponentials. Pass to a limit of the real parts of the sample points and choose a small circle about it avoiding denominator zeros on the boundary. The quotients are uniformly bounded there and hence inside by the maximum principle, a contradiction.
+
+Far enough left, take out the lowest exponential of the denominator and expand its remaining reciprocal by a geometric series. The expansion converges absolutely and uniformly on each such vertical line. Its frequencies are bounded below and locally finite because each further factor increases the frequency by at least a fixed positive amount, unless the denominator is a monomial, when the claim is immediate. For a frequency $\lambda$ in this expansion, recover its coefficient by the vertical mean of the quotient times $e^{-\lambda z}$. By contour integration around long rectangles and the strip bound, this mean is the same on any fixed line farther right. Far to the right the quotient is uniformly $O(e^{L\Re z})$ for some $L$, by dominance of the highest exponential there. Thus all coefficients for $\lambda>L$ vanish. The expansion is finite and has the required frequencies.
+\end{proof}
+
+Choose a $\Z$-basis $\beta$ of the group generated by the differences of frequencies of $H$. We have
+\[
+ H(z)=c e^{\tau z}P(\exp(\beta z)),\qquad
+ P\in\Z[Z_1^{\pm1},\ldots,Z_b^{\pm1}],\quad c\ne0,
+\]
+with coordinatewise exponential. The basis frequencies are rationally independent. We will choose coordinates so that $X=Z_1=e^{az}$ for some $a>0$ and $X-1$ divides $P$ exactly once.
+
+In fact $J(z)J(p^r z)/J(pz)$ is entire. Each factor $G$ in the denominator occurs in the first numerator copy if its $p$ exponent is below $r$, and in the second if that exponent equals $r$. The prefactors leave a factor $z^2$. Lemma~\ref{rittlemma} and rational independence yield the Laurent divisibility
+\begin{equation}\label{match}
+ P(Z^p)P(Z^{-p})\ \mid\ P(Z)P(Z^{-1})P(Z^{p^r})P(Z^{-p^r}),
+\end{equation}
+where powers are taken coordinatewise. Indeed the evaluation on the exponential line is injective on Laurent polynomials, and the lemma puts the quotient back into that ring.
+
+The zero germ of $P(\exp x)$ at the origin is smooth since $H'(0)=1$. Substituting $Z=\exp(x/p)$ in \eqref{match}, at least one of the four functions $P(\exp(ux))$, for $u=\pm1/p,\pm p^{r-1}$, vanishes identically on this germ. This follows by parametrizing the germ by a graph and using that holomorphic germs on the parameter space have no zero divisors. Write the graph over its tangent hyperplane. A first nonzero nonlinear homogeneous term of degree $j\ge2$ would require $u^j=u$ by dilation of the graph. This is impossible, so the germ is its tangent hyperplane. This also holds in dimension one.
+
+The gradient at zero has integer entries. Complete the primitive integral normal to a unimodular change of monomial coordinates, reversing the normal if necessary so that the corresponding frequency $a$ is positive. Then $P(1,Y)=0$ identically, with $Y$ the remaining coordinates. The multiplicity is exactly one since $H'(0)=1$. We continue to use $P,\beta$ in these coordinates. For each $d\ge1$ let $m_d$ be the multiplicity of the cyclotomic polynomial $\Phi_d(X)$ in $P(X,Y)$. This equals the multiplicity of $X-\xi$ at each primitive $d$th root $\xi$, by cyclotomic irreducibility applied to the coefficients in $Y$. Thus $m_1=1$ and only finitely many $m_d$ are nonzero.
+
+\section{Extracting zeros without excluding accidental coincidences}
+For integers $b,c$ define
+\[
+ M(b,c)=m_{p^{\max(0,-b)}q^{\max(0,-c)}}.
+\]
+At $z=2\pi i p^b q^c n/a$ with $(n,pq)=1$, the factor in the first coordinate contributes order $M(b,c)$ to $H$. Other factors can also vanish there. We will obtain a lower bound on orders of $G$ without assuming that these additional zeros are absent.
+
+Let $U,V$ denote the shifts increasing the first and second index respectively on arrays on $\Z^2$. Put
+\[
+ \mathcal A=(1+U+\cdots+U^{r-1})(1+V+\cdots+V^{s-1}),\qquad
+ \mathcal B=U^{1-r}V^{1-s}\mathcal A-1 .
+\]
+Every summand of $\mathcal B$ decreases the index sum by at least one and increases neither index. For $k\ge0$ set
+\[
+ \mathcal E_k=U^{1-r}V^{1-s}\sum_{l=0}^{2k}(-\mathcal B)^l,
+ \qquad \mathcal E_k\mathcal A=1+\mathcal B^{2k+1}.
+\]
+For each fixed $(b,c)$ the values $g_k(b,c)=(\mathcal E_kM)(b,c)$ stabilize, since $M$ vanishes if either coordinate is sufficiently negative. The pointwise eventual value $g$ is integer-valued, has the same lower cutoff property, and satisfies
+\begin{equation}\label{rectsum}
+    \mathcal A g=M .
+\end{equation}
+Indeed $\mathcal B^{2k+1}M$ is eventually zero at every fixed point and $\mathcal A$ uses only finitely many shifts.
+
+\begin{lemma}\label{order}
+For all $b,c\in\Z$ and $n$ coprime to $pq$,
+\[
+  0\le 2g(b,c)\le
+  \operatorname{ord}_{z=2\pi i p^bq^c n/a}G(z).
+\]
+\end{lemma}
+\begin{proof}
+For any Laurent polynomial $L=\sum l_{ij}U^i V^j$ with integer coefficients, act on a nonzero meromorphic function $f$ by
+\[
+ (L\star f)(z)=\prod_{i,j} f(p^i q^j z)^{l_{ij}} .
+\]
+Addition of operators gives multiplication of functions and composition corresponds to multiplication of operators. By \eqref{basic} and the identity for $\mathcal E_k\mathcal A$,
+\begin{equation}\label{tail}
+ (\mathcal E_k\star J)(z)=c_k z^{2d_k}\,G(z)\,
+                    (\mathcal B^{2k+1}\star G)(z),\qquad
+ d_k=\frac{1+(rs-1)^{2k+1}}{rs},
+\end{equation}
+where $c_k\ne0$. Indeed $d_k=\mathcal E_k(1,1)$ is a positive integer. The coefficients of $\mathcal B$ are nonnegative and its dilation ratios are at most $1/\min(p,q)$. Thus \eqref{tail} is entire, and for each fixed $z\ne0$ the final product is nonzero for all sufficiently large $k$, since $G(0)=1$.
+
+Choose a common positive denominator $D$ of the ratios $\lambda=p^i q^j$ used in $\mathcal E_k$. In the coordinates $W=\exp(\beta z/D)$, the left side of \eqref{tail} is, up to a nonzero constant, the Laurent quotient with factors
+\[
+             P(W^{D\lambda})P(W^{-D\lambda})
+\]
+raised to the corresponding signed integer multiplicities. The exponential units from $H$ and its reflection cancel. By Lemma~\ref{rittlemma} and rational independence this quotient belongs to the Laurent polynomial ring. Indeed its frequencies lie in the group generated by the coordinates of $\beta/D$, and cross multiplication on the exponential line implies the Laurent identity.
+
+Fix $t=p^bq^c n$. Compute the multiplicity of $W_1-\exp(2\pi i t/D)$ in this Laurent polynomial. Each factor $P(W^{\pm D\lambda})$ contributes exactly $M(b+i,c+j)$ before its signed multiplicity is applied. To see this, the first-coordinate power map is locally unramified at that nonzero point. Substitution by a common nonzero integer power in the other variables is injective, so a nonzero coefficient polynomial after the first-coordinate specialization stays nonzero. Both signs give the same reduced denominator. The total multiplicity is therefore $2g_k(b,c)$. It is nonnegative, and it is a lower bound for the analytic order of \eqref{tail} at $z=2\pi i t/a$. Any accidental zeros of the remaining Laurent polynomial can only increase the latter order. Taking $k$ sufficiently large proves both inequalities.
+\end{proof}
+
+\begin{lemma}\label{period}
+There exist $0\le b_0<r,\ 0\le c_0<s$ such that $g(b_0+rk,c_0+s\ell)=1$ for all $k,\ell\ge0$.
+\end{lemma}
+\begin{proof}
+For $b\ge0$ the array $M(b,c)$ does not change on increasing $b$ by one, for every integer $c$. Subtracting consecutive windows in \eqref{rectsum} gives
+\[
+  \sum_{j=0}^{s-1}\bigl(g(b+r,c+j)-g(b,c+j)\bigr)=0.
+\]
+The sequence in parentheses vanishes for sufficiently negative second coordinate. Consecutive zero sums force it to vanish everywhere, by induction from that end. Thus $g$ has period $r$ in the first coordinate whenever that coordinate is nonnegative. Interchanging the roles gives period $s$ in the second when it is nonnegative. The sum on the initial $r$ by $s$ rectangle is $M(0,0)=1$. As the entries are nonnegative integers by Lemma~\ref{order}, exactly one entry there is one.
+\end{proof}
+
+\section{The contradiction at the left endpoint}
+\begin{proof}[Proof of Theorem~\ref{analytic}]
+Let $\lambda=p^{b_0}q^{c_0}/a>0$. Lemmas~\ref{order} and~\ref{period} give $G(2\pi i\lambda Dn)=0$ for all indices in \eqref{zeros}. On the imaginary axis $G(2\pi i t)=|\widehat\mu_{Y_{ij}}(t)|^2$ for every site. Thus every law of $\lambda Y_{ij}$ satisfies \eqref{zeros}. Applying Lemma~\ref{mass} yields, uniformly for intervals $I$ of positive length,
+\[
+             \Pr(Y_{ij}\in I)\le (pq\lambda|I|)^\alpha.
+\]
+Write $a_{ij}$ for the minimum of the support of $Y_{ij}$. Independence implies that $L=\sum p^i q^j a_{ij}$ is the minimum of the support of the output. If the output is in $[L,L+\epsilon]$, every $Y_{ij}$ must lie in $[a_{ij},a_{ij}+\epsilon/(p^i q^j)]$ almost surely on that event. Independence bounds its probability by $O(\epsilon^{rs\alpha})$. But the first positive interval of the step density gives exactly $c\epsilon$ for all sufficiently small $\epsilon>0$, with $c>0$. This contradicts \eqref{gap}.
+\end{proof}
+
+This completes Theorems~\ref{finite} and~\ref{main} by Section~\ref{compress}. The argument does not classify arbitrary lists of coefficients, or progressions allowed to have unrelated steps. In the Fourier argument the primality of both bases ensures that each mixed frequency is coprime to $pq$.
+
+\section*{Verification and AI use}
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/prime-rectangle-blocks-v1/additive/prime-rectangle-blocks}{source and verification archive} contains twelve Lean theorems for the case $p=2,q=3,r=s=2$. Four verify the finite inverse identity, cutoff, stabilization and recovery of the window equation. Three check periodicity and the existence of an active parity class under the stated nonnegativity and boundary hypotheses. Five check the real inequalities from the sixth-root relation through the iteration with exponent $2/7$. In the last formal statement $x$ is a normalized length and the lower bound is $cx\le M(1)^4$. For different site laws one may take the largest of their four endpoint interval masses and use that site's entire array at each length, with the interval length enlarged to the same common upper bound. More precisely, take $x=6\lambda\epsilon$ and the common length $\lambda\epsilon$ in the scaled laws. The linear mass bound from below at the output edge implies that at least one of those four interval masses has fourth power at least $cx$ for a fixed $c>0$. This gives the formal witness at arbitrarily small positive $x$. The compression, the holomorphic and Fourier arguments, and the general prime and rectangle parameters are written proofs.
+
+The finite checks compare two implementations of order inversion on $39\,393$ tables for the two-by-two case and on $4\,096$ further cases spanning $2\le r,s\le5$. Among the latter, the 194 nonnegative inverses on the tested windows exhibited the predicted active class. Additional tests check masses of translated arcs on finite grids, including all binary arrays of length 30 by splitting the array and matching cyclotomic remainders. The three-prime checks are supplementary. The proof above needs only two prime directions.
+
+The author directed the research. OpenAI Codex (GPT-6) developed the arguments, programs, Lean files and manuscript. Separate AI passes tested and reviewed the proofs. The work has no confirmed independent human review. The public problem proposal and this paper come from the same research programme.
+
+\begin{thebibliography}{9}
+\bibitem{davis} C.~Davis, \href{https://github.com/1337isnot1337/solved-conjectures/tree/830dca49cbc4ed0c1908702b8ac194e28962661e/results/johnson-nearly-sidon-blocks}{Arbitrarily slow growth of the block count in almost maximal sumsets}, GitHub, commit \texttt{830dca49c} (2026).
+\bibitem{ess} P.~Erd\H{o}s, A.~S\'ark\"ozy and V.~T.~S\'os, \href{https://doi.org/10.1006/jnth.1994.1040}{On sum sets of Sidon sets, I}, \emph{J. Number Theory} 47 (1994), 329 to 347. Problem 5, p.~346.
+\bibitem{prior} J.~Johnson, \href{https://doi.org/10.5281/zenodo.24808802}{How many blocks can the sums of a nearly Sidon set form?}, preprint, version 2 (2026).
+\bibitem{weighted} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25138893}{When nearly maximal weighted sumsets fill arithmetic progressions}, version 2 (2026).
+\bibitem{grid} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25141245}{Grid step densities for sums of dilates of one probability law}, version 3 (2026).
+\bibitem{ks} S.~Z.~Kiss and C.~S\'andor, \href{https://doi.org/10.1016/j.jcta.2025.106007}{Unique representations of integers by linear forms}. See also \href{https://arxiv.org/abs/2303.09878}{arXiv:2303.09878}, Theorem 1.1 and Lemma 2.1.
+\bibitem{ritt} J.~F.~Ritt, \href{https://www.jstor.org/stable/1989556}{On the zeros of exponential polynomials}, \emph{Trans. Amer. Math. Soc.} 31 (1929), 680 to 686.
+\bibitem{rs} J.~Ru\'e and C.~Spiegel, \href{https://arxiv.org/abs/1802.07597}{On a problem of S\'ark\"ozy and S\'os for multivariate linear forms}, arXiv:1802.07597.
+\end{thebibliography}
+\end{document}

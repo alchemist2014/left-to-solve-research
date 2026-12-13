@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-13T11:48:09.407831+00:00",
+  "source_sha256": "01b24148929bd0fcb96eaf47183bbca543addcae5059d2fdf04a6b9b4ef64ebc",
+  "frozen_sha256": "cbe82c3845919ff479cd51aca7d760ccf37be88a400f1034d8756dde9f745991",
+  "theorem_axioms": {
+    "MassLimit.child": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MassLimit.gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MassLimit.scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MassLimit.decay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MassLimit.no_small_scales": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

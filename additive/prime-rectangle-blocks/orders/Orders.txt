@@ -1,0 +1,19 @@
+def window (g : ℤ → ℤ → ℕ) (a b : ℤ) : ℕ :=
+
+theorem periodic_row (g : ℤ → ℤ → ℕ) (bound : ℤ)
+    (zero : ∀ i j, j ≤ bound → g i j = 0)
+    (stable : ∀ i j, 0 ≤ i → window g (i+1) j = window g i j)
+    (a b : ℤ) (ha : 0 ≤ a) : g (a+2) b = g a b :=
+
+theorem periodic_col (g : ℤ → ℤ → ℕ) (bound : ℤ)
+    (zero : ∀ i j, i ≤ bound → g i j = 0)
+    (stable : ∀ i j, 0 ≤ j → window g i (j+1) = window g i j)
+    (a b : ℤ) (hb : 0 ≤ b) : g a (b+2) = g a b :=
+
+theorem active (g : ℤ → ℤ → ℕ) (bound : ℤ)
+    (zero : ∀ i j, i ≤ bound ∨ j ≤ bound → g i j = 0)
+    (rows : ∀ i j, 0 ≤ i → window g (i+1) j = window g i j)
+    (cols : ∀ i j, 0 ≤ j → window g i (j+1) = window g i j)
+    (one : window g 0 0 = 1) :
+    ∃ a b : ℤ, (a = 0 ∨ a = 1) ∧ (b = 0 ∨ b = 1) ∧
+       ∀ i j : ℕ, g (a+2*i) (b+2*j) = 1 :=

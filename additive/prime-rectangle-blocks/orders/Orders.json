@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-13T11:43:44.580183+00:00",
+  "source_sha256": "8a1f4f9bfe817e4385d5bd766f69adce52326108cc52f7b23640140ae6c4af9e",
+  "frozen_sha256": "a1dbb1dd15846da210cd5b766ef1060eb507512c4fd044023f70c645c1dccde3",
+  "theorem_axioms": {
+    "Orders.periodic_row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Orders.periodic_col": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Orders.active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

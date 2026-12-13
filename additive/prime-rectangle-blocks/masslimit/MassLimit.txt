@@ -1,0 +1,23 @@
+theorem child (a b c d e f u v : ℝ) (hb : 0 ≤ b) (hf : 0 ≤ f)
+    (zero : 2*a+b-c-2*d-e+f = 0) (hu : a+d ≤ u) (hv : a+c+e ≤ v) :
+    5*a ≤ 2*u+v :=
+
+theorem gain (a u v : ℝ) (ha : 0 ≤ a) (step : 5*a ≤ 2*u+v) :
+    4^2*a^7 ≤ u^7 ∨ 9^2*a^7 ≤ v^7 :=
+
+theorem scale (M : ℕ → ℕ → ℝ) (x : ℝ)
+    (rangeM : ∀ i j, 0 ≤ M i j ∧ M i j ≤ 1)
+    (step : ∀ i j, 4^i*9^j*x < 1 → 5*M i j ≤ 2*M (i+1) j + M i (j+1))
+    (n i j : ℕ) (stop : 1 ≤ 4^n*(4^i*9^j*x)) :
+    M i j ^ 7 ≤ (4^i*9^j*x)^2 :=
+
+theorem decay (M : ℕ → ℕ → ℝ) (x : ℝ) (hx : 0 < x)
+    (rangeM : ∀ i j, 0 ≤ M i j ∧ M i j ≤ 1)
+    (step : ∀ i j, 4^i*9^j*x < 1 → 5*M i j ≤ 2*M (i+1) j + M i (j+1)) :
+    M 0 0 ^ 7 ≤ x^2 :=
+
+theorem no_small_scales (c : ℝ) (hc : 0 < c)
+    (witness : ∀ ε : ℝ, 0 < ε → ∃ x : ℝ, 0 < x ∧ x < ε ∧ ∃ M : ℕ → ℕ → ℝ,
+      (∀ i j, 0 ≤ M i j ∧ M i j ≤ 1) ∧
+      (∀ i j, 4^i*9^j*x < 1 → 5*M i j ≤ 2*M (i+1) j + M i (j+1)) ∧
+      c*x ≤ M 0 0 ^ 4) : False :=

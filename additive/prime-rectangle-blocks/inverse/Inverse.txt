@@ -1,0 +1,24 @@
+def shift (m : ℤ → ℤ → ℤ) (i j : ℤ) : ℤ :=
+
+def chain (m : ℤ → ℤ → ℤ) : ℕ → ℤ → ℤ → ℤ :=
+
+def partialSum (m : ℤ → ℤ → ℤ) : ℕ → ℤ → ℤ → ℤ :=
+
+theorem vanish (m : ℤ → ℤ → ℤ) (l : ℤ)
+    (cut : ∀ i j, i ≤ l ∨ j ≤ l → m i j = 0) (k : ℕ) (i j : ℤ)
+    (h : i+j ≤ 2*l+k ∨ i ≤ l ∨ j ≤ l) : chain m k i j = 0 :=
+
+theorem expand (m : ℤ → ℤ → ℤ) (k : ℕ) (i j : ℤ) :
+    partialSum m k i j + shift (partialSum m k) i j =
+      m i j + (-1:ℤ)^k * chain m (k+1) i j :=
+
+theorem stable (m : ℤ → ℤ → ℤ) (l : ℤ)
+    (cut : ∀ i j, i ≤ l ∨ j ≤ l → m i j = 0) (i j : ℤ) (k : ℕ)
+    (h : i+j ≤ 2*l+k) (n : ℕ) :
+    partialSum m (k+n) i j = partialSum m k i j :=
+
+theorem recover (m g : ℤ → ℤ → ℤ) (l : ℤ)
+    (cut : ∀ i j, i ≤ l ∨ j ≤ l → m i j = 0)
+    (limitValue : ∀ i j k, i+j ≤ 2*l+(k:ℕ) → g (i+1) (j+1) = partialSum m k i j)
+    (i j : ℤ) :
+    g i j + g (i+1) j + g i (j+1) + g (i+1) (j+1) = m i j :=

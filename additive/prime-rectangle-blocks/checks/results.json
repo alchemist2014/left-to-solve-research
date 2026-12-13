@@ -1,0 +1,323 @@
+{
+  "signed_products": 320,
+  "masks": [
+    {
+      "depth": 1,
+      "max_multiplicity": 3,
+      "operator_basis": 36,
+      "arrays": 64,
+      "counts": {
+        "11": 1,
+        "negative": 60,
+        "01": 1,
+        "10": 1,
+        "00": 1
+      }
+    },
+    {
+      "depth": 2,
+      "max_multiplicity": 2,
+      "operator_basis": 49,
+      "arrays": 6561,
+      "counts": {
+        "11": 61,
+        "negative": 6416,
+        "01": 36,
+        "10": 36,
+        "00": 12
+      }
+    },
+    {
+      "depth": 3,
+      "max_multiplicity": 1,
+      "operator_basis": 64,
+      "arrays": 32768,
+      "counts": {
+        "11": 87,
+        "negative": 32541,
+        "01": 55,
+        "10": 55,
+        "00": 30
+      }
+    }
+  ],
+  "cells": [
+    {
+      "primes": [
+        2,
+        3
+      ],
+      "max_weight": 6,
+      "vectors": 117649,
+      "vanishing": 1225,
+      "positive_origin": 1085
+    },
+    {
+      "primes": [
+        2,
+        5
+      ],
+      "max_weight": 3,
+      "vectors": 1048576,
+      "vanishing": 1576,
+      "positive_origin": 1222
+    },
+    {
+      "primes": [
+        2,
+        7
+      ],
+      "max_weight": 1,
+      "vectors": 16384,
+      "vanishing": 130,
+      "positive_origin": 65
+    },
+    {
+      "primes": [
+        3,
+        5
+      ],
+      "max_weight": 1,
+      "vectors": 32768,
+      "vanishing": 38,
+      "positive_origin": 19
+    },
+    {
+      "primes": [
+        2,
+        3,
+        5
+      ],
+      "max_weight": 1,
+      "vectors": 1073741824,
+      "vanishing": 146854,
+      "positive_origin": 73427
+    }
+  ],
+  "rectangle_primes": [
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      5
+    ]
+  ],
+  "upper_denominator": 10000000000,
+  "rectangles": [
+    {
+      "r": 2,
+      "s": 2,
+      "nonnegative": 23,
+      "negative": 233,
+      "upper_numerators": [
+        7802389662,
+        7232305568,
+        6885054476,
+        6750423982
+      ]
+    },
+    {
+      "r": 2,
+      "s": 3,
+      "nonnegative": 15,
+      "negative": 241,
+      "upper_numerators": [
+        6259464537,
+        5689380443,
+        5342129351,
+        5301417796
+      ]
+    },
+    {
+      "r": 2,
+      "s": 4,
+      "nonnegative": 15,
+      "negative": 241,
+      "upper_numerators": [
+        5552325189,
+        4982241095,
+        4634990003,
+        4670540009
+      ]
+    },
+    {
+      "r": 2,
+      "s": 5,
+      "nonnegative": 15,
+      "negative": 241,
+      "upper_numerators": [
+        5147237588,
+        4577153494,
+        4229902402,
+        4318824643
+      ]
+    },
+    {
+      "r": 3,
+      "s": 2,
+      "nonnegative": 15,
+      "negative": 241,
+      "upper_numerators": [
+        6353383476,
+        5917075491,
+        5663687596,
+        5435193905
+      ]
+    },
+    {
+      "r": 3,
+      "s": 3,
+      "nonnegative": 9,
+      "negative": 247,
+      "upper_numerators": [
+        4810458351,
+        4374150366,
+        4120762471,
+        3986187719
+      ]
+    },
+    {
+      "r": 3,
+      "s": 4,
+      "nonnegative": 9,
+      "negative": 247,
+      "upper_numerators": [
+        4103319003,
+        3667011018,
+        3413623123,
+        3355309932
+      ]
+    },
+    {
+      "r": 3,
+      "s": 5,
+      "nonnegative": 9,
+      "negative": 247,
+      "upper_numerators": [
+        3698231402,
+        3261923417,
+        3008535522,
+        3003594566
+      ]
+    },
+    {
+      "r": 4,
+      "s": 2,
+      "nonnegative": 15,
+      "negative": 241,
+      "upper_numerators": [
+        5722505689,
+        5380507578,
+        5186429894,
+        4898625992
+      ]
+    },
+    {
+      "r": 4,
+      "s": 3,
+      "nonnegative": 9,
+      "negative": 247,
+      "upper_numerators": [
+        4179580564,
+        3837582453,
+        3643504769,
+        3449619806
+      ]
+    },
+    {
+      "r": 4,
+      "s": 4,
+      "nonnegative": 9,
+      "negative": 247,
+      "upper_numerators": [
+        3472441216,
+        3130443105,
+        2936365421,
+        2818742019
+      ]
+    },
+    {
+      "r": 4,
+      "s": 5,
+      "nonnegative": 9,
+      "negative": 247,
+      "upper_numerators": [
+        3067353615,
+        2725355504,
+        2531277820,
+        2467026652
+      ]
+    },
+    {
+      "r": 5,
+      "s": 2,
+      "nonnegative": 15,
+      "negative": 241,
+      "upper_numerators": [
+        5370790323,
+        5091459778,
+        4935090894,
+        4609578192
+      ]
+    },
+    {
+      "r": 5,
+      "s": 3,
+      "nonnegative": 9,
+      "negative": 247,
+      "upper_numerators": [
+        3827865198,
+        3548534653,
+        3392165769,
+        3160572006
+      ]
+    },
+    {
+      "r": 5,
+      "s": 4,
+      "nonnegative": 9,
+      "negative": 247,
+      "upper_numerators": [
+        3120725850,
+        2841395305,
+        2685026421,
+        2529694219
+      ]
+    },
+    {
+      "r": 5,
+      "s": 5,
+      "nonnegative": 9,
+      "negative": 247,
+      "upper_numerators": [
+        2715638249,
+        2436307704,
+        2279938820,
+        2177978853
+      ]
+    }
+  ],
+  "upper_numerator_over_10_pow_10": {
+    "2": 7802389662,
+    "3": 6386247319,
+    "4": 4272091968,
+    "5": 2561517934,
+    "6": 1502446594,
+    "7": 854096965,
+    "8": 480766771,
+    "9": 265841123,
+    "10": 144300031,
+    "11": 77918472,
+    "12": 41587812
+  }
+}
