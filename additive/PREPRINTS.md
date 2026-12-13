@@ -4,7 +4,8 @@ Each source directory contains the paper and its accompanying evidence. The Zeno
 
 | Paper | Source and verification | Archived version |
 | --- | --- | --- |
-| Grid step densities for sums of dilates of one probability law | [Files, tests and Lean](grid-step-laws/) | [10.5281/zenodo.25140471](https://doi.org/10.5281/zenodo.25140471) |\n| When nearly maximal weighted sumsets fill arithmetic progressions | [Files, tests and Lean](weighted-blocks/) | [Version 2](https://doi.org/10.5281/zenodo.25138893) · [Version 1](https://doi.org/10.5281/zenodo.25138700) |
+| Grid step densities for sums of dilates of one probability law | [Files, tests and Lean](grid-step-laws/) | [Version 2](https://doi.org/10.5281/zenodo.25140726) · [Version 1](https://doi.org/10.5281/zenodo.25140471) |
+| When nearly maximal weighted sumsets fill arithmetic progressions | [Files, tests and Lean](weighted-blocks/) | [Version 2](https://doi.org/10.5281/zenodo.25138893) · [Version 1](https://doi.org/10.5281/zenodo.25138700) |
 | A sharp one-deletion criterion for generalized Sidon sets | [Proof, exact data and Lean](four-sum-exclusion/) | [10.5281/zenodo.25138455](https://doi.org/10.5281/zenodo.25138455) |
 | Counting one-deletion obstructions for generalized Sidon sets | [Files, enumerators and Lean](deletion-counts/) | [v4, 10.5281/zenodo.25135602](https://doi.org/10.5281/zenodo.25135602) · [v3, 10.5281/zenodo.25135083](https://doi.org/10.5281/zenodo.25135083) · [v2, 10.5281/zenodo.25133544](https://doi.org/10.5281/zenodo.25133544) · [10.5281/zenodo.25133062](https://doi.org/10.5281/zenodo.25133062) |
 | When one deletion fails for generalized Sidon sets | [Files, classification and Lean](one-deletion/) | [10.5281/zenodo.25132459](https://doi.org/10.5281/zenodo.25132459) |

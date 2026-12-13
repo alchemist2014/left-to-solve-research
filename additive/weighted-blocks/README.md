@@ -14,7 +14,11 @@ Take a fixed list of h ≥ 2 nonzero integer coefficients and use the same set A
 
 Version 2 strengthens the [original block results](https://doi.org/10.5281/zenodo.25138700) to allow approximation in symmetric difference and adds the rational, prime and rank results. In the affirmative classifications the constructions attain the exact counting bound and require no edits. The two-sided tiling criterion for powers allows a step greater than one. Sufficiency of the ratio condition for arbitrary higher-rank multiplicative groups is outside these results.
 
-## Subsequent progress\n\n[Theorem 7 of the grid paper](https://doi.org/10.5281/zenodo.25140471) excludes approximation by three common-step progressions for the weights 1, 2, 3, 6 with any signs, even with unrestricted endpoints. It also rules out every fixed number of blocks when the limiting endpoints lie on a common grid. The general bounded-block question remains open. [Proof and reproducible checks](../grid-step-laws/).\n\n## Earlier work
+## Subsequent progress
+
+[Theorem 8 of the revised grid paper](https://doi.org/10.5281/zenodo.25140726) excludes approximation by four common-step progressions for the weights 1, 2, 3, 6 with any signs, even with unrestricted endpoints. It also rules out every fixed number of blocks when the limiting endpoints lie on a common grid. The general bounded-block question remains open. [Proof and reproducible checks](../grid-step-laws/).
+
+## Earlier work
 
 [Problem 5 of Erdős, Sárközy and Sós](https://real.mtak.hu/110604/1/1-s2.0-S0022314X84710407-main.pdf#page=18) motivated the earlier [nearly Sidon paper](https://doi.org/10.5281/zenodo.24808802). [Cinna Davis's answer](https://github.com/1337isnot1337/solved-conjectures/tree/830dca49cbc4ed0c1908702b8ac194e28962661e/results/johnson-nearly-sidon-blocks) to its linear-block question gives arbitrarily slow divergence and a proof for signed sums. This paper uses compression and extends the translated-disc argument to simultaneous scales. A quantitative lower bound needs an extra hypothesis on the loss.
 
