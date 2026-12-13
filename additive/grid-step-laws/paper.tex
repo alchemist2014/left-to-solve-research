@@ -1,0 +1,481 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\supp}{supp}
+\title{Grid step densities for sums of dilates of one probability law}
+\author{Jamar Johnson}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let independent copies of a compactly supported real random variable be scaled by distinct powers of a single integer, then added. Suppose the sum has a step density on a finite grid, with rational ratios of its nonzero heights. For $r$ summands we show that the input support has dimension $1/r$. After rescaling, its projection to the circle is invariant under an integer power of the base. A period of a finite linear recurrence determines the dilation. The proof removes common zeros of a Laplace transform and counts cells using integral polynomials. By the Furstenberg intersection theorem, two multiplicatively independent product directions are impossible for such a density. In particular no common input law works for the four magnitudes $1,2,3,6$, with any choice of signs. For prime or semiprime arity we characterize which nonzero integer coefficients can give such densities. For the four weights above, a nearly maximal sumset cannot even approximate three arithmetic progressions of a common step, with no restriction on their locations.
+\end{abstract}
+
+\section{The grid condition}
+For a random variable $X$ of compact support write $F(z)=\mathbb E e^{zX}$. All sums of random variables below use independent copies, even when all their laws agree. A \emph{grid step density} is a probability density constant on the cells of some grid $a+\delta\Z$, $\delta>0$, zero outside a bounded interval, with rational ratios among nonzero heights. Values at endpoints are immaterial. After translation to minimum support point zero and rescaling by $1/\delta$, the Laplace transform of such a law has the form
+\[
+ \kappa P(e^z)/z,\qquad \kappa>0,\quad P\in\Z[X],\quad P(0)\ne0.
+\]
+Indeed integrate the exponential over each unit interval and clear denominators in the height ratios. Necessarily $P(1)=0$ and $\kappa P'(1)=1$.
+
+\begin{theorem}[Powers of one base]\label{thm:primitive}
+Let $C\ge2$ be an integer, $U$ a finite set of nonnegative integers containing 0 and $r=|U|\ge2$. Suppose $X$ has compact support with minimum zero and
+\[
+ \sum_{e\in U} C^e X_e
+\]
+has a grid step density in the normalization above, where $X_e$ are copies of $X$. Put $L$ equal to the least common multiple of the orders of roots of unity of $\sum_{e\in U} t^e$, with empty least common multiple one. Then $r$ divides $L$. Write $D=C^L$, $K=C^{L/r}$. The projected law of $X$ on $\R/\Z$ is invariant under multiplication by $D$. Every occupied half-open cell of the standard grid of mesh $D^{-n}$ has mass comparable to $K^{-n}$, uniformly in $n\ge0$ and in the cell. Here occupied means of positive probability. The same statement holds on the circle. Balls of radius $\rho$ centered on either support have mass comparable to $\rho^{1/r}$ for $0<\rho\le1$. Each support has Hausdorff dimension and box dimension $1/r$.
+\end{theorem}
+
+The projection uses the length unit of the output grid. For a single progression of consecutive powers, $L=r$. We allow gaps of any size, including exponents such as $0,1,5$, where $L=3$.
+
+\begin{theorem}[Two independent bases]\label{rectangle}
+Let $E$ be a finite set of positive integers containing $1$. Suppose for each of two multiplicatively independent integers $B,C\ge2$ there is a factorization
+\[
+ E=\{q^e t:e\in U_q,\ t\in T_q\},\qquad q=B,C,
+\]
+with all products distinct within each factorization. Here $U_q\subseteq\Z_{\ge0}$ contains zero, $|U_q|\ge2$, and $T_q$ consists of positive integers. There is no compactly supported common law for which $\sum_{d\in E}\epsilon_d d X_d$ has a grid step density, for any signs $\epsilon_d$.
+\end{theorem}
+
+In particular take $E=\{1,B,C,BC\}$. For prime or semiprime arity we obtain an equivalence for general coefficients in Corollary~\ref{rank}. The hypotheses do not require $B$ and $C$ to be coprime. The proof combines Theorem~\ref{thm:primitive} with the Furstenberg intersection theorem, proved independently by Shmerkin \cite{sh} and Wu \cite{wu}. The factorization of Lebesgue measure on an interval is classical \cite{lewis,gl}. A grid step density can have gaps and different heights. The question here arose from the higher-rank case left open in \cite{weighted}. We do not assume that all limits in that problem have commensurable breakpoints.
+
+\section{Periods of differences}\label{sec:periods}
+Put $A(t)=\sum_{e\in U}t^e$, $m=\max U$ and take $L$ as in Theorem~\ref{thm:primitive}. We give the elementary recurrence argument to make the period precise.
+
+\begin{lemma}\label{period}
+If $a_j$ is a bounded integer sequence on $j\ge0$ with $\sum_{e\in U}a_{j+e}$ constant in $j$, then $a_{j+L}=a_j$ for all $j\ge0$. In the homogeneous case $L$ is the least positive period working simultaneously for all such sequences, even restricted to differences of two binary sequences.
+\end{lemma}
+\begin{proof}
+The first and last terms are determined by the other $m$ terms in the recurrence. The length-$m$ windows take only finitely many values, so some pair repeats. Reversing the recurrence gives a repeat from zero, and iterating forward gives periodicity. Expand over one period in characters $\zeta^j$. Any nonconstant character with nonzero coefficient has $A(\zeta)=0$, hence order dividing $L$.
+
+Conversely, for an order $d$ with $\Phi_d\mid A$ consider
+\[
+ \prod_{p\mid d,\ p\ {\rm prime}}(1-t^{d/p})\pmod{t^d-1}.
+\]
+The subset sums of the $d/p$ are distinct modulo $d$, by reduction modulo the exact power of each prime dividing $d$. The coefficients are therefore in $\{-1,0,1\}$. On the $d$th roots the polynomial is nonzero exactly at primitive roots. Its repeated coefficient word has least period $d$ and satisfies the homogeneous recurrence by the finite Fourier expansion, since $A$ vanishes at every primitive $d$th root. Split it into its positive and negative parts to obtain two binary sequences. This proves the least universal period assertion.
+\end{proof}
+
+One word need not attain this period under the alphabet restriction. For $U=\{0,2,3,4,6\}$ the polynomial is $\Phi_5\Phi_6$. A ternary solution of the homogeneous recurrence splits by Fourier expansion into real zero-mean parts of periods 5 and 6. All pairs of phases occur. Thus each part has constant fractional part, with denominator dividing 5 and 6 respectively, and their sum is integral. Both parts are integer-valued. If both were nonzero their ranges would each have width at least two, giving total width at least four. Hence individual least periods can only be 1, 5 and 6, though the universal period is 30.
+
+\section{The dilation identity}
+We prove Theorem~\ref{thm:primitive}. Write $\gamma$ for the input law and $G$ for its transform. We have
+\begin{equation}\label{eq:primitive-hyp}
+ \prod_{e\in U}G(C^e z)=\kappa P(e^z)/z .
+\end{equation}
+Every zero of $G$ has bounded order since $0\in U$.
+
+\subsection{Common zeros of a logarithmic fiber}
+For $\alpha\in\mathbb C^*$ write $h(\alpha)$ for its multiplicity in $P$ and
+\[
+ b(\alpha)=\min_{e^z=\alpha}\operatorname{ord}_z G .
+\]
+Thus $b(1)=0$ and $b(\alpha)\le h(\alpha)$. We show that these minimum orders are invariant under algebraic conjugacy for roots of $P$.
+
+For $\alpha$ of infinite multiplicative order and $e^z=\alpha$,
+\[
+ \operatorname{ord}_z G=h(\alpha)-\sum_{e\in U\setminus\{0\}}\operatorname{ord}_{C^e z} G.
+\]
+This recursion terminates. The forward orbit is injective, so all orders sufficiently far along it vanish. Thus the order is independent of the logarithm and invariant under conjugacy.
+
+For $\alpha$ of finite order $d>1$ and $e^z=\alpha$, use instead
+\[
+ \operatorname{ord}_z G=h(e^{z/C^m})-
+ \sum_{e\in U\setminus\{m\}}\operatorname{ord}_{z/C^{m-e}}G .
+\]
+This too terminates since $G(0)=1$. For a conjugate $\alpha^u$ choose a positive integer $u'$ congruent to $u$ modulo $d$ and coprime to $Cd$, by the Chinese remainder theorem. Each root $e^{z/C^j}$ has order dividing $dC^j$. Replacing $z$ by $u'z$ leaves every term $h$ unchanged. Hence $b(\alpha^u)\le b(\alpha)$ and the reverse inequality follows by interchanging the conjugates. Put
+\[
+ A_0(X)=\prod_{b(\alpha)>0}(1-X/\alpha)^{b(\alpha)}\in\mathbb Q[X].
+\]
+
+We record why $G_0(z)=G(z)/A_0(e^z)$ is the transform of a compactly
+supported finite signed measure $\nu$ on $[0,\infty)$. For a measure
+$\eta$ of this type, temporarily allowing complex values, write
+$\eta_j(E)=\eta(j+E)$ for Borel $E\subset[0,1)$ and $j\ge0$.
+Define the measure-valued polynomial
+$V_\eta(X)=\sum_{j\ge0}\eta_j X^j$. The transform of $\eta$
+vanishes at every logarithm of $\alpha$ if and only if
+$V_\eta(\alpha)=0$. Indeed for a fixed logarithm $z$ the values at
+$z+2\pi i k$ are the integer Fourier coefficients of
+$e^{zx}V_\eta(\alpha)$ on $[0,1)$. Apply Fourier uniqueness on the
+circle. In this case division of $V_\eta$ by $1-X/\alpha$ gives another
+measure-valued polynomial, whose coefficients placed on their respective
+unit cells give the transform divided by $1-e^z/\alpha$. Repetition
+removes every factor of $A_0$. The resulting measure is real by conjugacy.
+The polynomial $V=V_\nu$ has no common zero in $\mathbb C^*$ by
+minimality of the orders defining $b$. Also $V(0)\ne0$ since
+$A_0(0)=1$ and $\gamma([0,1))>0$.
+
+\subsection{A polynomial refinement}
+Write
+\[
+ P_0(X)=P(X)\Big/\prod_{e\in U}A_0(X^{C^e}).
+\]
+This is a rational-coefficient polynomial. At any nonzero $\alpha\ne1$ compare the orders on the logarithmic fiber of $\alpha$ in \eqref{eq:primitive-hyp}. The sum of minima is at most $h(\alpha)$, and equals that order at all $\alpha$ of infinite order. At 1 all subtracted orders are zero. Hence $P_0$ has only roots of unity as zeros and a simple root at 1. We have
+\begin{equation}\label{reduced}
+ \prod_{e\in U}G_0(C^e z)=\kappa P_0(e^z)/z .
+\end{equation}
+
+All zeros of $G_0$ are at rational multiples of $2\pi i$ since $0\in U$. Let $g(t)$ be its order at $2\pi it$ for $t\in\mathbb Q$, including $g(0)=0$. Write $h_0$ for multiplicity in $P_0$. For each nonzero rational $t$ and $j\ge0$ we have
+\[
+ \sum_{e\in U}g(C^{j+e}t)=h_0(\exp(2\pi i C^j t)).
+\]
+If $k$ is integral and $t,t+k$ are nonzero, subtracting the equations gives a homogeneous recurrence for $g(C^j(t+k))-g(C^j t)$. Lemma~\ref{period} applies. For nonzero integer $t$ the right side is always one, so the same lemma applies to $g(C^j t)$ itself. It follows that
+\[
+ \Delta(t)=g(Dt)-g(t),\qquad D=C^L,
+\]
+is periodic modulo one and vanishes at integers.
+
+In each class modulo one there is a representative where $g(t)=0$ by the removal of common zeros. Therefore $\Delta(t)\ge0$. Only finitely many classes can contribute, since a positive difference implies $P_0(e^{2\pi i Dt})=0$. For any class of denominator $d>1$, the downward recursion above for $G_0$ shows that $g(u't)=g(t)$ and $g(Du't)=g(Dt)$ for $u'$ coprime to $Cd$. Thus the multiplicities $\Delta(t)$ are constant on classes of each fixed denominator. Let $R(X)$ be the monic polynomial with precisely these multiplicities at $e^{2\pi it}$. It is an integral product of cyclotomic polynomials of orders exceeding one, with $R(0)=1$ and $R(1)>0$.
+
+The quotient $J(z)=G_0(Dz)/(R(e^z)G_0(z))$ extends to an entire function without zeros by construction. From \eqref{reduced},
+\[
+ \prod_{e\in U}J(C^e z)=\frac{P_0(X^D)}{D P_0(X)\prod_{e\in U}R(X^{C^e})},
+ \qquad X=e^z .
+\]
+The rational function has no zeros or poles on $\mathbb C^*$ and has value $1/D$ at zero. Thus it is constant. If $J$ had first nonconstant Taylor coefficient $a_j$, the coefficient of degree $j$ on the left would be $a_jJ(0)^{r-1}\sum_{e\in U} C^{ej}\ne0$. Therefore $J$ is constant. Its value at zero is $1/R(1)$, giving $R(1)^r=C^L$.
+
+To see that $r$ divides $L$ even when $C$ is a perfect power, sum the equations for $g(C^j)$ over $0\le j<L$. The sequence is $L$-periodic, so $r\sum_{j=0}^{L-1}g(C^j)=L$. We have proved
+\[
+ G_0(Dz)=K^{-1}R(e^z)G_0(z),\qquad K=C^{L/r}.
+\]
+At $z\in2\pi i\Z$, multiplying back by $A_0(1)\ne0$ gives $G(Dz)=G(z)$. The integer Fourier coefficients prove invariance of the projected law.
+
+\subsection{Counting the occupied cells.}
+Set $R_n(X)=\prod_{j=0}^{n-1}R(X^{D^j})$, including $R_0=1$.
+Write $\|W\|_1$ for the sum of the absolute values of the scalar
+coefficients of a polynomial or of the total variation norms of its
+measure coefficients. The transform identity iterated $n$ times says
+that $R_nV$ is the cell polynomial of $K^n$ times the image of $\nu$
+under multiplication by $D^n$. Consequently
+\[
+ \|R_nV\|_1=K^n\|\nu\|_{\rm TV}.
+\]
+Take coordinate functionals $L_i$ in a basis of the finite-dimensional
+span of the coefficients of $V$. These are bounded for the total
+variation norm. The scalar polynomials $L_i(V)$ have no common complex
+zero, so there exist scalar polynomials $B_i$ with
+$\sum_i B_i L_i(V)=1$. Multiplying by $R_n$ yields
+\begin{equation}\label{eq:primitive-l1}
+ \|R_n\|_1\le\sum_i\|B_i\|_1\|L_i\|\,\|R_nV\|_1=O(K^n).
+\end{equation}
+By integrality $R_n$ has at most $O(K^n)$ nonzero coefficients.
+The same count holds for $R_nV$ since $V$ is fixed. This bounds the
+number of cells on which $\nu$ has nonzero restriction at scale
+$D^{-n}$. The measure $\gamma$ is a fixed linear combination of integer
+translates of $\nu$, hence obeys the same bound.
+
+\subsection{Mass bounds.}
+The output law has a bounded density by \eqref{eq:primitive-hyp}. If its bound is $M$, every interval $I$ satisfies
+\[
+ \gamma(I)^r\le \mathbb P\left(\sum_{e\in U} C^e X_e\in\sum_{e\in U}C^e I\right)
+ \le M\left(\sum_{e\in U} C^e\right)|I|.
+\]
+The same mass bound up to a fixed factor holds on the circle by compact
+support. It gives the lower dimension bound $1/r$ by summing over
+covers, and the cell count gives the matching upper bound for both
+box and Hausdorff dimensions, using closures of the occupied cells.
+
+Since $V_\gamma=A_0 V$ and $A_0(0)=1$, each of the finitely many nonzero
+$\nu_j$ is a fixed linear combination of the $\gamma_i$ by successive
+coefficient comparison. Thus the total variation of $\nu$ on any grid
+cell of length $D^{-n}$ is $O(K^{-n})$. Writing $\|\cdot\|_\infty$ for
+the maximum coefficient norm gives $\|R_n V\|_\infty=O(1)$. By the
+same B\'ezout identity,
+\begin{equation}\label{eq:primitive-linf}
+ \|R_n\|_\infty\le
+ \sum_i\|B_i\|_1\|L_i\|\,\|R_n V\|_\infty=O(1).
+\end{equation}
+By integrality the coefficients of all $R_n$ lie in a fixed finite set.
+The same holds for the measure coefficients of $R_n V$ since $V$ is
+fixed. The coefficients of $A_0(X^{D^n})R_n V$ also lie in a fixed
+finite set. These are the restrictions of the image of $K^n\gamma$
+under multiplication by $D^n$, placed on $[0,1)$. Hence every positive
+grid cell mass is at least a fixed multiple of $K^{-n}$. Projection
+preserves this lower bound. Every support point lies in the closure
+of an occupied cell at each scale. The lower bound on this cell and
+the upper bound on intervals, interpolated between successive scales,
+give mass comparable to $\rho^{1/r}$ for any ball of radius $0<\rho\le1$ about a support point.
+This completes the proof of Theorem~\ref{thm:primitive}.
+
+\section{Removing signs for distinct integer magnitudes}\label{sec:signs}
+
+Let $E$ be any finite set of positive integers containing $1$.
+Let $F$ be the Laplace transform of a probability law
+with minimum and maximum support points $0,L$. Write
+\[
+ F_+(z)=F(z),\qquad F_-(z)=e^{Lz}F(-z).
+\]
+For independent copies of this law, translating the signed sum to
+minimum zero replaces each negatively weighted input by its reflection
+about $L/2$. By reflecting the whole output if necessary, take the sign
+$\epsilon_1$ of the unit coefficient to be positive. Suppose the
+translated output has a compactly supported step density with
+commensurate endpoints and rational ratios of nonzero heights. Scale
+the common unit of length to make the endpoints integers. Integrating
+the density on its intervals and clearing denominators gives
+\begin{equation}\label{eq:signed-output}
+ \prod_{d\in E}F_{\epsilon_d}(dz)=\kappa P(e^z)/z,
+ \qquad \kappa>0,\quad P\in\mathbb Z[X],\quad P(0)\ne0 .
+\end{equation}
+The nonzero constant coefficient comes from the first interval at
+zero, and $P$ has a simple root at $1$.
+
+\begin{lemma}\label{lem:signs}
+Under \eqref{eq:signed-output}, the same input obeys
+\[
+ \prod_{d\in E} F(dz)=\kappa_+ P_+(e^z)/z
+\]
+for some $\kappa_+>0$ and $P_+\in\mathbb Z[X]$ with $P_+(0)\ne0$.
+\end{lemma}
+
+\begin{proof}
+Write $h(\alpha)$ for the multiplicity of $\alpha$ in $P$, and
+$b(z)=\operatorname{ord}_z F$. If $\alpha=e^z$ has infinite
+multiplicative order, then
+\[
+ b(z)=h(\alpha)-\sum_{d\in E\setminus\{1\}} b(\epsilon_d d z).
+\]
+Here signs in arguments have numerical values $\pm1$. Every term
+$b(w)$ in this recursion is at most $h(e^w)$ by the positive unit
+coefficient. At depth $n$ the arguments of $h$ are powers
+$\alpha^j$ with $|j|\ge2^n$. Only finitely many integer powers can be
+roots of $P$, so the recursion terminates. In particular $b(z)$
+depends only on $\alpha$. Its value $m(\alpha)$ is invariant under
+algebraic conjugacy for roots of $P$, since conjugacy preserves each
+$h(\alpha^j)$. Form the finite product over roots of infinite order
+\[
+ A(X)=\prod_{\alpha}(1-X/\alpha)^{m(\alpha)}\in\mathbb Q[X],
+ \qquad a=\deg A .
+\]
+
+The quotient $W(z)=F(z)/A(e^z)$ is the transform of a finite real
+signed measure of compact support. To see this, place the restrictions
+of the input law to $j+[0,1)$ back on $[0,1)$ as measures $\mu_j$
+and write $V(X)=\sum_{j\ge0}\mu_j X^j$. For any root $\alpha$ of
+$A$ and logarithm $z$ of $\alpha$, the values $F(z+2\pi i k)$ are
+the integer Fourier
+coefficients of $e^{zx}V(\alpha)$ on the circle. Their vanishing gives
+$V(\alpha)=0$, so division by $1-X/\alpha$ gives a measure polynomial
+whose reassembled transform is $F(z)/(1-e^z/\alpha)$. Repeat for
+every factor with its multiplicity. Reality follows from $A\in
+\mathbb Q[X]$. The support endpoints of the resulting signed measure
+are $0,L-a$. Indeed multiplication by $A(e^z)$ forms a sum of integer
+translates, and only the extreme translate at each end contributes in
+a sufficiently small neighborhood of that end.
+
+Put $A_+(X)=A(X)$, $A_-(X)=X^a A(X^{-1})$ and
+$W_+(z)=W(z)$, $W_-(z)=e^{(L-a)z}W(-z)$. Both polynomials have nonzero
+constant term. Substitution into \eqref{eq:signed-output} yields
+\[
+ \prod_{d\in E} W_{\epsilon_d}(dz)=\kappa Q(e^z)/z,
+ \qquad Q(X)=\frac{P(X)}{\prod_{d\in E}A_{\epsilon_d}(X^d)} .
+\]
+At every $\alpha$ of infinite order the denominator has multiplicity
+$\sum_{d\in E} m(\alpha^{\epsilon_d d})=h(\alpha)$, by the recursion.
+All its roots are of infinite order. Thus $Q$ is a rational polynomial
+with only roots of unity as zeros and a simple root at $1$.
+
+Since $W$ occurs as the unit factor, every zero of $W$ is imaginary.
+Also $W(0)\ne0$. Reality of the measure gives
+$W(\bar z)=\overline{W(z)}$, so $W(z)$ and $W(-z)$ have the same
+zeros with multiplicities. Both are entire of exponential type by
+compact support. By Hadamard factorization, using the same canonical
+product of genus one for both, their ratio is $e^{tz+b}$ for some
+constants $t,b$. Evaluation at zero gives $e^b=1$, and logarithmic
+differentiation there gives $t=2W'(0)/W(0)\in\mathbb R$.
+Thus $W(z)=e^{tz}W(-z)$. By uniqueness of the transform, the
+underlying signed measure is invariant under $x\mapsto t-x$.
+Its support endpoints force $t=L-a$. Consequently
+$W_-=W_+$. Reinstating only the positive factors gives
+\[
+ \prod_{d\in E}F(dz)=\frac{\kappa}{z} Q(e^z)
+ \prod_{d\in E}A(e^{dz}).
+\]
+The polynomial on the right has rational coefficients and nonzero
+constant term. Clearing denominators proves the lemma.
+\end{proof}
+
+\section{Intersecting the two invariant sets}
+\begin{proof}[Proof of Theorem~\ref{rectangle}]
+Translate the input law to minimum zero and rescale so the translated output grid has unit step. This does not affect the coefficient factorizations. By Lemma~\ref{lem:signs} we may assume all signs positive, with the same normalization. For $q=B,C$ let $\gamma_q$ be the law of $\sum_{t\in T_q} tX_t$. The full output is a sum of independent copies of this law dilated by $q^e$, $e\in U_q$. Theorem~\ref{thm:primitive} gives a compact projected support $S_q$ of dimension $1/|U_q|\le1/2$ invariant under multiplication by a positive integer power of $q$. The projected input support is contained in each $S_q$, since $1\in T_q$ and one can take the support minimum in every other position.
+
+The two powers are multiplicatively independent. By the Furstenberg intersection theorem \cite{sh,wu},
+\[
+ \dim_{\rm H}(S_B\cap S_C)\le\max\{0,\dim_{\rm H}S_B+\dim_{\rm H}S_C-1\}=0 .
+\]
+One can use the closed lifts to $[0,1]$, with both endpoints whenever the circle point zero belongs to the support. Since the input support is bounded, it is covered by finitely many translates of this lifted intersection. On the other hand if $\mu$ is the input law, then $\mu(I)^{|E|}\le M(\sum_{d\in E}d)|I|$ for any interval $I$, by putting every input in that interval and bounding the output density by $M$. Thus the support dimension is at least $1/|E|$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{rank}
+Let $h$ be prime or the product of two primes, possibly equal. A list of $h$ nonzero integer coefficients gives a grid step density for some common compact input law if and only if their magnitudes, divided by their gcd, are distinct nonnegative integer powers of a single integer base $\lambda\ge2$, with exponents tiling $\Z$ by translation.
+\end{corollary}
+\begin{proof}
+Normalize the output to grid step one by rescaling the input and translating the output. For input transform $F$ we have $z\prod_i F(c_i z)=\kappa e^{az}P(e^z)$ for some real $a$, where $P$ is integral and has a simple root at one. For $d\ge1$ let $m_d$ be the multiplicity of $\Phi_d$ in $P$. For every positive rational $q$ it follows exactly that
+\[
+ m_{\operatorname{den}(q)}=\sum_i\operatorname{ord}_{2\pi i |c_i|q} F ,
+\]
+by reality of the input and cyclotomic irreducibility. Here $\operatorname{den}$ is the reduced denominator. To see that no magnitude repeats, take $q=T$ a common multiple of all magnitudes. The sum is one, say contributed by $i$. If $|c_j|$ repeats, take the integer $q'=T|c_i|/|c_j|$. The sum would then be at least two.
+
+For clarity we identify precisely the input to the rank argument in \cite[Theorem 8]{weighted}. Take the primes $p_j$ in the magnitudes and let $v_i$ be the prime exponent vectors of $|c_i|$. For $x\in\Z^s$ put $q_x=\prod_j p_j^{x_j}$ and $k(x)=\operatorname{ord}_{2\pi i q_x} F$. Thus
+\[
+ \sum_i k(x+v_i)=m_{\prod_j p_j^{\max(0,-x_j)}} .
+\]
+The $k(x)$ are nonnegative integers, the $m_d$ have finite support and $m_1=1$. This is the lattice identity in that proof. From this identity the cited argument bounds the multiplicative rank of the ratios by the number of prime factors of $h$ counted with multiplicity, and gives the product structure in case of equality. In fact for every composite $h$ the rank is at most $\Omega(h)-1$, where $\Omega$ counts prime factors with multiplicity. Equality in the earlier bound would give a Cartesian product of sets of powers of $\Omega(h)$ multiplicatively independent integers. After absorbing the gcd into the input, Theorem~\ref{rectangle} applied to any two directions excludes this. Thus in the prime and semiprime cases only rank one remains. At rank one the direction result of \cite[Theorem 8]{weighted} gives a nonnegative primitive direction for the prime exponents. The normalized magnitudes are therefore distinct powers $\lambda^{e_i}$ of one integer.
+
+Write $F_*$ for the transform of the input scaled by the gcd. Evaluating at $q=\lambda^j$ for $j\ge0$ gives
+\[
+ \sum_i a_{j+e_i}=1,\qquad a_j=\operatorname{ord}_{2\pi i\lambda^j}F_*.
+\]
+The exponents include zero, so $a_j$ is binary. By Lemma~\ref{period} it is periodic. Extend periodically to $\Z$ and reflect its support to get a tiling complement.
+
+For the converse, valid for every arity, let $U$ be the exponent set after removal of the gcd. Take $B\subset\Z$ with $U\oplus B=\Z$, meaning unique representation as a sum from the two sets. Let $X$ have independent uniform base-$\lambda$ digits at every negative position belonging to $B$, and zeros elsewhere. Thus
+\[
+ X=\sum_{j\in B,\,j<0}V_j\lambda^j,\qquad V_j\ \text{uniform on }\{0,\ldots,\lambda-1\}.
+\]
+The positive normalized form fills every negative digit position independently exactly once, since the exponents are nonnegative. Any other occupied positions lie between zero and $\max U-1$. The result is uniform on a unit interval plus an independent integer from finitely many equally likely possibilities. This gives a grid step density. The input law is symmetric about its midpoint by digit complementation, so signs only translate the result. Restoring the gcd scales the grid.
+\end{proof}
+
+\section{Application to finite sumsets}
+Let $A_n\subset\Z$ have $n$ elements, along an unbounded sequence of sizes. Put $S_n=\sum_{d\in E}\epsilon_d d A_n$, with $E$ as in Theorem~\ref{rectangle} and $h=|E|$. Different positions use the same set. Suppose $|S_n|=n^h-o(n^h)$. It is impossible to approximate $S_n$ within $o(n^h)$ edits by a fixed number of common-step progressions under the following additional condition. For each $n$ take the maximal disjoint blocks of the approximating set with step $d_n$. After a common translation and division by $d_n n^h$, their left endpoints and their right endpoints extended one step converge to a fixed finite grid configuration. Concretely, pass to a subsequence with a fixed number of blocks and suppose all these endpoint limits belong to $a+\delta\Z$ for some $\delta>0$.
+
+Indeed take independent uniforms on $A_n$. The output law differs in total absolute mass by $o(1)$ from assigning $1/n^h$ to each approximating point, by the bound on collisions and the edits. With the stipulated translation and scaling, the latter measures converge to a sum of interval indicators times Lebesgue measure, allowing overlaps. This is a grid step density. For clarity, each block after scaling has step $1/n^h$, so this convergence is ordinary Riemann summation.
+
+The scaled input laws are tight up to translations. To see this, the scaled translated output lies with probability $1-o(1)$ in one fixed bounded interval. Condition on all inputs except the one with coefficient of magnitude one. Some conditioning places at least that mass of the scaled input in an interval of the same length. Translate every scaled input by the same amount to place this interval at zero. The residual deterministic output translation is bounded, since with probability tending to one all inputs and the output simultaneously lie in their bounded intervals. Pass to weak limits along a subsequence and take the translation to its limit. Products converge to the independent product law, contradicting Theorem~\ref{rectangle}.
+
+The hypothesis concerns the limiting endpoints. Convergence to arbitrary real endpoints would not supply the integer polynomial in \eqref{eq:primitive-hyp}. We next treat two blocks without a grid hypothesis.
+
+\section{Two blocks with unrestricted endpoints}\label{pair}
+For two blocks one can sometimes remove the endpoint hypothesis entirely. As usual $cA$ is a dilate.
+
+\begin{theorem}\label{twoblocks}
+Take $E$ as in Theorem~\ref{rectangle}, and assume it contains an even member. For any choice of signs, there exists $\delta>0$ such that for all sufficiently large $n$ and every integer set $A$ with $n$ elements, writing $S=\sum_{d\in E}\epsilon_d dA$ and $h=|E|$,
+\[
+ n^h-|S|+|S\mathbin{\triangle}S'|\ge\delta n^h
+\]
+whenever $S'$ is a union of at most two finite progressions of one positive integer step. The step may vary with $A$. This applies in particular to $A+2A+3A+6A$.
+\end{theorem}
+
+\begin{proof}
+Otherwise a sequence with the left side $o(n^h)$ exists. We invoke the compression argument in \cite[Sections 4 and 6]{weighted} with the fixed block bound two. Its compression lemma and limiting identity require no failure of the ratio tiling condition. To recall the steps, the inputs are rescaled by the step times $n^h$. A bounded list of marks covers all but a vanishing fraction of the input by bounded errors about sparse rational combinations. Solving a bounded-rank linear system preserves differences within the blocks for all good tuples and moves the supports to a bounded interval. Each block is thereby translated, with vanishing error in total output mass. The weak limit is the law of a sum of independent dilates of one compact law. Its density is a sum of at most two interval indicators, since the coefficients have distinct magnitudes. The translated intervals may overlap.
+
+If all endpoint differences are commensurable, Theorem~\ref{rectangle} is a contradiction. Otherwise there are two positive-length intervals. For the limiting input transform $F$ the function
+\[
+ H(z)=z\prod_{d\in E} F(\epsilon_d d z)
+\]
+is the sum of the two right-end exponentials minus the two left-end exponentials, and $H'(0)=1$.
+
+We use the local hyperplane conclusion of \cite[Section 7]{weighted}. Here is its implication for the four endpoints. Express them as integral vectors dotted with a vector of rationally independent frequencies, and write $H(z)=f(\beta z)$ for the associated multivariate exponential sum. The germ of $f=0$ at the origin is a hyperplane. This conclusion uses only the displayed product, $H'(0)=1$ and distinct magnitudes. Indeed a nonlinear smooth germ cannot be preserved by any of the nonunit real dilations given by ratios of distinct signed coefficients, by comparing the lowest nonlinear graph term. A generic small phase then moves its simple zero off the zero sets at every one of those dilations, contrary to propagation through the product, as in \cite[Section 7]{weighted}.
+
+Restricted to the hyperplane the exponentials cancel in classes of identical restrictions, by independence on a generic line. Therefore the positive endpoints can be paired with the negative endpoints so that the two exponent-vector differences are parallel. Neither difference can vanish, since cancellation of a pair would already give a one-interval grid density. Their real frequency differences are rationally proportional. Factoring out a nonvanishing exponential gives
+\[
+ H(z)=e^{u z}L(e^{az},e^{bz}),\qquad
+ L(X,Y)=X^p-1+Y(X^q-1),
+\]
+where $p,q$ are nonzero coprime signed integers, $a>0$, and $b$ is the difference of the two paired starting points. The pairing need not preserve the original intervals. Since $H'(0)=1$, $a(p+q)=1$. The frequencies $a,b$ are rationally independent, since otherwise all endpoint differences would be commensurable.
+
+For each $d\in E$ choose some $d'\in E$ of opposite parity. Form the finite list of signed ratios $t=\epsilon_d d/(\epsilon_{d'} d')$. Each is $m/l$ in lowest terms with $l>0$ and $m,l$ of opposite parity. We construct phases $\theta,\phi$ such that
+\[
+ L(e^{i\theta+az},e^{i\phi+bz})
+\]
+has a zero in a small disc where none of $L(e^{t(i\theta+az)},e^{t(i\phi+bz)})$ has a zero.
+
+Write $R(X)=-(X^p-1)/(X^q-1)$. At a primitive $(|p|+|q|)$th root $\zeta$, neither power is one and $|R(\zeta)|=1$, since $\zeta^p$ and $\zeta^q$ are equal or reciprocal. Choose initial phases with $e^{i\theta}=\zeta$ and $e^{i\phi}=R(\zeta)$. The first function then vanishes at zero and is not identically zero by the rational independence of $a,b$. Fix a sufficiently small closed disc centered at zero with no zeros on its boundary, in which $X=e^{i\theta+az}$ satisfies $X^q\ne1$. Keep $\theta$ fixed. For all sufficiently small perturbations of $\phi$ a zero persists in this disc by Rouch\'e's theorem.
+
+For a fixed ratio $t=m/l$ set $W=e^{(i\theta+az)/l}$ and $V=e^{(i\phi+bz)/l}$. A simultaneous zero would require
+\[
+ V^l=R(W^l),\qquad W^{mq}=1\ \ \text{or}\ \ R(W^m)^l=R(W^l)^m .
+\]
+The rational functions in the second alternative are different. At $W=1$ their continued values are $(-p/q)^l$ and $(-p/q)^m$. These differ since $l-m$ is odd and $p+q\ne0$. Thus only finitely many $W$ are possible, and hence finitely many $z$ in the disc, independently of $\phi$. For each such $z$ the first equality excludes at most finitely many $\phi$ in a bounded neighborhood. Avoid these finite lists for all ratios and shrink to a disc about a surviving zero with no zeros of the scaled functions on its closure and none of the first function on its boundary.
+
+For a common denominator $D_*$ of the ratios, take $T\to\infty$ with $(Ta,Tb)$ approaching $(\theta,\phi)$ modulo $2\pi D_*$, by rational independence. Ignoring the exponential prefactor, the translated functions at $iT+z$ and $t(iT+z)$ converge uniformly on the disc to those just considered. Thus for large $T$, $H(iT+z)$ has a zero there and no $H(t(iT+z))$ does. The prefactor $iT+z$ in the original product is nonzero. If factor $d$ supplies a zero, factor $d'$ at the corresponding ratio supplies the same zero, a contradiction.
+\end{proof}
+
+\section{Three blocks for the four weights}\label{three}
+\begin{theorem}\label{threeblocks}
+For the magnitudes $1,2,3,6$ with any signs, Theorem~\ref{twoblocks} holds even for unions of at most three progressions of a common step.
+\end{theorem}
+
+\begin{proof}
+Suppose the conclusion fails and apply the same compression. Again $H$ is a sum of right-end exponentials minus left-end exponentials, now for at most three intervals. Discard any cancellations. By Theorem~\ref{rectangle}, the remaining endpoint differences cannot all be commensurable, since then the density, reconstructed from its jumps, would be a grid step density. By the hyperplane argument in the preceding section the positive endpoints pair with the negative endpoints, with differences in one rational direction.
+
+Choose a rational basis for the endpoint frequencies after subtracting a common origin, starting with that direction. Clear denominators in the coordinates. With $X=e^{az}$ for the first basis frequency and $Y=(e^{b_1 z},\ldots,e^{b_s z})$ for the others, write $H$, up to an exponential factor, as the Laurent polynomial
+\[
+ P(X,Y)=\sum_{j=1}^{k} A_j(X)Y^{u_j}.
+\]
+Here $u_j$ are distinct integral vectors, each $A_j$ is nonzero with integral coefficients and $A_j(1)=0$. Each group takes at least one pair, so $2\le k\le3$. Also $\sum_j A_j'(1)\ne0$ since $H'(0)=1$.
+
+\paragraph{A divisibility condition.}
+Fix $d=2$ or $3$. Each magnitude has a partner obtained by multiplying or dividing by $d$, and this matching is a permutation. Comparing factors of $H$ shows that
+\[
+ \frac{H(d^2 z)H(-d^2 z)H(z)H(-z)}{H(dz)}
+\]
+is entire. Indeed each input factor in the denominator has its own matching copy in the numerator, with the sign chosen as needed. At zero the numerator also has enough linear factors. By Ritt's quotient theorem \cite{ritt}, this quotient is an exponential polynomial.
+
+For completeness, the real-frequency case used here has a short proof. On every closed vertical strip an entire quotient of two finite real-frequency exponential sums is bounded. Otherwise translate along the imaginary axis by the imaginary parts of unbounded sample points. Along a subsequence both sums converge locally uniformly by compactness of the phases, and the limiting denominator is nonzero as a function by independence of distinct exponentials. On a small circle around a limit of the real parts avoiding its zeros, the quotients are uniformly bounded, hence also inside. In a sufficiently far left half-plane divide out the least exponential of the denominator and expand the reciprocal by a geometric series. The result is absolutely convergent on each vertical line there, with real exponents in the additive group generated by the original frequencies, bounded below and finite in each bounded interval. For an exponent $\lambda$ recover its coefficient by the limiting mean along this line of the quotient times $e^{-\lambda z}$. The same mean holds on any line to the right by the rectangle contour integral and the strip bound. Far to the right the quotient is uniformly $O(e^{M\Re z})$ for some fixed $M$, by dominance of the largest denominator exponential. Thus coefficients with $\lambda>M$ vanish. This also proves the claimed group constraint on the quotient frequencies.
+
+Remove the exponential prefactors before applying this argument. By rational independence of the basis frequencies we obtain in the Laurent polynomial ring over $\mathbb C$ the divisibility
+\begin{equation}\label{test}
+ P(Z^d)\ \mid\ P(Z^{d^2})P(Z^{-d^2})P(Z)P(Z^{-1}),\qquad Z=(X,Y),
+\end{equation}
+where powers are coordinatewise.
+
+\paragraph{Two groups.}
+If $k=2$, choose the second basis direction to be the displacement between representatives of the two groups. We can use a single variable $Y$ with $P=A(X)+YB(X)$, by absorbing monomials and taking the displacement itself as the frequency. The first direction and this displacement are rationally independent. Put $R=-A/B$. From \eqref{test} with $d=2$, for generic $X\in\mathbb C^*$ and $Y^2=R(X^2)$, one of the following rational equalities holds:
+\[
+ R(X^4)=R(X^2)^2,\quad R(X^{-4})=R(X^2)^{-2},
+ \quad R(X)^2=R(X^2),\quad R(X^{-1})^{-2}=R(X^2).
+\]
+One must be an identity because a nonzero rational function has finitely many zeros. By substitutions this means $R(t^j)=R(t)^j$ for some $j=2$ or $-2$. Every finite nonzero zero or pole would force all iterated preimages under $t\mapsto t^j$ to be zeros or poles, impossible. Hence $R=c t^l$ for an integer $l$ and a nonzero real constant $c$. The identity forces $c=1$. But $A=-X^l B$ and $B(1)=0$ then give $A'(1)+B'(1)=0$, a contradiction.
+
+\paragraph{Three groups.}
+If $k=3$ each group has exactly one pair. Thus
+\[
+ W(Y)=\sum_j A_j'(1)Y^{u_j}
+\]
+has three nonzero real terms and $W(\mathbf 1)\ne0$. Each factor $P(Z^n)$ in \eqref{test} has exactly one factor $X-1$, with quotient $nW(Y^n)$ at $X=1$. Cancel one such factor on the left and remove all on the right, since the remaining left factor is coprime to $X-1$. Specializing $X=1$ yields the same divisibility for $W$. Substitute $Y_i=t^{v_i}$ with an integral vector $v$ separating the three exponents. Remove the lowest monomial and divide exponent differences by their gcd. The resulting trinomial
+\[
+ T(t)=a_0+a_1t^u+a_2t^v,\qquad 0<u<v,\quad \gcd(u,v)=1
+\]
+has $T(1)\ne0$ and retains the following implication for $d=2,3$:
+\[
+ T(x^d)=0\quad\Longrightarrow\quad
+ T(x^{d^2})T(x^{-d^2})T(x)T(x^{-1})=0 \qquad (x\in\mathbb C^*).
+\]
+Indeed if the gcd was $g$, use a $g$th root of $x$ in the specialized divisibility.
+
+If there is a root off the unit circle choose $\alpha$ maximizing $|\log|\alpha||$. Neither $\alpha^3$ nor $\alpha^{-3}$ can be a root. Thus for every cube root $x$ of $\alpha$, either $x$ or $x^{-1}$ is a root of $T$. At least two choices have the same orientation. Inverting all three if needed, we have two roots among $y,\omega y,\omega^2 y$ with $\omega$ a primitive cube root, and for the third at least its value or its inverse must be a root. Label the two known roots $\omega y,\omega^2 y$. The exponents $0,u,v$ must be distinct modulo three. If exactly two classes occurred, the two zero equations would force each class sum to vanish, including a singleton. One class is excluded by coprimality. The two equations now give
+\[
+ a_0=a_1y^u=a_2y^v.
+\]
+But $T(y)=3a_0$ and $T(y^{-1})=(a_0^2+a_1^2+a_2^2)/a_0$ are nonzero, a contradiction.
+
+All roots therefore have modulus one. Since the coefficients are real, reversal preserves the root multiset. The reversed polynomial is proportional to $T$, with proportionality one by $T(1)\ne0$. Hence $v=2u$, so $u=1$ and $v=2$. For either root $\alpha$, the three cube roots cannot all be covered by the at most two roots and their inverses, since the set is reciprocal. Thus $\alpha^3$ is again a root, equal to $\alpha$ or $\alpha^{-1}$. The choices $\pm i$ would force zero middle coefficient and $1$ is excluded. This leaves a double root $-1$, which fails the implication for $d=2$ at $x=i$. This last contradiction proves the theorem.
+\end{proof}
+
+The four-term polynomial $1+t+t^2+t^3$ passes the two root implications, since its roots are $-1,i,-i$. The three-term contradiction alone therefore does not extend to four groups. Whether some larger bounded number of blocks suffices with arbitrary endpoints is left open.
+
+\section*{Verification and AI use}
+A finite directed-graph check covers all 255 exponent sets containing zero with maximum 1 through 8. It found 3,190 cycles among 1,007,769 ternary states. For each set the least common multiple of cycle lengths matches that of the cyclotomic orders by independent polynomial division. For 11 sets no single cycle attains that common period. The two-block check covers 10,860 combinations of coprime signed exponents of magnitude at most 12 and signed reduced scale ratios of opposite numerator and denominator parity with both absolute values at most 8. The trinomial test covers 6,138 reduced trinomials of degree at most 10 with all three coefficients nonzero of magnitude at most three, nonzero sum and coprime positive exponents. None passes both root tests. The four-term example passes both.
+
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/grid-step-laws-v1/additive/grid-step-laws}{source archive} includes the checker and a partial Lean formalization. Five declarations verify the finite-window argument for bounded integer recurrences with constant right side. In particular \texttt{Orbit.same\_jump} proves equality of increments for bounded nonnegative sequences with matching moving sums, using a common factorial period. The least-period calculation, analytic transfer and dimension theorems remain written proofs.
+
+The author directed the research. OpenAI Codex (GPT-6) developed the proofs, programs, formalization and manuscript. Separate AI passes examined the arguments. Independent human review has yet to be confirmed.
+
+\begin{thebibliography}{9}
+\bibitem{gl} J.-P.~Gabardo and C.-K.~Lai, \href{https://arxiv.org/abs/1311.2209}{Spectral measures associated with the factorization of the Lebesgue measure on a set via convolution}, Theorem 2.2.
+\bibitem{lewis} T.~Lewis, \href{https://doi.org/10.2307/3212219}{The factorisation of the rectangular distribution}, \emph{J. Appl. Probab.} 4 (1967), 529 to 542.
+\bibitem{weighted} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25138893}{When nearly maximal weighted sumsets fill arithmetic progressions}, version 2 (2026).
+\bibitem{ritt} J.~F.~Ritt, \href{https://www.jstor.org/stable/1989556}{On the zeros of exponential polynomials}, \emph{Trans. Amer. Math. Soc.} 31 (1929), 680 to 686.
+\bibitem{sh} P.~Shmerkin, \href{https://arxiv.org/abs/1609.07802}{On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions}, arXiv:1609.07802.
+\bibitem{wu} M.~Wu, \href{https://arxiv.org/abs/1609.08053}{A proof of Furstenberg's conjecture on the intersections of $\times p$ and $\times q$-invariant sets}, arXiv:1609.08053.
+\end{thebibliography}
+\end{document}

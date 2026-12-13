@@ -1,0 +1,29 @@
+def Match (u : ℕ → ℤ) (M a b : ℕ) : Prop :=
+
+theorem back (E : Finset ℕ) (M : ℕ) (bound : ∀ e ∈ E, e ≤ M) (zero : 0 ∈ E)
+    (u : ℕ → ℤ) (v : ℤ) (law : ∀ n : ℕ, ∑ e ∈ E, u (n+e) = v)
+    (a b : ℕ) (w : Match u M (a+1) (b+1)) : Match u M a b :=
+
+theorem forward (E : Finset ℕ) (M : ℕ) (bound : ∀ e ∈ E, e ≤ M) (top : M ∈ E)
+    (u : ℕ → ℤ) (v : ℤ) (law : ∀ n : ℕ, ∑ e ∈ E, u (n+e) = v)
+    (a b : ℕ) (w : Match u M a b) : Match u M (a+1) (b+1) :=
+
+theorem cycle (E : Finset ℕ) (M : ℕ) (pos : 0 < M) (bound : ∀ e ∈ E, e ≤ M)
+    (zero : 0 ∈ E) (top : M ∈ E) (u : ℕ → ℤ) (v : ℤ)
+    (law : ∀ n : ℕ, ∑ e ∈ E, u (n+e) = v)
+    (B : ℕ) (hb : ∀ i : ℕ, -(B : ℤ) ≤ u i ∧ u i ≤ (B : ℤ)) :
+    ∃ p : ℕ, 0 < p ∧ p ≤ (2 * B + 1)^M ∧ ∀ n : ℕ, u (n+p) = u n :=
+
+theorem uniform (E : Finset ℕ) (M : ℕ) (pos : 0 < M) (bound : ∀ e ∈ E, e ≤ M)
+    (zero : 0 ∈ E) (top : M ∈ E) (u : ℕ → ℤ) (v : ℤ)
+    (law : ∀ n : ℕ, ∑ e ∈ E, u (n+e) = v)
+    (B : ℕ) (hb : ∀ i : ℕ, -(B : ℤ) ≤ u i ∧ u i ≤ (B : ℤ))
+    (L : ℕ) (multiple : (Nat.factorial ((2*B+1)^M)) ∣ L) :
+    ∀ n : ℕ, u (n+L) = u n :=
+
+theorem same_jump (E : Finset ℕ) (M : ℕ) (pos : 0 < M) (bound : ∀ e ∈ E, e ≤ M)
+    (zero : 0 ∈ E) (top : M ∈ E) (x y : ℕ → ℕ)
+    (law : ∀ n : ℕ, ∑ e ∈ E, x (n+e) = ∑ e ∈ E, y (n+e))
+    (B : ℕ) (hx : ∀ i, x i ≤ B) (hy : ∀ i, y i ≤ B)
+    (L : ℕ) (multiple : (Nat.factorial ((2*B+1)^M)) ∣ L) :
+    ∀ n : ℕ, (x (n+L) : ℤ) - x n = (y (n+L) : ℤ) - y n :=
