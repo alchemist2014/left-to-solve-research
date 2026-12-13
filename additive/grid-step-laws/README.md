@@ -6,11 +6,11 @@
 
 Take n distinct integers in A and use the same A in every position. There are n⁴ input tuples. If the weighted sumset A+2A+3A+6A has n⁴−o(n⁴) different values, it cannot be changed into at most five arithmetic progressions of one common step by adding or removing o(n⁴) values. Theorem 11 allows arbitrary locations, any positive integer step and every choice of signs. Theorem 7 gives the shorter argument for three progressions. The proof gives no numerical value for the positive loss constant.
 
-A further obstruction applies to any bounded number of blocks if their rescaled endpoints converge to points on a common grid. Whether a bounded number of at least six blocks for these magnitudes with unrestricted endpoints works remains open in this paper.
+A further obstruction applies to any bounded number of blocks if their rescaled endpoints converge to points on a common grid. A [subsequent proof](https://doi.org/10.5281/zenodo.25153088) rules out every fixed block bound for the weights 1, 2, 3, 6 with arbitrary endpoints, any signs and a common step that may vary with the input. [Paper, code and partial Lean proofs](../prime-rectangle-blocks/).
 
 ## What changed
 
-The [first version](https://doi.org/10.5281/zenodo.25140471) excluded three progressions. The [second](https://doi.org/10.5281/zenodo.25140726) excluded four. In version 3 the algebraic argument groups ten endpoint terms by their exponents modulo three. It forces the remaining five-term pattern to have equal lengths and equal spacings. Theorem 10 excludes the associated probability law for every finite number of equally spaced translates of one uniform interval. Its proof uses a decomposition of positive measures into opposite pairs and triples on the circle. For arbitrary endpoints Theorem 11 reaches five. [Outstanding problem on Left to Solve](https://github.com/lefttosolve2/open-math-agents/pull/278243).
+The [first version](https://doi.org/10.5281/zenodo.25140471) excluded three progressions. The [second](https://doi.org/10.5281/zenodo.25140726) excluded four. In version 3 the algebraic argument groups ten endpoint terms by their exponents modulo three. It forces the remaining five-term pattern to have equal lengths and equal spacings. Theorem 10 excludes the associated probability law for every finite number of equally spaced translates of one uniform interval. Its proof uses a decomposition of positive measures into opposite pairs and triples on the circle. For arbitrary endpoints Theorem 11 reaches five. [Left to Solve discussion](https://github.com/lefttosolve2/open-math-agents/pull/278243).
 
 ## Probability laws and scope
 
