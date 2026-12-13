@@ -1,0 +1,39 @@
+def spread (p : ℕ) : List ℕ → ℕ → ℕ :=
+
+def exactAt (p e a b : ℕ) : Prop :=
+
+theorem base_dvd (p n i : ℕ) (l : List ℕ) (hl : ∀ e ∈ l, n ≤ e) :
+    p^n ∣ spread p l i :=
+
+theorem lift (p e a b u v : ℕ) (d : exactAt p e a b)
+    (hu : p^(e+1) ∣ u) (hv : p^(e+1) ∣ v) :
+    exactAt p e (a+u) (b+v) :=
+
+theorem unit_step (p e i j : ℕ) (hp : 0 < p) (hne : i%p ≠ j%p) :
+    exactAt p e (p^e*i) (p^e*j) :=
+
+theorem leading (p e i j : ℕ) (l : List ℕ) (hp : 0 < p)
+    (h : ∀ w ∈ l, e < w) (hne : i%p ≠ j%p) :
+    exactAt p e (spread p (e::l) i) (spread p (e::l) j) :=
+
+theorem locate (p : ℕ) (hp : 0 < p) (l : List ℕ) (ord : l.Pairwise (· < ·))
+    (i j : ℕ) (hi : i < p^l.length) (hj : j < p^l.length) (hne : i ≠ j) :
+    ∃ e ∈ l, exactAt p e (spread p l i) (spread p l j) :=
+
+theorem common_label (p q r i j : ℕ) (hr : 0 < r) (rp : r ≤ p) (rq : r ≤ q)
+    (same : i/r = j/r) (ne : i ≠ j) :
+    i%p ≠ j%p ∧ (i%r)%q ≠ (j%r)%q :=
+
+theorem packed (p q r K : ℕ) (hr : 0 < r) (rp : r ≤ p) (rq : r ≤ q)
+    (a b : List ℕ) (apos : ∀ e ∈ a, 0 < e) (bord : b.Pairwise (· < ·))
+    (aord : a.Pairwise (· < ·)) (below : ∀ e ∈ b, e < K)
+    (i j : ℕ) (hi : i < min (p^(0::a).length) (r*q^b.length))
+    (hj : j < min (p^(0::a).length) (r*q^b.length)) (ne : i ≠ j) :
+    (∃ e ∈ (0::a), ∃ t ∈ b,
+      exactAt p e (spread p (0::a) i) (spread p (0::a) j) ∧
+      exactAt q t (spread q b (i/r)+q^K*(i%r)) (spread q b (j/r)+q^K*(j%r))) ∨
+    (exactAt p 0 (spread p (0::a) i) (spread p (0::a) j) ∧
+      exactAt q K (spread q b (i/r)+q^K*(i%r)) (spread q b (j/r)+q^K*(j%r))) :=
+
+theorem threshold (B H r : ℕ) (hr : 0 < r) (h : H < B) (h2 : B < r^2*H) :
+    B*H < (min B (r*H))^2 :=

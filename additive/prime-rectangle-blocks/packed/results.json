@@ -1,0 +1,572 @@
+{
+  "survey": {
+    "covered": [
+      {
+        "pair": [
+          3,
+          72
+        ],
+        "p_a_b_q_h": [
+          3,
+          1,
+          2,
+          2,
+          3
+        ]
+      },
+      {
+        "pair": [
+          5,
+          200
+        ],
+        "p_a_b_q_h": [
+          5,
+          1,
+          2,
+          2,
+          3
+        ]
+      },
+      {
+        "pair": [
+          27,
+          72
+        ],
+        "p_a_b_q_h": [
+          3,
+          3,
+          2,
+          2,
+          3
+        ]
+      },
+      {
+        "pair": [
+          72,
+          243
+        ],
+        "p_a_b_q_h": [
+          3,
+          5,
+          2,
+          2,
+          3
+        ]
+      },
+      {
+        "pair": [
+          125,
+          200
+        ],
+        "p_a_b_q_h": [
+          5,
+          3,
+          2,
+          2,
+          3
+        ]
+      }
+    ],
+    "remaining": [
+      [
+        2,
+        240
+      ],
+      [
+        4,
+        240
+      ],
+      [
+        5,
+        150
+      ],
+      [
+        6,
+        180
+      ],
+      [
+        6,
+        252
+      ],
+      [
+        8,
+        240
+      ],
+      [
+        32,
+        240
+      ],
+      [
+        64,
+        240
+      ],
+      [
+        72,
+        108
+      ],
+      [
+        125,
+        150
+      ],
+      [
+        128,
+        240
+      ],
+      [
+        180,
+        216
+      ],
+      [
+        216,
+        252
+      ]
+    ],
+    "count": 13
+  },
+  "placements": {
+    "arrays": 16384,
+    "maximizers": 16384,
+    "windows": 65536,
+    "q_positions": [
+      {
+        "rows": [
+          0,
+          1,
+          2
+        ],
+        "hits": 4092
+      },
+      {
+        "rows": [
+          0,
+          2,
+          4
+        ],
+        "hits": 4096
+      },
+      {
+        "rows": [
+          1,
+          2,
+          3
+        ],
+        "hits": 4092
+      },
+      {
+        "rows": [
+          2,
+          3,
+          4
+        ],
+        "hits": 4104
+      }
+    ]
+  },
+  "families": {
+    "parameters": 27,
+    "totals": {
+      "pairs": 1102758,
+      "last_row": 13495,
+      "later_block": 0,
+      "codes": 192
+    },
+    "cases": [
+      {
+        "p": 2,
+        "q": 3,
+        "b": 2,
+        "h": 1,
+        "digits": 4,
+        "pairs": 6,
+        "last_row": 2,
+        "later_block": 0,
+        "codes": 1
+      },
+      {
+        "p": 2,
+        "q": 3,
+        "b": 4,
+        "h": 2,
+        "digits": 16,
+        "pairs": 720,
+        "last_row": 48,
+        "later_block": 0,
+        "codes": 6
+      },
+      {
+        "p": 2,
+        "q": 3,
+        "b": 6,
+        "h": 3,
+        "digits": 54,
+        "pairs": 22896,
+        "last_row": 432,
+        "later_block": 0,
+        "codes": 16
+      },
+      {
+        "p": 2,
+        "q": 5,
+        "b": 4,
+        "h": 1,
+        "digits": 10,
+        "pairs": 135,
+        "last_row": 15,
+        "later_block": 0,
+        "codes": 3
+      },
+      {
+        "p": 2,
+        "q": 5,
+        "b": 6,
+        "h": 2,
+        "digits": 50,
+        "pairs": 9800,
+        "last_row": 200,
+        "later_block": 0,
+        "codes": 8
+      },
+      {
+        "p": 2,
+        "q": 7,
+        "b": 4,
+        "h": 1,
+        "digits": 14,
+        "pairs": 273,
+        "last_row": 21,
+        "later_block": 0,
+        "codes": 3
+      },
+      {
+        "p": 2,
+        "q": 7,
+        "b": 6,
+        "h": 2,
+        "digits": 64,
+        "pairs": 16128,
+        "last_row": 256,
+        "later_block": 0,
+        "codes": 8
+      },
+      {
+        "p": 3,
+        "q": 2,
+        "b": 2,
+        "h": 2,
+        "digits": 8,
+        "pairs": 56,
+        "last_row": 8,
+        "later_block": 0,
+        "codes": 2
+      },
+      {
+        "p": 3,
+        "q": 2,
+        "b": 2,
+        "h": 3,
+        "digits": 9,
+        "pairs": 144,
+        "last_row": 16,
+        "later_block": 0,
+        "codes": 4
+      },
+      {
+        "p": 3,
+        "q": 2,
+        "b": 4,
+        "h": 5,
+        "digits": 64,
+        "pairs": 96768,
+        "last_row": 1536,
+        "later_block": 0,
+        "codes": 48
+      },
+      {
+        "p": 3,
+        "q": 5,
+        "b": 2,
+        "h": 1,
+        "digits": 9,
+        "pairs": 36,
+        "last_row": 9,
+        "later_block": 0,
+        "codes": 1
+      },
+      {
+        "p": 3,
+        "q": 5,
+        "b": 4,
+        "h": 2,
+        "digits": 75,
+        "pairs": 16650,
+        "last_row": 450,
+        "later_block": 0,
+        "codes": 6
+      },
+      {
+        "p": 3,
+        "q": 7,
+        "b": 2,
+        "h": 1,
+        "digits": 9,
+        "pairs": 36,
+        "last_row": 9,
+        "later_block": 0,
+        "codes": 1
+      },
+      {
+        "p": 3,
+        "q": 7,
+        "b": 4,
+        "h": 2,
+        "digits": 81,
+        "pairs": 19440,
+        "last_row": 486,
+        "later_block": 0,
+        "codes": 6
+      },
+      {
+        "p": 5,
+        "q": 2,
+        "b": 2,
+        "h": 3,
+        "digits": 16,
+        "pairs": 480,
+        "last_row": 32,
+        "later_block": 0,
+        "codes": 4
+      },
+      {
+        "p": 5,
+        "q": 2,
+        "b": 2,
+        "h": 4,
+        "digits": 25,
+        "pairs": 2400,
+        "last_row": 96,
+        "later_block": 0,
+        "codes": 8
+      },
+      {
+        "p": 5,
+        "q": 3,
+        "b": 2,
+        "h": 1,
+        "digits": 9,
+        "pairs": 36,
+        "last_row": 9,
+        "later_block": 0,
+        "codes": 1
+      },
+      {
+        "p": 5,
+        "q": 3,
+        "b": 2,
+        "h": 2,
+        "digits": 25,
+        "pairs": 600,
+        "last_row": 48,
+        "later_block": 0,
+        "codes": 2
+      },
+      {
+        "p": 5,
+        "q": 3,
+        "b": 4,
+        "h": 4,
+        "digits": 243,
+        "pairs": 705672,
+        "last_row": 5832,
+        "later_block": 0,
+        "codes": 24
+      },
+      {
+        "p": 5,
+        "q": 7,
+        "b": 2,
+        "h": 1,
+        "digits": 25,
+        "pairs": 300,
+        "last_row": 50,
+        "later_block": 0,
+        "codes": 1
+      },
+      {
+        "p": 5,
+        "q": 7,
+        "b": 4,
+        "h": 2,
+        "digits": 245,
+        "pairs": 179340,
+        "last_row": 2940,
+        "later_block": 0,
+        "codes": 6
+      },
+      {
+        "p": 7,
+        "q": 2,
+        "b": 2,
+        "h": 4,
+        "digits": 32,
+        "pairs": 3968,
+        "last_row": 128,
+        "later_block": 0,
+        "codes": 8
+      },
+      {
+        "p": 7,
+        "q": 2,
+        "b": 2,
+        "h": 5,
+        "digits": 49,
+        "pairs": 18816,
+        "last_row": 384,
+        "later_block": 0,
+        "codes": 16
+      },
+      {
+        "p": 7,
+        "q": 3,
+        "b": 2,
+        "h": 2,
+        "digits": 27,
+        "pairs": 702,
+        "last_row": 54,
+        "later_block": 0,
+        "codes": 2
+      },
+      {
+        "p": 7,
+        "q": 3,
+        "b": 2,
+        "h": 3,
+        "digits": 49,
+        "pairs": 4704,
+        "last_row": 192,
+        "later_block": 0,
+        "codes": 4
+      },
+      {
+        "p": 7,
+        "q": 5,
+        "b": 2,
+        "h": 1,
+        "digits": 25,
+        "pairs": 300,
+        "last_row": 50,
+        "later_block": 0,
+        "codes": 1
+      },
+      {
+        "p": 7,
+        "q": 5,
+        "b": 2,
+        "h": 2,
+        "digits": 49,
+        "pairs": 2352,
+        "last_row": 192,
+        "later_block": 0,
+        "codes": 2
+      }
+    ]
+  },
+  "examples": [
+    {
+      "p": 3,
+      "q": 2,
+      "modulus": 5184,
+      "p_positions": [
+        0,
+        2
+      ],
+      "q_positions": [
+        0,
+        1,
+        2
+      ],
+      "digits": [
+        0,
+        3808,
+        1217,
+        1953,
+        4546,
+        3170,
+        2691,
+        1315,
+        3908
+      ],
+      "size": 9,
+      "blocks": 3,
+      "words": 729,
+      "pairs": 265356,
+      "last_row": 29484,
+      "later_block": 29160
+    },
+    {
+      "p": 5,
+      "q": 2,
+      "modulus": 40000,
+      "p_positions": [
+        0,
+        2
+      ],
+      "q_positions": [
+        0,
+        1,
+        2
+      ],
+      "digits": [
+        0,
+        9376,
+        29377,
+        38753,
+        18754,
+        15650,
+        35651,
+        5027,
+        25028,
+        34404,
+        1925,
+        11301,
+        31302,
+        678,
+        20679,
+        17575
+      ],
+      "size": 16,
+      "blocks": 2,
+      "words": 256,
+      "pairs": 32640,
+      "last_row": 2176,
+      "later_block": 1920
+    }
+  ],
+  "controls": {
+    "position_controls": [
+      {
+        "p": 3,
+        "wrapped_difference": 2432,
+        "wrapped_v2": 7,
+        "first_column_required": 3808
+      },
+      {
+        "p": 5,
+        "wrapped_difference": 18752,
+        "wrapped_v2": 6,
+        "first_column_required": 9376
+      }
+    ],
+    "small_base_failure": [
+      3,
+      2,
+      2,
+      4
+    ],
+    "large_base_failure": [
+      7,
+      2,
+      2,
+      3
+    ]
+  }
+}

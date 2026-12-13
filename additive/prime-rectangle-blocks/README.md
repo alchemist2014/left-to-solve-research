@@ -12,13 +12,25 @@ Theorem 2 applies to rectangular arrays of powers of two distinct primes, with a
 
 Theorem 3 is the underlying probability result. Independent compactly supported variables having the same Fourier magnitude at each frequency cannot give a finite step density with rational ratios of nonzero heights when summed with these prime rectangle weights. The proof permits arbitrary real breakpoints.
 
-## Version 7 uses a second row to get a strict inequality
+## Version 8 places the extra column first
+
+Theorem 23 gives two digit tests for the coefficients P^i Q^j with P = p^a and Q = p^b B. Here a and b are positive, p is prime, B > 1 is coprime to p, and q is any prime divisor of B. Let h be its exponent and m = min(p,q). The exponent sets F, G contain zero and have sizes r,s at least two.
+
+When G consists of 0 through s−1, a bounded approximation with vanishing losses requires r to divide b. It also requires **N^r ≤ Q** for both N = min(p^(sb/r), m q^h) and N = p^(b/r)m. The theorem includes gapped sets G and a strict boundary case. The first encoding places successive integers on the active p positions and groups them in batches of m. The last group may be short. The [Lean proof](packing/Packing.lean#L96) verifies both cases for a pair of different indices.
+
+* [First digit test](packed/) covers (3,72) and (5,200), using nine digits modulo 5,184 and sixteen modulo 40,000.
+* [Second digit test](vertical/) covers (5,150). The proof tracks the primes 5 and 3 while accounting for 2 separately in the scaling factor.
+* Theorem 24 covers (72,108) by [translating a whole window](windows/) into the region where both required marginal identities are available.
+
+These arguments cover eight more pairs beyond version 7. Together the tests cover **32,324 of 32,334** multiplicatively independent pairs with 2 ≤ P < Q ≤ 256. The [ten remaining pairs](windows/survey.json) are undecided by these criteria. They do not establish existence.
+
+## [Version 7](https://doi.org/10.5281/zenodo.25162980) uses a second row to get a strict inequality
 
 For **1, 3, 36 and 108**, the first estimate multiplies the mass by at least six as the grid size grows by 6⁴. This only gives the critical exponent 1/4. The other row parity forces additional mass. Repeating a finite group of blocks gives a strictly larger exponent.
 
 Theorem 22 treats the four weights 1, P, Q, PQ for P = p^a and Q = p^b q² with positive a,b and primes p > q. For b = 2, earlier results cover the opposite ordering as well. Any signs and separate progression steps are allowed.
 
-The [updated survey](edge/results.json) covers another eight of the 26 pairs left in version 6. Together the tests cover **32,316 of 32,334** multiplicatively independent pairs with 2 ≤ P < Q ≤ 256. No conclusion follows for the other 18. The general classification remains open.
+The [version 7 survey](edge/results.json) covers another eight of the 26 pairs left in version 6. Together the tests cover **32,316 of 32,334** multiplicatively independent pairs with 2 ≤ P < Q ≤ 256. No conclusion follows for the other 18. The general classification remains open.
 
 [Exact certificates](edge/) · [Alignment tests](phases/) · [Lean inequalities](slack/Slack.lean#L6)
 
@@ -93,6 +105,9 @@ sh cone/replay.sh
 sh crt/replay.sh
 sh phases/replay.sh
 sh edge/replay.sh
+sh packed/replay.sh
+sh vertical/replay.sh
+sh windows/replay.sh
 ~~~
 
 The check compares two order calculations across 39,393 tables in the two-by-two setting and 4,096 cases for rectangles with each side from 2 through 5. It also verifies finite Fourier mass identities and strict growth bounds. See [exact ranges and methods](checks/README.md) and [results](checks/results.json). The [step checks](steps/) include 157,248 preimages and 32,952 conditional tests across six examples. Three satisfy the full hypothesis of Lemma 4. The [periodic checks](periodic/) cover 970,786 residue prefixes, both gap conventions and 17,849 pieces across 2,327 progression families. The [stride tests](strides/) compare 5,167,116 entries and test cumulative gaps. The [composite tests](composite/) include 581,373 local checks of the clipped power rule and 519 exact center coefficients in two dimensions. The [shared-prime tests](shared/) include all 1,100 legal binary arrays in the stated four-window range. The [kernel tests](kernels/) cover 288 offset cases, 14 phase masks and 512 arbitrary order-mask tests on the group of order 36. Each gives matching feasible probability and kernel values using exact arithmetic. The arithmetic checks cover specified finite cases. Some include controls from earlier versions.
@@ -124,9 +139,11 @@ python3 -I column/replay_lean.py > ReplayColumn.lean
 lake env lean -j1 ReplayColumn.lean
 python3 -I slack/replay_lean.py > ReplaySlack.lean
 lake env lean -j1 ReplaySlack.lean
+python3 -I packing/replay_lean.py > ReplayPacking.lean
+lake env lean -j1 ReplayPacking.lean
 ~~~
 
-Each reader checks source and statement hashes and emits the source with axiom queries. Compare the reports with [Inverse.json](inverse/Inverse.json), [Orders.json](orders/Orders.json) and [MassLimit.json](masslimit/MassLimit.json). Those 12 theorems concern the two-by-two case. They verify stabilization and recovery of the window recurrence, existence of an active parity class under the stated hypotheses, and the mass inequalities through the contradiction at arbitrarily small lengths. Five more theorems in [Capture.json](capture/Capture.json) verify the reduced indices, their multiplicative triangle inequality, the counting step and the final real inequality in Lemma 4. These use the stated bounds as hypotheses. Version 3 adds the first 14 theorems in the table. Version 4 adds Atom. Version 5 adds Ray and Transition. Version 6 adds Column. Version 7 adds Slack.
+Each reader checks source and statement hashes and emits the source with axiom queries. Compare the reports with [Inverse.json](inverse/Inverse.json), [Orders.json](orders/Orders.json) and [MassLimit.json](masslimit/MassLimit.json). Those 12 theorems concern the two-by-two case. They verify stabilization and recovery of the window recurrence, existence of an active parity class under the stated hypotheses, and the mass inequalities through the contradiction at arbitrarily small lengths. Five more theorems in [Capture.json](capture/Capture.json) verify the reduced indices, their multiplicative triangle inequality, the counting step and the final real inequality in Lemma 4. These use the stated bounds as hypotheses. Version 3 adds the first 14 theorems in the table. Version 4 adds Atom. Version 5 adds Ray and Transition. Version 6 adds Column. Version 7 adds Slack. Version 8 adds Packing.
 
 | Source | Count | Scope |
 | --- | ---: | --- |
@@ -138,7 +155,8 @@ Each reader checks source and statement hashes and emits the source with axiom q
 | [Transition](transition/Transition.lean#L71) | 7 | The transition under the array hypotheses and the arbitrary-length base-144 digit difference rule |
 | [Column](column/Column.lean#L41) | 4 | Last active zero, propagation to the additional row and the strict inequality for the code size |
 | [Slack](slack/Slack.lean#L6) | 7 | Two row comparisons, local mixed-cell bounds, propagation, amplification and gain under the indicated hypotheses |
+| [Packing](packing/Packing.lean#L96) | 8 | Congruences on an ordered list of positions, equal and unequal labels, stability of differences and the square threshold |
 
-The 65 Lean theorems verify parts of the proofs. The input-set arguments, compression, complex analysis, general averaging, linear programming duality and final asymptotic bounds remain written mathematics.
+The 73 Lean theorems verify parts of the proofs. The input-set arguments, compression, complex analysis, general averaging, linear programming duality and final asymptotic bounds remain written mathematics.
 
 The author directed the research. OpenAI Codex (GPT-6) developed the proofs, code, partial formalization and manuscript. Separate AI passes examined the arguments. No independent human review has been confirmed. [License](LICENSE)
