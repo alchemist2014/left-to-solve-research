@@ -14,12 +14,15 @@
 \DeclareMathOperator{\supp}{supp}
 \title{Grid step densities for sums of dilates of one probability law}
 \author{Jamar Johnson}
-\date{December 13, 2026}
+\date{Version 2, December 13, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let independent copies of a compactly supported real random variable be scaled by distinct powers of a single integer, then added. Suppose the sum has a step density on a finite grid, with rational ratios of its nonzero heights. For $r$ summands we show that the input support has dimension $1/r$. After rescaling, its projection to the circle is invariant under an integer power of the base. A period of a finite linear recurrence determines the dilation. The proof removes common zeros of a Laplace transform and counts cells using integral polynomials. By the Furstenberg intersection theorem, two multiplicatively independent product directions are impossible for such a density. In particular no common input law works for the four magnitudes $1,2,3,6$, with any choice of signs. For prime or semiprime arity we characterize which nonzero integer coefficients can give such densities. For the four weights above, a nearly maximal sumset cannot even approximate three arithmetic progressions of a common step, with no restriction on their locations.
+Let independent copies of a compactly supported real random variable be scaled by distinct powers of a single integer, then added. Suppose the sum has a step density on a finite grid, with rational ratios of its nonzero heights. For $r$ summands we show that the input support has dimension $1/r$. After rescaling, its projection to the circle is invariant under an integer power of the base. A period of a finite linear recurrence determines the dilation. The proof removes common zeros of a Laplace transform and counts cells using integral polynomials. By the Furstenberg intersection theorem, two multiplicatively independent product directions are impossible for such a density. In particular no common input law works for the four magnitudes $1,2,3,6$, with any choice of signs. For prime or semiprime arity we characterize which nonzero integer coefficients can give such densities. For the four weights above, a nearly maximal sumset cannot even approximate three arithmetic progressions of a common step, with no restriction on their locations. For every sign pattern we exclude four progressions by classifying a four-term polynomial and using a rigidity property of a base-four Cantor set.
 \end{abstract}
+
+\paragraph{Revision.}
+Section~\ref{four} and the associated algebraic tests and Lean proof are added in this version. The three-progression conclusion in the \href{https://doi.org/10.5281/zenodo.25140471}{first version} holds for every choice of signs. The new four-progression conclusion also holds for every choice of signs.
 
 \section{The grid condition}
 For a random variable $X$ of compact support write $F(z)=\mathbb E e^{zX}$. All sums of random variables below use independent copies, even when all their laws agree. A \emph{grid step density} is a probability density constant on the cells of some grid $a+\delta\Z$, $\delta>0$, zero outside a bounded interval, with rational ratios among nonzero heights. Values at endpoints are immaterial. After translation to minimum support point zero and rescaling by $1/\delta$, the Laplace transform of such a law has the form
@@ -461,12 +464,270 @@ But $T(y)=3a_0$ and $T(y^{-1})=(a_0^2+a_1^2+a_2^2)/a_0$ are nonzero, a contradic
 All roots therefore have modulus one. Since the coefficients are real, reversal preserves the root multiset. The reversed polynomial is proportional to $T$, with proportionality one by $T(1)\ne0$. Hence $v=2u$, so $u=1$ and $v=2$. For either root $\alpha$, the three cube roots cannot all be covered by the at most two roots and their inverses, since the set is reciprocal. Thus $\alpha^3$ is again a root, equal to $\alpha$ or $\alpha^{-1}$. The choices $\pm i$ would force zero middle coefficient and $1$ is excluded. This leaves a double root $-1$, which fails the implication for $d=2$ at $x=i$. This last contradiction proves the theorem.
 \end{proof}
 
-The four-term polynomial $1+t+t^2+t^3$ passes the two root implications, since its roots are $-1,i,-i$. The three-term contradiction alone therefore does not extend to four groups. Whether some larger bounded number of blocks suffices with arbitrary endpoints is left open.
+The four-term polynomial $1+t+t^2+t^3$ passes the two root implications, since its roots are $-1,i,-i$. The three-term contradiction alone therefore does not extend to four groups. We next resolve this exceptional case.
+
+\section{Four blocks for every sign choice}\label{four}
+
+\begin{theorem}\label{fourblocks}
+Fix signs $\epsilon_j\in\{-1,1\}$ for $j\in\{1,2,3,6\}$. There are constants $\delta>0$ and $n_0$ such that, whenever
+$A\subset\Z$, $|A|=n\ge n_0$, and
+\[
+ S=\{\epsilon_1 a+2\epsilon_2 b+3\epsilon_3 c+6\epsilon_6 d:a,b,c,d\in A\},
+\]
+every union $S'$ of at most four finite arithmetic progressions of a
+common positive integer step satisfies
+\[
+ n^4-|S|+|S\mathbin{\triangle}S'|\ge\delta n^4 .
+\]
+The step and the locations of the progressions may vary with $A$.
+\end{theorem}
+
+We use the grid obstruction and the compression and quotient arguments
+from Theorems~\ref{rectangle} and~\ref{threeblocks}, first stated in
+\href{https://doi.org/10.5281/zenodo.25140471}{\emph{Grid step densities
+for sums of dilates of one probability law}}, version 1.
+The key new case is a four-term polynomial. Its one surviving form
+forces a particular Cantor set to contain the sums of two dilates of an
+uncountable set.
+
+\subsection{A sparse polynomial test}
+
+\begin{lemma}\label{foursparse}
+Suppose $T\in\mathbb Q[t]$ has two, three or four nonzero coefficients,
+nonzero constant term, exponent gcd one and $T(1)\ne0$. Assume that for $d=2,3$ and $x\in\mathbb C^*$,
+\begin{equation}\label{fourroot}
+ T(x^d)=0\quad\Longrightarrow\quad T(x)T(x^{-1})T(x^{d^2})T(x^{-d^2})=0.
+\end{equation}
+Assume also the following condition on any root $\alpha$ of infinite multiplicative order for which none of $\alpha^{\pm2},\alpha^{\pm3},\alpha^{\pm6}$ are roots. For each $d=2,3$ there is a signed integer $s_d\in\{d,-d\}$ such that every solution of $x^{s_d}=\alpha$ is a root.
+Then $T$ is proportional to $1+t+t^2+t^3$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that a root has infinite multiplicative order.
+Choose such a root $\alpha$ for which none of $\alpha^{\pm2},\alpha^{\pm3},\alpha^{\pm6}$ are roots. Indeed, starting from any root of infinite order, only
+finitely many of its distinct powers with exponent $\pm2^j3^k$,
+$j,k\ge0$, can be roots. Choose a root among them whose exponent has largest absolute value.
+
+For each $d=2,3$, reduce $T$ modulo $t^d-\alpha^{s_d/d}$. The remainder vanishes, so within
+each occupied exponent class modulo $d$ the terms cancel, and there
+must be at least two terms in the class. At least two classes occur
+since the constant term is nonzero and the exponent gcd is one.
+Hence there are exactly four terms, paired in two ways. Within a
+pair of exponents $e_i,e_j$ for $d$, the coefficients satisfy
+\[
+ \frac{a_j}{a_i}=-\alpha^{-(e_j-e_i)/s_d}.
+\]
+The pairings have no common edge since equality for the two values of
+$d$ would make $\alpha$ a root of unity. Order the four exponents
+$e_0,e_1,e_2,e_3$ cyclically along the alternating cycle, beginning
+with an edge for $d=2$. Put $b_i=e_{i+1}-e_i$ with indices modulo four.
+Multiplying the coefficient ratios around the cycle gives
+\[
+ \frac{b_0+b_2}{s_2}+\frac{b_1+b_3}{s_3}=0,
+\]
+since the left side is an integer and $\alpha$ has infinite order.
+Also $\sum_i b_i=0$, so $b_2=-b_0$ and $b_3=-b_1$. Consequently,
+as a Laurent polynomial,
+\[
+ T(t)=a_0 t^{e_0}
+ (1-\alpha^{-b_0/s_2}t^{b_0})(1-\alpha^{-b_1/s_3}t^{b_1}).
+\]
+Neither factor vanishes at $\alpha$, a contradiction.
+
+All roots are thus roots of unity. Normalize to constant coefficient
+one. The real coefficients imply that reversal preserves the roots
+with multiplicity. Evaluating at one fixes the proportionality factor
+as one, so $T$ is reciprocal and monic. Its rational coefficients are
+integers, being algebraic integers. By reciprocity, \eqref{fourroot} now simplifies to $T(x^d)=0\Rightarrow T(x)T(x^{d^2})=0$.
+
+A root $-1$ forces $i$ and $-i$ to be roots by \eqref{fourroot} for
+$d=2$, since $1$ is excluded. This rules out the binomial $1+t$.
+A reciprocal trinomial of exponent gcd one is $1+Bt+t^2$.
+For either root $\alpha$, its three distinct cube roots cannot all
+be roots. Thus $\alpha^3$ is a root by \eqref{fourroot}, and must be
+$\alpha$ or $\alpha^{-1}$. Apart from $1,-1$ this leaves $i,-i$,
+which give $B=0$.
+
+In the four-term case write
+\[
+ T(t)=1+B(t^u+t^v)+t^{u+v},\qquad
+ 0<u<v,\quad \gcd(u,v)=1.
+\]
+Here $B\ge1$, since $B=-1$ gives $T(1)=0$ and $B<-1$ gives a
+root in $(0,1)$. If both exponents are odd then $T(-1)=2-2B$,
+so $B>1$ would give a root in $(-1,0)$. With $B=1$ the polynomial
+is $(1+t^u)(1+t^v)$, which has root $-1$ but not $i$, again impossible.
+Thus one exponent $e$ is even and the other $o$ is odd.
+Now $T(-1)=0$ forces $T(i)=0$. Substituting $i^e=\pm1$ and
+$i^o=\pm i$ forces $B=1$. We have $T=(1+t^e)(1+t^o)$.
+
+A primitive $2e$th root $\alpha$ has square roots of order $4e$,
+none of which can be roots of $T$, since $o$ is odd.
+Thus $\alpha^2$ must be a root. Its order is $e$ and its $e$th
+power is one, so $e\mid 2o$. Coprimality gives $e=2$.
+For a primitive $2o$th root the square has odd order and cannot be
+a root. Its square roots of order $4o$ must therefore be roots.
+This requires $o=1$.
+\end{proof}
+
+\subsection{Reduction to the four surviving frequencies}
+
+\begin{proof}[Proof of Theorem~\ref{fourblocks}]
+If the estimate fails, there is a sequence $n\to\infty$ along which
+the loss and the symmetric difference are both $o(n^4)$.
+Merge overlapping progressions of the same step and apply the
+compression in the proof of Theorem~\ref{threeblocks} with the
+fixed block bound four. This step works for any fixed bound. It
+rescales the good tuples by the step times $n^4$, translates each
+block as a whole, and gives compactly supported input laws with
+total mass error $o(1)$ after compression. Passing to a subsequence,
+one obtains a compactly supported probability law $\mu$ with
+transform $F(z)=\int e^{zx}\,d\mu(x)$ such that
+\[
+ H(z)=z\prod_{j\in\{1,2,3,6\}}F(j\epsilon_j z)
+     =\sum_j(e^{r_j z}-e^{l_j z}),\qquad H'(0)=1 .
+\]
+There are at most four intervals $[l_j,r_j]$, possibly overlapping.
+Indeed their unit heights come from the four distinct coefficients.
+Translate $\mu$ to minimum support point zero, translating the
+intervals accordingly. We will later translate the output separately. The law of the weighted sum of four independent
+copies has a density, so $\mu$ has no atoms.
+
+Cancel equal endpoints with opposite signs, including all zero-length
+intervals, retaining multiplicities. At most four terms of each sign
+remain. Their pairwise differences cannot all be commensurable,
+since the density would then have jumps on a grid and integer heights,
+contrary to Theorem~\ref{rectangle}.
+
+After factoring out one exponential write $H$ as a Laurent polynomial
+$P(Z)$ evaluated at $Z=\exp(\beta z)$, with the entries of $\beta$
+rationally independent real numbers. Take a rational basis for the
+remaining frequencies and clear denominators to obtain this
+description. From the proof of Theorem~\ref{threeblocks}, the signed divisibility \eqref{test} holds for $d=2,3$. The set of ratios also gives more specific divisibilities. Put $\sigma_j=\epsilon_j/\epsilon_1$. For each $d=2,3$ we have
+\begin{equation}\label{fourdivide}
+ P(Z^6)\ \mid\ P(Z^{12\sigma_2})P(Z^{18\sigma_3})P(Z^{36\sigma_6})
+                P(Z^{(6/d)\sigma_d}).
+\end{equation}
+Indeed in the denominator $H(6z)$, for $j=2,3,6$ the factor $F(6j\epsilon_j z)$ occurs in the unit position of $H(6j\sigma_j z)$. The factor $F(6\epsilon_1 z)$ occurs in position $d$ of $H((6/d)\sigma_d z)$. Thus every denominator factor is matched in a distinct numerator copy. The quotient is entire, giving \eqref{fourdivide} by the same exponential quotient argument. This particular choice of orientation for the preimages will be important.
+
+Here is a direct way to see the resulting endpoint pairing.
+The germ of $P(\exp x)=0$ at zero is smooth by $H'(0)=1$. By \eqref{test} with $d=2$, on this germ $P(\exp(sx))$ vanishes identically for some $s\in\{1/2,-1/2,2,-2\}$. Indeed the product vanishes and a smooth graph germ is irreducible. The germ is therefore a hyperplane. In graph coordinates over the tangent plane a first nonlinear term of degree $j\ge2$ would force $s^j=s$, impossible,
+by comparing the graph at a point and
+its dilation. The hyperplane has a primitive integral normal since
+the gradient at zero has integer entries. Complete the normal to a
+unimodular change of monomial coordinates, writing $Z=(X,Y)$ with
+the hyperplane given in logarithmic coordinates by $\log X=0$.
+Then $P(1,Y)=0$, and we may group the terms as
+\[
+ P(X,Y)=\sum_{j=1}^k A_j(X) Y^{u_j},\qquad
+ A_j(1)=0,\qquad \sum_j A_j'(1)\ne0 .
+\]
+Here the $u_j$ are distinct integer vectors, the $A_j$ are nonzero
+integral Laurent polynomials, and the last inequality follows from
+$H'(0)=1$. Each group has the same number of terms of either sign,
+counting multiplicity, and requires at least one pair. Thus
+$2\le k\le4$, the case $k=1$ being a grid.
+
+If $k=2$, the two-group argument in the proof of Theorem~\ref{threeblocks} applies without change. It uses only \eqref{test} and $\sum A'_j(1)\ne0$, with no restriction on the number of terms per group. It gives a contradiction.
+
+For $k=3,4$ put
+\[
+ W(Y)=\sum_{j=1}^k A_j'(1)Y^{u_j}.
+\]
+It has at least two terms, since at least two groups consist of a
+single uncancelled pair. Also $W(\mathbf 1)\ne0$.
+Each factor $P(Z^l)$ has exactly one factor $X-1$, with quotient
+$lW(Y^l)$ at $X=1$. Remove the factor $X-1$ from each polynomial in \eqref{test} and \eqref{fourdivide}, retaining divisibility since the remaining left side is coprime to $X-1$. Setting $X=1$ gives the same two divisibilities for $W$ in the $Y$ variables.
+
+Substitute $Y_j=t^{w_j}$ for any integral vector $w$ separating the exponents. Remove the lowest monomial and divide the remaining exponents by their gcd $g$. The resulting polynomial $T$ satisfies \eqref{fourroot} by testing the specialized divisibility at a $g$th root of $x$. Likewise, if $\alpha$ is a root of infinite order as in Lemma~\ref{foursparse}, take any $x$ with $x^6=\alpha$. By \eqref{fourdivide} applied after specialization and taking a $g$th root, $T(x^{(6/d)\sigma_d})=0$. The other three factors cannot vanish by the choice of $\alpha$. As $x$ runs over the six lifts, these values $x^{(6/d)\sigma_d}$ exhaust the solutions to $y^{d\sigma_d}=\alpha$. This verifies the other hypothesis of the lemma.
+
+Lemma~\ref{foursparse} forces four equal
+coefficients and four exponents in arithmetic progression.
+It follows that $k=4$ and each group consists of one pair.
+The vectors $u_j$ themselves form an arithmetic progression.
+Indeed fix an open cone on which the ordering of their projections
+is constant. Their two successive second differences have dot
+product zero with every integral vector in the cone. By scaling
+rational vectors and using density, those differences are zero.
+
+Use the common vector difference as the new second frequency.
+After absorbing a monomial, and indexing from zero, equal
+derivatives of the four binomials now give
+\[
+ P(X,Y)=(X^p-1)T(X,Y),\qquad
+ T(X,Y)=\sum_{j=0}^3 X^{m_j}Y^j ,
+\]
+where $p\ne0$ and $m_j$ are integers. The divisibilities still hold in these two independent coordinates by the same exponential quotient argument.
+
+At $X=1$ the three roots of $T(1,Y)$ are simple and form the set $J=\{-1,i,-i\}$. Write $f_\zeta(z)$ for the holomorphic root of $T(e^z,Y)$ near $\zeta\in J$ with $f_\zeta(0)=\zeta$. We show that these roots move by one common exponential factor.
+
+For each $\zeta\in J$ choose a holomorphic cube root $b(z)$ of $f_\zeta(z)$ near zero such that $b(0)$ is outside the fourth roots of unity. Substitute $Z=(e^{z/3},b(z))$ in \eqref{test} for $d=3$. For small nonzero $z$ neither $P(Z)$ nor $P(Z^{-1})$ vanishes. Thus at least one of the two remaining factors vanishes identically near zero, by the identity theorem. The factors $X^p-1$ at these scaled arguments do not vanish identically. Consequently for a fixed $s\in\{3,-3\}$ depending on $\zeta$,
+\[
+ f_{\zeta^s}(sz)=f_\zeta(z)^s .
+\]
+Define $g_\zeta=\log(f_\zeta/\zeta)$ with value zero at zero. Its degree-$j$ Taylor coefficient is multiplied by $s^{1-j}$ on passing to the coefficient at $\zeta^s$. For $j\ge2$ this strict contraction around every cycle on the finite set $J$ forces zero, and the multipliers are nonzero, so coefficients leading into cycles vanish as well. Thus $f_\zeta(z)=\zeta e^{c_\zeta z}$. For $\zeta=i,-i$ the square roots at zero are outside the fourth roots of unity. The same argument with $d=2$ gives $c_\zeta=c_{-1}$. Since $T(e^z,Y)$ now has the roots of $\sum_{j=0}^3(e^{-c_{-1}z}Y)^j$, and constant term $e^{m_0z}$, comparison gives $m_j=m_0+j(m_1-m_0)$.
+
+\subsection*{The Cantor set contradiction}
+We have proved that for real $\tau,u,w$, with $w\ne0$,
+\[
+ H(z)=e^{\tau z}(e^{uz}-1)
+      (1+e^{wz}+e^{2wz}+e^{3wz}).
+\]
+Here $4u=H'(0)=1$. Reverse the four terms if necessary to take
+$w>0$, absorbing a shift into $\tau$. The output law thus has
+density the sum of the indicators of four intervals of length $u$
+starting at $\tau+jw$, $0\le j\le3$. Every zero of $H$ is imaginary, so all zeros of $F$ are imaginary. As in Lemma~\ref{lem:signs}, reality and Hadamard factorization imply symmetry of the input law about its support midpoint. Replacing the signs by positive ones therefore only translates the output. In the all-positive form the minimum support point is zero. We now take $H$ for this form, with $\tau=0$.
+
+Set $G(z)=F(z)F(3z)$. Let $J$ be the transform of the random variable
+$u\sum_{j\ge1}\xi_j 4^{-j}$ with independent uniform bits $\xi_j$.
+Pairing independent copies with coefficients $1,2$ gives independent
+uniform base-four digits, so
+\[
+ J(z)J(2z)=\frac{e^{uz}-1}{uz}.
+\]
+Consequently $G$ and $V(z)=J(z)(1+e^{wz})/2$ both take value one at
+zero and satisfy $G(z)G(2z)=V(z)V(2z)=H(z)/z$. They are equal.
+Indeed a first different Taylor coefficient in degree $j$ would
+give a difference multiplied by $1+2^j$ in the products.
+Thus for $K=\supp\mu$ and
+\[
+ \mathcal C=\left\{\sum_{j\ge1}\epsilon_j4^{-j}:
+                         \epsilon_j\in\{0,1\}\right\}
+\]
+we have $K+3K=u\mathcal C\cup(w+u\mathcal C)$, by uniqueness of
+compactly supported laws and the support rule for independent sums.
+Since $0\in K$ and $\mu$ is atomless, $K\cap[0,w/5]$ is uncountable.
+Dividing that subset by $u$ gives an uncountable set $B$ with
+$B+3B\subseteq\mathcal C$.
+
+In fact $B$ has at most two points. Suppose three distinct members
+of $4B$ are $a<b<c$. They lie in $\mathcal C$, and for any two
+of them $s<t$ both
+\[
+ (3s+t)/4,\qquad (s+3t)/4
+\]
+also lie in $\mathcal C$. Its two first cells are contained in
+$[0,1/12]$ and $[1/4,1/3]$. If all three points lie in the same
+cell, so do all their displayed averages. Apply the affine map
+$x\mapsto 4x$ on the lower cell or $x\mapsto 4x-1$ on the upper
+cell. This preserves the conditions and quadruples $c-a$, so after
+finitely many repetitions the extreme points lie in different cells.
+
+For any pair $s<t$ in different cells, the first average is at most
+$7/48<1/4$ and the second at least $3/16>1/12$. Thus the averages
+lie in the lower and upper cells respectively. Their difference
+$(t-s)/2$ is at least $1/6$, forcing $s=0$ and $t=1/3$.
+Applied first to $a,c$ and then to $b$ and the extreme point in the
+opposite cell, this contradicts $a<b<c$.
+\end{proof}
+
+\paragraph{Scope.}
+For the four magnitudes $1,2,3,6$ this leaves open whether some fixed number of at least five common-step progressions gives a vanishing relative loss and edit count. Theorem~\ref{fourblocks} uses the fixed signs in \eqref{fourdivide} to control roots of infinite multiplicative order. We give no numerical lower bound on the loss fraction.
 
 \section*{Verification and AI use}
-A finite directed-graph check covers all 255 exponent sets containing zero with maximum 1 through 8. It found 3,190 cycles among 1,007,769 ternary states. For each set the least common multiple of cycle lengths matches that of the cyclotomic orders by independent polynomial division. For 11 sets no single cycle attains that common period. The two-block check covers 10,860 combinations of coprime signed exponents of magnitude at most 12 and signed reduced scale ratios of opposite numerator and denominator parity with both absolute values at most 8. The trinomial test covers 6,138 reduced trinomials of degree at most 10 with all three coefficients nonzero of magnitude at most three, nonzero sum and coprime positive exponents. None passes both root tests. The four-term example passes both.
+A finite directed-graph check covers all 255 exponent sets containing zero with maximum 1 through 8. It found 3,190 cycles among 1,007,769 ternary states. For each set the least common multiple of cycle lengths matches that of the cyclotomic orders by independent polynomial division. For 11 sets no single cycle attains that common period. The two-block check covers 10,860 combinations of coprime signed exponents of magnitude at most 12 and signed reduced scale ratios of opposite numerator and denominator parity with both absolute values at most 8. The trinomial test covers 6,138 reduced trinomials of degree at most 10 with all three coefficients nonzero of magnitude at most three, nonzero sum and coprime positive exponents. None passes both root tests. The four-term example passes both. A separate test for the original positive-sign divisibilities $T(t^d)\mid T(t)T(t^{d^2})$ for $d=2,3$ over 127,966 four-term polynomials with the same coefficient and degree bounds and exponent gcd one leaves just the six scalar multiples of $1+t+t^2+t^3$. The signed checker verifies the denominator matching for all 16 sign patterns. For each of the eight patterns up to global reversal, the joint tests on 4,180 polynomials of degree at most six with nonzero coefficients of absolute value at most two leave only four multiples of the same polynomial.
 
-The \href{https://github.com/alchemist2014/left-to-solve-research/tree/grid-step-laws-v1/additive/grid-step-laws}{source archive} includes the checker and a partial Lean formalization. Five declarations verify the finite-window argument for bounded integer recurrences with constant right side. In particular \texttt{Orbit.same\_jump} proves equality of increments for bounded nonnegative sequences with matching moving sums, using a common factorial period. The least-period calculation, analytic transfer and dimension theorems remain written proofs.
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/grid-step-laws-v2/additive/grid-step-laws}{source archive} includes the checker and a partial Lean formalization. Five declarations verify the finite-window argument for bounded integer recurrences with constant right side. In particular \texttt{Orbit.same\_jump} proves equality of increments for bounded nonnegative sequences with matching moving sums, using a common factorial period. Eight further declarations in \texttt{DigitBound} check the final geometric obstruction. The definition uses a sequence of remainders in $[0,1/3]$ with $r_0=x$ and $r_{n+1}=4r_n$ or $4r_n-1$. Every point of $\mathcal C$ satisfies this by taking its successive digit tails. The theorem \texttt{DigitBound.sum\_obstruction} excludes even a translate of $B+3B$ in that set of admissible remainders when $B$ has three distinct elements. The least-period calculation, analytic transfer, polynomial classification and dimension theorems remain written proofs.
 
 The author directed the research. OpenAI Codex (GPT-6) developed the proofs, programs, formalization and manuscript. Separate AI passes examined the arguments. Independent human review has yet to be confirmed.
 

@@ -1,0 +1,35 @@
+{
+  "signed_matching_and_preimage_checks": [
+    {"eps": [-1, -1, -1, -1], "signed2": [3, 12, 18, 36], "signed3": [2, 12, 18, 36], "r": 2, "s": 3, "tests": {"singleton": 13205, "inconsistent_cycle": 952, "same_pair": 447, "nonzero_product": 61}},
+    {"eps": [-1, -1, -1, 1], "signed2": [3, 12, 18, -36], "signed3": [2, 12, 18, -36], "r": 2, "s": 3, "tests": {"singleton": 13205, "inconsistent_cycle": 952, "same_pair": 447, "nonzero_product": 61}},
+    {"eps": [-1, -1, 1, -1], "signed2": [3, 12, -18, 36], "signed3": [-2, 12, -18, 36], "r": 2, "s": -3, "tests": {"singleton": 13205, "inconsistent_cycle": 952, "same_pair": 447, "nonzero_product": 61}},
+    {"eps": [-1, -1, 1, 1], "signed2": [3, 12, -18, -36], "signed3": [-2, 12, -18, -36], "r": 2, "s": -3, "tests": {"singleton": 13205, "inconsistent_cycle": 952, "same_pair": 447, "nonzero_product": 61}},
+    {"eps": [-1, 1, -1, -1], "signed2": [-3, -12, 18, 36], "signed3": [2, -12, 18, 36], "r": -2, "s": 3, "tests": {"singleton": 13205, "inconsistent_cycle": 952, "same_pair": 447, "nonzero_product": 61}},
+    {"eps": [-1, 1, -1, 1], "signed2": [-3, -12, 18, -36], "signed3": [2, -12, 18, -36], "r": -2, "s": 3, "tests": {"singleton": 13205, "inconsistent_cycle": 952, "same_pair": 447, "nonzero_product": 61}},
+    {"eps": [-1, 1, 1, -1], "signed2": [-3, -12, -18, 36], "signed3": [-2, -12, -18, 36], "r": -2, "s": -3, "tests": {"singleton": 13205, "inconsistent_cycle": 952, "same_pair": 447, "nonzero_product": 61}},
+    {"eps": [-1, 1, 1, 1], "signed2": [-3, -12, -18, -36], "signed3": [-2, -12, -18, -36], "r": -2, "s": -3, "tests": {"singleton": 13205, "inconsistent_cycle": 952, "same_pair": 447, "nonzero_product": 61}},
+    {"eps": [1, -1, -1, -1], "signed2": [-3, -12, -18, -36], "signed3": [-2, -12, -18, -36], "r": -2, "s": -3, "tests": {"singleton": 13205, "inconsistent_cycle": 952, "same_pair": 447, "nonzero_product": 61}},
+    {"eps": [1, -1, -1, 1], "signed2": [-3, -12, -18, 36], "signed3": [-2, -12, -18, 36], "r": -2, "s": -3, "tests": {"singleton": 13205, "inconsistent_cycle": 952, "same_pair": 447, "nonzero_product": 61}},
+    {"eps": [1, -1, 1, -1], "signed2": [-3, -12, 18, -36], "signed3": [2, -12, 18, -36], "r": -2, "s": 3, "tests": {"singleton": 13205, "inconsistent_cycle": 952, "same_pair": 447, "nonzero_product": 61}},
+    {"eps": [1, -1, 1, 1], "signed2": [-3, -12, 18, 36], "signed3": [2, -12, 18, 36], "r": -2, "s": 3, "tests": {"singleton": 13205, "inconsistent_cycle": 952, "same_pair": 447, "nonzero_product": 61}},
+    {"eps": [1, 1, -1, -1], "signed2": [3, 12, -18, -36], "signed3": [-2, 12, -18, -36], "r": 2, "s": -3, "tests": {"singleton": 13205, "inconsistent_cycle": 952, "same_pair": 447, "nonzero_product": 61}},
+    {"eps": [1, 1, -1, 1], "signed2": [3, 12, -18, 36], "signed3": [-2, 12, -18, 36], "r": 2, "s": -3, "tests": {"singleton": 13205, "inconsistent_cycle": 952, "same_pair": 447, "nonzero_product": 61}},
+    {"eps": [1, 1, 1, -1], "signed2": [3, 12, 18, -36], "signed3": [2, 12, 18, -36], "r": 2, "s": 3, "tests": {"singleton": 13205, "inconsistent_cycle": 952, "same_pair": 447, "nonzero_product": 61}},
+    {"eps": [1, 1, 1, 1], "signed2": [3, 12, 18, 36], "signed3": [2, 12, 18, 36], "r": 2, "s": 3, "tests": {"singleton": 13205, "inconsistent_cycle": 952, "same_pair": 447, "nonzero_product": 61}}
+  ],
+  "preimage_exponent_patterns": 14665,
+  "polynomial_exponent_patterns": 19,
+  "coefficient_quadruples": 220,
+  "reciprocal_inclusive": {"tested": 4180, "d2": 4, "d3": 20, "both": 4},
+  "control_passing_sign_indices": [[0], [0, 1], [2, 3], [3], [4, 5], [5], [6], [6, 7]],
+  "signed_polynomial_counts": [
+    {"eps": [1, -1, -1, -1], "d2": 22, "d3": 22, "both": 22, "both_and_unsigned": 4},
+    {"eps": [1, -1, -1, 1], "d2": 22, "d3": 22, "both": 22, "both_and_unsigned": 4},
+    {"eps": [1, -1, 1, -1], "d2": 22, "d3": 22, "both": 22, "both_and_unsigned": 4},
+    {"eps": [1, -1, 1, 1], "d2": 22, "d3": 22, "both": 22, "both_and_unsigned": 4},
+    {"eps": [1, 1, -1, -1], "d2": 22, "d3": 22, "both": 22, "both_and_unsigned": 4},
+    {"eps": [1, 1, -1, 1], "d2": 22, "d3": 22, "both": 22, "both_and_unsigned": 4},
+    {"eps": [1, 1, 1, -1], "d2": 22, "d3": 22, "both": 22, "both_and_unsigned": 4},
+    {"eps": [1, 1, 1, 1], "d2": 22, "d3": 22, "both": 22, "both_and_unsigned": 4}
+  ]
+}

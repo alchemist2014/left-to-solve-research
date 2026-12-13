@@ -1,0 +1,52 @@
+{
+  "utc": "2026-12-13T02:10:11.418559+00:00",
+  "source_sha256": "9f9c367864a18758564a5425b0fde07f536d9404fd4eb0f024bf23e917455074",
+  "frozen_sha256": "27d035cef582d4e352a5c519fc1d21dc2dcfc5291159a9db4d67fd827aedc14e",
+  "theorem_axioms": {
+    "DigitBound.bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DigitBound.children": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DigitBound.split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DigitBound.extremal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DigitBound.rescale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DigitBound.narrow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DigitBound.no_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DigitBound.sum_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

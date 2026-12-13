@@ -1,0 +1,16 @@
+{
+  "controls": "Both b=2,3 fail dilation 2. Each (1-2x)(1-2x^d) passes only d.",
+  "coefficient_quadruples": 1174,
+  "totals": {"patterns": 109, "tested": 127966, "d2": 6, "d3": 92, "both": 6, "torsion": 94, "nontorsion": 127872, "nontorsion_d2": 0, "nontorsion_d3": 0},
+  "survivors_exponents_and_coefficients": [[[0, 1, 2, 3], [-3, -3, -3, -3]], [[0, 1, 2, 3], [-2, -2, -2, -2]], [[0, 1, 2, 3], [-1, -1, -1, -1]], [[0, 1, 2, 3], [1, 1, 1, 1]], [[0, 1, 2, 3], [2, 2, 2, 2]], [[0, 1, 2, 3], [3, 3, 3, 3]]],
+  "by_degree": [
+    {"w": 3, "patterns": 1, "tested": 1174, "d2": 6, "d3": 8, "both": 6, "torsion": 10, "nontorsion": 1164, "nontorsion_d2": 0, "nontorsion_d3": 0},
+    {"w": 4, "patterns": 3, "tested": 3522, "d2": 0, "d3": 6, "both": 0, "torsion": 6, "nontorsion": 3516, "nontorsion_d2": 0, "nontorsion_d3": 0},
+    {"w": 5, "patterns": 6, "tested": 7044, "d2": 0, "d3": 12, "both": 0, "torsion": 12, "nontorsion": 7032, "nontorsion_d2": 0, "nontorsion_d3": 0},
+    {"w": 6, "patterns": 9, "tested": 10566, "d2": 0, "d3": 6, "both": 0, "torsion": 6, "nontorsion": 10560, "nontorsion_d2": 0, "nontorsion_d3": 0},
+    {"w": 7, "patterns": 15, "tested": 17610, "d2": 0, "d3": 18, "both": 0, "torsion": 18, "nontorsion": 17592, "nontorsion_d2": 0, "nontorsion_d3": 0},
+    {"w": 8, "patterns": 18, "tested": 21132, "d2": 0, "d3": 12, "both": 0, "torsion": 12, "nontorsion": 21120, "nontorsion_d2": 0, "nontorsion_d3": 0},
+    {"w": 9, "patterns": 27, "tested": 31698, "d2": 0, "d3": 18, "both": 0, "torsion": 18, "nontorsion": 31680, "nontorsion_d2": 0, "nontorsion_d3": 0},
+    {"w": 10, "patterns": 30, "tested": 35220, "d2": 0, "d3": 12, "both": 0, "torsion": 12, "nontorsion": 35208, "nontorsion_d2": 0, "nontorsion_d3": 0}
+  ]
+}

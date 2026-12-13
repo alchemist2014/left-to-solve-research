@@ -1,0 +1,25 @@
+def Cantor (x : ℝ) : Prop :=
+
+def Pair (x y : ℝ) : Prop :=
+
+theorem bounds {x : ℝ} (h : Cantor x) : 0 ≤ x ∧ x ≤ 1/3 :=
+
+theorem children {x : ℝ} (h : Cantor x) : Cantor (4*x) ∨ Cantor (4*x-1) :=
+
+theorem split {x : ℝ} (h : Cantor x) : x ≤ 1/12 ∨ 1/4 ≤ x :=
+
+theorem extremal {x y : ℝ} (p : Pair x y) (hx : x ≤ 1/12) (hy : 1/4 ≤ y) :
+    x = 0 ∧ y = 1/3 :=
+
+theorem rescale {x y e : ℝ} (p : Pair x y) (h : x < y)
+    (branch : (e = 0 ∧ y ≤ 1/12) ∨ (e = 1 ∧ 1/4 ≤ x)) :
+    Pair (4*x-e) (4*y-e) :=
+
+theorem narrow (n : ℕ) (x y z : ℝ) (hxy : x < y) (hyz : y < z)
+    (p : Pair x y) (q : Pair y z) (r : Pair x z) : 4^n * (z-x) ≤ 1/3 :=
+
+theorem no_three (x y z : ℝ) (hxy : x < y) (hyz : y < z)
+    (p : Pair x y) (q : Pair y z) (r : Pair x z) : False :=
+
+theorem sum_obstruction (x y z t : ℝ) (hxy : x < y) (hyz : y < z)
+    (h : ∀ a ∈ ({x,y,z} : Set ℝ), ∀ b ∈ ({x,y,z} : Set ℝ), Cantor (t+a+3*b)) : False :=

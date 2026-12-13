@@ -1,12 +1,16 @@
 # Grid step densities for sums of dilates of one probability law
 
-[Manuscript](paper.pdf) · [TeX](paper.tex) · [Recurrence checks](tests/) · [Two-block checks](ratios/) · [Trinomial tests](tri/) · [Lean](lean/Orbit.lean) · [Public release](https://github.com/alchemist2014/left-to-solve-research/releases/tag/grid-step-laws-v1)
+[Manuscript](paper.pdf) · [TeX](paper.tex) · [Recurrence checks](tests/) · [Two-block checks](ratios/) · [Trinomial tests](tri/) · [Four-term tests](quad/) · [Sign tests](signs/) · [Lean recurrence](lean/Orbit.lean) · [Lean geometry](cantor/DigitBound.lean) · [Public release](https://github.com/alchemist2014/left-to-solve-research/releases/tag/grid-step-laws-v2)
 
 ## The four weights 1, 2, 3, 6
 
-Take n distinct integers in A and use the same A in every position. There are n⁴ input tuples. If the weighted sumset A+2A+3A+6A has n⁴−o(n⁴) different values, it cannot be changed into three arithmetic progressions of one common step by adding or removing o(n⁴) values. Theorem 7 allows any locations, any positive integer step, and any choice of signs on the four weights. The proof gives no numerical value for the positive loss constant.
+Take n distinct integers in A and use the same A in every position. There are n⁴ input tuples. If the weighted sumset A+2A+3A+6A has n⁴−o(n⁴) different values, it cannot be changed into four arithmetic progressions of one common step by adding or removing o(n⁴) values. Theorem 8 allows arbitrary locations, any positive integer step and every choice of signs. Theorem 7 gives the shorter argument for three progressions. The proof gives no numerical value for the positive loss constant.
 
-A further obstruction applies to any bounded number of blocks if their rescaled endpoints converge to points on a common grid. Whether a bounded number of at least four blocks with unrestricted endpoints works remains open in this paper.
+A further obstruction applies to any bounded number of blocks if their rescaled endpoints converge to points on a common grid. Whether a bounded number of at least five blocks for these magnitudes with unrestricted endpoints works remains open in this paper.
+
+## What changed
+
+The [first version](https://doi.org/10.5281/zenodo.25140471) excluded three progressions. For any signs, a fourth progression forces a specific pattern of four equally long intervals in the limit. A grouping of the independent inputs then determines a Cantor distribution plus a random shift. After translating and scaling, the support would have to contain a small set B with three distinct points for which every x+3y from B lies in the base-four Cantor set with digits 0 and 1. The new geometric proof rules this out. [Outstanding problem on Left to Solve](https://github.com/lefttosolve2/open-math-agents/pull/278243).
 
 ## Probability laws and scope
 
@@ -26,9 +30,11 @@ Run the following in the extracted source archive on Linux with bubblewrap, Pyth
 sh tests/replay.sh
 sh ratios/replay.sh
 sh tri/replay.sh
+sh quad/replay.sh
+sh signs/replay.sh
 ~~~
 
-The two-block checker treats 10,860 choices of signed exponents and opposite-parity scale ratios. The three-block check tests 6,138 trinomials for the two necessary divisibilities and root conditions with exact arithmetic. The four-term control passes both tests. The proof uses [Ritt’s quotient theorem](https://www.jstor.org/stable/1989556) and includes a real-frequency proof.
+The two-block checker treats 10,860 choices of signed exponents and opposite-parity scale ratios. The three-block check tests 6,138 trinomials for the two necessary divisibilities and root conditions with exact arithmetic. The four-term control passes both tests. The separate four-term checker tests 127,966 polynomials in the positive-sign case. Only six multiples of 1+x+x²+x³ survive both positive-sign divisibilities. The proof uses [Ritt’s quotient theorem](https://www.jstor.org/stable/1989556) and includes a real-frequency proof.
 
 The finite recurrence calculation enumerates 1,007,769 ternary states for 255 exponent sets with maximum from 1 through 8. All 3,190 cycles match the predicted period constraint. In 11 cases no single binary difference realizes the least universal period. The analytic proof uses a common period and requires no individual witness attaining it.
 
@@ -37,8 +43,11 @@ For a separate replay in a Lean 4.33.1 project with Mathlib at 0df444a360eaa60ab
 ~~~sh
 python3 -I lean/replay_lean.py > Replay.lean
 lake env lean -j1 Replay.lean
+python3 -I cantor/replay_lean.py > ReplayCantor.lean
+lake env lean -j1 ReplayCantor.lean
 ~~~
 
-The partial Lean formalization verifies reversible windows, periodicity from the first index, a uniform factorial period and the equality of increments of bounded nonnegative sequences with equal moving sums. [Five declarations](lean/Orbit.lean) · [Frozen statements](lean/Orbit.txt) · [Axioms and hashes](lean/Orbit.json). The least-period formula, analysis, dimension bounds and sumset conclusions have written proofs.
+The partial Lean formalization verifies reversible windows, periodicity from the first index, a uniform factorial period and the equality of increments of bounded nonnegative sequences with equal moving sums. [Five declarations](lean/Orbit.lean) · [Frozen statements](lean/Orbit.txt) · [Axioms and hashes](lean/Orbit.json).
+[Eight more declarations](cantor/DigitBound.lean) exclude three points x < y < z whose weighted sums a+3b, with a and b among the three points, all belong to a translate of the same Cantor set. The formal definition uses an infinite sequence of remainders in [0,1/3] and permits the next remainder to be four times the previous one or that value minus one. [Frozen headers](cantor/DigitBound.txt) · [Axioms and hashes](cantor/DigitBound.json). The least-period formula, analysis, polynomial classification, dimension bounds and reduction to the Cantor set have written proofs.
 
 The author directed the research. OpenAI Codex (GPT-6) developed the proofs, formalization, programs and manuscript. Separate AI passes checked the arguments. Independent human review has yet to be confirmed. [License](LICENSE)
