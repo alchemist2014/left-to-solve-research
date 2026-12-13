@@ -160,3 +160,7 @@ Each reader checks source and statement hashes and emits the source with axiom q
 The 73 Lean theorems verify parts of the proofs. The input-set arguments, compression, complex analysis, general averaging, linear programming duality and final asymptotic bounds remain written mathematics.
 
 The author directed the research. OpenAI Codex (GPT-6) developed the proofs, code, partial formalization and manuscript. Separate AI passes examined the arguments. No independent human review has been confirmed. [License](LICENSE)
+
+## Follow-up for power-saving loss
+
+A [separate preprint](https://doi.org/10.5281/zenodo.25169535) improves the lower bound for ordinary pair sums to a constant times log n / log log n when both the shortfall and the edits are O(n^(2−η)) for fixed η > 0. Different steps are allowed. This leaves intact [Davis’s construction](https://github.com/1337isnot1337/solved-conjectures/issues/1582) under a qualitative shortfall.
