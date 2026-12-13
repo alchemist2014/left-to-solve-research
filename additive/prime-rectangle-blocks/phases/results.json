@@ -1,0 +1,46 @@
+{
+  "2": {
+    "alignments": 1444,
+    "distance_1": 288,
+    "distance_10": 4,
+    "distance_2": 256,
+    "distance_3": 224,
+    "distance_4": 192,
+    "distance_5": 160,
+    "distance_6": 128,
+    "distance_7": 96,
+    "distance_8": 64,
+    "distance_9": 32,
+    "height_plus_one": 0,
+    "partial_final_block": 0,
+    "patterns": 1444
+  },
+  "4": {
+    "alignments": 160856,
+    "distance_1": 62456,
+    "distance_2": 56160,
+    "distance_3": 30048,
+    "distance_4": 10848,
+    "distance_5": 1344,
+    "height_plus_one": 6704,
+    "partial_final_block": 79520,
+    "patterns": 157464
+  },
+  "6": {
+    "alignments": 120144,
+    "distance_1": 65904,
+    "distance_2": 45920,
+    "distance_3": 8320,
+    "height_plus_one": 9800,
+    "partial_final_block": 74544,
+    "patterns": 116640
+  },
+  "8": {
+    "alignments": 295676,
+    "distance_1": 200476,
+    "distance_2": 95200,
+    "height_plus_one": 30163,
+    "partial_final_block": 181436,
+    "patterns": 286720
+  }
+}

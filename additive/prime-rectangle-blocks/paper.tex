@@ -14,11 +14,11 @@
 \DeclareMathOperator{\supp}{supp}
 \title{Bounded unions of progressions cannot approximate nearly maximal sums of prime dilates}
 \author{Jamar Johnson}
-\date{Version 6, December 13, 2026}
+\date{Version 7, December 13, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For every fixed $K$, if $A$ is a sufficiently large set of $n$ integers, then the loss from $n^4$ distinct elements in $A+2A+3A+6A$ plus the number of edits needed to reach a union of $K$ arithmetic progressions is at least $\delta_K n^4$, for some $\delta_K>0$. Each progression can have a different step. The proof allows independent signs. We prove a more general obstruction when the valuations of the weights at a list of primes form a Cartesian product and the remaining factors satisfy an explicit size condition. A finite Fourier argument with linear programming duality covers all pairwise coprime integer bases greater than one, with arbitrary finite exponent sets containing zero and at least two elements on each of at least two axes. For two bases it suffices that each have a prime divisor absent from the other. We also give necessary divisibilities ordered by the ratios of prime valuations, and exclude $1,p,p^2q,p^3q$ for every pair of distinct primes $p,q$. A Chinese remainder construction also excludes $1,p^a,p^4q,p^{a+4}q$ for all positive integers $a$. We compress the finite sets to a compact probability law. From a hypothetical step density we extract an array of Fourier zeros. These force a uniform upper bound on interval masses with an exponent strictly larger than the value allowed by the density at the edge of its support. Separately, for ordinary pair sums with deficit $\binom{n+1}{2}-|A+A|$ and edit count both $O(n^{2-\eta})$ for fixed $\eta>0$, we prove that at least a constant times $(\log n)^{2/3}$ progressions are needed, also with unrelated steps.
+For every fixed $K$, if $A$ is a sufficiently large set of $n$ integers, then the loss from $n^4$ distinct elements in $A+2A+3A+6A$ plus the number of edits needed to reach a union of $K$ arithmetic progressions is at least $\delta_K n^4$, for some $\delta_K>0$. Each progression can have a different step. The proof allows independent signs. We prove a more general obstruction when the valuations of the weights at a list of primes form a Cartesian product and the remaining factors satisfy an explicit size condition. A finite Fourier argument with linear programming duality covers all pairwise coprime integer bases greater than one, with arbitrary finite exponent sets containing zero and at least two elements on each of at least two axes. For two bases it suffices that each have a prime divisor absent from the other. We also give necessary divisibilities ordered by the ratios of prime valuations, and exclude $1,p,p^2q,p^3q$ for every pair of distinct primes $p,q$. A Chinese remainder construction also excludes $1,p^a,p^4q,p^{a+4}q$ for all positive integers $a$. For $P=p^a$ and $Q=p^b q^2$ we use two rows of Fourier identities to obtain a strict gain in the critical case. This excludes all $p>q$ for positive $a,b$, and both prime orders for $b=2$. We compress the finite sets to a compact probability law. From a hypothetical step density we extract an array of Fourier zeros. These force a uniform upper bound on interval masses with an exponent strictly larger than the value allowed by the density at the edge of its support. Separately, for ordinary pair sums with deficit $\binom{n+1}{2}-|A+A|$ and edit count both $O(n^{2-\eta})$ for fixed $\eta>0$, we prove that at least a constant times $(\log n)^{2/3}$ progressions are needed, also with unrelated steps.
 \end{abstract}
 
 \section{The block question}
@@ -44,7 +44,7 @@ Kiss and S\'andor \cite{ks} study exact unique representations of all nonnegativ
 
 The \href{https://doi.org/10.5281/zenodo.25153088}{first version} treated progressions of one common step. Section~\ref{steps} removes this restriction by bounding the reduced ratios of the steps of long progressions. For the quantitative pair-sum estimate, splitting progressions after taking a least common multiple would cost too many pieces. Section~\ref{quantsec} instead works directly with the periodic density on each interval between endpoints.
 
-The \href{https://doi.org/10.5281/zenodo.25153683}{second version} added the unrelated steps and the quantitative pair estimate. The \href{https://doi.org/10.5281/zenodo.25154228}{third version} added the Cartesian criterion in Section~\ref{cartesian} and the comparison at two shared primes in Section~\ref{coupled}. The \href{https://doi.org/10.5281/zenodo.25154559}{fourth version} grouped prime factors in Section~\ref{groups}. The \href{https://doi.org/10.5281/zenodo.25160623}{fifth version} treated overlapping bases starting in Section~\ref{ray}. Section~\ref{horizontal} adds a construction with two prescribed valuations per digit difference. The short interval argument for the original four weights remains in the main text.
+The \href{https://doi.org/10.5281/zenodo.25153683}{second version} added the unrelated steps and the quantitative pair estimate. The \href{https://doi.org/10.5281/zenodo.25154228}{third version} added the Cartesian criterion in Section~\ref{cartesian} and the comparison at two shared primes in Section~\ref{coupled}. The \href{https://doi.org/10.5281/zenodo.25154559}{fourth version} grouped prime factors in Section~\ref{groups}. The \href{https://doi.org/10.5281/zenodo.25160623}{fifth version} treated overlapping bases starting in Section~\ref{ray}. The \href{https://doi.org/10.5281/zenodo.25161036}{sixth version} added the Chinese remainder construction in Section~\ref{horizontal}. Section~\ref{squares} uses two rows simultaneously when a single estimate gives only the critical exponent. The short interval argument for the original four weights remains in the main text.
 
 \section{Rectangular arrays of prime powers}
 Let $p,q$ be distinct primes and $r,s\ge2$. Let $T$ be a nonempty finite list of positive integers. Consider all the coefficients
@@ -1143,8 +1143,105 @@ For the first construction with $P=2$ and $Q=80$ the positions are $1,3,5,7$. Ta
 \]
 Here $10^4>6400$, giving the interval exponent $\log 10/\log 6400>1/4$. For the preceding survey this construction covers another 24 pairs. One base is $2^a$ for $a\in\{1,2,3,5,6,7\}$ and the other is $16q$ for $q\in\{5,7,11,13\}$, in either order with the smaller base listed first. The higher-power argument further covers $2^a,144$ for the same six exponents, since $144=2^4 3^2$. This brings the count to $32\,308$ of $32\,334$ independent pairs. The remaining 26 are simply the ones left by these tests.
 
+\section{Recovering a strict gain when the second prime is squared}\label{squares}
+
+For $1,3,36,108$, a growth factor of six when the grid size increases by $6^4$ would give exactly the exponent $1/4$. We need a strict improvement. We obtain it by keeping track of how much extra mass must enter a second row.
+
+\begin{theorem}\label{strict}
+Let $P=p^a$ and $Q=p^b q^2$ for primes $p>q$ and positive integers $a,b$. Then the conclusions of Theorem~\ref{digit} hold. In particular for $b=2$ the same conclusions hold for any two distinct primes in either order, by Theorem~\ref{overlap} when $q>p$.
+\end{theorem}
+
+\begin{proof}
+We can suppose $b/\gcd(a,b)$ even by Theorem~\ref{orientation}, so $t=b/2$ is an integer. Under the contrary hypothesis use the array from Section~\ref{wedge}. As in Section~\ref{horizontal}, $X$ is $b$-periodic with $t$ active columns in every $b$ consecutive positions. On active columns
+\[
+           g(w+b,y+2)=1-g(w,y),\qquad g(w+2b,y+4)=g(w,y).
+\]
+Call a column selected if its eventual value at large $y$ is one. This limit exists as in Section~\ref{digitsec}. Exactly one of each active pair $w,w+b$ is selected, giving $t$ selected columns per period $2b$.
+
+\paragraph{Two terminal rows.}
+For each sufficiently late selected $w$ and parity $r=0,1$, put
+\[
+       T(w,r)=2+\max\{y\ge0:y\equiv r\bmod 2,\ g(w,y)=0\}.
+\]
+The set is finite and nonempty. Indeed $g(w,r)$ and $g(w,r+2)$ are opposite at all sufficiently large active $w$ by \eqref{both}, \eqref{margin} and the equation for $Y_\infty$. We have $T(w+2b,r)=T(w,r)+4$ by translating the last zero and pulling any later zero back.
+
+Choose $(x,r)$ maximizing $T(w,r)-2w/b$ over both parities and all sufficiently late selected columns. Only finitely many values occur and we take $x$ arbitrarily late. Write
+\[
+ Y=T(x,r),\quad S_k=x-b+1+2bk,\quad E_k=x+b+2bk,\quad Y_k=Y+4k
+ \qquad(k\ge0).
+\]
+Block $k$ consists of the columns $S_k$ through $E_k$ inclusive, with $S_{k+1}=E_k+1$. Its last column is unselected and $g(E_k,Y_k)=1$ by the zero two rows earlier at $x+2bk$. For each selected $w$ of this block and either parity $s$,
+\[
+ T(w,s)\le Y_k+2(w-x-2bk)/b<Y_k+2.
+\]
+Even if $T(w,s)=Y_k+1$, the corresponding last zero is below $Y_k$. Thus $g(w,y)=1$ for all $y\ge Y_k$.
+
+Now maximize $T(w,1-r)-2w/b$ on the other parity alone. Translate a maximizing column $z$ by a multiple of $2b$ so that $j=T(z,1-r)$ satisfies $Y<j<Y+4$. This is possible by opposite parity, taking $x$ sufficiently late. The first maximum gives $0<j-Y\le 2(z-x)/b$, so $z>x$. The column $W=z+b$ is unselected, lies in a block $n\ge1$ and has $g(W,j)=1$. For every selected $w$ with $S_1\le w<W$, the second maximum gives $T(w,1-r)<j+2$. By parity $T(w,1-r)\le j$, whence $g(w,j)=1$.
+
+\paragraph{Counting translates of an arc.}
+Scale any site by $1/\xi$ as in Section~\ref{projection} and project its law $\mu$ to the circle. For a short arc $I$ let $u(w,y)$ be the sum of $\mu(I+h)$ over the subgroup of order $p^w q^y$. These sums increase weakly in both variables. At a cell write $u_{ij}=u(w+i,y+j)$ for $i,j\in\{0,1\}$ and put
+\[
+        A_w(y)=u_{10}-u_{00},\qquad H=u_{11}-u_{10}-u_{01}+u_{00}.
+\]
+We have $H\ge0$ because the two intermediate subgroups intersect in the smallest one and are contained in the largest. In particular $A_w(y)$ is nondecreasing in $y$.
+
+When $g(w,y)=1$ we have
+\begin{equation}\label{mixedzero}
+          q u_{10}-u_{11}=p(q u_{00}-u_{01}).
+\end{equation}
+Indeed, writing $L_{ij}$ for counting measure on the corresponding subgroup, the Fourier multiplier of $pqL_{00}-qL_{10}-pL_{01}+L_{11}$ vanishes except at frequencies with valuations exactly $w,y$. The transform of $\mu$ vanishes there. Fourier uniqueness and symmetry of the subgroups give the equation. Likewise $pL_{00}-L_{10}$ gives $u_{10}=p u_{00}$ whenever $g(w,y')=1$ for all $y'\ge y$. We use this last fact at every selected column of block $k$ on row $Y_k$.
+
+At any cell satisfying \eqref{mixedzero} we have the identity
+\[
+ (p-1)(u_{11}-q u_{00})=(p-q)A_w(y)+pH .
+\]
+Consequently $u_{11}\ge q u_{00}$ and
+\[
+ A_w(y+1)\le C_0(u_{11}-q u_{00}),\qquad C_0=(p-1)/(p-q)\ge1 .
+\]
+This is the step that uses $p>q$.
+
+\paragraph{The necessary extra mass.}
+Set $R=p^t q$, $U_k=u(S_k,Y_k)$ and $\Delta_k=U_{k+1}-R U_k$. Move horizontally to $E_k$ at height $Y_k$. The $t$ selected steps multiply by $p$ and all other increments are nonnegative. At $E_k$ take one diagonal step, multiplying by at least $q$, then move vertically to $Y_{k+1}$. Thus $\Delta_k\ge0$. Before the diagonal each unselected increment contributes to $\Delta_k$ with coefficient at least one. The diagonal contributes its full excess above $q$ times its starting value. Hence, for $k\ge1$, since $j+1\le Y_k$,
+\[
+             \sum_{\substack{S_k\le w\le E_k\\w\ \mathrm{unselected}}}
+                  A_w(j+1)\le C_0\Delta_k .
+\]
+Here the last column is controlled using $A_{E_k}(Y_k+1)$, and the earlier ones using $A_w(Y_k)$.
+
+Put $F(w)=q u(w,j)-u(w,j+1)$. The diagonal in the first block ends at $(S_1,Y+1)$ with mass at least $R U_0$. Since $Y+1\le j<j+1\le Y_1$, we get
+\[
+                  F(S_1)\ge(q-1)R U_0-\Delta_0.
+\]
+On selected columns from $S_1$ up to $W-1$, \eqref{mixedzero} gives $F(w+1)=pF(w)$. At any other step $F(w)\le F(w+1)+A_w(j+1)$. At $W$, \eqref{mixedzero} gives
+\[
+       (p-1)F(W)=q A_W(j)-A_W(j+1)\le(q-1)A_W(j+1).
+\]
+Thus $F(W)\le A_W(j+1)$. Working backwards with nonnegative upper bounds, each selected step divides the bound by $p$ and each unselected step adds at most its horizontal increment on row $j+1$. In particular
+\[
+ (q-1)R U_0\le \Delta_0+C_0\sum_{k=1}^n\Delta_k.
+\]
+No sign condition on intermediate values of $F$ is needed. Therefore
+\[
+ U_{n+1}=R^{n+1}U_0+\sum_{k=0}^n R^{n-k}\Delta_k
+ \ \ge\ \left(R^{n+1}+\frac{(q-1)R}{C_0}\right) U_0 .
+\]
+In fact retaining the divisions by $p$ gives coefficient $C_0/p^{t(k-1)}$ for $\Delta_k$ in the preceding upper bound, since each earlier complete block from block $1$ contains $t$ selected steps. Multiplying that inequality by $p^{t(n-1)}/C_0$ shows that the extra term inside parentheses can be increased to $(q-1)R p^{t(n-1)}/C_0$.
+
+For comparison with the finite certificates, when $b=2$ one can instead start each block at its sole selected column $x+4k$, one step to the right of $S_k$. Take the same diagonal step at $E_k$, then one additional horizontal step at height $Y_k+1$ before rising to $Y_{k+1}$. Its contribution is controlled by the same excess, and it also bounds the corresponding increment at $j+1$ for $k\ge1$. With $U_k,\Delta_k$ defined using these shifted starts, every unselected step of block $k$ is now after the selected one, and $W=E_n$. Thus the coefficient of $\Delta_k$ for $1\le k\le n$ in the upper bound is $C_0/p^k$. Multiplying by $p^n/C_0$ yields the extra term $(q-1)R p^n/C_0$.
+\paragraph{Contradiction.}
+All row and column conditions repeat under translation by $(2b,4)$. Iterating the displayed lower bound in groups of $n+1$ blocks multiplies the subgroup order each time by $D=R^{4(n+1)}$ and the mass by at least $B=R^{n+1}+(q-1)R/C_0$. For sufficiently short arcs take the largest $m$ with $p^{S_0}q^Y D^m|I|<1$. The final translates are disjoint. Thus $1\ge B^m\mu(I)$, giving a uniform interval exponent $\log B/\log D>1/4$. This exponent may depend on the hypothetical array. As before, independence contradicts the positive first step of the density, and the finite reduction applies.
+\end{proof}
+
+For the survey of Section~\ref{horizontal} this excludes eight more pairs,
+\[
+ (3,36),\ (5,100),\ (5,225),\ (7,196),\ (27,36),\
+ (36,243),\ (100,125),\ (125,225).
+\]
+The combined count is $32\,316$ of $32\,334$, leaving $18$ undecided by these criteria.
+
 \section*{Verification and AI use}
-The \href{https://github.com/alchemist2014/left-to-solve-research/tree/prime-rectangle-blocks-v6/additive/prime-rectangle-blocks}{source and verification archive} contains twelve Lean theorems for the case $p=2,q=3,r=s=2$. Four verify the finite inverse identity, cutoff, stabilization and recovery of the window equation. Three check periodicity and the existence of an active parity class under the stated nonnegativity and boundary hypotheses. Five check the real inequalities from the sixth-root relation through the iteration with exponent $2/7$. In the last formal statement $x$ is a normalized length and the lower bound is $cx\le M(1)^4$. For different site laws one may take the largest of their four endpoint interval masses and use that site's entire array at each length, with the interval length enlarged to the same common upper bound. More precisely, take $x=6\lambda\epsilon$ and the common length $\lambda\epsilon$ in the scaled laws. The linear mass bound from below at the output edge implies that at least one of those four interval masses has fourth power at least $cx$ for a fixed $c>0$. This gives the formal witness at arbitrarily small positive $x$. The compression, the holomorphic and Fourier arguments, and the general prime and rectangle parameters are written proofs.
+The \href{https://github.com/alchemist2014/left-to-solve-research/tree/prime-rectangle-blocks-v7/additive/prime-rectangle-blocks}{source and verification archive} contains twelve Lean theorems for the case $p=2,q=3,r=s=2$. Four verify the finite inverse identity, cutoff, stabilization and recovery of the window equation. Three check periodicity and the existence of an active parity class under the stated nonnegativity and boundary hypotheses. Five check the real inequalities from the sixth-root relation through the iteration with exponent $2/7$. In the last formal statement $x$ is a normalized length and the lower bound is $cx\le M(1)^4$. For different site laws one may take the largest of their four endpoint interval masses and use that site's entire array at each length, with the interval length enlarged to the same common upper bound. More precisely, take $x=6\lambda\epsilon$ and the common length $\lambda\epsilon$ in the scaled laws. The linear mass bound from below at the output edge implies that at least one of those four interval masses has fourth power at least $cx$ for a fixed $c>0$. This gives the formal witness at arbitrarily small positive $x$. The compression, the holomorphic and Fourier arguments, and the general prime and rectangle parameters are written proofs.
 
 Five further Lean theorems prove divisibility and minimality of the reduced step index, the multiplicative triangle inequality for $R_{ij}$, and the pigeonhole and real inequalities used in Lemma~\ref{ratio}. The hypotheses of the last two are expressed as bounds on counts divided by $N$. The combinatorial derivation of those hypotheses and the quantitative proof in Section~\ref{quantsec} are outside the formalization.
 
@@ -1162,7 +1259,9 @@ Among the $32\,385$ pairs $2\le P<Q\le256$, there are $4\,520$ passing the indiv
 
 The two-boundary tests compare $4\,392$ complete coefficients with finite sums and explicit tail bounds. In one control with slope $1/2$, replacing the exponential tilt by uniform rounding changes the coefficient from $4/45$ to $-11/25$. A separate enumeration by reduced exponents and coprime factors reproduces the list of 56 pairs in the finite survey.
 
-Four more Lean theorems bring the count to 58. They check the last zero among enumerated active columns, propagation from the diagonal recurrence, the additional entry and the strict size inequality, taking the array hypotheses as inputs. Here the active columns in increasing order have indices $i=0,1,\ldots$, and adding $b$ to a column advances this index by $b/2$. The encoding, stability and analytic arguments are written proofs. Tests for the first construction in Section~\ref{horizontal} include $4\,496$ synthetic arrays, $530$ codes with $11\,089\,945$ unordered digit pairs and all $499\,500$ pairs of distinct three-digit words in the base-$6400$ example. The archive includes separate tests of higher powers and reconciles the new survey with the previous list.
+Four more Lean theorems bring the count through version 6 to 58. They check the last zero among enumerated active columns, propagation from the diagonal recurrence, the additional entry and the strict size inequality, taking the array hypotheses as inputs. Here the active columns in increasing order have indices $i=0,1,\ldots$, and adding $b$ to a column advances this index by $b/2$. The encoding, stability and analytic arguments are written proofs. Tests for the first construction in Section~\ref{horizontal} include $4\,496$ synthetic arrays, $530$ codes with $11\,089\,945$ unordered digit pairs and all $499\,500$ pairs of distinct three-digit words in the base-$6400$ example. The archive includes separate tests of higher powers and reconciles the new survey with the previous list.
+
+The seven further Lean theorems in version 7 bring the total to 65. They check the local excess bound and the terminal estimate, backward propagation, amplification and the final strict gain from the displayed inequalities, and the two comparisons of row heights. The Fourier identities, assembly of the inequalities and passage to small intervals are written arguments. Separate checks test $562\,268$ assignments of terminal heights and selected columns for $b=2,4,6,8$, counting $578\,120$ choices of maximizers including ties. For $b=2$ there are $8\,192$ synthetic arrays, $1\,539$ local mass tables including controls and $480$ exact certificates of the stronger estimate using the shifted starts. Each certificate expands the inequality in the grid values and checks cancellation at every vertex. Details are in the archive.
 
 The author directed the research. OpenAI Codex (GPT-6) developed the arguments, programs, Lean files and manuscript. Separate AI passes tested and reviewed the proofs. The work has no confirmed independent human review. The public problem proposal and this paper come from the same research programme.
 

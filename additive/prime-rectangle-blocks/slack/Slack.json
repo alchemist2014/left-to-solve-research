@@ -1,0 +1,47 @@
+{
+  "utc": "2026-12-13T18:10:11.382057+00:00",
+  "source_sha256": "1f2602565e77f3e0408bacaa04de6927cad52e2d5a5371f9f1a16fd7304a5b6a",
+  "frozen_sha256": "3a7ed96b38e8d686fde8b7ff3e30e86f50878d48fee259d21b738141017d8074",
+  "theorem_axioms": {
+    "Slack.mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Slack.stop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Slack.propagate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Slack.amplify": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Slack.gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Slack.phase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Slack.align": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

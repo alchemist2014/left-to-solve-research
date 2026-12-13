@@ -1,0 +1,32 @@
+theorem mixed (p q c a b d : ℝ) (hp : 1 < p) (hq : 0 < q) (hpq : q < p)
+    (ha : 0 ≤ a) (hd : 0 ≤ d)
+    (fourier : q*(c+a)-(c+a+b+d) = p*(q*c-(c+b))) :
+    q*c ≤ c+a+b+d ∧
+    a+d ≤ ((p-1)/(p-q))*(c+a+b+d-q*c) :=
+
+theorem stop (p q f a b : ℝ) (hp : 1 < p) (hq : 1 ≤ q) (hpq : q ≤ p)
+    (ha : 0 ≤ a) (hab : a ≤ b) (eq : f+q*a-b = p*f) :
+    f ≤ b :=
+
+theorem propagate (p : ℝ) (hp : 1 ≤ p) (f cost : ℕ → ℝ) (n : ℕ)
+    (hn : ∀ k < n, 0 ≤ cost k)
+    (rule : ∀ k < n, f (k+1) = p*f k ∨ f k ≤ f (k+1) + cost k) :
+    f 0 ≤ max 0 (f n) + ∑ k ∈ Finset.range n, cost k :=
+
+theorem amplify (R : ℝ) (hR : 1 ≤ R) (u e : ℕ → ℝ)
+    (n : ℕ) (hn : ∀ k < n, 0 ≤ e k)
+    (rel : ∀ k < n, u (k+1) = R*u k + e k) :
+    R^n * u 0 + ∑ k ∈ Finset.range n, e k ≤ u n :=
+
+theorem gain (R q C u v f d t z : ℝ) (hC : 1 ≤ C) (hd : 0 ≤ d)
+    (lower : (q-1)*R*u-d ≤ f) (upper : f ≤ C*t)
+    (total : z*u + (d+t) ≤ v) :
+    (z+(q-1)*R/C)*u ≤ v :=
+
+theorem phase (b x y w t : ℤ) (hb : 0 < b)
+    (hw : w < x+b) (opt : b*t - 2*w ≤ b*y - 2*x) :
+    t < y+2 :=
+
+theorem align (b x y z j : ℤ) (hb : 0 < b) (hj : y < j)
+    (opt : b*j-2*z ≤ b*y-2*x) :
+    x+b+1 ≤ z+b :=
