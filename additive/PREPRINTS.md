@@ -4,7 +4,7 @@ Each source directory contains the paper and its accompanying evidence. The Zeno
 
 | Paper | Source and verification | Archived version |
 | --- | --- | --- |
-| A Fourier gap bound for the block count of nearly maximal sumsets | [Files, tests and Lean](fourier-gap/) | [Version 1](https://doi.org/10.5281/zenodo.25169535) |
+| A Fourier gap bound for the block count of nearly maximal sumsets | [Files, tests and Lean](fourier-gap/) | [Version 2](https://doi.org/10.5281/zenodo.25173018) · [Version 1](https://doi.org/10.5281/zenodo.25169535) |
 | Bounded unions of progressions cannot approximate nearly maximal sums of prime dilates | [Files, tests and Lean](prime-rectangle-blocks/) | [Version 8](https://doi.org/10.5281/zenodo.25168371) · [Version 7](https://doi.org/10.5281/zenodo.25162980) · [Version 6](https://doi.org/10.5281/zenodo.25161036) · [Version 5](https://doi.org/10.5281/zenodo.25160623) · [Version 4](https://doi.org/10.5281/zenodo.25154559) · [Version 3](https://doi.org/10.5281/zenodo.25154228) · [Version 2](https://doi.org/10.5281/zenodo.25153683) · [Version 1](https://doi.org/10.5281/zenodo.25153088) |
 | Grid step densities for sums of dilates of one probability law | [Files, tests and Lean](grid-step-laws/) | [Version 3](https://doi.org/10.5281/zenodo.25141245) · [Version 2](https://doi.org/10.5281/zenodo.25140726) · [Version 1](https://doi.org/10.5281/zenodo.25140471) |
 | When nearly maximal weighted sumsets fill arithmetic progressions | [Files, tests and Lean](weighted-blocks/) | [Version 2](https://doi.org/10.5281/zenodo.25138893) · [Version 1](https://doi.org/10.5281/zenodo.25138700) |

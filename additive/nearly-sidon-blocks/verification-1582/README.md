@@ -32,4 +32,4 @@ lake env lean Replay.lean
 
 ## Follow-up for power-saving loss
 
-A [separate preprint](https://doi.org/10.5281/zenodo.25169535) improves the lower bound for ordinary pair sums to a constant times log n / log log n when both the shortfall and the edits are O(n^(2−η)) for fixed η > 0. Different steps are allowed. This leaves intact [Davis’s construction](https://github.com/1337isnot1337/solved-conjectures/issues/1582) under a qualitative shortfall.
+A [separate preprint](https://doi.org/10.5281/zenodo.25173018) improves the lower bound for ordinary pair sums to a constant times log n / log log n when both the shortfall and the edits are O(n^(2−η)) for fixed η > 0. Different steps are allowed. This leaves intact [Davis’s construction](https://github.com/1337isnot1337/solved-conjectures/issues/1582) under a qualitative shortfall.
