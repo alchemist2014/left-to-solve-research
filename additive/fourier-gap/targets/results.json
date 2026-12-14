@@ -1,0 +1,213 @@
+[
+  {
+    "v": 3,
+    "seed": [
+      0,
+      1
+    ],
+    "missing_counts": [
+      1,
+      2,
+      3,
+      3,
+      3
+    ],
+    "checks": {
+      "subsets": 32,
+      "within_modulus": 4,
+      "cut_subset_pairs": 96,
+      "best_cut_holes": 56,
+      "repairs": 33,
+      "incidentally_covered": 23,
+      "target_checks": 80,
+      "positive_pairs_recounted": 213,
+      "max_mark": 22,
+      "max_T": 17,
+      "distinct_transitions": 9,
+      "smaller_T_rejected": 59
+    },
+    "sizes": {
+      "2": 3,
+      "4": 25,
+      "6": 4
+    },
+    "largest_example": {
+      "targets": [
+        2,
+        3,
+        5
+      ],
+      "cut": 1,
+      "holes": [
+        3,
+        5
+      ],
+      "result": [
+        0,
+        2,
+        6,
+        9,
+        17,
+        22
+      ]
+    }
+  },
+  {
+    "v": 7,
+    "seed": [
+      0,
+      1,
+      3
+    ],
+    "missing_counts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      7,
+      7
+    ],
+    "checks": {
+      "subsets": 512,
+      "within_modulus": 64,
+      "cut_subset_pairs": 3584,
+      "best_cut_holes": 1248,
+      "repairs": 664,
+      "incidentally_covered": 584,
+      "target_checks": 2304,
+      "positive_pairs_recounted": 6884,
+      "max_mark": 60,
+      "max_T": 51,
+      "distinct_transitions": 30,
+      "smaller_T_rejected": 497
+    },
+    "sizes": {
+      "3": 19,
+      "5": 326,
+      "7": 163,
+      "9": 4
+    },
+    "largest_example": {
+      "targets": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        9
+      ],
+      "cut": 1,
+      "holes": [
+        1,
+        5,
+        9
+      ],
+      "result": [
+        0,
+        2,
+        6,
+        13,
+        14,
+        29,
+        34,
+        51,
+        60
+      ]
+    }
+  },
+  {
+    "v": 13,
+    "seed": [
+      0,
+      1,
+      3,
+      9
+    ],
+    "missing_counts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      13,
+      13
+    ],
+    "checks": {
+      "subsets": 32768,
+      "within_modulus": 4096,
+      "cut_subset_pairs": 425984,
+      "best_cut_holes": 118016,
+      "repairs": 67896,
+      "incidentally_covered": 50120,
+      "target_checks": 245760,
+      "positive_pairs_recounted": 999292,
+      "max_mark": 290,
+      "max_T": 275,
+      "distinct_transitions": 214,
+      "smaller_T_rejected": 14342
+    },
+    "sizes": {
+      "4": 223,
+      "6": 7620,
+      "8": 16427,
+      "10": 6766,
+      "12": 1540,
+      "14": 188,
+      "16": 4
+    },
+    "largest_example": {
+      "targets": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        15
+      ],
+      "cut": 1,
+      "holes": [
+        1,
+        3,
+        5,
+        7,
+        11,
+        15
+      ],
+      "result": [
+        0,
+        2,
+        8,
+        12,
+        25,
+        26,
+        53,
+        56,
+        85,
+        90,
+        125,
+        132,
+        171,
+        182,
+        275,
+        290
+      ]
+    }
+  }
+]

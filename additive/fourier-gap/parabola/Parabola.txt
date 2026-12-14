@@ -1,0 +1,25 @@
+theorem mass (R : ℕ) :
+    (∑ i ∈ Finset.range R, 6*((i:ℝ)+1)*(R-(i:ℝ))) =
+      (R:ℝ)*(R+1)*(R+2) :=
+
+theorem slope (R : ℕ) :
+    (∑ i ∈ Finset.range (R+1), (6*((R:ℝ)-2*i))^2) =
+      12*(R:ℝ)*(R+1)*(R+2) :=
+
+theorem absolute_loss (s : Finset ℕ) (z : ℕ → ℝ) (h : ℕ → ℕ → ℝ)
+    (pos : ∀ i ∈ s, ∀ j ∈ s, 0 ≤ h i j) :
+    |∑ i ∈ s, ∑ j ∈ s, h i j * (z i * z j)| ≤
+      ∑ i ∈ s, ∑ j ∈ s, h i j * (|z i| * |z j|) :=
+
+theorem copies (s : Finset ℕ) (u v : ℕ → ℝ) (B K h a : ℝ)
+    (eq : (∑ i ∈ s, v i ^ 2) = ∑ i ∈ s, u i ^ 2)
+    (orth : (∑ i ∈ s, u i * v i) = 0)
+    (energy : (∑ i ∈ s, u i ^ 2) = B*K-h)
+    (loss : |h| ≤ a) (majorant : a ≤ B*K) :
+    (∑ i ∈ s, ((u i + v i)/2)^2) ≤ B*K :=
+
+theorem interpolation (a b : ℝ) :
+    (a^2 + a*b + b^2)/3 = (a^2+b^2)/2 - (a-b)^2/6 :=
+
+theorem sharp (x m : ℝ) :
+    27*x^4 ≥ 256*m^3*(x-m) :=

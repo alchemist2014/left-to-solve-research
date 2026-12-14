@@ -1,0 +1,17 @@
+theorem shared (p a b i j : ℤ) (ha : p ∣ a+b*i) (hb : p ∣ a+b*j)
+    (cop : IsCoprime p b) : p ∣ i-j :=
+
+theorem incidences (l m s d : ℝ) (hl : 0 < l) (hm : 0 ≤ m)
+    (many : m*l/100 ≤ d) (cs : d^2 ≤ l*(m*l+m^2*s))
+    (few : 20000*s ≤ l) : m ≤ 20000 :=
+
+theorem propagation (f : ℤ → ℝ)
+    (sub : ∀ a b, f (a+b) ≤ f a + f b) (zero : f 0 = 0)
+    (Q : ℕ) (b : ℝ) (local_bound : ∀ i : ℕ, i ≤ Q → f i ≤ b)
+    (j k : ℕ) (hk : k ≤ j*Q) : f k ≤ j*b :=
+
+theorem lower (G : ℤ → ℝ) (f : ℤ → ℝ)
+    (ident : ∀ a, (f a)^2 = G 0 - G a)
+    (R b : ℝ) (z : ℤ) (ge : R ≤ G 0) (pos : 0 ≤ f z)
+    (bound : f z ≤ b) (nonneg : 0 ≤ G z) :
+    max 0 (R-b^2) ≤ G z :=

@@ -1,0 +1,70 @@
+{
+  "utc": "2026-12-14T00:20:50.917966+00:00",
+  "source_sha256": "b89261b3df263ab2adeed8bc96007e49407a98fcf2f8d5db7612dc741100b1c8",
+  "frozen_sha256": "e0163710d7112c332085624a698ca484b3c5738032530aadb3d07adff30b25f6",
+  "theorem_axioms": {
+    "Repair.pair_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Repair.insert_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Repair.extend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Repair.cut_lag": [
+      "propext"
+    ],
+    "Repair.unroll_sidon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Repair.bad_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Repair.row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Repair.rounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Repair.cut_and_repair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Repair.arbitrary_targets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Repair.triangular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Repair.initial_run": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

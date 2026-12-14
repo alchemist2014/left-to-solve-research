@@ -1,0 +1,61 @@
+def Sidon (A : Finset ℤ) : Prop :=
+
+def Hit (A : Finset ℤ) (k : ℤ) : Prop :=
+
+def Perfect (A : Finset ℤ) (v : ℤ) : Prop :=
+
+def unroll (A : Finset ℤ) (v c : ℤ) : Finset ℤ :=
+
+theorem pair_cases (A : Finset ℤ) (T k M : ℤ) (hk : 0 < k) (large : 2*M+k < T)
+    (bound : ∀ x ∈ A, 0 ≤ x ∧ x ≤ M)
+    (x y : ℤ) (hx : x ∈ insert (T+k) (insert T A))
+    (hy : y ∈ insert (T+k) (insert T A)) (pos : y < x) :
+    (x ∈ A ∧ y ∈ A ∧ x-y ≤ M) ∨ (x=T+k ∧ y=T) ∨
+    ((x=T ∨ x=T+k) ∧ y ∈ A ∧ M < x-y ∧ k < x-y) :=
+
+theorem insert_pair (A : Finset ℤ) (T k M : ℤ) (hk : 0 < k) (large : 2*M+k < T)
+    (bound : ∀ x ∈ A, 0 ≤ x ∧ x ≤ M) (good : Sidon A) (miss : ¬Hit A k) :
+    Sidon (insert (T+k) (insert T A)) :=
+
+theorem extend (A E : Finset ℤ) (good : Sidon A) (nonneg : ∀ x ∈ A, 0 ≤ x)
+    (pos : ∀ k ∈ E, 0 < k) :
+    ∃ C : Finset ℤ, A ⊆ C ∧ Sidon C ∧ (∀ x ∈ C, 0 ≤ x) ∧
+      C.card ≤ A.card + 2*E.card ∧ ∀ k ∈ E, Hit C k :=
+
+theorem cut_lag (x y c v : ℤ) :
+    ((x-c)%v - (y-c)%v)%v = (x-y)%v :=
+
+theorem unroll_sidon (A : Finset ℤ) (v c : ℤ) (hv : 0 < v) (seed : Perfect A v) :
+    Sidon (unroll A v c) :=
+
+theorem bad_cut (A : Finset ℤ) (v k c x y : ℤ) (hv : 0 < v) (hk : 0 < k)
+    (hx : x ∈ A) (hy : y ∈ A) (pair : (x-y)%v=k)
+    (bad : ¬Hit (unroll A v c) k) : (x-c)%v < k :=
+
+theorem row (A : Finset ℤ) (v k : ℤ) (hv : 0 < v) (hk : 0 < k) (lt : k < v)
+    (seed : Perfect A v) (bad : Finset ℤ)
+    (cond : ∀ c ∈ bad, (0 ≤ c ∧ c < v) ∧ ¬Hit (unroll A v c) k) :
+    bad.card ≤ k.toNat :=
+
+theorem rounded (A E : Finset ℤ) (v : ℤ) (hv : 0 < v) (seed : Perfect A v)
+    (pos : ∀ k ∈ E, 0 < k) :
+    ∃ C : Finset ℤ, Sidon C ∧ (∀ x ∈ C, 0 ≤ x) ∧ (∀ k ∈ E, Hit C k) ∧
+      C.card ≤ A.card + 2*((∑ k ∈ E, min k.toNat v.toNat) / v.toNat) :=
+
+theorem cut_and_repair (A E : Finset ℤ) (v : ℤ) (hv : 0 < v) (seed : Perfect A v)
+    (rangeE : ∀ k ∈ E, 0 < k ∧ k < v) :
+    ∃ C : Finset ℤ, Sidon C ∧ (∀ x ∈ C, 0 ≤ x) ∧ (∀ k ∈ E, Hit C k) ∧
+      v.toNat * C.card ≤ v.toNat * A.card + 2*(∑ k ∈ E, k.toNat) :=
+
+theorem arbitrary_targets (A E : Finset ℤ) (v : ℤ) (hv : 0 < v) (seed : Perfect A v)
+    (pos : ∀ k ∈ E, 0 < k) :
+    ∃ C : Finset ℤ, Sidon C ∧ (∀ x ∈ C, 0 ≤ x) ∧ (∀ k ∈ E, Hit C k) ∧
+      v.toNat * C.card ≤ v.toNat * A.card + 2*(∑ k ∈ E, min k.toNat v.toNat) :=
+
+theorem triangular (L : ℕ) :
+    2 * (∑ k ∈ Finset.Ioc (0:ℤ) (L:ℤ), k.toNat) = L*(L+1) :=
+
+theorem initial_run (A : Finset ℤ) (q L : ℕ) (card : A.card = q+1)
+    (seed : Perfect A ((q:ℤ)^2+q+1)) (target : L^2 ≤ q^3) :
+    ∃ C : Finset ℤ, Sidon C ∧ (∀ x ∈ C, 0 ≤ x) ∧
+      (∀ k : ℤ, 0 < k → k ≤ L → Hit C k) ∧ C.card ≤ 2*q+1 :=

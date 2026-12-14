@@ -1,0 +1,22 @@
+theorem center (s : Finset ℕ) (u v : ℕ → ℝ) (p : ℝ)
+    (count : (s.card : ℝ) = p) (hp : 0 < p) :
+    (∑ i ∈ s, (u i - (∑ j ∈ s, u j)/p)*(v i - (∑ j ∈ s, v j)/p)) =
+    (∑ i ∈ s, u i * v i) - (∑ i ∈ s, u i)*(∑ i ∈ s, v i)/p :=
+
+theorem corr_low (s : Finset ℕ) (u v : ℕ → ℝ)
+    (same : (∑ i ∈ s, u i ^ 2) = ∑ i ∈ s, v i ^ 2) :
+    -(∑ i ∈ s, u i ^ 2) ≤ ∑ i ∈ s, u i * v i :=
+
+theorem holes (R p B G0 G J0 J a : ℝ) (hp : 2 ≤ p) (hb : 0 ≤ B)
+    (base : R-B ≤ G0) (upper : J0 ≤ R/p+B)
+    (shift : G0-G ≤ 9*p^2*B) (residue : -(J0-G0/p) ≤ J-G/p)
+    (loss : a ≤ R/p-J+B) : a ≤ 11*p*B :=
+
+theorem count (p B M T : ℝ) (hp : 2 ≤ p) (hb : 0 ≤ B)
+    (windows : M ≤ 13*p) (cover : T ≤ M*(22*p*B)) :
+    T ≤ 286*p^2*B :=
+
+theorem close (b : Finset ℕ) (u v : ℕ → ℝ)
+    (mass : (∑ i ∈ b, (u i + v i)) = 1)
+    (flips : (∑ i ∈ b, |u i - v i|) ≤ 1/10) :
+    9/10 ≤ ∑ i ∈ b, 2 * min (u i) (v i) :=

@@ -1,0 +1,31 @@
+{
+  "utc": "2026-12-14T00:07:11.216386+00:00",
+  "source_sha256": "5f51b733ab51286e5341893e1b02418e338f304b2007a0bede943dbe77f5d49f",
+  "frozen_sha256": "c1152f069a1c06f917ca5748452d2ad4024dbab0902fa95e8f6c6d68d0ef3a22",
+  "theorem_axioms": {
+    "Sieve.shared": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Sieve.incidences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sieve.propagation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sieve.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": 0,
+  "errors": 0,
+  "checker": "scripts/leanloop.py sandbox",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

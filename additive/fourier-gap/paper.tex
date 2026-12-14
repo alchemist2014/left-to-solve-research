@@ -4,6 +4,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\Z}{\mathbb Z}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -14,11 +15,13 @@
 \DeclareMathOperator{\supp}{supp}
 \title{A Fourier gap bound for the block count of nearly maximal sumsets}
 \author{Jamar Johnson}
-\date{December 13, 2026}
+\date{Version 2, December 14, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 Let $A$ be a set of $n$ integers. Suppose that $A+A$ falls short of $\binom{n+1}{2}$ by $O(n^{2-\eta})$ values, for a fixed $\eta>0$. Even after $O(n^{2-\eta})$ insertions and deletions, expressing the result as a union of arithmetic progressions requires $\gg_\eta \log n/\log\log n$ progressions. The steps can all differ. The same rate holds for signed sums of any fixed order at least two and, more generally, for integer linear forms whose absolute coefficient multiplicities have a common divisor greater than one. We use a test function in a gap of a difference set. Its Fourier pairing with a shifted squared characteristic function vanishes, while a fractional power of the frequency gives a strictly negative pairing. This lets us use simultaneous approximation to polynomial precision, irrespective of the distances between the progressions.
+
+For differences we obtain stronger bounds by studying dilations and parities of prime valuations. The positive differences of any integer Sidon set of size $n$ have $\gg n$ consecutive blocks and require $\gg n/(\log n\log\log n)^2$ progressions even with unrelated steps. Any progression they contain has length at most $(2(9/(2\pi))^{2/3}+o(1))n^{5/3}$. For a run starting at its step we halve this constant. A construction gives initial runs of length at least $(2/(3\sqrt3)-o(1))n^{3/2}$ with diameter $O(n^3)$.
 \end{abstract}
 
 \section{The quantitative question}
@@ -41,6 +44,8 @@ $K\gg_\eta\log n/\log\log n$ for all sufficiently large $n$.
 Erd\H{o}s, S\'ark\"ozy and S\'os \cite[Problem 5]{ess} asked about blocks of consecutive integers in nearly Sidon sumsets. Exact Sidon sets have a much stronger quadratic lower bound for blocks with a common step \cite[Theorem 1]{ess}. In the regime $D=o(n^2)$, the question in \cite{prior} about a linear number of blocks was answered affirmatively by Cinna Davis \cite{davis}. For any prescribed rate tending to infinity one can keep the number of consecutive blocks below that rate for all large $n$, with $D=o(n^2)$. Thus the power saving in Theorem~\ref{pair} matters. Davis's construction and signed extension are distinct from the estimate here.
 
 The earlier quantitative estimates \cite[Theorem 4]{weighted} and \cite[Theorem 10]{rectangle} give $(\log n)^{2/3}$ for the pair problem, the latter allowing unrelated steps. We reuse the initial covering argument of \cite{rectangle} and give it here for completeness. We replace the compression of large gaps and the complex zero count by a calculation on the real frequency axis.
+
+Sections 1 to 3 appeared in the first version \cite{vone}. Sections 4 and 5 treat differences, where positivity gives stronger bounds.
 
 \subsection*{Linear forms}
 Fix $h\ge2$ and nonzero integers $c_1,\ldots,c_h$. Write $S=\{\sum_i c_i x_i:x_i\in A\}$ with independent choices. Let $m_u$ be the multiplicity of the \emph{signed} coefficient $u$, and put
@@ -180,20 +185,314 @@ Now put $F(t)=\prod_{u>0}f(ut)^{(m_u+m_{-u})/m}$, omitting zero exponents. This 
 \]
 Here $A$ is independent of $B$. Taking $B$ sufficiently large gives the contradiction and proves Theorem~\ref{general}.\hfill$\square$
 
+\section{Stronger bounds for differences}\label{balance}
+
+For the rest of the paper put
+\[
+      \Lambda(K)=\log(K+2)\log\log(K+3).
+\]
+Call the list of coefficients balanced if $m_u=m_{-u}$ for every positive $u$. The simplest example is $A-A$. Here $V=n^2$ and $D=n^2-|A-A|$, including the excess representations of zero.
+
+\begin{theorem}\label{balanced}
+For a balanced list and $n\ge2$, put $B=D+E$. Then
+\[
+       V\le304 K^2 B,\qquad V\ll K B\,\Lambda(K)^2.
+\]
+When all progressions have the same step, $V\le256 K B$. The constants in these three bounds are absolute.
+\end{theorem}
+
+In particular if $B=O(n^{h-\eta})$ with fixed $\eta>0$, then
+$K\gg n^\eta/(\log n\log\log n)^2$, and $K\gg n^\eta$ with a common step, for fixed coefficients and large $n$. Indeed $V\asymp_c n^h$, and one can assume $K<n^\eta$ when bounding the logarithms.
+
+\begin{corollary}\label{sidon}
+Let $A$ be any Sidon set of $n\ge2$ integers and write $D^+(A)$ for its strictly positive differences. The number of maximal consecutive blocks of $D^+(A)$ is at least $(n^2/(256(n-1))-1)/2$. In particular it is $\gg n$. The same conclusion holds for blocks of any single positive integer step. Even an exact union of progressions of arbitrary steps needs $\gg n/(\log n\log\log n)^2$ pieces for large $n$.
+\end{corollary}
+\begin{proof}
+The nonzero ordered differences are distinct, giving $D=n-1$ for $A-A$. A cover of $D^+(A)$ by $b$ progressions with union exactly $D^+(A)$ gives $K=2b+1$ for $A-A$ by reflection and a singleton. For the second estimate use $b\le n^2$ or the conclusion already holds.
+\end{proof}
+
+This is a partial answer to S\'ark\"ozy and S\'os \cite[Problem 6.1(a)]{ss} about the number and length of blocks. We give a universal lower bound for the count. Section~\ref{runs} gives bounds for the length. The optimal orders remain open here. For some classical families, much more is known about local patterns \cite{cyclic}. The bound on an initial run of uniquely represented differences reported in \cite{plasma} concerns the length statistic. For a progression of the form $[1,L]$ in a difference set, Fourier positivity has a long history in the difference basis problem, see \cite{bt}.
+
+\subsection*{An abstract statement}
+Let $r:\Z\to[0,\infty)$ have finite support and satisfy
+\[
+             r(t)=\langle f,T_t f\rangle
+\]
+for a vector $f$ and a group of isometries $T_t$ on a real Hilbert space, with each $T_t$ linear. Write $V=\sum_t r(t)$ and take any real $B\ge1$ with
+\[
+             B_++B_-:=\sum_t (r(t)-\one_U(t))_+
+                       +\sum_t (\one_U(t)-r(t))_+\le B.
+\]
+Here $x_+=\max(x,0)$. In particular $|V-|U||\le B$.
+
+\begin{theorem}\label{pd}
+In this setting $V\le304K^2 B$, and $V\le256KB$ for a common step. We also have $V\ll K B\Lambda(K)^2$.
+\end{theorem}
+
+To deduce Theorem~\ref{balanced} take $f(t)$ to count orbits of tuples for the positive half of the coefficient list with output $t$. Use translations on $\ell^2(\Z)$. The two halves have the same absolute coefficients, and orbit permutations act on them separately. Thus $r$ counts full orbits by output, with support $S$, and $\sum_t f(t)=\sqrt V$. We have $\|r-\one_S\|_1=D$ and can take $B=D+E$. Since $f$ is integral,
+\[
+        B\ge r(0)-1=\sum_t f(t)^2-1\ge\sqrt V-1\ge\sqrt V/2
+\]
+as $\sqrt V\ge n\ge2$.
+
+\subsection*{Grouped translates}
+Fix an integer $R\ge1$ and a positive step $d$. Define
+\[
+ b_R=\sum_{i=0}^{R-1}T_{id}f,\quad
+ G(y)=\frac{\langle b_R,T_y b_R\rangle}{R}
+     =\sum_{|k|<R}\tau_R(k)r(y+kd),\quad
+ \tau_R(k)=1-\frac{|k|}{R}\quad(|k|<R).
+\]
+The weights sum to $R$. We have $G\ge0$, $\sum_yG(y)=RV$, and
+\[
+ \rho(y)=\sqrt{G(0)-G(y)}
+        =\frac{\|b_R-T_y b_R\|}{\sqrt{2R}}
+\]
+is symmetric and subadditive by the isometries.
+
+Partition $0,\ldots,R-1$ into $J$ groups $I_j$. Suppose $y+(i'-i)d\in U$ whenever $i,i'$ lie in the same group. Then
+\begin{equation}\label{group}
+                          \rho(y)^2\le J B.
+\end{equation}
+Indeed write $b_j'$ for the sum restricted to $I_j$. Cauchy-Schwarz gives
+\[
+ \rho(y)^2\le\frac{J}{2R}\sum_j\|b'_j-T_y b'_j\|^2
+       =J\sum_k w_k\big(r(kd)-r(y+kd)\big)
+\]
+where $Rw_k$ counts within-group ordered pairs of index difference $k$. Each $w_k$ is between zero and one. On the relevant shifts the summand before weighting is at most
+$(r(kd)-1)_++(1-r(y+kd))_+$. The sums of these two contributions are bounded by $B_+$ and $B_-$, respectively, because the second argument is in $U$ and the shifts are injective.
+
+A center $y$ of a constituent progression of step $d$ with at least $R-1$ terms on either side in that progression will be called interior. With just one group we get $\rho(y)\le\sqrt B$ there and $G(y)\ge R-B_-$. Whenever the progression has length at least $3R$ it follows that
+\begin{equation}\label{short}
+ G(0)\ge R-B_-,\qquad \rho(kd)\le2\sqrt B\quad(|k|\le R).
+\end{equation}
+Indeed all indicated shifts are differences of interior centers.
+
+\subsection*{One common step}
+Set $R=\lceil20B\rceil\le21B$. Let $Y$ be the union of interiors for the common step. Then $|Y|\ge V-B-2KR$. If $V>256KB$, then $Y$ is nonempty and $|Y+Y|\ge2|Y|-1\ge 3V/2$. At each $z\in Y+Y$ subadditivity gives $\rho(z)\le2\sqrt B$, so $G(z)\ge R-5B\ge3R/4$. This contradicts $\sum_zG(z)=RV$. No assumption on the starting residues was used.
+
+\subsection*{An explicit estimate for arbitrary steps}
+The use of a translated window passing through intermediate occupancy is related to Ruzsa \cite[Lemma 3.1]{ruzsa} and Bedert \cite[Section 4]{bedert}. Here we use an autocorrelation window and divide the indices into groups to handle intersections of progressions with different steps.
+
+Suppose $V>304 K^2B$ and put $R=\lceil100 KB\rceil$. A longest progression has length at least $(V-B)/K>303KB\ge3R$. Take its step $d$. Since $G$ is finitely supported, \eqref{short} gives a first positive multiple $y_0$ of $d$ with $\rho(y_0)\ge3\sqrt R/5$. Using its predecessor gives $\rho(y_0)\le4\sqrt R/5$. Throughout $I=\{y_0+kd: |k|<R\}$ we thus have
+\[
+ \rho(y)\ge2\sqrt R/5,\qquad
+ |U\cap I|\ge G(y_0)-B\ge9R/25-2B\ge17R/50.
+\]
+Indeed the first estimate uses \eqref{short}, and the second uses that the triangular weights are at most one.
+
+Each constituent progression meets $I$ in an arithmetic progression if the intersection has at least two terms. Its step is $md$ for some integer $m\ge1$ by intersection of congruences. Let its size be $q\ge3$ and take a middle term $y$. For every multiple $k$ of $m$ with $|k|<s=m\lceil q/2\rceil$ one has $y+kd\in U$. Split the $R$ indices into consecutive blocks of size $s$, with a possibly shorter final block. Split each block by residue modulo $m$. This is an admissible grouping in \eqref{group}, and
+\[
+          J\le m\lceil R/s\rceil\le 2R/q+m\le5R/q
+\]
+since $m(q-1)<2R$. Thus $4R/25\le\rho(y)^2\le5RB/q$ and $q\le32B$. The same final bound holds for $q<3$. Summing gives $17R/50\le32KB$, contrary to $R\ge100KB$.
+
+\subsection*{Few missing dilates}
+For each integer $p\ge2$ write $pU=\{py:y\in U\}$. We claim
+\begin{equation}\label{dilate}
+                        |pU\setminus U|\le 300Kp^2 B .
+\end{equation}
+Consider one progression of length $L\ge6p$ and step $d$. Use $R=p\lfloor L/(3p)\rfloor$, so $L/6\le R\le L/3$. Every term $y$ differs from an interior center by at most $R$ steps. Thus $\rho(y)\le3\sqrt B$ by \eqref{short}, and $\rho(py)\le3p\sqrt B$. It follows that $G(py)\ge R-(1+9p^2)B$.
+
+To count only terms on the desired sublattice, put
+\[
+ J(t)=\sum_{\substack{|k|<R\\p\mid k}}\tau_R(k)r(t+kd),
+ \qquad H(t)=J(t)-G(t)/p .
+\]
+If $v_j$ is the sum defining $b_R$ restricted to indices congruent to $j$ modulo $p$, then
+\[
+ RH(t)=\sum_{j=0}^{p-1}\langle v_j-b_R/p,T_t(v_j-b_R/p)\rangle .
+\]
+Consequently $|H(t)|\le H(0)$. Since $p\mid R$, the restricted weights sum to $R/p$, so $J(0)\le R/p+B$ and $H(0)\le B+B/p$. We obtain
+\[
+ J(py)\ge G(py)/p-H(0)\ge R/p-(9p+1+2/p) B.
+\]
+The weighted count of missing points of $U$ in this restricted window is at most $R/p-J(py)+B\le11p B$. On $|k|\le R/2$ each weight is at least half. Split the $L$ original terms into consecutive pieces of length $\lfloor R/(2p)\rfloor+1$ with a possibly shorter final piece. Use its first term $y$ as center for each piece, so its dilated terms occur in the restricted window within $R/2$ steps of $py$. There are at most $1+2pL/R\le13p$ pieces, giving at most $286p^2B$ missing points. For $L<6p$ count all terms. Summing over the progressions proves \eqref{dilate}.
+
+\subsection*{Entropy of prime exponents}
+It suffices to consider sufficiently large $K$ since the explicit quadratic estimate handles bounded $K$. Put $l=\lceil4\log_2(K+1)\rceil$ and take the first $l$ primes $p_i$, the largest denoted $P$. We have $P\ll l\log(l+1)$. For example $\binom{2a}{a}\ge 4^a/(2a+1)$, while the contribution of each prime to this binomial coefficient is at most $2a$ since each prime power contributes at most one to its valuation by the factorial formula. Thus there are $\gg a/\log a$ primes up to $2a$.
+
+Suppose $V>10^5 K P^2 B$ and let $W=U\setminus\{0\}$, so $|W|\ge V/2$. For a uniform random $x\in W$ form the bit vector $Z=(v_{p_i}(|x|)\bmod 2)_{i=1}^l$. Multiplying by $p_i$ flips just bit $i$. The total variation distance of the law of $Z$ from this flipped law is at most
+\[
+       \frac{|p_i W\setminus W|}{|W|}
+       =\frac{|p_i U\setminus U|}{|W|}<1/10
+\]
+by \eqref{dilate}, since the valuation map cannot increase total variation.
+
+Use entropy in bits. Conditional on the other coordinates let $u$ be the probability of a one at $i$. The expected value of $|1-2u|$ is exactly the total variation distance to the flip, by grouping vectors in pairs. Binary entropy satisfies $h_2(u)\ge1-|1-2u|$ by concavity. Each bit has conditional entropy at least $0.9$ given all the others. The chain rule, conditioning each bit on only its predecessors, gives $\mathcal H(Z)\ge0.9l$.
+
+Conversely, for each progression $a+jd$ use the baseline vector with coordinates $\min(v_{p_i}(|a|),v_{p_i}(d))$ reduced modulo two, taking $v_p(0)=\infty$. A changed bit forces an increased valuation, hence at most one class of $j$ modulo that prime. Indeed if the starting value has lower valuation than the step, an increase is impossible. Otherwise divide out the common prime power. The remaining step is invertible modulo the prime, so this forces a single congruence.
+
+Split the indices of each progression into consecutive pieces of $(K+1)^2$ indices, shortening the last if necessary. Within a piece two distinct indices can both have a changed bit at only $s=o(l)$ of our primes, uniformly. Indeed the product of those primes divides the nonzero index difference, so $s!\le (K+1)^2$. This implies $s=o(l)$ since $s!\ge(s/2)^{\lfloor s/2\rfloor}$ for $s\ge2$. This pair count uses the principle of Gallagher's larger sieve \cite{gallagher}.
+
+Call a nonzero term exceptional if at least $t=\lceil l/100\rceil$ bits have changed. In a piece with $m$ exceptional terms, let $d_i$ count the exceptional terms with changed bit $i$. By Cauchy-Schwarz and counting ordered pairs, taking $s$ to be the maximum shared count or zero,
+\[
+           (mt)^2/l\le \sum_i d_i^2\le ml+m^2s .
+\]
+Hence $m\le20\,000$ for large $K$, since then $s\le l/20\,000$. Even with overlaps the number of pieces is at most $K+K|U|/(K+1)^2$, using each progression's length bound $|U|$. The proportion $\varepsilon$ of $W$ outside all $K$ Hamming balls of radius $t-1$ about the baseline vectors is therefore $O(K/|W|+1/K)=o(1)$, since $|W|\ge V/2>50\,000 K P^2B$ and $P\to\infty$.
+
+Each ball has size at most
+\[
+ \sum_{j=0}^{t-1}\binom lj\le100^{l/100}(1+1/100)^l
+                   <2^{0.081l}.
+\]
+Recording first whether $Z$ lies in their union and then its value gives
+\[
+ \mathcal H(Z)\le1+\log_2(K\,2^{0.081l})+\varepsilon l
+                         \le (0.331+o(1))l.
+\]
+This contradicts the lower bound. Hence $V\ll K P^2 B$, completing Theorem~\ref{pd}.
+
+\subsection*{A consequence for cosine sums}
+For a nonempty finite set $T$ of positive integers put $E=|T\triangle U|$. Write $M=-\min_{\theta\in\R}\sum_{a\in T}\cos(a\theta)$. Then
+\[
+ M+E\gg \frac{|T|}{K\Lambda(K)^2},\qquad
+ M+E\gg\frac{|T|}{K}\quad\text{for a common step}.
+\]
+Indeed $r=\one_{T\cup(-T)}+2M\one_{\{0\}}$ has nonnegative Fourier polynomial. It has the required Hilbert space representation by taking $f$ to be the square root of this polynomial in $L^2$ of the circle with probability measure, using the real inner product and multiplication by $e^{it\theta}$ for the isometries. In particular $r(0)\ge1$. Use $U\cup(-U)$, with $2K$ progressions, $B=2(M+E)$ and $V=2|T|+2M$. Apply Theorem~\ref{pd} in both cases since $\Lambda(2K)\ll\Lambda(K)$.
+
+
+\section{How long can one progression be?}\label{runs}
+
+Write $r(t)$ for the number of ordered representations of $t$ in $A-A$, so $V=n^2$. The next assertion treats lengths in the same question of S\'ark\"ozy and S\'os. The initial-interval estimate of Plasma AI \cite{plasma} already gives the exponent $5/3$ for uniquely represented $1,\ldots,L$, with an explicit leading coefficient $3+2\sqrt2$. We give a smaller asymptotic upper constant and treat a translated progression under the Sidon hypothesis.
+
+\begin{theorem}\label{long}
+For any positive integer $d$, if each of $d,2d,\ldots,Ld$ has exactly one ordered representation as a difference, then
+\[
+                         L\le \big((9/(2\pi))^{2/3}+o(1)\big)n^{5/3}.
+\]
+Other differences can have arbitrary multiplicity. If $A$ is Sidon, every arithmetic progression in $D^+(A)$, with any starting point and positive integer step, has length
+\[
+                         L\le \big(2(9/(2\pi))^{2/3}+o(1)\big)n^{5/3}.
+\]
+Both estimates are uniform as $n\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Use $G,\rho$ with step $d$ and put $B=n-1$. In the initial case take $1\le R\le L$, $Q=L-R+1$. Then $G(0)=R+B$ since every nonzero shift in that central average has exactly one representation. For $|k|\le Q$ all shifts in the window at $kd$ have at least one representation. Thus $\rho(kd)^2\le B$.
+
+For a translated progression in the Sidon case take $1\le R\le L/2$ and $Q=L-2R+1$. We have $G(0)\le R+B$ by the Sidon hypothesis, and $G(0)\ge R$ since $G$ is at least $R$ on the interior of the progression. Every $kd$ with $|k|\le Q$ is the difference of two interior terms, each having $\rho\le\sqrt B$. Thus $\rho(kd)^2\le4B$.
+
+Write $C_0=1,4$ respectively. An elementary finite estimate follows from the triangle inequality on each shell $(j-1)Q<|k|\le jQ$. Namely $\rho(kd)\le j\sqrt{C_0B}$, so
+\[
+               Rn^2\ge2Q\sum_{j\ge1}(R-C_0 B j^2)_+.
+\]
+For a sharper asymptotic bound we use the one-dimensional Nash inequality with its sharp constant \cite{nash}. We prove the version needed here. For a nonzero, nonnegative, continuous piecewise linear function $u$ of compact support let
+\[
+ s=\int u,\quad m=\int u^2,\quad e=\int (u')^2,\quad M=\max u.
+\]
+By Cauchy-Schwarz and integration on the two sides of a maximum,
+\[
+ \sqrt{e(Ms-m)}\ \ge\ \int |u'|\sqrt{u(M-u)}
+     \ \ge\ 2\int_0^M\sqrt{x(M-x)}\,dx=\pi M^2/4.
+\]
+Indeed, apply the fundamental theorem to a primitive of $\sqrt{x(M-x)}$ composed with $u$ on each side. No monotonicity is required. Minimizing $M^4/(Ms-m)$ over $M>m/s$ gives $M=4m/(3s)$ and hence
+\[
+ s^2\ge c\,m^{3/2}/\sqrt e,\qquad c=4\pi/(3\sqrt3).
+\]
+For a nonnegative nonzero finitely supported sequence $h$ on the integers, interpolate $h(b+jd)$ linearly in $j$ on each residue class $b$ modulo $d$. Each class has mass $s_b$ equal to its discrete mass. The energies $e_b$ sum to $e=\|h-T_d h\|_2^2>0$, and the integrals $m_b$ of the squares sum to $\|h\|_2^2-e/6$, by integrating each linear segment. Summing $m_b\le c^{-2/3}s_b^{4/3} e_b^{1/3}$ by H\"older gives
+\begin{equation}\label{nash}
+ \|h\|_1^2\ge \sum_b s_b^2\ge c(\|h\|_2^2-e/6)^{3/2}/\sqrt e .
+\end{equation}
+
+Suppose $r(a+kd)=1$ for $|k|\le R$, except that a value at zero may be larger. Suppose also that $r(kd)\le1$ for $1\le |k|\le R$. For the initial case take $a=0$, $R=L$. For the translated case take $R=\lfloor(L-1)/2\rfloor$ and let $a$ be the middle term of the first $2R+1$ terms. Lengths one and two are trivial, so we may assume $R\ge1$. Put $f=\one_A$ and form two copies of a smoothed sequence,
+\[
+ w_i=\frac{6i(R+1-i)}{R(R+1)(R+2)}\ (1\le i\le R),\quad
+ g=\sum_i w_i T_{id} f,\qquad h=(g+T_a g)/2 ,
+\]
+extending $w$ by zero elsewhere. The weights sum to one, and $z_i=w_i-w_{i-1}$ has sum zero. On $1\le i\le R+1$ it equals $6(R+2-2i)/(R(R+1)(R+2))$, giving
+\[
+                    \sum_i z_i^2=\frac{12}{R(R+1)(R+2)}.
+\]
+We have $\|h\|_1=n$ and $\|h\|_2^2\ge\langle g,T_a g\rangle\ge1$. To bound $e$ put $v=\sum_i z_iT_{id} f$ and $u=\sum_i |z_i|T_{id} f$. Adding a nonnegative square gives
+\begin{align*}
+ e&\le\|(v+T_a v)/2\|_2^2+\|(u-T_a u)/2\|_2^2\\
+  &=\sum_{z_i z_j>0}|z_i z_j|r((j-i)d)
+       -\sum_{z_i z_j<0}|z_i z_j|r(a+(j-i)d)\\
+  &\le B\sum_i z_i^2 .
+\end{align*}
+Indeed $v=g-T_d g$, so the first square equals $e$. In the expansion the two sums over ordered pairs have equal total weights by $\sum_i z_i=0$. In the first sum $r$ is at most one except for the diagonal excess $B=n-1$, and in the second $r$ is at least one.
+
+Along any sequence with $L/n^{5/3}$ bounded away from zero, $e=o(1)$ uniformly. Thus \eqref{nash} gives
+\[
+ n^2\ge(c-o(1))R^{3/2}/\sqrt{12B},\qquad
+ R\le \big((9/(2\pi))^{2/3}+o(1)\big)n^{5/3}.
+\]
+The two choices of $R$ give the stated bounds.
+\end{proof}
+
+A stability version follows from the same expansion. Let $f\ge0$ be any nonzero finitely supported sequence on $\Z$, $r(t)=\langle f,T_t f\rangle$, $V=\|f\|_1^2$, and let
+\[
+ B_+=\sum_{|k|\le R}(r(kd)-1)_+,\qquad
+ B_-=\sum_{|k|\le R}(1-r(a+kd))_+,\qquad B=B_++B_-.
+\]
+Then $\|h\|_2^2\ge 1-B_-\sum_i w_i^2$ and $e\le B\sum_i z_i^2$. For either kernel the absolute weight of any one lag is bounded by its sum of squares by Cauchy-Schwarz. In particular when $R\to\infty$ and $B=o(R)$, the same argument gives
+\[
+                 R\le\big((9/(2\pi))^{2/3}+o(1)\big)(V^2B)^{1/3}.
+\]
+Here $B>0$ since $e>0$, and $\sum_i w_i^2=O(1/R)$. This allows missing differences on the target progression and excess representations at the central shifts.
+
+\subsection*{Prescribing positive differences}
+
+The next construction starts with a cyclic perfect difference set. It gives a finite bound in terms of the requested distances. For related work on infinite perfect difference sets see Cilleruelo and Nathanson \cite{cn}.
+
+\begin{proposition}\label{lower}
+Let $P$ consist of $m$ residues modulo $v\ge1$, with every nonzero residue appearing exactly once as an ordered difference. For every finite set $F$ of positive integers, there is an integer Sidon set $C$ with $F\subseteq D^+(C)$ and
+\begin{equation}\label{targets}
+ |C|\le m + 2\left\lfloor\frac{1}{v}\sum_{k\in F}\min(k,v)\right\rfloor.
+\end{equation}
+In particular, for $m=q+1$, $v=q^2+q+1$ and $L^2\le q^3$, at most $2q+1$ marks suffice for $F=\{1,\ldots,L\}$.
+\end{proposition}
+\begin{proof}
+Cut the circle at a uniform residue $c$, lifting each $x$ to the representative of $x-c$ in $\{0,\ldots,v-1\}$. Equality of two positive integer differences forces equality of the ordered pairs modulo $v$, so the lift is Sidon. A distance $k<v$ is missing precisely when its directed pair wraps around the cut. This happens at $k$ cuts, since the lifted endpoint then lies in $\{0,\ldots,k-1\}$. Distances $k\ge v$ are always missing. Some cut therefore misses at most the floor in \eqref{targets}.
+
+For each missing $k$ in turn, if still absent, insert $T,T+k$ with $T>2\max C+k$, starting with the lifted set and taking $\max\varnothing=0$ here. The new cross differences exceed both the old diameter and $k$. They are distinct within each list, and equality between lists would force an old difference $k$. Thus every insertion preserves the Sidon property. For the last assertion $L\le q^2$, so $L(L+1)\le q^3+q^2\le qv$. Apply \eqref{targets}.
+\end{proof}
+
+One may keep the marks much closer together. With $b$ current marks, a missing distance $k$ can be inserted by taking $0\le T<(b+1)^3$. The $2b$ centers $x-\delta$ with $x$ old and $\delta\in\{0,k\}$ are distinct since $k$ is missing. New cross distances are absolute distances of $T$ from these centers. Exclude $T=x+y-z-\delta$ for old $x,y,z$, at most $b^2(b+1)$ values by interchanging $x,y$. This excludes every center and every collision with an old positive difference. Exclude $T=x+k,x-2k$ too, at most $2b$ possibilities, to avoid cross distances equal to $k$. Finally exclude the midpoints of distinct centers, at most $\binom{2b}{2}$ values. The total is at most $b^3+3b^2+b<(b+1)^3$. The same exclusions for a single new mark need only one center per old mark and no constraint involving $k$. Thus padding to any larger size $n$ is possible with all marks in $[0,\max(v,n^3+\max F)]$, taking $\max\varnothing=0$.
+
+\begin{corollary}\label{construct}
+For a finite set $F$ of positive integers let $S_F=\sum_{k\in F} k$. As $S_F\to\infty$, a Sidon set with
+\[
+               |C|\le (3/2^{1/3}+o(1)) S_F^{1/3}
+\]
+suffices to realize every distance in $F$. For every sufficiently large $n$, there is an $n$-element Sidon set of diameter $O(n^3)$ with an initial run of positive differences of length at least
+\[
+                  \big(2/(3\sqrt3)-o(1)\big)n^{3/2}.
+\]
+\end{corollary}
+\begin{proof}
+Choose a prime $q\sim(4S_F)^{1/3}$ by the prime number theorem. Singer's construction \cite{singer} gives a perfect difference set of $q+1$ residues modulo $q^2+q+1$. Hence \eqref{targets} gives at most $q+1+2S_F/(q^2+q+1)$ marks, as claimed. For any fixed $0<c<2/(3\sqrt3)$ take $L=\lfloor c n^{3/2}\rfloor$ and $F=\{1,\ldots,L\}$. The bound becomes $(3c^{2/3}/2^{2/3}+o(1))n<n$ for large $n$. Use the closer placements and pad to $n$, noting that $v=O(n^2)$ and $L=O(n^{3/2})$. Let $c$ approach $2/(3\sqrt3)$ from below.
+\end{proof}
+The gap between exponents $3/2$ and $5/3$ remains open in these arguments.
+
 \section*{Scope, verification and AI use}
 
 The proof leaves open the optimal rate under power-saving loss. It does not provide a quantitative estimate for every list covered by the earlier obstruction in \cite{rectangle}. The restriction $m\ge2$ ensures a nonlocal kernel. For $m=1$ the power would be two and the operator would be local.
 
-The \href{https://github.com/alchemist2014/left-to-solve-research/tree/fourier-gap-v1/additive/fourier-gap}{verification archive} includes eight Lean theorems. These cover the choice of a gap, mass within twice the interval radius, a finite weighted inequality, vanishing on the gap and the real transfer estimate for $\alpha=1$. The separate cyclic check tests all $2\,032$ nonempty subsets for orders 3 through 10, including $50\,800$ signed identities and $8\,128$ identities with nonunit coefficients. It also tests 100 half-period returns on larger cycles. These are finite analogues. The Fourier inversion, recurrence argument and full theorem are written proofs.
+The accompanying verification archive includes 44 Lean theorems in six files. They check the choice of a gap, a mass estimate, vanishing on the gap, a transfer inequality for $\alpha=1$, finite grouping, crossing and dilation estimates, a sieve inequality, propagation of bounds, and the kernel mass, slope norm and algebra for orthogonal translated copies. The file \texttt{Repair.lean} proves the finite cardinality bound of Proposition~\ref{lower} given a perfect cyclic seed, including the floor in \eqref{targets} and the $2q+1$ consequence. The closer placements, Singer input, asymptotics, entropy and continuous analysis are outside the formalization.
 
-The author directed the research. OpenAI Codex (GPT-6) developed the arguments, code, partial Lean formalization and manuscript. Separate AI passes examined the proof and designed the cyclic checks. Independent human review has not been confirmed.
+Four finite checks accompany the paper. The cyclic suite covers $2\,032$ nonempty subsets for orders 3 through 10, including $50\,800$ signed identities and $8\,128$ identities with nonunit coefficients. The grouped estimates include $409\,500$ partition tests and $2\,112$ mixed-step unions. The length suite examines every subset of $\{0,\ldots,10\}$ containing zero and at least two marks, including $4\,123$ initial runs and $1\,074$ progressions in the positive differences of Sidon sets. A separate example uses a cyclic seed of $510$ marks modulo $259\,591$. A cut at $157\,852$ misses $159$ differences through $12\,200$. Adding $318$ marks gives an $828$-element integer Sidon set with every difference from 1 to $12\,200$, verified by enumerating all ordered pairs. The final suite tests all $33\,312$ target sets $F\subseteq\{1,\ldots,v+2\}$ in three examples with $v=3,7,13$, checking every cut and using the closer placements.
 
-\begin{thebibliography}{9}
+The author directed the research. OpenAI Codex (GPT-6) developed the arguments, code, partial Lean formalization and manuscript. Separate AI passes examined the proof and designed the finite checks. Independent human review has not been confirmed.
+
+\begin{thebibliography}{99}
 \bibitem{davis} C.~Davis, \href{https://github.com/1337isnot1337/solved-conjectures/tree/830dca49cbc4ed0c1908702b8ac194e28962661e/results/johnson-nearly-sidon-blocks}{Arbitrarily slow growth of the block count in almost maximal sumsets}, GitHub, commit \texttt{830dca49c} (2026).
 \bibitem{ess} P.~Erd\H{o}s, A.~S\'ark\"ozy and V.~T.~S\'os, \href{https://doi.org/10.1006/jnth.1994.1040}{On sum sets of Sidon sets, I}, \emph{J. Number Theory} 47 (1994), 329 to 347. Problem 5, p.~346.
 \bibitem{prior} J.~Johnson, \href{https://doi.org/10.5281/zenodo.24808802}{How many blocks can the sums of a nearly Sidon set form?}, preprint, version 2 (2026).
 \bibitem{weighted} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25138893}{When nearly maximal weighted sumsets fill arithmetic progressions}, version 2 (2026).
 \bibitem{rectangle} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25168371}{Bounded unions of progressions cannot approximate nearly maximal sums of prime dilates}, version 8 (2026).
 \bibitem{kw} M.~Kwa\'snicki, \href{https://arxiv.org/abs/1507.07356}{Ten equivalent definitions of the fractional Laplace operator}, arXiv:1507.07356.
+\bibitem{ss} A. S\'ark\"ozy and V. T. S\'os, On additive representation functions, in \emph{The Mathematics of Paul Erd\H{o}s I}, 1997, \S6, Problem 6.1. \href{https://doi.org/10.1007/978-3-642-60408-9_11}{Chapter}.
+\bibitem{singer} J. Singer, A theorem in finite projective geometry and some applications to number theory, \emph{Trans. Amer. Math. Soc.} 43 (1938), 377 to 385. \href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{Article}.
+\bibitem{cn} J.~Cilleruelo and M.~B.~Nathanson, \href{https://arxiv.org/abs/math/0609244}{Perfect difference sets constructed from Sidon sets}, \emph{Combinatorica} 28 (2008), 401 to 414.
+\bibitem{vone} J.~Johnson, \href{https://doi.org/10.5281/zenodo.25169535}{A Fourier gap bound for the block count of nearly maximal sumsets}, version 1 (2026).
+\bibitem{cyclic} J.~Johnson, \href{https://doi.org/10.5281/zenodo.24765309}{Local difference patterns and square gaps in cyclic Sidon sets}, preprint (2026).
+\bibitem{plasma} Plasma AI, \href{https://erdosproblems.ai/wiki/research/small_maximal_sidon_attack/consecutive_differences}{A bound on consecutive uniquely represented differences}, research note L239.
+\bibitem{bt} A.~Bernshteyn and M.~Tait, \href{https://arxiv.org/abs/1901.09411}{Improved lower bound for difference bases}, arXiv:1901.09411.
+\bibitem{ruzsa} I.~Z.~Ruzsa, \href{https://doi.org/10.4064/aa111-2-6}{Negative values of cosine sums}, \emph{Acta Arith.} 111 (2004).
+\bibitem{bedert} B.~Bedert, \href{https://arxiv.org/abs/2509.05260v2}{Polynomial bounds for the Chowla cosine problem}, arXiv:2509.05260v2.
+\bibitem{gallagher} P.~X.~Gallagher, \href{https://doi.org/10.4064/aa-18-1-77-81}{A larger sieve}, \emph{Acta Arith.} 18 (1971), 77 to 81.
+\bibitem{nash} E.~A.~Carlen and M.~Loss, \href{https://doi.org/10.1155/S1073792893000224}{Sharp constant in Nash's inequality}, \emph{Int. Math. Res. Notices} (1993).
 \end{thebibliography}
 \end{document}
