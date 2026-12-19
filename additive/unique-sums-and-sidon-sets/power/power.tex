@@ -1,0 +1,701 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{124F56}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={A power saving for bounded sum multiplicity under a difference constraint},pdfauthor={alchemist2014}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\setlength{\emergencystretch}{2em}
+\title{\textbf{A power saving for bounded sum multiplicity under a difference constraint}}
+\author{\texttt{alchemist2014}}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $h_g(n)$ be the size of a largest $B_2[g]$ subset guaranteed
+in any $n$-element set of integers in which every positive difference
+has at most two representations. For every fixed $g$ we show
+$h_g(n)=O_g(n^{1-1/450})$. This gives a polynomial saving for
+the $B_2[2]$ question of S\'ark\"ozy and S\'os. More generally,
+for every fixed $\eta<1/8$ there is a power saving uniform for
+$1\le g\le n^\eta$. At $g\le n^{1/8}$ we obtain
+$h_g(n)=O(n/\sqrt{\log n})$. In all cases the examples fit inside an
+interval of length $O(n^{5/2})$. We use signed coordinate vectors,
+a code determining the signs and a second code chosen by deleting
+collisions of differences. We also locate the limit of one counting
+estimate in this construction. The sharp order remains open.
+\end{abstract}
+
+\section{Statement and background}
+Call a finite set $A\subset\Z$ admissible when for every $d>0$
+at most two ordered pairs in $A^2$ have difference $d$.
+A set is $B_2[g]$ if every integer has at most $g$ representations
+as $a+b$ with $a\le b$ in the set. Thus doubles count once.
+Write
+\[
+ h_g(n)=\min_{\substack{A\text{ admissible}\\ |A|=n}}
+ \max\{\card B:B\subseteq A,\ B\text{ is }B_2[g]\}.
+\]
+S\'ark\"ozy and S\'os \cite[Problem 6.3]{ss} ask for the guarantee
+when $g=1$ and $g=2$. The second case is our main motivation.
+Lewko and Lewko \cite[Corollary 10 and proof of Theorem 22]{ll}
+gave a signed construction excluding a positive proportion for
+fixed $g$. The relevant argument uses a slice of their construction.
+An earlier project preprint \cite[Theorem 1 and Section 5]{prior}
+gives $O_g(n\log\log n/\log n)$ for all fixed $g$ using
+Walsh rows and polynomial evaluations. For $g=1$ that preprint
+already gives the stronger estimate $O(n^{5/6}(\log n)^{1/6})$.
+Its lower bound for $g=2$ is $\gg n^{7/10}(\log n)^{1/5}$.
+
+\begin{theorem}\label{main}
+The following bounds hold.
+\begin{enumerate}
+\item For all positive integers $n,g$,
+\[
+ h_g(n)\ll (1+g)n^{1-153/68663}.
+\]
+In particular $153/68663>1/450$.
+\item For every $0\le\eta<1/8$ there is $\delta(\eta)>0$ such that
+$h_g(n)\ll_\eta n^{1-\delta(\eta)}$ whenever $1\le g\le n^\eta$.
+\item Uniformly for $1\le g\le n^{1/8}$ and $n\ge2$,
+$h_g(n)\ll n/\sqrt{\log n}$.
+\end{enumerate}
+For each assertion the parent set can be taken inside
+$[0,Cn^{5/2}]$ with an absolute constant $C$.
+\end{theorem}
+
+We first prove the two results with varying $g$ by counting
+collisions of two ordered differences. These already imply a
+power saving for every fixed cap. To get the explicit exponent
+in part 1 we allow two representations and delete obstructions
+to the bound of two. All logarithms below are to base two.
+
+\section{The two codes}
+Let $q\ge2$ be an integer. At each of $D$ positions choose a type
+$b_i\in\{1,2\}$. The row alphabet is $\F_2^{b_i}$.
+The word alphabet is $\cH_i=(\Z/q\Z)^{b_i}$, of size
+$H_i=q^{b_i}$. Write $B=\sum_i b_i$,
+$\cH=\prod_i\cH_i$, $H=q^B$ and $H_S=\prod_{i\in S}H_i$.
+Choose a row code $\cR\subseteq\prod_i\F_2^{b_i}$ of size $R$
+and a word code $\cC\subseteq\cH$. We will use a binary linear
+row code. The word code need not be linear.
+
+For each nonzero binary test vector $r\in\F_2^{b_i}$, use the test
+$\ell_r(m)=\sum_j r_jm_j\bmod q$, using representatives zero and
+one for $r_j$. For type two these tests are $x,y,x+y$.
+For local row $u$ and local word $m$, place in the block for $r$
+the signed unit vector
+\[
+ (-1)^{u\cdot r}e_{\ell_r(m)}.
+\]
+Here the dot product in the sign is binary, and the $q$ unit vectors
+are indexed by $\Z/q\Z$. Use disjoint blocks for all positions and
+tests. Interpret the resulting vector for a row $U$ and a word $M$
+as the digits of an integer $W(U,M)$ in base five, with negative
+digits allowed. Equality of two differences or sums is equivalent
+to equality of the digit vectors. In fact after subtraction each
+coefficient has absolute value at most four, so a least nonzero
+coefficient could not vanish modulo five. Individual marks are
+distinct by the coordinate tests. A common translation may be used
+to make all marks positive.
+
+For rows $U,V$ set $I(U,V)=\{i:U_i\ne V_i\}$, and write
+$d(U,V)=|I(U,V)|$, $s(U,V)=\sum_{i\in I(U,V)}b_i$.
+We require two properties:
+\begin{enumerate}
+\item[(i)] $s(U,V)>B/2$ for distinct rows.
+\item[(ii)] For each distinct pair of rows the projection of
+$\cC$ onto $I(U,V)$ is injective.
+\end{enumerate}
+The second says that every nonzero row difference and every
+nontrivial word pair differ simultaneously somewhere.
+
+\begin{lemma}\label{recover}
+Assume (i) and (ii). In a nonzero difference of two marks:
+\begin{enumerate}
+\item If the words agree, the representation is unique.
+\item If the words differ, the difference determines a record of the
+two words that, together with either word, determines the other.
+For each ordering of a fixed pair of distinct words there is at most
+one representation.
+\item All representations either use equal rows within each pair
+or use the very same ordered pair of distinct rows throughout.
+\end{enumerate}
+Here and below the record distinguishes equal words from unequal ones.
+\end{lemma}
+\begin{proof}
+Sum the entries in each signed test block of the integer difference.
+This gives the difference between the two signs. At any position
+where the local rows differ, the tests where the signs differ
+determine both ordered rows there. For type one this is the single
+test. For type two exactly two tests differ, and any two distinct
+nonzero binary tests form a basis. By (i), any two distinct rows
+have to differ somewhere on this set of positions if it has weight
+above $B/2$. Thus the ordered global rows are identified whenever
+they differ. If every sign difference is zero the two rows agree.
+
+For each test record the unordered pair of symbol values when
+they differ, and a blank otherwise. Exactly two digit locations
+are nonzero in the former case. In the latter case there are zero
+or one. Thus the record is determined, and knowing one word recovers
+all tests of the other. In particular distinct unordered pairs
+with the same record are disjoint. A position is called visible
+when the local words differ. At each visible position at least
+$b_i$ tests are nonblank, since any two of $x,y,x+y$ determine
+$(x,y)$. On a specified ordering of the words the nonblank tests
+recover both signs there and hence both local rows. By (ii)
+the visible positions distinguish all global rows.
+
+Finally if the words are identical, the rows differ. In each position
+where the rows differ, the tests with different signs reveal the
+common symbol values. They determine the local word and (ii)
+recovers the global word. This proves the claims.
+\end{proof}
+
+\begin{lemma}\label{sums}
+If the parent $\{W(U,M)\}$ is admissible then
+\[
+ h_g(R|\cC|)\le |\cC|+
+   g\sum_{\{U,V\}\subset\cR,\ U\ne V}H q^{-d(U,V)} .
+\]
+\end{lemma}
+\begin{proof}
+For fixed distinct rows, consider sums on a common word.
+In a position where the rows differ the test contributions
+cancel on every differing sign. At type one nothing remains.
+At type two just one test remains. Thus there are at most
+$H q^{-d(U,V)}$ possible sum values. If a $B_2[g]$ subset
+contains $t_M$ marks with word $M$, then
+$\sum_M t_M\le |\cC|+\sum_M\binom{t_M}2$.
+Counting these pairs by rows gives the result.
+\end{proof}
+
+\section{A first deletion argument}
+\begin{lemma}\label{first}
+Let the row code be binary linear and satisfy (i).
+Let $K\le H$ be positive. If
+\[
+ K\sum_{U\in\cR\setminus\{0\}}q^{-s(U,0)}
+      +2R^2 2^D K^3/H^2\le 1/2,
+\]
+there is a word code of size at least $K/2$ satisfying (ii)
+and giving an admissible parent.
+\end{lemma}
+\begin{proof}
+Select each word independently with probability $K/H$.
+For each nonzero row $U$, at most $H^2 q^{-s(U,0)}$ distinct-word
+pairs agree on $I(U,0)$. These supports suffice by linearity.
+Delete one word from each such selected pair.
+
+For fixed local row the $H_i$ local marks form a Sidon set.
+Indeed any nonzero difference has enough nonblank tests to recover
+the ordered pair of symbols. For any two Sidon sets of size $h$
+the sum of squares of the representation counts of differences
+from the first to the second is at most $2h^2-h$. Equating two
+cross differences amounts to equating one internal difference
+from each set. Zero contributes $h^2$ and all other values together
+contribute at most $h(h-1)$. Thus by Cauchy--Schwarz, for four
+specified local rows at most $2H_i^2$ ordered word quadruples
+give equal differences.
+
+By Lemma~\ref{recover} there are at most $2R^2$ choices of the
+four global rows of a collision, either two equal-row pairs or
+one repeated ordered row pair. The row assertion uses only (i).
+The number of ordered quadruples of four distinct words to exclude
+is therefore at most $2R^2 2^D H^2$. Delete one word per selected
+quadruple. The displayed hypothesis bounds both expected deletion
+counts together by $K/2$. The remaining code has size at least
+$K/2$ in some outcome. By Lemma~\ref{recover} a nonzero difference
+has at most two representations, since only one unordered pair
+of distinct words can now occur.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 2]
+Use $D$ even with equal numbers of the two types. Thus $B=3D/2$.
+Choose $0<\epsilon<1/4$ so that
+$7/8+\epsilon<(1-\eta)(1-2\epsilon)$, equivalently
+$\epsilon<(1/8-\eta)/(3-2\eta)$.
+A uniform random row has expected nonzero count $5D/8$ and
+expected weight $D$. For a sufficiently small constant $\beta>0$
+there is a binary linear code of dimension $\lfloor\beta D\rfloor$
+in which all nonzero rows have
+\[
+ d(U,0)\ge(5/8-\epsilon)D,\qquad
+ s(U,0)\ge(1-\epsilon)D.
+\]
+Indeed take a random binary matrix with independent uniform entries.
+Each nonzero message has a uniform image. For a sum $X$ of the
+independent contributions to either weight, Markov's inequality
+bounds the probability of falling below $\mathbb E X-\epsilon D$
+by $2^{-t\epsilon D}\mathbb E 2^{-t(X-\mathbb E X)}$.
+The logarithm of the expectation is $O(t^2 D)$ by Taylor expansion
+at zero since each centered term is bounded. Choose a small fixed
+$t>0$, then use the union bound over messages. The weight bounds
+also ensure injectivity.
+
+Take a sufficiently large fixed $q$ and $K=q^{(1-2\epsilon)D}$.
+The first deletion cost in Lemma~\ref{first} is bounded by
+$2^{\beta D}q^{-\epsilon D}$, the second by
+$2^{1+(1+2\beta)D}q^{-6\epsilon D}$. Trim the resulting code to
+$\lfloor K/2\rfloor$ words. For $n\le R\lfloor K/2\rfloor$
+and $g\le n^\eta$, the second term of Lemma~\ref{sums} is at most
+\[
+ (RK)^\eta R^2 q^{(7/8+\epsilon)D}=o(K)
+\]
+by the choice of $\epsilon$ and sufficiently large $q$. Take the
+first even $D$ in this construction with the prescribed product
+at least $n$ and retain any $n$ marks. Successive product sizes have
+bounded ratio. Since $\log R=\beta D+O(1)$, we may take
+\[
+ \delta(\eta)=\frac{\beta}{\beta+(1-2\epsilon)\log q}.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 3]
+Let $T=\log n$ be large and take $R=4^j$ maximal with
+$R\le\sqrt T/8$. Use $R-1$ positions of each type.
+For rows use messages in $\F_4^j$, also viewed as $2j$ binary
+coordinates. Take all nonzero binary linear forms for type one and
+all nonzero $\F_4$-linear forms for type two, identifying $\F_4$
+additively with $\F_2^2$. The code is binary linear.
+Every nonzero message has nonzero counts $R/2$ and $3R/4$
+in the two types, respectively, by counting the forms vanishing on it.
+Thus $D=2(R-1)$, $B=3(R-1)$, $d=5R/4$ and $s=2R$ for all row pairs.
+
+Set $\ell=\lceil(T+2R)/(2(R-1))\rceil$, $q=2^\ell$, $K=n$.
+In Lemma~\ref{first} the first term is at most
+$R2^{T-2R\ell}=o(1)$ and the second at most
+$2R^2 2^{2(R-1)+3T-6(R-1)\ell}=o(1)$.
+For example these two bounds are at most
+$R2^{-(T+2R^2)/(R-1)}$ and $2R^2 2^{-4R-2}$, respectively.
+Here $H\ge 2^{3T/2+3R}$, and we can retain
+$\lceil n/R\rceil\le n/2$ words for large $n$.
+If $g\le n^{1/8}$ the added term
+in Lemma~\ref{sums} is at most
+\[
+ R^2 2^{T/8+(7R/4-3)\ell}=o(n/R).
+\]
+Indeed $(7R/4-3)\ell\le(7/8-5/(8(R-1)))(T+4R)$
+and $T\ge64R^2$, so the ratio to $n/R$ is at most
+$R^3 2^{-73R/2}$. Truncate to $n$ marks.
+Since $R>\sqrt T/32$ this proves the endpoint bound.
+\end{proof}
+
+\section{Counting three representations}\label{sec:explicit}
+We now prove part 1. Fix $q=13$ and use $D/2$ positions of each
+type. For a positive integer $j$ put
+\[
+ \begin{gathered}
+ D=20000j,\quad A=68510j,\quad b=153j,\quad t=11528j,\quad s=18516j,\\
+ K=2^A,\quad R=2^b,\quad H=13^{3D/2}.
+ \end{gathered}
+\]
+These parameters will be used for large $j$ only.
+
+\paragraph{Choosing the rows.}
+For $z=161/200$ and $y=87/100$, take a random binary matrix
+as before on $b$ message bits. The expected sums over the
+nonzero messages of $z^{d(U,0)}$ and $y^{s(U,0)}$ are bounded
+respectively by
+\[
+ R\left(\frac{(1+z)(1+3z)}8\right)^{D/2},
+ \qquad
+ R\left(\frac{(1+y)(1+3y^2)}8\right)^{D/2}.
+\]
+The ratios of these bounds to $z^t$ and $y^s$, respectively, are
+strictly below one at $j=1$ and are raised to the $j$th power
+in general. Thus for large $j$ some matrix gives both sums strictly
+less than the respective thresholds. In particular the matrix is
+injective and every nonzero row has weight above $s>B/2$.
+Since $1/q<z,y<1$, raising each sum to the corresponding power
+above one gives
+\begin{equation}\label{moments}
+ \sum_{U\ne0}q^{-d(U,0)}<q^{-t},\qquad
+ \sum_{U\ne0}q^{-s(U,0)}<q^{-s}.
+\end{equation}
+Here we use $\sum x_i^p\le(\sum x_i)^p$ for nonnegative terms
+and $p\ge1$.
+
+\paragraph{Choosing the words.}
+Select words independently with probability $\lambda=K/H$.
+By the second inequality of \eqref{moments}, the expected cost
+of enforcing (ii) is at most $K^2 q^{-s}=o(K)$.
+By Lemma~\ref{recover}, a triple of distinct representations
+of one nonzero difference must, after this deletion, use either
+four or six distinct words. Indeed distinct unordered word pairs
+in the record are disjoint, and each such pair can occur at most
+twice, once in each order. Count the possible remaining obstructions
+in the original sample to retain independence of the sampling events.
+
+\paragraph{Four distinct words.}
+Here two representations reverse the same pair of distinct words.
+Fix the rows of the three representations. There are at most $R^3$
+choices if each uses a single row, and at most $R^2$ choices when
+one ordered pair of distinct rows occurs throughout.
+At each position put $h=H_i$ and $l=b_i$.
+We bound the number of ordered local word quadruples compatible
+with the three representations by $c_l h^2$, where $c_1=2$ and
+$c_2=14/13$.
+
+If each representation uses a single row, a blank position gives
+$h^2$ choices. At a visible position a reversal requires opposite
+signs between the first and second rows on every nonblank test.
+Consequently there must be two different local rows, and all tests
+where their signs agree must be blank. Given the first local word
+there are at most $q-1$ choices for the second, since in type two
+one agreeing test is prescribed. In type one there are only $q$
+symbols in total. The third ordered pair of words at this position
+is fixed by the nonzero local difference and its row.
+Thus the local count is at most $h^2+h(q-1)$.
+
+Now suppose all three representations have the same ordered pair
+of distinct global rows. At positions where the local rows agree a
+reversal forces a blank, giving at most $h^2$ choices. Where the
+local rows differ a blank has at most $h$ choices, since the tests
+where the signs differ recover the common symbol. A visible reversal
+again requires every agreeing test to be blank. For the third
+representation the $l$ differing tests each give at most two choices
+of ordering of their two symbols. These tests determine the local
+words. The bound here is $h+2^l h(q-1)$. All the stated counts
+are at most $c_l h^2$. Thus deleting one word per such configuration
+has expected cost at most
+\[
+ O\left(R^3\lambda^4 H^2(2\cdot14/13)^{D/2}\right)=o(K).
+\]
+
+\paragraph{Six distinct words, equal rows within each representation.}
+Fix the common set $S$ of visible positions. In both six-word
+arguments $S$ is nonempty, since the words within each pair differ.
+We may add the empty term after interpolation to bound the sum by a
+product. At most $HH_S$
+ordered word pairs have this set of visible positions.
+For each choice of the three rows the number of word sextuples is
+at most $H^3/H_S$. At a blank position there are $h^3$ choices,
+and at a visible one the first ordered pair determines the other
+two by the local Sidon property, giving at most $h^2$ choices.
+
+For each $S$ either delete one word per selected pair of this
+support or one per selected offending sextuple of this support,
+using the smaller expected bound. The expected cost is at most
+\[
+ \min(\lambda^2 H H_S,\ R^3\lambda^6 H^3/H_S)
+ \le R^2\lambda^{14/3}H^{7/3}H_S^{-1/3}.
+\]
+We used the geometric mean with weights $1/3,2/3$. Summing over $S$
+costs at most
+\begin{equation}\label{six}
+ R^2\lambda^{14/3}H^{7/3}
+      \prod_{i=1}^D (1+H_i^{-1/3})=o(K).
+\end{equation}
+
+\paragraph{Six distinct words, different rows.}
+This time make the choice of deletion rule for each $S$ and
+each fixed ordered pair of distinct global rows.
+At a position where the rows agree the same local counts hold.
+Where the local rows differ, a blank contributes at most $h$
+choices and a visible position at most $4^l h^2$. Indeed the
+first local word pair determines the observation, and each of the
+other two representations has at most $2^l$ choices by the differing
+tests. The bound on the first pair is still $HH_S$.
+After the same interpolation and summation over $S$, the local factor
+in \eqref{six} for a differing position is replaced by
+\[
+ h^{-4/3}+4^{2l/3}h^{-1/3}\le 1+h^{-1/3}
+ \qquad(h=13^l,\ l=1,2).
+\]
+The factor $R^2$ now comes from summing over the ordered row pair.
+The total is again $o(K)$.
+
+\paragraph{Conclusion.}
+All deletions together cost $o(K)$ in expectation, so for large $j$
+we may retain exactly $K/2$ words and obtain an admissible parent.
+The first inequality in \eqref{moments} and linearity bound the
+sum over pairs of rows in Lemma~\ref{sums} by $RHq^{-t}/2=o(K)$.
+Therefore the largest $B_2[g]$ subset has size $O((1+g)K)$.
+For arbitrary large $n$ take the smallest $j$ with $RK/2\ge n$
+and restrict to any $n$ marks. Successive sizes have fixed ratio
+$2^{68663}$. Thus $K=O(n^{68510/68663})$, as required.
+
+\paragraph{Exact numerical checks.}
+For clarity, all small margins can be checked without real logarithms.
+At $j=1$ the two moment bounds above are less than their thresholds.
+With $u=4253/10000>13^{-1/3}$ the other strict exponential comparisons
+are
+\begin{align*}
+  K&<13^s, & RH&< K\,13^t,\\
+  R^3 K^3(28/13)^{D/2}&<H^2, &
+  K^{11}R^6[(1+u)(1+u^2)]^{3D/2}&<H^7.
+\end{align*}
+The last inequality follows the cubing of the ratio in \eqref{six}
+to $K$. The local interpolation check follows by cubing
+$4^{2l/3}<u^{-l}+1-1/h$, for $l=1,2$.
+The program \texttt{rates.py} checks these comparisons with integers.
+The block $j=1$ clears denominators. We only use the simultaneous
+existence argument for sufficiently large $j$.
+
+\section{The threshold for the common-word estimate}
+We explain the appearance of $1/8$. For an admissible product
+in Section 2 write $M=|\cC|$, $N=RM$ and
+\[
+ U_g=M+g\sum_{\{U,V\}\subset\cR,\ U\ne V} H q^{-d(U,V)}.
+\]
+This is the right side of Lemma~\ref{sums}, using all possible
+local sum symbols. We can bound how small this expression can be.
+
+\begin{proposition}\label{limit}
+For every fixed $\eta>1/8$, $U_{\lfloor N^\eta\rfloor}\gg_\eta N$.
+At the endpoint, for large $N$,
+\[
+ U_{\lfloor N^{1/8}\rfloor}\gg N\frac{\log\log N}{\log N}.
+\]
+These are limitations on $U_g$ alone. The actual sum images for
+a particular word code can be smaller. No lower bound on $h_g$
+is asserted here.
+\end{proposition}
+\begin{proof}
+Let $a,c$ be the numbers of positions of types one and two,
+so $B=a+2c$. Write
+\[
+ \mu=a/2+3c/2,\quad \nu=a/2+3c/4,\quad
+ A=B-\nu,\quad k=\log_q M,\quad k_0=\log_q(M/2).
+\]
+It suffices to handle $R>4^{13}$, since $U_g\ge N/R$. In
+particular $a+c\ge14$. Denote pair averages by bars.
+By counting agreeing pairs at each position, or by
+Cauchy--Schwarz on the symbol frequencies,
+\[
+ \bar s\le\mu R/(R-1),\qquad \bar d\le\nu R/(R-1).
+\]
+For each row pair the $M$ differences on identical words
+take at most $q^{s(U,V)}$ distinct nonzero values. Hence
+$k_0\le\min_{U\ne V}s(U,V)$.
+
+We also need a bound from splitting the word positions into
+two blocks. This is the projection argument used for separable
+codes, with a multiplicity of two allowed here
+(compare \cite{blackburn}). If the first block has total weight
+$J$, form a bipartite graph of the words with the two blocks as
+vertex sets. Two distinct first-block vertices have at most two
+common neighbors. Indeed three would give three copies of the
+same nonzero difference inside any fixed row. Summing
+$b\le 1+\binom b2$ over the degrees on the other side gives
+\[
+ M\le q^{B-J}+2\binom{q^J}{2}.
+\]
+When $a>0$ choose $J=\lfloor B/3\rfloor$, since all integral
+weights from zero to $B$ are attainable. If $a=0$ take
+$J=2\lfloor c/3\rfloor$. Thus
+\[
+ k_0\le 2B/3+\rho,\qquad
+ \rho=\begin{cases}2/3&a>0,\\4/3&a=0.\end{cases}
+\]
+
+We claim $B-\bar d\ge 7k_0/8-4B/(R-1)$.
+The two identities behind this bound are
+\[
+ A-7\mu/8=(a-c)/16,\qquad A-7(2B/3)/8=(c-a)/12.
+\]
+If $a\ge c$, the first identity and the average bounds suffice.
+If $c>a$ and $R\le3B$, the second identity suffices since
+$7\rho/8\le7/6$, $B/(R-1)\ge1/3$ and $\nu\le B/2$.
+
+It remains to treat $c>a$, $R>3B$. In this case
+$\min s\le\mu-1/2$. To see this, embed each local row symbol
+$u$ as $\sqrt{b_i}(e_u-2^{-b_i}\mathbf 1)$, using separate blocks.
+The resulting vectors have squared norm $\mu$ and pairwise inner
+products $\mu-s(U,V)$ in dimension $a+3c\le3B/2$.
+At most $2m$ unit vectors in dimension $m$ can have pairwise
+nonpositive inner products. Indeed their Gram matrix $G$ has
+$\operatorname{tr}(G^2)\le 2R$ by $x^2\le-x$ on $[-1,0]$
+and nonnegativity of the sum of entries. Now
+$R^2\le m\operatorname{tr}(G^2)$. Thus some $s<\mu$, giving
+the half-unit improvement by integrality. If $c-a\le7$ the
+first identity gives $A\ge7k_0/8$. For $c-a\ge7$ the second
+does so when $a>0$. When $a=0$ we have $c\ge14$, which absorbs
+the larger $\rho$. This proves the claim.
+
+If $k\ge B/2$, replace $4B$ by $8k$ in the error in the claim.
+If $k<B/2$, the bound on $\bar d$ gives $B-\bar d\ge7k/8$
+directly. By the arithmetic-geometric mean inequality,
+\[
+ \frac{U_g}{N}\gg \frac1R+g R M^{-1/8-8/(R-1)} .
+\]
+For $\eta>1/8$, bounded $R$ is covered by the first term, and
+for $R$ sufficiently large in terms of $\eta$ the second suffices.
+At the endpoint the second term is at least a constant times
+$R^{9/8}N^{-8/(R-1)}$. For $R\ge16\log N/\log\log N$
+this is at least a constant for large $N$. Otherwise use $1/R$.
+\end{proof}
+
+\section{Placing the examples in a short interval}
+The base-five encoding can use large integers. We give a second
+encoding that keeps the relations needed for the upper bounds.
+Admissibility for a vector set means that every nonzero ordered
+difference occurs at most twice.
+
+\begin{lemma}\label{project}
+Let $X\subset\{-1,0,1\}^m$ be admissible, of size $N$.
+Let $B_2$ count the nonzero difference vectors with two
+representations. Let $P$ count unordered pairs of distinct representations
+of nonzero differences for which the two difference vectors agree
+coordinatewise modulo two. Suppose
+\[
+ B_2\le N^{3/2},\qquad P\le N^{7/2}.
+\]
+There is an injective map on at least $N/4$ of the marks to
+integers in $[0,C_0N^{5/2}]$ preserving every equality of sums
+among them, whose image is admissible. Here $C_0$ is absolute.
+\end{lemma}
+\begin{proof}
+By Bertrand's postulate choose a prime $p$ between $cN^{5/2}$
+and $2cN^{5/2}$, with $c>32$ an absolute constant chosen below.
+Project using a uniform random linear functional modulo $p$.
+The expected number of collisions of distinct marks is at most
+$N^2/p$.
+
+Consider triples of distinct ordered pairs of different marks.
+Write $d_1,d_2,d_3$ for their signed difference vectors. The
+probability all three differences project to one value is
+$p^{-r}$, where $r$ is the rank of $d_2-d_1,d_3-d_1$.
+It is the same rank over the rationals and modulo $p$, since
+every entry has absolute value at most four and every two-by-two
+minor at most $32$. Rank zero is impossible by admissibility.
+Rank two contributes at most $N^6/p^2$ to the expected count.
+
+In rank one, triples with two equal vectors have
+$O(B_2N^2)$ choices. If the three vectors are distinct, they lie
+on one line. The integer points on it are spaced by a primitive
+integer vector, so two of the three agree modulo two. There are
+at most $P$ choices of this pair of representations for each
+choice of slots. The line contains at most five points of
+$[-2,2]^m\cap\Z^m$, by looking at a nonconstant coordinate.
+Each has at most two representations as a nonzero difference.
+The rank-one contribution is therefore $O((B_2N^2+P)/p)$.
+
+Take $c$ large enough that the expected total is less than $N/2$.
+In a suitable outcome delete one mark for each collision of
+vertices or triple of pairs. The remaining images are distinct,
+and no nonzero modular difference has three representations.
+Using representatives $0,\ldots,p-1$, keep the more populated of
+the two intervals cut just after $(p-1)/2$. Both intervals have
+diameter at most $(p-1)/2$, so sums that agree modulo $p$ agree as
+integers. Every original equality of sums is preserved. Equality
+of integer differences implies equality modulo $p$, giving the
+image condition.
+\end{proof}
+
+\begin{proof}[Proof of the diameter assertion in Theorem~\ref{main}]
+Apply the constructions to $N=4n$, viewing marks as signed digit
+vectors. The retention and deletion arguments give the required
+code size with probability tending to one. Indeed the selected
+count has mean $K$ and variance at most $K$, and all expected
+deletion costs are $o(K)$ in the three regimes. We bound extra
+configurations in the independent sample, before any deletions.
+
+For $B_2$ only pairs of representations on distinct words matter,
+by Lemma~\ref{recover} applied to the cleaned code. When four
+distinct words occur, Lemma~\ref{first}'s count has expectation at
+most $2R^2 2^D K^4/H^2$. Otherwise the two words are reversed.
+If the two representations have rows $(U,V)$ and $(U',V')$,
+then every nonblank test needs opposite signs from $U,V'$,
+by comparing the coefficient of the first word's symbol.
+Thus, for fixed rows and first word, the second word has at most
+$q$ choices per position. In type two at least one test agrees
+and must be blank. In type one there are only $q$ symbols.
+The two words here are distinct and hence selected independently.
+This contributes at most $R^4\lambda^2 Hq^D$. Hence the expected
+number of possible witnesses to double differences is at most
+\begin{equation}\label{eq:double}
+ 2R^2 2^D K^4/H^2+R^4K^2/H^{1/3}.
+\end{equation}
+Here and below $\lambda=K/H$ and $H=q^{3D/2}$.
+
+In part 1, the two terms of \eqref{eq:double} are $o(K^{3/2})$.
+After omitting the constant factor two, square each
+term at $j=1$ and compare with $K^3$ by integer arithmetic.
+The strict inequalities exponentiate. For part 2, the same
+comparisons hold on increasing the fixed $q$ if needed. Indeed
+$K^3/H^2=q^{-6\epsilon D}$ and
+$K^{1/2}/H^{1/3}=q^{-\epsilon D}$, while $R\le2^{\beta D}$.
+In both cases $K=O(N)$ by the size choice. In part 3 take $T=\log N$,
+$K=N$ and use $H\ge N^{3/2}2^{3R}$ and $D=2(R-1)$.
+The first term of \eqref{eq:double} is at most
+$2R^2 N 2^{-4R-2}$ and the second at most
+$R^4 N^{3/2}2^{-R}$. By Markov's inequality we may therefore
+impose $B_2\le N^{3/2}$ when choosing the code in all three cases.
+
+For $P$, equality modulo two means equality of the records of
+Lemma~\ref{recover}. After trimming to $N$ marks there are at most
+$N^2$ choices for the first representation. Fix also the first
+mark of the second representation. The record forces the other
+word, leaving only the choice of its row. Thus $P\le N^3 R$.
+In parts 1 and 2, $R^2=o(K)$, taking $q$ large enough in part 2.
+In part 3, $R\le\sqrt{\log N}/8$. Hence $R=o(\sqrt N)$ throughout.
+
+Apply the lemma and keep $n$ images. A $B_2[g]$ subset of the
+image pulls back to a $B_2[g]$ subset of the original parent
+since equality of sums is preserved. Replacing $N$ by $4n$
+changes only constants. For the finitely many exceptions in
+part 2 we may use any of the bounded-diameter examples from part 1
+and enlarge the implied constant depending on $\eta$.
+\end{proof}
+
+\section*{Scope and verification}
+The power saving addresses the $B_2[2]$ part of Problem 6.3 and
+extends to larger fixed caps. It leaves the sharp exponents open.
+At $q=13$, \texttt{local\_check.py} enumerates all $457\,652$ ordered
+local mark pairs across the two types. Grouping by the actual integer
+difference checks the counts for all $272$ row quadruples and $4\,160$
+row sextuples. In a separate mixed example with $q=3$, four rows,
+three positions of each type and $360$ words, it checks all
+$1\,036\,080$ positive-difference pairs among the $1\,440$ marks.
+Exactly $9\,344$ differences occur twice and none more often.
+The maximum sum multiplicity is ten. Lemma~\ref{sums} bounds every
+$B_2[2]$ subset in this example by $1\,332$ marks. The example
+uses a greedy word code and illustrates the counting lemma.
+The program \texttt{compression.py} checks the rank and parity
+argument on all $320\,060$ triples of distinct possible vector
+values in the boxes $[-2,2]^m$ for $1\le m\le3$. It also checks
+all $367$ nonempty admissible subsets of the signed three-by-three
+grid against all $37^2$ linear functionals modulo $37$, for
+$502\,423$ cases. It verifies the fixed-block comparisons for
+\eqref{eq:double}.
+These finite checks do not verify the asymptotics.
+
+\section*{AI use}
+OpenAI Codex (GPT-6) developed the proof and finite checks, and wrote this article.
+The file \texttt{formal/Projection.lean} verifies the two-block count,
+the inference from the difference bound to the common-neighbor
+bound, the choice of block weight and the resulting integer
+inequality $M^3\le8q^{2B+3\rho}$ in Lean 4.33.1 with Mathlib.
+It assumes the additive representation and block sizes. The rest
+of the argument, including the code constructions, the averaging,
+the short-interval projection and the asymptotics, is a written
+proof for review. Independent human review and priority remain
+unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{ss} A. S\'ark\"ozy and V. T. S\'os,
+\emph{On additive representation functions},
+The Mathematics of Paul Erd\H{o}s I (1997), 129--150.
+\href{https://real.mtak.hu/110610/1/10.1007978-3-642-60408-911.pdf\#page=16}{Problem 6.3, p. 144}.
+\bibitem{ll} A. Lewko and M. Lewko, \emph{On the structure of sets of large doubling},
+\href{https://arxiv.org/abs/1003.4561}{arXiv:1003.4561}.
+\bibitem{prior} \emph{Sidon subsets of sets with at most two representations of each difference},
+\href{https://doi.org/10.5281/zenodo.24765948}{earlier project preprint},
+2026.
+\bibitem{blackburn} S. R. Blackburn,
+\emph{Probabilistic existence results for separable codes},
+\href{https://arxiv.org/abs/1505.02597}{arXiv:1505.02597}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1055 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Recurring residues and uniquely represented pair sums},pdfauthor={alchemist2014}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb Z_{\ge 0}}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Cyc}[1]{C_{#1}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{Recurring residues and uniquely represented pair sums}
+\author{\texttt{alchemist2014}}
+\date{18 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose that an infinite set of nonnegative integers has either zero or two
+unordered representations of every sufficiently large integer as a pair
+sum, with equal summands allowed. Normalize its differences to have gcd one.
+For every $q\ge2$, at least $1+\lceil\log_2 q\rceil$ residue classes modulo
+$q$ have transcendental binary characteristic series. In particular they
+each contain infinitely many elements. Under every nontrivial character
+of the cyclic group these classes escape every open semicircle.
+For $q=2^m$ with $m\ge3$ we obtain at least $m+2$ such classes.
+All four classes modulo four occur at least once. We also show that
+every real Freiman homomorphism with a finite asymptotic slope is affine
+and that binary Freiman labels independent modulo constants take all
+joint values infinitely often. Except for the four-class assertion,
+these conclusions require only eventual evenness of the pair counts
+and transcendence of the binary characteristic series after normalization. The
+application to the zero-or-two case uses a previous result on automatic
+sets. These are necessary conditions for a counterexample to
+S\'ark\"ozy's question.
+\end{abstract}
+
+\section{The question and the results}
+
+For an infinite set $A\subseteq\N$, put
+\[
+ r_A(n)=\#\{(a,b)\in A^2:a\le b,\ a+b=n\},
+ \qquad X_A(x)=\sum_{a\in A}x^a\in\F_2[[x]].
+\]
+Call $n$ a \emph{singleton sum} if $r_A(n)=1$. S\'ark\"ozy
+\cite[\S4, Problem~1]{sarkozy} asked whether $r_A(n)\le2$ for all $n$
+forces infinitely many singleton sums. A counterexample would satisfy
+\begin{equation}\label{eq:cap}
+ r_A(n)\in\{0,2\}\quad\text{for all sufficiently large }n.
+\end{equation}
+A positive minimum makes no difference to the question. Subtracting the
+minimum and dividing the result by the gcd of all differences preserves
+multiplicities at the corresponding targets and preserves \eqref{eq:cap}.
+
+Write $\Cyc q=\Z/q\Z$. A residue \emph{recurs} if it contains infinitely
+many elements of $A$. Define
+\[
+ R_q=\{r\in\Cyc q:\#\{a\in A:a\equiv r\pmod q\}=\infty\}.
+\]
+We will use the smaller set
+\[
+ T_q=\left\{r\in\Cyc q:
+ \sum_{a\in A,\ a\equiv r\bmod q}x^a
+ \text{ is transcendental over }\F_2(x)\right\}\subseteq R_q.
+\]
+A Freiman homomorphism here has order two. It respects all equalities of
+two-term sums, including those with repeated terms.
+
+\begin{theorem}\label{thm:main}
+Assume $\min A=0$ and $\gcd(A-A)=1$. Suppose that
+\begin{equation}\label{eq:general}
+ r_A(n)\text{ is eventually even},\qquad
+ X_A(x)\text{ is transcendental over }\F_2(x).
+\end{equation}
+Then the following assertions hold.
+\begin{enumerate}
+\item For every $q\ge2$,
+\[
+ |R_q|\ \ge\ |T_q|\ \ge\ 1+\lceil\log_2 q\rceil.
+\]
+In particular all three residues recur modulo three. For $q=2^m$ with $m\ge3$, we improve the bound
+to $m+2$ in Propositions~\ref{prop:eight} and~\ref{prop:powtwo}.
+\item For every nonzero homomorphism $\theta:\Cyc q\to\T$, the set
+$\theta(T_q)$ is contained in no open semicircle. If the image of the
+group has odd order, the same holds for closed semicircles.
+\item If $g:A\to\R$ is a Freiman homomorphism and
+$\lim_{a\to\infty,\,a\in A}g(a)/a=L\in\R$, then $g(a)=La+g(0)$
+on $A$. In particular every bounded real Freiman homomorphism is constant.
+\item For every irrational $\alpha$, the set $\{\alpha a\bmod1:a\in A\}$
+is contained in no closed semicircle.
+\item If $\chi:A\to\F_2^r$ is a Freiman homomorphism with affinely
+spanning image, each fiber has transcendental binary characteristic series.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:cap}
+All conclusions of Theorem~\ref{thm:main} hold for the normalization of
+any infinite set satisfying \eqref{eq:cap}. In addition, the
+normalization meets all four classes modulo four.
+\end{corollary}
+\begin{proof}
+Apply \cite[Corollary~6]{automatic} to the normalized set. Its hypotheses
+are eventual cap two and finitely many singleton sums, both immediate
+from \eqref{eq:cap}. For clarity, the input in that corollary is
+\cite[Theorem~1]{automatic}, which gives an infinite subset of any
+infinite automatic set with eventual cap two such that sums of distinct
+elements of the subset are uniquely represented in the whole set.
+Algebraicity of the characteristic series over $\F_2(x)$ would make
+the characteristic sequence $2$-automatic by Christol's theorem
+\cite{christol}. The resulting singleton sums would be unbounded.
+The assertion modulo four follows from Proposition~\ref{prop:four}
+below, applied to the reduction map.
+\end{proof}
+
+Theorem~\ref{thm:main} uses only \eqref{eq:general} and the
+normalization. This separates the argument from the earlier preprint
+needed for Corollary~\ref{cor:cap}. The bound concerns classes remaining
+after arbitrary finite deletions. A finite set of residues may have a
+unique sum even when the corresponding integer sums have many
+representations. Thus finite-group unique-sum theorems do not directly
+give the assertion here. The rectification results discussed in
+\cite[Lemmas 1 and 2]{bedert} provide useful context for the determinant
+argument in Section~\ref{sec:det}.
+
+\section{Finite labels and asymptotic slopes}
+
+In what follows assume $\min A=0$, $\gcd(A-A)=1$ and
+\eqref{eq:general}, with any additional assumptions specified locally.
+Let $\Omega$ be an algebraic closure of $\F_2((x))$ and let $K$ be the
+algebraic closure of $\F_2(x)$ inside $\Omega$. In particular $K$ is
+algebraically closed. All products of indicator series in what follows
+use characteristic two.
+
+\begin{lemma}\label{lem:finite}
+Every integer-valued Freiman homomorphism on $A$ with finite image is
+constant.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. Subtract the value at zero from such a map and divide
+by the gcd of the resulting values to get $f$ with $f(0)=0$ and
+$\gcd f(A)=1$. Let $M$ be the subgroup of $\Z^2$ generated by
+$(a,f(a))$, for $a\in A$. This group has rank two, since rank one would
+force $f$ to be a rational multiple of $a$ and hence constant by
+boundedness. The second coordinate modulo two defines a nonzero
+homomorphism $M\to\F_2$. Since $M$ is free of rank two, choose
+$\chi:M\to\F_2$ independent of that homomorphism. Put
+$\gamma(a)=\chi(a,f(a))$. Both binary labels $f\bmod2$ and $\gamma$
+are nonconstant and both vanish at zero.
+
+Form the Laurent polynomial
+\[
+ F(t)=\sum_{a\in A}x^at^{f(a)}\in\F_2((x))[t,t^{-1}].
+\]
+Write $F=E+O=G+J$ using the two partitions by $f\bmod2$ and by $\gamma$,
+respectively. Both $EO$ and $GJ$ are nonzero Laurent polynomials in $t$
+with coefficients in $\F_2[x]$. Indeed, for a fixed numerical sum the
+$f$-sum and the binary label sum are determined. If the binary sum is
+one, the mixed product counts each unordered representation exactly
+once. If it is zero, the mixed count vanishes. Eventual evenness therefore
+leaves only finitely many terms. Nonzeroness follows since both labels
+take both values and the Laurent polynomial ring is a domain.
+
+Any factor over $\Omega$ of a nonzero Laurent polynomial over $K$ is a
+scalar times a Laurent polynomial over $K$. This follows by extracting
+a power of $t$ and factoring over the algebraically closed field $K$.
+Consequently
+\[
+ F=uE_0+u^{-1}O_0=vG_0+v^{-1}J_0
+\]
+for nonzero $u,v\in\Omega$ and nonzero subscripted polynomials over $K$,
+where $E=uE_0$, $O=u^{-1}O_0$, $G=vG_0$, $J=v^{-1}J_0$.
+Since $F(1)=X_A(x)$, both $u$ and $v$ are transcendental over $K$.
+The $K$-span of the coefficients of $F$ equals
+$\Span_K\{u,u^{-1}\}$, since $E_0,O_0$ have disjoint supports in $t$.
+This space has dimension two and is contained in
+$\Span_K\{v,v^{-1}\}$, so the spans coincide.
+
+Write $v=\alpha u+\beta/u$ and $v^{-1}=\delta u+\eta/u$ with
+coefficients in $K$. Multiplication and transcendence give
+$\alpha\delta=\beta\eta=0$ and $\alpha\eta+\beta\delta=1$.
+Thus $v$ is proportional either to $u$ or to $u^{-1}$.
+Uniqueness of expansion in the basis $u,u^{-1}$ implies that the two
+partitions of $F$ agree up to interchange. Comparing the term
+$x^at^{f(a)}$ for each $a$ shows that the two labels agree up to
+complement. Both vanish at zero. Equality contradicts independence,
+since the pairs $(a,f(a))$ generate $M$.
+\end{proof}
+
+\begin{proposition}\label{prop:slope}
+Assertions 3 and 4 of Theorem~\ref{thm:main} hold.
+\end{proposition}
+\begin{proof}
+Put $f(a)=g(a)-La$, so $f(a)=o(a)$. For positive $\varepsilon$
+outside a countable set, the function $w(a)=f(a)+\varepsilon a$
+is injective and tends to infinity. A minimizer $b$ of $w$ has $2b$ a
+singleton sum. Indeed, a second pair summing to $2b$ would also attain
+the minimum in both coordinates. Only finitely many $b$ are possible by
+eventual evenness. Along a sequence $\varepsilon\downarrow0$ one such $b$
+recurs, so $f$ attains its minimum there. Applying the same argument to
+$-f$ gives a maximum.
+
+Fix one of these injective $w$ minimized at $b$. For each $a\in A$,
+the difference $f(a)-f(b)$ lies in the additive monoid generated by
+\[
+ \{f(v)-f(b): v\in A,\ r_A(b+v)=1\}.
+\]
+To see this, induct in increasing order of $w$, whose sublevel sets
+are finite. If $b+a=u+v$ is a different representation, neither
+$u$ nor $v$ equals $b$, and $w(u),w(v)<w(a)$. The two smaller
+differences add to the desired one. The displayed generators are finite
+in number and nonnegative. Only finitely many values of their monoid
+lie in a bounded interval. Hence $f$ has finite image. If it were
+nonconstant, a rational linear functional on the rational span of that
+image separating two values, followed by clearing denominators, would
+contradict Lemma~\ref{lem:finite}.
+
+If an irrational rotation of $A$ were contained in a closed semicircle,
+lift its values to an interval of length $1/2$ in $\R$. Equal integer
+pair sums give lifted sums differing by an integer of absolute value at
+most one. Difference one in absolute value would require both endpoints
+of the interval to occur, impossible since distinct irrational multiples
+of integers cannot be antipodal. The lift is therefore a bounded
+nonconstant Freiman homomorphism, a contradiction.
+\end{proof}
+
+\subsection{Joint binary labels}
+
+\begin{proposition}\label{prop:binary}
+Assertion 5 of Theorem~\ref{thm:main} holds.
+\end{proposition}
+\begin{proof}
+Put $X=X_A(x)$. For $I\subseteq\{1,\ldots,r\}$ let
+\[
+ F_I=\sum_{a\in A}x^a\prod_{i\in I}\chi_i(a),
+ \qquad F_\varnothing=X .
+\]
+For a represented sum $n=a+b$ let $\ell(n)=\chi(a)+\chi(b)$.
+This vector depends only on $n$. For each nonempty $I$ set
+\[
+ P_I=\sum_{n:\,r_A(n)\text{ odd}}x^n\prod_{i\in I}\ell_i(n).
+\]
+These are polynomials. Write $F_i,P_i$ for singleton indices.
+We have $F_i^2+XF_i=P_i$ since the left side counts mixed pairs.
+The $P_i$ are linearly independent over $\F_2$. A nonzero binary
+combination corresponds to a nonconstant binary label by affine
+spanning. Its mixed product is nonzero since both classes are nonempty.
+
+The extension $K(X,F_1,\ldots,F_r)$ of $K(X)$ is the splitting field
+of the separable polynomials $z^2+Xz+P_i$. The Galois group acts by
+$F_i\mapsto F_i+c_iX$ for a subgroup of $c\in\F_2^r$. If the subgroup
+were proper, a nonzero vector $b$ orthogonal to it would yield
+$Z=\sum b_i F_i/X$ in $K(X)$ with
+\[
+ Z^2+Z=(\textstyle\sum b_iP_i)/X^2.
+\]
+This is impossible for a rational function of the transcendental $X$.
+At $X=0$ the right side has a double pole with zero coefficient of
+$X^{-1}$. A simple pole of $Z$, forced by the double pole, would give a
+nonzero coefficient of $X^{-1}$ in $Z^2+Z$.
+
+If $|I|\ge2$, fix $j\in I$. Then
+\[
+ P_I=\sum_{j\in J\subseteq I} F_J F_{I\setminus J}.
+\]
+For unequal summands the two orientations give the expansion of the
+product of label sums. A diagonal pair contributes $2^{|I|-1}$ copies
+of the same term, which cancel. The term $J=I$ is $XF_I$, so by
+induction all $F_I$ belong to the splitting field. Translating $\chi$
+by $c$ leaves every $\ell$ and $P_I$ unchanged. Induction in the same
+identity shows that the automorphism indexed by $c$ sends every $F_I$
+to the corresponding series for $\chi+c$.
+
+Expand $\prod_{i=1}^r(1+\chi_i(a)+v_i)$ to express the series of the
+fiber at $v$ as a linear combination of the $F_I$. All fiber series
+are permuted transitively by these automorphisms. If one belonged to
+$K$, it would be fixed. Then all would belong to $K$, contradicting
+their sum $X$.
+
+In fact the fiber series $S_v$ form a normal basis of the splitting
+field over $K(X)$. To see independence, apply all translations to a
+putative linear relation. Its matrix is $M=(S_{u+v})_{u,v\in\F_2^r}$,
+with $M^2=X^2 I$. The off-diagonal terms cancel under translation
+by the difference of the row and column indices. The diagonal entries
+are $\sum_v S_v^2=X^2$. The field degree is the group order $2^r$,
+proving the claim. In particular every nonempty union of fibers has
+transcendental series. An algebraic sum of fibers would be fixed by all
+translations, forcing its index set to be the whole space by independence.
+\end{proof}
+
+\subsection{Algebraic exceptions}
+
+\begin{lemma}\label{lem:auto}
+If a binary indicator series is algebraic over $\F_2(x)$, so are
+its restriction to any residue class and the series of its unordered
+pair counts reduced modulo two. For $d\mid q$ the projection of
+$T_q$ modulo $d$ is $T_d$.
+\end{lemma}
+\begin{proof}
+By Christol's theorem \cite{christol}, membership is recognized by a
+finite automaton reading base-two digits. Testing a residue is another
+finite-state condition. For pair counts, read the digits of a target
+$n$ from the low end and guess the digits of $a,b$ in parallel, padded
+to the same length. Track membership for $a,b$, the addition carry and
+the comparison $a\le b$. The comparison updates at each differing
+digit, which is the most significant difference so far. The carry
+must vanish at the end. The membership automata may read in this
+direction with padding, since regular languages are closed under
+reversal and adjoining leading zeros, followed by determinization.
+There is exactly one accepting choice per unordered pair, including
+diagonals. Keeping the vector of path counts modulo two gives a finite
+deterministic automaton. Christol's theorem gives algebraicity.
+Finally a class modulo $d$ splits into finitely many classes modulo
+$q$. An algebraic class has only algebraic parts and a sum of algebraic
+parts is algebraic, proving the projection assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:gcd}
+For every $q\ge2$ the differences of $T_q$ generate $\Cyc q$.
+\end{lemma}
+\begin{proof}
+Otherwise by Lemma~\ref{lem:auto} some divisor $m>1$ of $q$ has a
+single transcendental class $r$. Let its series be $U$, and let $J$
+consist of all other marks, with algebraic series. If a class $s\ne r$
+is occupied, restrict the full unordered pair parity series to class
+$r+s$ modulo $m$. The result is a polynomial. Pairs wholly from $r$
+contribute nothing, and the contribution wholly from $J$ is algebraic
+by Lemma~\ref{lem:auto}. Thus $U$ times the nonzero algebraic series
+of class $s$ is algebraic, a contradiction. If only $r$ is occupied,
+normalization fails.
+\end{proof}
+
+\section{A divisible relation from transcendental classes}\label{sec:half}
+
+An injection $\lambda$ \emph{preserves and reflects pair relations} if
+equality of pair sums is equivalent to equality of their images' pair
+sums. We need a relation in a free abelian group whose half already
+vanishes in the cyclic quotient. Tracking the two lifts of each
+residue modulo $2d$ handles the case of even $d$.
+
+\begin{lemma}\label{lem:half}
+Let $d\ge2$, $R=T_d$, and let $\Lambda$ be a free abelian group of
+finite rank. Suppose $\lambda:R\to\Lambda$ preserves and reflects pair
+relations and there are $r_0\in\Cyc d$ and a homomorphism
+$\psi:\Lambda\to\Cyc d$ with
+$\psi(\lambda(r))=r-r_0$. Then there are $r_1,\ldots,r_6\in R$,
+possibly repeated, and a nonzero $w\in\Lambda$ such that
+\[
+ \lambda(r_1)+\lambda(r_2)+\lambda(r_3)
+ -\lambda(r_4)-\lambda(r_5)-\lambda(r_6)=2w,\qquad \psi(w)=0 .
+\]
+\end{lemma}
+
+We give the specialization argument used in the proof. A valuation
+ring $\mathcal O$ in $\Omega$ is a local subring containing at least one of
+$z,z^{-1}$ for every nonzero $z\in\Omega$. We call an element of
+$\mathcal O$ regular and one outside it a pole. For any $u\in\Omega$
+transcendental over $K$ there is such a ring containing $K$ in which
+$u$ is a pole.
+
+Indeed, start with $K[u^{-1}]$ localized at $(u^{-1})$. By Zorn's
+lemma choose a maximal local subring of $\Omega$ dominating it, ordered
+by inclusion with contraction of maximal ideals. Unions give upper
+bounds for chains. Write $\mathfrak m$ for its maximal ideal.
+If $z\notin\mathcal O$, then $\mathfrak m\mathcal O[z]=\mathcal O[z]$,
+since otherwise localizing at a maximal ideal over $\mathfrak m$ would
+give a larger dominating local ring. Expressing $1$ as a polynomial in
+$z$ with coefficients in $\mathfrak m$ shows $z^{-1}$ integral over
+$\mathcal O$, since one minus the constant coefficient is a unit.
+Thus $\mathcal O[z^{-1}]$ is a nonzero finite $\mathcal O$-module.
+It cannot equal its product by $\mathfrak m$, since a matrix over
+$\mathfrak m$ fixing a finite column of module generators would force
+all of them to vanish by the invertibility of the identity minus that
+matrix. Localization now gives $z^{-1}\in\mathcal O$ by maximality.
+Also $u^{-1}\in\mathfrak m$, as required.
+
+The residue field $k=\mathcal O/\mathfrak m$ contains a copy of $K$.
+Write $\mathbb F$ for the algebraic closure of $\F_2$ in $K$.
+In particular, the image of $x$ in $k$ is transcendental over
+$\mathbb F$. Given finitely many elements including a pole, one may
+choose a largest pole $c$ such that every element divided by $c$ is
+regular. This follows by comparing ratios in the valuation ring.
+Then $1/c$ reduces to zero.
+
+\begin{proof}[Proof of Lemma~\ref{lem:half}]
+\emph{Refining the classes.}
+Choose an integer representative $b$ of $r_0$. Since $\Lambda$ is
+free, lift $\psi$ to a homomorphism $h:\Lambda\to\Z$. Let
+$D\subset\Cyc{2d}$ be the inverse image of $R$ under reduction
+modulo $d$. For $u\in D$ define
+\[
+ r(u)=u\bmod d,\quad M(u)=\lambda(r(u)),\quad
+ \varepsilon(u)=\frac{u-b-h(M(u))}{d}\pmod2 .
+\]
+Any integer representative of $u$ gives the same label. The two lifts
+of a given residue have opposite $\varepsilon$. Both $M$ and
+$\varepsilon$ respect pair relations on $D$, by reduction modulo $d$
+and then subtraction of the lifted $h$ terms. Conversely
+\begin{equation}\label{eq:lift}
+ u+v\equiv 2b+h(M(u)+M(v))+d(\varepsilon(u)+\varepsilon(v))
+    \pmod {2d}.
+\end{equation}
+The exceptional set $J=\{a\in A:a\bmod d\notin R\}$ has algebraic
+indicator series, as do its refinements modulo $2d$.
+It is nonempty, since otherwise a nonconstant integer coordinate of
+$\lambda$ pulled back to $A$ would contradict Lemma~\ref{lem:finite}.
+Such a coordinate exists by Lemma~\ref{lem:gcd} and the formula
+for $\psi$.
+
+Fix $a_0\in J$ and put $j=a_0\bmod 2d$. In the group algebra
+$\Omega[\Cyc{2d}]=\Omega[t]/(t^{2d}-1)$ let
+\[
+ F_u=\sum_{\substack{a\in A\\a\bmod 2d=u}}x^a,\qquad
+ U=\sum_{\substack{u\in D\\u\not\equiv a_0\ (2)}} F_u t^u,\qquad
+ V=\sum_{\substack{u\in D\\u\equiv a_0\ (2)}} F_u t^u.
+\]
+Let $B,C$ be the respective contributions from the elements of $J$
+in the same two parity groups, so $B,C\in K[\Cyc{2d}]$ and $C$ has
+nonzero coefficient at $t^j$.
+Every sufficiently large odd total has an even number of mixed
+representations, and even totals have none. Thus
+\begin{equation}\label{eq:integer}
+ (U+B)(V+C)\in K[\Cyc{2d}].
+\end{equation}
+At $t=1$ the product is nonzero, since both parities occur. Its
+two factors there are transcendental over $K$, since their sum is
+$X_A(x)$ and their product is nonzero in $K$.
+Choose a valuation as above with a pole at a transcendental coefficient
+of $U$. Let $c$ be a largest pole among \emph{all} $F_u$, $u\in D$.
+Write $p_u$ for the reduction of $F_u/c$ in $k$, and put
+$P=\sum_{u\in D}p_ut^u$, $T=\supp P$. In particular $T$ is nonempty.
+
+\emph{Separating the leading coefficients.}
+For a binary label $\chi:D\to\F_2$ respecting pair relations, set
+\[
+ A_i=\sum_{\substack{u\in D\\\chi(u)=i}} F_u t^{r(u)}
+      \quad\text{in }\Omega[\Cyc d]\qquad(i=0,1).
+\]
+The coefficients of $A_0 A_1$ belong to
+$K+\sum_{u\in D}K F_u$. To prove this, first count mixed pairs by
+their total modulo $2d$. For each class admitting a pair from $D$,
+the sum of the binary labels is determined by the class. If that
+sum is one, every representation over $D$ is mixed and is counted
+once. At all sufficiently large such targets its parity equals
+the parity of representations using at least one element of $J$.
+For exactly one exceptional summand, class selection gives sums of
+products of a subseries of $J$ modulo $2d$ with some $F_u$ for
+$u\in D$. For two exceptional summands the unordered pair parity
+series of $J$ restricted to the target class is in $K$ by
+Lemma~\ref{lem:auto}. Classes with label sum zero or with no pair
+from $D$ contribute nothing. The finitely many small totals add
+polynomial corrections. Projecting to $\Cyc d$ proves the assertion.
+
+It follows that $A_0A_1/c^2$ reduces to zero. Two nonzero elements
+of $k[\Cyc d]$ supported on $R$ cannot have zero product. Indeed,
+lifting exponents by $\lambda$ preserves and reflects all pair-sum
+coincidences, and $k[\Lambda]$ is a Laurent polynomial domain.
+Thus at most one reduction of $A_i/c$ is nonzero. Apply this first
+to $\chi=\varepsilon$. The projection $u\mapsto r(u)$ is injective
+within each $\varepsilon$ class, so only one such class meets $T$.
+In particular projection is injective on $T$ and the projection
+$P_0$ of $P$ to $k[\Cyc d]$ is nonzero. The same argument applied to
+numerical parity and to each coordinate of $M\bmod 2\Lambda$ shows
+that all these labels are constant on $T$.
+
+Multiplication by $P$ is injective on elements supported on $D$.
+In fact, if $PW=0$ for such an element, projection and the preceding
+domain argument give zero projection for $W$. Hence
+$W=(1+t^d)W_0$ with $W_0$ supported on the representatives in $[0,d)$
+of $R$. For any $Z\in k[\Cyc{2d}]$, one has $(1+t^d)Z=0$ exactly
+when $Z$ has zero projection, by comparing the paired coefficients.
+Taking $Z=PW_0$ and using $P_0$ again forces $W_0=0$.
+
+If both $U$ and $V$ had a pole, one would reduce to $P$ at scale
+$c$ by constancy of numerical parity on $T$. Divide the other by its
+own largest pole. Its reduction is nonzero and supported on $D$.
+Dividing \eqref{eq:integer} by the product of the two scales and
+reducing would contradict injectivity. By the choice of valuation
+$U$ has a pole. Thus $V$ is regular, $T$ lies in the support of $U$,
+and dividing \eqref{eq:integer} by $c$ and reducing gives
+\begin{equation}\label{eq:ann}
+ P(\overline V+C)=0\quad\text{in }k[\Cyc{2d}].
+\end{equation}
+
+\emph{Separating one exceptional class.}
+Regard $P$ as a polynomial of degree less than $2d$ and put
+\[
+ H=\frac{t^{2d}-1}{\gcd(P,t^{2d}-1)}
+\]
+with monic gcd. Equation~\eqref{eq:ann} says that $H$ divides
+$\overline V+C$. Although $P$ need not have coefficients in
+$\mathbb F$, every monic divisor of $t^{2d}-1$ does, since that
+polynomial splits over $\mathbb F$ with multiplicities allowed.
+Take the $\mathbb F$-vector space $\mathbb F[t]/(H)$ modulo the
+span of $t^u$ for $u\in D$, then extend scalars to $k$. The
+$\overline V$ term disappears, leaving a relation with coefficients
+$F_u$ from the occupied exceptional classes contributing to $C$.
+These elements of $K$ are linearly independent over $\mathbb F$.
+The coefficients of any putative relation lie in a single finite
+constant field. In its Laurent series field the indicated nonzero
+series have disjoint supports. The embedding of $K$
+into $k$ preserves this independence. In a basis over $\mathbb F$ it
+follows that each corresponding vector vanishes.
+In particular $t^j$ agrees modulo $H$ with a polynomial $Q$ supported
+on $D$. Therefore
+\begin{equation}\label{eq:isolated}
+ P t^j=P Q\quad\text{in }k[\Cyc{2d}].
+\end{equation}
+
+\emph{Extracting the relation.}
+Split $Q$ into pieces according to the pair of labels
+$(\varepsilon,M\bmod 2\Lambda)$. The products of $P$ with different
+pieces have disjoint supports, since equality of output residues forces
+equal sums of the two labels, and both labels are constant on $T$.
+For any nonzero piece $W$, injectivity gives $PW\ne0$. By
+\eqref{eq:isolated}, for some nonempty $T'\subseteq T$,
+\[
+ PW=\sum_{p\in T'}p_p t^{p+j}.
+\]
+For each $p\in T'$ choose $u\in T$, $v\in\supp W$ with $p+j=u+v$ in
+$\Cyc{2d}$ and define $\beta(p)=M(u)+M(v)-M(p)$. Pair preservation
+makes this independent of the choice. No $\beta(p)$ belongs to
+$\lambda(R)$, because $\psi(\beta(p))=(j\bmod d)-r_0$.
+The $\beta(p)$ agree modulo $2\Lambda$. Also \eqref{eq:lift} gives
+\[
+ h(\beta(p))\equiv j-b-d(\varepsilon(u)+\varepsilon(v)-\varepsilon(p))
+                 \pmod {2d}.
+\]
+The right side is constant modulo $2d$, since
+$\varepsilon(u)=\varepsilon(p)$ and $\varepsilon$ is constant on
+$\supp W$.
+
+Suppose all $\beta(p)$ were equal to some $\beta$. Lift $P$ and $W$
+to $k[\Lambda]$ by replacing $t^u$ with $z^{M(u)}$. Their supports
+are retained since each has constant $\varepsilon$. In their product,
+equal output residues are equivalent to equal $M$ sums by pair
+preservation and \eqref{eq:lift}, using constancy of the
+$\varepsilon$ sum. Thus the identity lifts to
+\[
+ P_{\rm lift} W_{\rm lift}
+   =z^\beta\left(\sum_{p\in T'}p_p z^{M(p)}\right).
+\]
+Choose an integer linear functional on $\Lambda$ separating the
+finite set $\lambda(R)\cup\{\beta\}$. Such a choice avoids finitely
+many proper hyperplanes. Project to one-variable Laurent polynomials.
+Width, the largest exponent minus the smallest, is additive under
+nonzero products. The right side has width at most that of the
+projected $P_{\rm lift}$. Hence $W_{\rm lift}$ has projected width
+zero, so $W$ consists of one monomial. The original product then
+has $|T|$ terms, forcing $T'=T$. Cancelling the projected
+$P_{\rm lift}$ now contradicts separation of $\beta$ from
+$\lambda(R)$.
+
+Choose $p,p'\in T'$ with $\beta(p)\ne\beta(p')$. Their difference
+is a difference of two triple sums in $\lambda(R)$ and equals
+$2w\ne0$ for some $w\in\Lambda$. Since $2d$ divides $2h(w)$, it
+follows that $d$ divides $h(w)$, as needed for $\psi(w)=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:arc}
+Assertion 2 of Theorem~\ref{thm:main} holds.
+\end{corollary}
+\begin{proof}
+The image of $T_q$ modulo any divisor $d$ of $q$ is $T_d$ by
+Lemma~\ref{lem:auto}. A nonzero
+character of $\Cyc q$ of order $d$ maps $a$ to $va/d\bmod 1$,
+where $v$ is a unit modulo $d$. If its image on these classes lies in an
+open semicircle, take integer representatives $\lambda(r)$ of $vr$
+for $r\in T_d$ in an interval of width less than $d/2$. Then pair
+sums lie in an interval of width less than $d$, so $\lambda$ preserves
+and reflects pair relations. Take $\Lambda=\Z$, $r_0=0$ and
+$\psi(w)=v^{-1}w\bmod d$ in Lemma~\ref{lem:half}. The asserted
+nonzero triple difference has absolute value at least $2d$, whereas
+the interval bounds it by less than $3d/2$. This is impossible.
+An odd-order image contains no antipodal pair, so a finite subset
+in a closed semicircle could also be put in an open one.
+\end{proof}
+
+\section{The determinant bound}\label{sec:det}
+
+\begin{proof}[Proof of assertion 1 of Theorem~\ref{thm:main}]
+Fix $q\ge2$, enumerate $T_q=\{y_0,\ldots,y_{k-1}\}$ and set
+$E=\Z^{k-1}$ with standard basis $e_1,\ldots,e_{k-1}$ and $e_0=0$.
+By Lemma~\ref{lem:gcd}, the homomorphism
+$\phi:E\to\Cyc q$ given by $e_i\mapsto y_i-y_0$ is onto.
+
+Build a lattice $L\subseteq E$, initially zero. At each stage
+write $T=\sat L=(\Q L)\cap E$ and $H=\phi(T)$. Stop when
+$H=\Cyc q$. Otherwise $d=|\Cyc q/H|>1$, and the quotient induces
+$\psi:\Lambda=E/T\to\Cyc d$, where $\Lambda$ is free since $T$ is
+saturated. The image of the original list modulo $d$ is $T_d$,
+possibly with repetitions.
+
+If a pair relation row $\rho=e_i+e_j-e_\ell-e_m$ satisfies
+$\phi(\rho)\in H$ and $\rho\notin T$, append $g=\rho$ to $L$.
+If none does, the labeling
+$\lambda(y_i\bmod d)=e_i\bmod T$ is well defined, since single
+differences are pair rows by padding. It preserves pair relations by
+the absence of such a row and reflects them by $\psi$. Moreover
+$\psi(\lambda(r))=r-(y_0\bmod d)$. Apply Lemma~\ref{lem:half}.
+Lifting the six residues to indices in the original list yields a
+triple relation row $\tau$ (three plus signs and three minus signs)
+whose image in $\Lambda$ is $2w$. Choose a lift $g\in E$ of $w$.
+It satisfies
+\[
+ g\notin T,\qquad \phi(g)\in H,\qquad 2g-\tau\in T .
+\]
+Append this $g$ in the second case.
+
+In either case the rank increases by one. For $L'=L+\Z g$ and
+$T'=\sat L'$, we have
+\[
+ \frac{|\phi(T')|}{|H|}\le [T':T+\Z g]
+       =\frac{[T':L']}{[T:L]}.
+\]
+Indeed $\phi(T+\Z g)=H$ and $(T+\Z g)/L'$ is isomorphic to $T/L$
+since $g$ lies outside the rational span of $T$. At full rank $T=E$,
+so the procedure terminates after at most $k-1$ steps. Multiplying the
+inequalities gives $q\le[T:L]$ at termination.
+
+Suppose $a$ appended rows were pair rows and $b$ arose by lifting
+halves of triple rows. Project onto $a+b$ coordinates on which the
+selected rows have a nonzero square minor. Projection is injective
+on $T$, so the absolute determinant of the minor is at least $[T:L]$.
+In reverse chronological order replace each row of the second kind
+by half its triple row. This leaves the determinant unchanged,
+because the difference is in the rational span of earlier rows.
+Each pair row is a sum of two basis differences and each triple row
+is a sum of three. A determinant of projected basis differences has
+absolute value at most one. A zero row gives zero, a row with one
+nonzero entry allows cofactor expansion, and if every row has two
+opposite entries then the column of ones lies in the kernel.
+Multilinearity therefore gives
+\[
+ q\le[T:L]\le 2^a(3/2)^b\le 2^{k-1}.
+\]
+This proves the asserted bound.
+\end{proof}
+
+\section{A refinement modulo eight}\label{sec:eight}
+
+\begin{proposition}\label{prop:eight}
+Under the hypotheses of Theorem~\ref{thm:main}, $|T_8|\ge5$.
+More precisely, if a class modulo four has algebraic indicator series,
+all four classes modulo eight of the opposite parity have transcendental
+indicator series.
+\end{proposition}
+
+\begin{proof}
+We use the bounds $|T_4|\ge3$, $|T_8|\ge4$ and the open semicircle
+obstruction from Theorem~\ref{thm:main}. By Lemma~\ref{lem:auto},
+$T_8$ projects onto $T_4$. If $|T_4|=4$ and $|T_8|=4$, then $T_8$
+chooses one element of each pair $\{i,i+4\}$ modulo eight. The sixteen
+such sets are the eight translates of $\{0,1,2,3\}$ and the eight
+translates of $\{0,3,6,1\}$. Indeed each set has eight distinct
+translates, and the second has no run of four consecutive residues.
+Multiplication by $1$ or $3$ therefore puts $T_8$ in four consecutive
+residues, contrary to the open semicircle obstruction.
+
+Suppose now that $|T_4|=3$. By translating the set of marks by a
+nonnegative integer we may place the algebraic class at $2$ modulo four.
+This translates the residue sets and multiplies the corresponding
+indicator series by a monomial. All the bounds just invoked are
+unchanged, as is eventual evenness. Write the indicator series of the
+translated set as
+\[
+ B(x^4)+xU(x^4)+x^2 C(x^4)+x^3V(x^4).
+\]
+Thus $C\in K$, while $B,U,V$ are transcendental over $K$, since
+substitution of $x^4$ is fourth powering. For a binary series $Y$ put
+$\dot Y=x\,dY/dx$. This is its odd-exponent part. In particular the product rule
+$\dot{(YZ)}=\dot Y Z+Y\dot Z$ follows by adding the two exponent
+parities, and $Y+\dot Y$ is
+its even-exponent part. In particular, a subdivision of the class
+corresponding to $Y$ into its two classes modulo eight has an algebraic
+part exactly when
+\begin{equation}\label{eq:eightpart}
+ \dot Y=\epsilon Y+k,\qquad \epsilon\in\F_2,\quad k\in K.
+\end{equation}
+We differentiate only formal series in $x$. Their algebraic subseries
+remain algebraic on taking the odd-exponent part by Lemma~\ref{lem:auto}.
+No derivation on the algebraic closure $K$ is needed.
+
+For a binary indicator series $Y$, let $W(Y)$ count unordered pairs
+from its support, including diagonals, by their sum modulo two in the
+coefficients. Counting in the target classes $1,3,0$ modulo four,
+respectively, and removing the residue and dividing the exponents by
+four gives
+\begin{equation}\label{eq:eightmixed}
+ p=BU+xCV,\qquad q=BV+CU,\qquad
+ W(B)=R+xUV,
+\end{equation}
+where $p,q$ are polynomials and $R$ is a polynomial plus $xW(C)$.
+Indeed eventual evenness makes the three total counts polynomials,
+and two marks of class $2$ contribute $xW(C)$ to the last one.
+Thus $R,\dot R\in K$ by Lemma~\ref{lem:auto}.
+
+Set
+\[
+ E=B^2+xC^2,\qquad P=p^2+xq^2,\qquad D=xCP .
+\]
+Here $E\ne0$ by transcendence of $B$, and
+$P=E(U^2+xV^2)\ne0$. Solving the first two equations and multiplying
+the results gives
+\begin{equation}\label{eq:eightsolve}
+ U=\frac{pB+xCq}{E},\qquad V=\frac{qB+Cp}{E},\qquad
+ W(B)=R+\frac{xpq}{E}+\frac{DB}{E^2}.
+\end{equation}
+Write $F=\dot B$. The odd sums counted by $W(B)$ have one odd
+and one even summand, so $\dot{W(B)}=F(B+F)$. Since $\dot E=xC^2$,
+applying the product rule to
+$E^2(W(B)+R)=xpqE+DB$ gives
+\begin{equation}\label{eq:eightquad}
+ F^2+\left(B+\frac{D}{E^2}\right)F
+ =\dot R+\frac{\dot{(xpq)}}{E}
+       +\frac{x^2pqC^2+\dot D\,B}{E^2}.
+\end{equation}
+Every coefficient in this equation belongs to the rational function
+field $K(B)$, with $B$ an indeterminate over $K$.
+
+Suppose that \eqref{eq:eightpart} holds for $Y=U$ or $Y=V$. Write
+$Y=(sB+t)/E$, so that $(s,t)$ is $(p,xCq)$ or $(q,Cp)$.
+Applying the product rule to $EY=sB+t$ yields
+\begin{equation}\label{eq:eightdot}
+ sF=\epsilon(sB+t)+kE+\dot s\,B+\dot t+xC^2Y .
+\end{equation}
+
+First let $C\ne0$. In $K(B)$ the denominator $E$ has a double zero
+at $B=\sqrt{x}\,C$. At that point the numerators of $U$ and $V$
+are respectively $\sqrt{x}\,C\sqrt{P}$ and $C\sqrt{P}$, both
+nonzero. Thus the right side of \eqref{eq:eightdot} has a pole of
+order exactly two, from its last term alone. If $s=0$ this is already
+impossible. Otherwise $F\in K(B)$ has a pole of order two. But
+$D\ne0$, so the term $DF/E^2$ in \eqref{eq:eightquad} has a pole
+of order six, while every other term has order at most four.
+This contradiction includes the cases $p=0$ or $q=0$.
+
+Finally let $C=0$. Then $U=p/B$ and $V=q/B$ with $p,q\ne0$.
+Equations \eqref{eq:eightdot} and \eqref{eq:eightquad} reduce to
+\[
+ sF=(\epsilon s+\dot s)B+kB^2,\qquad
+ F^2+BF=\dot R+\frac{\dot{(xpq)}}{B^2}.
+\]
+If $k\ne0$, the left side of the second equation has degree four in
+$B$, impossible. Thus $F=cB$ with $c\in K$. Comparing powers of $B$
+gives $c^2+c=0$ and $\dot{(xpq)}=0$. In particular $c\in\F_2$,
+and $\dot s=(c+\epsilon)s$. For the other factor $s'$ of $pq$,
+the product rule now gives $\dot{s'}=(1+c+\epsilon)s'$.
+Consequently each of $B,p,q$ is supported on a single parity of
+exponents, as are $U,V$ by the product rule for $BU=p$ and $BV=q$.
+This would give $|T_8|=3$, a contradiction.
+
+Hence both parts of each of $U,V$ are transcendental. Together with
+at least one transcendental part of $B$ they give the required five.
+
+There is a further restriction if $C\ne0$ and only five classes are
+transcendental. One part of $B$ must then be algebraic, giving
+$F=\epsilon B+k$ for $k\in K$ and $\epsilon\in\F_2$.
+Substitute in \eqref{eq:eightquad} and multiply by $E^2$.
+The coefficients of $B^5,B^4,B^2,B$ and the constant give in order
+\[
+ k=0,\quad \dot R=0,\quad \dot{(xpq)}=0,\quad
+ \dot D=\epsilon D,\quad x^2pqC^2=0 .
+\]
+Thus exactly one of $p,q$ vanishes. Since $P$ is then a square or
+$x$ times a square, the product rule applied to $D=xCP$ gives
+$\dot C=0$ or $\dot C=C$. Both $B$ and $C$ are supported on a
+single parity each.
+\end{proof}
+
+\section{Four occupied classes}
+
+Here we additionally use the upper bound on the number of
+representations. We first recall the elementary density argument for an
+infinite Sidon sequence. For a set $M\subseteq\N$ write
+$m(N)=|M\cap[0,N)|$.
+
+\begin{lemma}\label{lem:density}
+If every sufficiently large integer has at most one unordered
+representation in $M+M$, then $\liminf_{N\to\infty}m(N)/\sqrt N=0$.
+In particular, if $M$ is infinite then $M+M$ has unbounded gaps.
+\end{lemma}
+\begin{proof}
+Delete finitely many initial marks so that $M$ is Sidon. This affects
+the ratio by $o(1)$. Divide $[0,N^2)$ into $N$ intervals of length $N$
+and let $b_j$ be their counts in order, starting at $j=1$. All positive
+differences within the intervals are distinct and less than $N$.
+Thus $\sum_j\binom{b_j}{2}<N$, and
+$\sum_j b_j=m(N^2)=O(N)$ by the difference bound on the whole range.
+It follows that $\sum_j b_j^2=O(N)$.
+If $m(X)\ge c\sqrt X$ eventually for some $c>0$, summation by parts
+gives, for large $N$,
+\[
+ \sum_{j=1}^N b_j j^{-1/2}
+ \ge \sum_{j=1}^{N-1}c\sqrt{jN}\left(j^{-1/2}-(j+1)^{-1/2}\right)
+ \gg_c\sqrt N\log N.
+\]
+Cauchy--Schwarz bounds this by $O(\sqrt{N\log N})$, a contradiction.
+For the original set, at most $m(N)^2$ sums are below $N$. Bounded
+gaps in its infinite sumset would force this to be $\gg N$.
+\end{proof}
+
+\begin{proposition}\label{prop:four}
+Assume \eqref{eq:general} and that $r_A(n)\le2$ eventually.
+If $\chi:A\to\Cyc4$ is a Freiman homomorphism nonconstant modulo
+two, then $\chi(A)=\Cyc4$.
+\end{proposition}
+\begin{proof}
+Suppose a label is absent. Translate the labels so that label $2$
+is absent. If only two labels occur they have opposite parity.
+Their three pair types have distinct sums modulo four, so the
+indicator of one label is a nonconstant integer-valued Freiman
+homomorphism, contradicting Lemma~\ref{lem:finite}.
+Thus labels $0,1,3$ occur. Write $X,Y,Z$ for their indicator series
+in that order, and $H$ for the union of the last two classes.
+Both parity classes have infinitely many elements by
+Proposition~\ref{prop:binary}. The two products
+\[
+ P_1=XY,\qquad P_3=XZ
+\]
+are nonzero polynomials. Indeed each label sum $1$ or $3$ has only one
+possible unordered label pair, so its representations cancel at large
+totals. Consequently $P_3Y=P_1Z$.
+
+Let $D=\max(\deg P_1,\deg P_3)$. Split $H$ at every gap greater than
+$D$. Each block has bounded size. For its first $k$ marks the span is
+at most $D(k-1)$, so the $k(k+1)/2$ unordered pairs have at most
+$2D(k-1)+1$ possible totals. Each total occurs a bounded number of
+times, uniformly since the cap is eventual. This also rules out
+infinite blocks. Write $B$ for a common bound on their spans.
+
+The product identity holds separately on every block. The interval
+from its minimum to its maximum plus $D$ is disjoint from the
+corresponding intervals of other blocks. Both labels $1,3$ therefore
+occur in each block. Comparing the least exponents gives
+\[
+ \min(\text{marks of label }3)-\min(\text{marks of label }1)
+ =\min\supp P_3-\min\supp P_1
+\]
+within each block. The right side is fixed and nonzero. All block
+minima have the same label and there is a fixed $\delta>0$ such that
+every minimum $m$ has $m+\delta$ in its block.
+
+Let $M$ be the infinite set of these minima. Two distinct unordered
+pairs of minima at a large total $s$ would give at least three
+representations of $s+\delta$ by shifting one endpoint. A nondiagonal
+pair gives two choices, a diagonal gives one, and the pairs of blocks
+distinguish the original pairs. This contradicts the cap. Hence $M$
+satisfies Lemma~\ref{lem:density}.
+
+Every sufficiently large $s\in M+M$ has a second representation in
+$A$ by eventual evenness. The label sum is $2$, so both new marks are
+in $H$. At least one is above its block minimum by the uniqueness in
+$M$. Replacing both by their block minima gives an element of $M+M$
+in $[s-2B,s-1]$. This bounds the gaps, a contradiction.
+\end{proof}
+
+\section{Strictness for powers of two}\label{sec:powtwo}
+
+\begin{proposition}\label{prop:powtwo}
+Under the hypotheses of Theorem~\ref{thm:main}, for every $m\ge3$,
+\[
+ |R_{2^m}|\ \ge\ |T_{2^m}|\ \ge\ m+2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Proposition~\ref{prop:eight} gives the case $m=3$. Suppose $m\ge4$
+and put $q=2^m$, $h=q/2$. By induction and Lemma~\ref{lem:auto},
+$T_q$ maps onto a set $T_h$ of size at least $m+1$. If the claimed
+bound fails, $|T_q|=m+1$ and this projection is injective. Thus $T_q$
+contains no pair $r,r+h$.
+
+We first show that every occupied class belongs to $T_q$. Let $F_r$
+be the indicator series of the marks in class $r$ modulo $q$ and put
+\[
+ E_i=\sum_{\substack{0\le r<q\\r\equiv i\pmod2}}F_rt^r
+ \quad(i=0,1)
+ \qquad\text{in }\Omega[t]/(t^q-1).
+\]
+The product $E_0E_1$ has coefficients in $K$ by eventual evenness
+at odd totals. Both parities meet $T_q$ by projection to $T_2$.
+
+Fix either parity $i$. Use the valuation construction of
+Section~\ref{sec:half} to give some coefficient of $E_i$ a pole,
+and divide $E_i$ by a largest pole $c$ among its coefficients.
+The reduction $P$ of $E_i/c$ is nonzero and supported on $T_q$.
+In characteristic two we have $t^q-1=(t+1)^q$. Any nonzero polynomial
+of degree less than $q$ supported on $T_q$ vanishes to order less
+than $h$ at $1$, since divisibility by $(t+1)^h=1+t^h$ would equate
+the coefficients in each pair $r,r+h$. Hence two such polynomials
+cannot have zero product modulo $(t+1)^q$.
+
+If $E_{1-i}$ had a pole, dividing it by its own largest pole and
+reducing the scaled product would contradict this fact. So $E_{1-i}$
+is regular, and its reduction $W$ satisfies $PW=0$ modulo $(t+1)^q$.
+Thus $(t+1)^{h+1}$ divides the representative of $W$ of degree less
+than $q$, including when $W=0$. Write
+\[
+ W=(1+t^h)Z,\qquad \deg Z<h,\qquad Z(1)=0 .
+\]
+Each coefficient of $Z$ is the common reduction of two coefficients
+of $E_{1-i}$ in positions $r,r+h$. At least one of the two is
+algebraic and hence unchanged under the embedding of $K$ in the
+residue field. Choosing one such coefficient from each pair gives
+series with disjoint supports in $x$. Their sum is zero by $Z(1)=0$
+and injectivity of that embedding, so each is zero. Thus $W=0$,
+and every algebraic coefficient of $E_{1-i}$ vanishes. Applying
+this for both choices of $i$ proves the claim.
+
+Enumerate $T_q=\{y_0,\ldots,y_m\}$ and use $e_0=0$, the standard
+basis $e_1,\ldots,e_m$ of $\Z^m$ and the surjection
+$\phi(e_i)=y_i-y_0$ as in Section~\ref{sec:det}. The pair rows
+$e_i+e_j-e_k-e_\ell$ in $\ker\phi$ span $\Q^m$. Otherwise a nonzero
+integer linear functional annihilating them would give a nonconstant
+integer Freiman homomorphism on $T_q$, and hence on $A$ since these
+are exactly its occupied classes. This contradicts Lemma~\ref{lem:finite}.
+
+Choose $m$ independent such rows and write them as $a_i+b_i$,
+each summand a basis difference. Their determinant is divisible by
+$q$ since their lattice lies in $\ker\phi$, of index $q$.
+Expanding by rows gives $2^m=q$ determinants of absolute value at
+most one by Section~\ref{sec:det}. Thus all have the same value
+$1$ or all have the same value $-1$.
+
+In particular the $a_i$ form a basis. Write $b_i=\sum_j M_{ij}a_j$.
+Every principal minor of $M$ is one, by replacing the corresponding
+rows $a_i$ by $b_i$ and taking the determinant ratio. Draw an arrow
+$i\to j$ for $i\ne j$ with $M_{ij}\ne0$. A shortest directed cycle
+would have no additional arrows among its vertices, so the principal
+minor there would equal one plus a signed nonzero cycle product.
+Hence there is no cycle. At a sink $i$ we have $b_i=a_i$, as
+$M_{ii}=1$. Now $2a_i\in\ker\phi$ and $a_i$ is a nonzero basis
+difference. Its two distinct residues differ by $h$, contrary to
+injectivity of the projection.
+\end{proof}
+
+\begin{proposition}\label{prop:twochildren}
+Under the hypotheses of Theorem~\ref{thm:main}, let $h=2^s$ with
+$s\ge1$. If an occupied class modulo $h$ has algebraic indicator
+series, then for every $j\ge0$,
+\[
+ |T_{2^j h}|\ \ge\ |T_h|+2j .
+\]
+In particular, if $r_A(n)\le2$ eventually and $|T_4|=3$, then
+$|T_{2^m}|\ge 2m-1$ for every $m\ge2$.
+\end{proposition}
+
+\begin{proof}
+Set $q=2h$ and continue to use $F_r,E_i$ from the preceding proof.
+The difference $|T_q|-|T_h|$ counts exactly the pairs $r,r+h$ with
+both entries in $T_q$, by Lemma~\ref{lem:auto}. Suppose there is
+at most one such pair. Every nonzero polynomial of degree less than
+$q$ supported on $T_q$ then has order at most $h$ at $1$. Indeed,
+order at least $h$ requires equal coefficients in each antipodal
+pair, leaving only a nonzero multiple of $t^r(1+t^h)$ for some
+$0\le r<h$. This has order exactly $h$. Moreover, the two members
+of the possible pair have the same parity since $h$ is even.
+Thus for polynomials supported on opposite parities in $T_q$ at
+least one of the two order bounds is strict.
+
+Let $a$ be a representative in $[0,h)$ of the occupied algebraic
+class. Choose $i$ opposite in parity to $a$ and give a coefficient
+of $E_i$ a pole as before. The sum of the two order bounds is less
+than $q$, so the same scaled product argument shows that $E_{1-i}$
+is regular. Its reduction is annihilated by the nonzero reduction
+of $E_i/c$, where $c$ is a largest pole among the coefficients of
+$E_i$. The latter reduction has order at most $h$, so the former
+is divisible by $(t+1)^h=1+t^h$. In particular
+the reductions of $F_a,F_{a+h}$ agree. Both are algebraic by
+Lemma~\ref{lem:auto}, so their equality already holds in $K$.
+Their disjoint supports force both to vanish, contrary to occupancy.
+This proves the one-step bound. At least one of these two refined
+classes is occupied and both are algebraic, so the bound iterates.
+
+For the last assertion, reduction modulo four is a Freiman
+homomorphism nonconstant modulo two by normalization. Thus
+Proposition~\ref{prop:four} guarantees that the unique class outside
+$T_4$ is occupied. Taking $h=4$ and $j=m-2$ gives the claim.
+\end{proof}
+
+\section{Scope}
+
+The residue obstruction applies to every finite deletion in the sense
+that both $T_q$ and $R_q$ are unchanged. The modulo-four occurrence
+result was proved for the whole set and need not follow for a tail by
+the same argument. The irrational-rotation
+assertion concerns the full set. The arguments do not establish the
+existence or nonexistence of a set satisfying \eqref{eq:cap}.
+In particular S\'ark\"ozy's unrestricted question is not resolved here.
+
+\section*{Finite verification}
+
+The program \texttt{residues/check.py} enumerates $2005$ generating sets
+containing zero in cyclic groups of orders two through eleven. It tests
+the finite lattice and group algebra steps. No solvable exceptional
+shift occurred in that range. A separate rank-one lift in modulus twelve
+provided sixteen successful cases for the extraction step.
+The label checker tests the binary counting identities through dimension
+eight, with $9\,586\,725$ choices of an unordered label pair and a
+nonempty index set. It also checks the shift count in
+Proposition~\ref{prop:four} on $5113$ separated configurations of
+minima in $[0,n)$ with $1\le n\le14$ and shifts from $1$ to $n$.
+
+The other two programs check the modulo-eight identities for all
+$65\,536$ subsets of $[0,15]\cap\Z$, the sixteen transversals, binary
+polynomials at orders $2,4,8,16$, and $680\,003$ choices of pair rows
+through rank four. All $3164$ determinant equality cases in that search
+contain a doubled basis difference. These tests concern finite algebra.
+The valuation, transcendence and infinite-set arguments are written proofs.
+
+\section*{AI use}
+OpenAI Codex (GPT-6) developed the proofs and drafted this note. This is a
+written proof for review. No formal verification or priority claim is
+made.
+
+\begin{thebibliography}{9}
+
+\bibitem{sarkozy}
+A. S\'ark\"ozy,
+\href{https://doi.org/10.1007/978-3-540-32439-3_15}{On the number of additive representations of integers},
+in \emph{More Sets, Graphs and Numbers}, Bolyai Society Mathematical
+Studies 15 (2006), pp.~329--339.
+
+\bibitem{automatic}
+\emph{Uniquely represented pair sums in automatic sets}, version 2
+(2026), Theorem~1 and Corollary~6.
+\href{https://doi.org/10.5281/zenodo.24810461}{Archived preprint}
+and \href{https://github.com/alchemist2014/left-to-solve-research/blob/59b211b96adf1625a9c9d165555443c78e2ee25f/additive/automatic-unique-pair-sums/paper.tex\#L120-L126}{source of the transcendence corollary}.
+
+\bibitem{christol}
+G. Christol, T. Kamae, M. Mend\`es France and G. Rauzy,
+\href{https://doi.org/10.24033/bsmf.1926}{Suites alg\'ebriques, automates et substitutions},
+\emph{Bull. Soc. Math. France} 108 (1980), pp.~401--419.
+
+\bibitem{bedert}
+B. Bedert,
+\href{https://doi.org/10.1007/s00493-023-00069-w}{On unique sums in abelian groups},
+\emph{Combinatorica} 44 (2024), pp.~269--298.
+
+\end{thebibliography}
+\end{document}

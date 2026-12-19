@@ -1,0 +1,37 @@
+namespace ClosedEndpoint
+
+def Sidon (A : Finset ℤ) : Prop :=
+  ∀ x ∈ A, ∀ y ∈ A, ∀ u ∈ A, ∀ w ∈ A, y < x → x - y = u - w → x = u ∧ y = w
+
+def Hit (A : Finset ℤ) (k : ℤ) : Prop :=
+  ∃ x ∈ A, ∃ y ∈ A, x - y = k
+
+def Perfect (P : Finset ℤ) (v : ℤ) : Prop :=
+  ∀ k : ℤ, 0 < k → k < v →
+    ∃! p : ℤ × ℤ, p.1 ∈ P ∧ p.2 ∈ P ∧ (p.1 - p.2) % v = k
+
+lemma project_pair (P : Finset ℤ) (v : ℤ)
+    (bound : ∀ x ∈ P, 0 ≤ x ∧ x < v) (zero : 0 ∈ P)
+    {x y : ℤ} (hx : x ∈ insert v P) (hy : y ∈ insert v P) (pos : y < x) :
+    x ≤ v ∧ 0 ≤ y ∧ x % v ∈ P ∧ y ∈ P :=
+
+theorem endpoint_sidon (P : Finset ℤ) (v : ℤ)
+    (bound : ∀ x ∈ P, 0 ≤ x ∧ x < v) (zero : 0 ∈ P) (seed : Perfect P v) :
+    Sidon (insert v P) :=
+
+theorem missing_iff (P : Finset ℤ) (v : ℤ)
+    (bound : ∀ x ∈ P, 0 ≤ x ∧ x < v) (zero : 0 ∈ P) (seed : Perfect P v)
+    (k : ℤ) (hk : 0 < k) (small : k < v) :
+    ¬Hit (insert v P) k ↔ ∃ x ∈ P, ∃ y ∈ P, 0 < x ∧ x - y + v = k :=
+
+theorem closed_endpoint (P : Finset ℤ) (v r s : ℤ) (hv : 0 < v)
+    (bound : ∀ x ∈ P, 0 ≤ x ∧ x < v) (zero : 0 ∈ P) (seed : Perfect P v)
+    (hr : 0 < r) (hs : 0 < s) (short : r + s < v)
+    (first : r ∈ P) (last : v - s ∈ P)
+    (least : ∀ x ∈ P, 0 < x → r ≤ x) (greatest : ∀ y ∈ P, y ≤ v - s) :
+    (insert v P).card = P.card + 1 ∧ (∀ x ∈ insert v P, 0 ≤ x ∧ x ≤ v) ∧
+    Sidon (insert v P) ∧
+    (∀ k : ℤ, 0 < k → k < r + s → Hit (insert v P) k) ∧
+    ¬Hit (insert v P) (r + s) :=
+
+end ClosedEndpoint

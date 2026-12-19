@@ -1,0 +1,77 @@
+namespace Projection
+open scoped Classical
+noncomputable section
+
+variable {α β G : Type*}
+
+def column (X : Finset α) (C : Finset (α × β)) (y : β) : Finset α :=
+  X.filter (fun x => (x, y) ∈ C)
+
+def common (Y : Finset β) (C : Finset (α × β)) (x z : α) : Finset β :=
+  Y.filter (fun y => (x, y) ∈ C ∧ (z, y) ∈ C)
+
+def Admissible [AddCommGroup G] (A : Finset G) : Prop :=
+  ∀ d : G, d ≠ 0 → ((A ×ˢ A).filter (fun p => p.1 - p.2 = d)).card ≤ 2
+
+def splitWeight (a c : ℕ) : ℕ :=
+  if a = 0 then 2 * (c / 3) else (a + 2 * c) / 3
+
+def rounding (a : ℕ) : ℕ :=
+  if a = 0 then 4 else 2
+
+lemma sum_columns (X : Finset α) (Y : Finset β) (C : Finset (α × β))
+    (sub : C ⊆ X ×ˢ Y) :
+    C.card = ∑ y ∈ Y, (column X C y).card :=
+
+lemma sum_pairs (X : Finset α) (Y : Finset β) (C : Finset (α × β)) :
+    (∑ y ∈ Y, (column X C y).offDiag.card) =
+    ∑ p ∈ X.offDiag, (common Y C p.1 p.2).card :=
+
+lemma degree_bound (S : Finset α) :
+    2 * S.card ≤ 2 + S.offDiag.card :=
+
+theorem incidence_bound (X : Finset α) (Y : Finset β) (C : Finset (α × β))
+    (sub : C ⊆ X ×ˢ Y) :
+    2 * C.card ≤ 2 * Y.card + ∑ p ∈ X.offDiag, (common Y C p.1 p.2).card :=
+
+theorem two_block (X : Finset α) (Y : Finset β) (C : Finset (α × β))
+    (sub : C ⊆ X ×ˢ Y)
+    (cap : ∀ x ∈ X, ∀ z ∈ X, x ≠ z → (common Y C x z).card ≤ 2) :
+    C.card ≤ Y.card + X.card * (X.card - 1) :=
+
+theorem common_bound [AddCommGroup G]
+    (X : Finset α) (Y : Finset β) (C : Finset (α × β)) (A : Finset G)
+    (f : α → G) (g : β → G)
+    (hf : Set.InjOn f X) (hg : Set.InjOn g Y)
+    (marks : ∀ x y, (x, y) ∈ C → f x + g y ∈ A) (adm : Admissible A)
+    (x : α) (hx : x ∈ X) (z : α) (hz : z ∈ X) (ne : x ≠ z) :
+    (common Y C x z).card ≤ 2 :=
+
+theorem admissible_projection [AddCommGroup G]
+    (X : Finset α) (Y : Finset β) (C : Finset (α × β)) (A : Finset G)
+    (f : α → G) (g : β → G)
+    (sub : C ⊆ X ×ˢ Y) (hf : Set.InjOn f X) (hg : Set.InjOn g Y)
+    (marks : ∀ x y, (x, y) ∈ C → f x + g y ∈ A) (adm : Admissible A)
+    (q B J : ℕ) (sx : X.card = q ^ J) (sy : Y.card = q ^ (B - J)) :
+    C.card ≤ q ^ (B - J) + q ^ J * (q ^ J - 1) :=
+
+lemma attainable (a c : ℕ) :
+    ∃ i ≤ a, ∃ j ≤ c, i + 2 * j = splitWeight a c :=
+
+lemma cubic_bound (M q B J r : ℕ) (hq : 2 ≤ q)
+    (size : M ≤ q ^ (B - J) + q ^ J * (q ^ J - 1))
+    (left : 3 * (B - J) ≤ 2 * B + r) (right : 6 * J ≤ 2 * B + r) :
+    M ^ 3 ≤ 8 * q ^ (2 * B + r) :=
+
+theorem admissible_rate [AddCommGroup G]
+    (X : Finset α) (Y : Finset β) (C : Finset (α × β)) (A : Finset G)
+    (f : α → G) (g : β → G)
+    (sub : C ⊆ X ×ˢ Y) (hf : Set.InjOn f X) (hg : Set.InjOn g Y)
+    (marks : ∀ x y, (x, y) ∈ C → f x + g y ∈ A) (adm : Admissible A)
+    (q a c : ℕ) (hq : 2 ≤ q)
+    (sx : X.card = q ^ splitWeight a c)
+    (sy : Y.card = q ^ (a + 2 * c - splitWeight a c)) :
+    C.card ^ 3 ≤ 8 * q ^ (2 * (a + 2 * c) + rounding a) :=
+
+end
+end Projection

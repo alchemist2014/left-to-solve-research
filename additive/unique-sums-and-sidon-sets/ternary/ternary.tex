@@ -1,0 +1,1292 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{124F56}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Rigidity and dimension for pair sums of multiplicity at most three},pdfauthor={alchemist2014}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\Z_{\ge0}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\ind}[1]{\mathbf{1}_{#1}}
+\setlength{\emergencystretch}{2em}
+\title{\textbf{Rigidity and dimension for pair sums of multiplicity at most three}}
+\author{\texttt{alchemist2014}}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We classify the infinite sets of nonnegative integers with at most
+three unordered representations per pair sum and exactly two sums
+represented once. Allowing equal summands, the only example up to
+translation and scaling is zero together with all integers of ternary
+digit sum two. We also prove a sharp finite version. With least
+marks $0,2$, if the cap holds at every
+target, the first departure from this model occurs at $v$
+and there are still only two singleton sums through $N\ge3000$,
+then $N<9v/8+38$. If $N$ is itself a mark then $N\le9v/8+32$.
+An infinite family attains the latter bound and approaches the
+former arbitrarily closely. The proof combines ternary carries with
+finite exhaustive searches. It assumes no structure of the set
+beyond the representation conditions and the two initial marks.
+We also classify sets whose singleton sums are exactly $0,2,5$
+with first marks $0,2$, obtaining a sharp additive bound.
+For infinite sets of nonnegative integer vectors of affine dimension
+$d$ at cap three, we obtain a lower bound of
+$1+\min\{5d-4,d(d+1)/2\}$ singletons, sharp through dimension eight.
+\end{abstract}
+
+\section{Statements}
+
+Let $r_A(x)$ count unordered pairs $a,b\in A$ with $a+b=x$,
+including the possibility $a=b$. A singleton is a target with
+$r_A(x)=1$. The two lowest marks $u<v$ always give singletons
+$2u,u+v$. In particular two is the least possible number of
+singletons for an infinite set of nonnegative integers.
+Put
+\[
+ \Pow=\{3^i:i\in\N\},\qquad
+ S=\{0\}\cup\{p+q:p,q\in\Pow\}
+  =\{0,2,4,6,10,12,18,28,30,36,54,82,\ldots\}.
+\]
+
+\begin{theorem}\label{inf}
+An infinite set of nonnegative integers satisfies $r_A\le3$ and
+has exactly two singleton sums if and only if
+\[
+ A=u+d(S/2),\qquad u\in\N,\quad d\in\Z_{>0}.
+\]
+\end{theorem}
+
+S\'andor \cite{sandor} established that cap three allows finitely
+many singleton sums, answering a question of Erd\H{o}s and Freud.
+See also \cite[Section 4]{sarkozy} and \cite[p.~205]{chenlv}.
+The explicit set $S$ and its counts occur in
+\cite[Theorem 8]{prior}. Theorem 9 of that preprint assumes only
+finitely many singleton sums but requires that all but finitely
+many marks have ternary digit sum two. Here we impose the extremal
+singleton count and cap three, and remove all prior restrictions
+on the digits. We make no priority claim for the example.
+The question whether cap two forces infinitely many singletons
+\cite[Section 4, Problem 1]{sarkozy} remains open in this work.
+
+\begin{theorem}[Finite form]\label{fin}
+Let $A\subseteq\R_{\ge0}$ have first two marks $0,2$ and
+$r_A\le3$ at \emph{every} target. For a real $N\ge3000$ assume
+the only singleton sums in $[0,N]$ are $0,2$. If $A$ and $S$
+differ there, let $v$ be the first point of disagreement. Then
+\begin{equation}\label{eq:windows}
+ N<\frac98v+38,\qquad
+ N\le\frac98v+32\quad\text{if }N\in A .
+\end{equation}
+Both estimates are sharp. Equality in the second is possible
+exactly for the following initial sets, with $m=3^k$, $k\ge5$:
+\begin{align}
+ v&=16m,\quad N=18m+32,\notag\\
+ A\cap[0,N]&=(S\cap[0,16m))\ \cup  \{16m+p-1:p\in\Pow,\ p\le m\}\notag\\
+ &\hspace{18mm}\cup\ \{18m+4,18m+12,18m+22,18m+32\}.
+ \label{eq:ext}
+\end{align}
+\end{theorem}
+
+The last assertion concerns prefixes that occur for at least one
+choice of the full set. One may take just the displayed finite set.
+Its only singletons below $18m+38$ are $0,2$. Thus in the first
+inequality of \eqref{eq:windows} one can let $N$ tend up to
+$18m+38$ from below. If $N$ is required to be an integer one can
+take $N=18m+37$.
+
+The forward implication of Theorem~\ref{inf} follows by sending
+$N$ to infinity in Theorem~\ref{fin} after subtracting the minimum
+and scaling the first positive mark to two. The converse follows
+from the digit count below.
+
+\begin{corollary}
+An infinite set of positive integers with at most three unordered
+representations per pair product and exactly two singleton products
+has the form
+\[
+ \{u b^j:j\in S/2\},\qquad u\ge1,\quad b\ge2
+ \quad\text{integers}.
+\]
+Conversely every such set works.
+\end{corollary}
+\begin{proof}
+Take logarithms and normalize the first two to $0,2$.
+Theorem~\ref{fin} identifies the entire sequence of exponents.
+The ratio $b$ of the first two untransformed marks is rational.
+If its reduced denominator exceeded one, its unbounded powers
+could not be cleared by the fixed integer $u$. The converse
+follows from the equality of exponent sums.
+\end{proof}
+
+\section{The first discrepancy}
+
+Write $w(x)$ for the ternary digit sum of a nonnegative integer
+$x$. Its ternary expansion is a sum of $w(x)$ powers of three,
+each used at most twice. We call these terms its tokens. Write
+$s(x)=\ind{S}(x)$ and take it to be zero at negative arguments.
+The following count is included to fix conventions.
+
+\begin{lemma}[Digit count, cf.\ \cite{prior}]\label{digits}
+At zero the count $r_S$ is one. For positive integers $x$ it is
+\begin{enumerate}
+\item zero unless $w(x)=2$ or $4$,
+\item one plus the number of distinct tokens greater than one
+when $w(x)=2$,
+\item three for four distinct tokens and two for four tokens
+with a repetition.
+\end{enumerate}
+In particular $r_S\le3$ and the singleton set is $\{0,2\}$.
+\end{lemma}
+\begin{proof}
+Two positive marks supply four tokens. A carry replaces three equal
+tokens by one, decreasing the weight by two. With no carry the
+pairings give the third assertion. With a carry, reversing it
+amounts to choosing a distinct token of positive exponent and
+replacing it by three equal lower tokens. This multiset has just
+one partition into two unordered pairs. The remaining representation
+is $0+x$.
+\end{proof}
+
+Every mark of $A$ through $N$ is an even integer. Indeed a mark
+$a>2$ there has another representation besides $0+a$, and its
+two positive terms are at most $a-2$. Induct on $\lfloor a/2\rfloor$.
+This also proves the existence of a first discrepancy if there
+is a difference through $N$.
+
+At an even target $x>2$ let $c$ be the number of pairs of
+strictly earlier marks summing to $x$. The permissible values
+of the bit $\ind A(x)$ obey the following rule, since the updated
+count must belong to $\{0,2,3\}$:
+\[
+\begin{array}{c|ccccc}
+c &0&1&2&3&\ge4\\\hline
+\ind A(x)&0&1&0\text{ or }1&0&\text{none}.
+\end{array}
+\]
+The two sets can first disagree only if $c=2$. Applying
+Lemma~\ref{digits} at $v$ leaves just
+\begin{itemize}
+\item an omission $v=p+q$, where $p,q\in\Pow$ are distinct
+and both exceed one, or
+\item an insertion with $w(v)=4$ and at least one repeated token.
+\end{itemize}
+Let $m$ be the least token of $v$. We first eliminate small $v$
+and small $m$ by finite tests. The rest of the proof analyzes
+the carries for $m\ge243$.
+
+\section{Finite beginnings and small least tokens}\label{small}
+
+The checks below are detailed enough to reproduce with a short
+recursion. Both \texttt{check.py} and the separate
+\texttt{independent.py} verify the finite beginning. The first
+starts with $0,2$ and examines the even targets through $1000$
+in order. Apply the displayed rule, also rejecting an insertion
+if its new pairs cause any count above three, regardless of target.
+The new sums with old marks are distinct and the new diagonal
+exceeds all old sums. There are $11\,279$ states counted at
+initialization and each successful insertion. The only surviving
+prefix is $S\cap[0,1000]$, of size 28. The second check uses
+the rule alone through $3000$, retaining the lists at each step
+and making no test beyond the current target. The peak is $2788$
+lists, and just $S\cap[0,3000]$ survives. Thus $v>3000$.
+
+Suppose $m<243$. We show $N<v+264$. If $N\ge v+264$, write
+$Y=\{y:0\le y\le264,\ v+y\in A\}$. The earlier pairs
+contribute
+\[
+ c_v(z)=r_S(v+z)-
+  \sum_{0\le y\le z}s(v+y)s(z-y),\qquad 0\le z\le264 .
+\]
+This subtracts exactly the pairs with one canonical mark at
+least $v$, since $z<v$. The required test is
+\begin{equation}\label{eq:rule}
+ c_v(z)+\sum_{y\in Y,\ y\le z}s(z-y)\in\{0,2,3\}
+ \qquad(0\le z\le264,\ z\text{ even}).
+\end{equation}
+Take the bit at zero to be one for an insertion and zero for an
+omission. For later even $z$ apply the displayed rule with $c$
+the contribution before deciding the bit at $z$. This tests all
+choices since $s(0)=1$.
+
+Here is why a bounded enumeration covers all possible $v$.
+Write $v=729h+d$, $0\le d<729$. Then $d>0$, $243\nmid d$
+and $1\le w(h)\le3$. Throughout the window the high block is
+$h$ or $h+1$. Retain the two lowest ternary digits of $h$ and
+delete all zero digits above them, preserving the order of
+the remaining digits. If the units digit of $h$ is not two,
+also delete a zero in the second position, provided
+the units digit is kept. The resulting $h'$ has at most four
+digits. Indeed with units digit two at most one further nonzero
+digit occurs, and otherwise one needs the units digit and at
+most three further digits. This compression preserves the weight
+and number of twos for both $h$ and $h+1$. If the units digit
+is two, its successor produces a carry to a digit at most one,
+so retaining the two lowest digits suffices. In all other cases
+the carry never leaves the lowest digit. Parity is preserved by
+digit sum. The units digit of the full target is in the low block.
+Hence all tests, including the type of discrepancy, are unchanged
+by replacing $h$ by $h'$.
+
+Enumerate $1\le h'<81$ and $1\le d<729$ with $243\nmid d$,
+keeping even values of the two discrepancy types. There are
+$16$ omissions and $290$ insertions. No branch of \eqref{eq:rule}
+survives. The last conflict occurs at offset $264$. The code
+also checks each formula for $c_v$ directly against unordered
+pairs of earlier marks. Since $v>3000$, this already proves
+both inequalities strictly when $m<243$.
+
+\section{A forced list of offsets}
+
+From now on $m\ge243$. We may assume $N\ge9v/8$,
+since otherwise both claims are strict. In the omission case
+$v=p+m$ with $p>m$. The old pair counts at offsets
+$2,4,6,8,10,12$ are respectively
+\[
+ 1,2,1,0,2,2 .
+\]
+Indeed these follow by Lemma~\ref{digits} after removing the pairs
+involving $v$ itself. No other canonical mark lies in this window.
+Offset two must be inserted, so offset four cannot be inserted.
+At offset eight the pair $(v+2,6)$ requires at least one insertion
+at offset six or eight. But at offset twelve the two old pairs,
+$(v+2,10)$, and either $(v+6,6)$ or $(v+8,4)$ violate the cap.
+All the targets used for the singleton test are below $N$.
+
+Now let $v$ be an insertion. If $m$ occurs twice in $v$, put $D=m$.
+Otherwise put $D=2m$. Then $v\ge8m$ in the first case and
+$v\ge16m$ in the second. Thus $v+D\le N$. For even $0<z<D$
+there is no carry in adding $z$ to $v$, since when $z\ge m$
+the digit of $v$ at $m$ is one and the digit of $z$ there is
+also one. Hence $w(v+z)>4$ and no old pair contributes. For
+$1\le x\le D$ odd put
+\[
+ X=\{x:v+x-1\in A,\ 1\le x\le D\}.
+\]
+In particular $1\in X$. Since the other member of a mixed
+pair must be an earlier mark, we have
+\begin{equation}\label{mixed}
+ \sum_{y\in X}s(x-y)\in\{0,2,3\}
+ \qquad (1<x\le D,\ x\text{ odd}).
+\end{equation}
+
+\begin{lemma}\label{force}
+The set $X$ is exactly $\Pow\cap[1,D]$.
+\end{lemma}
+\begin{proof}
+For $X=\Pow$ the convolution in \eqref{mixed} counts one power
+plus either zero or two powers. At $x>1$ a power, the two
+possibilities are $x+0$ and $x/3+2x/3$. At weight three it
+counts the number of distinct tokens. Elsewhere the count is
+zero. A first discrepancy cannot omit a power, since that would
+leave just one pair there. It can only insert an extra
+\[
+ u=2p+q,\qquad p,q\in\Pow,\quad p\ne q.
+\]
+Here $p\le m/3$, $q\le m$ and $u+2\le D$. For the last
+inequality note that $u$ is odd and cannot be the power $m$
+if $D=m$. For $D=2m$ use $u\le5m/3$.
+
+We will exhibit contradictions by giving four pairs $(y,a)$ at
+some argument $x=y+a$, meaning four pairs $(v+y-1,a)$ in $A$
+with the same sum. In each case $y\in X$ and $a\in S$ is less
+than $v$. Such a contradiction may use a target above the cutoff,
+where the cap still applies.
+\begin{enumerate}
+\item If $p=1$ and $q\ge9$, at $x=u+2=q+3+1$ the three
+earlier powers $q,3,1$ already contribute, and so does $u$.
+\item Suppose $p\ge3$ and $q\ge9$. At $u+2$ the weight is
+five. Only the new $u$ contributes before deciding the bit at
+$u+2$, so that bit is forced to one. At
+$x=u+p+3$ we now have
+\[
+ (u,p+3),\quad (u+2,p+1),\quad(q,3p+3),\quad(3,3p+q).
+\]
+\item If $q=3$ and $p\ge27$, the same weight-five argument
+forces $u+2$. At $x=u+6=2p+9$ the pairs are
+$(u,6),(u+2,4),(p,p+9),(9,2p)$.
+\item If $q=1$ and $p\ge81$, consider $x=u+z$ for even
+$0\le z\le72$. These arguments are at most $D$ because
+$u+72\le 2m/3+73\le m$. The powers below $u$ contribute
+exactly $2\ind{\Pow}(z+1)$. In fact $x=2p+(z+1)$ and
+$z+1<p$, so a weight-three expansion is possible just when
+$z+1$ is a power. Both $p$ and $z+1$ were already chosen.
+For $Z=\{z:u+z\in X,\ 0\le z\le72\}$ with $0\in Z$,
+\eqref{mixed} now requires
+\begin{equation}\label{kernel}
+ 2\ind{\Pow}(1+z)+\sum_{j\in Z}s(z-j)\in\{0,2,3\}
+ \qquad(z=0,2,\ldots,72).
+\end{equation}
+The same bit recursion as for \eqref{eq:rule} has no survivor
+through $72$.
+\item For the remaining five $u$ the old contribution at $x$
+is $\sum_{p'\in\Pow,\ p'<u}s(x-p')$. Start with the bit at
+$u$ set to one and run the recursion at odd arguments up to
+$129$. The first empty levels, verified by both programs, are
+\[
+\begin{array}{c|rrrrr}
+u&5&7&19&21&55\\\hline
+x&129&43&37&39&85 .
+\end{array}
+\]
+\end{enumerate}
+These alternatives exhaust the possibilities for $u$.
+\end{proof}
+
+\section{The exceptional leading digits}
+
+If $m$ occurs twice, Lemma~\ref{force} gives four pairs at
+$v+m+3$:
+\[
+ (v,m+3),\quad(v+2,m+1),\quad(v+m-1,4),\quad
+ (v-2m,3m+3).
+\]
+The last pair consists of old marks, and all four are distinct.
+This eliminates every such insertion.
+
+If $m$ occurs once, write $v=2a+b+m$, where $a,b$ are distinct
+powers exceeding $m$. Two pairs at $v+2m$ are
+$(v,2m)$ and $(v+m-1,m+1)$. If $a>3m$, two distinct old
+pairs are
+\[
+ (2a,b+3m),\qquad (a+b,a+3m).
+\]
+If $a=3m$ and $b\ge9a$ instead, two old pairs are
+$(b+a,2a)$ and $(2b/3,b/3+3a)$. This leaves
+$a=3m$, $b=9m$, or $v=16m$.
+
+We now know all marks below $18m$. They are
+\[
+ B=S\cap[0,16m),\qquad
+ Y=\{16m+p-1:p\in\Pow,\ p\le m\}.
+\]
+For even $0\le z\le40$, the old pairs from $B+B$ at $18m+z$
+contribute exactly $s(z)$. At zero the pair is $(12m,6m)$.
+At positive $z$ the high tokens are two copies of $9m$, and
+if $z=p+q$ with $p,q\in\Pow$ the only old pair is
+$(9m+p,9m+q)$. Other positive $z$ give weight greater than four.
+Pairs from $Y+B$ contribute $2\ind{\Pow}(z+1)$ by the expansion
+$2m+z+1$ as in Lemma~\ref{force}. Pairs from $Y+Y$ cannot
+reach down this far.
+
+In particular $18m$ itself cannot be inserted. Let $Z$ consist of
+a formal zero, accounting for the old term $s(z)$, and the positive
+even $j\le\min(38,N-18m)$ for which $18m+j\in A$. The left
+side of \eqref{kernel} counts precisely the representations at
+$18m+z$ for even $0\le z\le\min(38,N-18m)$. At every even
+$z\le40$ the same expression is at most three, since it counts
+a subset of the pairs. Neither $18$ nor $24$ can be in $Z$.
+Indeed $19m+27$ already has the three pairs
+\[
+ (3m+1,16m+26),\qquad (3m+27,16m),\qquad (9m+27,10m).
+\]
+An insertion at either offset gives a fourth with $m+9$ or $m+3$.
+
+Run the bit recursion for $Z$ with these exclusions. After each
+insertion check the cap through offset $40$ on the contributions
+so far. The possible positive offsets after each indicated stage
+are as follows. This is also the computation in \texttt{sharp.py}.
+\[
+\begin{array}{cl}
+\toprule
+\text{Through}& Z\setminus\{0\}\\
+\midrule
+32,34& \{4,12,22\},\ \{4,12,22,32\},\ \{4,10,16,30\}\\
+36&\{4,12,22,32\},\ \{4,10,16,30\}\\
+38&\text{none}\\
+\bottomrule
+\end{array}
+\]
+Thus $N<18m+38$ and if $N$ is a mark then $N\le18m+32$.
+In the equality case the list is forced. This proves the bounds
+and necessity in Theorem~\ref{fin}.
+
+\section{Sharpness at arbitrarily large scales}
+
+Take $m=3^k$, $k\ge5$, and
+\[
+ A=B\cup Y\cup (18m+J),\qquad
+ J=\{4,12,22,32\}\quad\text{or}\quad J=\{4,10,16,30\}.
+\]
+Both sets work through every real cutoff below $18m+38$.
+Indeed below $16m$ this follows from the count for $S$.
+At $16m$ there are two old pairs and $(0,16m)$.
+Between $16m$ and $18m$ the convolution with the powers in
+Lemma~\ref{force} gives no singletons, since all powers needed
+below $2m$ are at most $m$. From $18m$ through $18m+37$ this
+follows from the row for $36$ in the table. Odd targets have
+no representations. In particular the first list attains equality
+when the cutoff is the largest mark.
+
+It remains to check the cap at \emph{all} larger totals.
+The program \texttt{sharp.py} checks every unordered pair in
+both examples for $5\le k\le20$, $491\,560$ pairs in total.
+The following compression proves the sufficiency of this range.
+If four distinct pairs share a sum, write each of their at most
+eight marks in its defining form:
+\begin{itemize}
+\item zero or a sum of two powers for $B$, with exponents at
+most $k+2$, excluding the pair of two $3^{k+2}$,
+\item $16\cdot3^k+3^i-1$ for $Y$, $0\le i\le k$,
+\item $18\cdot3^k+j$ for the last four marks.
+\end{itemize}
+There are at most 16 explicitly used power exponents, apart from
+the shared scale $k$ in the last two forms. If $k>20$, some
+$e\in\{4,\ldots,k-1\}$ is unused. Reduce every larger exponent
+by one and replace $k$ by $k-1$. In each pair sum the unchanged
+part, including the constants, lies in
+$[-2,4\cdot3^{e-1}+64]$. This interval is shorter than
+$3^{e+1}$. The rest is divisible by $3^{e+1}$. Equality therefore
+holds separately for the two parts of the four sums. Dividing
+the latter parts by three preserves it. The compressed marks
+belong to the same family at scale $k-1$ and remain distinct
+whenever the originals were distinct. Indeed the three groups
+lie in disjoint ranges, and the exponent map is injective on the
+used exponents. Thus the four pairs stay distinct. Iteration gives
+a violation in the checked range, impossible. This completes
+Theorem~\ref{fin}.
+
+\section{Three singletons and the first marks on a ray}\label{sec:axis}
+
+An infinite set can have exactly three singleton sums at cap three.
+This case matters for the higher-dimensional problem below.
+Let
+\[
+ T=\{0\}\cup\{a+b:a,b\in\{1,3\}\cup4\Pow\}.
+\]
+The first marks are $0,2,4,5,6,7,8,13,15,16,24,37,39,40,48$.
+
+\begin{proposition}\label{t:three}
+The set $T$ has cap three and singleton set $\{0,2,5\}$.
+\end{proposition}
+\begin{proof}
+For $T$ in the residue classes $0,1,2,3$ modulo four, the sets
+of quotients after removing the remainder are respectively
+$S\cup\{1\},\Pow,\{0,1\},\Pow$. Put $P=\ind{\Pow}$,
+$H=\ind{S\setminus\{0\}}$, $F=s*P$ (ordered convolution) and
+$[E]=1$ or $0$ according as $E$ is true or false. Use value zero
+on negative arguments. The convolution in Lemma~\ref{force}
+gives $F(1)=1$, $F(n)=2$ on the other powers, and for weight
+three gives the number of distinct tokens. It is zero elsewhere.
+Counting unordered pairs by their residue classes gives
+\begin{align*}
+ r_T(4n)&=r_S(n)+s(n-1)+[n=2]+(P*P)(n-1)+[1\le n\le3],\\
+ r_T(4n+1)&=F(n)+2P(n-1)+P(n-2),\\
+ r_T(4n+2)&=2H(n)+2H(n-1)+[n=0]+2[n=1]+[n=2],\\
+ r_T(4n+3)&=F(n)+P(n)+2P(n-1).
+\end{align*}
+Here $P*P$ is supported on the positive marks of $S$, with
+values one and two. In the first line even $n\ge4$ just give
+$r_S(n)$, while odd $n\ge5$ give zero, two or three. At
+$n=0,1,2,3$ that line gives $1,2,3,3$. In the second line
+$P(n-2)=1$ implies $F(n)=2$, by writing $n$ as a power plus
+two ones. Also $P(n-1)$ is supported on even $n$, disjoint
+from the other two terms. The last two lines follow directly by
+parity and the values of $F$. The only singletons are as stated.
+\end{proof}
+
+\subsection{Rigidity when the third singleton is five}
+
+The example $T$ admits a stronger local conclusion than the one
+proved for $S$. The distance over which a discrepancy can persist
+is bounded by an absolute constant.
+
+\begin{theorem}\label{three-local}
+Let $A\subseteq\R_{\ge0}$ have first two marks $0,2$ and global
+cap three. Assume its singleton sums through $N\ge648$ are exactly
+$0,2,5$. If $A$ first differs from $T$ at $v\le N$, then
+\[
+ N<v+58,\qquad N\le v+51\quad\text{if }N\in A.
+\]
+Both bounds are sharp. Equality in the second forces
+\[
+ A\cap[v,N]=v+J,\qquad
+ J=\{0,2,5,6,12,20,22,33,36,48,51\}.
+\]
+In particular $T$ is the only unbounded set with these two first
+marks, cap and singleton set $\{0,2,5\}$.
+\end{theorem}
+\begin{proof}
+No mark lies strictly between two and four, and four is forced
+by the pair $(2,2)$. Thus five must be a mark to be a singleton.
+All later marks through $N$ are integral by descent, as each is
+a sum of two smaller positive marks. The calculations below are
+in \texttt{three.py}. Applying the bit rule from Section 2 through
+648 starting with $0,2,4,5$ and enforcing the cap on all new sums
+gives $4439$ states at initialization and insertions. Only the 29
+marks of $T$ through 648 survive. In particular $v>648$.
+
+Write $t=\ind T$ and let $r=r_T$. For $0\le z\le60$ the old
+contribution from marks strictly below $v$ is
+\[
+ c(z)=r(v+z)-\sum_{0\le i\le z} t(v+i)t(z-i).
+\]
+We need $c(0)=2$, and the new bit at zero is $1-t(v)$. For
+each offset $z$ require that $c(z)$ plus the contributions of
+all new marks $v+i$ already selected, namely $t(z-i)$ for $i\le z$,
+is at most three. Require a final count different from one only
+when deciding that offset, through the desired cutoff. Pairs
+of two new marks are above this window.
+
+We justify the finite range for this test. Write $v=108h+d$,
+$0\le d<108$. Since $v$ has an old pair, it is a sum of at
+most four elements of $\{1,3\}\cup4\Pow$. Each term at least
+108 contributes one power of three to $h$. Smaller terms are
+at most 36 and together contribute at most one additional unit,
+so $w(h)\le4$. We have $h\ge6$. In evaluating $r(v+z)$ and
+$t(v+z)$ by the residue formulas in Proposition~\ref{t:three},
+the arguments $n,n-1,n-2$, with $n=\lfloor(v+z)/4\rfloor$,
+have high block $h-1,h$ or $h+1$ in blocks of size 27.
+The required data are the ternary weight, number of digits two
+and units digit, with weights above four indistinguishable.
+The small numerical exceptions in the formulas cannot arise.
+
+Keep the three lowest ternary digits of $h$, and above these
+delete every zero while preserving the order of nonzero digits.
+The result $h'$ has at most seven digits and is still at least
+six. The deletion preserves the required data for $h$ and $h+1$,
+since the carry in $h+1$ cannot pass three positions. It also
+does so for $h-1$, except possibly when $27\mid h$. In that case
+the three low digits of both predecessors are twos and weights
+are already above four. Thus $108h'+d$ has the same test and
+remains greater than 648.
+
+Direct pair counting through each possible discrepancy in
+$[649,108\cdot3^7-1]$ gives 616 insertions and 35 omissions.
+There are 44 different combinations of the old count list and
+initial bit. Starting with that bit, at each step keep every
+allowed history and check the cap up to offset 60 as above.
+All lists are empty by offset 58. No insertion past 51 occurs
+before extinction and the only history inserting 51 is $J$.
+This proves both estimates and the asserted necessity.
+
+For sharpness take $m=3^k$, $k\ge3$, $v=32m$, and
+\[
+ A=(T\cap[0,v))\cup(v+J).
+\]
+The largest old mark is $24m$ and the next mark of $T$ is
+$36m+1$. Old sums in $[v,v+58]$ occur only at $v$, with pairs
+$(24m,8m)$ and $(16m,16m)$. Indeed division by $4m$ gives
+integer part eight, of ternary weight four. It takes all four
+terms at least $4m$ to attain this weight, since the smaller
+terms can contribute at most one carry and that needs at least
+three terms. The four powers must therefore be two copies each
+of $4m$ and $12m$. All mixed counts in the window are independent
+of $k$, being given by $J$ and $T\cap[0,58]$. The first singleton
+above five is $v+58$.
+
+The program verifies these assertions and the global cap for
+$3\le k\le19$ by $227\,460$ unordered pairs. For $k\ge20$
+a putative four equal sums use at most 16 explicit exponents of
+powers in old marks. Choose an unused $e\in\{3,\ldots,k-1\}$.
+Old marks are zero or sums of two terms from
+$\{1,3\}\cup\{4\cdot3^i:0\le i\le k+1\}$.
+Decrease all exponents above $e$ by one, including $k$ in the
+new marks. The unchanged parts of each pair sum lie between
+zero and $16\cdot3^{e-1}+102<4\cdot3^{e+1}$. The parts to be
+divided by three are multiples of $4\cdot3^{e+1}$, so equality
+is preserved. Distinct marks stay distinct. Within the old marks
+this follows from the same separation before and after division,
+since $8\cdot3^{e-1}<4\cdot3^e$. The two groups of marks stay in
+disjoint ranges. Iterating contradicts the checked cases.
+Taking $N=v+51$ or letting $N$ approach $v+58$ from below proves
+sharpness.
+\end{proof}
+
+\subsection{The third singleton in a bounded interval}
+
+\begin{lemma}[Initial patterns]\label{initial}
+Let $U$ be an infinite subset of a lattice ray at cap three with
+at most three singleton totals. Use coordinates starting at its
+least mark and scaled to have next mark one. Then either
+\[
+ U\cap[0,64]=(S/2)\cap[0,64]
+ \quad\text{or}\quad
+ U\cap[0,30]=(T/2)\cap[0,30].
+\]
+\end{lemma}
+\begin{proof}
+The tests in this section are in \texttt{rank.py}. If the only
+singletons through 125 are zero and one, every mark there is
+integral by descent. The bit rule from Section 2 without tests
+above the current target gives 24 surviving lists through 125.
+They agree through 64 with $S/2$.
+
+Otherwise the third singleton is $p/q\le125$ in lowest terms,
+$p>q>0$. Every mark is in the monoid generated by $1,p/q$,
+by the same descent on padded targets. If $q>1$ then $p/q$
+must itself be a mark, since otherwise the marks would all be
+integers. After multiplying by $q$ the first two marks are
+$0,q$ and the third singleton is $p$.
+
+For integers $a<p$, $b<q$, the map $(i,j)\mapsto iq+jp$ on
+the rectangle $[0,a]\times[0,b]$ of lattice points gives a
+unique expression in the entire nonnegative monoid at each image
+point. Indeed any other expression would change the coefficients
+by a nonzero multiple of $(p,-q)$. In particular any pair
+representing such a point has both coefficient vectors in the
+rectangle. Distinct pairs of vectors with a fixed vector sum yield
+distinct numerical pairs with the same sum, even when the sum
+is outside the rectangle.
+
+Start each rectangle with the origin and the two unit vectors.
+Order the other points by $i+cj$, breaking ties by increasing $i$.
+At each point require a count in $\{0,2,3\}$ by the bit rule.
+All other representations come from earlier points. On inserting
+a point check the cap at every vector sum of the marks so far.
+This is necessary even when there may be additional numerical
+coincidences. Each of the following searches ends with no survivors.
+\[
+\begin{array}{rrrr}
+\toprule
+a&b&c&\text{Insertion states, including the start}\\
+\midrule
+64&3&4&83\,769\\
+26&4&4&185\,330\\
+13&8&1&205\,936\\
+\bottomrule
+\end{array}
+\]
+Thus the remaining bounds on $p$ are $125q$ for $q\le3$,
+$64$ for $q=4$, $26$ for $5\le q\le8$ and $13$ for
+$9\le q\le12$. No larger denominator is possible.
+
+For each remaining $q$, scan integer targets from $q+1$ through
+$500q$, starting with $0,q$. Before the third singleton, allow
+one extra choice, to insert an unrepresented target $p$ coprime
+to $q$ within the indicated bound. For $q=1$ also allow leaving
+a count of one unchanged to spend the third singleton. All other
+decisions follow the bit rule. Test all new sums for the cap and
+discard paths that have not used the third singleton by its bound.
+Across the twelve denominators the program visits $21\,018\,807$
+states, counting initializations, insertions and decisions to leave
+a singleton. The only survivors are $\{0,1\}$ at $q=1$ and
+five lists with $(q,p)=(2,5)$ agreeing with $T$ through 60
+in the multiplied coordinates. The first cannot extend to an
+infinite set, since the next mark would give another singleton.
+This proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{third}
+Suppose an infinite set of nonnegative integers has cap three
+and exactly three singleton sums. Translate and rescale so that
+the first two marks are $0,1$. If the third singleton is at most
+125, the set is $T/2$. In every other case its third singleton
+exceeds 125 and has reduced denominator at most three.
+\end{corollary}
+\begin{proof}
+The proof of Lemma~\ref{initial} leaves only $(q,p)=(2,5)$
+for the third singleton through 125. Now apply
+Theorem~\ref{three-local} after doubling. The rectangle exclusions
+in that proof impose their bounds on $p$ for $q\ge4$ regardless
+of the cutoff, since their only requirement is $a<p$ and $b<q$.
+\end{proof}
+
+\section{Counting singleton sums in higher dimension}
+
+\begin{theorem}\label{dimension}
+Let $V\subseteq\N^d$ have affine dimension $d\ge1$. If each
+vector sum has at most three unordered representations, the number
+$K$ of singleton totals satisfies
+\[
+ K\ge 1+\min\left\{5d-4,\binom{d+1}{2}\right\}.
+\]
+Among infinite sets this is sharp for $1\le d\le8$. The minimum
+numbers in order are $2,4,7,11,16,22,29,37$.
+\end{theorem}
+
+The argument also applies to sums of reals with an isolated
+minimum, using the rational rank of the differences for $d$,
+and to products of positive integers, using the rational rank
+of the logarithms of ratios. It does not assume a simplicial
+convex hull. A selection argument will produce the required
+simplicial faces and charge for any directions it discards.
+
+\subsection{A graph from a flag of faces}
+
+Suppose $K$ is finite. Translate by the least mark under a
+generic linear form with strictly positive coefficients, so that
+the new least mark is zero. Such a form can be taken injective
+on the lattice, and lower sublevels on $V$ are finite. We keep
+the notation $V$ after translation. Every mark is generated in
+the nonnegative integer monoid by the marks $x$ whose padded
+totals $0+x$ are singletons. Indeed any other positive mark in
+this order splits into two earlier nonzero marks. This is the
+generation argument of \cite{lattice}. The singleton totals
+other than zero form a set $B$ of size $K-1$. The cone $C$ on
+$B$ is exactly the cone on all marks. It is pointed and full dimensional.
+On an exposed face, representations of its own sums use marks
+from that face alone, since an exposing linear form is nonnegative
+on the entire cone.
+
+For a real set, translate its isolated minimum to zero. If all
+positive marks are at least $\delta>0$, the generation argument
+works by induction on $\lfloor x/\delta\rfloor$, since a positive
+splitting decreases both terms by at least $\delta$. In particular
+finite $K$ implies finite rank. Taking coordinates in a rational
+basis of the finitely many generators and clearing denominators
+on that list gives a lattice set in dimension $d$. The original
+values are a linear form strictly positive on the nonzero
+generators, so again the cone is pointed. A set of positive
+integers in the product problem gives such a real set by logarithms.
+
+\begin{lemma}\label{flag}
+There are $d$ linearly independent extreme rays of $C$ and a
+graph $G$ on them, with $e$ edges, having these properties.
+Write $q_i$ for the number of points of $B$ on ray $i$.
+Then
+\[
+ 1\le q_i,\qquad \sum_i q_i+e\le K-1 .
+\]
+For every independent set of vertices, the selected rays span
+a face of $C$ in which all points of $B$ lie on the selected
+rays themselves.
+\end{lemma}
+\begin{proof}
+Use a full flag $\{0\}=F_0\subset F_1\subset\cdots\subset F_d=C$
+of faces with $\dim F_i=i$, obtained by passing successively
+to facets. Choose a vector of $B\cap(F_i\setminus F_{i-1})$
+as the $i$th basis vector. In these coordinates every vector of
+$B$ in layer $i$ has last nonzero coordinate $i$, positive
+there. This follows by exposing $F_{i-1}$ within $F_i$.
+
+Normalize each vector in layer $i$ to have that coordinate one.
+Among the distinct normalized vectors choose $v_i$ least in
+lexicographic order reading coordinates $i-1,i-2,\ldots,1$.
+For each pair of different normalized vectors in that layer
+join $i$ to the highest coordinate $j$ where they differ,
+ignoring repeated edges. The number of different such $j$ is
+at most the number of normalized vectors minus one. Indeed
+at each such $j$ the partition by coordinates already read gains
+at least one additional class. This bounds the edge count by
+the number of points of $B$ outside the $d$ chosen directions.
+
+For any independent set $I$ construct a form $f$ one coefficient
+at a time in increasing order of index. At $i\in I$ set the
+coefficient to give $f(v_i)=0$. At $i\notin I$ make it sufficiently
+large and positive that $f$ is strictly positive on layer $i$,
+and that on every difference of normalized vectors in any single
+layer with last differing coordinate $i$, the sign of $f$ is
+the sign at that coordinate. There are only finitely many tests,
+all with earlier coefficients fixed. For a layer $i\in I$ every
+last differing coordinate is outside $I$. Thus $v_i$ is the
+unique minimizing normalized vector in that layer. The form is
+nonnegative on $B$, and its zero face consists precisely of the
+cone on the selected rays, which are independent by triangularity.
+Applying this to singletons $I$ shows that each chosen direction
+is extreme.
+\end{proof}
+
+We study any of the simplicial faces in the lemma in coordinates
+on its selected rays. The vertex is a mark, every ray contains
+a positive mark, and no singleton sum has two positive
+coordinates. Since the rays have rational directions we may
+scale the coordinates separately to integers. Every mark is a
+sum of axial marks by generation. The same conditions hold on
+any subface.
+
+\begin{lemma}\label{infinite-axis}
+In such a face of dimension at least two, every ray carries
+infinitely many marks.
+\end{lemma}
+\begin{proof}
+Restrict to any two rays and let $X$ denote the horizontal axis
+marks. If $X$ is finite, write $M=\max X>0$. Let $Y$ consist
+of the horizontal coordinates at the first positive vertical
+height. It contains zero. For every $y\in Y$, the sum at
+horizontal coordinate $M+y$ on this layer requires a second
+representation with some $y'\in Y$, $y<y'\le y+M$.
+Iterating gives $n$ marks in an interval of length at most $nM$,
+contradicting $n(n+1)/2\le3(2nM+1)$ for large $n$.
+\end{proof}
+
+\subsection{Two rays, one with at most two positive singletons}
+
+In a two-dimensional cone with its vertex at the origin,
+call a target interior if it is in the relative interior of the cone.
+
+\begin{lemma}\label{face}
+Let a set of lattice marks in a pointed two-dimensional cone
+contain the vertex and infinitely many marks on each boundary ray.
+Assume cap three. If one boundary ray has at most three singleton
+totals on it, there is an interior singleton.
+\end{lemma}
+\begin{proof}
+Take the two rays as coordinate axes and translate the vertex to
+zero. Suppose there is no interior singleton. Every mark is a
+nonnegative integer combination of axial marks. In fact a mixed
+mark padded with zero has another representation by marks of
+smaller coordinate sum, and the lattice makes bounded sublevels
+finite. Thus all horizontal coordinates are generated by marks
+on the horizontal axis, and similarly for vertical coordinates.
+
+Take the ray with at most three singletons as the horizontal one.
+Scale the vertical first positive coordinate to one. Write $U_y$
+for the horizontal coordinates at height $y$. By descent there
+are no heights strictly between zero and one. Apply
+Lemma~\ref{initial} to the horizontal axis. In the first alternative
+scale it so that $U_0$ agrees with $S/2$ through $64$. In the
+second use $T$ through $60$. In the respective windows all
+horizontal coordinates are integers, again by descent.
+
+For any positive height $y$, let $c(i)$ be the number of unordered
+pairs from strictly positive heights with total $(i,y)$.
+At $i=1,\ldots,L$, where $L$ is the window length, require
+\[
+ c(i)+\sum_{j\in U_y,\ j\le i}\ind{U_0}(i-j)\in\{0,2,3\}.
+\]
+The term at $j=i$ is the new bit. This gives the same finite
+recursion as before. Initialize with either bit at zero unless
+an axial mark is required. At height one the old count is zero
+and the axial mark is required. With $T$ no list survives
+through 60. With $S/2$ the list through 64 is forced to be
+$W=\{0,1,4,13,40\}$.
+
+If a height strictly between one and two occurs, let $b$ be the
+least. Such a least height exists since all heights are generated
+by the discrete vertical axis. This height must itself occur on
+the axis, and $U_b$ has the same forced list $W$. At $1+b$
+the only pair of positive heights is $1,b$. Hence $c$ counts
+the ordered convolution $W*W$ in our window. The recursion
+fails at coordinate five, for either initial bit.
+
+There are therefore no intermediate heights. At height two use the
+unordered count $r_W$ from height one. The recursion through 64
+gives just $W'=\{0,3,12,39\}$. At height three the only possible
+positive heights are one and two, so $c$ counts $W*W'$. Neither
+initial bit survives through 42. These four short recursions are
+verified in \texttt{rank.py}. This proves the lemma.
+\end{proof}
+
+\subsection{Two rays with at most three positive singletons each}
+
+\begin{lemma}\label{four}
+Two selected rays with $q_i,q_j\le3$ must be adjacent in $G$.
+\end{lemma}
+\begin{proof}
+Assume these rays form an independent pair, and take the resulting face. Call a positive axial mark a generator if its
+only representation on the axis is itself plus zero. Every mark is
+a sum of generators. Indeed every other nonzero mark has a second
+representation, so induction on the sum of its coordinates applies
+after scaling both coordinates to integers. Along each ray divide by
+the gcd of its generators.
+
+Let \(X\) be the set on the first axis. Let \(Y\) consist of the
+first coordinates at the least positive height of the second axis.
+Generation by axial marks implies that no smaller positive height
+occurs. Both sets contain zero and both have unordered pair counts
+at most three. At the chosen height there is exactly one summand on
+each layer, so
+\[
+ \#\{(x,y)\in X\times Y:x+y=t\}\in\{0,2,3\}\qquad(t>0).
+\]
+All elements of \(X\) and \(Y\) belong to the monoid generated by
+the positive singleton marks \(G\) of \(X\). The same assertions
+hold on interchanging the axes.
+
+Consider a single axis with at most three positive singleton
+sums. We claim that one of the following two boxes is available
+on it. For this claim the other axis need only provide the first
+layer with the stated mixed property. Choose either one generator with coefficient range
+\([0,14]\), or two distinct generators with coefficient ranges
+\([0,3]^2\). Every coefficient vector in the chosen box must give
+a value with a unique expression in the full monoid generators \(G\).
+In addition, no value in the box may be a singleton sum absent from
+the axis. Uniqueness throughout a box is equivalent to uniqueness at
+its top corner, by adding the complementary coefficients.
+
+Before proving the claim, combine the boxes on the two axes. The
+map from coefficient vectors to points is injective in the product.
+Any representation of a target in this product uses only marks from
+the product, since the two summands' coefficient vectors must add
+to the unique target vector. Thus only zero and the coordinate
+vectors can be singleton sums in the product. They are all marked.
+The finite check in \texttt{pair14.cpp} excludes each of
+\[
+ [0,11]^2,\qquad [0,14]\times[0,3]^2,\qquad [0,3]^4 .
+\]
+The first box is a restriction of the product of two intervals.
+This proves the assertion once the claim is established.
+
+\smallskip\noindent\textit{Proof of the claim.}
+In addition to zero, at most three singleton sums are available.
+Every generator uses one of them. The remaining ones, if any,
+are unmarked sums. The following searches use the mixed condition
+above and the cap on both layers.
+
+If \(G=\{1\}\), failure of the interval requires an unmarked
+singleton between 2 and 14. With up to two unmarked singletons
+the search dies by 89. With up to one it dies by 77.
+
+If \(G=\{q,p\}\) with \(q<p\), then \(\gcd(p,q)=1\).
+The first \(p-1\) multiples of \(q\) and the first \(q-1\)
+multiples of \(p\) have unique expressions. If \(q>14\) at least
+one of the two disjoint lists of first fourteen multiples avoids
+the sole possible unmarked singleton. In fact \(q>12\) is already
+impossible. In that case every value in the coefficient box
+\([0,12]^2\) has a unique expression. The search excludes this
+box even allowing one unmarked singleton besides zero and the two
+marked unit vectors.
+
+If \(p>14\), failure requires an unmarked singleton at \(kq\),
+\(2\le k\le14\). At multiples of \(q\) strictly below \(pq\),
+no summand can involve a copy of \(p\), since the number of such
+copies would be divisible by \(q\). Hence the search through 77
+in units of \(q\) gives \(p\le77\). If also \(q\ge4\), the
+\([0,3]^2\) box has unique expressions and must contain that
+unmarked singleton. Writing \(kq=iq+jp\), \(0\le i,j\le3\),
+gives \(q\mid j\) and hence \(k\le3\).
+For the 533 coprime pairs \(q\le12\), \(q<p\le77\), search
+through \(\max(180,96q)\), imposing the condition on \(kq\)
+only for \(p>14\). The axial search leaves four cases. Including
+the neighboring layer eliminates all four.
+
+Finally let \(G=\{a,b,c\}\), \(a<b<c\), with
+\(\gcd(a,b,c)=1\). There are no unmarked singleton sums.
+For each generator \(z\) let \(m_z\) be the least positive
+multiplier for which \(m_z z\) is a combination of the other two.
+Cancelling common copies of \(z\) shows that failure of the
+interval requires \(m_a,m_b,m_c\le14\). Write
+\[
+ m_a a=s b+t c,\qquad m_b b=u a+v c
+\]
+with nonnegative integer coefficients.
+
+If both \(m_a,m_b\ge4\), failure of the square on \(a,b\) gives
+\(w c=i a+j b\), where \(w>0\), \(0\le i,j\le3\), and
+\(i+j>0\). Indeed an alternative expression at \(3a+3b\)
+cannot use more than three copies of either \(a\) or \(b\), as
+this would express at most three copies of the other generator
+using the remaining two. An alternative without \(c\) is likewise
+impossible. If \(j>0\), the first displayed relation and the new
+one imply that \(c\) divides \((m_a j+s i)a\) and
+\((m_a j+s i)b\). Thus \(c\mid m_a j+s i\), and \(c\le84\)
+since \(s\le m_a\). If \(j=0\), use the second relation to get
+\(c\mid m_b i\), giving \(c\le42\).
+
+If at least one of \(m_a,m_b\) is at most three and \(t+v>0\),
+then \(m_a m_b-su>0\). As before, \(c\) divides this determinant,
+so \(c\le42\). In the remaining case \(t=v=0\), write
+\(a=qh,b=ph\) with \(\gcd(p,q)=1\). Minimality gives
+\(m_a=p,m_b=q\), whence \(q\le3\), \(p\le14\).
+At a multiple of \(h\) strictly below \(hc\) no summand can use
+a copy of \(c\), since \(\gcd(h,c)=1\). In units of \(h\) the
+27 possible coprime pairs, now without any unmarked singleton,
+all fail by 160. This gives \(c\le160\).
+
+The checker enumerates primitive triples up to this bound and
+retains those with every \(m_z\le14\) and a nonunique top corner
+for each two-generator square. Of 13,888 triples, 29 survive the
+axial test through \(\max(c,96a)\). All 29 fail on including the
+neighboring layer. This proves the claim.
+
+\smallskip\noindent\textit{Verification of the finite searches.}
+For two layers encode \(x\) on the axis by \(3x\), and \(y\) on
+the other layer by \(3y+1\), so the three kinds of sums have
+distinct residues. Scan in increasing order. For a box use radix
+\(2m+1\) in each coordinate of length \(m\), and scan by maximum
+coordinate, then degree and then lexicographically. These orders put
+both summands of every decomposition without zero before the target.
+For a required singleton mark, insist that no earlier pair gives
+it and then insert it. At any other position with zero or three
+earlier pairs, omit it. With two earlier pairs try both choices.
+With one earlier pair insert it or, where permitted, omit it and
+charge an unmarked singleton. Each insertion adds all its pairs
+with earlier marks and its diagonal. Reject a fourth pair even
+beyond the scanned range. The radix encoding preserves equality of vector sums.
+In a lifted box even the cap beyond the box is necessary,
+because distinct marked vectors in the box give distinct marks.
+Further numerical coincidences there could only tighten this cap.
+\end{proof}
+
+\subsection{Rays with four positive singletons}
+
+We need a shorter test on a ray supporting one additional singleton.
+For a submonoid $M$ of the nonnegative reals, call a finite
+subset a down-set if it contains both summands of every
+decomposition in $M$ of any of its elements. Use $M$ generated
+by the marks on an axis. An atom is a positive member that is
+not a sum of two positive members of $M$. The atoms are marks
+and give singleton sums on the axis. Every element of $M$ is a
+sum of atoms by descent. A singleton mark need not itself be
+an atom.
+
+\begin{lemma}\label{smallideal}
+In a face from Lemma~\ref{flag} of dimension at least two,
+consider an axis with at most four positive singleton sums.
+After scaling, the monoid on that axis admits a down-set of
+one of the following two forms:
+\[
+ I=\{0,1,2,3\},\qquad
+ J_\xi=\{0,1,\xi,3-\xi,2,3\},\quad 1<\xi<3/2.
+\]
+In $I$ the only atom is one, and in $J_\xi$ the atoms are
+$1,\xi,3-\xi$. This describes only the displayed elements,
+without excluding other atoms elsewhere in the monoid.
+\end{lemma}
+\begin{proof}
+If some atom has unique expressions in atoms through its first
+three multiples, this gives $I$. Otherwise every atom has either
+its second or third multiple generated by other atoms, by cancelling
+common copies. Write $a$ for the least positive element.
+The first two multiples of $a$ necessarily have unique expressions.
+An alternative for $3a$ must have the form $x+y$ with both
+terms in $(a,2a)$, so they are atoms.
+
+There is at most one such unordered pair. In fact take the least
+mark $b$ on another axis and write coordinates on these two rays.
+For every atom $z$, $(z,b)$ must be a mark, since otherwise the
+pair of the two axial marks would be unique. At $(2a,b)$ there
+is the pair $(a,0)+(a,b)$, so at least one of $(2a,0),(2a,b)$
+must be a mark. Consequently at $(3a,b)$ there is at least one
+pair using a horizontal coordinate $2a$. Each alternative $x+y=3a$
+adds two pairs if $x\ne y$ and one if $x=y$. The cap excludes
+two alternatives. A nondiagonal one now gives precisely the
+down-set $J_\xi$ with $\xi=\min(x,y)/a$.
+
+It remains to exclude the case $x=y=3a/2$. Normalize $a=2$,
+so the atoms include 2 and 3. Every integer at least two
+is in their monoid. Thus at most two further atoms occur,
+each nonintegral. Let $h$ be the least positive integer clearing
+the denominators of all atoms. For one further atom the short
+multiple relation implies $h\le3$. For two further atoms $c<d'$
+we have
+\[
+ k c=u+e d',\qquad \ell d'=v+f c,\qquad
+ k,\ell\in\{2,3\},\quad u,v\in\{0,2,3,\ldots\},\quad e,f\in\N.
+\]
+If $u+v>0$, then $0<k\ell-ef\le9$ and $h$ divides this
+determinant. Otherwise $c/d'=e/k<1$. Ratios $1/2,1/3$
+contradict irreducibility of $d'$, so $c:d'=2:3$.
+
+For $h\le3$, use coordinates multiplied by $h$ and enumerate
+the axis and first positive layer through $125h$, requiring
+the two axial singleton marks $2h,3h$ in addition to zero.
+Allow any two further axial singleton sums, marked or unmarked.
+The counts of recursive calls for $h=1,2,3$ are respectively
+$179\,028$, $6\,312\,913$, $62\,439\,665$. No branch survives.
+
+For $4\le h\le9$ there must be two further atoms. They exhaust the
+budget. Scan the axis alone through $160h$ requiring $2h,3h$,
+allowing two more singleton marks only at positions not divisible
+by $h$, and no unmarked singletons. If both additional positions
+are reached, require primitivity with $h$ and both short multiple
+relations displayed above. No second atom is required to occur
+by the cutoff. The six numbers of visits are
+\[
+\begin{array}{c|rrr}
+ h&4&5&6\\\hline
+ &96\,456\,126&222\,869\,882&381\,972\,446\\
+ h&7&8&9\\\hline
+ &397\,395\,271&189\,315\,636&1\,182\,719\,445
+\end{array}
+\]
+and again no branch survives. These two calculations are in
+\texttt{denominators.cpp}. They use the same bit rule as the
+two-ray test, now permitting a new singleton mark where stated.
+In the second calculation a bit vector records each threshold
+one, two and three on the pair count. Inserting a mark shifts
+the updated mark vector by that mark and increments the indicated
+counts, rejecting overflow.
+
+Finally let $h\ge10$. We have $c=2s/h$, $d'=3s/h$ with
+$\gcd(s,h)=1$ and $s>h$. The scaled monoid is
+$hM_0+sM_0$, where $M_0=\{0,2,3,\ldots\}$. For $u<s$, $v<h$
+in $M_0$, $hu+sv$ has a unique expression in these two
+coefficients, by coprimality. Put $D_n=M_0\cap[0,n]$.
+When $h\ge17$ the first two coordinates of
+$D_{16}\times D_{16}\times\{0,1\}$ therefore give a down-set,
+and when $s>48$ the same holds for
+$D_{48}\times D_9\times\{0,1\}$. The last coordinate denotes
+the first mixed layer. In each box forbid all singleton targets
+other than zero, the four axial atoms and the origin of the
+first layer. Both tests fail, in $55\,695$ and $84\,697$ visits.
+
+There remain 143 coprime pairs $10\le h\le16$, $h<s\le48$.
+For each take the integers $t$ in the scaled monoid satisfying
+\[
+ t\le48h+s(h-1),\qquad
+ \max\{i,j: t=hi+sj,\ i,j\in M_0\}\le48.
+\]
+Here the maximum is over both coefficients of all expressions.
+This is a down-set, since every expression for a summand extends
+to one for $t$. Use the actual integer values in the two layers,
+with the same exceptions for singletons. All 143 tests fail in $7\,791\,187$ visits.
+The box and down-set calculations use \texttt{ideals.cpp}, whose
+recursion is described below. This finishes the proof.
+\end{proof}
+
+\subsection{Combining the axial tests}
+
+\begin{lemma}\label{mixedfaces}
+An independent set in $G$ cannot contain four vertices with
+$q_i\le4$. It cannot contain three vertices with $q_i\le4$
+if one of them has $q_i\le3$.
+\end{lemma}
+\begin{proof}
+Use the face on the four or three indicated rays. In the first
+case take the four down-sets of Lemma~\ref{smallideal} in product.
+All summands of any target there belong to that product, by
+generation and the down-set property. Enforce the cap on all sums
+and forbid a singleton in the product whenever at least two
+coordinates are positive. Axial counts may be singleton.
+In $J_\xi$ use the integer encoding $0,5,7,8,10,15$ in the
+displayed order. This substitutes $7/5$ for $\xi$ and scales
+by five. No spurious pair equality is introduced, since a difference
+of sums has coefficient of $\xi$ of absolute value at most four.
+The only nontrivial decompositions within the list are those of
+2 and 3, already determined in Lemma~\ref{smallideal}. Thus no
+actual decomposition of a tested target is lost. A coincident
+sum beyond the list need only satisfy the cap, so missing further
+coincidences there is harmless.
+
+For three rays use the long interval or the two-coordinate
+square from the proof of Lemma~\ref{four} on the ray with
+$q_i\le3$. That dichotomy uses only the hypothesis on this
+one ray and the mixed layer, with no restriction on singleton
+counts on other rays. On the other two axes use
+Lemma~\ref{smallideal}. A square gives four short coordinates,
+so we can relax to the preceding test with two copies of $I$,
+since no singleton is possible in the square except its origin
+and two unit vectors. With the long interval require in addition
+that no axial target from 2 to 14 on it be a singleton.
+The counts from \texttt{ideals.cpp} are as follows. An exceptional
+axis means $J_\xi$.
+\[
+\begin{array}{lrrrrr}
+\toprule
+\text{Number of exceptional axes}&0&1&2&3&4\\\midrule
+\text{Four short axes}&382391&167429&45459&643&15\\
+\text{Long and two short}&402371&890765&158231&&\\
+\bottomrule
+\end{array}
+\]
+None of the eight boxes has a solution.
+\end{proof}
+
+\paragraph{Finite constraint checks.}
+The code \texttt{ideals.cpp} uses one bit per possible mark.
+In a product, a point whose coordinates are all zero or specified
+atoms has a forced bit. For zero, a single atom or two atoms on
+different coordinates, insert it. In the two-atom case the axial
+pair would otherwise be unique. For three or four atoms omit it,
+since three partitions already give pairs. These rules also apply
+to the two coefficients from $M_0$ above because there are no
+extra singleton sums there. A first layer uses a unit coordinate.
+In the 143 integer tests prescribe just the origin, atoms, first
+layer origin and their required mixed pairs.
+
+At a target forbidding a singleton, keep the number of complete
+pairs and the number of pairs still possible, including complete
+ones. Reject one complete pair with no other possible pair.
+One complete and one other possible forces the other. Three
+complete pairs forbid any further pair. One possible and no
+complete pair forbids that pair. To forbid a pair, exclude an
+endpoint when the other is present, or the single endpoint on a
+diagonal. Reject conflicting bits and any fourth pair, even for
+sums outside the tested set. After this propagation branch on
+both values of an undecided bit until all are fixed or a
+contradiction occurs. These implications only remove impossible
+assignments and the searches have no node limit.
+
+\subsection{The count}
+
+\begin{proof}[Proof of Theorem~\ref{dimension}]
+Assume $K$ finite and use Lemma~\ref{flag}. Any vertex with
+$q_i\le2$ is adjacent to every other vertex by
+Lemmas~\ref{infinite-axis} and~\ref{face}. Let $b$ be the number
+of vertices with $q_i\ge3$. Among them let $x$ have $q_i=3$
+and $y$ have $q_i=4$, and let $e_b$ count the edges within the
+$b$ vertices. We claim
+\[
+ 2x+y-e_b\le4.
+\]
+If $x=0$, the $y$ vertices have independence number at most
+three by Lemma~\ref{mixedfaces}, and deleting one endpoint per
+edge gives $y-e_b\le3$. Otherwise the $x$ vertices form a
+clique by Lemma~\ref{four}. Take one of them and let it have
+$n$ neighbors among the $y$ vertices. The remaining $y-n$ form
+a clique by Lemma~\ref{mixedfaces}. Therefore
+\[
+ 2x+y-e_b\le 2x-\binom{x}{2}+y-n-\binom{y-n}{2}\le3+1.
+\]
+For $b=0$ the complete graph already gives the quadratic bound.
+For $1\le b\le d$ we have
+\[
+ K-1\ge(d-b)+5b-4+\binom d2-\binom b2 .
+\]
+The right side is concave in $b$. At 1 it is $\binom{d+1}2$
+and at $d$ it is $5d-4$, proving the estimate.
+
+Finally take $D=\{3^j e_i:1\le i\le d,\ j\ge0\}$, where $e_i$
+are the coordinate unit vectors, and put $V=\{0\}\cup(D+D)$.
+The proof of Lemma~\ref{digits} applies with carries within each
+coordinate. At weight two the count is one plus the number of
+distinct tokens with positive exponent. Thus zero and the
+unordered sums of two unit vectors are exactly the singletons.
+This gives $1+\binom{d+1}{2}$ in every dimension.
+For the product version one may use the coordinates as exponents
+of $d$ distinct primes.
+\end{proof}
+
+\section*{Verification and AI use}
+
+The argument is computer-assisted. The finite tests in
+\texttt{check.py} include a direct comparison with Lemma~\ref{digits}
+at every target from $0$ to $59049$. The separate program
+\texttt{independent.py} uses a block of $2187$ instead of $729$
+for small tokens. It separates the cases by the number of high
+tokens and checks the short recurrence in the offset argument.
+The sharp endpoint and the compression examples are checked by
+\texttt{sharp.py}. The program \texttt{rank.py} checks the finite patterns in
+Section~\ref{sec:axis} and the layers in Lemma~\ref{face}, the cap and singleton
+set of $T$ through 59049, and $730\,418$ pairs in eight truncated
+lattice examples in dimensions one through eight. The program
+\texttt{flag.py} checks $8898$ independent subsets in all $2048$
+configurations of a three-dimensional test family, 175 additional
+flags and the graph estimate through dimension 32.
+The program \texttt{three.py} tests the second rigidity theorem.
+The three C++ programs in \texttt{boxes/} check the dimension
+argument. The finite tests rely on the written reductions for
+their application to arbitrary integers.
+
+The accompanying Lean 4.33.1 file \texttt{Offsets.lean} verifies
+the translated convolution obstruction through 72, the five
+exceptional first empty levels in Lemma~\ref{force}, and the
+endpoint table through 38 with the stated exclusions and cap
+through 40. It proves the recurrence sound and complete for these
+bit assignments. It does not verify the reductions to the tables,
+the initial search, the full classification or the dimension
+argument. OpenAI Codex (GPT-6)
+developed the argument, programs and manuscript. Independent
+human review and priority are unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{sandor} C. S\'andor,
+\emph{Range of bounded additive representation functions},
+Period. Math. Hungar. 42 (2001), 169--177.
+\href{https://doi.org/10.1023/A:1015261010544}{Publisher}.
+\bibitem{sarkozy} A. S\'ark\"ozy,
+\emph{On the number of additive representations of integers},
+More Sets, Graphs and Numbers (2006), 329--339.
+\href{https://doi.org/10.1007/978-3-540-32439-3_15}{Chapter}.
+\bibitem{chenlv} Y.-G. Chen and H. Lv,
+\emph{On additive representation functions},
+Publ. Math. Debrecen 93 (2018), 205--213.
+\href{https://doi.org/10.5486/PMD.2018.8175}{Article}.
+\bibitem{prior} \emph{Uniquely represented pair sums in automatic sets},
+earlier project preprint (2026), Theorems 8 and 9.
+\href{https://doi.org/10.5281/zenodo.24810461}{Archived manuscript}.
+\bibitem{lattice} \emph{Unique representations of products and sums
+under bounded multiplicity}, earlier project preprint (2026),
+Section 1, lemmas on the generated cone and unbounded edges.
+\href{https://doi.org/10.5281/zenodo.24773660}{Archived manuscript}.
+\end{thebibliography}
+\end{document}

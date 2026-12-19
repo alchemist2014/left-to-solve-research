@@ -1,0 +1,500 @@
+python3 -B checks/verify.py --sanitize --rebuild-example
+
+Exactly one extension of the displayed 13-mark ruler with isolated gap 61 to 64. Span 197.
+Maximizers through n=13, up to translation and reflection: (1, 1, 1, 2, 2, 2, 1, 3, 1, 1, 1, 1)
+n=14, t=61, 793 rectangles, 133,977,807,216 nodes, 0 solutions.
+n=14, t=60, 720 rectangles, 168,352,761,125 nodes, 0 solutions.
+n=15, t=69, 966 rectangles, 441,150,515,687 nodes, 0 solutions.
+n=15, t=68, 952 rectangles, 521,872,538,278 nodes, 1 solutions.
+All table witnesses and 195 printed weights agree. Checked archived partitions and summaries.
+K=2, maximum 6, 1 parts, 8 visits.
+K=3, maximum 11, 1 parts, 180 visits.
+K=4, maximum 14, 1 parts, 2,381 visits.
+K=5, maximum 16, 1 parts, 29,015 visits.
+K=6, maximum 20, 1 parts, 364,287 visits.
+K=7, maximum 22, 1 parts, 4,587,415 visits.
+K=8, maximum 25, 16 parts, 56,731,546 visits.
+K=9, maximum 28, 64 parts, 690,920,861 visits.
+K=10, maximum 31, 256 parts, 8,353,795,047 visits.
+K=11, maximum 34, 512 parts, 100,991,542,329 visits.
+Reproduced K=2..6 directly and K=5,6 with seven independent parts.
+Matched 2183 eligible integer subsets of [0,16] at K=5.
+K=2, maximum dimensions at lengths 2..6: [1, 1, 1, 1, 1]
+K=3, maximum dimensions at lengths 2..11: [1, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+K=4, maximum dimensions at lengths 2..14: [1, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2]
+K=5, maximum dimensions at lengths 2..16: [1, 2, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+Fourier-Motzkin maxima through K=5 agree.
+Matched 78 direct subset enumerations and all 8 small maxima.
+Matched 102 direct partial/full enumerations, 17 partitions, 90 wide-gap tests including 32650 solutions of span >255. Rejected 7 invalid argument lists.
+Binary example 2 terms, largest target of weight at most twice the order with fewer than two distinct representations below 32768 is 2
+Binary example 3 terms, largest target of weight at most twice the order with fewer than two distinct representations below 32768 is 4
+Binary example 4 terms, largest target of weight at most twice the order with fewer than two distinct representations below 32768 is 7
+Binary example 5 terms, largest target of weight at most twice the order with fewer than two distinct representations below 32768 is 11
+Binary example 6 terms, largest target of weight at most twice the order with fewer than two distinct representations below 32768 is 17
+Binary example 7 terms, largest target of weight at most twice the order with fewer than two distinct representations below 32768 is 23
+Binary example 8 terms, largest target of weight at most twice the order with fewer than two distinct representations below 32768 is 32
+Isolated power splits through 32 terms: 5456
+First decrease 2 terms: 45 multisets, 2 alternatives
+First decrease 3 terms: 680 multisets, 7 alternatives
+First decrease 4 terms: 10626 multisets, 21 alternatives
+First decrease 5 terms: 169911 multisets, 62 alternatives
+First decrease 6 terms: 2760681 multisets, 181 alternatives
+Sampling: 16320 retention experiments, 4608 ordered witness pairs
+All checks passed.
+Exact upper bound for the coefficient of sqrt(M): 1287189832865000/16170604370361
+Binary example: both conventions, all targets through 65,535.
+With doubles {'k=0 pairs': 39936, 'singletons': 34257, 'diagonal': 2048, 'external': 3585, 'internal': 1536, 'k=1 pairs': 338}
+Restricted {'k=0 pairs': 39936, 'singletons': 35409, 'external': 3585, 'internal': 1536, 'k=1 pairs': 338}
+32768 subset and convention combinations, plus four dense examples and a k=2 gap test.
+Packing: 122880 single-scale tests, 84861 with a distance.
+Checked all 400 power-of-two examples with t,r from 1 through 20. 5,504,500 pairs.
+Checked the linear family for K=3..100. 1,545,362 pairs.
+Cap two on (0, 1, 2, 3, 4, 5) squared. Excluded at 298 nodes, confirmed on 256 axial choices.
+Cap two on (0, 2, 3, 4, 6) squared. Excluded at 51 nodes, confirmed on 16 axial choices.
+Direct comparison of the digit rule at all 59,050 targets through 59,049.
+Initial search through 1000. 11,279 insertion states, unique prefix of 28 marks.
+Smallest power below 243. 16 omissions, 290 insertions, 83,789 recursive calls, last conflict at offset 264.
+Mixed exception u=5. 853 recursive calls, last conflict at x=129.
+Mixed exception u=7. 27 recursive calls, last conflict at x=43.
+Mixed exception u=19. 11 recursive calls, last conflict at x=37.
+Mixed exception u=21. 7 recursive calls, last conflict at x=39.
+Mixed exception u=55. 65 recursive calls, last conflict at x=85.
+Translated interval. 182 recursive calls, last conflict at z=72.
+PASS  unique prefix through 3000, peak 2788 states
+PASS  omission offsets for z=3,9,>=27 are 172,98,12
+PASS  two equal highs, 25 low parts, last extinction at 162
+PASS  two distinct highs, 5 low parts, last extinction at 82
+PASS  three highs, 5 low parts, last extinction at 162
+PASS  one high, 40 low parts, last extinction at 264
+PASS  pure exceptional additions 5,7,19,21,55
+PASS  shared kernel dies at offset 72, including the 16m case
+Through z=32, 3 possible lists, including the formal 0: [(0, 4, 12, 22), (0, 4, 12, 22, 32), (0, 4, 10, 16, 30)]
+Through z=34, 3 possible lists, including the formal 0: [(0, 4, 12, 22), (0, 4, 12, 22, 32), (0, 4, 10, 16, 30)]
+Through z=36, 2 possible lists, including the formal 0: [(0, 4, 12, 22, 32), (0, 4, 10, 16, 30)]
+Through z=38, 0 possible lists, including the formal 0: []
+Checked 491,560 pairs across the sharp examples for 5 <= k <= 20.
+Initial test through 648. 4,439 visits, one list of size 29.
+Discrepancies 649 to 236,195. 616 insertions, 35 omissions, 44 distinct tests.
+Latest failure at 58, last insertion at 51, unique endpoint list.
+Sharp examples, exponents 3 to 19. 227,460 unordered pairs.
+24 possible beginnings through 125, all identical through 64.
+Rectangle 64 by 3. 83,769 insertion states.
+Rectangle 26 by 4. 185,330 insertion states.
+Rectangle 13 by 8. 205,936 insertion states.
+Mixed layers. Two forced lists verified, extinction at coordinates 5, 42 and 60.
+Explicit examples. Three-singleton case through 59049, 730,418 pairs across eight dimensions.
+q 1 states 129108 survivors {'terminal': 1}
+q 2 states 2677020 survivors {'exceptional': 5}
+q 3 states 10019373 survivors {}
+q 4 states 2307515 survivors {}
+q 5 states 724771 survivors {}
+q 6 states 475871 survivors {}
+q 7 states 2112447 survivors {}
+q 8 states 1445109 survivors {}
+q 9 states 279083 survivors {}
+q 10 states 258536 survivors {}
+q 11 states 366167 survivors {}
+q 12 states 223807 survivors {}
+Rational axis search states 21018807
+Flags. All 2048 configurations in dimension 3, 8,898 independent subsets.
+175 additional rational direction tests in dimensions 2 to 8.
+Minimum of the derived lower estimates verified for dimensions 1 to 32.
+All 65,535 translated sets with 2+ marks, diameter <=16, examined. 4957 have a run, including 4508 with a repeated larger distance. 7149 (set, length) pairs checked.
+Also verified 18 archived rulers at the search threshold.
+Folded moment and error inequalities passed. {'double_counts': 4786, 'inexact': 52395, 'periods': 55188, 'touching': 4088}
+All 1,811,656 distances of the 1,904-mark example distinct. Initial run 32,457. Verified cluster counts and short distances.
+All perfect cyclic seeds containing 0, through 6 marks. 95 perfect, 92 satisfying the strict endpoint hypotheses.
+Cyclic labels and period identity passed. {'assignments': 204657, 'double_use': 8028, 'nonempty_windows': 4267283, 'period_checks': 5531, 'repeated_positions': 1740, 'variance_instances': 46591}
+M = 96, degree = 193, positive pieces = 154, max depth = 14
+k(0) = 100009874, Q(1) = 7423012801488, k(0)/C = 460845499392/154646100031
+All signs and the strict bound gamma < 1.267867 verified by integer arithmetic.
+PASS finite algebra only, no test of the infinite theorem
+cancelled_projections 11572
+exceptional_shift_tests 97864
+extra_half_row_controls 2
+generating_subsets_containing_zero 2005
+half_rows 2
+half_rows_in_small_range 0
+homogeneous_leading_vectors 8364
+intermediate_proper_quotients 938
+liftable_sets 588
+nonzero_binary_leading_vectors 365748
+ordinary_order_2_bound_instances 1282
+ordinary_order_3_bound_instances 1828
+pair_or_half_bound_instances 1282
+quotient_rectification_checks 7094
+solvable_control_shifts 16
+solvable_exceptional_shifts 16
+solvable_shifts_in_small_range 0
+steps_without_subgroup_growth 20211
+Binary identities through dimension 8, including diagonals. 43945 unordered label pairs, 9586725 pair and index-set instances.
+5113 separated minima and shift configurations through length 14.
+Finite identities passed.
+C_zero 3375
+all_nonzero 49162
+p_zero 632
+q_zero 831
+supports 65536
+transversals 16
+q, nonzero masks without opposites, nonzero masks of order > q/2
+2 2 0
+4 8 1
+8 80 7
+16 6560 127
+rank, row sets up to sign and order, equality cases
+1 2 1
+2 36 6
+3 2925 97
+4 677040 3060
+{
+  "normalized_span_at_most_16": {
+    "admissible_parents": 4911,
+    "minimal_forbidden_2": 32410,
+    "minimal_forbidden_3": 30317,
+    "minimal_forbidden_4": 7006,
+    "oriented_nonempty_sides": 133677,
+    "single_scale_not_full": 43316,
+    "single_scale_sidon_subsets": 533473
+  },
+  "orders_1_to_7_uncolored_and_colored": {
+    "1": [
+      1,
+      1
+    ],
+    "2": [
+      1,
+      1
+    ],
+    "3": [
+      2,
+      3
+    ],
+    "4": [
+      5,
+      9
+    ],
+    "5": [
+      26,
+      81
+    ],
+    "6": [
+      241,
+      1401
+    ],
+    "7": [
+      4516,
+      61251
+    ]
+  },
+  "simple_graphs_orders_1_to_4": 75
+}
+PASS  block and sampling sizes
+PASS  distance thresholds
+PASS  both moment powers exceed one
+PASS  ordinary row moment
+PASS  weighted row moment
+PASS  same-word sum count
+PASS  forbidden word projections
+PASS  reciprocal cube root bound
+PASS  four words, equal endpoint rows, width 1
+PASS  four words, differing endpoint rows, width 1
+PASS  six-word interpolation at differing rows, width 1
+PASS  four words, equal endpoint rows, width 2
+PASS  four words, differing endpoint rows, width 2
+PASS  six-word interpolation at differing rows, width 2
+PASS  four-word deletion rate
+PASS  six-word deletion rate
+PASS  exponent saving 153/68663 exceeds 1/450
+b=1, q=13: 676 ordered pairs, 339 differences including zero, 16 row quadruples, 64 row sextuples.
+Maxima for four, reversed four, blank six, visible six: 325 325 2197 624
+b=2, q=13: 456976 ordered pairs, 431965 differences including zero, 256 row quadruples, 4096 row sextuples.
+Maxima for four, reversed four, blank six, visible six: 56953 30589 4826809 34476
+Mixed q=3, 4 rows and 360 words, 1440 marks.
+All 1036080 positive-difference pairs: {1: 1017392, 2: 9344}.
+All 1037520 unordered sums including doubles, max count 10.
+Common-word count gives a B2[2] subset upper bound of 1332.
+Fixed-block comparisons passed.
+Dimension 1: 10 distinct-vector triples, 10 collinear.
+Dimension 2: 2300 distinct-vector triples, 152 collinear.
+Dimension 3: 317750 distinct-vector triples, 1858 collinear.
+All nonempty admissible subsets of the 3-by-3 signed grid, p=37.
+{'sets': 367, 'set-map pairs': 502423, 'unordered triple collisions': 1126472}
+Passed 140 rank tests with 21929238 distinct-pair checks.
+{'q': 1013, 'v': 1027183, 'polynomial_abc': [1, 0, 3], 'cut': 1021654, 'U': 32, 'H': 5, 'L': 32416, 'old_holes': 464, 'new_losses': 291, 'covered': 602, 'pair_repairs': 153, 'group_marks': 594, 'net_marks_saved': 38, 'total': 1904, 'run': 32457, 'diameter': 27553621167}
+Large example reproduced.
+PASS. No Lean execution or infinite-theorem verification by this script.
+
+python3 -B checks/verify.py --replay --boxes
+
+Exactly one extension of the displayed 13-mark ruler with isolated gap 61 to 64. Span 197.
+Maximizers through n=13, up to translation and reflection: (1, 1, 1, 2, 2, 2, 1, 3, 1, 1, 1, 1)
+n=14, t=61, 793 rectangles, 133,977,807,216 nodes, 0 solutions.
+n=14, t=60, 720 rectangles, 168,352,761,125 nodes, 0 solutions.
+n=15, t=69, 966 rectangles, 441,150,515,687 nodes, 0 solutions.
+n=15, t=68, 952 rectangles, 521,872,538,278 nodes, 1 solutions.
+All table witnesses and 195 printed weights agree. Checked archived partitions and summaries.
+K=2, maximum 6, 1 parts, 8 visits.
+K=3, maximum 11, 1 parts, 180 visits.
+K=4, maximum 14, 1 parts, 2,381 visits.
+K=5, maximum 16, 1 parts, 29,015 visits.
+K=6, maximum 20, 1 parts, 364,287 visits.
+K=7, maximum 22, 1 parts, 4,587,415 visits.
+K=8, maximum 25, 16 parts, 56,731,546 visits.
+K=9, maximum 28, 64 parts, 690,920,861 visits.
+K=10, maximum 31, 256 parts, 8,353,795,047 visits.
+K=11, maximum 34, 512 parts, 100,991,542,329 visits.
+Reproduced K=2..6 directly and K=5,6 with seven independent parts.
+Matched 2183 eligible integer subsets of [0,16] at K=5.
+K=2, maximum dimensions at lengths 2..6: [1, 1, 1, 1, 1]
+K=3, maximum dimensions at lengths 2..11: [1, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+K=4, maximum dimensions at lengths 2..14: [1, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2]
+K=5, maximum dimensions at lengths 2..16: [1, 2, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+Fourier-Motzkin maxima through K=5 agree.
+K=2, maximum dimensions at lengths 2..6: [1, 1, 1, 1, 1]
+K=3, maximum dimensions at lengths 2..11: [1, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+K=4, maximum dimensions at lengths 2..14: [1, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2]
+K=5, maximum dimensions at lengths 2..16: [1, 2, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+K=6, maximum dimensions at lengths 2..20: [1, 2, 3, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 3]
+Fourier-Motzkin maxima through K=6 agree.
+Matched 78 direct subset enumerations and all 8 small maxima.
+Matched 102 direct partial/full enumerations, 17 partitions, 90 wide-gap tests including 32650 solutions of span >255. Rejected 7 invalid argument lists.
+Binary example 2 terms, largest target of weight at most twice the order with fewer than two distinct representations below 32768 is 2
+Binary example 3 terms, largest target of weight at most twice the order with fewer than two distinct representations below 32768 is 4
+Binary example 4 terms, largest target of weight at most twice the order with fewer than two distinct representations below 32768 is 7
+Binary example 5 terms, largest target of weight at most twice the order with fewer than two distinct representations below 32768 is 11
+Binary example 6 terms, largest target of weight at most twice the order with fewer than two distinct representations below 32768 is 17
+Binary example 7 terms, largest target of weight at most twice the order with fewer than two distinct representations below 32768 is 23
+Binary example 8 terms, largest target of weight at most twice the order with fewer than two distinct representations below 32768 is 32
+Isolated power splits through 32 terms: 5456
+First decrease 2 terms: 45 multisets, 2 alternatives
+First decrease 3 terms: 680 multisets, 7 alternatives
+First decrease 4 terms: 10626 multisets, 21 alternatives
+First decrease 5 terms: 169911 multisets, 62 alternatives
+First decrease 6 terms: 2760681 multisets, 181 alternatives
+Sampling: 16320 retention experiments, 4608 ordered witness pairs
+All checks passed.
+Exact upper bound for the coefficient of sqrt(M): 1287189832865000/16170604370361
+Binary example: both conventions, all targets through 65,535.
+With doubles {'k=0 pairs': 39936, 'singletons': 34257, 'diagonal': 2048, 'external': 3585, 'internal': 1536, 'k=1 pairs': 338}
+Restricted {'k=0 pairs': 39936, 'singletons': 35409, 'external': 3585, 'internal': 1536, 'k=1 pairs': 338}
+32768 subset and convention combinations, plus four dense examples and a k=2 gap test.
+Packing: 122880 single-scale tests, 84861 with a distance.
+Checked all 400 power-of-two examples with t,r from 1 through 20. 5,504,500 pairs.
+Checked the linear family for K=3..100. 1,545,362 pairs.
+Cap two on (0, 1, 2, 3, 4, 5) squared. Excluded at 298 nodes, confirmed on 256 axial choices.
+Cap two on (0, 2, 3, 4, 6) squared. Excluded at 51 nodes, confirmed on 16 axial choices.
+Direct comparison of the digit rule at all 59,050 targets through 59,049.
+Initial search through 1000. 11,279 insertion states, unique prefix of 28 marks.
+Smallest power below 243. 16 omissions, 290 insertions, 83,789 recursive calls, last conflict at offset 264.
+Mixed exception u=5. 853 recursive calls, last conflict at x=129.
+Mixed exception u=7. 27 recursive calls, last conflict at x=43.
+Mixed exception u=19. 11 recursive calls, last conflict at x=37.
+Mixed exception u=21. 7 recursive calls, last conflict at x=39.
+Mixed exception u=55. 65 recursive calls, last conflict at x=85.
+Translated interval. 182 recursive calls, last conflict at z=72.
+PASS  unique prefix through 3000, peak 2788 states
+PASS  omission offsets for z=3,9,>=27 are 172,98,12
+PASS  two equal highs, 25 low parts, last extinction at 162
+PASS  two distinct highs, 5 low parts, last extinction at 82
+PASS  three highs, 5 low parts, last extinction at 162
+PASS  one high, 40 low parts, last extinction at 264
+PASS  pure exceptional additions 5,7,19,21,55
+PASS  shared kernel dies at offset 72, including the 16m case
+Through z=32, 3 possible lists, including the formal 0: [(0, 4, 12, 22), (0, 4, 12, 22, 32), (0, 4, 10, 16, 30)]
+Through z=34, 3 possible lists, including the formal 0: [(0, 4, 12, 22), (0, 4, 12, 22, 32), (0, 4, 10, 16, 30)]
+Through z=36, 2 possible lists, including the formal 0: [(0, 4, 12, 22, 32), (0, 4, 10, 16, 30)]
+Through z=38, 0 possible lists, including the formal 0: []
+Checked 491,560 pairs across the sharp examples for 5 <= k <= 20.
+Initial test through 648. 4,439 visits, one list of size 29.
+Discrepancies 649 to 236,195. 616 insertions, 35 omissions, 44 distinct tests.
+Latest failure at 58, last insertion at 51, unique endpoint list.
+Sharp examples, exponents 3 to 19. 227,460 unordered pairs.
+24 possible beginnings through 125, all identical through 64.
+Rectangle 64 by 3. 83,769 insertion states.
+Rectangle 26 by 4. 185,330 insertion states.
+Rectangle 13 by 8. 205,936 insertion states.
+Mixed layers. Two forced lists verified, extinction at coordinates 5, 42 and 60.
+Explicit examples. Three-singleton case through 59049, 730,418 pairs across eight dimensions.
+q 1 states 129108 survivors {'terminal': 1}
+q 2 states 2677020 survivors {'exceptional': 5}
+q 3 states 10019373 survivors {}
+q 4 states 2307515 survivors {}
+q 5 states 724771 survivors {}
+q 6 states 475871 survivors {}
+q 7 states 2112447 survivors {}
+q 8 states 1445109 survivors {}
+q 9 states 279083 survivors {}
+q 10 states 258536 survivors {}
+q 11 states 366167 survivors {}
+q 12 states 223807 survivors {}
+Rational axis search states 21018807
+Flags. All 2048 configurations in dimension 3, 8,898 independent subsets.
+175 additional rational direction tests in dimensions 2 to 8.
+Minimum of the derived lower estimates verified for dimensions 1 to 32.
+All 65,535 translated sets with 2+ marks, diameter <=16, examined. 4957 have a run, including 4508 with a repeated larger distance. 7149 (set, length) pairs checked.
+Also verified 18 archived rulers at the search threshold.
+Folded moment and error inequalities passed. {'double_counts': 4786, 'inexact': 52395, 'periods': 55188, 'touching': 4088}
+All 1,811,656 distances of the 1,904-mark example distinct. Initial run 32,457. Verified cluster counts and short distances.
+All perfect cyclic seeds containing 0, through 6 marks. 95 perfect, 92 satisfying the strict endpoint hypotheses.
+Cyclic labels and period identity passed. {'assignments': 204657, 'double_use': 8028, 'nonempty_windows': 4267283, 'period_checks': 5531, 'repeated_positions': 1740, 'variance_instances': 46591}
+M = 96, degree = 193, positive pieces = 154, max depth = 14
+k(0) = 100009874, Q(1) = 7423012801488, k(0)/C = 460845499392/154646100031
+All signs and the strict bound gamma < 1.267867 verified by integer arithmetic.
+PASS finite algebra only, no test of the infinite theorem
+cancelled_projections 11572
+exceptional_shift_tests 97864
+extra_half_row_controls 2
+generating_subsets_containing_zero 2005
+half_rows 2
+half_rows_in_small_range 0
+homogeneous_leading_vectors 8364
+intermediate_proper_quotients 938
+liftable_sets 588
+nonzero_binary_leading_vectors 365748
+ordinary_order_2_bound_instances 1282
+ordinary_order_3_bound_instances 1828
+pair_or_half_bound_instances 1282
+quotient_rectification_checks 7094
+solvable_control_shifts 16
+solvable_exceptional_shifts 16
+solvable_shifts_in_small_range 0
+steps_without_subgroup_growth 20211
+Binary identities through dimension 8, including diagonals. 43945 unordered label pairs, 9586725 pair and index-set instances.
+5113 separated minima and shift configurations through length 14.
+Finite identities passed.
+C_zero 3375
+all_nonzero 49162
+p_zero 632
+q_zero 831
+supports 65536
+transversals 16
+q, nonzero masks without opposites, nonzero masks of order > q/2
+2 2 0
+4 8 1
+8 80 7
+16 6560 127
+rank, row sets up to sign and order, equality cases
+1 2 1
+2 36 6
+3 2925 97
+4 677040 3060
+{
+  "normalized_span_at_most_16": {
+    "admissible_parents": 4911,
+    "minimal_forbidden_2": 32410,
+    "minimal_forbidden_3": 30317,
+    "minimal_forbidden_4": 7006,
+    "oriented_nonempty_sides": 133677,
+    "single_scale_not_full": 43316,
+    "single_scale_sidon_subsets": 533473
+  },
+  "orders_1_to_7_uncolored_and_colored": {
+    "1": [
+      1,
+      1
+    ],
+    "2": [
+      1,
+      1
+    ],
+    "3": [
+      2,
+      3
+    ],
+    "4": [
+      5,
+      9
+    ],
+    "5": [
+      26,
+      81
+    ],
+    "6": [
+      241,
+      1401
+    ],
+    "7": [
+      4516,
+      61251
+    ]
+  },
+  "simple_graphs_orders_1_to_4": 75
+}
+PASS  block and sampling sizes
+PASS  distance thresholds
+PASS  both moment powers exceed one
+PASS  ordinary row moment
+PASS  weighted row moment
+PASS  same-word sum count
+PASS  forbidden word projections
+PASS  reciprocal cube root bound
+PASS  four words, equal endpoint rows, width 1
+PASS  four words, differing endpoint rows, width 1
+PASS  six-word interpolation at differing rows, width 1
+PASS  four words, equal endpoint rows, width 2
+PASS  four words, differing endpoint rows, width 2
+PASS  six-word interpolation at differing rows, width 2
+PASS  four-word deletion rate
+PASS  six-word deletion rate
+PASS  exponent saving 153/68663 exceeds 1/450
+b=1, q=13: 676 ordered pairs, 339 differences including zero, 16 row quadruples, 64 row sextuples.
+Maxima for four, reversed four, blank six, visible six: 325 325 2197 624
+b=2, q=13: 456976 ordered pairs, 431965 differences including zero, 256 row quadruples, 4096 row sextuples.
+Maxima for four, reversed four, blank six, visible six: 56953 30589 4826809 34476
+Mixed q=3, 4 rows and 360 words, 1440 marks.
+All 1036080 positive-difference pairs: {1: 1017392, 2: 9344}.
+All 1037520 unordered sums including doubles, max count 10.
+Common-word count gives a B2[2] subset upper bound of 1332.
+Fixed-block comparisons passed.
+Dimension 1: 10 distinct-vector triples, 10 collinear.
+Dimension 2: 2300 distinct-vector triples, 152 collinear.
+Dimension 3: 317750 distinct-vector triples, 1858 collinear.
+All nonempty admissible subsets of the 3-by-3 signed grid, p=37.
+{'sets': 367, 'set-map pairs': 502423, 'unordered triple collisions': 1126472}
+Passed 140 rank tests with 21929238 distinct-pair checks.
+PASS box 11 11 spare=0 visits=218420
+PASS box 14 3 3 spare=0 visits=1255313
+PASS box 3 3 3 3 spare=0 visits=93473215
+PASS box 12 12 spare=1 visits=2407602
+PASS one generator, visits 922443
+PASS two generators, 533 pairs, 4 layer checks, cumulative visits 86956601
+PASS 27 two-generator prefixes through 160
+PASS three generators, 13888 triples, 29 layer checks, cumulative visits 1210346014
+PASS four coordinates with 0 exceptional axes, visits 382391
+PASS four coordinates with 1 exceptional axes, visits 167429
+PASS four coordinates with 2 exceptional axes, visits 45459
+PASS four coordinates with 3 exceptional axes, visits 643
+PASS four coordinates with 4 exceptional axes, visits 15
+PASS long interval with 0 exceptional axes, visits 402371
+PASS long interval with 1 exceptional axes, visits 890765
+PASS long interval with 2 exceptional axes, visits 158231
+PASS punctured intervals 16,16 with a layer, visits 55695
+PASS punctured intervals 48,9 with a layer, visits 84697
+PASS 143 remaining rational cases, visits 7791187
+PASS denominator 1, two layers, visits 179028
+PASS denominator 2, two layers, visits 6312913
+PASS denominator 3, two layers, visits 62439665
+PASS denominator 4, axis, visits 96456126
+PASS denominator 5, axis, visits 222869882
+PASS denominator 6, axis, visits 381972446
+PASS denominator 7, axis, visits 397395271
+PASS denominator 8, axis, visits 189315636
+PASS denominator 9, axis, visits 1182719445
+Reproduced full-10-37.json
+Reproduced full-11-45.json
+Reproduced full-12-47.json
+Reproduced full-13-60.json
+Reproduced full-2-1.json
+Reproduced full-3-3.json
+Reproduced full-4-6.json
+Reproduced full-5-9.json
+Reproduced full-6-13.json
+Reproduced full-7-18.json
+Reproduced full-8-21.json
+Reproduced full-9-28.json
+Reproduced near-12-60.json
+Reproduced near-12-61.json
+Reproduced near-12-68.json
+Reproduced near-13-68.json
+Reproduced near-13-69.json
+PASS. No Lean execution or infinite-theorem verification by this script.

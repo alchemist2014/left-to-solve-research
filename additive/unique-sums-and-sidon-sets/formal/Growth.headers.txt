@@ -1,0 +1,275 @@
+def Separated (r : ℝ) (P : Finset ℝ) : Prop :=
+
+def capacity (P : Finset ℝ) (r : ℝ) : ℕ :=
+
+def Band (P D : Finset ℝ) (T B : ℝ) : Prop :=
+
+def encode (G : Finset ℝ) (x y : ℝ) : ℝ × ℝ :=
+
+def fine (i : ℤ) (q : ℕ) : ℝ :=
+
+lemma separated_mono {a b : ℝ} {P : Finset ℝ} (hab : a ≤ b)
+    (h : Separated b P) : Separated a P :=
+
+lemma le_capacity {P F : Finset ℝ} {r : ℝ} (sub : F ⊆ P) (sep : Separated r F) :
+    F.card ≤ capacity P r :=
+
+lemma capacity_attained (P : Finset ℝ) (r : ℝ) :
+    ∃ G ⊆ P, Separated r G ∧ G.card = capacity P r :=
+
+lemma capacity_bound (P : Finset ℝ) (r : ℝ) : capacity P r ≤ P.card :=
+
+lemma capacity_antitone (P : Finset ℝ) {a b : ℝ} (h : a ≤ b) :
+    capacity P b ≤ capacity P a :=
+
+lemma extend_cover (P G : Finset ℝ) (δ : ℝ) (pos : 0 < δ)
+    (sub : G ⊆ P) (sep : Separated δ G) :
+    ∃ F ⊆ P, G ⊆ F ∧ Separated δ F ∧ ∀ p ∈ P, ∃ x ∈ F, |p - x| < δ :=
+
+lemma interval_count (D : Finset ℝ) (s a b : ℝ) (room : a ≤ b + s)
+    (bounds : ∀ d ∈ D, a ≤ d ∧ d < b) (sep : Separated s D) :
+    (D.card : ℝ) * s ≤ b + s - a :=
+
+lemma band_count (P D : Finset ℝ) (T B : ℝ) (pos : 0 < T) (large : 1 ≤ B)
+    (data : Band P D T B) : (D.card : ℝ) ≤ 4 * B :=
+
+lemma coarse_unique {G : Finset ℝ} {T x y : ℝ} (sep : Separated (16 * T) G)
+    (hx : x ∈ G) (hy : y ∈ G) (a : x - y < 16 * T) (b : y - x < 16 * T) :
+    x = y :=
+
+lemma encode_mem (F G : Finset ℝ) (T x y : ℝ) (sep : Separated (16 * T) G)
+    (hx : x ∈ F) (hy : y ∈ F) (pos : 0 < x - y) (near : x - y < 8 * T) :
+    encode G x y ∈ (F \ G) ×ˢ (F \ G) :=
+
+lemma encode_injective (G : Finset ℝ) (T x y u v : ℝ)
+    (sep : Separated (16 * T) G) (pos : 0 < x - y) (near : x - y < 8 * T)
+    (pos' : 0 < u - v) (near' : u - v < 8 * T)
+    (same : encode G x y = encode G u v) : x = u ∧ y = v :=
+
+lemma representative (P F : Finset ℝ) (T δ d : ℝ) (small : 4 * δ ≤ T)
+    (cover : ∀ p ∈ P, ∃ x ∈ F, |p - x| < δ) (rangeD : T ≤ d ∧ d < 4 * T)
+    (realized : ∃ p ∈ P, ∃ q ∈ P, p - q = d) :
+    ∃ x y : ℝ, x ∈ F ∧ y ∈ F ∧ 0 < x - y ∧ x - y < 8 * T ∧
+      |x - y - d| < 2 * δ :=
+
+theorem square_bound (P D F G : Finset ℝ) (T B δ : ℝ)
+    (data : Band P D T B) (sep : Separated (16 * T) G)
+    (cover : ∀ p ∈ P, ∃ x ∈ F, |p - x| < δ)
+    (small : 4 * δ ≤ T) (spaced : 4 * δ ≤ T / B) :
+    D.card ≤ (F \ G).card ^ 2 :=
+
+theorem one_scale (P D : Finset ℝ) (T B δ : ℝ)
+    (pos : 0 < T) (large : 1 ≤ B) (dpos : 0 < δ) (small : δ ≤ T / (4 * B))
+    (data : Band P D T B) :
+    (D.card : ℝ) ≤ 2 * Real.sqrt B *
+      ((capacity P δ : ℝ) - (capacity P (16 * T) : ℝ)) :=
+
+lemma telescope_nat (I : Finset ℕ) (g : ℕ → ℝ) (q : ℕ) (M : ℝ)
+    (bounds : ∀ i, 0 ≤ g i ∧ g i ≤ M) (drop : ∀ i, g (i + q) ≤ g i) :
+    (∑ i ∈ I, (g i - g (i + q))) ≤ (q : ℝ) * M :=
+
+lemma telescope_int (I : Finset ℤ) (g : ℤ → ℝ) (q : ℕ) (M : ℝ)
+    (bounds : ∀ i, 0 ≤ g i ∧ g i ≤ M) (drop : ∀ i, g (i + (q : ℤ)) ≤ g i) :
+    (∑ i ∈ I, (g i - g (i + (q : ℤ)))) ≤ (q : ℝ) * M :=
+
+lemma fine_shift (i : ℤ) (q : ℕ) :
+    fine (i + (q : ℤ)) q = 16 * (16 : ℝ) ^ i :=
+
+theorem distance_packing (P : Finset ℝ) (I : Finset ℤ) (D : ℤ → Finset ℝ)
+    (B : ℝ) (q : ℕ) (large : 1 ≤ B)
+    (small : ∀ i ∈ I, fine i q ≤ (16 : ℝ) ^ i / (4 * B))
+    (data : ∀ i ∈ I, Band P (D i) ((16 : ℝ) ^ i) B) :
+    (∑ i ∈ I, ((D i).card : ℝ)) ≤ 2 * (q : ℝ) * Real.sqrt B * (P.card : ℝ) :=
+
+def predecessor (A : Finset ℝ) (T x : ℝ) : ℝ :=
+
+def gap (A : Finset ℝ) (T x : ℝ) : ℝ :=
+
+lemma gap_le (A : Finset ℝ) (T x b : ℝ) (hb : b ∈ A) (hbx : b < x) :
+    gap A T x ≤ x - b :=
+
+lemma predecessor_in (A Q : Finset ℝ) (T a : ℝ)
+    (closed : ∀ y ∈ A, T < y → y < a → y ∈ insert a Q) :
+    predecessor A T a ∈ insert T Q :=
+
+lemma gap_sum_lower (A P : Finset ℝ) (T : ℝ)
+    (above : ∀ x ∈ P, T < x)
+    (closed : ∀ x ∈ P, ∀ y ∈ A, T < y → y < x → y ∈ P) :
+    ∀ w ∈ insert T P, w - T ≤ ∑ x ∈ P, gap A T x :=
+
+lemma bound_by_count (Q : Finset ℝ) (g : ℝ → ℝ) (b : ℝ) (m : ℕ)
+    (hb : 0 ≤ b) (hQ : Q.card ≤ m) (h : ∀ x ∈ Q, g x ≤ b) :
+    ∑ x ∈ Q, g x ≤ (m : ℝ) * b :=
+
+lemma sparse_sum (P : Finset ℝ) (g : ℝ → ℝ) (T : ℝ) (hT : 0 < T)
+    (few : ∀ k : ℕ, (P.filter (fun x => T / (256 : ℝ) ^ (k + 1) ≤ g x)).card < 64 ^ k)
+    (n : ℕ) :
+    ∀ Q ⊆ P, Q.card ≤ 64 ^ n →
+      (∑ x ∈ Q, g x) + T * (1 / 4 : ℝ) ^ n / 2 ≤ T :=
+
+lemma many_large (P : Finset ℝ) (g : ℝ → ℝ) (T : ℝ) (hT : 0 < T)
+    (total : T ≤ ∑ x ∈ P, g x) :
+    ∃ k : ℕ, 64 ^ k ≤ (P.filter (fun x => T / (256 : ℝ) ^ (k + 1) ≤ g x)).card :=
+
+theorem choose_marks (A : Finset ℝ) (T : ℝ) (hT : 0 < T)
+    (hw : ∃ w ∈ A, 2 * T ≤ w ∧ w < 4 * T) :
+    ∃ k : ℕ, ∃ S : Finset ℝ, S ⊆ A ∧ S.card = 64 ^ k ∧
+      (∀ a ∈ S, T < a ∧ a < 4 * T) ∧
+      (∀ a ∈ S, ∀ b ∈ A, b < a → T / (256 : ℝ) ^ (k + 1) ≤ a - b) :=
+
+theorem local_bound (n M k F : ℕ) (positive : n ≠ 0 → 64 ^ k ≤ M)
+    (lower : n ^ 2 ≤ 2 * F + 2 * (2*k+3) * n)
+    (upper : F * 64 ^ k ≤ (2*k+3) * (1 + 4 * (2*k+4) * 16 ^ (k+1)) * M) :
+    n ^ 2 * 4 ^ k ≤ (20 * (2*k+4)) ^ 2 * M :=
+
+theorem sum_grades (I : Finset ℤ) (f : ℤ → ℕ) (M : ℕ)
+    (h : ∀ k : ℕ, (I.filter (fun i => f i = k)).card ^ 2 * 4 ^ k ≤
+      (20 * (2*k+4)) ^ 2 * M) :
+    I.card ^ 2 ≤ 57600 * M :=
+
+def T (i : ℤ) : ℝ :=
+
+def B (k : ℕ) : ℝ :=
+
+def gap (k : ℕ) (i : ℤ) : ℝ :=
+
+def lag (k : ℕ) : ℕ :=
+
+def earlier (I : Finset ℤ) (k : ℕ) (j : ℤ) : Finset ℤ :=
+
+def band (k : ℕ) (i : ℤ) (x : ℝ) : Prop :=
+
+def localMarks (A : Finset ℝ) (k : ℕ) (j : ℤ) : Finset ℝ :=
+
+def outer (A : Finset ℝ) (k : ℕ) (j : ℤ) (y : ℝ) : Finset ℝ :=
+
+def window (A : Finset ℝ) (j : ℤ) : Finset ℝ :=
+
+def Good (A : Finset ℝ) (k : ℕ) (i : ℤ) (S : Finset ℝ) : Prop :=
+
+def Alt (A : Finset ℝ) (I : Finset ℤ) : Prop :=
+
+lemma t_pos (i : ℤ) : 0 < T i :=
+
+lemma b_ge (k : ℕ) : 1 ≤ B k :=
+
+lemma gap_small (k : ℕ) (i : ℤ) : gap k i ≤ T i :=
+
+lemma separated_levels (k : ℕ) (i j : ℤ) (far : i + (lag k : ℤ) ≤ j) :
+    4*T i ≤ gap k j :=
+
+lemma scale_sum {α β : Type} (I : Finset α) (A : Finset β) (R : α → β → Prop)
+    [∀ i a, Decidable (R i a)] (q : ℕ)
+    (bound : ∀ x ∈ A, (I.filter (fun i => R i x)).card ≤ q) :
+    (∑ i ∈ I, (A.filter (R i)).card) ≤ q*A.card :=
+
+lemma band_overlap (I : Finset ℤ) (k : ℕ) (x : ℝ) :
+    (I.filter (fun i => band k i x)).card ≤ lag k :=
+
+lemma window_sum (I : Finset ℤ) (A : Finset ℝ) :
+    (∑ j ∈ I, (window A j).card) ≤ A.card :=
+
+lemma outer_sum (A S : Finset ℝ) (k : ℕ) (j : ℤ) (good : Good A k j S) :
+    (∑ y ∈ S, (outer A k j y).card) ≤ (window A j).card :=
+
+lemma earlier_card (I : Finset ℤ) (k : ℕ) :
+    I.card ^ 2 ≤ 2 * (∑ j ∈ I, (earlier I k j).card) + 2 * lag k * I.card :=
+
+def inside (A : Finset ℝ) (k : ℕ) (j : ℤ) (y : ℝ) (V : Finset ℝ) : Finset ℝ :=
+
+def points (A : Finset ℝ) (k : ℕ) (j : ℤ) (y : ℝ) : Finset ℝ :=
+
+lemma points_card (A : Finset ℝ) (k : ℕ) (j : ℤ) (y : ℝ) :
+    (points A k j y).card ≤ 2 * (localMarks A k j).card :=
+
+def labelBand (P D : Finset ℝ) (T0 scale : ℝ) : Prop :=
+
+lemma inside_band (A V : Finset ℝ) (k : ℕ) (i j : ℤ) (y : ℝ) (good : Good A k i V) :
+    labelBand (points A k j y) (inside A k j y V) (T i) (B k) :=
+
+lemma one_pair (I : Finset ℤ) (A V W : Finset ℝ) (k : ℕ) (i j : ℤ) (y : ℝ)
+    (pos : ∀ x ∈ A, 0 ≤ x) (alts : Alt A I) (hi : i ∈ I) (hj : j ∈ I)
+    (far : i + (lag k : ℤ) ≤ j) (low : Good A k i V) (high : Good A k j W)
+    (hy : y ∈ W) : 64 ^ k ≤ (inside A k j y V).card +
+      64 ^ k * ((outer A k j y).filter (fun d => band k i (d-y))).card :=
+
+lemma lift_index_lt_power (i : ℕ) : i < 16 ^ i :=
+
+lemma lift_scale (m n : ℕ) (i : ℤ) (hi : i ∈ Finset.Ico (m : ℤ) (n : ℤ)) :
+    ∃ t : ℕ, T i = (t : ℝ) ∧ m < t ∧ 16 * t ≤ 16 ^ n :=
+
+lemma lift_occupied (A : Set ℕ) (inf : A.Infinite) (b cutoff t : ℕ)
+    (hb : b ∈ A) (least : ∀ c ∈ A, b ≤ c) (bt : b < t) (ct : cutoff ≤ t)
+    (alt : ∀ a ∈ A, ∀ y ∈ A, a < y → cutoff ≤ a+y →
+      ∃ c ∈ A, ∃ d ∈ A, c ≤ d ∧ c+d=a+y ∧ d ≠ y) :
+    ∃ a ∈ A, 2 * t ≤ a ∧ a < 4 * t :=
+
+lemma lift_alt_bounded (A : Set ℕ) (cutoff m n : ℕ) (start : cutoff ≤ m)
+    (alt : ∀ a ∈ A, ∀ y ∈ A, a < y → cutoff ≤ a+y →
+      ∃ c ∈ A, ∃ d ∈ A, c ≤ d ∧ c+d=a+y ∧ d ≠ y) :
+    Alt (((Finset.range (16 ^ n)).filter (fun x => x ∈ A)).image (fun x : ℕ => (x : ℝ)))
+      (Finset.Ico (m : ℤ) (n : ℤ)) :=
+
+theorem lift_distinct
+    (density : ∀ (A : Finset ℝ) (I : Finset ℤ), (∀ x ∈ A, 0 ≤ x) →
+      (∀ i ∈ I, ∃ w ∈ A, 2 * T i ≤ w ∧ w < 4 * T i) →
+      Alt A I → I.card ^ 2 ≤ 57600 * A.card)
+    (A : Set ℕ) (inf : A.Infinite)
+    (noSingle : ∃ cutoff : ℕ, ∀ a ∈ A, ∀ b ∈ A, a < b → cutoff ≤ a+b →
+      ∃ c ∈ A, ∃ d ∈ A, c ≤ d ∧ c+d=a+b ∧ d ≠ b) :
+    ∃ n₀ : ℕ, ∀ n ≥ n₀, n ^ 2 ≤ 230400 * ((Finset.range (16 ^ n)).filter (fun x => x ∈ A)).card :=
+
+lemma band_fine (k : ℕ) (i : ℤ) :
+    DistancePacking.fine i (lag k+1) ≤ (16 : ℝ)^i / (4 * B k) :=
+
+lemma inner_sum (A : Finset ℝ) (J : Finset ℤ) (V : ℤ → Finset ℝ)
+    (k : ℕ) (j : ℤ) (y : ℝ) (good : ∀ i ∈ J, Good A k i (V i)) :
+    (∑ i ∈ J, (inside A k j y (V i)).card) ≤
+      4 * (lag k+1) * 16 ^ (k+1) * (localMarks A k j).card :=
+
+lemma for_high_mark (A : Finset ℝ) (I : Finset ℤ) (V : ℤ → Finset ℝ)
+    (k : ℕ) (j : ℤ) (y : ℝ)
+    (pos : ∀ x ∈ A, 0 ≤ x) (alts : Alt A I) (good : ∀ i ∈ I, Good A k i (V i))
+    (hj : j ∈ I) (hy : y ∈ V j) :
+    (earlier I k j).card * 64 ^ k ≤
+      4 * (lag k+1) * 16 ^ (k+1) * (localMarks A k j).card +
+      64 ^ k * (lag k * (outer A k j y).card) :=
+
+lemma for_high_scale (A : Finset ℝ) (I : Finset ℤ) (V : ℤ → Finset ℝ)
+    (k : ℕ) (j : ℤ)
+    (pos : ∀ x ∈ A, 0 ≤ x) (alts : Alt A I) (good : ∀ i ∈ I, Good A k i (V i))
+    (hj : j ∈ I) :
+    (earlier I k j).card * 64 ^ k ≤
+      4 * (lag k+1) * 16 ^ (k+1) * (localMarks A k j).card +
+      lag k * (window A j).card :=
+
+theorem grade_count (A : Finset ℝ) (I : Finset ℤ) (V : ℤ → Finset ℝ) (k : ℕ)
+    (pos : ∀ x ∈ A, 0 ≤ x) (alts : Alt A I) (good : ∀ i ∈ I, Good A k i (V i)) :
+    (∑ j ∈ I, (earlier I k j).card) * 64 ^ k ≤
+      lag k * (1 + 4 * (lag k+1) * 16 ^ (k+1)) * A.card :=
+
+lemma select_grades (A : Finset ℝ) (I : Finset ℤ)
+    (hit : ∀ i ∈ I, ∃ w ∈ A, 2 * T i ≤ w ∧ w < 4 * T i) :
+    ∃ f : ℤ → ℕ, ∃ V : ℤ → Finset ℝ, ∀ i ∈ I, Good A (f i) i (V i) :=
+
+theorem density (A : Finset ℝ) (I : Finset ℤ)
+    (pos : ∀ x ∈ A, 0 ≤ x) (hit : ∀ i ∈ I, ∃ w ∈ A, 2 * T i ≤ w ∧ w < 4 * T i)
+    (alts : Alt A I) : I.card ^ 2 ≤ 57600 * A.card :=
+
+theorem growth (A : Set ℕ) (inf : A.Infinite)
+    (noSingle : ∃ cutoff : ℕ, ∀ a ∈ A, ∀ b ∈ A, a ≤ b → cutoff ≤ a+b →
+      ∃ c ∈ A, ∃ d ∈ A, c ≤ d ∧ c+d=a+b ∧ d ≠ b) :
+    ∃ n₀ : ℕ, ∀ n ≥ n₀, n ^ 2 ≤ 230400 * ((Finset.range (16 ^ n)).filter (fun x => x ∈ A)).card :=
+
+def isPair (A : Set ℕ) (diagonal : Bool) (n : ℕ) (p : ℕ × ℕ) : Prop :=
+
+def uniqueSums (A : Set ℕ) (diagonal : Bool) : Set ℕ :=
+
+lemma cutoff_of_finite (A : Set ℕ) (diagonal : Bool) (h : (uniqueSums A diagonal).Finite) :
+    ∃ cutoff : ℕ, ∀ a ∈ A, ∀ b ∈ A, a < b → cutoff ≤ a+b →
+      ∃ c ∈ A, ∃ d ∈ A, c ≤ d ∧ c+d=a+b ∧ d ≠ b :=
+
+theorem log_squared (A : Set ℕ) (inf : A.Infinite) (diagonal : Bool)
+    (h : (uniqueSums A diagonal).Finite) :
+    ∃ x₀ : ℕ, ∀ x ≥ x₀,
+      (Nat.log 16 x) ^ 2 ≤ 230400 * ((Finset.range x).filter (fun a => a ∈ A)).card :=

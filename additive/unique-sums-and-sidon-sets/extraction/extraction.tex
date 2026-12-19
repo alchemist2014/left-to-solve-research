@@ -1,0 +1,573 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sidon extensions of one side of a reflection fiber},
+ pdfauthor={alchemist2014}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\half}{\mathcal C}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\title{Sidon extensions of one side of a reflection fiber}
+\author{\texttt{alchemist2014}}
+\date{\normalsize 18 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose each positive difference of a finite set of integers has at most two
+representations. Fix an integer sum and let $k$ marks have no partner at that
+sum. How many of these marks can extend a maximum Sidon subset of the paired
+marks if we keep every paired mark on one side of the midpoint?
+We prove that the worst-case answer has order $\sqrt{k\log k}$.
+The obstruction persists if the choice of signs changes up to
+$\lfloor\sqrt{k\log k}\rfloor$ times in order of increasing distance from the
+midpoint. The upper bound encodes a colored triple system by integer
+differences. The same encoding gives an NP-completeness result. If the
+unpaired marks lie on one side at distances in $[L,2L)$, the extension
+problem instead has the order of unrestricted Sidon extraction under the
+same difference bound.
+\end{abstract}
+
+\section{The extension problem}
+
+Call a finite set $A\subset\Z$ \emph{admissible} if
+$\abs{\{u\in A:u+d\in A\}}\le2$ for every $d>0$. Reversing a pair gives
+the same bound for negative $d$. A set is \emph{Sidon} if its unordered
+pair sums are distinct, allowing repeated summands. We call its elements
+marks. Let $\alpha_1(A)$ denote the size of a largest Sidon subset.
+S\'ark\"ozy and S\'os \cite[Problem 6.3, p.~144]{ss} ask, in part, about
+the growth of
+\[
+ h_1(n)=\min\{\alpha_1(A): A\subset\Z\text{ admissible},\ \abs A=n\}.
+\]
+Here we impose a condition on which marks a Sidon subset must keep.
+
+Fix $s\in\Z$. Put $P=\{2u-s:u\in A\}$, so that reflection about $s/2$
+becomes negation. The change of coordinates preserves admissibility and the
+Sidon condition. Define
+\[
+ F=P\cap(-P),\qquad R=P\setminus F,\qquad
+ q=\lfloor\abs F/2\rfloor,\qquad k=\abs R .
+\]
+Thus $F$ is the \emph{reflection fiber}, consisting of $q$ antipodal
+pairs and possibly $0$. The marks in $R$ are \emph{exterior}. A \emph{core}
+is a Sidon subset of $F$. The adjective \emph{maximum} always refers to
+cardinality inside $F$. We recall the core formula from
+\cite[Theorem 1]{sym} in the case needed here.
+
+\begin{lemma}\label{lem:core}
+Every nonzero sum has at most one unordered representation in $F$.
+The maximum core size is $\min(\abs F,q+1)$, and every maximum core
+meets every antipodal pair.
+\end{lemma}
+\begin{proof}
+Reflecting the second summand identifies ordered representations of a
+nonzero sum in $F$ with representations of the corresponding difference.
+There are at most two. Two distinct unordered representations would give
+at least three ordered ones. At zero, a core can contain one intact
+antipodal pair or the midpoint, but cannot contain both or two intact
+pairs. Thus any core has at most one more mark than the number of
+nonzero pairs it meets. Taking all negative members of $F$ and adding
+$0$ if present, or else the least positive member if one exists, attains
+the claimed size. The empty fiber also satisfies the formula.
+\end{proof}
+
+In each antipodal pair choose one of the representatives retained by a
+maximum core. Read their signs in order of increasing radius, where the
+radius of $\{-u,u\}$ is $\abs u$. Count changes between consecutive signs.
+An empty sequence or a singleton has zero changes. Say that the core
+\emph{allows at most $d$ changes} if some such choice has at most $d$
+changes. For $d=0$ this means that the core contains every negative
+member of $F$ or every positive member of $F$.
+
+Write $G_d(A,s)$ for the largest $\abs{B\cap R}$ over Sidon sets
+$B\subseteq P$ such that $B\cap F$ is a maximum core allowing at most
+$d$ changes. Let
+\[
+ g_d(k)=\min\{G_d(A,s): A\text{ admissible},\ s\in\Z,\ \abs R=k\}.
+\]
+The minimum ranges over all numbers $q$ of antipodal pairs. Throughout,
+$\log$ denotes the natural logarithm.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $c,C>0$ such that for all sufficiently large
+$k$ and all integers $0\le d\le\lfloor\sqrt{k\log k}\rfloor$,
+\[
+ c\sqrt{k\log k}\ \le\ g_0(k)\ \le\ g_d(k)\ \le\ C\sqrt{k\log k}.
+\]
+For the lower bound, reverse all coordinates if necessary to place at
+least half the exterior marks on the positive side. One may use the
+specific maximum core from Lemma~\ref{lem:core} and choose all retained
+exterior marks on that positive side.
+
+For the upper bound there is one example for each sufficiently large $k$
+that works simultaneously for all the indicated $d$. It has the midpoint
+in $F$ and all exterior marks positive. The upper bound holds even if the
+core is required only to meet every antipodal pair and admit a choice
+with at most $d$ changes.
+\end{theorem}
+
+The lower bound improves the $\sqrt{k}/14$ exterior guarantee in
+\cite[Theorem 1]{gain}, which requires exactly one mark per nonzero pair
+and omits the midpoint. To obtain that form of the conclusion simply
+discard the extra core mark if there is one. For this version the bound
+$c\sqrt{k\log(2+k)}$ holds for all $k\ge1$ after reducing $c$.
+Indeed one positive exterior mark always extends the all-negative
+transversal, by Lemma~\ref{lem:mixed} below and the signs of the sums.
+For a maximum core a small-$k$ exception is necessary. In centered
+coordinates the set $\{-1,1,3\}$ has no Sidon extension of the two
+internal marks.
+
+The upper example permits every exterior mark when the signs are free.
+Thus the theorem leaves the unrestricted sign problem open. It also
+leaves open the sharp order of $h_1(n)$.
+
+\section{A large extension of a particular maximum core}
+
+Use the orientation in Theorem~\ref{thm:main}. Denote the maximum core
+of Lemma~\ref{lem:core} by $\half$. If $F$ is nonempty and $0\notin F$,
+write $a$ for its least positive member. In this case $\half$ contains
+all negative members of $F$ and $a$, and the only positive sum in
+$\half+\half$ is $2a$. In all other cases $a$ is absent and there is no
+positive core sum.
+
+\begin{lemma}\label{lem:mixed}
+Let $r,t$ be positive exterior marks and $x,y,z\in\half$.
+If $r+x=y+z$, then $y=z=-x$ and $r=-3x$.
+If $r+x=t+y$ with $r\ne t$, then $x=-y$.
+All these collisions can be removed by discarding at most one positive
+exterior mark.
+\end{lemma}
+\begin{proof}
+The difference $r-y=z-x\ne0$ has representations
+$(y,r)$, $(x,z)$ and $(-z,-x)$, written as start and end. The first pair has
+an exterior endpoint. The other two must therefore coincide, giving
+$z=-x$. Interchange $y,z$ to get $y=-x$. For the second assertion,
+the difference $r-t=y-x$ is represented by $(t,r)$, $(x,y)$ and $(-y,-x)$,
+and again the two internal pairs must coincide. These are the mixed
+identities of \cite[Lemma 2]{gain}.
+
+The first collision requires $r=3a$, and the second requires
+$\abs{r-t}=2a$. Neither can occur if $a$ is absent. The internal pair
+$(-a,a)$ already accounts for one occurrence of $2a$. If $3a$ is
+present, the pair $(a,3a)$ uses the other occurrence, so discard $3a$.
+Otherwise discard one endpoint of the unique exterior pair at distance
+$2a$ if such a pair exists.
+\end{proof}
+
+Let $E$ consist of the remaining positive exterior marks, with
+$m=\abs E\ge k/2-1$. We next describe a family of forbidden subsets of $E$.
+An independent set in a family of subsets contains none of its members.
+For triples the \emph{pair codegree} is the number of triples containing
+a given pair.
+
+\begin{lemma}\label{lem:forbidden}
+There are families of pairs, triples and four-element subsets of $E$
+such that every independent set in their union extends $\half$ to a Sidon
+set. There are at most $5m/2$ pairs, the triple family has pair codegrees
+at most seven, and there are $O(m^2)$ four-element subsets.
+\end{lemma}
+\begin{proof}
+An exterior sum equal to a core sum must satisfy $r+t=2a$. The summands
+are distinct since $a\notin E$. These pairs form a matching.
+
+For an exterior sum equal to a mixed sum write
+\[
+ r+t=v+x,\qquad r,t,v\in E,\qquad x\in\half .
+\]
+Neither $r$ nor $t$ equals $v$. If $r=t$, the equation
+$2r=v-(-x)$ leaves at most two choices of $v$ for each $r$, since
+$-x\in F$. This gives at most $2m$ further pairs. Otherwise forbid
+$\{r,t,v\}$. A prescribed pair in the two summand positions $r,t$ has
+at most two completions because $r+t=v-(-x)$. For prescribed $r,v$,
+one representation of the nonzero difference $v-r=t-x$ is already
+known, leaving room for at most one other. There are two ways to specify
+which member of the prescribed pair is $v$. Hence these triples have pair
+codegrees at most four.
+
+Within $E$, a nontrivial equality of two pair sums involves either three
+marks in arithmetic progression or four distinct marks. A fixed pair
+extends to a three-term progression in at most three ways. For four
+marks, fix two on opposite sides of the equality. Their difference has
+at most one other representation, determining the remaining pair.
+The resulting four-element sets number $O(m^2)$. Lemma~\ref{lem:mixed}
+and the Sidon property of $\half$ account for all remaining types.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound of Theorem~\ref{thm:main}]
+A triple system is \emph{linear} if two different triples meet in at most
+one vertex. By Lemma~\ref{lem:forbidden} there are $O(m^2)$ forbidden
+triples, and at most $\binom m2\binom72$ pairs of distinct triples
+sharing two vertices. Sample each vertex of $E$ independently with
+probability $p=m^{-2/5}$. Count as bad objects the sampled forbidden
+pairs, sampled forbidden four-sets, and sampled pairs of distinct triples
+sharing two vertices. Their total expected number is
+\[
+ O(mp^2+m^2p^4)=o(mp).
+\]
+The expected number of sampled triples is $O(m^2p^3)$. By the variance
+bound for a binomial variable the sample has size at least $mp/2$ with
+probability tending to one. By Markov's inequality some such sample has
+at most $mp/4$ bad objects and at most $C_1m^2p^3$ triples, for an
+absolute $C_1$. Delete one vertex per bad object, using a shared vertex
+for each overlapping pair of triples. At least $mp/4$ vertices remain,
+with only a linear triple system of average degree at most
+$D=12C_1mp^2$.
+
+The linear triple system theorem of Duke, Lefmann and R\"odl \cite{dlr}
+gives an independent set of size at least a constant times
+$v\sqrt{(\log D)/D}$ on $v$ vertices of average degree at most $D$
+for sufficiently large $D$. To use an upper bound on average degree
+here, note that $(\log x)/x$ decreases for $x>e$. For bounded average
+degree one can retain a fixed small fraction of vertices at random
+and delete one vertex per surviving triple to obtain a positive
+fraction. Since $D=12C_1m^{1/5}$, the exterior gain is at least
+\[
+ \Omega\left(mp\sqrt{\frac{\log D}{D}}\right)
+ =\Omega\big(\sqrt{m\log m}\big)
+ =\Omega\big(\sqrt{k\log k}\big).
+\]
+The case $d=0$ suffices for every lower bound because allowing additional
+sign changes can only increase the optimum.
+\end{proof}
+
+\section{Realizing triples by equal sums}
+
+We now construct integer sets in which the obstruction to extending a core
+is exactly an independent set problem. A linear triple system is called
+\emph{Pasch-free} here if no four distinct triples have union of size at
+most six. Let $H$ be such a system on $[k]=\{1,\dots,k\}$, with each
+triple colored red or blue. Put $e_i=9^i$. For $h=\{i,j,\ell\}$,
+$i<j<\ell$, set
+\[
+ x_h=\begin{cases}
+ e_i+e_j-e_\ell & \text{if $h$ is red},\\
+ e_i+e_\ell-e_j & \text{if $h$ is blue}.
+ \end{cases}
+\]
+Thus $x_h$ is negative for red and positive for blue. In either case
+write $x_h=e_b+e_c-e_f$ with $\{b,c,f\}=h$. Use the following sets
+directly in integer coordinates centered at zero,
+\begin{equation}\label{eq:encoding}
+ R=\{e_i:1\le i\le k\},\qquad
+ F=\{0\}\cup\{\pm x_h:h\in H\},\qquad A=F\cup R .
+\end{equation}
+The common factor two in the earlier change of coordinates for $s=0$
+may be dropped without changing any of the assertions.
+
+\begin{proposition}\label{prop:encoding}
+In \eqref{eq:encoding} the parent is admissible and $F=A\cap(-A)$.
+Apart from equalities at sum zero, every nontrivial equality of two
+unordered pair sums in $A$ has the form
+\begin{equation}\label{eq:coded}
+ e_b+e_c=e_f+x_h .
+\end{equation}
+For any core $K\subseteq F$, adjoining $\{e_i:i\in I\}$ preserves the
+Sidon property if and only if $I$ contains no triple $h$ with $x_h\in K$.
+\end{proposition}
+\begin{proof}
+In a relation between at most four signed marks every coefficient of
+$e_i$ has magnitude at most four after expansion. If the least nonzero
+coefficient existed it would be divisible by nine. Thus all coefficients
+vanish, just as for formal basis vectors. This proves that the listed
+marks are distinct and that precisely the members of $F$ have their
+negatives in $A$.
+
+In a nontrivial equality the two sides have no common summand. Collect
+the coefficients of the $x_h$, incorporating both the side of the
+equality and the sign of the mark. Suppose that $j$ distinct triples
+have nonzero resulting coefficients. For $1\le j\le3$ each has at
+least $4-j$ coordinates not shared with the other $j-1$ triples, by
+linearity. Each such coordinate requires an exterior summand to cancel
+it. There are at most $4-j$ exterior summands available, ruling out
+$j=2,3$. For $j=1$ all three exterior summands are required and distinct.
+The signed internal mark must equal two basis vectors minus one, so its
+sign is exactly the one in \eqref{eq:coded}.
+
+If $j=4$ no exterior summands remain. Every coordinate used must occur
+at least twice, so the twelve incidences lie on at most six vertices,
+contrary to the assumption. Finally if $j=0$ there are no exterior marks,
+since these could cancel only across the equality. Cancellation of
+the coefficients of any nonzero internal mark without a common summand
+requires its antipode on the same side. Thus both sides represent zero,
+possibly by $0+0$.
+
+To check admissibility, take distinct $u,v\in A$. The representations
+of $u-v$ are in bijection with the integers $t$ for which both
+$t-u$ and $t-v$ belong to $A$. Indeed $(t-v)-(t-u)=u-v$, and this
+parametrization is reversible. One such $t$ is $u+v$. Every further $t$
+gives a nontrivial equality $u+(t-u)=v+(t-v)$. If $u,v$ are internal,
+only the extra sum zero is possible because \eqref{eq:coded} has only
+one internal mark. If either is exterior, sum zero is impossible, and
+two different coded equalities cannot both contain $u,v$. Their
+internal marks differ and their exterior supports meet in at most one
+mark. The difference therefore has at most two representations. The
+extension criterion follows from the classification of equalities.
+\end{proof}
+
+In particular, the core consisting of $0$ and all negative members of $F$
+imposes exactly the red triples. Its positive counterpart imposes exactly
+the blue triples. Taking $0$ and all the marks $-x_h$ gives a maximum
+core imposing no triples at all.
+
+\section{An obstruction uniform over choices of signs}
+
+Assign a position $(\ell,j)$ to every possible triple $\{i,j,\ell\}$
+with $i<j<\ell$. Order the $N=\binom k2$ positions by increasing $\ell$
+and then decreasing $j$. The order of the occupied positions is exactly
+the order of increasing radius in \eqref{eq:encoding}, independently of
+the colors. In fact,
+\[
+ \abs{x_h}=e_\ell-e_j\pm e_i,\qquad e_i\le e_j/9 .
+\]
+For fixed $\ell$ the intervals for different $j$ are disjoint and
+ordered as claimed. For increasing $\ell$ even the smallest radius is
+larger than all previous ones. No two actual triples occupy the same
+position by linearity. A sign sequence on the occupied positions can be
+extended across the vacant positions without adding any changes.
+
+We record the probabilistic principle used below. Suppose finitely many
+bad events $B_i$ depend on independent variables, and write $i\sim j$
+if distinct events share a variable. The asymmetric Lov\'asz local lemma
+states that weights $0<w_i<1$ satisfying
+\[
+ \Pr(B_i)\le w_i\prod_{j\sim i}(1-w_j)
+\]
+guarantee a positive probability of avoiding all the bad events. For
+completeness, condition on avoidance of any set of other events and
+induct on its size to bound the conditional probability of $B_i$ by
+$w_i$. Separate nonneighbors from neighbors. The nonneighbor restrictions
+are jointly independent of $B_i$. After dropping the neighbor restrictions
+in the numerator, the conditional denominator for avoiding those neighbors
+is at least the product of the corresponding $1-w_j$ by the chain rule
+and induction. Positivity of each conditioning event follows from the
+same chain rule applied to smaller conditioning sets. This proves the
+principle.
+
+\begin{proof}[Proof of the upper bound of Theorem~\ref{thm:main}]
+For sufficiently large $k$ put
+\[
+ d=\lfloor\sqrt{k\log k}\rfloor,\qquad
+ M=\lceil 2000\sqrt{k\log k}\rceil,\qquad p=10^{-4}/k .
+\]
+In particular $M\le k$ for all sufficiently large $k$. Independently
+for every possible triple, assign red with probability $p$, blue with
+probability $p$, and absence with probability $1-2p$. Avoid the
+following events.
+
+\begin{enumerate}
+\item Two specified distinct triples sharing two vertices are both
+present. Give this event weight $2(2p)^2$.
+\item Four specified distinct triples on at most six vertices are all
+present. Give this event weight $2(2p)^4$.
+\item For an $M$-subset $I$ and a sign sequence on all $N$ positions
+with at most $d$ changes, no triple in $I$ receives the matching color
+at its position. The matching color is red for negative and blue for
+positive. This event uses $b=\binom M3$ variables, has probability
+$(1-p)^b$, and receives weight $\exp(-pb/2)$.
+\end{enumerate}
+
+A given triple variable occurs in at most $3k$ events of the first type.
+It occurs in at most $1140k^3$ of the second type, by completing its
+vertices to six and choosing three triples among at most twenty.
+The sum of these incident weights is at most
+\[
+ 24kp^2+36480k^3p^4 < p/16 .
+\]
+There are at most $2\sum_{i=0}^{d}\binom{N-1}{i}\le 2N^{d+1}$ sign
+sequences. The weights of \emph{all} events of the third type sum to
+at most
+\[
+ k^M\,2N^{d+1}\exp(-pb/2)=o(p).
+\]
+Indeed $(pb/2)/(M\log k)\to10^{-4}\cdot2000^2/12>30$,
+whereas $\log(k^M\,2N^{d+1})\le (M+2d+3)\log k$.
+
+For large $k$ the incident weights at any variable sum to at most $p/8$,
+and each weight is at most $1/2$. For an event using $j$ variables the
+product of one minus the neighboring weights is therefore at least
+$\exp(-jp/4)$, using $\log(1-w)\ge-2w$ for $0\le w\le1/2$. For the
+first two types this product is at least $1/2$. For the third, the
+weight times the product is at least
+$\exp(-3pb/4)\ge(1-p)^b$. The local lemma applies.
+
+Avoidance of the first two types gives a linear Pasch-free triple system.
+If a Sidon subset met every nonzero pair with representatives having at
+most $d$ changes, extend their signs to all positions. If it contained
+$M$ exterior marks, the third condition would supply a triple on those
+marks whose matching sign was retained, contrary to
+Proposition~\ref{prop:encoding}. Extra internal marks cannot repair a
+collision. This proves the claim.
+\end{proof}
+
+\section{Exterior marks at one scale}
+
+The preceding obstruction uses exterior distances of very different
+orders. The following extension property depends only on the range of
+the chosen exterior distances.
+
+\begin{theorem}\label{thm:scale}
+Let $T$ be a Sidon subset of the exterior on one side with all its
+distances from the center in $[L,2L)$ for some $L>0$. Orient this side
+positively and take $\half$ as in Section~2. If $0\in F$ or $F$ is empty,
+$\half\cup T$ is Sidon. Otherwise $\half$ extends by at least
+$\lfloor\abs T/2\rfloor$ marks of $T$.
+\end{theorem}
+\begin{proof}
+For $r,t,v\in T$ we have $r+t>v$. Thus $r+t=v+x$ requires $x>0$.
+When the core is nonpositive this rules out the collision. A sum in $T$
+cannot be a nonpositive core sum either, and Lemma~\ref{lem:mixed}
+excludes the other mixed collisions.
+
+Now suppose $a$ is present. Delete at most one element from $T$ as in
+Lemma~\ref{lem:mixed}, leaving $T'$. Every remaining obstruction has
+the form
+\[
+ r+t=v+a,\qquad r,t\in T',\quad v\in T'\cup\{a\}.
+\]
+The case $v=a$ includes a collision with a core sum. For each fixed $r$,
+the equation $r-a=v-t$ permits at most one ordered pair $(v,t)$, since
+$(a,r)$ is already a representation in start-end order and $t\ne a$.
+Thus the pairs $\{r,t\}$ with $r\ne t$ form a matching, and no endpoint
+of this matching can occur as a repeated summand $r=t$.
+
+For a repeated summand draw an arc $r\to v=2r-a$, where $v\in T'$
+since $r\ne a$. These arcs form disjoint paths, including isolated vertices.
+The map is injective and doubles distance to $a$, so there is no directed
+cycle. Only sinks can be endpoints of the matching. Assign opposite
+colors to matched sinks, choose either color at remaining sinks, and
+alternate backward along the paths. Each color class avoids all the
+obstructions. A larger class contains at least
+$\lceil(\abs T-1)/2\rceil=\lfloor\abs T/2\rfloor$ marks.
+\end{proof}
+
+\begin{corollary}\label{cor:scale}
+Fix $k\ge1$ and $q\ge0$. Among parents and centers with exactly $q$
+antipodal pairs and all $k$ exterior marks on one side at distances
+in some $[L,2L)$, the minimum of $G_0(A,s)$ lies between
+$\lfloor h_1(k)/2\rfloor$ and $h_1(k)$. If a midpoint is required,
+the minimum equals $h_1(k)$.
+\end{corollary}
+\begin{proof}
+Take a maximum Sidon subset of the exterior in Theorem~\ref{thm:scale}.
+Conversely, translate a minimizing $k$-set for $h_1$ into $[L,2L)$ with
+integer $L$ larger than its span. Add $0$. Its new distances are disjoint
+from the previous distances and distinct. Adjoin $q$ antipodal pairs
+$\pm U$ in succession, each time choosing $U$ greater than three times
+the maximum absolute value of the current marks. Distances between new
+and old marks exceed all old distances, with at most one representation
+at each new endpoint. The distance $2U$ occurs once. The resulting
+admissible parent has the desired exterior at sum zero and no extension
+can retain more than $h_1(k)$ of its marks.
+\end{proof}
+
+Combining the corollary with the bound stated in \cite[Theorem 1]{extract}
+would give an exterior gain of order at least
+$k^{2/3}(\log k)^{1/3}$ up to an absolute constant on one scale.
+The comparison in Corollary~\ref{cor:scale} is independent of that preprint.
+
+\section{Computational complexity}
+
+\begin{theorem}\label{thm:complexity}
+Given a finite integer set $A$ and integers $s,h$ in binary, deciding
+whether $A$ is admissible and $G_0(A,s)\ge h$ is NP-complete. This holds
+even at $s=0$ with the midpoint present and all exterior marks positive
+powers of nine in the original coordinates. The same conclusion holds
+when the negative side alone is prescribed.
+\end{theorem}
+\begin{proof}
+A certificate is a subset of the marks. Pair counts verify admissibility
+and the Sidon condition, and Lemma~\ref{lem:core} verifies the maximum
+core size. All other requirements can be checked by sorting and counting.
+These operations take polynomial time in the input length.
+
+Reduce from the standard NP-complete graph problem \textsc{Independent
+Set}. For a simple graph $G$, replace every edge $uv$ by a triple
+$\{u,v,p_{uv}\}$ with a private new vertex. The resulting triple system
+$H_0$ is linear. Four triples cannot lie on six vertices because their four
+private vertices would leave room for only two original vertices. Write
+$\alpha$ for the independence number of a graph or triple system. Then
+\[
+ \alpha(H_0)=\abs{E(G)}+\alpha(G).
+\]
+An independent set in $G$ extends by all private vertices. Conversely,
+selecting a set $S$ of original vertices precludes the private vertex
+of every induced edge. Deleting at most one endpoint per induced edge
+gives $\abs S-\abs{E(G[S])}\le\alpha(G)$, proving the reverse bound.
+
+Take two disjoint copies of $H_0$, one red and one blue, and apply
+\eqref{eq:encoding}. A maximum core containing the midpoint and the
+negative side allows all exterior marks of the blue copy and precisely
+an independent set of the red copy. The positive side interchanges the
+copies. Any maximum core containing an entire side still forces all
+triples of the corresponding color. Hence
+\[
+ G_0(A,0)=\abs{V(H_0)}+\alpha(H_0).
+\]
+The threshold $\abs{V(H_0)}+\abs{E(G)}+t$ therefore decides whether
+$\alpha(G)\ge t$. Each encoded integer has $O(\abs{V(G)}+\abs{E(G)})$
+bits, and the construction is polynomial in the graph size.
+\end{proof}
+
+\section*{Finite verification}
+
+The accompanying standard-library Python checker enumerates all 4,911
+admissible subsets of $\{0,\dots,16\}$ containing $0$. For each it uses
+all occupied sum centers and the unoccupied center $-1$. Across 133,677
+choices with a nonempty exterior side, it verifies the maximum core size,
+the first deletion and the remaining minimal forbidden supports by
+direct pair sums. Taking the smaller endpoint whenever that deletion
+requires breaking a pair, it finds 32,410 minimal forbidden pairs,
+30,317 triples and 7,006 four-sets. The one-scale check covers 533,473
+nonempty Sidon subsets, counted with their parent, center and orientation.
+
+The same program checks all 4,792 labeled linear Pasch-free systems of
+orders one through seven with all 62,747 red and blue colorings. It
+compares the nonzero collisions with \eqref{eq:coded}, checks the
+difference bound and verifies the order of radii. It tests the graph
+reduction on all 75 labeled simple graphs of orders one through four.
+These calculations check finite statements. They do not establish the
+asymptotic estimates.
+
+\section*{AI-use disclosure}
+
+OpenAI Codex, a GPT-based assistant, developed the proofs and the
+computational checks and prepared this manuscript. The proofs are
+written mathematical arguments.
+They have not been formalized in a proof assistant. The preprint makes no
+claim of priority and awaits independent external review.
+
+\begin{thebibliography}{9}
+\bibitem{ss}
+A.~S\'ark\"ozy and V.~T.~S\'os, On additive representation functions,
+\emph{The Mathematics of Paul Erd\H{o}s I} (1997), 129--150.
+\href{https://users.renyi.hu/~sos/1997_On_additive_representation_functions.pdf\#page=16}{Problem 6.3, p.~144}.
+
+\bibitem{gain}
+\emph{Sidon transversals of reflection pairs with a square-root gain
+outside the fiber}, preprint (2026). DOI \doi{10.5281/zenodo.25128825}.
+
+\bibitem{sym}
+\emph{A sharp difference threshold for generalized Sidon subsets of
+symmetric sets}, preprint (2026). DOI \doi{10.5281/zenodo.25128416}.
+
+\bibitem{dlr}
+R.~A.~Duke, H.~Lefmann and V.~R\"odl, On uncrowded hypergraphs,
+\emph{Random Structures \& Algorithms} \textbf{6} (1995), 209--212.
+DOI \doi{10.1002/rsa.3240060208}.
+
+\bibitem{extract}
+\emph{Sidon subsets of sets with at most two representations of each
+difference}, preprint (2026). DOI \doi{10.5281/zenodo.24765948}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,474 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{124F56}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={The minimum growth of sets with few unique sums of any fixed order},pdfauthor={alchemist2014}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Exp}{\mathbb E}
+\setlength{\emergencystretch}{2em}
+\title{\textbf{The minimum growth of sets with few unique sums of any fixed order}}
+\author{\texttt{alchemist2014}}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix $h\ge2$. Let $A$ be an infinite set of nonnegative integers.
+If only finitely many integers have exactly one representation as an
+unordered sum of $h$ elements of $A$, then
+$\abs{A\cap[0,x]}\gg_h(\log x)^2$.
+The exponent is best possible for every $h$. The same conclusion
+holds when summands must be distinct. This determines the order
+in the counting question of Balasubramanian and Prakash and its
+higher-order extension posed by Nathanson.
+We prove a finite inequality on every interval of the positive real
+line. The main step bounds how many sums of widely separated
+elements can be covered by a sum of several small sets. Its proof
+combines a count of multiset sums with induction and random sampling.
+\end{abstract}
+
+\section{Statement and background}
+
+For a locally finite $A\subseteq\R_{\ge0}$ let $A(x)=\abs{A\cap[0,x]}$.
+Local finiteness means that this count is finite for each $x$.
+Fix $h\ge2$. In the ordinary convention we count representations
+\[
+ s=a_1+\cdots+a_h,\qquad a_1\ge\cdots\ge a_h,\qquad a_i\in A .
+\]
+In the restricted convention the inequalities are strict.
+A singleton is a sum with exactly one representation
+under the convention in use.
+
+\begin{theorem}\label{main}
+Let $A\subseteq\R_{\ge0}$ be locally finite and infinite. If there are
+only finitely many singletons in either convention, there is an $L_0$
+such that for all $L\ge L_0$ and $X\ge(2h+1)L$,
+\[
+       \abs{A\cap(L,X]}\gg_h \bigl(\log(X/L)\bigr)^2 .
+\]
+In particular $A(x)\gg_h(\log x)^2$ for all sufficiently large $x$.
+One set of nonnegative integers with $A(x)\ll(\log x)^2$ has
+only finitely many singletons for each fixed $h$, in both conventions.
+\end{theorem}
+
+For pairs with repetition, Balasubramanian and Prakash
+\cite[p.~1206]{question} asked how slowly the counting function
+can grow. Nicolas, Ruzsa and S\'ark\"ozy \cite{nrs} gave a construction
+of order at most $(\log x)^2$, as described in \cite{nat,cl}.
+Balasubramanian and Prakash \cite{bp} proved a lower bound of order
+$(\log x/\log\log x)^2$. Chen and Lv \cite[Theorem 1.1]{cl} proved
+the same lower bound with coefficient $1/2$.
+Nathanson \cite[p.~2]{nat} asked for extensions to $h\ge3$
+and obtained a lower bound $\log x/\log h-O_A(1)$ in the ordinary
+convention. A pair construction immediately gives the ordinary
+upper bound for higher orders. Replace the two largest summands,
+whose sum is at least $2s/h$, by a different pair with that sum.
+The resulting multiset changes. We include a construction handling
+the distinct-summand convention as well.
+
+The difficulty in passing from pairs to longer sums is that, in a
+second representation, several summands may be small and otherwise
+unconstrained. We will see that if the first decrease is at position
+$j$, then $j+1$ terms of the second representation lie in specified thin parts of $A$.
+There are $h-j-1$ unconstrained summands left to account for
+$h-j$ variable terms. Lemma~\ref{weighted} exploits this difference
+of one. The proof treats partial sums that occur very frequently
+separately, permitting a second-moment argument for the rest.
+
+\section{A finite estimate}
+
+Set $R=4h+4$. Fix $L>0$ and $X\ge(2h+1)L$. Write
+\begin{align*}
+  T_i&=R^iL\qquad(i=0,1,\ldots),\qquad M=\abs{A\cap(L,X]},\\
+  \calI&=\{i:(2h+1)T_i\le X,\quad A\cap[2T_i,2hT_i)\ne\varnothing\}.
+\end{align*}
+Let $U$ count the real numbers $s\le X$ with exactly one ordinary
+representation in the whole of $A$, such that this representation
+satisfies
+\begin{equation}\label{far}
+ x_h>L,\qquad x_i>R x_{i+1}\quad(1\le i<h).
+\end{equation}
+These representations are singletons in the restricted convention
+too. Even elements of $A$ below $L$ are allowed when testing uniqueness.
+
+\begin{theorem}\label{finite}
+For every locally finite $A\subseteq\R_{\ge0}$,
+\[
+              \abs{\calI}\ll_h \sqrt M+ U^{1/h}.
+\]
+\end{theorem}
+
+For example, when $M$ is less than a sufficiently small constant
+times $\abs{\calI}^2$, at least a constant times $\abs{\calI}^h$
+widely separated tuples give singletons. The power $1/h$ cannot
+be reduced. Take $A=\{2R^i:0\le i<N\}$, $L=1$,
+$X=(2h+1)R^{N-1}$. Then $\abs{\calI}=M=N$ and $U\le N^h$.
+
+\begin{proof}[Deduction of the lower bound in Theorem~\ref{main}]
+Choose $L_0>0$ larger than the exceptional sums and the first $h$
+elements. For $T\ge L_0$ take the first $a\in A$ with $a\ge2T$.
+Add the smallest $h-1$ terms allowed by the convention, either
+copies of the minimum or the first $h-1$ distinct elements.
+There is another representation. Its largest term is smaller
+than $a$, since the other $h-1$ terms in the original representation
+already have the minimum possible sum, attained uniquely.
+All new terms are then smaller than $2T$, so $a<2hT$.
+Every eligible scale is occupied, and $U=0$ in either case. Thus
+\[
+ 1+\left\lfloor\log_R\frac{X}{(2h+1)L}\right\rfloor
+  \ll_h \sqrt M .
+\]
+This implies the assertion since $X/L\ge2h+1$.
+\end{proof}
+
+\section{Sums from sets of unequal sizes}
+
+Here is the counting lemma in a form independent of the set $A$.
+All limits in this section are along an arbitrary sequence with
+$n\to\infty$. The integers $h\ge2$, $1\le \ell\le h$ and
+$1\le s\le h$ are fixed. The integer $t\ge1$ and the real $B\ge1$
+may vary. Put $\alpha=1/h$.
+
+A level of size $T>0$ supplies at most $t$ labels in $(T,2hT)$,
+at mutual distances at least $T/B$. We have at most $n$ levels in
+total. The larger of any two sizes is at least
+$Q=1000h^2 B$ times the smaller.
+There are $\ell$ nonempty blocks of levels in descending order of
+size. Write $E_j$ for the union of the labels in block $j$, and let
+$T^-_j,T^+_j$ be the smallest and largest level sizes in the block.
+We require a gap between blocks, quantified by
+\begin{equation}\label{buffer}
+  n T^+_{j+1}=o(T^-_j/B)\qquad (1\le j<\ell).
+\end{equation}
+An allowable error $\epsilon\ge0$ satisfies
+$n\epsilon=o(T^-_\ell/B)$.
+
+\begin{lemma}\label{weighted}
+Let $D_1,\ldots,D_s$ be finite sets of real numbers. Suppose
+$w_1,\ldots,w_s$ are fixed nonnegative integers and
+\begin{equation}\label{weights}
+  \sum_{i=1}^s w_i=\ell-1,\qquad
+  \abs{D_i}=o(n^{w_i+1}t^\alpha).
+\end{equation}
+Then only $o((nt)^\ell)$ tuples in $E_1\times\cdots\times E_\ell$
+can satisfy
+\begin{equation}\label{cover}
+  \big| x_1+\cdots+x_\ell-d_1-\cdots-d_s\big|\le\epsilon
+       \quad\text{for some }d_i\in D_i.
+\end{equation}
+The sets $D_i$ may coincide. They need not be positive or separated.
+\end{lemma}
+
+For example, suppose $t=1$ and each of three blocks has
+$\gg n$ labels. Only $o(n^3)$ triples can have sum in $D+D$ if
+$\abs D=o(n^2)$. Counting the pairs from $D$ directly would only
+exclude $\abs D=o(n^{3/2})$.
+
+\begin{proof}
+We first establish a fact about the first coordinate alone, for
+any number of blocks. Suppose $\abs{D_i}=o(nt^\alpha)$ for all $i$.
+Then only $o(nt)$ first labels can have \emph{any} completion in
+\eqref{cover}. Indeed, otherwise along a subsequence at least $c nt$
+such labels occur for some fixed $c>0$. At least $c n/2$ levels
+then have at least $ct/2$ such labels each. Take
+$m=\lfloor cn/2\rfloor$ of these levels and fix a witness to
+\eqref{cover} for each such label.
+
+At each of the $m$ levels either omit the level or choose one
+of its witnesses, contributing $d_1+\cdots+d_s$. The resulting
+totals are all distinct. To see this, take the largest level $T$
+where two choices differ. Their first-coordinate contributions
+there differ by at least $T/B$, including the case of an omission.
+All smaller first coordinates together can change the total by at
+most $4hT/(Q-1)$. The remaining coordinates and errors over both
+choices contribute in absolute value at most
+\[
+    2n(2h^2 T^+_2+\epsilon)=o(T^-_1/B),
+\]
+where the term with $T^+_2$ is zero if $\ell=1$. This proves
+distinctness by \eqref{buffer} and the error hypothesis.
+
+With $p=\abs{\{0\}\cup\bigcup_iD_i}$, pad omissions by zeros.
+Counting multisets of $sm$ elements gives
+\begin{equation}\label{binomial}
+ (1+\lceil ct/2\rceil)^m\le \binom{p+sm}{sm}.
+\end{equation}
+If $t$ stays bounded then $p=o(m)$, and the logarithm of the
+right side is at most $p\log(e(1+sm/p))=o(m)$, which is impossible.
+If $t\to\infty$, taking $m$-th roots bounds the right side by
+$(e(1+p/(sm)))^s=o(t)$, again impossible since $s\le h$.
+These two subsequence cases prove the fact.
+
+We now induct on $\ell$. The fact just proved settles $\ell=1$.
+Suppose $\ell\ge2$ and there are at least $c(nt)^\ell$ tuples as
+in \eqref{cover} along a subsequence. At least $c nt/2$ first
+labels $a$ have at least $c(nt)^{\ell-1}/2$ distinct suffixes.
+For each of these labels keep one witness $(d_1,\ldots,d_s)$
+per such suffix. Write $P=\{i:w_i>0\}$, which is nonempty.
+Choose $C\to\infty$ sufficiently slowly that
+\[
+   C^2\le n,\qquad C^2\abs{D_i}=o(n^{w_i+1}t^\alpha)\quad(1\le i\le s).
+\]
+For example, if $\eta$ is the largest ratio
+$\abs{D_i}/(n^{w_i+1}t^\alpha)$, take
+$C=\min(n^{1/4},\eta^{-1/4})$. All the sets are nonempty on the
+subsequence under consideration.
+
+\paragraph{Frequently used partial tuples.}
+Fix one first label $a$. For a nonempty $J\subseteq P$ let
+$W_J=\sum_{i\in J}w_i$. Put $N=(nt)^{\ell-1}$. Call a specified
+tuple $(d_i)_{i\in J}$ frequent if more than
+\[
+          \Delta_J=\frac{C N}{n^{W_J} t^\alpha}
+\]
+of the chosen witnesses for this $a$ use it. There are at most
+$n^{W_J}t^\alpha/C$ frequent tuples since there are at most $N$
+suffixes. Replace the sets indexed by $J$ by the single set
+\[
+ D_*=\left\{\sum_{i\in J}d_i-a:
+            (d_i)_{i\in J}\text{ is frequent}\right\}.
+\]
+Give it weight $W_J-1$. Its size is $o(n^{W_J}t^\alpha)$ and
+the sum of all weights has dropped to $\ell-2$. Every suffix
+using a frequent tuple has a representation within the same
+error by these new sets and the unchanged ones. Apply the
+induction hypothesis to blocks $2,\ldots,\ell$ to get $o(N)$
+such suffixes. The estimate is uniform over $a$, since otherwise
+one could choose a violating $a$ in each member of a subsequence
+and apply the hypothesis to that sequence of sets $D_*$. There
+are at most $2^h$ choices of $J$.
+
+Discard every suffix using any frequent tuple for its first label.
+For each of the selected first labels, at least $F\ge cN/4$
+suffixes remain for all sufficiently large $n$, where $F$ may
+depend on the first label.
+
+\paragraph{Sampling the sets.}
+For $i\in P$ keep each element of $D_i$ independently with probability
+$p_i=C^2 n^{-w_i}$. Use independent choices for different positions
+even if their sets coincide. Keep the sets of weight zero intact.
+Use a single outcome for all first labels. The expected total
+size of the retained sets is $o(nt^\alpha)$.
+
+For fixed $a$, let $Z$ be the number of its $F$ remaining witnesses
+that survive. Put $p_J=\prod_{i\in J}p_i$ and $p_0=p_P$. We have
+$\Exp Z=Fp_0$. Two witnesses with no common entry in the same positive
+weight position survive independently. For each exact nonempty
+set $J$ of agreeing positive weight positions, there are at most
+$F\Delta_J$ ordered pairs of witnesses, including diagonal pairs
+when appropriate. Their joint survival probability is $p_0^2/p_J$.
+Consequently
+\begin{equation}\label{variance}
+ \frac{\Var Z}{(\Exp Z)^2}\le
+ \sum_{\varnothing\ne J\subseteq P}\frac{\Delta_J}{F p_J}
+ \le \frac4c\sum_{\varnothing\ne J\subseteq P}
+       \frac{C^{1-2\abs J}}{t^\alpha}=o(1).
+\end{equation}
+By Chebyshev's inequality the expected fraction of the selected
+first labels losing all their witnesses is $o(1)$. Add to this
+random fraction the total retained size divided by $nt^\alpha$.
+Some outcome makes their sum $o(1)$, since its expectation is
+$o(1)$. In this outcome a positive proportion of $nt$ first
+labels still occur, with all sets now of size $o(nt^\alpha)$.
+This contradicts the first-coordinate fact and proves the lemma.
+\end{proof}
+
+\section{Finding a decrease in the alternate representation}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+We group the scales by the sizes of the gaps available at them.
+At scale $i\in\calI$, start at $T_i$ and list in order all the
+elements of $A$ from just above $T_i$ through one chosen element
+of $[2T_i,2hT_i)$. The gaps, starting with the gap from $T_i$,
+sum to at least $T_i$. For some integer $k\ge0$ at least
+\[
+              t=64^k
+   \quad\text{gaps have length at least}\quad
+              g_i=T_i/B,\qquad B=256^{k+1}.
+\]
+Indeed, sort the gaps in decreasing order, padding by zeros.
+If their $64^k$-th entries were smaller than $T_i/256^{k+1}$
+for all $k$, their sum would be at most
+$T_i\sum_{k\ge0}63\cdot64^k/256^{k+1}<T_i$.
+Select the right endpoints of $t$ such gaps. Every selected $x$
+satisfies
+\begin{equation}\label{gap}
+               A\cap(x-g_i,x)=\varnothing .
+\end{equation}
+This holds for the first gap too, since including $T_i$ could
+only shorten that gap. Thus \eqref{gap} concerns the entire set $A$.
+
+Choose one such $k$ for each $i$. For a fixed $k$, set
+$q=\lceil\log_R(1000h^2 B)\rceil$. Retain a largest class of
+its indices modulo $q$ and let $n$ be the number retained. The
+retained levels have size ratios at least $Q=1000h^2 B$. Their
+$t$ selected elements will be the labels of Lemma~\ref{weighted}.
+
+We claim, uniformly for all these choices, that
+\begin{equation}\label{nclaim}
+    n\ll_h \sqrt M\,t^{-\alpha/2} + U^{1/h} t^{-1}.
+\end{equation}
+If false, there is a sequence along which
+\begin{equation}\label{bad}
+     M=o(n^2t^\alpha),\qquad U=o((nt)^h).
+\end{equation}
+Since $M\ge nt$ and $\alpha<1$, necessarily $n\to\infty$.
+
+For each level consider the interval
+\[
+       J_i=[g_i/(2h),(2h+1)T_i].
+\]
+The intervals are disjoint. At least half of them contain at most
+$2M/n$ elements of $A\cap(L,X]$. From these levels in descending
+order take $h$ blocks of $r=\lfloor n/(4h)\rfloor$ levels each,
+leaving $r$ unused levels after each block, including the last.
+This is possible since $2hr\le n/2$. Condition \eqref{buffer}
+holds since the ratios across gaps are at least $Q^r$.
+Even the smallest $g_i$ used is at least $Q^r L/B$, so all
+used $J_i$ lie in $(L,X]$ and $hL$ is an allowable error.
+
+\paragraph{Choosing the tuples.}
+At each used level keep all labels $x$ for which
+\[
+              \abs{A\cap(x,x+g_i)}\le 4M/(nt).
+\]
+Indeed these open intervals are disjoint at the level and lie
+in $J_i$, so at least half the labels satisfy the bound.
+Its right side is $o(n)$ by \eqref{bad}. After choosing such an $x$,
+exclude in every later block every level $i'$ for which $J_{i'}$
+contains some $b-x$ with $b\in A\cap(x,x+g_i)$. This excludes
+$o(n)$ levels in total per choice by disjointness of the $J_{i'}$.
+
+Choosing one label per block in this fashion leaves at least
+$c_h(nt)^h$ tuples for some $c_h>0$. Write them
+$x_1>\cdots>x_h$, with $x_j$ at level $i_j$. They satisfy
+\eqref{far} and their sums are at most $X$ by the size ratios.
+In fact $\sum_{a\ge j}x_a\le (2h+1)T_{i_j}$. At most $U$
+of the tuples have no alternative ordinary representation,
+since they would give distinct singleton totals. Thus a positive
+proportion have an alternative.
+
+\paragraph{The first smaller term.}
+Fix an alternate representation $d_1\ge\cdots\ge d_h$.
+Let $j$ be the first position with $d_j<x_j$. It exists by equality
+of sums and the requirement that the representation be different.
+For each $a<j$ we have
+\[
+      0\le d_a-x_a\le\sum_{b\ge j}x_b
+           \le (2h+1)T_{i_j}<g_{i_a}.
+\]
+The exclusion rule therefore gives $d_a-x_a<g_{i_j}/(2h)$:
+a positive difference at least this large would be in $J_{i_j}$.
+On the other hand, $x_j-d_j\ge g_{i_j}$ by \eqref{gap}. Hence
+\[
+ \sum_{b>j}d_b
+     =\sum_{b>j}x_b+(x_j-d_j)-\sum_{a<j}(d_a-x_a)
+     \ge g_{i_j}/2 .
+\]
+In particular $j<h$, and $d_{j+1}\ge g_{i_j}/(2h)$.
+Both $d_j$ and $d_{j+1}$ lie in $J_{i_j}$. Each earlier $d_a$
+lies in $J_{i_a}$.
+
+\paragraph{Counting the remaining terms.}
+Fix a common $j$ and a common prefix $x_1,\ldots,x_j$ for which
+at least a constant times $(nt)^{h-j}$ suffixes have such alternatives.
+This is possible by pigeonholing, since there are at most $(nt)^j$
+prefixes for each $j$. Their suffix sums come within $hL$ of a sum
+of $h$ elements, one from each of the following sets:
+\begin{itemize}
+\item one copy of $A\cap J_{i_a}$ for $a<j$, and two copies of
+$A\cap J_{i_j}$, all of size at most $2M/n=o(nt^\alpha)$,
+\item $h-j-1$ copies of $\{0\}\cup(A\cap(L,X])$, each of size
+$o(n^2t^\alpha)$.
+\end{itemize}
+In this list translate the first set by $-\sum_{a=1}^j x_a$.
+The error comes solely from replacing any remaining terms at most
+$L$ by zero. Give the first $j+1$ sets weight zero and the others
+weight one. With $\ell=h-j$ the weights sum to $\ell-1$.
+Lemma~\ref{weighted} applied to the last $\ell$ blocks now gives
+a contradiction. Formally one passes to a subsequence with fixed $j$.
+This proves \eqref{nclaim}.
+
+Each original group had at most $qn$ levels, with $q\ll_h k+1$.
+Sum \eqref{nclaim} over $k$, using convergence of both
+$\sum_{k\ge0}(k+1)64^{-k/(2h)}$ and $\sum_{k\ge0}(k+1)64^{-k}$.
+This is Theorem~\ref{finite}.
+\end{proof}
+
+\section{A matching example in both conventions}
+
+Let $A$ consist of zero and the integers whose binary expansion
+has one or two ones. There are $1+m+\binom m2$ elements below $2^m$.
+We show that for all sufficiently large integers $s$ of binary
+weight $w\le2h$, there are at least two representations by $h$
+\emph{distinct} members. Every ordinary $h$-sum has weight at most
+$2h$, since carrying can only reduce the number of ones.
+
+For $h<w\le2h$, partition the $w$ bits into $w-h$ pairs and
+$2h-w$ singletons. There are at least two partitions: interchange
+a bit of a pair with one in another part. If $w=h$ take all bits
+separately, or join two and include zero.
+
+If $1\le w<h$, write the exponents as $b_1>\cdots>b_w\ge0$,
+and put $b_{w+1}=0$. For $b_1\ge(h-1)(h+3)$ there is an index $i$
+with $b_i-b_{i+1}\ge h+3$. Leave the other $w-1$ bits as singletons
+and split $P=2^{b_i}$ into $d=h-w+1$ terms. Use $P/2,\ldots,P/2^{d-2}$
+(an empty list for $d=2$). With $D=P/2^{d-2}$ left, take either
+\[
+                 D/4+3D/4 \qquad\text{or}\qquad 3D/8+5D/8 .
+\]
+All terms are integers of weight at most two. Those from $P$ are
+distinct in each representation, lie below $P$ and are at least
+$P/2^{h+1}$, hence exceed every original lower bit.
+This proves the sharpness assertion in Theorem~\ref{main}.
+
+\section*{Verification and AI use}
+This is a written proof independent of computation.
+The accompanying program \texttt{orders/check.py} counts distinct
+representations up to multiplicity two at all targets below $32\,768$
+for $2\le h\le8$, with independent enumeration below 32. It checks
+$5456$ isolated-bit splits for $2\le h\le32$. For each $h$ from two
+to six it exhausts all alternative multisets in one finite example
+with a decrease possible in every position except the last. It also
+checks the moment calculation for all $255$ nonempty families of
+binary triples and all $64$ outcomes of sampling the position-value
+pairs with probability $1/2$. These checks illustrate the proof.
+The general counting lemma and the higher-order lower bound have
+not been formalized in a proof assistant.
+OpenAI Codex (GPT-6) identified the question, developed the argument
+and checks, and wrote this manuscript. Independent human review
+and priority remain unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{question} R. Balasubramanian and G. Prakash,
+\emph{Addition of two sets of integers}, Current Science 85 (2003),
+1202--1206, p.~1206 before Theorem 13.
+\href{https://www.currentscience.ac.in/Volumes/85/08/1202.pdf}{Article}.
+\bibitem{bp} R. Balasubramanian and G. Prakash,
+\emph{On an additive representation function}, J. Number Theory
+104 (2004), 327--334.
+\href{https://doi.org/10.1016/j.jnt.2003.09.004}{Article}.
+\bibitem{cl} Y.-G. Chen and H. Lv, \emph{On additive representation
+functions}, Publ. Math. Debrecen 93 (2018), 205--213.
+\href{https://arxiv.org/abs/1711.00186}{Preprint}.
+\bibitem{nat} M. B. Nathanson, \emph{Infinite sumsets with many
+representations}, in \emph{Analytic Number Theory}
+(2015), \href{https://doi.org/10.1007/978-3-319-22240-0_16}{chapter}
+and \href{https://arxiv.org/pdf/1407.0682}{preprint}, p.~2.
+\bibitem{nrs} J.-L. Nicolas, I. Z. Ruzsa and A. S\'ark\"ozy,
+\emph{On the parity of additive representation functions},
+J. Number Theory 73 (1998), 292--317.
+\href{https://doi.org/10.1006/jnth.1998.2288}{Article}.
+\end{thebibliography}
+\end{document}

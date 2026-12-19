@@ -1,0 +1,1078 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{124F56}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Finite tests for uniquely represented sums},pdfauthor={alchemist2014}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\Z_{\ge0}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\setlength{\emergencystretch}{2em}
+\title{\textbf{Finite tests for uniquely represented sums}}
+\author{\texttt{alchemist2014}}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An unordered sum is a singleton if it has exactly one representation,
+allowing repeated summands. Fix the order of the sums, an upper bound
+on all representation counts and a budget for singleton values.
+We prove that the absence of an infinite integer example with this
+budget is equivalent to the failure of a finite test at some length.
+The test counts singletons only up to the largest mark after translating
+the minimum to zero. There is no bound on how far apart the marks can be.
+Should a least finite singleton count occur in an infinite example,
+we give a terminating procedure at that count producing a finite
+list of possible supports up to scaling.
+For pairs at cap two we construct prefixes with at least
+$\sqrt{8/27}\,K^{3/2}+K-O(\sqrt K)$ marks at budget $K$.
+An exact search gives
+at least 12 singleton sums among the targets settled by the first
+35 marks, and this length is best possible. For infinite sets of
+rational rank $d$ with an isolated minimum we obtain at least
+$1+11d+\binom d2$ singletons.
+The question of infinitely many singleton sums at cap two remains open.
+\end{abstract}
+
+\section{The question and finite tests}
+
+For a set $A$ in an abelian group, write $r_{h,A}(t)$ for the number of
+multisets of $h$ members of $A$ with sum $t$. Summands may repeat.
+A singleton is a target $t$ with $r_{h,A}(t)=1$. S\'ark\"ozy
+\cite[Section 4, Problem 1]{sa} asks whether every infinite set of
+nonnegative integers with $r_{2,A}\le2$ has infinitely many singleton
+sums. The bound in the hypothesis applies at every target.
+An earlier project preprint \cite{previous} gives a lower bound of six
+singleton values for such sets. It also classifies certain finite sets
+when one counts singletons all the way through twice the largest mark.
+Terminating a finite set introduces singletons at its upper end that
+can disappear when further marks are inserted.
+
+Fix integers $h\ge2$, $g\ge1$ and $K\ge0$.
+A prefix of length $m$ is a finite real set
+\[
+ 0=a_0<a_1<\cdots<a_{m-1}.
+\]
+It passes the test if
+\begin{enumerate}
+\item every $h$-sum has at most $g$ representations, \emph{including}
+those sums above $a_{m-1}$, and
+\item at most $K$ totals in $[0,a_{m-1}]$ are singletons.
+\end{enumerate}
+The second requirement uses just those targets whose counts are
+settled. No later mark can participate in them. Before translation the
+cutoff for that requirement is $(h-1)a_0+a_{m-1}$. Denote by
+$M_{h,g}(K)$ the supremum of passing lengths, taking zero if none
+pass.
+
+\begin{theorem}\label{main}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $M_{h,g}(K)=\infty$.
+\item There is an infinite $A\subseteq\N$ with $r_{h,A}\le g$
+and at most $K$ singleton targets in total.
+\end{enumerate}
+For each given length, existence of a passing prefix is decidable by
+a finite rational calculation. If the second condition fails, testing
+successive lengths certifies that failure in finite time.
+\end{theorem}
+
+In particular S\'ark\"ozy's question has an affirmative answer precisely
+if $M_{2,2}(K)$ is finite for every $K$. For fixed $K$, Theorem~\ref{main}
+makes no promise of termination when an infinite example exists.
+No bound on a largest-to-smallest positive singleton ratio is imposed.
+The earlier bounded-ratio method in \cite{previous} studies a different
+output, a finite list of possible supports.
+Here we also obtain such a list at the first budget admitting an
+infinite example, should one exist. No ratio is required in that
+result either.
+
+\begin{theorem}[Computer-assisted]\label{tablethm}
+At cap two the following are the exact maximum lengths.
+\[
+\begin{array}{c|rrrrrrrrrr}
+K&2&3&4&5&6&7&8&9&10&11\\\hline
+M_{2,2}(K)&6&11&14&16&20&22&25&28&31&34
+\end{array}
+\]
+In particular the first 35 marks of any such sequence force at least
+12 singleton sums through the cutoff. The length cannot be
+reduced, even for infinite sets of nonnegative integers.
+\end{theorem}
+
+To see why a maximal passing integer prefix witnesses sharpness
+even among infinite sets, extend it by repeatedly adjoining a
+mark greater than twice the current maximum. The new sums are
+distinct and lie above the old ones. The initial cutoff is unaffected.
+
+The first $M_{2,2}(K)+1$ members of any larger admissible set force
+at least $K+1$ singleton sums at or below the stated cutoff.
+This holds for real sets having that many initial members in order.
+For products of positive integers one may take logarithms.
+If the first and last of these initial members are $u$ and $v$, the
+guaranteed singleton products are at most $uv$.
+
+\section{Directions in a lattice}
+
+We first isolate two facts needed to pass from an increasing sequence
+in an ordered abelian group to a sequence of ordinary integers.
+The use of an exposed ray to extract an integer set is from
+\cite[Lemmas on the generated cone and unbounded edges]{previous}.
+We give a proof using limiting directions, as that approach also
+excludes a possible failure of compactness.
+
+Let $Y$ be an infinite subset of $\Z^d$ contained in the additive
+monoid of a finite list of nonzero vectors, all strictly positive
+under some real linear functional. Let $D(Y)$ denote the set of
+limits of $y_j/\|y_j\|$ along sequences in $Y$ with $\|y_j\|\to\infty$.
+It is nonempty and compact. One may choose a linear functional
+$\omega$ strictly positive on the generators and injective on the
+lattice. This is possible by avoiding countably many hyperplanes in
+an open set. For some $c>0$ we have $\omega(y)\ge c\|y\|$ on the
+monoid, by the triangle inequality applied to generators.
+
+Choose a second form $\lambda$ so that for all linearly independent
+$u,v\in\Z^d$,
+\[
+ \lambda(u)\omega(v)\ne\lambda(v)\omega(u).
+\]
+Again only countably many proper hyperplanes are excluded. Put
+\[
+ t=\min_{z\in D(Y)}\frac{\lambda(z)}{\omega(z)},\qquad
+ \phi=\lambda-t\omega .
+\]
+Then $\phi\ge0$ on $D(Y)$ and vanishes at some $z_*\in D(Y)$.
+Every level of $\phi$ on the lattice lies on a line, since two
+independent differences in its kernel are impossible. Any nontrivial
+such level therefore lies on a translate of $\Z v$ for a primitive
+integer vector $v$.
+
+One observation will be useful twice. Suppose $Y$ has $h$-sum cap $g$.
+Its pair counts are at most $g$ by padding each pair with $h-2$ copies
+of a fixed mark. A chain of distinct marks on a lattice line with
+steps in a fixed finite set has uniformly bounded length. In primitive
+units let the largest absolute step be $L$. For $m$ consecutive marks
+of the chain, pair counting gives
+\[
+ m(m+1)/2\le g(2L(m-1)+1).
+\]
+This argument requires the cap also for sums past the largest mark.
+
+\begin{lemma}\label{mixed}
+Let $X\subseteq\Z^d$ be finite and nonempty, and let $Y$ be as above
+with $h$-sum cap $g$. There is an $x\in X$ such that for infinitely
+many $y\in Y$ the only representation
+\[
+ (h-1)x+y=x_1+\cdots+x_{h-1}+y',
+ \qquad x_i\in X,\quad y'\in Y,
+\]
+uses $y'=y$ and $x_i=x$ for all $i$.
+\end{lemma}
+\begin{proof}
+Among the minimizers of $\phi$ on $X$ take the $\omega$-largest
+one, $x$. For a sufficiently large constant $C>0$, the form
+$\beta=\omega-C\phi$ is uniquely maximized at $x$ on $X$.
+Since $\beta(z_*)=\omega(z_*)>0$, its values on $Y$ are unbounded
+above. If there were only finitely many exceptions to the existence
+of another representation, start with $y$ above all their $\beta$
+values. At every step the other representation gives
+\[
+ y'-y=\sum_{i=1}^{h-1}(x-x_i).
+\]
+At least one $x_i$ differs from $x$. Thus $\beta$ strictly increases
+and $\phi$ never increases. The process can continue forever with
+distinct vertices and steps in a fixed finite set.
+
+Each consecutive run with $\phi$ unchanged lies on a lattice line,
+so the preceding observation bounds its length uniformly. Thus
+$\phi$ decreases by at least a fixed positive amount in every bounded
+number of steps, using finiteness of the step set. If there are no
+strictly decreasing steps the chain is already impossible.
+After $j$ steps the norm is $O(j+1)$ while the $\phi$ value is at
+most $-c'j+O(1)$ for some $c'>0$. A limiting direction has negative
+$\phi$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{ray}
+Let $Y$ be as above with $h$-sum cap $g$ and finitely many singleton
+$h$-sums. For the form $\phi$ constructed above the set of minimizers
+in $Y$ is infinite and lies on a lattice line. It inherits all
+representations in $Y$ of each of its sums, at every order.
+\end{lemma}
+\begin{proof}
+For each $\epsilon>0$, $\phi+\epsilon\omega$ is strictly positive on
+$D(Y)$ and thus has finite lower sublevel sets on $Y$. Choose
+$\epsilon\downarrow0$ avoiding the countably many ties. A minimizing
+mark $b$ gives a singleton $hb$, so a subsequence has a common
+minimizer $b$. In the limit $\phi$ attains its minimum there.
+Write $l(y)=\phi(y)-\phi(b)\ge0$.
+
+The values of $l$ lie in a finitely generated nonnegative real
+monoid. Indeed take one of the perturbed forms minimized at $b$ and
+induct in its order on $Y$. If $(h-1)b+y$ is a singleton use
+$l(y)$ as a generator. Otherwise another representation has at
+least two terms different from $b$, and every term precedes $y$
+by strict minimality of $b$. Their $l$ values sum to $l(y)$.
+Only finitely many generators occur. Thus only finitely many levels
+lie in any bounded interval.
+
+Suppose the zero level $Y_0$ were finite, and write $b_0$ for its
+$\omega$-largest mark. We prove that every positive level $Y_s$
+is finite, inducting on $s$. For $y\in Y_s$ consider $(h-1)b_0+y$.
+Only finitely many such totals are singletons or admit a representation
+using only levels below $s$, by induction. For all remaining $y$ a
+different representation must use one $y'\in Y_s$ and $h-1$ marks
+of $Y_0$. This increases $\omega$ strictly from $y$ to $y'$ by a
+step from a finite set. If $Y_s$ were infinite, start above the
+finitely many exceptions. The resulting unbounded chain in one
+level violates the line bound.
+
+Put $m_s=\max_{y\in Y_s}\omega(y)$ for occupied levels.
+There is a constant $C$ with $m_s\le m_0+Cs$ for all of them.
+For the finitely many levels at which $(h-1)b_0+y$ is a singleton
+with $\omega(y)=m_s$, increase $C$ if necessary. Otherwise a second
+representation of this total cannot use level $s$ by maximality and
+injectivity of $\omega$. Applying the bound inductively to all
+lower levels in that representation and adding proves the bound
+at $s$. But along a sequence tending in direction $z_*$, division
+by the norm would give $\omega(z_*)\le C\phi(z_*)=0$. Hence $Y_0$
+is infinite. It lies on a lattice line and every representation of
+a sum from it using the same number of summands uses only the zero
+level by minimality.
+\end{proof}
+
+\section{Unbounded real prefixes imply an infinite integer example}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+An infinite integer example gives prefixes of every length by
+translation and truncation. In the other direction choose passing
+prefixes of lengths tending to infinity. Pass to a diagonal subsequence
+so the sign, including possible equality, of every integer linear
+combination of finitely many indexed marks eventually stabilizes.
+There are countably many such combinations. Take the free abelian
+group of the indices modulo the eventually zero combinations, with
+order given by the stabilized signs. Compatibility of order with
+addition follows by checking any finite list of comparisons together
+on a sufficiently late prefix. Write $G$ for this ordered group
+and $0=a_0<a_1<\cdots$ for the resulting marks, forming a set $A$.
+The cap $g$ holds for every sum in $G$, since a violation would
+use only finitely many indices.
+
+Consider the lower set
+\[
+ C=\{z\in G:z\le a_i\text{ for some }i\}.
+\]
+There are at most $K$ singleton totals from $A$ in $C$. For a sum
+at most $a_i$ only the first $i+1$ indices can take part. Thus any
+$K+1$ distinct such singletons, along with their comparisons to a
+suitable $a_i$, would persist on sufficiently late prefixes.
+If a positive $a_i$ padded by $h-1$ zeros does not give a singleton,
+a second representation uses only smaller marks. By induction
+$A$ lies in the nonnegative monoid of at most $K$ positive marks.
+Consequently $G$ is a finitely generated torsion-free group, hence
+a lattice. Its finitely many positive generators admit a strictly
+positive real functional in these coordinates. Otherwise zero lies
+in their convex hull, giving a nontrivial nonnegative rational and
+hence integral relation summing to zero, impossible in an ordered
+group. Here rationality follows by elimination in a finite rational
+linear system.
+
+It remains to verify that sums above the cut $C$ cannot cause a loss
+of the singleton bound. Define
+\[
+ H=\{z\in G:z+C=C\}.
+\]
+This is a convex subgroup. For $z\ge0$ membership is equivalent to
+the condition that for every $i$ some $a_j$ satisfies $a_i+z\le a_j$.
+Indeed $C\subseteq z+C$ is automatic, while the other inclusion
+is exactly this condition, which is downward closed in $z\ge0$.
+The image of the sequence in the ordered quotient $G/H$ is
+nondecreasing and eventually constant. Indeed, if it had a strictly
+increasing subsequence, take one expression of each of its marks in
+the fixed nonnegative generators. Pass to a subsequence on which each
+coefficient is nondecreasing. This uses only the fact that an infinite
+sequence of nonnegative integers has an infinite nondecreasing
+subsequence, applied finitely many times. Between each consecutive
+pair some generator outside $H$ has increased its coefficient. One
+fixed generator does this infinitely often, so its addition to any
+$a_i$ can be accommodated below a later mark. This is exactly the
+criterion for membership in $H$, a contradiction.
+
+If the eventual coset is positive, let $Y$ consist of all marks in
+that coset and $X=A\cap H$. Then $X$ is finite and contains zero.
+All $(h-1)x+y$ with $x\in X$, $y\in Y$ belong to $C$.
+Any representation using a mark of $Y$ must use exactly one and
+have all remaining terms in $X$, by comparison of cosets. The
+finitely many earlier marks supply only finitely many totals.
+This contradicts Lemma~\ref{mixed} and the singleton bound in $C$.
+Thus every mark is in $H$, so every $h$-sum lies in $H\subseteq C$,
+where we use $0\in C$.
+
+Apply Lemma~\ref{ray} to $A$. The resulting line is bounded below
+in the primitive integer coordinate oriented to increase $\omega$,
+since $\omega$ is nonnegative on the monoid. Translate that coordinate
+to start at zero. We obtain the desired infinite integer set.
+
+Finally, for fixed length there are finitely many weak orders of the
+formal $h$-sums. They include the largest mark padded with zeros.
+For each order, the multiplicity and singleton requirements can be
+read off and feasibility is a rational linear system with strict
+inequalities and equalities. Elimination decides it, and any feasible
+order has a rational realization. A shorter initial segment of a
+passing prefix still passes. This proves the termination assertion.
+\end{proof}
+
+\section{The least possible number of singletons}\label{sec:finite}
+
+The continuum of possible real marks in a fixed-length test need
+not survive as the length increases. Write $k_*$ for the least
+finite number of singleton totals in an infinite integer example
+at order $h$ and cap $g$, if there is such an example.
+When it exists we have $k_*\ge2$, since the
+least mark and the next one give two singleton targets after
+padding with copies of the least mark.
+
+\begin{lemma}\label{two}
+Suppose $k_*$ exists. If $Y$ satisfies the hypotheses of Lemma~\ref{ray} and does not
+lie on a line, it has at least $2k_*-1$ singleton $h$-sums.
+\end{lemma}
+\begin{proof}
+Use $\lambda$ and $-\lambda$ with the same $\omega$ to produce
+two forms and apply Lemma~\ref{ray} twice. On writing $s,t$ for
+the minimum and maximum of $\lambda/\omega$ on $D(Y)$, these
+forms are $\lambda-s\omega$ and $t\omega-\lambda$. If $s<t$,
+a nonzero lattice vector in both kernels would have $\omega$
+value zero, which is impossible. If $s=t$ the forms are negatives
+of one another and their minimum sets are disjoint, since $Y$
+does not lie on a line. In either case the two sets of minimizers
+intersect in at most one mark. Each gives an infinite integer
+example in primitive coordinates with at least $k_*$ singleton
+targets, all inherited. If a singleton target occurs in both
+lists, its unique multiset must consist entirely of common marks.
+There is at most one such total.
+\end{proof}
+
+Here is a version that does not presuppose the existence of an
+infinite example. For a feasible weak order at length $m$, impose
+$a_0=0$ and all its equalities. The remaining inequalities are
+strict, so its realization set is relatively open in the resulting
+rational linear space. Call the dimension of that space the
+dimension of the order. Equivalently, this is the largest possible
+dimension over $\mathbb Q$ of the span of the marks of a
+realization. Indeed one can avoid every integral relation not
+forced by the order, by avoiding countably many proper hyperplanes.
+Write $D_m(K)$ for the maximum dimension among passing orders,
+or zero if none pass. This integer is computable by the finite
+test and rational linear algebra.
+
+\begin{theorem}\label{rank}
+For fixed $h,g,K$ the numbers $D_m(K)$ are nonincreasing for
+$m\ge\max(2,K)$. For every integer $d\ge1$ one has
+\[
+ \lim_{m\to\infty}D_m(K)\ge d
+ \quad\Longleftrightarrow\quad
+ M_{h,g}(K-d+1)=\infty ,
+\]
+with a negative budget understood to admit no prefixes.
+In particular, if $k_*$ exists, the limit is
+$\max(0,K-k_*+1)$. Otherwise the limit is zero.
+\end{theorem}
+\begin{proof}
+A prefix of length at least two can be extended by $e$ marks at
+a cost of precisely $e$ new singletons and with a gain of $e$
+in rational rank, provided no particular budget is imposed on
+the extension. Choose the new marks in an interval immediately
+above the old maximum, shorter than $a_1$, with no old sum in it.
+Keep the new marks independent over the rational span of the old.
+Only the new marks padded with zeros contribute new sums through
+the cutoff. Equal sums use identical multisets of new marks,
+and lower-order counts among the old marks satisfy the cap by
+padding with zeros. This proves the extension claim, including
+the cap above the cutoff.
+
+Take a passing realization of length $m+1$ of maximum rational
+rank. Each positive mark independent of its predecessors must
+give a singleton when padded with zeros. Together with zero
+these would cost $m+1$ if all positive marks were independent.
+For $m\ge K$ there is therefore a last positive mark dependent
+on its predecessors. Delete it and all $e$ marks following it,
+saving at least $e$ singletons, and apply the extension claim to
+append $e$ fresh marks. The retained prefix includes $0,a_1$.
+The length has decreased by one without losing rank. This proves
+monotonicity. If $M_{h,g}(K-d+1)=\infty$, append $d-1$ independent
+marks to arbitrarily long prefixes passing that test. This proves
+one implication.
+
+Conversely, take passing prefixes of unbounded length having rational
+rank at least $d$. Repeat the diagonal argument of
+Theorem~\ref{main} through the conclusion that the limiting lattice
+set has at most $K$ singletons in total. Lemma~\ref{ray} supplies
+a line of minimizers containing infinitely many marks. Its inherited
+counts imply that $k_*$ exists. Fix $k_*$ singleton totals from this
+line. Each is at most some indexed mark in the order of $G$ by
+the cut argument. Thus on all sufficiently late prefixes they
+are distinct settled singleton totals, with the very same representing
+multisets.
+
+In each such prefix every mark is generated by the positive marks
+whose padded sums are singletons. At most $K-k_*$ of these
+generators can come from outside the selected list of totals.
+A selected total can be a padded mark only if its fixed multiset
+contains $h-1$ zeros. If zero lies off the line there are no such
+marks. Otherwise they lie in a single cyclic subgroup of the
+lattice. Integral relations witnessing their rational rank at
+most one persist on late prefixes, since this is a fixed finite
+list of indices. The total rank is thus at most $K-k_*+1$,
+giving $k_*\le K-d+1$ as required.
+\end{proof}
+
+\begin{theorem}\label{finite}
+Assume $k_*$ exists. For $K=k_*$ all sufficiently long passing prefixes, after scaling
+their least positive mark to one, have only finitely many possible
+singleton supports through their last mark. There is a terminating
+procedure, given $h,g,k_*$, that returns a finite list of rational
+supports containing all these possibilities. When $g=2$ there are
+only finitely many infinite integer examples with $k_*$ singleton
+targets up to translation and positive scaling.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{main} makes $m=M_{h,g}(k_*-1)+1$ finite and computable
+by successive tests. Every passing prefix of length at least $m$
+at budget $k_*$ has spent the entire budget by its $m$th mark.
+Every later mark padded with zeros therefore has a second
+representation using earlier marks. All marks are nonnegative
+integer combinations of the first $m$.
+
+By Theorem~\ref{rank}, $D_n(k_*)$ is one for all large $n$.
+Stop at the first length at least $m$ for which all passing orders
+have dimension one. On each, setting $a_1=1$ gives rational
+coordinates and a unique support. Every longer passing prefix has
+one of these supports, since there can be no more singletons.
+The same holds for every infinite example after normalization.
+By descent each mark lies in the monoid of the normalized singleton
+support. For $g=2$ clear denominators in that support, so the same
+scaling gives integer coordinates for every possible continuation.
+At $n>0$ the number of $h$-sums at $n$ is the number using
+strictly smaller marks plus the indicator that $n$ is a mark.
+Its parity is prescribed by the support, because the only possible
+counts are $0,1,2$. Thus each support allows at most one continuation.
+\end{proof}
+
+The procedure does not determine $k_*$ or decide whether a listed
+support continues forever. In particular the assumption that $k_*$
+exists is essential to its interpretation. Return the empty list immediately for $k<2$. For a proposed $k\ge2$ with
+$M_{h,g}(k-1)<\infty$, the same procedure terminates even without
+an existence assumption. If $M_{h,g}(k)$ is finite, at worst it
+reaches a length with no passing order. Otherwise $k=k_*$.
+
+The same conclusions about infinite examples at cap two apply to
+infinite real sets having an isolated least element. After translation,
+all positive marks are at least some $\delta>0$. At a nonsingleton
+mark padded with zeros, each term of any alternative representation
+is smaller by at least $\delta$. Induction on $\lfloor a/\delta\rfloor$
+puts the set in the monoid of the finitely many positive marks whose
+padded targets are singletons. It is therefore locally finite and
+the ordered prefix argument applies. Taking logarithms or mapping
+$j$ to $2^j$ gives the corresponding assertions for products of
+positive integers with the normalization performed on logarithms.
+
+\section{A rank bound for infinite sets at cap two}\label{sec:wedge}
+
+We return to pairs and assume the cap is two. The prefix bound
+also has a geometric consequence. Write $L$ for any universal
+lower bound on the number of singleton sums in an infinite
+subset of $\N$ with this cap. Theorem~\ref{tablethm} gives
+the value $L=12$. The next statement strengthens the unbounded-edge
+count of \cite{previous} by a quadratic term.
+
+\begin{theorem}\label{quadratic}
+An infinite subset of $\N^d$ of full affine dimension $d$ with
+at most two unordered representations per vector sum has at least
+\[
+ 1+(L-1)d+\binom d2
+\]
+singleton sums. The same statement holds for an infinite real
+set with isolated minimum and rational rank $d$ of its differences.
+For products of positive integers take the rational rank of the
+logarithms of ratios.
+\end{theorem}
+
+\begin{lemma}\label{wedge}
+Let $A\subseteq\N^2$ contain zero and a nonzero mark on each axis.
+If all pair counts are at most two, there is a singleton sum
+with both coordinates positive.
+\end{lemma}
+\begin{proof}
+Assume otherwise. Each mixed mark has a second representation
+besides its sum with zero. By descent every coordinate is thus
+in the monoid generated by the corresponding axial marks. An
+atom of an axial monoid is a positive element not expressible
+as a sum of two positive elements therein. Atoms are axial marks
+and generate the monoid.
+
+If each axis has only one atom, measure the axes in these units.
+The marks in $\{0,1,2,3,4,5\}^2$ must then pass the finite test
+described below, which has no solution.
+
+Otherwise let $b<c$ be the least two atoms on the vertical axis,
+after interchanging coordinates if needed. Write $X$ for the
+horizontal axis set and $a$ for its least positive element.
+The horizontal sections at heights $b$ and $c$ both contain
+zero. For either section $U$ the number at $(t,b)$ or $(t,c)$
+is the ordered convolution $(X*U)(t)$, since the height is an
+atom. For $t>0$ this count is zero or two. Its parity therefore
+determines the bit of $U$ at $t$ by induction, as $0\in X$.
+Thus the two sections are the same $U$. It contains all
+horizontal atoms, by the condition at each of those atoms.
+
+Let $Z$ be the section at $b+c$. This height has a unique
+expression in atoms. Any alternative that used either $b$ or
+$c$ would be the same, and two atoms larger than $c$ already
+exceed the sum. Consequently its counts are
+\[
+ (X*Z)(t)+(U*U)(t).
+\]
+Both convolutions here are ordered, as the two positive heights
+are different. In particular $U$ is Sidon, since a repeated
+unordered pair sum would give at least three ordered pairs.
+It contains $0,a$, so $2a\notin U$. The count at $t=a$ forces
+$0\notin Z$, since $U*U$ already contributes two. At $t=2a$
+the convolution $X*U$ requires $2a\in X$, and $U*U$ contributes
+just one, forcing $2a\in Z$. Here every positive coordinate is
+at least $a$, and $a\notin Z$ by the count at $a$.
+The contributions $a+2a$ and $2a+2a$ to $X*Z$ now exclude
+$3a,4a$ from $U$, as either would give two more ordered pairs.
+
+There is no expression of $3a$ as a sum of two distinct atoms,
+again because $X*Z$ has a contribution there. Suppose also that
+$3a$ is not twice an atom. Every positive member of $U$ up to
+$3a$ is an atom. Indeed $3a$ is absent, and a nonatomic element
+below it is a sum of two atoms, contradicting the Sidon property
+of $U$ with zero. Thus at $3a$ the only contribution to $X*U$
+using two positive marks is $(2a,a)$. The sum $a+2a$ is not
+available in the opposite order. We must have $3a\in X$.
+Now $4a$ is saturated on the axis by the two pairs
+$a+3a$ and $2a+2a$. In particular $4a\notin X$.
+In $X*U$ at $4a$ every pair with two positive terms uses an
+atom from $U$, hence is an axial pair. Only $(3a,a)$ qualifies,
+contradicting the mixed condition.
+
+Therefore $3a$ is twice an atom. This gives two atoms on the
+horizontal axis as well, so the argument applies in reverse.
+On each axis scale the least atom to two. The elements
+$0,2,3,4,6$ have all their monoid decompositions within this
+list. Indeed 4 is twice the minimum, and the only expressions
+for 6 in atoms are $2+2+2$ and $3+3$. Their Cartesian square
+is therefore another valid finite test, with 2 and 3 on each
+axis compulsory. It too is impossible.
+
+Here are hand checks of both squares. Write $m_{ij}$ for the mark
+indicator at $(i,j)$, $x_i=m_{i0}$ and $y_j=m_{0j}$. For $i,j>0$
+let $c_{ij}$ count unordered pairs of nonzero marks summing to
+$(i,j)$, including a diagonal once. Each nonzero summand in these pairs has smaller
+coordinate sum. In either square all summands of a tested target
+are in the square, and the mixed condition is
+\[
+ c_{ij}\le2,\qquad m_{ij}=c_{ij}\pmod 2.
+\]
+Indeed the remaining possible pair is the one with zero.
+
+In the first square $x_1=y_1=1$, so $m_{11}=1$,
+$m_{21}=1-x_2$ and $m_{12}=1-y_2$. Hence
+\[
+ c_{22}=1+m_{21}+m_{12}+x_2y_2=2+(1-x_2)(1-y_2).
+\]
+At least one of $x_2,y_2$ is one. If both are one then
+$m_{22}=0$, $m_{31}=1-x_3$, $m_{13}=1-y_3$ and
+$m_{32}=m_{23}=1$. This gives
+$c_{33}=2+m_{31}+m_{13}+x_3y_3=3+(1-x_3)(1-y_3)$,
+which is impossible.
+
+By symmetry take $x_2=1$, $y_2=0$. The next counts, obtained
+by applying the parity rule in increasing order of $i+j$, are
+\[
+\begin{array}{c|cccc}
+ c_{ij}&j=1&2&3&4\\\hline
+ i=1&1&1&1+y_3&1+y_4\\
+ 2&2&2&2&3-y_3\\
+ 3&1+x_3&2-x_3&1-y_3+x_3(1+y_3)&\\
+ 4&1+x_4&2+x_3-x_4&&
+\end{array}
+\]
+In particular $y_3=1$. If $x_3=1$, the axial pairs $1+3$ and
+$2+2$ force $x_4=0$, giving $c_{42}=3$. Thus $x_3=0$.
+Now $c_{43}=1+2x_4$, from the pairs
+$(1,2)+(3,1)$, $(4,0)+(0,3)$ and $(4,2)+(0,1)$, the latter
+two present exactly when $x_4=1$. Thus $x_4=0$.
+We get $c_{51}=2+x_5$, forcing $x_5=m_{51}=0$, and
+$c_{52}=1$ from $(1,1)+(4,1)$. But now $(5,3)$ has the
+three pairs
+\[
+ (0,1)+(5,2),\qquad (1,0)+(4,3),\qquad (1,2)+(4,1).
+\]
+
+In the second square all four points in $\{2,3\}^2$ are forced
+by the pairs on the axes. Put $p=x_4$, $q=y_4$. For $j=2,3$
+we have
+\[
+ c_{4j}=1+p,\qquad c_{6j}=m_{4j}+1+p+x_6=2+x_6 .
+\]
+Thus $x_6=0$ and $m_{6j}=0$, and likewise $y_6=m_{j6}=0$.
+Also $c_{44}=1+pq+(1-p)+(1-q)=2+(1-p)(1-q)$, so
+$m_{44}=0$. Counting at $(4,6)$ gives
+\[
+ c_{46}=m_{43}+q m_{42}+m_{24}+1=3-p-pq,
+ \qquad c_{64}=3-q-pq
+\]
+by symmetry. Hence $p=q=1$, giving $m_{46}=m_{64}=1$.
+Then $(6,6)$ has the three pairs
+\[
+ (2,0)+(4,6),\qquad (0,2)+(6,4),\qquad (3,3)+(3,3).
+\]
+
+The program \texttt{wedges.py} independently checks both contradictions.
+It enumerates the $256$ and $16$ choices of the optional axial bits,
+and also prunes at a third pair in a depth-first search visiting
+$298$ and $51$ states.
+\end{proof}
+
+We include the convex hull argument from the method of \cite{previous}.
+
+\begin{lemma}\label{globalhull}
+For $V$ as in Theorem~\ref{quadratic} with finitely many
+singleton totals, in lattice coordinates, the closed convex hull $P$ of $V$ is a pointed rational
+polyhedron. Its vertices belong to $V$ and each unbounded edge
+contains infinitely many marks.
+\end{lemma}
+\begin{proof}
+For the real case, translate the minimum to zero. By the descent
+with $\delta$ above, the set belongs to the monoid of finitely
+many positive generators. Take coordinates in a rational basis
+of their span and clear denominators on all generators. We may
+arrange $V\subseteq\N^d$ by using $d$ independent integral linear
+forms strictly positive on the generators, available by rational
+approximation of the original real form and scaling. All equalities
+and inequalities of pair multiplicities are preserved by this
+injective additive map.
+
+For any point outside $P$, strictly separate it below $P$ by a
+linear form. The separating form is bounded below on $P$. Adding a
+sufficiently small generic form with strictly positive coefficients
+preserves separation, makes the form injective on the lattice and
+makes every lower sublevel on $V$ finite. Its least mark $a$ gives
+a singleton $2a$. Each difference $x\in V-a$ is generated in
+the nonnegative monoid by the finitely many differences $y$
+with $2a+y$ a singleton. Indeed if $2a+x$ has another
+representation then $x$ splits into two nonzero differences from
+$V-a$ with strictly smaller objective, so induction applies.
+Thus $P$ lies in the translate by $a$ of the cone on these
+generators. The exterior point lies outside that cone. Only
+finitely many $a$ arise, so $P$ is the intersection of finitely
+many such rational polyhedral cones with their translations.
+It is pointed since it is in the nonnegative orthant. At each
+vertex a form strictly increasing on the nonzero tangent
+directions has bounded sublevels on $P$. It attains its minimum
+at a mark, necessarily the vertex.
+
+Suppose an unbounded edge, oriented by its primitive integral
+direction $d_0$, contains only finitely many marks. Let $b$ be
+their last one. Use an integral linear form $h$ on $V-b$ that is
+zero precisely on the translated edge and positive elsewhere
+(take zero in dimension one). Choose $L$ with $L(d_0)>0$.
+We claim $L(x)\le C h(x)$ on $V-b$ for some $C$.
+It holds on the edge and we can arrange it for all $x$
+with $2b+x$ singleton. At other positive heights decompose
+$x=y+z$ as before, with both summands nonzero. If both heights
+drop use induction. Otherwise the zero-height summand is
+$-j d_0$ for a positive bounded integer $j$, so we may replace
+$x$ by $x+j d_0$ at the same height, increasing $L$. Such a
+chain cannot be infinite. Its first $r$ marks have only $O(r)$
+possible pair sums along the lattice line, contrary to the cap
+for large $r$. The induction therefore proves the claim. The
+inequality extends to $P-b$, contradicting the unbounded edge.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{quadratic}]
+Assume finitely many singletons and apply Lemma~\ref{globalhull}.
+A sum is assigned to the face whose relative interior contains
+its midpoint. Representations of sums from a face cannot use
+marks outside it, by a minimizing functional. Count one
+singleton at each of the $v$ vertices, at least one further
+singleton on each of the $b$ bounded edges by the initial mark
+and its successor, and at least $L-1$ further singletons on
+each of the $u$ unbounded edges by the one-dimensional bound in
+primitive integer coordinates.
+
+Let $f$ count two-dimensional faces that have two incident
+unbounded edges at the same vertex. Each is exactly a wedge.
+Indeed it contains the convex hull of the two entire rays
+and lies inside the tangent wedge at their common vertex.
+Translate that vertex to zero and use those rays as rational
+basis directions in the face. Clearing denominators gives a
+lattice set for Lemma~\ref{wedge}. Thus each such face gives
+a further singleton.
+
+We have $2b+u\ge vd$ by vertex degrees and $u\ge d$.
+For the latter, cut by a level of a form positive on recession
+directions, high above every vertex. The resulting compact
+$(d-1)$-polytope has at least $d$ vertices, on different
+unbounded edges. At the vertex of each unbounded edge at least
+$d-1$ edges are neighbors of that edge in two-faces,
+as seen from a local section of the tangent cone. At most
+$v-1$ of them are bounded. Each wedge has only one vertex
+and is counted twice, so $2f\ge u\max(0,d-v)$. Consequently
+\[
+ b+f\ge\frac{vd+u(\max(0,d-v)-1)}2 .
+\]
+For $v<d$ this gives $b+f\ge\binom d2$.
+When $v\ge d$, use $b+u(L-1)\ge vd/2+u(L-3/2)$,
+with $L\ge2$ as we may assume. This is at least
+$\binom d2+d(L-1)$. In either case the count
+$v+b+f+u(L-1)$ proves the bound. The extension to real sets
+uses the lattice realization in Lemma~\ref{globalhull}.
+\end{proof}
+
+For a finite real set with pair counts at most two and at least $M_{2,2}(K)+2$ marks, when
+this maximum is finite, there are at least $2K+2$ singleton
+sums in total. Indeed applying the prefix bound from the two
+ends gives two disjoint ranges. The lower one ends no higher
+than the sum of the first and penultimate marks. The upper
+one begins no lower than the sum of the second and last marks.
+
+\section{Large prefixes at cap two}\label{sec:build}
+
+A linear upper bound in the budget is impossible even if every
+fixed budget has finite maximum length.
+
+\begin{theorem}\label{growth}
+For all positive integers $t,r$,
+\[
+ M_{2,2}\left(3+\binom{t}{2}+r\right)\ge(t+1)(r+1).
+\]
+Consequently
+\[
+ M_{2,2}(K)\ge\sqrt{8/27}\,K^{3/2}+K-O(\sqrt K).
+\]
+\end{theorem}
+\begin{proof}
+Let
+\[
+ B=\{0\}\cup\{2^i:0\le i<t\},\qquad
+ T=\{2^i-1:0\le i\le t\},\qquad L=2^t-1 .
+\]
+Use $B$ and $r$ translates $u_j+T$, where $u_j$ are distinct in
+$(2^{t+1},2^{t+1}+1/2)$ and linearly independent together with
+one over the rationals. Equality of two sums requires the same
+multiset of translate indices, so the following cases suffice.
+
+In $B+B$, the only doubled targets are $2^i$ for $1\le i<t$,
+by binary expansion. Thus there are exactly $3+\binom{t}{2}$
+singletons, all through the cutoff. A pair from the translates
+never counts toward the budget. Such pairs respect the cap,
+because $T$ is Sidon by binary expansion, and for different
+translate indices an unordered pair of offsets has at most two
+assignments.
+
+For a mixed pair the offsets give the convolution of $B$ and $T$.
+Subtracting the common translation, zero has one representation.
+In $[1,L]$ every represented value has exactly two. Indeed
+$2^i+2^j-1$ for distinct $i,j<t$ occurs in both orders, and
+$2^i+2^i-1$ for $i<t$ occurs also as $0+(2^{i+1}-1)$.
+All remaining values $2^i+L$ are distinct and above $L$.
+Since the translates differ by less than one, each contributes
+precisely one charged singleton. This proves the first assertion.
+One may clear denominators after taking a rational point of the
+same order, or use the explicit integers below.
+
+Set $r=K-3-\binom{t}{2}$ and choose $t$ nearest to
+$\sqrt{2K/3-1}$ for large $K$. The size is
+$-t^3/2+(K-3/2)t+K-2$. Rounding costs $O(\sqrt K)$, giving
+the claimed bound.
+\end{proof}
+
+For an integer model let $D=4r^2+1$, $v_j=Dj+j^2$ for
+$1\le j\le r$, and $Q=4v_r+1$. Use $QB$ and
+$2^{t+1}Q+v_j+QT$. Equality of sums first gives equality of the
+sums of the $v_j$ by reduction modulo $Q$, allowing $v_0=0$
+for a base mark. Division with remainder by $D$ recovers both
+the sum of the indices and the sum of their squares, hence the
+unordered pair of indices. The proof applies verbatim after scaling.
+
+For this $B$ the length of a common Sidon template with a single
+charged mixed sum is optimal. In fact let $U$ be any finite
+integer Sidon set with minimum zero and maximum $m$. Suppose
+exactly $k$ coefficients of its convolution with $B$ through $m$
+are odd. Write each finite set also for its generating polynomial
+over $\mathbb F_2$. Truncate $BU$ after degree $m$ to obtain $S$.
+Our convolution calculation with $T'=T\setminus\{L\}$ gives
+$BT'=1+x^L$. Thus
+\[
+ (1+x^L)U\equiv T'S\pmod{x^{m+1}}.
+\]
+At most one member of $U$ has a predecessor at distance $L$ by
+the Sidon property. Hence $|U|-1\le t k$. With two or more
+translates the template has to be Sidon, since a repeated
+unordered sum would give at least three ordered cross pairs.
+This estimate is specific to the base $B$.
+
+\begin{proposition}\label{linear}
+For every $K\ge3$, $M_{2,2}(K)\ge3K+1$.
+\end{proposition}
+\begin{proof}
+Put $r=K-2$. Take $B=\{0,1,2,3,5,7\}$,
+$T=\{0,1,4\}$ and distinct $13/3<u_1<\cdots<u_r<22/5$
+linearly independent together with one over the rationals.
+Use $B$, all $u_i+T$, and the final mark $2u_1$.
+The sums in $B+B$ have cap two and the only singletons through
+the cutoff are zero and one. The mixed offsets $B+T$ have
+one representation at zero, two at $1,\ldots,7$, and at most
+one higher up. The template $T$ is Sidon, so sums from two
+translates have cap two. Only their least total $2u_1$ reaches
+the charged range, and it has the second representation $0+2u_1$.
+Among sums with the final mark, only $2u_1+B$ can meet a
+previous type of sum. Their only possible partners use the first
+translate twice, so there is at most one additional representation.
+This proves the claim.
+
+For an integer model take $v_j$ as in the preceding construction,
+$q=60v_r+6$ and $u_j=13/3+v_j/q$, then scale by $q$.
+Sums with different numbers of the $u_j$ have fractional parts
+in disjoint intervals, except possibly when those numbers differ
+by three. In that case the extra positive offset from the three
+additional terms rules out equality for zero versus three terms.
+For one versus four terms the totals are separated by size,
+since $7+4+22/5<4(13/3)$. With two such terms use the
+uniqueness of sums of the $v_j$ as above, and with three terms
+two of them must be $u_1$.
+\end{proof}
+
+The program \texttt{growth.py} verifies $5\,504\,500$ unordered pairs
+in the 400 integer examples of Theorem~\ref{growth} with
+$1\le t,r\le20$, and $1\,545\,362$ pairs in Proposition~\ref{linear}
+for $3\le K\le100$.
+
+\section{The search for pairs at cap two}
+
+For $h=g=2$ the next comparison is particularly simple.
+The following describes \texttt{cones.cpp}. The numerical experiment
+uses no diameter bound, limit on the singleton locations or
+restriction to rational ratios. A rational witness can always be
+scaled to give integers.
+
+\subsection{Events}
+
+Start with zero and a free positive mark $a_1$. Process the two
+singleton values $0,a_1$ and set a cursor $u=a_1$. The state stores
+all marks inserted so far and the count $k$ of singletons already
+processed. A pending sum is an unordered pair sum of positive
+marks strictly above the cursor. For each larger index $j$,
+including the diagonal, store the first still pending index $i$
+in the list $a_1+a_j,\ldots,a_j+a_j$. The least pending sum $v$
+is the least of the current heads of these lists. If no heads
+remain set $v=+\infty$.
+
+\begin{enumerate}
+\item If $k<K$, a new mark $y$ may lie strictly between $u$ and
+$v$. Its sum with zero is a singleton. Count it, move the cursor
+to $y$ and insert the new list.
+\item At finite $v$, process all equal minimal heads. With two
+heads, no mark at $v$ is possible, so just advance the cursor
+and both lists. With one, inserting $v$ gives its second
+representation using zero. The alternative, if $k<K$, is to
+leave $v$ a singleton and advance the cursor without inserting $v$.
+Three coincident pairs at any target, even one not yet reached,
+are fatal.
+\item When no head remains, the current set can terminate. Any
+continuation requires a free mark as in the first step.
+\end{enumerate}
+Here free means that the new mark is independent of the existing
+coordinates in the open gap, even if later comparisons restrict it.
+The length is counted at initialization and at each insertion.
+In particular a prefix is counted even if it cannot terminate with
+at most $K$ singletons over its entire sumset. Every possible next
+mark lies in one of the stated branches, possibly after several
+events without insertions. Conversely the tests through the cursor
+fix the required singleton counts. Later positive marks cannot alter
+any processed count.
+
+\subsection{Exact order comparisons}
+
+On a branch all strict comparisons and ties are homogeneous linear
+conditions. We represent the allowed set by the relative interior of
+the closure of a pointed polyhedral cone. The initial cone has one
+ray. A state lists its extreme rays as integral vectors of the marks
+and the cursor. A positive combination using every ray lies in the
+relative interior, and every point there has such an expression.
+For the latter assertion first subtract a sufficiently small positive
+multiple of the sum of all rays. The cursor, once processed, is the
+value of a known mark or a known sum of marks on that branch. Thus
+replacing its stored value at a new event loses no coordinate of
+the underlying cone.
+
+To compare two heads, evaluate their difference $f$ on all rays.
+If all values have one weak sign with at least one strict value,
+that sign is strict in the interior. If all vanish it is a tie.
+If both signs occur, take three branches, one for each strict sign
+and one for equality. In this case the equality plane crosses the
+interior. Its section and the two closed halves have precisely the
+required relative interiors. In particular lower-dimensional
+coincidences are included. Comparing successive heads with the
+running least head suffices. A head with both indices at least
+those of the running choice and one strictly larger cannot tie
+or win.
+
+Store for each ray the inequalities vanishing on it. Two distinct
+extreme rays span a two-dimensional face exactly when no other
+extreme ray satisfies all their common tight inequalities.
+Indeed these inequalities cut out their smallest common face,
+and a pointed two-dimensional cone has exactly two extreme rays.
+For each such adjacent pair $r,s$ with $f(r)<0<f(s)$ insert
+\[
+ f(s)r-f(r)s,
+\]
+dividing its entries by their gcd. Its tight inequalities are the
+common ones and the new cutting plane. Keep also all old rays on
+the plane, and for each half keep its strict-side rays. These are
+exactly the new rays. A new extreme ray on the plane must come
+from a face whose relative interior it meets. Intersecting with
+the plane lowers the dimension of a crossed face by one, so that
+face must be two-dimensional. This proves the rule also when
+the starting cone already has equality constraints.
+
+For an insertion in a finite gap, lift every old ray to both
+endpoints $y=u$ and $y=v$, taking just one lift when these coincide
+on the ray. The inequalities for the gap record the appropriate
+tight endpoints. These lifts generate the whole closed cone since
+the possible intervals for a nonnegative combination add to the
+interval for the combination. They are extreme by projecting to
+the old rays and using extremality of the interval endpoints.
+In an unbounded gap take the lower lifts and one vertical ray,
+with all old coordinates zero and $y=1$. In both cases update the
+cursor to $y$. A forced insertion at an event adds a dependent
+coordinate.
+
+After a cut to equality or a forced insertion, the program rejects
+a cone if three pending pairs agree on every ray. A newly free
+coordinate cannot force a triple. Strict cuts keep the old span.
+At any occupied node with no forced triple, a generic point
+satisfies the global cap. Indeed the remaining accidental ties lie
+on finitely many proper hyperplanes. At equality cuts the hash in the program
+only locates possible matches. It compares values on every ray
+before identifying two forms.
+
+A forced insertion of the largest mark $b$ permits a shorter
+test. Before insertion the old pairs already obey the cap on
+forced equalities. The new pending sums $b+a_i$ are distinct.
+The sum $2b$ exceeds every old pair sum. Evaluating at the sum
+of all rays gives strictly increasing coordinates $X_i$. For
+each old pending pair look up whether $X_i+X_j-X_b$ equals
+some positive old coordinate $X_q$. If so, test on every ray
+whether $a_i+a_j=b+a_q$. A second confirmed match for the same
+$q$ forces a triple. Smaller old sums can be skipped once the
+candidate drops below $X_1$. For large lookup ranges the program
+falls back to the full comparison.
+
+\subsection{Witnesses and computation}
+
+For a new maximum the program first tests the sum of all rays.
+Equal weights can create accidental ties. If necessary, add the
+rays in turn with positive integer coefficients. For each pair of
+sum forms, exclude the at most one coefficient at which a
+difference with nonzero new slope would become zero. By induction
+the resulting sample distinguishes every pair of different
+signatures. Verify every unordered sum directly and divide the
+marks by their gcd. The run must fail if the largest reached
+length has no verified witness.
+
+The code stores ray coordinates below $2^{28}$ with checked
+conversions, evaluates comparisons with integer arithmetic and
+uses signed 64-bit arithmetic for intersecting rays. The
+absolute evaluation differences are below $2^{29}$, so the
+sum of the two products is below $2^{58}$. The incidence masks
+and temporary witness arithmetic use 128-bit integers. The
+unsigned hash operations may wrap. The fixed arrays and mask
+width are implementation limits. Exceeding a limit aborts the
+run and cannot certify a shorter maximum.
+
+For $K\ge5$ the initial traversal suspends branches on their
+first entry to cost five. There are $3810$ suspended states.
+Numbering them from zero in execution order, a partition processes
+one residue class of that number. Only partition zero counts the
+initial traversal. This allows smaller runs to be compared with
+a single unpartitioned search. The initial traversal counts
+an insertion leading to a suspended state exactly once.
+The files \texttt{sums-*.jsonl} record the partitions.
+A prefix count in these logs counts cones in the particular
+subdivision used. The same order up to the last mark can occur
+on several cones, since the program can compare later heads
+before deciding to insert a free mark.
+
+The following totals are summed over the partitions.
+A visit is an entry to the search recursion after the mandatory
+initial marks. A split compares two heads with all three
+outcomes possible. The last column counts prefixes of maximum
+length with the subdivision convention just described.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$K$&Parts&Visits&Splits&At maximum\\\midrule
+2&1&8&0&1\\
+3&1&180&9&4\\
+4&1&2,381&176&5\\
+5&1&29,015&2,846&37\\
+6&1&364,287&42,569&42\\
+7&1&4,587,415&607,642&450\\
+8&16&56,731,546&8,360,061&6\\
+9&64&690,920,861&111,855,832&7\\
+10&256&8,353,795,047&1,469,675,981&8\\
+11&512&100,991,542,329&19,124,072,986&1,993\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, at $K=11$ a witness for the lower bound is
+\[
+\begin{gathered}
+0,191,382,573,859,875,890,911,925,935,\\
+943,948,952,955,1050,1066,1081,1102,1116,1126,\\
+1134,1139,1143,1337,1623,1639,1654,1675,1689,1699,\\
+1707,1712,1716,1718.
+\end{gathered}
+\]
+Its settled singleton totals are
+$0, 191, 859, 875, 890, 911, 925, 935, 943, 948, 952$.
+Every maximum in the table can also be checked from below by
+the corresponding integer witness in \texttt{max-*.json}.
+
+The independent \texttt{reference.py} eliminates variables in exact
+rational inequalities and handles equality by substitution.
+It gives the same maximum lengths for $2\le K\le6$.
+Through $K=5$ it checks all $13\,396$ different signatures in
+the budget-five search and locates all $2183$ eligible normalized
+integer subsets of $[0,16]$ there. Its subdivisions need not
+agree with those of the ray implementation. The examples and
+aggregate logs can be checked quickly. Re-establishing exhaustiveness
+requires replaying the search.
+
+\section*{Scope and AI use}
+Theorem~\ref{main} is a written proof. Theorem~\ref{tablethm}
+uses exhaustive computer searches. No part of this article has
+been formally verified. OpenAI Codex (GPT-6) developed the
+arguments, the implementations and the manuscript. Independent
+human review and priority are unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{sa} A. S\'ark\"ozy,
+\href{https://doi.org/10.1007/978-3-540-32439-3_15}{On the number of additive representations of integers},
+Section 4, Problem 1.
+\bibitem{previous} \emph{Unique representations of products and sums
+under bounded multiplicity}, earlier project preprint,
+\href{https://doi.org/10.5281/zenodo.24773660}{archived manuscript and programs} (2026).
+\end{thebibliography}
+\end{document}

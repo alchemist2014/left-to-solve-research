@@ -1,0 +1,101 @@
+namespace TernaryOffsets
+
+def powers : List ℕ := [1, 3, 9, 27, 81]
+
+def hit (x : ℕ) : Bool := ((324519815776982422470482985227349 : ℕ) >>> x) % 2 == 1
+
+def count (p : List ℕ) (z : ℕ) : ℕ :=
+  (p.filter (fun j => decide (j ≤ z) && hit (z - j))).length
+
+def old (u z : ℕ) : ℕ :=
+  if u = 0 then (if powers.contains (z + 1) then 2 else 0)
+  else count (powers.filter (fun j => decide (j < u))) (u + z)
+
+def total (u : ℕ) (p : List ℕ) (z : ℕ) : ℕ := old u z + count p z
+
+def ok (n : ℕ) : Bool := n == 0 || n == 2 || n == 3
+
+def Valid (u n : ℕ) (p : List ℕ) : Prop :=
+  ∀ i ≤ n, total u p (2 * i) = 0 ∨ total u p (2 * i) = 2 ∨ total u p (2 * i) = 3
+
+def picks (b : ℕ → Bool) (n : ℕ) : List ℕ :=
+  match n with
+  | 0 => [0]
+  | n + 1 => if b (2 * (n + 1)) then 2 * (n + 1) :: picks b n else picks b n
+
+def trial (u z : ℕ) (p : List ℕ) : List (List ℕ) :=
+  [p, z :: p].filter (fun q => ok (total u q z))
+
+def search (u : ℕ) (n : ℕ) : List (List ℕ) :=
+  match n with
+  | 0 => [[0]].filter (fun q => ok (total u q 0))
+  | n + 1 => (search u n).flatMap (trial u (2 * (n + 1)))
+
+def sharp (n : ℕ) : List (List ℕ) :=
+  (search 0 n).filter (fun p => !p.contains 18 && !p.contains 24 &&
+    (List.range 21).all (fun i => decide (total 0 p (2 * i) ≤ 3)))
+
+def SharpValid (n : ℕ) (p : List ℕ) : Prop :=
+  Valid 0 n p ∧ 18 ∉ p ∧ 24 ∉ p ∧ ∀ i ≤ 20, total 0 p (2 * i) ≤ 3
+
+theorem powers_spec (x : ℕ) (hx : x ≤ 129) :
+    x ∈ powers ↔ ∃ i : ℕ, 3 ^ i = x :=
+
+lemma mask_check : ∀ x : Fin 130,
+    hit x.val = (0 :: (powers.product powers).map (fun p => p.1 + p.2)).contains x.val :=
+
+theorem hit_spec (x : ℕ) (hx : x ≤ 129) :
+    hit x = true ↔ x = 0 ∨ ∃ i j : ℕ, 3 ^ i + 3 ^ j = x :=
+
+theorem picks_mem (b : ℕ → Bool) (n y : ℕ) :
+    y ∈ picks b n ↔ y = 0 ∨ y ≤ 2 * n ∧ y % 2 = 0 ∧ b y = true :=
+
+theorem picks_nodup (b : ℕ → Bool) (n : ℕ) : (picks b n).Nodup :=
+
+lemma ok_spec (m : ℕ) : ok m = true ↔ m = 0 ∨ m = 2 ∨ m = 3 :=
+
+lemma unchanged (u : ℕ) (p : List ℕ) (x z : ℕ) (lt : z < x) :
+    total u (x :: p) z = total u p z :=
+
+lemma truncate (u n : ℕ) (b : ℕ → Bool) (h : Valid u (n + 1) (picks b (n + 1))) :
+    Valid u n (picks b n) :=
+
+theorem sound (u n : ℕ) (p : List ℕ) (h : p ∈ search u n) :
+    Valid u n p :=
+
+theorem complete (u n : ℕ) (b : ℕ → Bool) (h : Valid u n (picks b n)) :
+    picks b n ∈ search u n :=
+
+theorem sharp_spec (b : ℕ → Bool) (n : ℕ) :
+    picks b n ∈ sharp n ↔ SharpValid n (picks b n) :=
+
+theorem kernel_table :
+    search 0 35 = [[70,60,54,38,32,18,14,10,4,0]] ∧ search 0 36 = [] :=
+
+theorem kernel_obstruction (b : ℕ → Bool) :
+    ¬Valid 0 36 (picks b 36) :=
+
+theorem sharp_table :
+    sharp 16 = [[22,12,4,0], [32,22,12,4,0], [30,16,10,4,0]] ∧
+    sharp 17 = [[22,12,4,0], [32,22,12,4,0], [30,16,10,4,0]] ∧
+    sharp 18 = [[32,22,12,4,0], [30,16,10,4,0]] ∧ sharp 19 = [] :=
+
+theorem sharp_obstruction (b : ℕ → Bool) :
+    ¬SharpValid 19 (picks b 19) :=
+
+theorem sharp_mark (b : ℕ → Bool) (n : ℕ) (lo : 16 ≤ n) (hi : n ≤ 18)
+    (h : SharpValid n (picks b n)) (sel : b (2 * n) = true) :
+    n = 16 ∧ picks b n = [32,22,12,4,0] :=
+
+theorem mixed_table :
+    (search 5 61 ≠ [] ∧ search 5 62 = []) ∧
+    (search 7 17 ≠ [] ∧ search 7 18 = []) ∧
+    (search 19 8 ≠ [] ∧ search 19 9 = []) ∧
+    (search 21 8 ≠ [] ∧ search 21 9 = []) ∧
+    (search 55 14 ≠ [] ∧ search 55 15 = []) :=
+
+theorem mixed_obstruction (b : ℕ → Bool) :
+    ¬Valid 5 62 (picks b 62) ∧ ¬Valid 7 18 (picks b 18) ∧
+    ¬Valid 19 9 (picks b 9) ∧ ¬Valid 21 9 (picks b 9) ∧ ¬Valid 55 15 (picks b 15) :=
+
+end TernaryOffsets

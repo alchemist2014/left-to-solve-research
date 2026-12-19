@@ -1,0 +1,1 @@
+{"K":4,"parts":1,"roots":0,"max":14,"witness":[0,13,21,26,29,34,39,50,58,65,73,76,87,91],"singletons":[0,13,21,29],"visits":2381,"splits":176,"terminal":3,"prunes":647,"free":194,"skip":103,"max_constraints":11,"max_rays":4,"max_coord":48,"prefixes":[0,0,1,3,8,20,48,102,164,212,226,193,122,46,5],"closed":[0,0,0,1,2]}

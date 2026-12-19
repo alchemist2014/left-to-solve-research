@@ -1,0 +1,971 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{124F56}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Long initial intervals in Sidon difference sets},pdfauthor={alchemist2014}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title{\textbf{Long initial intervals in Sidon difference sets}}
+\author{\texttt{alchemist2014}}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A$ consist of $n$ integers. Suppose every distance from $1$ through $L$ occurs exactly once. We show that
+\[
+ \operatorname{diam}(A)> n^2-L-\frac{6n^3}{5L}+\frac{L^3}{12n^3}.
+\]
+In particular $L=O(n^{3/2})$ if the diameter is at most $n^2+O(n^{3/2})$.
+The order bound allows a bounded number of intervals of that total
+length and $O(\sqrt n)$ outliers. A separate sufficient condition
+is that only $O(n)$ pairs have distances within $L$ of positive
+multiples of one integer $v$ with $L<v\le n^2+O(n^{3/2})$.
+For arbitrary integer Sidon sets a rational Fourier certificate gives $L\le 1.267867\,n^{5/3}+O(n)$. In the other direction, grouped repairs of a cyclic construction
+give $M(n)\ge(\sqrt{964/5751}-o(1))n^{3/2}$. We show that $3/2$ is optimal for constructions of linear total
+size from translated or reflected pieces of a common perfect cyclic
+difference set of size $O(n)$ and period greater than $L$.
+We also determine the maxima through fifteen marks by an exhaustive search with a proved diameter cutoff. The unrestricted exponent question remains open.
+\end{abstract}
+
+\section{The question}
+Write $r(j)=\card{\{(a,b)\in A^2:a-b=j\}}$. An integer Sidon set has $r(j)\le1$ for every positive $j$. Define
+\[
+ L(A)=\max\{\ell\ge0:\{1,\ldots,\ell\}\subseteq A-A\},
+ \qquad M(n)=\max_{|A|=n,\ A\ {\rm Sidon}} L(A).
+\]
+Thus $M(n)$ concerns the initial run, with no upper limit on the largest mark. It is a special case of the study of blocks of positive differences in Problem 6.1(a) of S\'ark\"ozy and S\'os \cite{SS}. The question in \cite{proposal} asks whether $M(n)=O(n^{3/2})$. A cyclic construction with repairs gives $M(n)\ge (2/(3\sqrt3)-o(1))n^{3/2}$ \cite{previous}. Plasma AI \cite{plasma} obtained the exponent $5/3$ on the upper side. The preprint \cite{previous} gives leading coefficient $(9/(2\pi))^{2/3}=1.270696\ldots$ for the upper bound. We use its parabolic weights and the one-dimensional Nash inequality.
+
+We increase the lower coefficient from $0.384900\ldots$ to
+$0.409417\ldots$ by using overlapping patterns of deleted marks as
+templates for disjoint sets of distances. For the upper bound, we
+distinguish rulers by their spatial extent. For sets of diameter close to $n^2$, the variation needed to go from zero density to the mean density costs energy. This gives the exponent $3/2$ in that range without assumptions on any distance above $L$. For the global coefficient improvement we use the extra Sidon condition beyond $L$. Neither conclusion requires a conjecture about optimal Golomb rulers.
+
+\section{The span needed for a long run}
+Suppose $n\ge2$, $L\ge1$ and $r(j)=1$ for $1\le j\le L$. Write $a_1<\cdots<a_n$ for the marks and set
+\[
+ D_L=\sum_{i=1}^{n-1}\min\{a_{i+1}-a_i,L+1\}\le a_n-a_1.
+\]
+Distances larger than $L$ may be repeated. The following estimate ignores the excess length of each gap larger than $L+1$.
+
+\begin{theorem}\label{span}
+Put $J=L(L+1)(L+2)$,
+\[
+ m=1+\frac{(n-1)(6(L+1)^2-4)}{5J},\qquad e=\frac{12(n-1)}J .
+\]
+Then
+\begin{equation}\label{exactspan}
+ D_L+L+1\ge\frac{n^2}m+\frac{m^2}{n^2e}.
+\end{equation}
+Consequently
+\begin{equation}\label{roughspan}
+ D_L> n^2-L-\frac{6n^3}{5L}+\frac{L^3}{12n^3}.
+\end{equation}
+If $D_L\le n^2$, then $L<\sqrt{6+\sqrt{252/5}}\,n^{3/2}<3.620\,n^{3/2}$.
+\end{theorem}
+
+\begin{proof}
+Take $w_i=6i(L+1-i)/J$ for $1\le i\le L$, zero otherwise. Let $u$ be the continuous piecewise linear function with values $u(j)=\sum_{a\in A} w_{j-a}$ at integers, linear between consecutive integers. Each mark contributes a function positive on $(a,a+L+1)$ and zero elsewhere. Hence the positive support of $u$ has measure $W=D_L+L+1$.
+
+Write $z_i=w_i-w_{i-1}$. Direct summation of powers of $i$ gives
+\[
+ \sum_i w_i=1,\quad
+ \sum_i w_i^2=\frac{6((L+1)^2+1)}{5J},\quad
+ \sum_i z_i=0,\quad \sum_i z_i^2=\frac{12}J.
+\]
+For a real vector $v$ supported on at most $L+1$ consecutive indices, expansion of the square gives
+\[
+ \sum_{j\in\Z}\left(\sum_{a\in A}v_{j-a}\right)^2
+ =\sum_{i,k}v_i v_k\,r(k-i)
+ =\left(\sum_i v_i\right)^2+(n-1)\sum_i v_i^2.
+\]
+Applying this to $z$ yields $\int_{\R}(u')^2=e$. Linear interpolation gives
+$\int u=n$ and $\int u^2=\sum_j u(j)^2-e/6=m$, by the same identity with $w$.
+
+Let $p=m/n$. Since $\int u^2\le (\max u)\int u$, the function reaches $p$. On its way from zero to $p$ and back to zero, it incurs variation at least $2\int_0^p (p-y)\,dy=p^2$ in the integral of $|u'||u-p|$. Formally, apply the chain rule to $(u-p)^2/2$ on both sides of any point where $u=p$. The zero set contributes nothing to this variation. Thus Cauchy--Schwarz on $\{u>0\}$ gives
+\[
+ e(m-2pn+p^2W)\ \ge\
+ \left(\int_{u>0}|u'||u-p|\right)^2\ \ge\ p^4.
+\]
+Substitution proves \eqref{exactspan}. Now $m-1\le6(n-1)/(5L)$ and $1/m\ge 1-(m-1)$. Since $L\le\binom n2$, the term $6n^2/(5L)$ saved by retaining $n-1$ more than absorbs the $1$ on the left. Also $m^2/(n^2e)\ge L^3/(12n^3)$. This proves \eqref{roughspan}. For $x=L/n^{3/2}$ and $D_L\le n^2$ we obtain $x^4-12x^2-72/5<0$, which yields the stated constant.
+\end{proof}
+
+\begin{corollary}\label{robust}
+Let $b$ intervals of total length $H$ contain at least $n-r$ marks. Length means endpoint difference. For $0<\eta\le 1/2$,
+\begin{equation}\label{tails}
+ H\ \ge\ n^2-b(L+1)-\frac{6n^3}{5L}-\frac{rn}{\eta}
+                 +\frac{(1-\eta)^4 L^3}{12n^3}.
+\end{equation}
+In particular if $b=O(1)$, $r=O(\sqrt n)$ and $H\le n^2+O(n^{3/2})$, then $L=O(n^{3/2})$, regardless of the locations of the remaining marks.
+\end{corollary}
+
+\begin{proof}
+Extend each interval to the right by $L+1$, and let $S$ denote their union. We have $|S|\le H+b(L+1)$ and $\int_{\R\setminus S}u\le r$. Put $p=1/n\le m/n$. On $S$, bound $(u-p)^2\mathbf1_{\{u>\eta p\}}$ by $(u-p)^2$. Off $S$, bound it by $u^2+(1/\eta-2)pu$, using $p^2\le pu/\eta$ above the threshold and $1/\eta\ge2$ below it. Integration yields
+\[
+ \int_{u>\eta p}(u-p)^2 \le m-2pn+p^2|S|+pr/\eta.
+\]
+The previous variation argument between levels $\eta p$ and $p$ gives a lower bound $(1-\eta)^4p^4/e$ for this integral. Rearranging and using $m-1\le6n/(5L)$ proves \eqref{tails}. Set $\eta=1/2$ and divide by $n^{3/2}$. An unbounded $x=L/n^{3/2}$ would make the cubic term dominate the linear term.
+\end{proof}
+
+\subsection{A sharper asymptotic constant at square span}
+A second argument compares the first moments of a filter and its reversal.
+
+\begin{proposition}\label{reverse}
+If $D_L\le n^2+o(n^{3/2})$, then
+\[
+ L\le \left(\sqrt{6+4\sqrt3}+o(1)\right)n^{3/2}.
+\]
+The leading constant is $3.595581\ldots$.
+\end{proposition}
+\begin{proof}
+Translate $a_1$ to zero and shorten each gap greater than $L+1$ to $L+1$.
+Every distance crossing a shortened gap remains greater than $L$.
+The resulting diameter $D$ equals $D_L$ and the multiplicities through
+$L$ are unchanged. On $0\le j\le L$ use the signed weights
+\[
+ v_j=\frac{1+c(1-2j/L)}{L+1},\qquad \widetilde v_j=v_{L-j},\qquad c>3,
+\]
+and put them equal to zero elsewhere. Both filters have mass one. Write $g=\mathbf1_A*v$, $h=\mathbf1_A*\widetilde v$ for discrete convolution, $N=D+L$, and $p=1/n$. By expansion on $0\le i\le N$,
+\[
+ E:=\sum_i(g_i-p)^2=\sum_i(h_i-p)^2
+ =\frac{D+L+1-n^2}{n^2}+(n-1)\frac{1+c^2(L+2)/(3L)}{L+1}.
+\]
+Let $\Delta=\sum_j(L-2j)v_j=c(L+2)/3$. Then
+$\sum_i i(h_i-g_i)=n\Delta$. In the expansion of the weighted second moments, each occurrence $a+j=b+k$ for $g$ corresponds to $b+(L-j)=a+(L-k)$ for $h$. Their locations differ by $L-j-k$. Thus
+\[
+ \sum_i i(h_i^2-g_i^2)=\sum_{j,k}v_jv_k(L-j-k)r(k-j)
+ =\Delta+\frac{2(n-1)\Delta}{L+1},
+\]
+since $\sum_j (L-2j)v_j^2=2\Delta/(L+1)$. The two centered first moments $\sum_i i(g_i-p)^2$ and $\sum_i i(h_i-p)^2$ belong to $[0,NE]$. Their difference gives
+\[
+ \Delta\left|1-\frac{2(n-1)}{L+1}\right|\le NE.
+\]
+By Theorem~\ref{span}, $L/n^{3/2}$ stays bounded. On a subsequence with positive limit $x$, divide by $n^{3/2}$ to obtain $cx/3\le x+(1+c^2/3)/x$. Hence $x^2\le(c^2+3)/(c-3)$. Set $c=3+2\sqrt3$.
+\end{proof}
+
+\subsection{Long pairs near multiples of a period}\label{sec:fold}
+
+We next allow errors even among the short distances. For this
+subsection let $A$ be any set of $n\ge2$ integers and put
+\[
+ \Delta=\sum_{d=1}^{L}|r(d)-1|,\qquad
+ E_v=\sum_{h\ge1}\#\{(a,b)\in A^2:a<b,\ |b-a-hv|\le L\}
+ \qquad(v>L).
+\]
+Here $1\le L<v$ are integers. A pair near two multiples counts once for
+each multiple. The following gives a necessary condition at every
+period in a range, with no bound on the diameter of $A$.
+
+\begin{theorem}\label{thm:period}
+Use $J,w,u$ as in the proof of Theorem~\ref{span}. Put
+$B=(6(L+1)^2-4)/(5J)$, $m=\int u^2$ and
+$\gamma_0=(\sqrt2-1)^2(1+3\pi/4)$. Then
+\begin{equation}\label{eq:period}
+ \frac{\gamma_0^2 m^4 J}{12(n-1+2\Delta)n^4}
+ \le \frac{v m^2}{n^2}-m+4B E_v,
+ \qquad |m-1-(n-1)B|\le 2B\Delta.
+\end{equation}
+In particular if $\Delta=O(n)$ and $L/n^{3/2}\to\infty$, then
+uniformly for $L<v\le n^2+C n^{3/2}$ with fixed $C\ge0$,
+\[
+ E_v\ge\left(\frac{5\gamma_0^2}{288}-o(1)\right)
+        \frac{L^4}{(n-1+2\Delta)n^4}.
+\]
+Thus a single such period with $E_v=O(n)$ forces $L=O(n^{3/2})$
+when $\Delta=O(n)$.
+\end{theorem}
+
+\begin{proof}
+Let $g$ be one linearly interpolated copy of $w$ centered as in the
+proof of Theorem~\ref{span}, so $u(x)=\sum_{a\in A}g(x-a)$.
+The same interpolation computation gives $\int g^2=B$ and
+$\int (g')^2=12/J$. For $g$ and $g'$ the correlations at integral
+shifts vanish outside $[-L,L]$, and at any shift their absolute
+values are at most the corresponding squared norms. Comparing with
+the expansion for perfect short multiplicities gives the bound on $m$
+and $0<e:=\int(u')^2\le12(n-1+2\Delta)/J$.
+
+Periodize by $F(x)=\sum_{h\in\Z}u(x+hv)$. This function has mass
+$n$ over one period. Write
+\[
+ T=\int_0^v F^2-m=2\sum_{h\ge1}\int_{\R}u(x)u(x+hv)\,dx
+ \le 2B E_v .
+\]
+Indeed each contributing pair of marks has $|b-a-hv|\le L$ and
+$h\ge1$ forces $b>a$.
+
+Put $p=m/n$, $a=\sqrt2-1$. Replacing the initial segment of the
+quadratic $s^2+(s-p)^2$ by its tangent from the origin gives
+\[
+ f(s)=\begin{cases}2aps&0\le s\le p/\sqrt2,\\
+                  s^2+(s-p)^2&s\ge p/\sqrt2.
+       \end{cases}
+\]
+The values and derivatives agree at the join. Thus $f$ is convex
+and $f(0)=0$, which implies superadditivity on the nonnegative axis
+by comparing each summand with the chord to their sum.
+Write $G(s)=f(s)-s^2$. Then $0\le G(s)\le(s-p)^2$ since
+$2a>1/\sqrt2$ and the tangent lies below the quadratic.
+Applying superadditivity to all summands of $F$ and integrating gives
+\[
+ \int_{\R} G(u)\le T+\int_0^v (F-p)^2
+      =2T+v m^2/n^2-m .
+\]
+Since $u$ reaches $p$, variation on its way there and back gives
+\[
+ \sqrt{e\int_{\R}G(u)}\ge
+ \int_{\R}|u'|\sqrt{G(u)}\ge2\int_0^p\sqrt{G(s)}\,ds=\gamma_0 p^2 .
+\]
+On the first segment substitute $z=(s-ap)/(ap)$. Before doubling this gives
+\[
+ a^2p^2\int_{-1}^{1/\sqrt2}\sqrt{1-z^2}\,dz
+ =a^2p^2(1/4+3\pi/8).
+\]
+On the second segment the
+integral of $p-s$ is $a^2p^2/4$.
+This proves \eqref{eq:period}. In the stated asymptotic range
+$m=1+O(n/L)$, $B\sim6/(5L)$ and
+\[
+ v m^2/n^2-m\le O(n^{-1/2}+n/L)=o(L^3/n^5).
+\]
+Substitution gives the claimed coefficient.
+\end{proof}
+
+For example, suppose $\Delta=O(n)$ and the diameter is at most
+$n^2+O(n^{3/2})$. The conclusion $L=O(n^{3/2})$ still holds with
+these errors. Indeed, if $L/n^{3/2}$ were unbounded, pass to a
+subsequence where it tends to infinity and choose the period
+$v=\operatorname{diam}(A)+L+1$. Then $E_v=0$, and the additional
+term $O(L/n^2)$ on the right of \eqref{eq:period} is still
+$o(L^3/n^5)$, a contradiction.
+
+The test \texttt{checks/test\_period.py} compares the exact moments
+and folded bounds for every normalized set of at least two marks
+in $[0,9]$, $1\le L\le8$ and $L<v\le18$. Of the $55\,188$ cases,
+$52\,395$ have imperfect short multiplicities and $4786$ have
+a distance counted at two positive multiples of $v$.
+
+\section{A Fourier certificate for arbitrary span}
+
+\begin{theorem}\label{global}
+Let $A$ be an integer Sidon set, $d\ge1$ an integer, and let $H$ of the distances $d,2d,\ldots,Ld$ be missing. Put
+$S=\sum_{b\bmod d}\card{A\cap(b+d\Z)}^2$. Then
+\[
+ L\le \gamma (n+2H)^{1/3}S^{2/3}+O(n+H),\qquad
+ \gamma=\left(\frac{27}{4\pi^2}\frac{460845499392}{154646100031}\right)^{1/3}.
+\]
+In particular $M(n)\le\gamma n^{5/3}+O(n)$, where $\gamma\approx1.26786633$. The proof uses a finite list of rational data. It needs the Sidon bound outside the prescribed interval only where the test function below is positive.
+\end{theorem}
+
+\subsection{The test function}
+Use the convention $\widehat f(\xi)=\int f(x)e^{-2\pi i x\xi}\,dx$, put $p=\pi\xi$ and define $\sinc p=\sin(p)/p$ with value one at zero. Let $M=96$, $\Lambda(x)=(1-|x|)_+$, and take the integers $a_0,\ldots,a_{194}$ listed in Appendix~\ref{weights}. These subscripts denote coefficients only in this section. Set
+\[
+ k(x)=\sum_{j=-194}^{194}a_{|j|}\Lambda(Mx-j),
+ \qquad Q(z)=\sum_{j=1}^{194}a_j\,\frac{T_j(z)-1}{1-z},
+\]
+where $T_j(\cos u)=\cos(ju)$. Each quotient is a polynomial. The data have
+\[
+ a_0=100009874,\quad a_0+2\sum_{j=1}^{194}a_j=0,\quad
+ a_j\ge0\ (j\ge M),\quad Q(1)=-\sum_{j=1}^{194}j^2a_j=7423012801488.
+\]
+The additional sign condition $Q>0$ on $[-1,1]$ is certified below. We have $k(x)\ge0$ for $|x|\ge1$. The Fourier transform is
+\begin{align*}
+ K(\xi)&=\frac{\sinc^2(p/M)}M
+   \left(a_0+2\sum_{j=1}^{194}a_j\cos(2pj/M)\right)\\
+ &=\frac{4p^2}{M^3}\sinc^4(p/M)\,Q(\cos(2p/M)).
+\end{align*}
+It follows that $\int k=0$, $K\ge0$ and $|k(x)|\le k(0)=a_0$ by Fourier inversion. The factor $\sinc^4(p/M)$ has zeros away from the origin. We retain it in both estimates below.
+
+\subsection{Transfer to a smooth function}
+For each class $b\bmod d$ put $\mu_b=\sum_{a\in A,\ a\equiv b\bmod d}\delta_{a/(Ld)}$. Fourier inversion gives
+\[
+ I:=\sum_b\int_{\R}K\card{\widehat\mu_b}^2
+ =\sum_{j\in\Z} r(jd) k(j/L)
+ \le(n-1+2H)a_0+\sum_{j\in\Z} k(j/L)
+ =(n-1+2H)a_0+O(1).
+\]
+Here and below a compactly supported Lipschitz function $h$ satisfies
+$\sum_j h(j/L)=L\int h+O_h(1)$ by comparing with the integral on each mesh interval. The bound on $I$ charges the diagonal and the $2H$ missing signed distances. Beyond $L$, $k$ is nonnegative and $r\le1$.
+
+Write $\tau_b(x)=b^{-1}\Lambda(x/b)$ for $b>0$. Set
+$g_{0,b}=\mu_b*\tau_{1/M}$ and $g_b=g_{0,b}*\tau_W$ with $W$ a sufficiently large absolute constant. The subscript $b$ on $g_b$ indexes a residue class. The function $\tau_{1/M}*\tau_{1/M}$ is nonnegative of mass one and supported on $[-2/M,2/M]$. Therefore
+\[
+ \sum_b\|g_{0,b}\|_2^2\ge L-O(1+H).
+\]
+By Plancherel, smoothing decreases this sum by $O_W(I)$, since
+\[
+ \sinc^4(p/M)\big(1-\sinc^4(Wp)\big)
+ \ll_W p^2\sinc^4(p/M)\ll K(\xi).
+\]
+The last inequality uses the positive minimum of $Q$. In particular
+$m_*=\sum_b\|g_b\|_2^2\ge L-O(n+H)$.
+
+We can choose $W$ so that $\sinc^4(Wp)\le Q(\cos(2p/M))/Q(1)$ for every real $p$. Indeed $1-\sinc^4 u\ge c\min(u^2,1)$ for some $c>0$ by Taylor expansion, continuity and decay. Near zero the quotient on the right is at least $1-Cp^2$ for some $C>0$. Choose a neighborhood $|p|\le p_0$ with $Cp_0^2\le c$ and then take $cW^2\ge C$. Outside that neighborhood use the positive minimum and $(Wp_0)^{-4}$ as an upper bound on the left. Hence
+\[
+ e_*=\sum_b\|g_b'\|_2^2
+ =\sum_b\int 4p^2\sinc^4(p/M)\sinc^4(Wp)|\widehat\mu_b|^2
+ \le\frac{M^3}{Q(1)}I.
+\]
+
+\subsection{Conclusion and exact verification}
+For clarity we recall a proof of the sharp one-dimensional Nash inequality in the form needed here. For a continuous nonnegative compactly supported piecewise smooth function $g$ of positive mass $s$, put $m_g=\int g^2$, $e_g=\int(g')^2$, $U=\max g$. Passing to a maximum and back,
+\[
+ \sqrt{e_g(Us-m_g)}
+ \ge \int |g'|\sqrt{g(U-g)}
+ \ge 2\int_0^U\sqrt{v(U-v)}\,dv=\pi U^2/4 .
+\]
+Minimizing $U^4/(Us-m_g)$ over $U>m_g/s$ gives $U=4m_g/(3s)$ and
+$m_g^3\le 27s^4e_g/(16\pi^2)$. Apply this inequality to each nonempty class and sum using H\"older. As $\sum_b(\int g_b)^2=S$, we obtain
+\[
+ (L-O(n+H))_+^3\le m_*^3\le
+ \frac{27}{16\pi^2}S^2 e_*
+ \le\frac{27}{4\pi^2}\frac{a_0 M^3}{4Q(1)}
+ S^2\big(n+2H+O(1)\big).
+\]
+The rational factor is $460845499392/154646100031$. Since $S\le n^2$, the additive term produced by the last $O(1)$ under the cube root is $O(n^{2/3})$. This proves Theorem~\ref{global} subject to the following finite sign certificate.
+
+The file \texttt{fourier/certificate.py} uses only integers and rational numbers. It forms $T_{j+1}=2zT_j-T_{j-1}$, divides the sum defining $Q$ by $1-z$ after combining the numerators, and computes the power coefficients $c_j$ of $Q(2u-1)$. For degree $d_0=193$ the Bernstein coefficients on $[0,1]$ are
+\[
+ B_i=\sum_{j=0}^i c_j\binom ij/\binom{d_0}j,\qquad 0\le i\le d_0.
+\]
+This is the binomial expansion of each $u^j=u^j(u+(1-u))^{d_0-j}$. If all coefficients are positive, so is the polynomial, since the Bernstein basis is nonnegative with sum one. Otherwise subdivide at the midpoint by de Casteljau's recursion, taking successive adjacent averages. This identity follows from applying the binomial theorem to the two affine half-interval substitutions. The checker scales by $d_0!$ initially and by $2^{d_0}$ on each subdivision to keep every entry integral. It verifies all coefficients positive on 154 dyadic intervals, with maximum depth 14. A rational lower bound for $\pi$ from the alternating series for $16\arctan(1/5)-4\arctan(1/239)$ certifies the numerical upper bound. Floating-point optimization only suggested the data.
+
+
+\section{Repairing short differences in groups}
+
+When one cuts a cyclic perfect difference set to obtain an integer
+ruler, the previous construction \cite{previous} repairs each missing
+distance with a separate pair.  We deliberately delete a short initial
+segment.  The extra missing distances then allow many repairs by
+translated triples and quadruples.  The savings outweigh the deletions.
+
+\begin{theorem}\label{thm:group-repair}
+For every sufficiently large $n$ there is an $n$-element integer Sidon set
+of diameter $O(n^3)$ whose positive differences contain an initial interval
+of length at least $(\sqrt{964/5751}-o(1))n^{3/2}$.
+\end{theorem}
+
+\begin{proof}
+Let $q$ tend to infinity through primes, put $v=q^2+q+1$,
+$\lambda=v/(q+1)$, and take a perfect difference set of $q+1$ residues
+modulo $v$ by Singer's theorem \cite{singer}.  Fix $0<b<1/3$ and
+$\alpha>0$.  Take integers $U\sim\alpha\sqrt q$ and $H\sim bU/2$
+with $\gcd(H,6)=1$. Put $D=U-2H$ and $L=\lfloor U\lambda\rfloor$.
+An initial construction covers $[1,L]\cap\mathbb Z$ using at most
+$q+U^2-2UH+9H^2+o(H^2)$ marks. A final modification saves a further
+$(11/28+o(1))H^2$ marks.
+
+\paragraph{Choosing a cut.}
+Translate the set uniformly modulo $v$ and lift it to $[0,v)$.
+For an interval of $a$ residues its count has mean $a/\lambda$
+and variance at most $a/\lambda$.  Indeed, any two distinct residues
+are both present with probability $1/v$ by the perfect difference
+property, and $1/v\le 1/\lambda^2$.
+Use $\lceil H^{1/4}\rceil$ equal subdivisions of $[0,2L]$, rounding
+the endpoints to integers.  At every grid point $t$, count lifted marks
+in $[0,t)$ and $[v-t,v)$.  By Chebyshev's inequality and the union
+bound, the probability of any error exceeding $H^{3/4}$ is
+$O(H^{-1/4})$.  Monotonicity between grid points therefore gives a
+cut for which both counts are $t/\lambda+O(H^{3/4})$ uniformly.
+Write $p_0<p_1<\cdots$ for the lifted marks in increasing order and
+$v-z_0>v-z_1>\cdots$ for them in decreasing order.  In particular,
+uniformly for $0\le i\le 3U/2$,
+\[
+       p_i/\lambda=i+O(H^{3/4}),\qquad
+       z_i/\lambda=i+O(H^{3/4}).
+\]
+The two lists restricted to these indices are disjoint.
+
+A distance $d\in[1,L]$ is missing from the lift exactly when its
+unique directed pair wraps around the cut, so $d=p_i+z_\ell$ for a
+unique such pair.  The number of missing distances is thus
+$U^2/2+o(H^2)$, by counting $i+\ell\le U$ up to a strip of width
+$O(H^{3/4})$.  Delete the first $2H$ marks, grouped as
+\[
+  A=\{x_i=p_i:0\le i<H\},\qquad
+  B=\{y_j=p_{2H-1-j}:0\le j<H\}.
+\]
+Each deleted mark was the smaller endpoint of $U+O(H^{3/4})$
+positive differences at most $L$.  This counts every loss once, since
+the deleted marks form a prefix.  The retained set consequently misses
+\begin{equation}\label{eq:group-holes}
+             U^2/2+2UH+o(H^2)
+\end{equation}
+target distances.
+
+\paragraph{Specifying the groups.}
+Use $r_m=p_{2H+m}$ as right endpoints and $-z_\ell$ as left endpoints.
+Each group below will be translated separately.  Its internal differences
+are absent from the retained set.  Indeed, a pair on the positive side
+has a deleted endpoint, and a pair across zero represents a wrap around
+the cut.  All these differences are positive in increasing order and
+at most $3L<v$.  By uniqueness of directed pairs modulo $v$, it suffices
+to check that no endpoint pair is used twice, including within a group.
+
+Initially take $A$ and $B$ themselves as two groups.  Next, for every
+$0\le i,j<H$, use the following triples, with the two rows indexed
+independently and $m,\ell$ nonnegative integers.
+\[
+\begin{array}{ll}
+ \{-z_\ell,x_i,r_m\},&m+\ell=D-2H-1+2i,\\
+ \{-z_\ell,y_j,r_m\},&m+\ell=D-2H-2+2j.
+\end{array}
+\]
+There are $F=2HD-2H^2-3H$ triples.  The sums are all different across
+the $2H$ choices of middle mark, and in a fixed row each index occurs
+once for a given middle mark.
+
+For the remaining groups write $m=D+R$, $\ell=D+Z$.
+Let $\pi(a)\in\{0,\ldots,H-1\}$ be the least nonnegative residue
+of $2a$ modulo $H$.  For each $0\le i,j<H$ form one four-element group
+\[
+ \{-z_\ell,x_i,y_j,r_m\},\qquad
+ R=i+\pi(j)-H,\qquad Z=j+\pi(i)-H.
+\]
+As $H$ is odd, $\pi$ is a permutation.  At either fixed middle mark
+the $R$ indices are distinct and so are the $Z$ indices.
+Modulo $H$ the map $(i,j)\mapsto(R,Z)$ has determinant $-3$,
+invertible modulo $H$, so $(R,Z)$ determines $(i,j)$.
+Both $R,Z$ are at least $\max(2i-2H,2j-2H)$, using
+$\pi(a)\ge 2a-H$.  Thus at each middle mark both endpoint indices
+exceed those used earlier.  Moreover $R\le i-1$ and $Z\le j-1$.
+
+Finally use the following triples.
+\[
+\begin{array}{lll}
+ \{-z_\ell,x_i,r_m\},&
+     2i-2H\le R\le i-H-1,& Z=i-R,\\
+ \{-z_\ell,y_j,r_m\},&
+     2j-2H\le Z\le j-H-1,& R=j-Z .
+\end{array}
+\]
+They number $H(H+1)$.  In the first row $R$ is below every
+four-element choice at $x_i$ and $Z\ge H+1$ exceeds every
+four-element choice.  The second row interchanges the roles of $R,Z$.
+The lower bounds again separate the indices from the first triples.
+Within either row $R+Z$ determines the middle mark and each endpoint
+index occurs at most once there.  Across all the later groups
+$m+\ell\ge 2D-4H>D$, separating their outer pairs from the first triples.
+This proves the required pair disjointness.
+
+For later use, at $x_i$ every integer label $Z$ in
+\[
+             [2i-2H,\pi(i)-H)\ \cup\ [\pi(i),H]
+\]
+is still available for the pair $\{-z_{D+Z},x_i\}$.
+Indeed, the four-element groups at $x_i$ use precisely the labels
+$\pi(i)-H,\ldots,\pi(i)-1$, and the final triples use $Z\ge H+1$.
+The same assertion holds at $y_i$ with $R$ in place of $Z$
+and $r_{D+R}$ in place of $-z_{D+Z}$.
+
+\paragraph{Counting covered targets.}
+In units of $\lambda$ the outer distance $r_m+z_\ell$ of a first triple
+is $2H+m+\ell+O(H^{3/4})$.  Only $O(H^{3/4})$ of the first diagonals
+can therefore exceed $L$, costing $o(H^2)$ targets in total.
+For a later group involving $x_i$, the two distances to the outer marks
+in the same units are
+\[
+            U+R-i+O(H^{3/4}),\qquad D+Z+i+O(H^{3/4}).
+\]
+We have $R\le i$ and $Z\le 2H-i$.  For $y_j$ the same formulas
+hold with $i$ replaced by $j$ and $R,Z$ interchanged, up to an error
+of one unit.  As the indices at each middle mark are distinct, only
+$O(H^{3/4})$ such distances there can exceed $L$.
+All distances among the deleted marks are below $L$.
+Hence the two copied groups, first triples, four-element groups and
+last triples cover at least
+\[
+    2\binom H2+3F+5H^2+2H(H+1)-o(H^2)
+       =6UH-10H^2-o(H^2)
+\]
+distinct targets.  Here we have ignored the outer pair of each later
+group.  By \eqref{eq:group-holes} the remaining targets require at
+most $U^2-8UH+20H^2+o(H^2)$ marks in separate pairs.  Adding the retained
+marks and all the groups gives at most
+\[
+ \begin{aligned}
+   &q+1+3F+4H^2+3H(H+1)+U^2-8UH+20H^2+o(H^2)\\
+   &\hspace{3em}=q+U^2-2UH+9H^2+o(H^2).
+ \end{aligned}
+\]
+
+\paragraph{Using the remaining endpoint pairs.}
+Replace the two copies of $A,B$ by copies of their suffixes with
+indices $a,\ldots,H-1$, where $a=\lfloor 5H/14\rfloor$. Work in
+each half separately. For $0\le i<a$ and $i<j<H$, choose a common
+unused outer mark for the two middle marks of those indices as follows.
+For $A$ use $-z_{D+w}$ and for $B$ use $r_{D+w}$. In either case
+form a new triple with that mark and the two middle marks.
+\begin{itemize}
+\item If $2j<H$, take $w=-2H+2i+2j$.
+\item If $2j>H$, put $u=j-(H+1)/2$ and
+$w=i+u+\max(i,u)+1$. When $w>H$ skip this pair.
+\end{itemize}
+For the first rule the label is in the negative available interval
+at both indices, since $2i,2j<H$. For the second,
+$w\ge\max(2i,2u+1)=\max(\pi(i),\pi(j))$, so it belongs to the
+nonnegative available interval whenever used. At a fixed low index
+the two rules have opposite signs and each is strictly increasing
+in the partner index, including a partner below the given index.
+At a fixed high index only the second rule occurs, again strictly
+increasing in the partner. Thus no outer pair is repeated. Distances
+among middle marks used in these triples lie outside the two suffix
+copies. The two halves use different middle marks and opposite outer
+sides. The same rank estimates as above show that, apart from
+$o(H^2)$ exceptions, all three distances in each new triple are
+targets. In fact at a fixed index each outer rank is used at most
+once, and $w\le H$.
+
+Let $c=5/14$ and write $S$ for the number of skipped pairs in one
+half. In units of $H$ put $s=i/H$, $t=u/H$. Up to rounding, the
+skipped region is $0\le s\le c$, $0\le t\le1/2$,
+$s+t+\max(s,t)>1$. Its boundary consists of finitely many line
+segments, so summing over the mesh gives
+\[
+ \frac{S}{H^2}=\int_0^{1/3}\frac{s}{2}\,ds+
+     \int_{1/3}^c(2s-1/2)\,ds+o(1)
+    =c^2-c/2+1/12+o(1).
+\]
+The number $J$ of new triples per half is
+$(c-c^2/2)H^2-S+o(H^2)$. Relative to copying the entire half,
+a triple retains the original internal distance and supplies two
+additional targets, saving four marks of pair repairs at a cost of
+three. A skipped pair costs at most two extra marks. The resulting
+saving in the upper estimate per half is
+\[
+ J-2S+o(H^2)=\big(11/56+o(1)\big)H^2.
+\]
+This calculation drops the lower order change in the size of the
+copies. After both modifications the total cost is at most
+\[
+ q+U^2-2UH+\frac{241}{28}H^2+o(H^2).
+\]
+
+\paragraph{Placing the groups.}
+Normalize each group to have minimum zero.  Insert the two large
+copies first, each with minimum $3(M+v+1)$ for current maximum $M$.
+Their cross differences exceed the old diameter and $3L$, and are
+distinct since no internal difference of a new group occurs among
+the old marks.  After these two steps the maximum is still $O(v)$.
+For each subsequent group $G$ of at most four marks use a translate
+$T+G$ with $T\ge0$.  For old marks $a$ and $\delta\in G$ the centers
+$a-\delta$ are distinct by disjointness of internal differences.
+Exclude integers $T$ within $3L$ of any center, those at a distance
+equal to an old positive difference from any center, and midpoints
+of any two distinct centers.  The cross differences are then distinct
+and avoid all old and all reserved internal differences.
+With at most $n$ marks the number of excluded integers is
+$O(nL+n^3+n^2)$, so $T=O(n^3)$ suffices when $L=O(n^{3/2})$.
+This works also for the remaining pairs and for padding by singletons.
+
+The coefficient of $U^2$ in the extra cost is
+$1-b+241b^2/112+o(1)$, minimized at $b=56/241$ with limiting value
+$213/241$. Choose this $b$ and $\alpha=\sqrt{241/426}$. Given any
+fixed $0<\varepsilon<1$, take a prime $q\sim(2/3)(1-\varepsilon)n$
+by the prime number theorem. The mark bound is
+$(3/2+o(1))q<n$ for large $n$, and
+\[
+ L\sim\alpha q^{3/2}\sim
+          (1-\varepsilon)^{3/2}\sqrt{964/5751}\ n^{3/2}.
+\]
+Pad to $n$ and let $\varepsilon$ tend to zero.
+\end{proof}
+
+\paragraph{A finite example.}
+The file \texttt{repair/construct.py} checks the incidence rules on
+$140$ sets of integer parameters. It also constructs the ruler in
+\texttt{repair/witness.json}. With $q=1013$, $U=32$, $H=5$ and
+$L=32\,416$, the chosen cut leaves $464$ targets missing.
+Deleting ten marks exposes another $291$. We omit any group that
+would use at least as many marks as individual repairs for its
+actual targets. The remaining groups use $594$ marks to cover $602$
+distances, leaving $153$ pair repairs. In total we use
+$1004+594+306=1904$ marks. Separate repairs on the original cut
+would use $1014+2\cdot464=1942$. The first missing distance of
+the new ruler is $32\,458$. This example checks the construction
+at one size. It makes no optimality claim.
+
+\section{A limit on constructions from cyclic sets}\label{sec:limit}
+
+The construction above moves many pieces independently. Could more
+efficient use of a cyclic set give an exponent above $3/2$? We give
+a negative answer under a bound on the total size of the pieces.
+They may overlap, and we allow both translations and reflections.
+
+\begin{corollary}\label{cor:copies}
+Let $P$ be a perfect difference set of size $k=O(n)$ modulo
+$v=k(k-1)+1$. Suppose $n$ integer marks realize every distance from
+$1$ through $L<v$ exactly once. Assume that all but $O(n)$ of those
+distances occur within pieces of the marks, each piece mapping into
+$P$ by $a\mapsto \pm a+c\bmod v$, with its own sign and shift.
+If the sum of the piece sizes is $O(n)$, then $L=O(n^{3/2})$,
+without any restriction on the diameter.
+\end{corollary}
+
+We prove a more general inequality allowing repeated positions and
+extra representations in the cyclic set. The signed maps need only
+be specified on individual pairs. The quantity we control is the
+number of distinct assignments of a sign and a label to a mark.
+
+\paragraph{Setup.}
+Suppose $1\le L<v$, and every distance $1,\ldots,L$ occurs at most
+once in the integer set $A$. Fix a list of $k\ge1$ labels with
+positions $p_i\in\Z/v\Z$. Positions may repeat. Let
+\[
+ r_P(d)=\#\{(i,j):p_j-p_i=d\pmod v\}.
+\]
+For each of $L-H$ chosen distances $d\in[1,L]$ present in $A$, choose one ordered
+label pair $i,j$ with $p_j-p_i=d$, and a sign $s\in\{1,-1\}$.
+Write the actual endpoints as $a,a+sd$ in that order and record
+$(a,i,s),(a+sd,j,s)$. Let $S$ be the set of distinct recorded triples,
+and $N=|S|$. Require that for fixed $a,s$ no two recorded indices
+have the same position. This is automatic for a set of distinct
+positions. Put
+\[
+ R=\frac{r_P(0)-k}{2}+\sum_{d=1}^L r_P(d)-(L-H),\qquad
+ w=\lfloor L/2\rfloor+1 .
+\]
+Thus $R$ counts coincident unordered label pairs and unused ordered
+label pairs with prescribed positive residue in $[1,L]$.
+For example, if all short distances occur exactly once, give each
+mark a distinct label at its position modulo $v$ and use all short
+distances with positive sign. Then $R=E_v$ of
+Theorem~\ref{thm:period}. Coincident labels count positive
+multiples of $v$. Unused ordered pairs count differences $hv+d$
+and $hv-d$ for $h\ge1$ and $1\le d\le L$, with multiplicity.
+
+\begin{theorem}\label{thm:templates}
+Set $c=1$ if only one sign is used, and $c=2$ otherwise.
+With $X=cN+R$, at least one of the following inequalities holds.
+\begin{align}
+ L-H&\le N\sqrt X,\label{eq:light}\\
+ \frac{kw}{v}&\le 2\sqrt X+
+       \sqrt{k-1+2R+w(1-k^2/v)_+}.\label{eq:heavy}
+\end{align}
+In particular, if $k=O(n)$, $v\le k^2+O(k^{3/2})$ and
+$H+N+R=O(n)$, then $L=O(n^{3/2})$.
+\end{theorem}
+\begin{proof}
+Suppose \eqref{eq:light} fails. Count each chosen pair at its
+first recorded triple. One such triple $(a,i,\sigma)$ occurs first
+more than $\sqrt X$ times. Choose an integer lift $u$ of $p_i$ and put
+$t=a-\sigma u$. In any integer window $I=[j,j+L]$ each label has
+at most one lift. Write $y_i$ for the lift of $p_i$ when present.
+Let $B$ consist of those labels in the window for which
+$(t+\sigma y_i,i,\sigma)\in S$. Their lifts are distinct by the
+condition on the recorded indices. In the initial window $[u,u+L]$,
+$B$ contains the first label and every one of its chosen partners.
+Sliding the window to the right eventually empties $B$ since the
+actual marks are finite. At most one member can leave at a step.
+Hence some window has $|B|=b=\lceil\sqrt X\rceil$. Fix it and
+write $m$ for the total number of labels present, counting all indices.
+
+For each of the $b(m-b)$ pairs joining a missing label $i$ to a
+label $j\in B$, arrange the two lifts in increasing order. Except for
+at most $R$ pairs, the lifts are distinct and the corresponding
+ordered label pair was chosen for their distance. Indeed equal lifts
+cost an unordered coincidence, and every other unused ordered pair
+costs one unit of $R$. No label occurs twice in the window.
+
+Fix a missing label $i$. A triple $(a',i,s)$ serving a pair with
+$j\in B$ requires the mark $a'+s(y_j-y_i)$. If it serves two distinct
+members $j,\ell$ of $B$, the distance $|y_j-y_\ell|$ already occurs
+between $t+\sigma y_j$ and $t+\sigma y_\ell$. This distance is
+positive and at most $L$. Uniqueness forces the two unordered pairs
+of actual marks to agree. When $s=\sigma$ this gives
+$a'=t+\sigma y_i$, contradicting $i\notin B$. When $s=-\sigma$ it gives
+\[
+ a'=t+\sigma(y_j+y_\ell-y_i).
+\]
+This excludes a third partner since its lift would have to equal
+$y_\ell$. Thus each recorded triple outside the $b$ defining ones
+serves at most $c$ of the pairs under consideration. Consequently
+\[
+ b(m-b)\le c(N-b)+R,\qquad
+ m\le b-c+X/b\le2\sqrt X.
+\]
+
+For $z\bmod v$, count labels with multiplicity in
+$[z,z+w-1]$ cyclically and denote this number by $f_z$.
+Counting pairs within a window gives
+\begin{align*}
+ \sum_z(f_z-kw/v)^2
+ &= w r_P(0)+2\sum_{d=1}^{w-1}(w-d)r_P(d)-k^2w^2/v\\
+ &\le w(k-1+2R)+w^2(1-k^2/v).
+\end{align*}
+For the inequality, allow one ordered pair at every distance and
+charge any excess to $R$. The window $I$ contains at least $w$
+distinct starts of length-$w$ subwindows, each containing at most $m$
+labels. Hence $w(kw/v-m)_+^2$ is at most the displayed variance,
+proving \eqref{eq:heavy}.
+
+Under the asymptotic hypotheses, \eqref{eq:light} suffices directly.
+In \eqref{eq:heavy} use $v/k=O(k)$ and
+$(1-k^2/v)_+=O(k^{-1/2})$ to obtain
+$w=O(k\sqrt n+k^{3/4}\sqrt w)$, hence
+$w=O(k\sqrt n+k^{3/2})=O(n^{3/2})$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:copies}]
+For each covered distance choose one piece witnessing it. Its map
+specifies both labels and the sign. Each mark in that piece has one
+fixed label and sign there. Hence $N$ is at most the sum of piece
+sizes. Perfection gives $R=H$. Apply Theorem~\ref{thm:templates}.
+\end{proof}
+
+\paragraph{Checks.}
+The program \texttt{checks/test\_cyclic.py} enumerates all nonempty
+partial assignments for normalized integer sets of span at most seven
+with exact coverage through $L$, label sets containing zero and
+$1\le L<v\le5$. It also checks reduction modulo all periods
+$L<v\le20$ for normalized sets of span at most ten with exact
+coverage. In total it checks $204\,657$ assignments and $4\,267\,283$
+nonempty windows. The variance computation is tested separately on
+all sets containing zero modulo $2\le v\le12$ for all $1\le L<v$.
+These tests check the finite counting argument.
+
+\section{Finite rulers without a prescribed search window}
+The values through nine in Table~\ref{table} agree with Plasma AI's exhaustive search under a span restriction \cite{transfer}. That source also gives a 12-mark example reaching 47. We first explain why the bounds used here suffice for an unrestricted search.
+
+Join two marks if their distance is at most $t$. For any Sidon ruler covering $1,\ldots,t$ this graph has exactly $t$ edges. Call a nonedge a long pair. Write $B=\binom n2-t$ for their number.
+\begin{lemma}\label{cuts}
+The following reductions hold.
+\begin{enumerate}
+\item If $B<n-1$, the diameter is at most $2t$.
+\item For $n\ge4$, if $t>M(n-1)$ and $B<2n-4$, every adjacent gap is at most $t$ and the diameter is at most $3t$.
+\item If the graph is connected and $B<3n-8$ for $n\ge6$, the diameter is at most $4t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If the diameter exceeded $2t$, the endpoint pair and a pair from each interior mark to an endpoint would already give $n-1$ long pairs.
+
+For the second assertion, a gap greater than $t$ separates the ruler into two parts. If either is a singleton, deleting it preserves the run, contrary to $t>M(n-1)$. Otherwise at least $2(n-2)$ pairs cross the gap. Connectivity follows. If the span exceeded $3t$, let $x,y$ be the numbers of marks within $t$ of the left and right ends, respectively, including the ends. Both are at least two. Every cross pair is long, and each other mark is far from both ends. This gives at least $xy+2(n-x-y)=2n-4+(x-2)(y-2)$ long pairs.
+
+For the third assertion, diameter greater than $4t$ forces a shortest graph path between the endpoints to contain at least five edges. Its first six vertices form an induced path. Any other vertex is adjacent to at most three of these six, as two neighbors more than two steps apart give a shortcut. There are at least $10+3(n-6)=3n-8$ long pairs.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Maximum run and one witness. All positive differences, including those above the run, are distinct.}\label{table}
+\small
+\begin{tabular}{rrl}\toprule
+$n$ & $M(n)$ & Marks\\\midrule
+2&1&0, 1\\
+3&3&0, 1, 3\\
+4&6&0, 1, 4, 6\\
+5&9&0, 2, 7, 8, 11\\
+6&13&0, 1, 4, 10, 12, 17\\
+7&18&0, 5, 7, 13, 16, 17, 31\\
+8&21&0, 4, 5, 17, 19, 25, 28, 35\\
+9&28&0, 7, 10, 16, 18, 30, 31, 35, 57\\
+10&37&0, 16, 17, 28, 36, 42, 46, 49, 51, 73\\
+11&45&0, 18, 19, 22, 31, 42, 48, 56, 58, 63, 91\\
+12&47&0, 2, 6, 24, 29, 40, 43, 55, 68, 75, 76, 85\\
+13&60&0, 26, 29, 40, 42, 46, 67, 74, 79, 89, 97, 98, 133\\
+14&60&0, 26, 29, 40, 42, 46, 67, 74, 79, 89, 97, 98, 133, 197\\
+15&68&0, 42, 45, 49, 60, 62, 81, 93, 103, 119, 127, 128, 133, 156, 183\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{Exhaustive verification}
+For $2\le n\le4$ the pair bound suffices. For $5\le n\le9$, take $t$ one greater than the displayed value. In each case $B<n-1$ and a gap greater than $t$ would alone cost at least $n-1$ pairs. The search with span at most $2t$ finds no solution. For five marks there is also a parity proof. All ten distances would have to be $1,\ldots,10$, five odd. With $j$ even marks the odd count is $j(5-j)$, never five.
+
+For $10\le n\le13$ take $t$ equal to the displayed maximum. In order, $B=8,10,19,18$ and Lemma~\ref{cuts}(2) applies inductively. The search with span at most $3t$ lists exactly one solution per row up to translation and reflection. Direct computation of its first missing distance proves optimality, since a longer run would be in that same list.
+
+We can also enumerate the maximizers in the first eight rows.
+At $n=2,3$ every pair is short. For $4\le n\le9$, taking
+$t=M(n)$ in Lemma~\ref{cuts}(2) gives the same $3t$ cutoff.
+For $2\le n\le13$ the respective numbers up to translation and
+reflection are
+\[
+ 1,\ 1,\ 1,\ 2,\ 2,\ 2,\ 1,\ 3,\ 1,\ 1,\ 1,\ 1 .
+\]
+
+For $n=14$, a run through $t=61$ leaves $30$ long pairs. A gap
+greater than $t$ cannot split the ruler into a singleton and $13$ marks
+by the previous row. A split with both parts of size at least three
+would use at least $33$ long pairs. In a $2+12$ split the twelve
+marks alone must supply at least $60$ short distances. At most six of
+their pairs can be long. This forces every gap to be at most $61$
+and the span to be at most $122$, by the argument of
+Lemma~\ref{cuts}(1). The auxiliary search
+\texttt{wide 12 61 122 60} excludes this possibility.
+Consequently Lemma~\ref{cuts}(3) applies, giving a span of at most
+$244$. The complete search at that bound gives no solution.
+Adjoining any integer above $266$ to the thirteen-mark witness produces
+only new distances above $133$. This proves $M(14)=M(13)=60$.
+
+We also classify the fourteen-mark maximizers. For $t=60$ the budget
+is $31$, so Lemma~\ref{cuts}(3) bounds the span by $240$ in the
+connected case. The search \texttt{wide 14 60 240 60} covers all these
+rulers. There are no connected examples. Every maximizing
+fourteen-mark ruler therefore consists of the unique thirteen-mark
+ruler plus one isolated mark. Indeed, a disconnected ruler can only split
+as $1+13$. A split with both parts of size at least three spends
+$33$ pairs or more. A $2+12$ split would require at least $59$
+short pairs among twelve marks, forcing connectivity and span at most
+$120$, excluded by \texttt{wide 12 60 120 59}. For the isolated
+mark it is necessary and sufficient that its gap exceed $60$ and
+all its distances to the thirteen marks avoid the old distances.
+
+In particular the least possible span of a maximizing fourteen-mark
+ruler is $197$, attained uniquely up to translation and reflection.
+Fix the displayed orientation of the thirteen marks and let $g$ be
+the isolated gap. Adding $-g$ for $g=61,62,63,64$ repeats the old
+distances $87,91,63,93$, respectively. Adding $133+g$ for
+$g=61,62,63$ repeats $97,98,63$, respectively.
+Adding $197$ gives the valid example in Table~\ref{table}.
+
+For $n=15$, consider $t=69$, with $36$ long pairs. A gap larger
+than $69$ cannot split off one mark by the fourteen-mark result.
+Splitting off two would leave thirteen marks with at least $68$
+short pairs, hence at most ten long pairs. They are connected with
+span at most $138$, excluded by \texttt{wide 13 69 138 68}.
+A $3+12$ split spends all $36$ long pairs. The twelve marks would
+then lie in span $69$. Their eleven adjacent and ten second-neighbor
+differences are distinct positive integers summing to at least
+$231$. Each adjacent gap occurs at most three times in that sum,
+which is therefore at most $207$. A split with both parts of size
+at least four would spend at least $44$ pairs. Thus the ruler must
+be connected, with span at most $276$ by Lemma~\ref{cuts}(3)
+since $36<37$. The search excludes $69$, and the example in the table reaches $68$.
+
+For $n=15,t=68$ there are $37$ long pairs. Again a split with smaller
+side one or at least four is impossible. A $2+13$ split requires
+at least $67$ short pairs in the larger part and a $3+12$ split
+at least $65$. These parts have at most $11$ and one long pair,
+respectively. Each must therefore be connected and have span at most
+$136$. The searches \texttt{wide 13 68 204 67} and
+\texttt{wide 12 68 136 65} exclude them. In the connected case
+a span greater than $5t$ would give an induced path on seven
+vertices by the shortest-path argument of Lemma~\ref{cuts}(3).
+Counting long pairs from the path gives at least
+$15+4(15-7)=47$. Thus the span is at most $340$.
+The complete list at this bound contains exactly one representative
+up to translation and reflection, the reversal of the displayed
+fifteen-mark witness. Thus the maximizing span is uniquely $183$.
+
+\subsection{Search and replay}
+
+The algorithm lists increasing prefixes $P$ from zero. For $p=|P|$, $r=n-p$, last mark $a$, maintain
+\[
+ R=a-P,\qquad D=\{x-y:x,y\in P,\ x>y\},\qquad F=(D-R)\cap\Z_{>0}.
+\]
+A new gap $g>0$ creates distances $R+g$. They are mutually distinct and avoid $D$ exactly when $g\notin F$. Then
+\[
+ R'=\{0\}\cup(R+g),\quad D'=D\cup(R+g),\quad
+ F'=D'\cup((F-g)\cap\Z_{>0}).
+\]
+Indeed the only additional positive terms from $D'-R'$ are in $R-R$, whose positive part is $D$. The masks store \emph{all} distances, with the bit at zero of the forbidden mask immaterial.
+
+The code can require at least $s$ short pairs, where $s=t$ for a full run. Let $b$ be the remaining long-pair allowance $\binom n2-s-\card{D\setminus[1,t]}$. Reject if $b<0$. Number the prefix starting at $a_0=0$. Put $j=\min(p-1,\lfloor b/r\rfloor)$. The next point is at most $a_j+t$. For $j=p-1$ this is the gap bound. Otherwise exceeding it spends at least $r(j+1)>b$ long pairs. Leave at least $r-1$ integer positions for later points. When $b<p$, every future point must be at most $a_b+t$ and must separately be admissible against $P$. Reject if fewer than $r$ positions survive that test. For a full run with one mark remaining, the final gap is forced to be the smallest missing distance, since the other new distances are larger. The code tests the remaining coverage directly. With at least three marks the two end gaps are different, so insist the first be smaller. These tests exhaust all admissible completions.
+
+The wider implementation also requires some unused short distance
+larger than the first gap whenever the last gap is still to be chosen.
+For a span cutoff above $255$ it adds a counting test. Let $h$ be
+the smallest such possible last gap. We need $a+h+r-1$ at most the
+cutoff. For each prefix point $a_i$ count the integers
+$1\le g\le a_i+t-a$ outside $F$. At most this many of the $r$
+new marks can be within $t$ of $a_i$. For all $r$ to fit, at least
+$r-1$ of the positions must satisfy $g\le a_i+t-a-h$, since the
+final gap is at least $h$. Thus if this latter test fails, reduce
+the upper bound to at most $r-1$. Subtracting each such upper bound
+from $r$ and summing the positive parts counts a lower bound on
+long pairs joining prefix and future marks, which cannot exceed $b$.
+
+The run at fourteen marks used $793$ disjoint rectangles of the first
+two gap values, covering $[1,61]^2$. It visited $133\,977\,807\,216$
+prefix nodes, including repeated roots in different subjobs.
+The archived rectangle logs and driver permit individual replay.
+For $n=14,t=60$ the corresponding counts are
+$720$ rectangles and $168\,352\,761\,125$ nodes.
+For $n=15,t=69$ they are $966$ rectangles and $441\,150\,515\,687$ nodes.
+For $n=15,t=68$ the classification used $952$ rectangles and
+$521\,872\,538\,278$ nodes.
+
+\section{Why several maximizing rulers are circular}
+Cutting a cyclic perfect difference set at a gap of size $G$ retains
+all positive distances below $G$. For instance, Levinstein
+\cite{levinstein} uses this fact for a largest gap in the study
+of Golomb rulers. Here we duplicate a chosen endpoint and determine
+the first missing distance from its two incident gaps.
+
+A cyclic perfect difference set $P\subset\{0,\ldots,v-1\}$ represents every nonzero residue exactly once as an ordered difference. Place one mark at zero. Let the smallest positive mark be $r$ and the largest $v-s$, with $r+s<v$.
+\begin{proposition}\label{circle}
+The set $P\cup\{v\}$ is Sidon and has initial run exactly $r+s-1$.
+\end{proposition}
+\begin{proof}
+Every positive difference less than $v$ determines its ordered pair modulo $v$. The only repeated residue among the marks is zero. Its representative as a lower endpoint must be zero and as an upper endpoint must be $v$. The distance $v$ itself occurs once. For $0<j<v$ write the cyclic representative as $x-y\equiv j\bmod v$ in $P$. If $x>y$, the distance is present. If $x=0$, use $v-y$. In the remaining case $0<x<y$ one has $j=x+v-y\ge r+s$. Equality occurs at $x=r$, $y=v-s$, and no representative of this pair in the enlarged set is ordered positively. Uniqueness modulo $v$ therefore rules out $r+s$.
+\end{proof}
+The displayed rulers at $n=7,9,10,11,13,15$ have this form with $v=31,57,73,91,133,183$, respectively. Reduction modulo the last mark and a count of ordered pairs verify the perfect difference property. For such a set $v=(n-1)(n-2)+1<n^2$. Thus the span estimate already limits this construction to order $n^{3/2}$.
+
+\section*{Scope and reproducibility}
+The analytic inequalities are written proofs. The strict Fourier coefficient uses the exact integer certificate. The finite maxima are computer-assisted, using the source, cutoffs and outputs in the accompanying files. The circular observation describes particular witnesses, without a classification assumption about cyclic difference sets. The file \texttt{formal/ClosedEndpoint.lean} proves Proposition~\ref{circle} and the full missing-distance criterion in Lean 4.33.1 with Mathlib. This formal check covers the conditional circular construction only. It does not cover the optimization, the search or the analytic bounds. These results leave the general growth of $M(n)$ between the exponents $3/2$ and $5/3$. The diameter and distribution problem without a prescribed run is studied, for example, in \cite{cot}.
+
+\section*{AI use}
+OpenAI Codex (GPT-6) developed the arguments, computation and manuscript under the contributor's direction. Priority and independent human review remain unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{SS} A. S\'ark\"ozy and V. T. S\'os, \emph{On additive representation functions}, The Mathematics of Paul Erd\H{o}s I (1997), \href{https://real.mtak.hu/110610/1/10.1007978-3-642-60408-911.pdf\#page=16}{Problem 6.1(a), p. 144}.
+\bibitem{proposal} \href{https://github.com/lefttosolve2/open-math-agents/pull/290441}{Open Math Agents, problem proposal 290441}, initial Sidon differences, December 2026. We thank the reviewer \texttt{jswiergo} for prompting the examination of diameter cutoffs.
+\bibitem{previous} \href{https://doi.org/10.5281/zenodo.25173018}{Previous project preprint, version 2}, Section 5, bounds for intervals of differences and prescribed distances.
+\bibitem{plasma} Plasma AI, \href{https://erdosproblems.ai/wiki/research/small_maximal_sidon_attack/consecutive_differences}{A bound on consecutive uniquely represented differences}, L239.
+\bibitem{transfer} Plasma AI, \href{https://erdosproblems.ai/wiki/research/small_maximal_sidon_attack/integer_transfer}{Integer transfer and the carry}, section on Sidon difference bases and winding.
+\bibitem{singer} J. Singer, \href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}{A theorem in finite projective geometry and some applications to number theory}, \emph{Trans. Amer. Math. Soc.} 43 (1938), 377--385.
+\bibitem{levinstein} S. Levinstein,
+\href{https://github.com/s66lem/conjectures/tree/b0cf7487380c27632a1c03f71c3429f956d37306/results/notik-singer-golomb}{Chamber uniqueness for largest-gap cuts of cyclic perfect difference sets},
+November 2026.
+\bibitem{cot} D. Carter, K. O'Bryant and T. Tao, \href{https://arxiv.org/abs/2610.36207}{On the diameter and distribution of Sidon sets}, preprint (2026).
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Rational Fourier data}\label{weights}
+Each row starts with the index of its first coefficient. Entries after this index are successive values of $a_j$. The even extension is implicit. The accompanying plain text file \texttt{fourier/weights.txt} omits the index column.
+\begingroup\footnotesize
+\begin{verbatim}
+  0   100009874   96971840   94377152   91509947   88414485   85246622
+  6    82098702   78968540   75863116   72767596   69677896   66597510
+ 12    63531589   60485081   57459967   54455783   51471548   48507293
+ 18    45564629   42646179   39754513   36891392   34057695   31253949
+ 24    28480989   25740292   23033804   20363465   17730761   15136616
+ 30    12581651   10066621    7592726    5161639    2775260     435387
+ 36    -1856480   -4099103   -6291318   -8431856  -10519289  -12552128
+ 42   -14528968  -16448556  -18309711  -20111146  -21851338  -23528533
+ 48   -25140925  -26686884  -28165110  -29574596  -30914445  -32183624
+ 54   -33380852  -34504622  -35553366  -36525614  -37420044  -38235402
+ 60   -38970385  -39623581  -40193528  -40678871  -41078471  -41391375
+ 66   -41616615  -41752960  -41798788  -41752178  -41611195  -41374213
+ 72   -41040035  -40607757  -40076428  -39444744  -38710987  -37873278
+ 78   -36929995  -35880051  -34722806  -33457610  -32083237  -30597641
+ 84   -28998160  -27282299  -25448684  -23496627  -21426980  -19241143
+ 90   -16933360  -14513420  -11969255   -9267834   -6565940   -3878917
+ 96           0          0          0          0      16135          0
+102           0          0          0          0          0          0
+108           0          0          0          0          0          0
+114           0          0          0          0          0          0
+120           0          0          0          0          0          0
+126           0          0          0          0          0          0
+132           0          0          0          0          0          0
+138           0          0          0          0          0          0
+144           0          0          0          0          0          0
+150           0          0          0          0          0          0
+156           0          0          0          0          0          0
+162           0          0          0          0          0          0
+168           0          0          0          0          0          0
+174           0          0          0          0          0          0
+180           0          0          0          0          0          0
+186           0          0          0          0          0          0
+192      785724     461155     163072
+\end{verbatim}
+\endgroup
+\end{document}

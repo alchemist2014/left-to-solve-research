@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{124F56}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={The minimum growth of sets with finitely many unique sums},pdfauthor={alchemist2014}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\A}{\mathcal A}
+\setlength{\emergencystretch}{2em}
+\title{\textbf{The minimum growth of sets with finitely many unique sums}}
+\author{\texttt{alchemist2014}}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A$ be an infinite set of nonnegative integers. Suppose only finitely
+many integers have exactly one representation as an unordered sum of
+two elements of $A$, with repetitions allowed. We prove that
+$\abs{A\cap[0,x]}\gg (\log x)^2$. This determines the order of magnitude
+in a counting question of Balasubramanian and Prakash. The same conclusion
+holds if only pairs of distinct elements count. The proof gives a uniform
+lower bound on every interval $(L,X]$ beyond the exceptions, and a finite
+inequality counting sums that must be unique when many size ranges are
+occupied. The main estimate bounds the number of separated distances a
+finite set on the line can realize across several scales.
+\end{abstract}
+
+\section{Statement}
+
+For a locally finite $A\subseteq\R_{\ge0}$, write
+\[
+ r_A(s)=\#\{(a,b)\in A^2:a\le b,\ a+b=s\},\qquad
+ A(x)=\abs{A\cap[0,x]}.
+\]
+Local finiteness means that $A(x)<\infty$ for every finite $x$.
+A sum with exactly one representation is called a singleton.
+In the restricted convention replace $a\le b$ by $a<b$.
+
+\begin{theorem}\label{thm:main}
+Let $A\subseteq\R_{\ge0}$ be locally finite and infinite. Assume that
+in either convention there are only finitely many singleton sums.
+There exists $L_0>0$ such that for $L\ge L_0$ and $X\ge5L$,
+\begin{equation}\label{eq:local}
+ \abs{A\cap(L,X]}\ \ge \frac{1}{6400}
+ \left(1+\left\lfloor\log_{16}\frac{X}{5L}\right\rfloor\right)^2.
+\end{equation}
+In particular $A(x)\gg (\log x)^2$. The exponent is best possible,
+even for the two conventions simultaneously.
+\end{theorem}
+
+Nicolas, Ruzsa and S\'ark\"ozy \cite{nrs} studied sparse sets without
+large uniquely represented sums. Balasubramanian and Prakash
+\cite[p.~1206]{question} asked for the minimum growth with
+equal summands allowed. They obtained the order
+$(\log x/\log\log x)^2$ as a lower bound \cite{bp}.
+Chen and Lv \cite[Theorem 1.1]{cl} proved
+$A(x)>\tfrac12(\log x/\log\log x)^2$ for all sufficiently large $x$.
+The new argument uses their idea of choosing elements preceded by a gap
+and separating the two positions of an alternative pair. Here each
+scale offers several choices when the gaps are small.
+The distance estimate below permits us to use these choices together.
+
+For sharpness take zero and all positive integers with at most two ones
+in binary, a small modification of the classical two-powers example
+in \cite{nrs,question,cl}. No sum has more than four ones.
+For weight four there are three partitions into two pairs of bits,
+and for weight three there are three ways to set one bit apart.
+Weight two gives the split into powers and the pair with zero.
+A power $2^j$ for $j\ge2$ has the pair with zero and also
+$2^{j-2}+3\cdot2^{j-2}$. These alternatives all use distinct summands.
+The set has $1+m+\binom m2$ elements below $2^m$.
+
+The lower bound applies, in particular, when the representation
+count is even at every sufficiently large target. The example above only proves sharpness
+under the singleton hypothesis. We impose no upper bound on multiplicity.
+Whether a cap of two in the unrestricted convention forces infinitely
+many singletons remains a separate question \cite[Section 4]{sarkozy}.
+
+\section{A finite inequality}
+
+Fix $L>0$, $X\ge 5L$ and write $T_i=16^iL$ for $i\ge0$.
+Define
+\[
+ I=\{i\ge0:5T_i\le X,\ A\cap[2T_i,4T_i)\ne\varnothing\},
+ \qquad M=\abs{A\cap(L,X]}.
+\]
+Here and below the indices are integers. Write $U$ for the number
+of singleton sums $a+y\le X$ in $A$ whose unique pair satisfies
+$L<a$ and $64a<y$. Use the same convention throughout.
+
+\begin{theorem}\label{thm:finite}
+For any locally finite $A\subseteq\R_{\ge0}$,
+\begin{equation}\label{eq:finite}
+ \abs I\le 80\sqrt M+\frac32\sqrt U.
+\end{equation}
+\end{theorem}
+
+Thus if $M\le\abs I^2/160^2$, at least $\abs I^2/9$ sums of
+these widely separated pairs are singletons. Uniqueness is tested
+in the whole set, including its elements at or below $L$.
+
+\begin{proof}[Deduction of Theorem~\ref{thm:main}]
+Choose $L_0$ above the least element $b$ and all singleton sums.
+For $T\ge L_0$ let $a$ be the first element at least $2T$.
+The sum $a+b$ has another representation. Both new terms are
+strictly smaller than $a$, since $b$ is the minimum. They are
+therefore less than $2T$, and $a\le a+b<4T$.
+Consequently every eligible scale lies in $I$. Since $U=0$,
+Theorem~\ref{thm:finite} gives \eqref{eq:local}.
+\end{proof}
+
+\section{Separated distances}
+
+A set is $h$-separated if distinct members are at distance at least
+$h$. The next lemma controls many size ranges by a single count of
+the points. Its square-root dependence on the resolution parameter
+will allow a summable estimate.
+
+\begin{lemma}\label{lem:pack}
+Let $P\subset\R$ be finite and $B\ge1$. Let $p$ be a positive
+integer satisfying $16^{1-p}\le1/(4B)$. For each of finitely
+many indices $i$ let $D_i\subseteq[T_i,4T_i)$ be a $T_i/B$-separated
+set of distances between points of $P$. Then
+\[
+ \sum_i\abs{D_i}\le 2p\sqrt B\,\abs P .
+\]
+\end{lemma}
+\begin{proof}
+For $h>0$ let $N(h)$ be the maximum size of an $h$-separated
+subset of $P$. Fix $i$ and put $T=T_i$ and $\delta=16^{1-p}T$.
+Choose a $16T$-separated subset $G$ of maximum size, then extend
+it to an inclusion-maximal $\delta$-separated subset $F$ of $P$.
+With $E=F\setminus G$ and $e=\abs E$ we have
+\[
+ e\le N(\delta)-N(16T).
+\]
+Each point of $P$ is strictly less than $\delta$ from a representative
+in $F$. For each distance in $D_i$ take one realizing pair and replace
+its endpoints by their representatives. The distance changes by
+less than $2\delta$. Thus the new pairs have distinct endpoints and
+different original distances give different unordered pairs, since
+$4\delta\le T/B$. Each new distance is less than $4T+2\delta$.
+No pair lies in $G$. Each point of $E$ can be paired with at most
+one point of $G$, since two such neighbors would be less than
+$8T+4\delta<16T$ apart. Hence
+\[
+ \abs{D_i}\le\binom e2+e\le e^2.
+\]
+Spacing also gives $\abs{D_i}\le3B+1\le4B$. Taking the geometric
+mean yields
+\[
+ \abs{D_i}\le2\sqrt B\,\bigl(N(16^{1-p}T_i)-N(16T_i)\bigr).
+\]
+All differences on the right are nonnegative. Within one residue
+class of $i$ modulo $p$ they sum to at most $\abs P$, by filling
+in the omitted indices and telescoping.
+\end{proof}
+
+\section{Choosing the elements}
+
+\begin{lemma}\label{lem:choice}
+For each $i\in I$ there is a nonnegative integer $k$ such that,
+putting
+\[
+ t=13^k,\qquad B=64\cdot16^k,\qquad h_i=T_i/B,
+\]
+one can select $t$ elements $a\in A\cap(T_i,4T_i)$ with
+$A\cap(a-h_i,a)=\varnothing$. In particular the selected
+elements are $h_i$-separated.
+\end{lemma}
+\begin{proof}
+Take a point $w\in A\cap[2T_i,4T_i)$. Start at $T_i$ and
+list every point of $A\cap(T_i,w]$ in increasing order.
+The gaps, including the first one from $T_i$, sum to at least $T_i$.
+Sort them in decreasing order and continue the list with zeros.
+If every gap in position $13^k$, with positions starting at one,
+were smaller than $T_i/(64\cdot16^k)$, the total would be less than
+\[
+ \sum_{k\ge0}\frac{(13^{k+1}-13^k)T_i}{64\cdot16^k}=T_i .
+\]
+Use the right endpoints of the largest $13^k$ gaps for a successful
+$k$. The artificial initial point $T_i$ can only shorten the
+preceding gap of the first selected element.
+\end{proof}
+
+\section{Counting alternative representations}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Choose one $k$ at each index according to Lemma~\ref{lem:choice}.
+Fix $k$ and let $I_k$ be its indices, $n_k=\abs{I_k}$ and
+$q=k+2$. Continue to write $t=13^k$ and $B=64\cdot16^k$, so
+$16^q=4B$.
+
+Take $i,j\in I_k$ with $j-i\ge q$, and take a selected element
+$a$ at $i$ and $y$ at $j$. Then
+\[
+ L<a<4T_i\le h_j,\qquad y>T_j,\qquad
+ y>64a,\qquad a+y<5T_j\le X.
+\]
+All $t^2$ choices are used. Count separately the $U_k$ choices
+whose sum is a singleton. Over all $k$ these contribute at most
+$U$, since distinct selected pairs cannot give the same singleton
+and each selected element belongs to only one scale.
+
+For each other choice fix just one alternative $c+d=a+y$, with
+$c\le d$ and with $c<d$ in the restricted convention. Necessarily
+$d\ne y$.
+
+\paragraph{The case $d>y$.}
+We have $c<a$ and hence
+\[
+ d-y=a-c\in[h_i,4T_i).
+\]
+Here $c$ may lie below $L$. The mark $d$ belongs to $(T_j,5T_j)$,
+which determines $j$, and lies less than $h_j$ to the right of
+$y$, which determines $y$ by separation. The bands
+\begin{equation}\label{eq:band}
+ [h_i,4T_i)=[T_i/B,4T_i)
+\end{equation}
+have overlap at most $q$, since $16^q=4B$. Thus $d-y$ gives at
+most $q$ choices for $i$, and then at most $t$ choices for $a$.
+The total in this case is at most $qtM$.
+
+\paragraph{The case $d<y$.}
+Now $d\le y-h_j$ and $c\ge a+h_j$. Thus both marks lie in
+\[
+ H_j=A\cap[h_j,4T_j).
+\]
+Only $j$ having at least one eligible lower index $i$ are used,
+so $h_j\ge4T_i>L$. In particular $H_j\subseteq A\cap(L,X]$.
+Fix $j$ and $y$. Each low element $a$ in this case is a distance
+in the point set
+\[
+ P=H_j\cup(y-H_j),\qquad a=c-(y-d).
+\]
+At scale $i$ the elements $a$ are $T_i/B$-separated.
+They count the choices exactly for this fixed $j,y$, because
+the lower scales are disjoint. Apply Lemma~\ref{lem:pack} with
+$p=q+1$ to obtain at most $4(q+1)\sqrt B\,\abs{H_j}$ choices.
+There are $t$ choices of $y$ for each $j$, and by \eqref{eq:band}
+we have $\sum_j\abs{H_j}\le qM$ over the indices used.
+
+\paragraph{Summation.}
+Writing $z_+=\max(z,0)$, the number of eligible index pairs is at
+least $(n_k-q)_+^2/2$, by ordering the indices in $I_k$.
+Combining the two counts gives
+\[
+ \frac{(n_k-q)_+^2}{2}t^2
+ \le U_k+qt\bigl(1+4(q+1)\sqrt B\bigr)M .
+\]
+If $I_k$ is nonempty then $M\ge t$. Thus, with $s=1/\sqrt{13}$,
+\[
+ n_k\le \frac{\sqrt{2U_k}}{13^k}
+ +\bigl((k+2)s^k+8(k+3)(2s)^k\bigr)\sqrt M .
+\]
+Indeed $2q(1+32(q+1)4^k)\le64(q+1)^2 4^k$.
+The bound holds for empty classes as well. By Cauchy--Schwarz
+the sum of the first terms is at most $\sqrt{(169/84)U}$.
+The sum of the coefficients of $\sqrt M$ is
+\[
+ \frac{2-s}{(1-s)^2}+8\frac{3-4s}{(1-2s)^2}<80,
+\]
+as is seen, for example, by using $s<2774/10000$ in the positive
+power series. This proves \eqref{eq:finite}.
+\end{proof}
+
+\section{Consequences and scope}
+
+If $a_1<a_2<\cdots$ enumerates $A$ in Theorem~\ref{thm:main},
+then for every sufficiently large $n$ and every $m\ge1$,
+\[
+ a_{n+m}<5\cdot16^{80\sqrt m}a_n .
+\]
+In fact apply \eqref{eq:local} with $L=a_n$ and $X=a_{n+m}$
+when $X\ge5L$. The same bound for smaller $X$ is immediate.
+The order of the exponent $\sqrt m$ cannot be decreased uniformly,
+by fixing a sufficiently large $n$ in the binary example.
+
+For an infinite set of positive integers with only finitely many
+uniquely represented products of two members, take logarithms.
+Theorem~\ref{thm:main} gives a lower bound of order
+$(\log\log x)^2$ for the counting function. This order is also sharp
+by taking powers of two with exponents from the binary example.
+Both statements hold in either convention.
+
+\section*{Verification and AI use}
+The proofs above are independent of computation.
+The accompanying \texttt{check.py} verifies the numerical coefficient
+by rational arithmetic. It tests the proof of Lemma~\ref{lem:pack}
+on all subsets of a specified set of 13 points at five scales
+and three resolutions, for $122\,880$ tests.
+It checks the count of alternative pairs on all $2^{14}$ subsets
+of a second test set in both conventions, and tests additional
+dense cases of Lemma~\ref{lem:choice}. It also checks the binary
+example at every target through $65\,535$.
+The accompanying Lean 4 file \texttt{Growth.lean} proves the order
+of the lower bound for subsets of the nonnegative integers in both
+conventions. Its theorem \texttt{ScaleGrowth.log\_squared} gives
+\[
+   \lfloor\log_{16}x\rfloor^2\le 230400\,\abs{A\cap[0,x)}
+\]
+for every sufficiently large positive integer $x$. It uses different
+selection parameters. The sharper local constant in \eqref{eq:local},
+the singleton term in \eqref{eq:finite} and the matching construction
+are proved here in writing.
+OpenAI Codex (GPT-6) developed the argument, tests and manuscript.
+Independent human review and priority are unconfirmed.
+
+\begin{thebibliography}{9}
+\bibitem{nrs} J.-L. Nicolas, I. Z. Ruzsa and A. S\'ark\"ozy,
+\emph{On the parity of additive representation functions},
+J. Number Theory 73 (1998), 292--317.
+\href{https://doi.org/10.1006/jnth.1998.2288}{Article}.
+\bibitem{question} R. Balasubramanian and G. Prakash,
+\emph{Addition of two sets of integers},
+Current Science 85 (2003), p.~1206, question before Theorem 13.
+\href{https://www.researchgate.net/publication/242091725_Addition_of_two_sets_of_integers}{Article}.
+\bibitem{bp} R. Balasubramanian and G. Prakash,
+\emph{On an additive representation function},
+J. Number Theory 104 (2004), 327--334.
+\href{https://doi.org/10.1016/j.jnt.2003.09.004}{Article}.
+\bibitem{cl} Y.-G. Chen and H. Lv,
+\emph{On additive representation functions},
+Publ. Math. Debrecen 93 (2018), 205--213.
+\href{https://doi.org/10.5486/PMD.2018.8175}{Article} and
+\href{https://arxiv.org/abs/1711.00186}{preprint}.
+\bibitem{sarkozy} A. S\'ark\"ozy,
+\emph{On the number of additive representations of integers},
+More Sets, Graphs and Numbers (2006), 329--339.
+\href{https://doi.org/10.1007/978-3-540-32439-3_15}{Section 4}.
+\end{thebibliography}
+\end{document}
