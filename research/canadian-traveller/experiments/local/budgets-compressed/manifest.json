@@ -1,0 +1,393 @@
+{
+  "extra": 20,
+  "info": {
+    "maps": {
+      "mixed.txt": "60b5a728ae8ef4e18952b215e45fc8597bf5ba1e10b8b1426169f30032500573",
+      "raw.json": "c270df901f81aae772e54479aa95b29988be76adb099adefcc1bf29004a7c1e9"
+    },
+    "protocol": "9cfd82ee7f8fe7ccc74f82dc9f5c6261cee8739fd9021e0e00dd91860186cdce",
+    "ratios": [
+      "1",
+      "1.05",
+      "1.10",
+      "1.25",
+      "1.5",
+      "2",
+      "3",
+      "arrival"
+    ],
+    "sites": [
+      1306,
+      3594,
+      3837,
+      4399,
+      5256,
+      5627,
+      7644,
+      9047,
+      12983,
+      14166,
+      16657,
+      17512,
+      20935,
+      20949,
+      24009,
+      24136,
+      25728,
+      26343,
+      26624,
+      27209,
+      29208,
+      30103,
+      32527,
+      34216,
+      34443,
+      34536,
+      37060,
+      38294,
+      38500,
+      39581,
+      45517,
+      49441,
+      49528,
+      49781,
+      50861,
+      50955,
+      51048,
+      51482,
+      51487,
+      51489,
+      51490,
+      51492,
+      51501,
+      51505,
+      51506,
+      51851,
+      53179,
+      53643,
+      54385,
+      55649,
+      58375,
+      59023,
+      59516,
+      59568,
+      59625,
+      59869,
+      59870,
+      60114,
+      60892,
+      60986,
+      61363
+    ],
+    "view": "compressed"
+  },
+  "ratio": 2,
+  "study": "263870f3fdbe34994bec0254d8ed90c8fd9f9b5d7e50a28e187239cb38ac3f35",
+  "targets": {
+    "12983": {
+      "digest": "1f37df4e9bf57ef83d12225554cfe8ef9870c39a83e81cb0ea7382d555383326",
+      "labels": 648540,
+      "plans": 656
+    },
+    "1306": {
+      "digest": "559f52509537eeb009abdcff1eda40217268b9ffb5bd8ab933a87ec69ebe5709",
+      "labels": 368937,
+      "plans": 596
+    },
+    "14166": {
+      "digest": "7ce5d90ee30f0dd535036e3a424e7230095e12aae2789101c93132e58711a0e8",
+      "labels": 375742,
+      "plans": 602
+    },
+    "16657": {
+      "digest": "bc8fe82737b357c581de78cee1a2061ec5150ff72c3f46877b39b187875486dd",
+      "labels": 6772433,
+      "plans": 1097
+    },
+    "17512": {
+      "digest": "cd2541350e8c75c5a9a97edc73021e581ea104694877908f126cc11b6beae41a",
+      "labels": 1107184,
+      "plans": 730
+    },
+    "20935": {
+      "digest": "9594a8489666f7a62ece77619ff2ec9c1548726f772e9af1e11f318c14d047fc",
+      "labels": 3616718,
+      "plans": 861
+    },
+    "20949": {
+      "digest": "64b6fadd448208665e92afb380cc33d14b133edfb22b574c34f37efbc5c84c8c",
+      "labels": 3519500,
+      "plans": 849
+    },
+    "24009": {
+      "digest": "e7dca6cd0cad29c5b4762d1e39a9a9e33fd585db7e0fd4065f23fe181dadc1bf",
+      "labels": 2430216,
+      "plans": 709
+    },
+    "24136": {
+      "digest": "661a6df13a47324b870c877613fa7116c79935f4316d74af1746cc5c8f6a03dc",
+      "labels": 2679563,
+      "plans": 742
+    },
+    "25728": {
+      "digest": "dcfbda23c59648ac7b8fa9885f730689a13403127d4c77439f6635358d673589",
+      "labels": 5490160,
+      "plans": 1053
+    },
+    "26343": {
+      "digest": "656a4d7388866714be94d86185d9e3f53dc398384ef409c51bb7bc6c071a7ab3",
+      "labels": 5266604,
+      "plans": 1069
+    },
+    "26624": {
+      "digest": "e1cd6ef0ad6f13f79f8d531d82091e1a3d2c79e4471eb806b28c0bfd53f09bb8",
+      "labels": 5254757,
+      "plans": 1070
+    },
+    "27209": {
+      "digest": "b0ebeabe806cf8336b0ac193f009d67b99e3f01a16945849a43fe367aeff1821",
+      "labels": 5210016,
+      "plans": 1039
+    },
+    "29208": {
+      "digest": "585748ff66fb1a890a384f885553ced405be20529452786f04049b1ee828f4f9",
+      "labels": 1794549,
+      "plans": 816
+    },
+    "30103": {
+      "digest": "6ced9ed9418111292352a633e55b9aa3b2aeef9b3c6e07ccaa15413b17ad388b",
+      "labels": 1809343,
+      "plans": 823
+    },
+    "32527": {
+      "digest": "4c317786b0b11b5eddcb642e8c100c1db000ec58d5a31cdf82e852dd4821daa9",
+      "labels": 7238888,
+      "plans": 1104
+    },
+    "34216": {
+      "digest": "e1fed3318d4d9f529dc84891feb863ad91aa8b80b17ebdbcaf61443d0bc16a02",
+      "labels": 1801544,
+      "plans": 699
+    },
+    "34443": {
+      "digest": "7c37402b3045102c2a942b5e1a29852d0744e99f11cbdd6765f4b5e161fe7409",
+      "labels": 1727066,
+      "plans": 721
+    },
+    "34536": {
+      "digest": "890a1a7c22c0e87b5d2da562992eff8658e45331cca99894c0bfd7fc30206362",
+      "labels": 2334346,
+      "plans": 747
+    },
+    "3594": {
+      "digest": "bbaf4a3aa25c718cf865272ded7c2f4089863058804f7456b690151136709b4a",
+      "labels": 4091455,
+      "plans": 843
+    },
+    "37060": {
+      "digest": "5f3edbb2234f3032b51874ad15e9a843dc5debd31a83abb9a12b8064824b63fe",
+      "labels": 2193103,
+      "plans": 779
+    },
+    "38294": {
+      "digest": "5a7ab863513e8c4628ffdbf6b86f384f505269a94599fa12c71d858240472fbe",
+      "labels": 2157750,
+      "plans": 807
+    },
+    "3837": {
+      "digest": "9bc514dd27cea41d2515922ac240c1b5dbd4d7073ec49ca9d951666b7cfc5d12",
+      "labels": 4247411,
+      "plans": 914
+    },
+    "38500": {
+      "digest": "de9b02a62229c3c28eb3ea818809be736a6f511389d3dd46ddb10c3abde23a5b",
+      "labels": 2742813,
+      "plans": 936
+    },
+    "39581": {
+      "digest": "fb93428f7749d04a7a83587b5653e075d7aca525d9ebfe527733cb913a036ae5",
+      "labels": 2802696,
+      "plans": 852
+    },
+    "4399": {
+      "digest": "e4cb44a97caba6b748a1a74e07169de0171334ced1d99e44ef76dca28527cfd6",
+      "labels": 1024357,
+      "plans": 665
+    },
+    "45517": {
+      "digest": "a0fe6c491a3bc4d98e4a59489f23f0162818e0ab2e8c092152a6ea4617f01195",
+      "labels": 7824686,
+      "plans": 1160
+    },
+    "49441": {
+      "digest": "c33537140d9edad13107075ea42524a6e727b11ab6df3d2a8648f2c4482019e1",
+      "labels": 3519536,
+      "plans": 849
+    },
+    "49528": {
+      "digest": "8ace323c939b9bee38c5293b7e414f4ea19b3da5cf939c7253062bd988b450b6",
+      "labels": 1297949,
+      "plans": 733
+    },
+    "49781": {
+      "digest": "5662d414c2b9ecea4b064a3b7e02d26c2bdb5798287173e2c7f3d4b677076509",
+      "labels": 5501629,
+      "plans": 1029
+    },
+    "50861": {
+      "digest": "d53fd991c766cf68dd5d49f4f16db5d8ece16d618c661989f9104f3a4745858d",
+      "labels": 1753161,
+      "plans": 866
+    },
+    "50955": {
+      "digest": "69d3e4626a1e24ee97dec3e7af2e0dd79d63d28faae7e4983199e18b0bedb92a",
+      "labels": 2361628,
+      "plans": 766
+    },
+    "51048": {
+      "digest": "b0e54f7b685812a69423021936cc410aa361322b5ace8e44dbdbde7199fadb0c",
+      "labels": 1720193,
+      "plans": 722
+    },
+    "51482": {
+      "digest": "fffe41e6ef0127f6cbf51c57318155ca6525dfed9d35fcc5528e22a9768fee04",
+      "labels": 1817798,
+      "plans": 747
+    },
+    "51487": {
+      "digest": "66973120d24ebb3c8e335225751b55e36f45667712e5d67e6aca73349661e95b",
+      "labels": 1932828,
+      "plans": 782
+    },
+    "51489": {
+      "digest": "7d7cb91c1b120f4e6ce47f7b6796957bdd89264a5f49144fb83a6b9c32cf0366",
+      "labels": 1932808,
+      "plans": 782
+    },
+    "51490": {
+      "digest": "4ac31d7ef3188217895262b5f18ccd9ce13183fb05b18a4668250f5e80c40ae1",
+      "labels": 1819220,
+      "plans": 698
+    },
+    "51492": {
+      "digest": "de4dd6d4955c34c79235572f5fbcf4ed59c3aa4540b20da310345ad6bc186213",
+      "labels": 1818516,
+      "plans": 699
+    },
+    "51501": {
+      "digest": "e4c995a501cb0ec239f13200e4119033b6a1c99a7fd475ae212efde4e94f443e",
+      "labels": 1815084,
+      "plans": 745
+    },
+    "51505": {
+      "digest": "fca07420dde9191e84bc75dc789f10d1b9ca131dac40a8cde02555859f8cddad",
+      "labels": 1933497,
+      "plans": 781
+    },
+    "51506": {
+      "digest": "8241f196434fd6d173df1b015df3757f3ed3f2581a30578bc06a4982ab7e3be6",
+      "labels": 1933095,
+      "plans": 782
+    },
+    "51851": {
+      "digest": "00c1b29e413eaa0033d10f701b4ab9637c46032a3c2bd03c75fb8ee8092d3aa4",
+      "labels": 1894795,
+      "plans": 704
+    },
+    "5256": {
+      "digest": "1cfe359790fed7bdc82774fc57a468fe019f9782c07688f4f99cb534a0b795b1",
+      "labels": 1163483,
+      "plans": 657
+    },
+    "53179": {
+      "digest": "aa432fe53405993f20c70f9f3c12de3c7a21da2a1b9bb0656c3b7ce08fe4df22",
+      "labels": 1833310,
+      "plans": 783
+    },
+    "53643": {
+      "digest": "d9d2944f8cc608735bc34b8abae35cb0bad7233915e7fcf2051620d31ee801ec",
+      "labels": 1510582,
+      "plans": 812
+    },
+    "54385": {
+      "digest": "0020a5ffb6028c1e7516dc3c01a2d31a84acf077a3d9e9ca867ba358ed285699",
+      "labels": 2954486,
+      "plans": 862
+    },
+    "55649": {
+      "digest": "f144072089e293df3e58ea6bfb09656d75a6899112a0723cbdf2033f686d6259",
+      "labels": 1636457,
+      "plans": 680
+    },
+    "5627": {
+      "digest": "358c8dd8315cb5b50ab5e4cfd90467583fe8e7717c4fc15899373fc8b1a1de49",
+      "labels": 1882493,
+      "plans": 691
+    },
+    "58375": {
+      "digest": "b091f38ec834e4701372d2eef2bbfbcd00ac1e3af853141471cb139a8e7b04b0",
+      "labels": 3023454,
+      "plans": 819
+    },
+    "59023": {
+      "digest": "e20b6bd406407a3eebd250529bb593858d4c2e62e8c5070f2f2e41bd95b202b2",
+      "labels": 6863168,
+      "plans": 1101
+    },
+    "59516": {
+      "digest": "a87bee6bd84230ce78cb75697f27183470c3c28768f4f94d07c5241ead58fa38",
+      "labels": 1087031,
+      "plans": 721
+    },
+    "59568": {
+      "digest": "238c4df3428c30acd24c8105f03cd48edb3f6501befb84670d29e3568e960ec3",
+      "labels": 2192773,
+      "plans": 931
+    },
+    "59625": {
+      "digest": "00157404e2187e0f9c924d2586449637d61415c0bd2252786bdc715d850826d1",
+      "labels": 5261944,
+      "plans": 1049
+    },
+    "59869": {
+      "digest": "19ef06a07465970da7e611e77a3dd34e622cd846e9a477104dd605bdd48fec54",
+      "labels": 1184687,
+      "plans": 672
+    },
+    "59870": {
+      "digest": "6ec91a1e9feecfaece173138bd594d4d0674e37bdd87778dd2d8f0a6adcb3ca2",
+      "labels": 2997223,
+      "plans": 875
+    },
+    "60114": {
+      "digest": "7aca35b93b531772c93dcfaf367a5e8eb78d45ba801cfea1706918f7048055a5",
+      "labels": 1969730,
+      "plans": 926
+    },
+    "60892": {
+      "digest": "3e71effdb657fb53a85307a535520f6c790a886ef8ca123ea6761aea82a2b804",
+      "labels": 1035895,
+      "plans": 625
+    },
+    "60986": {
+      "digest": "1fb4d7a21ec7f13a33a14586cce9afc8a4a8e1cbe4352789f45bc255347b5d60",
+      "labels": 2097536,
+      "plans": 765
+    },
+    "61363": {
+      "digest": "715743495af02df365a3f5226033b8c166a2a487ec9fa4d65a8df7fee10ad9e2",
+      "labels": 2875209,
+      "plans": 998
+    },
+    "7644": {
+      "digest": "e0bde2c5f5de2339c1276e7bd1cb3efcf820542f60f9cd3156afa0ff15a48acc",
+      "labels": 1141078,
+      "plans": 644
+    },
+    "9047": {
+      "digest": "4b24f5ee4f9ccb06f791c0e47c071a5b922aa644c1695d53a483856bc574368b",
+      "labels": 3738594,
+      "plans": 1002
+    }
+  }
+}

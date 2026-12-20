@@ -1,0 +1,257 @@
+{
+  "dependencies": {
+    "Single.active": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.algebra": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.approx": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.at_half": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.avoid_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.blend_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.blend_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.coin_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.common_small": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.costly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.cut_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.cut_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.dim_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.drop_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.expense_split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.first_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.fixed_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.height": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.hinge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.inactive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.level_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.level_cont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.level_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.line_inc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.line_max": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.lit_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.mass_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.mean_cont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.mix_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.monotone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.one_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.outside_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.piece": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.placement": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.plain_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.poly_cell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.round_all": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.rounded_expense": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.rounded_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.shared": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.simultaneous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.slope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.strict_or_gain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.triangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.triangle_strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.triangle_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Single.used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "sha256": "8abb9941386a88230495b65afa8bfdf1899bd996e606f9552a6230fec5152356",
+  "source": "Single.lean",
+  "toolchain": "leanprover/lean4:v4.33.1"
+}

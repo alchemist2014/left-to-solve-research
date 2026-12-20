@@ -1,0 +1,92 @@
+{
+  "comparisons": {
+    "100m": 52920,
+    "250m": 56946,
+    "250m-all": 59194,
+    "500m": 58218,
+    "full": 59404,
+    "individual": 42057
+  },
+  "index": "1fc808e284b741ae62dfc202b0e0cf71ff253d568758be806d3d4716bf4be8f9",
+  "sources": {
+    "deadline_audit/audit.hpp": "e9db5b547fd7ef906516a561942ae115fe05a07d29b23f7cf29e3c4bc0b5caab",
+    "deadline_audit/io.hpp": "a26d97d89eefd07ff7a92c1dbd77a0271db540705f9415d8e7862d6757b8bccb",
+    "deadline_audit/run.py": "16b758c6f12b682c2c22bb9936e68379bee140bf23180bfb6c78f389faec57c8",
+    "interval_audit/interval.hpp": "f9dee9c0585f34e206fa346cb98e50d9674ab00db142fe2aeefe3f62a3c37e91",
+    "interval_audit/map.hpp": "9b6189123b1a32c1e5f38d3fb2a44ee0dd85621baf25fed1e7ca2b01cea3876b",
+    "shared_audit/index.hpp": "03004a85f7fc6d1ea3919a2fe5b35fbcc537db1ae8fc15961b22500756e91d97",
+    "shared_audit/verify.py": "a3ae3a7483ea1dd3e1b87655522f06dcddf2c1222bf00dc4fef238c6c70996d7",
+    "staged/catalog.py": "ba79a27d739608c9ded27d8e7a96f886915344ade4fa38d2978195e06d2a8794",
+    "staged/forward.cpp": "7feafefa4729b42d392e002dbff7f15762763834ca71f690d15a89d8ac79fb18",
+    "staged_audit/replay.py": "af6b38fbe6fc64c3b9dd38c35b55d2a5dd15934f59e2072fa7d65d1f713bca5e",
+    "staged_audit/reverse.cpp": "56a1f163675699a72692a8499b5feaf79f3adcc336a21d5beb50dfbcefcb341c"
+  },
+  "tables": {
+    "100m": {
+      "additional": 531094,
+      "archive": "f696077b4dbcc141f36de2b5fd9c787a1467e78b6e0dd12cd62f3bdfdc6bcc60",
+      "budget": 20,
+      "points": 56160,
+      "positions": 2357330,
+      "reports": 304,
+      "states": 384786758,
+      "steps": 516807480,
+      "trips": 3660
+    },
+    "250m": {
+      "additional": 551338,
+      "archive": "42ea4178df7f27bb9d90a5d6141d0866c4552f02d4fe27501a51a2b00b71d17d",
+      "budget": 20,
+      "points": 58560,
+      "positions": 2991898,
+      "reports": 188,
+      "states": 375394262,
+      "steps": 506619554,
+      "trips": 3660
+    },
+    "250m-all": {
+      "additional": 71416205,
+      "archive": "cecde75fc104903526bc4a5430086eef364db3dcab72e23fa0144e5902160784",
+      "budget": 572680,
+      "points": 490791,
+      "positions": 215468704,
+      "reports": 188,
+      "states": 1788599858,
+      "steps": 2152140968,
+      "trips": 3660
+    },
+    "500m": {
+      "additional": 570303,
+      "archive": "f6fffbc97bd031b7b42806b05dfe53244c61bd33464ac4ca138b8e5331d48afb",
+      "budget": 20,
+      "points": 60281,
+      "positions": 3999158,
+      "reports": 156,
+      "states": 366181139,
+      "steps": 496254614,
+      "trips": 3660
+    },
+    "full": {
+      "additional": 579804,
+      "archive": "de3a30c017ae613e3cba85cdb1590e3adaaa5c3b7d045869509cf2f5e6cca35a",
+      "budget": 20,
+      "points": 60929,
+      "positions": 6289024,
+      "reports": 133,
+      "states": 345017640,
+      "steps": 473529902,
+      "trips": 3660
+    },
+    "individual": {
+      "additional": 470288,
+      "archive": "14088b051ae22736b843ae32092b9aabb625bae598b703c650b90c8c3478522d",
+      "budget": 20,
+      "points": 49944,
+      "positions": 1477126,
+      "reports": 533,
+      "states": 390231409,
+      "steps": 527170966,
+      "trips": 3660
+    }
+  }
+}

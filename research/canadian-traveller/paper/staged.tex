@@ -1,0 +1,559 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{ONLINE ROUTING\quad / \quad SHARED AND TRIP-SPECIFIC REPORTS}
+\usepackage{research}
+\hypersetup{pdftitle={Which roads must we check before we know the journey?}}
+\newcommand{\hopt}{h}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+
+\front{Which roads must we check before we know the journey?}{
+A traveller must reach a destination despite one possible road closure. A service buys reports before it learns the trip, then can ask $b$ further questions for that trip. We characterize every possible sequence of minimum common list sizes as $b$ varies. Computing a single entry is hard even when all terminal distances survive every deletion. If the lists must be nested, the sharp universal factors are $4$ for a fixed order and $\mathrm e$ in expectation. For a historical Puerto Rico network we certify the exact minimum at every allowance. Five trip-specific questions reduce the required shared list from 188 to 76. Keeping one order costs at least three extra reports in the worst case, and three suffice.}
+
+\section{What one more question buys}
+
+The experiment uses all 3,660 ordered trips among 61 historical sites. A report states whether an interval on one road chain is clear. Its range is 250 metres, with any single segment allowed. For every feasible trip we require a distance at most twice that of a traveller told the road status at the start. This requirement applies separately to clear roads and each possible single closure.
+
+\begin{center}
+\begin{tikzpicture}[x=.51cm,y=.019cm,font=\sffamily\small]
+\foreach \y in {0,50,100,150,200} {
+ \draw[Slate!25] (0,\y)--(25,\y);
+ \node[left,text=Slate] at (0,\y){\y};}
+\foreach \x in {0,5,...,25}
+ \node[below,text=Slate] at (\x,-3){\x};
+\node[anchor=west,text=Night] at (0,229) {Minimum shared questions};
+\node[text=Slate] at (12.5,-43) {Trip-specific allowance $b$};
+\draw[Ocean,line width=1pt] (0,188) -- (1,156) -- (2,132) -- (3,112) -- (4,92) -- (5,76) -- (6,64) -- (7,53) -- (8,42) -- (9,35) -- (10,29) -- (11,25) -- (12,21) -- (13,17) -- (14,14) -- (15,12) -- (16,10) -- (17,8) -- (18,7) -- (19,6) -- (20,5) -- (21,4) -- (22,3) -- (23,2) -- (24,1) -- (25,0);
+\foreach \x/\y in {0/188,1/156,2/132,3/112,4/92,5/76,6/64,7/53,8/42,9/35,10/29,11/25,12/21,13/17,14/14,15/12,16/10,17/8,18/7,19/6,20/5,21/4,22/3,23/2,24/1,25/0}
+ \fill[Ocean] (\x,\y) circle(1.65pt);
+\foreach \x/\y in {0/188,5/76,10/29,17/8} {
+ \fill[Clay] (\x,\y) circle(2.2pt);
+ \node[above right,text=Clay] at (\x,\y) {\y};}
+\end{tikzpicture}
+\end{center}
+
+The first extra question replaces 32 shared questions. The last replaces one. This tapering pattern is specific to the instance. In general even a long run of small gains can precede a large one.
+
+These are exact information counts under an idealized model. The data do not describe present road conditions, and the calculation gives no travel or emergency advice.
+
+\newpage
+\section{What the traveller knows}
+
+Let $G$ be a finite road graph with positive rational lengths. A physical link permits one or both directions. Each request is an ordered pair $(s,t)$ of distinct designated vertices with finite clear distance $D$. Before the trip, at most one link is closed in every permitted direction. At a vertex the traveller observes all incident links. For each world in which the trip remains possible, the total length must be at most $g$ times the actual shortest distance, for rational $g\ge1$.
+
+A report concerns an interval of physical links on a chain. The chains partition the physical links. Each chain is a simple path with distinct retained ends. Every internal vertex is a nonterminal incident only to its two path links. Reports follow segment boundaries. A nonnegative rational range limit applies to the total length, except that every singleton is allowed. Individual reports correspond to range zero.
+
+Each answer says whether all covered links are open. A shared list is chosen before the request. Thereafter one may ask up to $b$ further questions for the request, before setting out. Write $h_b$ for the smallest shared list sufficient for every request. A negative answer permits a shortest route avoiding that entire chain, since no simple route can use it and there is no second failure. Therefore we need only specify the questions on the all-clear transcript, stopping on the first negative answer. This also allows adaptive questioning.
+
+\begin{lemma}\label{first}
+For fixed questions, a request is served precisely when some simple clear path of length at most $gD$ has all its \emph{late} links covered. A step from $u$ along link $e$, after travelling length $L$, is late if
+\[
+             D_e<\infty,\qquad L+d_e(u)>gD_e.
+\]
+Here $d_e$ is distance to $t$ without $e$ and $D_e=d_e(s)$.
+\end{lemma}
+\begin{proof}
+In a valid clear execution, give every visited vertex except $s$ the parent from which it was first reached. The path to $t$ in this tree has every prefix no longer than the first arrival at its end. For a step to a child, the tail is visited before the child. A closure of their unreported link would be indistinguishable until arrival at that tail, before observing statuses there. Even the earliest arrival allowed by the tree prefix must then permit recovery. Conversely follow the path, taking an informed completion if a planned step is closed. An off-path deletion cannot shorten the benchmark.
+\end{proof}
+
+The first-entry tree matters. Erasing a loop in chronological order can retain an edge used only after visiting its head, which invalidates the indistinguishability argument. The companion allocation study gives a polynomial algorithm for finding the shortest admissible path and its extra reports once a shared list is fixed.
+
+\newpage
+\section{Exactly which sequences are possible?}
+
+Suppose $r$ requests have been specified. We can move a single common report into every private list. In the opposite direction, we can promote one report from each private list to the shared list. Hence
+\[
+          1\le h_b-h_{b+1}\le r \quad\text{if } h_b>0 .
+\]
+Eventually $h_b=0$, since one can check all links privately.
+
+\begin{theorem}\label{shape}
+Fix rational $1\le g<3$ and positive $r$. Every sequence of integers
+\[
+ H_0>H_1>\cdots>H_m=0,\quad m\ge1,\qquad H_j-H_{j+1}\le r
+\]
+is the profile $(h_0,\ldots,h_m)$ of $r$ requests into one destination with individual reports. The network is simple, undirected, bipartite and unweighted. All terminal distances survive every single deletion. For $1<g<3$ the reverse requests and all pairs between sources can be included without changing the profile.
+\end{theorem}
+
+\subsection{Counting before building the graph}
+Use sources $s_1,\ldots,s_r$ and a target $t$. For each request there are choices $j=0,\ldots,m$. Choice $j$ needs reports on two sets of late links
+\[
+           j \text{ links private to this source},\qquad
+           H_j \text{ links in the shared tail of choice }j.
+\]
+Private links are disjoint across sources but can still be bought in the common list. Shared tails of different choices are disjoint and contain no private link. We will realize these requirements, allowing different private copies and possibly additional alternatives requiring at least $m$ private links.
+
+At allowance $b\le m$ choose $j=b$ for everyone and buy its tail. This gives $h_b\le H_b$. For the lower bound fix witnesses for all requests and count any additional alternative as choice $m$. Let $j$ be the \emph{smallest} choice used.
+
+\begin{itemize}
+\item If $j\le b$, its own request needs at least $H_j+j-b\ge H_b$ common links. Each intervening drop is at least one.
+\item If $j>b$, the witnesses together use at least $rj+H_j$ distinct late links. Even spending all $rb$ private reports leaves $r(j-b)+H_j\ge H_b$, since no drop exceeds $r$.
+\end{itemize}
+
+In particular the drops may occur in any order. A constant or increasing marginal benefit is just as possible as a decreasing one.
+
+\newpage
+\subsection{Construction when \texorpdfstring{$1<g<3$}{the stretch exceeds one}}
+
+Choose an integer $A\ge2$ sufficiently large that, writing $D=A+H_0$,
+\[
+                      3A>gD,\qquad (g-1)A\ge\max\{4,2H_0\}.
+\]
+An arm of length $n\ge2$ is a series of blocks of lengths two and three summing to $n$. Each block consists of two internally disjoint paths of its length. Every arm survives a deletion at the same distance. Even discovering a failure at the last possible step costs at most four extra steps by returning to the block entrance.
+
+Make a hub $u_j$ with a separate path of length $H_j$ to $t$, identifying $u_m$ with $t$. This path is the shared tail for choice $j$. For each source $s_i$ put an arm of length $D-j-H_j$ followed by $j$ ordinary links to $u_j$. The arm length is at least $A$. Join all sources to a further vertex $w$ by separate arms of length $A$. All interiors are distinct unless explicitly identified.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick,
+ pt/.style={circle,draw=Night,inner sep=2.5pt,fill=white,font=\small},
+ captext/.style={text=Slate,font=\sffamily\small}]
+\node[pt] (x) at (0,.8){$s_i$};
+\node[pt] (y) at (0,-.8){$s_l$};
+\node[pt] (u) at (7,0){$u_j$};
+\node[pt] (t) at (11.3,0){$t$};
+\foreach \p/\z in {x/.8,y/-.8}{
+ \draw[Slate,double,double distance=1.6pt] (\p)--(4.1,\z);
+ \draw[Clay,line width=1.4pt] (4.1,\z)--(u);
+ \fill[Slate] (4.1,\z) circle(2pt);}
+\draw[Ocean,line width=1.6pt] (u)--(t);
+\node[captext] at (2.15,1.18){Safe arm};
+\node[captext,text=Clay] at (5.72,1.18){$j$ private links};
+\node[captext,text=Ocean] at (9.22,.44){$H_j$ common links};
+\node[captext] at (5.7,-1.43){One choice with $0<j<m$. The sources can also use the other choices.};
+\end{tikzpicture}
+\end{center}
+
+All sources lie in one parity class and all their direct paths to $t$ have length $D$. These parities extend consistently over the arms and tails. Source pairs are at distance $2A$ via $w$. Every source can reach $t$ by at least two edge-disjoint direct paths. Thus the graph has the stated simplicity, parity and distance properties.
+
+Any simple path to $t$ that changes its choice has to pass through another source. It then uses at least three arms, so it is too long. After a failure in the private links or the shared tail, reaching $t$ from the discovery point requires first reaching a source through a full arm. Counting the entry arm and a further distance $D$, the total is at least $2A+D>gD$.
+
+The reverse trip can use choice zero. A failure before its arm costs at most $2H_0$ extra by returning to $t$. The arms also suffice on trips through $w$. This proves the desired counts.
+
+\newpage
+\subsection{Construction for exact shortest distance}
+
+Now take $g=1$ with only the $r$ listed requests into $t$. Use $D=H_0+2$ and layers $0,\ldots,D$, with sources at level zero and $t$ at level $D$. The shared tail for $j$ runs from $u_j$ at level $D-H_j$ to $t$, as before. Each link joins consecutive levels. A shortest path into $t$ must always advance one level.
+
+For each $i,j$, build a separate approach from $s_i$ ending at level $D-j-H_j$. Every layer of this approach after the source has two vertices, and successive layers are joined completely. The following rules specify the final pair of vertices.
+
+\begin{itemize}
+\item For $j\ge1$, each vertex of the pair has its own chain of $j$ private links to $u_j$.
+\item For $j=0$, the first vertex is $u_0$ itself. Give the other vertex a private path of $H_0$ links to $t$.
+\end{itemize}
+
+Until reaching the pair, every next step has a substitute into the same layer. After reaching the pair there is just one increasing continuation. Every step of that continuation is late, since a missing link forces some backward movement. The additional option at zero uses $H_0\ge m$ private links, as allowed in the counting argument.
+
+The construction is bipartite by levels, and a deletion preserves each source-to-target distance because two choices are edge-disjoint. To check source pairs, a shortest path can first meet the approaches of a different source at $u_0$, at depth $D-H_0=2$. No connection between sources is closer. Both approaches to $u_0$ have two edge-disjoint paths ending there, so these distances also survive. This proves Theorem~\ref{shape}.
+
+\topic{The zero profile}
+For $g>1$, a star of separate safe arms joining every terminal to a centre gives $h_0=0$ once $(g-1)A\ge4$. In the simple unit and distance-preserving setting with $g=1$, the zero profile is impossible for any nonempty request list. A shortest path's final link is late because its deletion preserves the benchmark and removes the only one-step completion.
+
+\topic{Tests}
+Direct searches on 112 unit graphs at $g=1,2$ reproduced 396 profile entries. They cover every order of up to three positive drops of sizes up to $r$ for $r=1,2,3$. The tests delete physical links, generate inclusion-minimal sets of late steps, then enumerate shared purchases after spending the available private reports.
+
+\newpage
+\subsection{Adding every pair at exact distance}
+
+\begin{corollary}\label{all}
+At $g=1$ the same positive profile can be realized on all ordered pairs of $r+1$ terminals with the sole change $h'_0=H_0+r$. In particular $h'_b=H_b$ for $1\le b\le m$.
+\end{corollary}
+\begin{proof}
+The approach of choice zero has length two. Write $a_i,b_i$ for its first-layer pair. They are both adjacent to $u_0$. Add just one new vertex $w$ at level zero and join it to every $a_i,b_i$. This changes no increasing path from a source to $t$. Between distinct sources distance remains four, with two edge-disjoint shortest paths via $u_0$ and $w$. A source-to-source trip now needs only its last step reported. On its two middle steps the traveller can switch the intermediate vertex, or the last neighbour of the destination.
+
+For an allowance $1\le b\le m$, buy the same tail $H_b$ as in the forward construction. The reverse trip from $t$ to $s_i$ uses this tail followed by one of the two private paths of length $b$ and then the layered approach in reverse. The first step of the private path has a twin at the hub. Ask in advance about the remaining $b-1$ private links of the chosen path and the final link into $s_i$. Every intermediate step on the layered portion has a substitute. Any substitution occurs after a failure, so a shortest completion can then be taken on the clear remainder. The reverse trip therefore fits exactly the same allowance. So do the trips between sources. The original forward lower bound still applies.
+
+At zero, every source needs at least one purchased incident link because a last step into it is always late. These $r$ links are distinct, and they cannot pay for any late step of a forward geodesic. On an increasing path from a source the only such incidence is the first link, which is observed for free. Hence at least $H_0+r$ reports are necessary.
+
+Buy the tail of choice zero and the links $a_i s_i$. The forward paths use choice zero. Returning through $u_0$ to $a_i$, the traveller can switch to $b_i$ if necessary. The last link is covered on the clear path, as it is on trips between sources. This attains $H_0+r$.
+\end{proof}
+
+\topic{A small example}
+Take three sources and $(H_0,H_1,H_2,H_3)=(5,4,1,0)$. For the three requests into $t$ the first private check saves one common check, while the second saves three. Requiring all twelve ordered requests in the augmented graph changes the profile to $(8,4,1,0)$. The three extra initial checks are each a last link into a different source.
+
+The finite tests also cover the augmented construction on 56 graphs with 558 ordered requests and 198 profile entries.
+
+\newpage
+\section{The cost of keeping one order of reports}
+
+An agency that gradually loses the ability to ask extra questions might want to keep the common checks already in place. Require a single nested family $S_{b+1}\subseteq S_b$ serving every allowance $b$. It is equivalent to one order of the shared checks with a stopping point for each allowance. Write $S_b=\varnothing$ when $h_b=0$.
+
+\begin{theorem}\label{bidding}
+One can always choose a nested family with $|S_b|\le4h_b$ for all $b$. A random nested family can attain $\mathbb E|S_b|\le\mathrm e h_b$ for each fixed $b$. These two constants are sharp for every $1\le g<3$ even on simple bipartite unit graphs preserving all terminal distances, with every ordered pair required.
+\end{theorem}
+
+The constants and the bidding comparison are classical. See \href{https://www.cs.ucr.edu/~neal/Chrobak08Online.pdf\#page=3}{Chrobak, Kenyon, Noga and Young, \emph{Incremental Medians via Online Bidding}}. The point here is to force the bidding obstruction with feasible road journeys. The following proof includes the numerical bounds. There is no efficiency assertion for choosing optimal lists.
+
+\subsection{Upper bounds}
+Group the positive $h_b$ in bins $(a^{j-1+U},a^{j+U}]$ for $j\in\mathbb Z$, with $a>1$. For each nonempty bin take an optimal list for its smallest $b$. Use the union of this list and all lists from cheaper bins at every allowance in the bin. This serves the allowance by monotonicity, and produces a nested family.
+
+For $h_b$ in a bin with right endpoint $x$, the size is at most
+\[
+               x+x/a+x/a^2+\cdots=\frac{a}{a-1}\,x.
+\]
+Take $a=2,U=0$ for the factor four. For the expected bound use $a=\mathrm e$ and a single $U$ uniform on $[0,1)$. Then $\log(x/h_b)$ is uniform on this unit interval up to endpoints. Hence $\mathbb E(x/h_b)=\mathrm e-1$, proving the second guarantee. Every realization serves every request, whatever the outcome of the random choice.
+
+\subsection{A road graph forces bids}
+Fix integers $m\ge1$ and $M\ge2$. Use the construction for $H_j=M(m-j)$ and $r=Mm$. Inspect the nested lists in order $S_{m-k}$ for $k=1,\ldots,m$. They only grow. For each $q=1,\ldots,m$ activate the integer $q$ when at least $(M-1)q$ links of the shared tail for mode $m-q$ have been selected. Also activate $m$ if at least $(M-1)m$ private links have been selected in total.
+
+\newpage
+At stage $k$ some active value is at least $k$. If every source has a private link in the common list then $m$ is active. Otherwise consider a source without any. Its chosen route has $j\le m-k$ private links, which rules out the extra exact-distance option. With $q=m-j\ge k$, at most $q-k$ supplemental checks remain for this tail. At least
+\[
+                      Mq-(q-k)=(M-1)q+k
+\]
+of its links must be shared. Activation persists, and the sum of the distinct active integers is at most $|S_{m-k}|/(M-1)$ by disjointness.
+
+Emit a bid each time the running maximum of active numbers increases, including its first value. This is one increasing bid sequence ending at $m$. For threshold $k$ the sum of bids up to the first bid at least $k$ is at most $|S_{m-k}|/(M-1)$. The extraction holds separately for every realized family. For $g=1$ with every ordered pair required, take $m\ge2$, use Corollary~\ref{all} and scan just $k=1,\ldots,m-1$ so the altered zero allowance never enters. Truncate each emitted bid to $m-1$ and discard repeats. The bidding argument below denotes the resulting largest threshold by $m$ again. Dividing by $k$ converts any size guarantee into a bidding guarantee at most $M/(M-1)$ times as large.
+
+\subsection{Why the factors cannot improve}
+Write $a_1<\cdots<a_p=m$ for the positive integer bids and $B_i$ for the cumulative costs. Suppose the deterministic ratio is bounded by $c<4$ for arbitrarily large $m$. Then $a_1\le c$ and $B_{i+1}\le c(a_i+1)$ for $i<p$ by testing the threshold $a_i+1$. Fix $c<c'<4$. Once $a_i$ exceeds a constant depending only on these two numbers, $B_{i+1}\le c'a_i$. Thus $y_i=B_i/a_i<c'$ and
+\[
+ y_{i+1}-y_i\ge 1+\frac{y_i}{c'-y_i}-y_i
+    =\frac{y_i^2-c'y_i+c'}{c'-y_i}\ge 1-c'/4>0.
+\]
+This bounds the number of bids after that point. Before it the increasing integers give a bounded count too. Since every next bid is at most $c(a_i+1)$, the sequence cannot reach arbitrarily large $m$.
+
+For the randomized lower bound draw $X$ with density $1/x^2$ on $[1,m)$ and mass $1/m$ at $m$, independently of the list. Use threshold $\lceil X\rceil$. For fixed bids let $a_0=1$. The probability of paying bid $a_i$ is $1/a_{i-1}$, including the first bid. Thus the expected cost is at least
+\[
+           \sum_{i=1}^p \mathrm e\log(a_i/a_{i-1})
+                 =\mathrm e\log m,
+\]
+since $z\ge\mathrm e\log z$. The expected threshold is at most $\log m+2$. This lower bound on the ratio of expectations survives any distribution of bid sequences. Some threshold therefore has at least this ratio of expected cost to threshold. Letting $M$ and then $m$ grow proves Theorem~\ref{bidding}.
+
+\newpage
+\section{Fixing the private budget does not make planning easy}
+
+\begin{theorem}\label{hard}
+For every fixed integer $b\ge1$ and fixed rational $1\le g<3$, deciding whether $h_b$ is at most a given number is NP-complete, even with individual reports on simple bipartite unit graphs, all ordered pairs of $n$ terminals, and all terminal distances unchanged under each deletion. For any fixed $0<\epsilon<1$ it is NP-hard to approximate $h_b$ within $(1-\epsilon)\log n$ for large $n$.
+\end{theorem}
+\begin{proof}
+Membership follows from Lemma~\ref{first}. Reduce from Set Cover on $r$ elements, ignoring empty sets, assuming the union covers the universe, and duplicating each set to give every element at least two choices. Write $U_j$ for the resulting sets and $\tau$ for the unchanged optimum. Use terminals $s_i$ for the elements and one target $t$. Each set has a hub $u_j$ with its own path of $B=b+1$ links to $t$.
+
+\topic{Positive slack}
+When $g>1$ take $A$ as before with $H_0$ replaced by $B$. Join $s_i$ by separate arms of length $A$ to $w$ and to the hubs with $i\in U_j$. The same argument as in Theorem~\ref{shape} gives source distances $2A$, distance $A+B$ to $t$, bipartiteness and robustness to one deletion. Every admissible clear path to $t$ has to use an incident hub and all $B$ links of its tail are late. Thus each element requires at least one shared link on an incident tail, giving a set cover. Buying the first link out of every hub in a minimum cover suffices, since $b$ private checks complete the chosen tail. All reverse and source-to-source trips work without reports.
+
+\topic{Exact distances}
+Give each $s_i$ two private neighbours. Join both to all incident hubs and two auxiliary vertices $w,w'$. All sources, hubs and auxiliary vertices have the same parity, and the tails have the same length. Source distances are four, and distances to $t$ are $2+B$. Every pair has two edge-disjoint shortest paths.
+
+Again a shortest path to $t$ uses an incident hub, with all $B$ tail links late. Buy the link nearest the hub in every chosen tail. On a forward trip ask before departure about the remaining $b$ links of a chosen tail, then take two steps to its hub. A failed second step allows a change of hub after the failure becomes known. For a reverse trip via the same hub, the first link is observed at $t$. Check the $b-1$ remaining unreported tail links beyond it and the final step into $s_i$. The step from hub to neighbour has a twin. Between sources use $w$ and check only the final link. A failed intermediate step can be replaced via $w'$ or the other neighbour. In all cases a failure visible at departure permits an informed shortest route.
+
+Thus $h_b=\tau$ and a cover can be extracted with size at most the common list size. Since $n=r+1$, the approximation claim follows from the \href{https://www.dsteurer.org/paper/productgames.pdf\#page=4}{Dinur-Steurer Set Cover bound, Corollary 1.5}, using $(1-\epsilon)\log(r+1)\le(1-\epsilon/2)\log r$ for large $r$.
+\end{proof}
+
+\newpage
+\section{Certifying a minimum in a large network}
+
+Here and below let $g=2$ and return to chains and interval reports. We first describe the proofs of lower bounds. They only need to give necessary conditions for a successful purchase. Upper bounds always use legal physical intervals, with every witness path checked separately.
+
+\subsection{A chain can be priced by the number of required intervals}
+For request $i$ combine each through direction of a chain $C$ into a directed arc $a$ with starting vertex $u$. Between retained vertices, deleting any one link of $C$ has the effect of deleting the whole chain. Put $D_{iC}$ and $d_{iC}(u)$ for the resulting distances. A discovery $z$ units along the chain, after entering it at elapsed length $L$, allows a best possible total length
+\[
+                       L+2z+d_{iC}(u)
+\]
+when reversal of the prefix is permitted. If it is forbidden the traveller is stranded. When $D_{iC}=\infty$ no check is compulsory there for this trip. Otherwise late positions form a suffix in traversal order, growing as $L$ increases.
+
+Let $k_i(a,L)$ be the fewest reports covering this entire suffix, before any common purchases. It can be found by scanning from the far end, packing as many consecutive positions as permitted into each report. A report covering the last position can be replaced by one extending maximally toward the first without losing coverage, proving the rule inductively. Equivalently use a dynamic program minimizing over the last interval of each prefix in this scan.
+
+\topic{Levels}
+If $k_i(a,L)=k$, call the levels $(C,0),\ldots,(C,k-1)$ required on this arc. These levels refer to counts, so opposite directions share the \emph{same} names even if they would require different physical intervals. A simple path uses a chain at most once. Let $E_i$ be the set of its required levels, over all arcs.
+
+If a common list buys $x_C$ reports on $C$, mark its first $x_C$ levels as purchased, writing $X$ for their union. A trip using $q_C$ further reports there must satisfy $k_i(a,L)\le x_C+q_C$. Consequently for suitable simple paths
+\begin{equation}\label{necessary}
+                     |E_i\setminus X|\le b\qquad\text{for every }i.
+\end{equation}
+This implication deliberately forgets which intervals are physically compatible. Any lower bound obtained from it holds for the more restrictive physical problem.
+
+\newpage
+\subsection{Integer prices and split cases}
+
+Split the possible tuples of witness paths in two by asking whether one named level belongs to $E_i$ for a named request. Further splits are allowed. The leaves cover all possibilities, including every optimal schedule. Prices may differ between leaves.
+
+On one leaf, assign nonnegative integer tolls $p_{ix}$ for request $i$ and level $x$, writing $p_i^*=\max_x p_{ix}$. We may use any subset of requests. Let $0\le f\le b$. For each priced request certify a value $v_i$ such that every path of length at most $2D_i$ satisfying its branch conditions pays at least $v_i$ even after removing its $f$ largest tolls, or all tolls if fewer.
+
+\begin{lemma}\label{cert}
+For any positive integer $Q$, every list admitting witnesses in this leaf has size at least
+\[
+ \left\lceil
+ \frac{\displaystyle\sum_i(v_i-(b-f)p_i^*)-
+          \sum_x\left(\sum_i p_{ix}-Q\right)_+}{Q}
+ \right\rceil.
+\]
+Thus one may take the smallest certified lower bound over the leaves.
+\end{lemma}
+\begin{proof}
+By \eqref{necessary}, the missing levels of each path can remove at most $f$ tolls covered by the certificate and up to $b-f$ more, each at most $p_i^*$. Hence the toll on its purchased levels is at least $v_i-(b-f)p_i^*$. Summing, each purchased level contributes at most $Q$ plus its indicated excess. Charge that excess once even if it is absent. Finally $|X|$ is at most the common list size.
+\end{proof}
+
+\topic{Sparse prices}
+A leaf names a set of chains. On these chains unlisted tolls are zero. On all other chains request $i$ has a single default toll on every level. The sum of the default tolls may not exceed $Q$, so only explicitly priced levels can contribute excess. This lets a short file specify a price on almost every road.
+
+\topic{One certificate for many allowances}
+With no splits and $f=0$, choose one toll per request and chain, independent of the level. Taking $Q$ as the maximum total toll on any chain removes the excess. For any $b$ one can omit requests with negative contributions, giving
+\[
+              h_b\ \ge\ \left\lceil \frac{\sum_i (v_i-bp_i^*)_+}{Q}\right\rceil .
+\]
+This simple version suffices for the entire range $8\le b\le25$.
+
+\newpage
+\section{Checking a lower price without a route catalogue}
+
+We describe the integer search ruling out a charge below $v_i$. The path constraints for a given chain reduce to bounds $\ell_C\le k\le u_C$ on the number of required levels, taking $k=0$ for a chain not used. In particular $\ell_C>0$ makes the chain compulsory.
+
+For a proposed count $k$ on arc $a$, the latest entry time $\lambda(a,k)$ with at most $k$ required levels is obtained by looking up the position at which the $(k+1)$st interval becomes necessary in the scan. If that position corresponds to a reversible prefix of length $z$,
+\[
+                   \lambda(a,k)=2D_{iC}-2z-d_{iC}(u).
+\]
+It is impossible if the position cannot be recovered from. If the next level never arises, or the trip is disconnected by the deletion, there is no constraint beyond the clear limit $2D_i$. Allow an earlier crossing at the quoted price even if it actually needs fewer levels. This relaxation preserves every valid witness.
+
+\topic{Reverse labels}
+Start at the target with latest time $2D_i$, remaining toll budget $v_i-1$, all $f$ waivers available and no compulsory chain used. When prepending arc $a=(u,v)$ of length $w$ to a label with time $T$, try $\ell_C\le k\le u_C$ up to the number of possible levels. The new latest time is
+\[
+                        \min\{T-w,\lambda(a,k)\}.
+\]
+For each permitted number of waivers used here, subtract the sum of the first $k$ tolls less the largest waived ones. Mark a compulsory chain as seen and forbid its repetition. Discard a negative balance and any latest time below the clear distance from the source. Stop on reaching the source and never return to the target.
+
+\topic{Why pruning is safe}
+For a fixed vertex, seen set and waiver count, a label with at least as much time and money dominates. In descending order of remaining money we need only retain the best time seen there. For a fixed number of waivers, the sum after removing the largest tolls cannot decrease as a level is added. Once $T-w$ is attainable, larger counts cannot help. Extra waivers spent only on those later levels can instead be left unused. The implementation stores times relative to the clear distance from the source.
+
+A true counterexample to the price bound appears in this search or is dominated. Reaching the source with all compulsory chains seen rejects the certificate. Some relaxed walks could also cause rejection, which is harmless for a proof of a lower bound. No completeness of our method for finding useful prices is asserted.
+
+\newpage
+\section{The historical network}
+
+The underlying January 2018 map has 984,579 vertices and 1,019,101 physical road segments. We used simplified direction permissions and integer centimetres. The 61 distinct sites come from a historical hospital inventory. All ordered pairs are tested. Pruning nonterminal dead ends and contracting chains without a site or exit leaves 61,067 retained vertices and 94,259 chains containing 572,680 segments. We retain reversal costs and restrictions at each physical position.
+
+We use the same graph and observation model as the companion shared-list study. No observed storm closures enter this calculation. We now allow private questions and optimize the common list anew at each allowance. The following table does not impose nesting.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+$b$ &0&1&2&3&4&5&6&7&8&9&10&11&12\\
+$h_b$ &188&156&132&112&92&76&64&53&42&35&29&25&21\\
+\midrule
+$b$ &13&14&15&16&17&18&19&20&21&22&23&24&25\\
+$h_b$ &17&14&12&10&8&7&6&5&4&3&2&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Feasibility}
+At zero we use the independently checked common list from the shared-list study. The archive includes one path for each request with no common reports, requiring at most 25 private reports. At intermediate allowances we keep those paths when their private cost already fits. The 24 shared schedules specify 2,326 overrides with concrete paths and 6,804 supplemental intervals. We recompute the costs of the retained paths and the late positions and coverage of every override. These witnesses prove feasibility, with no requirement of minimum clear length.
+
+\topic{The lower bound from eight onward}
+In the single table \code{chain8.json.gz} ten requests have 15,501 positive threshold prices, with $Q=10{,}000{,}000$. After subtracting the allowance and dropping negative contributions, the numerators at $b=8,\ldots,12$ are
+\[
+ 413{,}006{,}657,\quad343{,}006{,}657,\quad284{,}268{,}742,\quad
+ 244{,}268{,}742,\quad204{,}268{,}742.
+\]
+Their quotients round upward to $42,35,29,25,21$. The same calculation gives $17$ at 13, and at every larger allowance the ceiling still matches the schedule. The check uses no trip frequencies, candidate path family or floating point prices.
+
+\topic{Interpretation}
+A question is one perfectly reliable piece of road information in this model. Counting it says nothing about the number of sensors, personnel, calls or actual observations needed to obtain it.
+
+\newpage
+\section{The seven smaller allowances}
+
+For $1\le b\le7$, the archived branch certificates use $Q=10{,}000{,}000$ throughout. In the table a waiver leaf has $f=b$ and all other leaves use $f=0$. Each claim concerns one trip within one leaf. The final column is the smallest numerator in Lemma~\ref{cert} over the leaves, before rounding.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$b$ & Minimum & Leaves & Waiver leaves & Claims & Explicit tolls & Numerator\\
+\midrule
+1 &156 &11&2&502&79,595&1,550,057,876\\
+2 &132 &10&5&515&83,599&1,310,999,980\\
+3 &112 &14&1&559&88,819&1,110,019,855\\
+4 &92  &15&1&571&94,657&910,232,584\\
+5 &76  & 6&0&169&27,795&750,113,317\\
+6 &64  &10&0&220&35,100&630,062,625\\
+7 &53  & 8&0&175&25,953&520,007,960\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example the weakest leaf at seven gives only $52.000796$. This still rules out 52. The seven trees together involve 74 leaves, 2,711 claims, 435,518 explicit tolls and 430,813,957 processed labels in the reverse checker.
+
+\subsection{Finding prices and schedules}
+
+For discovery, start with a small collection of path witnesses per request. Give each level one variable for whether a common report is available there. Choose a path per request and allow up to $b$ of its levels to be missing. The resulting integer program suggests common counts. A restricted family might make the problem harder, while replacing positions with counts can make it easier. Thus this optimization alone proves neither inequality.
+
+For candidate lower bounds, solve a continuous relaxation, convert the resulting prices into integers and look for a cheaper path on the entire graph. Add the violating path and repeat. At a stalled search, try a split on a level whose use differs between promising paths. A cheap integer solution on a subset of requests can expose which omitted request to price next. In particular this was useful for the two-question case.
+
+For schedules, search over physical coverage instead, reusing the routes and looking for improvements after replacing a few common reports. The upper check reconstructs all late steps from the physical map. The verification package needs neither the discovery solver nor any assumptions about the quality of those heuristics.
+
+\newpage
+\section{The price of a single order on this network}
+
+Theorem~\ref{bidding} gives a worst-case guarantee across networks. We now ask how much keeping one order costs on the historical network. For a deterministic nested family put $x_b=|S_b|$, take $S_{25}=\varnothing$, and write
+\[
+  D=\max_{0\le b\le25}(x_b-h_b),\qquad
+  R=\max_{0\le b<25}x_b/h_b .
+\]
+Here $D$ measures the largest number of extra reports and $R$ the largest factor. Routes may change with $b$.
+
+\begin{theorem}\label{nested-frontier}
+For the historical network and the 250 metre rule, the nondominated pairs $(D,R)$ are exactly
+\[
+                    (3,18/17)\qquad\text{and}\qquad(9,197/188).
+\]
+In fact $R<18/17$ requires at least 197 common reports at allowance zero.
+\end{theorem}
+
+\begin{proof}
+The two orders below attain the stated pairs. For $14\le b\le25$ both orders use exactly $h_b$ reports.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrrrrrrrr@{}}
+\toprule
+$b$ &0&1&2&3&4&5&6&7&8&9&10&11&12&13\\
+\midrule
+$h_b$ &188&156&132&112&92&76&64&53&42&35&29&25&21&17\\
+Fewest extra &191&158&134&115&95&76&64&53&43&36&30&26&22&18\\
+Best factor &197&162&138&117&95&77&65&54&42&35&29&25&21&17\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each order the verifier checks that each list is the prescribed prefix. It replays all baseline paths and 3,828 path overrides on the physical map.
+
+The certificates below exclude the two respective systems of caps
+\[
+ \begin{array}{ll}
+ \mathrm{I}. & x_b\le h_b+2\qquad(0\le b<25),\\[2pt]
+ \mathrm{II}.& x_0\le196,\qquad
+ x_b\le\left\lfloor(18h_b-1)/17\right\rfloor\quad(1\le b<25).
+ \end{array}
+\]
+Thus $D\ge3$. If $R\ge18/17$, the first order weakly dominates the family. Otherwise the second obstruction gives $x_0\ge197$, whence $D\ge9$ and $R\ge197/188$. The second order then weakly dominates the family.
+\end{proof}
+
+\topic{Using the two orders}
+Allowing a maximum excess of three through eight gives minimum factor $18/17$. At nine the minimum changes to $197/188$. The first order attains its factor with an initial list of 191. Even an initial list of 196 cannot improve that factor.
+
+\begin{center}
+\begin{tikzpicture}[x=.92cm,y=1cm,font=\sffamily\small]
+  \node[anchor=west,text=Night] at (-2,2.55) {Minimum factor by allowable excess};
+  \fill[Mist] (-.36,.08) rectangle (2.36,2.25);
+  \node[align=center,text=Slate,font=\sffamily\footnotesize] at (1,1.2) {No feasible\\order};
+  \draw[Slate!40] (2.6,1.9)--(11.35,1.9);
+  \draw[Slate!40] (2.6,.57)--(11.35,.57);
+  \node[anchor=east,text=Night] at (-.5,1.9) {$18/17$};
+  \node[anchor=east,text=Night] at (-.5,.57) {$197/188$};
+  \draw[Ocean,thick] (3,1.9)--(8,1.9);
+  \draw[Clay,thick] (9,.57)--(11.2,.57);
+  \foreach \x in {3,...,8} \fill[Ocean] (\x,1.9) circle (2.35pt);
+  \foreach \x in {9,...,11} \fill[Clay] (\x,.57) circle (2.35pt);
+  \foreach \x in {0,...,10} \node[text=Slate] at (\x,-.23) {\x};
+  \node[text=Slate] at (11,-.23) {$11{+}$};
+  \node[text=Slate] at (5.5,-.76) {Maximum extra common reports allowed};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\subsection{Checking the two obstructions}
+
+Choose a clear path for each request at each allowance. A split now names an allowance as well as a request and a level. Its answer constrains that path alone. Let $M_b$ be the proposed caps and let $w_b$ be nonnegative integer weights. Apply the path price test of Lemma~\ref{cert} to request and allowance pairs, and let $V$ be the sum of their certified values after the deductions $(b-f)p_i^*$. Write $c_b(x)$ for the total price placed on level $x$ at allowance $b$.
+
+\begin{lemma}\label{nested-prices}
+If a family satisfying these caps has paths in the indicated branch, then
+\[
+ V\le\sum_b w_b M_b+C,\qquad
+ C=\sum_x\max_{0\le t\le25}\sum_{b=0}^{t-1}\bigl(c_b(x)-w_b\bigr).
+\]
+The sum defining $C$ may be restricted to any set of levels known to contain the purchases at allowance zero.
+\end{lemma}
+\begin{proof}
+Sum the per-request lower estimates from \eqref{necessary}. The purchased levels pay at least $V$ across the allowances. The number of purchased intervals on any chain can only decrease as $b$ increases. Thus a level is purchased at precisely the allowances in some prefix, possibly empty. Its excess charge over the weights is at most the indicated maximum. The total weight on purchases is at most $\sum_b w_b M_b$. No later purchase can lie outside the first list of levels.
+\end{proof}
+
+On unreserved chains the cumulative default charges must fit the cumulative weights at every prefix. A single allowance may exceed its weight. If the support is restricted, reserving every surviving chain removes any default charges from $C$.
+
+\topic{A joint certificate}
+Follow answers $00011$ in I, taking zero for absence of a level. The resulting 97 claims use weights $2{,}168{,}675$, $4{,}811{,}073$ and $3{,}020{,}252$ at allowances $0,5,6$. The caps are $190,78,66$. The strict contradiction is
+\[
+  V=1{,}116{,}013{,}466 >
+  986{,}648{,}576 + 129{,}029{,}815
+  = \sum_b w_b M_b+C .
+\]
+
+\topic{Restricting the first list}
+Suppose all claims are at zero, with sole weight $W$, and let $g=WM_0+C-V$. Buying a level with total price $c<W$ at zero loses at least $W-c$ from the upper estimate. Hence every purchased level has $c\ge W-g$.
+
+Branch $11110$ of II uses this test with $W=100{,}000{,}000$, $V=20{,}999{,}683{,}286$ and $C=1{,}400{,}282{,}710$. The slack is $599{,}424$. The total default price $99{,}349{,}913$ falls below the threshold $99{,}400{,}576$. Only 258 explicit levels on 206 chains survive. Each of five descendant leaves reserves every eligible chain and uses all three waivers at allowance three. Their excess corrections count only those eligible levels.
+
+\topic{Replay}
+The first obstruction uses multiple positive weights on 12 leaves. For trip $(59870,5627)$, II tests whether the selected path uses level zero on chain 64376, from allowance 0 to 13 until the first yes. It has one support test in addition to its terminal contradictions. The counts include it. The optional forward search also checked all 4,324 claims against the same replacement index.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Obstruction & Contradictions & Claims & Explicit tolls & Reverse labels\\
+\midrule
+I &49&3,266&818,974&548,766,512\\
+II &24&1,058&251,024&109,344,861\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{How much capacity to reserve}
+
+Suppose $n$ requests may arrive, their identities unknown. Reserve a separate allowance $b$ for each one. If unused slots cannot be transferred and private answers are not shared, the least capacity for this particular arrangement is
+\[
+                    \min_{0\le b\le25}(h_b+nb).
+\]
+The common reports are counted once. This is a worst-case reservation convention, distinct from minimizing the expected number of questions or adapting across successive requests.
+
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+Requests $n$ & Minimum slots & One split & All optimal $b$\\
+\midrule
+1 &25 &$0+1\cdot25$ &17 through 25\\
+2 &42 &$8+2\cdot17$ &14 through 17\\
+5 &79 &$29+5\cdot10$ &10\\
+10&122&$42+10\cdot8$ &8\\
+11&130&$53+11\cdot7$ &6, 7, 8\\
+15&151&$76+15\cdot5$ &5\\
+20&172&$92+20\cdot4$ &2, 3, 4\\
+30&186&$156+30\cdot1$ &1\\
+32&188&$188+32\cdot0$ &0, 1\\
+33 or more&188&$188+n\cdot0$ &0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In this instance the drops $h_{b-1}-h_b$ happen to form the nonincreasing sequence
+\[
+32,\ 24,\ 20,\ 20,\ 16,\ 12,\ 11,\ 11,\ 7,\ 6,\ 4,\ 4,\ 4,\ 3,\
+2,\ 2,\ 2,\ 1,\ 1,\ 1,\ 1,\ 1,\ 1,\ 1,\ 1.
+\]
+Thus each step saves capacity while the drop exceeds $n$, breaks even at equality and costs extra thereafter. Theorem~\ref{shape} shows why a shortcut based on this pattern requires verification on the network of interest.
+
+\topic{Why equal reservations are enough here}
+If each slot must handle any one request using the same common list, the smallest individual allowance already suffices for every request. Reducing all the others to that value is safe. If the question budget depends on which request materializes, the appropriate calculation might instead allocate resources across the requests. The companion allocation paper considers such a model.
+
+\topic{A limitation of the guarantee}
+Among these 3,660 requests, 3,238 have a physical link whose failure disconnects the requested pair. In such a world the guarantee for that particular trip is silent. A perfectly accurate report can reveal a disconnection. It cannot create an alternative road.
+
+\newpage
+\section{Reproduction and scope}
+
+\topic{Historical calculation}
+Use the frozen graph inputs and commands in \nolinkurl{experiments/staged/README.md}. The zero-allowance optimum relies on the prior 250 m calculation in \nolinkurl{experiments/shared/README.md}. The checker verifies that the graph, chain map and distance table correspond to that calculation. See \nolinkurl{experiments/results/staged/common.json} for the list sizes, branch fractions, file digests and counts.
+
+The compressed files in its sibling \code{common} directory identify the previous routes, new reports and replacement paths, and give the integer price tables and branch trees. The prior paths and the replay stream are ordered by destination, then source. Overrides are keyed by the ordered request. Physical intervals use a chain number, zero-based first position and segment count. See \code{nested.json} and \code{nested/} for the two orders and both exclusion proofs.
+
+\topic{Smaller cases}
+The program \code{checks/profile.py} checks Theorems~\ref{shape} and~\ref{hard} on finite examples. The latter test exhausts small set families (up to three elements and two through four sets, allowing repetition, at least two choices per element), with $b=1,2$ and $g=1,2$. Across 440 graphs with 4,824 ordered requests, every common optimum matched direct set cover. These tests complement the proofs. The program also evaluates the reservation table from any supplied profile.
+
+\topic{Related models}
+\href{https://arxiv.org/pdf/1206.5959}{Adjiashvili and Senatore} study online replacement paths with worst-case arrival cost. \href{https://ijcai.org/proceedings/2009/0080.pdf}{Bnaya, Felner and Shimony} consider remote sensing in stochastic travel. Here the reporting service buys a common list for many possible requests and receives a separate worst-case allowance for the one that arrives. Our nesting result concerns information purchases, distinct from competitive distance ratios for an unassisted traveller facing several simultaneous closures.
+
+\topic{Limitations}
+Accuracy, unit cost and immediate availability of answers are assumptions. Direction simplifications, unmodelled turns, unavailable reversals, changes over time, multiple failures, real travel speeds and communication delays could change the conclusions. No facility, route or historical storm response is evaluated for actual safety.
+
+\topic{Sources}
+Roads \copyright{} \href{https://www.openstreetmap.org/copyright}{OpenStreetMap contributors}, \href{https://opendatacommons.org/licenses/odbl/1-0/}{ODbL 1.0}, via the \href{https://download.geofabrik.de/north-america/us/puerto-rico/puerto-rico-180101.osm.pbf}{Geofabrik snapshot}. Sites from the U.S. Department of Homeland Security, \href{https://www.hydroshare.org/resource/56cd16e529e14f7dbf26016374d8df9f/}{\emph{Hospitals of Puerto Rico}}, HydroShare (2026).
+
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) developed the mathematical arguments, implementations and computations, with additional AI review and independent checks. This preprint awaits independent human review. No claim of priority is made.
+\end{document}

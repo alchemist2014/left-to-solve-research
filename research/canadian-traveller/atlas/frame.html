@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-[[SHA]]'; font-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Puerto Rico road checks</title>
+<style>[[STYLE]]</style>
+</head>
+<body>
+<noscript>This offline model needs JavaScript. Este modelo sin conexión requiere JavaScript.</noscript>
+<div id="atlas" hidden>
+<a href="#main" class="skip" data-es="Ir al estudio">Skip to study</a>
+<header class="mast wrap">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true">
+      <path d="M12 38H8a5 5 0 0 1 0-10h25a5 5 0 0 0 0-10H17a4 4 0 0 1 0-8h20" fill="none" stroke="currentColor" stroke-width="4"/>
+      <circle cx="13" cy="38" r="6" fill="#fff" stroke="currentColor" stroke-width="4"/>
+      <circle cx="37" cy="10" r="7" fill="#f4ae2e" stroke="currentColor" stroke-width="3"/>
+    </svg>
+    <div><h1 data-es="Consultas sobre carreteras de Puerto Rico">Puerto Rico road checks</h1>
+    <p id="notice" data-es="Modelo de enero de 2018. No usar para viajar.">January 2018 model. Do not use for travel.</p></div>
+  </div>
+  <div class="actions">
+    <button id="method" data-es="Método">Methods</button>
+    <button id="language" lang="es">Español</button>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="tools">
+    <div class="switch">
+      <button id="network" aria-pressed="true" data-es="Toda la red">Whole network</button>
+      <button id="trip" aria-pressed="false" data-es="Un viaje">One trip</button>
+      <button id="compare" aria-pressed="false" data-es="Comparar planes" hidden>Compare plans</button>
+    </div>
+    <div id="viewOptions" hidden>
+      <button id="share" aria-pressed="true" data-es="Compartir">Share checks</button>
+      <button id="extras" aria-pressed="false" data-es="Ampliar">Add checks</button>
+      <button id="priorities" aria-pressed="false" data-es="Priorizar">Set priorities</button>
+    </div>
+    <div id="sizes" role="radiogroup" aria-labelledby="unit">
+      <span id="unit" data-es="Alcance por consulta">Span per check</span>
+      <button id="size-individual" role="radio" data-es="Un tramo">One segment</button>
+      <button id="size-100m" role="radio">100 m</button>
+      <button id="size-250m" role="radio">250 m</button>
+      <button id="size-500m" role="radio">500 m</button>
+      <button id="size-full" role="radio" data-es="Sin tope">No cap</button>
+    </div>
+  </section>
+
+  <div class="intro">
+    <div aria-live="polite" aria-atomic="true">
+      <h2 id="summary"></h2>
+      <p id="premise"></p>
+    </div>
+    <div id="journey" hidden>
+      <label><span data-es="Origen">From</span>
+        <select id="origin"></select></label>
+      <button id="swap" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+          <path d="M3 7h17l-5-5M21 17H4l5 5"/></svg>
+      </button>
+      <label><span data-es="Destino">To</span>
+        <select id="destination"></select></label>
+    </div>
+    <div id="pick">
+      <label for="report" data-es="Examinar una consulta">Inspect a check</label>
+      <select id="report"></select>
+    </div>
+  </div>
+[[PLANNING]]
+  <figure id="island" aria-labelledby="mapCaption">
+    <div class="sea">
+      <canvas id="map" role="img" tabindex="0" aria-describedby="mapCaption"></canvas>
+      <div class="zoom">
+        <button id="zoomIn">+</button>
+        <button id="zoomOut">−</button>
+        <button id="reset"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div id="tip" role="tooltip" hidden></div>
+      <div id="inspect" aria-live="polite" hidden>
+        <div class="inspect-head"><strong id="number"></strong><button id="closeCheck">×</button></div>
+        <canvas id="detail" width="640" height="190" role="img"></canvas>
+        <p id="inspection"></p>
+        <div class="inspect-foot">
+          <button id="previous">‹</button>
+          <button id="next">›</button>
+          <button id="example" class="action" data-es="Ver un viaje">See a trip</button>
+        </div>
+      </div>
+      <span class="attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></span>
+    </div>
+    <figcaption id="mapCaption"></figcaption>
+  </figure>
+
+[[COMPARISON]]
+  <div id="overall">
+    <section class="comparison">
+      <h3 data-es="¿Por qué compartir la lista?">Why share the list?</h3>
+      <div id="steps"></div>
+      <p id="scope"></p>
+    </section>
+    <section class="cost">
+      <h3 data-es="Distancia adicional sin cierres">Extra distance on clear roads</h3>
+      <p id="costLine"><b id="mean"></b> <span id="explain"></span></p>
+      <div id="hist"></div>
+      <p id="range"></p>
+    </section>
+  </div>
+
+  <div id="pair" hidden>
+    <section>
+      <h3 data-es="Longitud del viaje sin cierres">Travel on clear roads</h3>
+      <dl class="comparisons">
+        <div><dt data-es="Ruta más corta">Shortest route</dt><dd id="tripDirect"></dd></div>
+        <div><dt data-es="Ruta con garantía y lista común">Guaranteed route with shared list</dt><dd id="tripClear"></dd></div>
+        <div><dt data-es="Distancia adicional">Additional distance</dt><dd id="tripExtra"></dd></div>
+        <div><dt data-es="Sin consultas previas">No advance checks</dt><dd id="without"></dd></div>
+      </dl>
+      <p id="aboutWithout"></p>
+      <p id="fragility"></p>
+    </section>
+    <section>
+      <h3 data-es="Qué necesita este viaje">What this trip needs</h3>
+      <dl class="comparisons">
+        <div><dt data-es="Consultas comunes necesarias en esta ruta">Shared checks needed on this route</dt><dd id="tripNeeded"></dd></div>
+        <div><dt data-es="Mínimo al planificar este viaje por separado">Fewest checks when planned separately</dt><dd id="alone"></dd></div>
+      </dl>
+      <p id="howMany"></p>
+      <details id="usedChecks">
+        <summary id="checkDetails" data-es="Ver las consultas de esta ruta">List checks for this route</summary>
+        <ul id="checkList"></ul>
+      </details>
+      <button class="action" id="stress" aria-expanded="false" aria-controls="case"></button>
+      <div id="case" hidden></div>
+    </section>
+  </div>
+
+  <div class="takeaway" id="takeaway"></div>
+  <footer>
+    <p data-es="Simulación histórica. Sin datos en vivo ni indicaciones de viaje.">Historical simulation. No live conditions or travel guidance.</p>
+    <button id="sources" data-es="Datos y supuestos">Data and assumptions</button>
+    <button id="exportPlans" data-es="Guardar recuentos en CSV" hidden>Save list sizes as CSV</button>
+    <button id="exportExtras" data-es="Guardar ahorros en CSV" hidden>Save trip savings as CSV</button>
+    <button id="exportDetail" data-es="Guardar asignaciones en CSV" hidden>Save allocations as CSV</button>
+    <button id="exportSeries" data-es="Guardar todos los límites en CSV" hidden>Save all budgets as CSV</button>
+    <button id="saveCSV" data-es="Guardar viajes en CSV">Save trip data as CSV</button>
+  </footer>
+</main>
+</div>
+
+<dialog id="guide" aria-labelledby="modelTitle">
+  <div class="guide-head">
+    <h2 id="modelTitle" data-es="Acerca del modelo">About this model</h2>
+    <button id="closeGuide">×</button>
+  </div>
+  <article id="methods"></article>
+  <article>
+    <h3 data-es="Fuentes de los datos">Data sources</h3>
+    <p>© <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>,
+    <a target="_blank" rel="noopener noreferrer" href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.
+    <a target="_blank" rel="noopener noreferrer" href="https://download.geofabrik.de/north-america/us/puerto-rico/puerto-rico-180101.osm.pbf">Geofabrik Puerto Rico, 2018-01-01</a>.
+    <a target="_blank" rel="noopener noreferrer" href="https://www.hydroshare.org/resource/56cd16e529e14f7dbf26016374d8df9f/">HydroShare, Hospitals_PR</a>.</p>
+    <p><a target="_blank" rel="noopener noreferrer" href="https://github.com/alchemist2014/left-to-solve-research/blob/canadian-traveller-v1/research/canadian-traveller/DATA.md" data-es="Datos, código y licencias de la investigación">Research data, code and licenses</a></p>
+    <p data-es="OpenAI Codex (GPT-6) desarrolló el estudio, el código y las pruebas. Se requiere revisión humana independiente.">OpenAI Codex (GPT-6) developed the study, code and tests. Independent human review is pending.</p>
+    <details id="typeface"><summary data-es="Licencia tipográfica">Typeface licence</summary><pre>[[LICENCE]]</pre></details>
+  </article>
+</dialog>
+<script id="dataset" type="application/json">[[DATA]]</script>
+<script>[[CODE]]</script>
+</body>
+</html>

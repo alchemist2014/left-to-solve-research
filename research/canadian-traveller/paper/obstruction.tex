@@ -1,0 +1,385 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{THE CANADIAN TRAVELLER PROBLEM\quad / \quad LOWER BOUNDS}
+\usepackage{research}
+\hypersetup{pdftitle={Two blocked roads already force more than three}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\bibl}[1]{\textcolor{Ocean}{\textbf{[#1]}}}
+\begin{document}
+
+\front{Two blocked roads already\\force more than three}{Consider online travel in an undirected network with at most $k$ blocked roads. All blockages are fixed in advance and every incident status is revealed on arrival. We exhibit ten vertices, six possible closure sets and a short decision tree showing that the randomized competitive ratio exceeds $3.00035$ when $k=2$. For every $k\ge3$ a family on $3k+2$ vertices gives a lower bound strictly above $k+1+1/500$. A separate finite example gives $4.01013$ for $k=3$. None of these lower bounds restricts the computation time, the reversals or the memory of the traveller. The finite examples include machine-checked decision-tree certificates.}
+
+\section{Setting and result}
+Fix a known finite undirected graph $G$, distinct terminals $s,t$ and positive rational edge lengths. A traveller starts at $s$ and learns the status of every edge incident to each vertex reached, including at $s$. Before any private random bits are drawn, an adversary fixes a set $F$ of at most $k$ blocked edges such that $t$ remains reachable. Travel is allowed in both directions along every open edge. Write $D_F$ for the shortest open distance and $C_F$ for the distance walked before reaching $t$, with nonarrival costing infinity. Let
+\[
+ R_k=\inf_{\mathcal A}\ \sup_{G,s,t,F}
+                  \frac{\E_{\mathcal A} C_F}{D_F}.
+\]
+The traveller knows $k$. It may even know the family of hidden worlds and their weights in any of our examples.
+
+Westphal \bibl{1} gives the lower bound $k+1$ for randomized travel. That ratio can be achieved on internally disjoint paths \bibl{2,3}. Demaine, Huang, Liao and Sadakane \bibl{4} give a $k+1$ bound in a tree setting with equal path lengths. Our graphs are also trees after removing the source. The lengths of their alternative routes differ.
+
+\begin{theorem}\label{thm:lower}
+For a source joined by always open roads to the leaves of a tree rooted at the target, the following lower bounds hold, hence they also hold for arbitrary graphs.
+\[
+  R_2>3.00035,\qquad R_3>4.01013,\qquad
+  R_k>k+1+\tfrac{1}{500}\quad(k\ge3).
+\]
+Each supporting world has exactly $k$ closures. The respective graphs have $(10,13)$, $(16,22)$ and $(3k+2,5k)$ vertices and edges.
+\end{theorem}
+The same strict numerical bounds hold on unweighted planar bipartite two-terminal series-parallel graphs of maximum degree three, using larger graphs (Section~\ref{sec:unit}). The separate question of a growing gap is treated in \bibl{5}.
+
+\topic{Why sharing a road matters}
+In an unsuccessful trip the traveller may come back by a cheaper route. The adversary needs to make the outward choice difficult even with that saving. An expensive route may bypass the blockage that spoils a cheap one, or the two might lead to the very same failure. The short example in Section~\ref{sec:two} makes these two possibilities hard to balance.
+
+\newpage
+\section{A lower bound that permits every reversal}\label{sec:reduction}
+\topic{Actual count and declared bound}
+Bergé, Hemery, Rimmel and Tomasik \bibl{6} rule out a simultaneous ratio of $|F|+1$ on an apex tree with three routes. Their five worlds include both one and two closures. With a declared bound $k=2$, a ratio of three is allowed even in the one-closure worlds. They leave the parameterized question open in Section~5. Theorem~\ref{thm:lower} uses only worlds with exactly $k$ closures. The example in Section~\ref{sec:two} also meets their Section~3 restrictions. Its tree edges have equal length, the arms are open and only tree edges can fail.
+
+Call each always open edge from $s$ to a leaf an \emph{arm}. Use a fixed finite family of worlds, with positive weights $w_F$ that need not sum to one. Every world in the next three sections has a useful property. Its failed edges form an antichain, meaning that a leaf-to-root path meets at most one of them.
+
+\begin{lemma}\label{lem:reduction}
+For a lower bound on the weighted cost, allow a test of any leaf $\ell$ at its arm price $d_\ell$. If the path to the root is open, finish immediately. Otherwise learn the unique failure $f$ on the path, pay $b_f$, the minimum arm price among leaves below $f$, and start anew at $s$ with the information retained. This search is at least as easy as physical travel, even with simultaneous disclosure of all incident statuses.
+\end{lemma}
+\begin{proof}
+Fix the random bits. Grant free use and complete inspection of every open tree component reached. Every departure from $s$ costs the chosen arm price. Reaching the root component allows immediate success. Otherwise the accessible tree component is exactly the full subtree below $f$. Every status observable in it is determined by $f$ alone, since there can be no other failure below it. The only exit is an arm back to $s$, at cost at least $b_f$. A test can therefore simulate even a traveller who would have explored only part of this component before returning. The test gives at least as much information, allows the cheapest return and never costs more. Reentering a known failed component can be suppressed.
+\end{proof}
+
+For a set $S$ of failures already seen let $m(S)=\sum_{F\supseteq S}w_F$. A history of unsuccessful tests is compatible with exactly these worlds. Write $V(S)$ for the minimum remaining weighted arm cost over them. Let $P_\ell$ be the tree path from $\ell$ to $t$, and abbreviate $S\cup\{f\}$ by $Sf$. Then
+\begin{equation}\label{eq:posterior}
+ V(S)=\min_{\ell:\,P_\ell\cap S=\varnothing}
+ \left[m(S)d_\ell+\sum_{f\in P_\ell}
+            \left(b_f m(Sf)+V(Sf)\right)\right].
+\end{equation}
+Set $V(S)=0$ at zero mass. This is a finite recursion. The failure events for one test are disjoint, and the return cost and continuation are paid only on failure. At $|S|=k$ with positive mass, all remaining tests succeed.
+
+\begin{lemma}\label{lem:average}
+If the weighted test cost is at least $L$ for every deterministic strategy, then some fixed world forces expected competitive ratio at least $L/\sum_F w_F D_F$ for any given randomized strategy.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:reduction} each fixed tape incurs weighted physical cost at least $L$, trivially so if it fails to arrive in some world. Average this inequality over tapes. The quotient $\sum_F w_F\E C_F/\sum_F w_F D_F$ is a weighted mean of the per-world expected ratios with weights proportional to $w_FD_F$.
+\end{proof}
+
+\newpage
+\section{Two closures on ten vertices}\label{sec:two}
+Let $M=100000$. Use five arms with prices $55,56,72,55,55$ times $M$. The other eight edges have unit length. Capital letters name these tree edges. For instance $UC$ means that the edges $ux$ and $cx$ are closed.
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=.94cm,
+ v/.style={circle,fill=white,draw=Night,thick,inner sep=1pt,minimum size=16pt},
+ term/.style={v,fill=Night,text=white,minimum size=18pt},
+ arm/.style={draw=Ocean,very thick},link/.style={draw=Night,thick},
+ price/.style={fill=white,text=Ocean,inner sep=2pt,font=\sffamily\bfseries\small},
+ tag/.style={fill=white,text=Clay,inner sep=1.6pt,font=\small}]
+\node[term] (s) at (0,2.4) {$s$};
+\node[term] (t) at (8,2.4) {$t$};
+\foreach \v/\y/\d in {a/4.8/55,b/3.6/56,c/2.4/72,d/1.2/55,e/0/55}{
+ \node[v] (\v) at (2.75,\y) {$\v$};
+ \draw[arm] (s)--node[price,pos=.68]{\d}(\v);}
+\node[v] (u) at (4.1,4.2) {$u$};
+\node[v] (x) at (5.8,3.3) {$x$};
+\node[v] (y) at (5.8,.6) {$y$};
+\foreach \a/\b/\f in {a/u/A,b/u/B,c/x/C,d/y/D,e/y/E,u/x/U,x/t/X,y/t/Y}{
+ \draw[link] (\a)--node[tag]{$\f$}(\b);}
+\end{tikzpicture}
+
+{\footnotesize\sffamily\textcolor{Ocean}{Arm labels are in units of $M$.}\quad
+ \textcolor{Clay}{Every lettered edge has length one.}}
+\end{center}
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Closed edges & $AY$ & $UC$ & $UY$ & $XD$ & $XE$ & $DE$\\
+\midrule
+Weight & 111&7&16&4063&4063&4063\\
+Best arm & $b$& $d$ or $e$ & $c$ & $e$ & $d$ & $a$\\
+$D_F$ & $56M+3$ & $55M+2$ & $72M+2$ & $55M+2$ & $55M+2$ & $55M+3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The weights sum to $12323$ and the weighted informed distance is $678148M+28820$. To see this, every simple route uses one arm and its unique tree path. All six worlds satisfy the antichain property.
+
+\topic{After a first failure}
+Measure arm costs in units of $M$. The table lists the cheapest return separately from the remaining weighted cost $V(\{f\})$ after that return. A second failure determines the world completely.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+First failure $f$ & $A$ & $C$ & $D$ or $E$ & $U$ & $X$ & $Y$\\
+\midrule
+$m(\{f\})$ &111&7&8126&23&8126&127\\
+$b_f$ &55&72&55&55&55&55\\
+$V(\{f\})$ &6216&385&893860&2545&893860&9144\\
+An optimal next arm & $b$ & $d$ & $a$ & $c$ & $d$ & $c$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A failure at $A$ or $C$ already identifies the world. After $X$, the arms $d,e$ work in opposite worlds of equal weight. After $D$ the analogous pair is $a,e$, and after $E$ it is $a,d$. In the latter two comparisons the other left arms are more expensive and share the fate of $a$. Each pair has value $4\cdot55\cdot4063=893860$.
+
+After $U$, choose between $c$ and a right arm. The latter succeeds in $UC$. If it fails on $Y$ in $UY$, the only successful arm is $c$. The two weighted costs are
+\[
+ 16\cdot72+7(2\cdot72+55)=2545,\qquad
+ 7\cdot55+16(2\cdot55+72)=3297 .
+\]
+After $Y$, arm $a$ fails in both worlds. Trying $c$ succeeds in both. Trying $b$ succeeds in $AY$ and fails on $U$ in $UY$, where the cheapest return is via $a$. Hence both $b$ and $c$ have the same cost
+\[
+ 111\cdot56+16(56+55+72)=127\cdot72=9144 .
+\]
+Arm $a$ costs strictly more since even its first round trip costs $110$.
+
+\topic{First move}
+Insert these six columns into \eqref{eq:posterior}. For example, starting at $a$ costs
+\[
+ 12323\cdot55+(111+23+8126)55+6216+2545+893860=2034686.
+\]
+The other columns follow in the same way.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+First arm & $a$& $b$& $c$& $d$& $e$\\
+\midrule
+Weighted cost & 2034686&2034688&2228935&2034684&2034684\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lemma~\ref{lem:average} gives the explicit positive-length bound
+\[
+ \boxed{\displaystyle
+  R_2\ \ge\ \frac{203468400000}{67814828820}\ >\ 3.00035.}
+\]
+The small margin comes entirely from the competition among the first choices. For a useful check, multiplying the denominator by three leaves a surplus of $23\,913\,540$ in the numerator. The argument holds with no assumption that a traveller returns on the same arm it used to go out.
+
+\topic{Interpretation}
+The three largest weights make the cheap first moves nearly interchangeable. In $UY$, however, the expensive arm $c$ is the only open route. The rare worlds $AY$ and $UC$ change which follow-up attempt is worth making after either of the two shared roads fails. The lower bound is a statement about weighted costs for a fixed list of closure sets. There is no need for an adversary to see a move or choose a failure during the walk.
+
+\newpage
+\section{A uniform separation for every larger budget}\label{sec:uniform}
+Use $k$ groups. Group $i$ has a hub, two private leaves, a link from each leaf to the hub and a trunk from the hub to $t$. These three edges have length $\varepsilon>0$. The arms from $s$ to the leaves have lengths $1$ and $r=1+x$. Let $\lambda=1+y$, where $0<x\le y$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=.84cm,
+ v/.style={circle,fill=white,draw=Night,thick,minimum size=12pt,inner sep=1pt},
+ term/.style={v,fill=Night,text=white,minimum size=18pt},
+ price/.style={fill=white,text=Ocean,font=\small},
+ link/.style={draw=Night,thick},arm/.style={draw=Ocean,very thick}]
+\node[term] (s) at (0,0) {$s$};
+\node[term] (t) at (8,0) {$t$};
+\foreach \i/\y in {1/1.65,k/-1.65}{
+ \node[v] (c\i) at (3,\y+.61) {};
+ \node[v] (d\i) at (3,\y-.61) {};
+ \node[v] (h\i) at (5,\y) {};
+ \draw[arm] (s)--node[price,pos=.74]{$1$} (c\i);
+ \draw[arm] (s)--node[price,pos=.74]{$r$} (d\i);
+ \draw[link] (c\i)--(h\i)--(d\i);
+ \draw[link] (h\i)--(t);}
+\node[text=Slate,font=\small] at (4,0) {$\vdots$};
+\node[text=Slate,font=\sffamily\small,above] at (5,1.92) {hub};
+\node[text=Slate,font=\sffamily\small,above] at (6.7,1.07) {trunk};
+\end{tikzpicture}
+\end{center}
+
+Each row describes all label choices with its listed weight per world. The trunk closures and the other closures always lie in different groups.
+\begin{center}
+\begin{tabular}{@{}crrl@{}}
+\toprule
+Type & Worlds & Weight & Closed edges\\
+\midrule
+$X$ & $k$ & $\lambda$ & $k-1$ trunks, cheap link in remaining group\\
+$Y$ & $k$ & $1$ & $k-1$ trunks, expensive link in remaining group\\
+$Z$ & $k(k-1)$ & $1$ & $k-2$ trunks, both links in one other group\\
+\bottomrule
+\end{tabular}
+\end{center}
+The total weight is $k(\lambda+k)$. The weighted informed arm cost is
+$D_k=k(\lambda r+k)$. The full weighted informed distance is $D_k+2\varepsilon k(\lambda+k)$.
+
+\subsection{Posterior costs}
+Let $H_n$ denote the optimal weighted arm cost after $k-n$ distinct trunk failures and no other failure. The remaining $n$ groups carry exactly the same prior description with $n$ in place of $k$, keeping $r,\lambda$ fixed. Set $H_0=0$.
+
+Suppose a link now fails. There is exactly one winning option among its sibling and the $n-1$ other groups. In each other group both links are open and testing the cheap arm suffices. Only a blocked trunk could eliminate that group. If the sibling is expensive, it wins with weight $\lambda$, and each other option wins with weight one. If the sibling is cheap, all options have unit weight. A failed option costs twice its price in this search, and a successful option costs its price.
+
+Each failure removes only the tested option. Thus a deterministic strategy follows an ordering. For consecutive prices $a,b$ and weights $u,v$, putting $a$ first gives cross-cost $2av$ instead of $2bu$, leaving all other terms unchanged. Since $\lambda\ge r$, an expensive sibling can go first. With $m$ unit options at unit weight the weighted cost is $\sum_{i=1}^m(2i-1)=m^2$. The post-return values for a failed cheap link and a failed expensive link are therefore
+\[
+ J_c(n)=\lambda r+2r(n-1)+(n-1)^2,\qquad J_e(n)=n^2 .
+\]
+
+\subsection{First choice in a fresh group}
+A failed trunk always permits a return at price one. Keeping the success, trunk failure, link failure and post-link costs in that order gives
+\begin{align*}
+ T_c(n)&=n+2(n-1)(\lambda+n-1)+2(\lambda+n-1)+J_c(n),\\
+ T_e(n)&=r(\lambda+n-1)+(r+1)(n-1)(\lambda+n-1)+2rn+J_e(n).
+\end{align*}
+The remaining cost on trunk failure is $H_{n-1}$ for either action. To check the weights, a cheap test succeeds in one $Y$ and $n-1$ worlds of type $Z$. An expensive test succeeds in one $X$ and those same $Z$ worlds. Each link fails in one world of type $X$ or $Y$ and $n-1$ of type $Z$. Hence
+\[
+ H_n-H_{n-1}=\min(T_c(n),T_e(n)),\quad
+ T_e(n)-T_c(n)=(n^2+1+(n-1)y)x-2y.
+\]
+
+Summing the first expression $T_c$ gives $k^3+k(k+1)\lambda+k\lambda r+k(k-1)r$. Subtracting the benchmark and accounting for the better choice at each step yields
+\begin{equation}\label{eq:gap}
+ G_k:=H_k-(k+1)D_k
+ =k(y-x-kxy)+\sum_{n=1}^k\min\{0,(n^2+1+(n-1)y)x-2y\}.
+\end{equation}
+
+\subsection{A positive rational margin}
+For every $k\ge 11$ take $x=1/(4k)$ and $y=k/50$. Each summand is bounded below by $\min(0,n^2/(4k)-k/25)$. The right sum of this nondecreasing function dominates its integral
+\[
+ \int_0^{2k/5} \left(\frac{v^2}{4k}-\frac{k}{25}\right)\,dv
+       =-\frac{4k^2}{375}.
+\]
+Thus
+\[
+ G_k\ge\frac{13k^2}{3000}-\frac14,\qquad
+ D_k=\frac{51k^2}{50}+\frac{201k}{200}+\frac14 .
+\]
+After dividing both expressions by $k^2$, the lower estimate increases and the denominator decreases. At $k=11$ the quotient of the displayed expressions is $823/404175>1/500$.
+
+For $k=3$ take $x=1/30$ and $y=5/59$. For $4\le k\le5$ use $x=1/(8k)$ and $y=k/50$. For $6\le k\le10$ use the same formula as at $k\ge 11$. The direct substitutions in \eqref{eq:gap} are
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$k$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\midrule
+$G_k/D_k$&
+$\frac{23}{10941}$&$\frac{45}{16364}$&$\frac{12}{4085}$&$\frac{8}{3225}$&
+$\frac{36}{11453}$&$\frac{235}{58856}$&$\frac{670}{165447}$&$\frac{49}{11230}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All exceed $1/500$. Choose
+\[
+ \varepsilon=\frac{G_k-D_k/500}{4(k+1+1/500)k(\lambda+k)}.
+\]
+This positive length uses just half the available margin in the cross-multiplied inequality. Lemma~\ref{lem:average} proves the uniform claim. In this family the ratio of the longest original simple path to the shortest is at most $1+1/(4k)$ for $k\ge6$.
+
+\topic{An eleven-vertex instance}
+For $k=3$ one may also scale to arm prices $300000$ and $310000$, give all tree edges length one and use weights $64,59,59$ respectively. Then $H_3=875740000$ in the scaled units and the weighted open distance is $218821446$. Their quotient exceeds $4.002$. The next example improves that value.
+
+\newpage
+\section{Three closures on a binary tree}\label{sec:binary}
+Let vertices other than $s$ be the binary words of lengths zero through three, with $t$ the empty word. Each nonempty word names the unit edge to its parent, obtained by dropping the last digit. The eight arms to the three-digit leaves have prices determined by the last two digits.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Last two digits & 00 & 01 & 10 & 11\\
+\midrule
+Arm price & 1000000 & 1022540 & 1061479 & 1146455\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each row below is a list of four tree edges. For each positive entry of its weight vector, leave the corresponding edge open and close the other three in that row. Give this world the indicated weight. Use the first two rows twice, once for each $i\in\{0,1\}$, with $j=1-i$. Juxtaposition denotes concatenation of digits.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Ordered edges & \multicolumn{4}{c}{Weights in the same order}\\
+\midrule
+$i00,i01,i1,j$ & 77819 & 79688 & 82603 & 77819\\
+$i0,i10,i11,j$ & 0 & 287 & 9922 & 0\\
+$00,01,10,11$ & 76886 & 81613 & 76886 & 81613\\
+\bottomrule
+\end{tabular}
+\end{center}
+The four prefixes in a row partition the leaves. All closures are incomparable and the leaves below the one open prefix are exactly the successful leaves. There are sixteen worlds of total weight $973274$. Taking the cheapest arm in each winning subtree gives a weighted informed arm cost of $999999547934$. Including tree edges adds $3\cdot973274$.
+
+\topic{Finite certificate}
+Use \eqref{eq:posterior}, now with $P_\ell$ the three nonempty prefixes of $\ell$ and $b_f$ the smallest price of a three-digit word beginning with $f$. Evaluate all distinct subsets of the sixteen closure sets in decreasing order of cardinality. There are $59$ sets with positive mass and $232$ candidate actions outside already failed subtrees. A direct implementation is
+\begin{quote}\ttfamily\small
+for each S in descending size order\\
+\hspace*{1em}for each leaf L with no known failure on its path\\
+\hspace*{2em}score = mass[S] * price[L]\\
+\hspace*{2em}for each nonempty prefix f of L\\
+\hspace*{3em}T = union(S, \{f\})\\
+\hspace*{3em}if mass[T] > 0, add back[f] * mass[T] + V[T] to score\\
+\hspace*{1em}V[S] = smallest score
+\end{quote}
+For $S=\varnothing$ the scores are independent of the leading digit, as can also be seen by symmetry of the prior.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Last digits & 00 & 01 & 10 & 11\\
+\midrule
+Score & 4010143471416 & 4024685028236 & 4010146454168 & 4071577941502\\
+\bottomrule
+\end{tabular}
+\end{center}
+Consequently
+\[
+ \boxed{\displaystyle
+  R_3\ \ge\ \frac{4010143471416}{1000002467756}\ >\ 4.01013 .}
+\]
+Section~\ref{sec:checks} describes a second calculation with all movement costs included and a Lean certificate that verifies the required inequalities without trusting any external numerical optimizer.
+
+\newpage
+\section{Bounded degree and unit lengths}\label{sec:unit}
+\begin{corollary}
+The three strict bounds of Theorem~\ref{thm:lower} hold even if all edges have unit length and the graph is simple, planar, bipartite, two-terminal series-parallel and of maximum degree three.
+\end{corollary}
+\begin{proof}
+Start with the strict arm-only margin in each proof. The target tree has all its arms attached at leaves. Refine every vertex with more than two children by a binary tree of always open edges so that each original child edge still occurs exactly once. The original failure labels stay on their corresponding edges. The leaves under any such edge are unchanged.
+
+Make a reflected copy of this refined tree with all edges always open. Use its root as the new source. For each original arm with rational price $d_\ell$, join the two corresponding leaves by a private path of even length $Nd_\ell$, with all edges open. Choose $N$ sufficiently large and divisible by twice every denominator. All edges in both trees also have unit length.
+
+Grant free movement on both trees, retaining the closures. The source tree then provides exactly one common state for departures and returns. Partial traversal of a connecting path cannot disclose anything. Every full traversal costs its price times $N$, so Lemma~\ref{lem:reduction} still lower-bounds the weighted online cost by $NL$. The informed distance in each world is at most $N$ times its best arm price plus twice the height of the refined tree. The original arm-only margin is strict, hence a finite $N$ suffices to preserve the claimed inequalities.
+
+Every internal tree vertex has degree at most three. Corresponding vertices have the same parity of depth. Even connecting paths extend the parity coloring to a bipartition. For the series-parallel statement build recursively between a vertex and its copy. At a leaf use the connecting path. For each child put its network in series with its two parent edges and take the parallel composition over the children. This also gives a planar drawing by placing the two child networks side by side. The resulting graph is simple.
+\end{proof}
+
+If only unit lengths and a tree after source deletion are desired, omit the reflected tree and subdivide the scaled arms directly. All new partial approaches remain uninformative. This alternative retains the original degree at the source.
+
+\section{Independent checks of finite games}\label{sec:checks}
+The finite examples admit two different exact calculations.
+
+\topic{Arm choices}
+The files \code{formal/Two.lean} and \code{formal/Three.lean} represent failure sets by bit masks. They check the world data, informed sums, antichain and minimum return properties. A finite table supplies candidate lower bounds at each mask. The proofs check the Bellman inequality for every choice and use induction on finite decision trees. Any missing entry gives zero. A lower estimate for mass used in an entry is separately checked against the actual mass. This suffices for a lower bound even if a table omits a state. No external numerical optimization is part of the proof.
+
+The Lean conclusions concern the two discrete games. Lemmas~\ref{lem:reduction} and~\ref{lem:average} and the general family in Section~\ref{sec:uniform} are written arguments. With finitely many worlds a deterministic policy that arrives in every world induces a finite decision tree after removing unnecessary moves.
+
+\topic{Physical walks}
+A separate solver retains every vertex, every physical length and the entire observation vector at each vertex. For a nonempty set $P$ of compatible worlds, use the weighted sum of remaining costs before local disclosure. At an informative vertex, partition $P$ by its incident statuses and sum the continuation values at that vertex on the proper subsets. At $t$ use zero. Between informative vertices only edges open in every world of $P$ can be used. Give each such edge its length times the total weight of $P$. A shortest-path calculation initialized at the informative vertices and $t$ supplies all values for this $P$.
+
+This recursion is exact. Before the next disclosure any walk can only choose how to reach an informative vertex or the target. A computed route passing an earlier informative vertex may ignore its extra information. Because it uses universally open edges, following the route is feasible throughout. For singleton world sets the computation is ordinary shortest distance times the world weight.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Vertices & $k$ & World sets cached & Weighted online & Weighted informed\\
+\midrule
+10&2&26&203468428963&67814828820\\
+11&3&117&875742538&218821446\\
+16&3&453&4010148714756&1000002467756\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the three integer examples with unit tree lengths. The counts include subproblems used by the solver, even if a walk from the source would never reach that information state. Replacing the short lengths by zero in this calculation independently recovers the arm costs.
+
+\topic{Reproduction}
+Run Python with assertions enabled from the project root. The first three commands give the physical results. The fourth emits the full binary decision table, and the fifth checks the uniform family by explicit enumeration through $k=6$ and exact substitutions for larger values.
+\begin{quote}\ttfamily\small
+python3 -B -m checks.lower.verify\_pair\\
+python3 -B -m checks.lower.verify\_physical\\
+python3 -B -m checks.lower.verify\_binary\\
+python3 -B -m checks.lower.verify\_frontier\\
+python3 -B -m checks.lower.verify\_family
+\end{quote}
+
+\section*{References}
+\footnotesize
+\noindent\bibl{1} S. Westphal. \href{https://doi.org/10.1016/j.ipl.2007.10.004}{A note on the $k$-Canadian traveller problem}. \emph{Information Processing Letters} 106(3), 87-89, 2008.\par
+\smallskip
+\noindent\bibl{2} M. Bender and S. Westphal. \href{https://doi.org/10.1007/s10878-013-9634-8}{An optimal randomized online algorithm for the $k$-Canadian Traveller Problem on node-disjoint paths}. \emph{Journal of Combinatorial Optimization} 30(1), 87-96, 2015.\par
+\smallskip
+\noindent\bibl{3} D. Shiri and F. S. Salman. \href{https://doi.org/10.1007/s10878-019-00378-1}{On the randomized online strategies for the $k$-Canadian traveler problem}. \emph{Journal of Combinatorial Optimization} 38(1), 254-267, 2019.\par
+\smallskip
+\noindent\bibl{4} E. D. Demaine, Y. Huang, C.-S. Liao and K. Sadakane. \href{https://erikdemaine.org/papers/CanadianTraveler_ICALP2014/paper.pdf\#page=7}{Canadians Should Travel Randomly}. \emph{ICALP 2014}, LNCS 8572, 380-391, Lemma~1.\par
+\smallskip
+\noindent\bibl{5} \emph{A logarithmic additive lower bound for randomized travel}. Companion preprint, included as \code{logarithmic.pdf}.\par
+\smallskip
+\noindent\bibl{6} P. Bergé, J. Hemery, A. Rimmel and J. Tomasik. \href{https://doi.org/10.1007/978-3-030-00840-6_11}{The Competitiveness of Randomized Strategies for Canadians via Systems of Linear Inequalities}. \emph{ISCIS 2018}, CCIS 935, 96-103. \href{https://lig-membres.imag.fr/bergep/article_iscis.pdf\#page=4}{Section~3} and \href{https://lig-membres.imag.fr/bergep/article_iscis.pdf\#page=8}{Section~5}.\par
+
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) developed the constructions, proofs, code and verification scripts. The larger three-closure example was found with numerical exploration and certified with integers. Separate AI reviews checked the calculations. This preprint awaits independent human review and makes no claim of priority.
+\end{document}

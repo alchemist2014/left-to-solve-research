@@ -1,0 +1,122 @@
+  <div id="lab" hidden>
+    <div class="planIntro">
+      <div>
+        <h2 id="question"></h2>
+        <p id="setup"></p>
+      </div>
+      <div class="maxSpan" data-es="Grupos de hasta 250 m. Se admite un tramo aislado más largo.">Groups up to 250 m. A single segment may be longer.</div>
+    </div>
+    <section id="sharing" class="analysis">
+      <div>
+        <div class="labelLine">
+          <label for="allowance" data-es="Consultas propias por viaje, como máximo">Extra checks allowed per trip</label>
+          <output id="perTrip" for="allowance"></output>
+        </div>
+        <input id="allowance" type="range" min="0" max="25" value="10">
+        <div class="rangeTicks" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span></div>
+        <p class="lead" id="shareSummary" aria-live="polite"></p>
+        <p id="shareMarginal"></p>
+        <p data-es="Si la lista se usa con distintos límites, se puede conservar un solo orden y tomar las primeras consultas. Las rutas y las consultas propias pueden cambiar.">One fixed order lets a service keep just the first few shared checks when the allowance changes. Routes and extra checks may change.</p>
+      </div>
+      <div>
+        <h3 data-es="Consultas comunes necesarias">Shared checks needed</h3>
+        <p id="comparisonKey" class="axisName"></p>
+        <div class="chart" id="sharingChart"></div>
+        <div class="columns">
+          <div><b id="sharedCount"></b><span data-es="Cada límite por separado">Separate optimum</span></div>
+          <div><b id="orderExcess"></b><span data-es="Un orden, menor exceso">One order, least excess</span></div>
+          <div><b id="orderPercent"></b><span data-es="Un orden, menor porcentaje">One order, least percentage</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="upgrading" class="analysis" hidden>
+      <div>
+        <div class="labelLine">
+          <label for="round" data-es="Consultas comunes adicionales">Extra shared checks</label>
+          <output id="extraCount" for="round"></output>
+        </div>
+        <input id="round" type="range" min="0" max="13" value="13">
+        <div class="rangeTicks" aria-hidden="true"><span>0</span><span>25</span></div>
+        <p class="lead" id="extraBenefit" aria-live="polite"></p>
+        <p id="headToHead"></p>
+        <p data-es="Cada paso elige la mejor opción para la lista de ese momento. Una secuencia distinta podría ahorrar más. Las dos series terminan con una consulta individual.">Each step makes the best choice for its current list. A different sequence could save more. Both series end with one individual check.</p>
+      </div>
+      <div>
+        <h3 data-es="Ahorro de distancia sin cierres">Distance saved on clear roads</h3>
+        <p class="axisName" data-es="Kilómetros ahorrados según el número de consultas adicionales">Kilometres saved by number of extra shared checks</p>
+        <div class="chart" id="upgradeChart"></div>
+        <table class="results">
+          <thead><tr><th data-es="Se eligen">Choose</th><th data-es="Ahorro total">Total saved</th><th data-es="Viajes más cortos">Trips shortened</th></tr></thead>
+          <tbody>
+            <tr><th><i class="oneKey"></i><span data-es="De una en una">One at a time</span></th><td id="singleSave"></td><td id="singleHits"></td></tr>
+            <tr><th><i class="twoKey"></i><span data-es="De dos en dos">Two at a time</span></th><td id="pairSave"></td><td id="pairHits"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="allocating" class="analysis" hidden>
+      <div>
+        <div class="labelLine">
+          <label for="budgetNumber" data-es="Suma de las consultas propias permitidas">Total of all trip allowances</label>
+          <input id="budgetNumber" type="number" min="0" max="61919" step="1" value="18300">
+        </div>
+        <input type="range" id="budget" min="0" max="61919" step="1" value="18300">
+        <div class="rangeTicks" aria-hidden="true"><span>0</span><span>61,919</span></div>
+        <p id="perRequest"></p>
+        <div class="jump">
+          <button id="rise" data-es="Salto en 639">Jump at 639</button>
+          <button id="peak" data-es="Máximo en 3,277">Peak at 3,277</button>
+          <button id="anchorBudget" data-es="Ejemplo de 18,300">18,300 example</button>
+        </div>
+        <p id="budgetNote"></p>
+      </div>
+      <div>
+        <h3 data-es="Proteger el viaje con el mayor desvío relativo">Protecting the worst detour ratio</h3>
+        <dl class="comparisons">
+          <div><dt data-es="Menor desvío medio">Smallest mean detour</dt><dd id="minimumDetour"></dd></div>
+          <div><dt data-es="Promedio al priorizar la peor proporción">Mean detour with worst ratio first</dt><dd id="worstDetour"></dd></div>
+          <div><dt data-es="Aumento medio por viaje">Average increase per trip</dt><dd id="increase"></dd></div>
+          <div><dt data-es="Menor proporción máxima sin cierres">Lowest maximum clear ratio</dt><dd id="roof"></dd></div>
+        </dl>
+        <p id="ratioInfo"></p>
+      </div>
+    </section>
+
+    <div id="locationBar">
+      <label id="whichOrder"><span data-es="Lista en el mapa">List on map</span>
+        <select id="order">
+          <option value="independent" data-es="Óptimo por separado">Separate optimum</option>
+          <option value="additive" data-es="Orden de menor exceso">Least excess order</option>
+          <option value="ratio" data-es="Orden de menor porcentaje">Least percentage order</option>
+        </select>
+      </label>
+      <label id="whichBuy"><span data-es="Método en el mapa">Method on map</span>
+        <select id="buy">
+          <option value="pairs" data-es="De dos en dos">Two at a time</option>
+          <option value="singles" data-es="De una en una">One at a time</option>
+        </select>
+      </label>
+      <label><span data-es="Examinar una consulta común">Inspect a shared check</span>
+        <select id="shareCheck"></select>
+      </label>
+      <p id="spanNote"></p>
+    </div>
+
+    <div id="trade" hidden>
+      <div>
+        <h3 data-es="El costo de cambiar la prioridad">What a change in priorities costs</h3>
+        <p data-es="Distancia media adicional por viaje en los 61,920 límites estudiados, en metros.">Average additional metres per trip across all 61,920 budgets.</p>
+      </div>
+      <div class="tradePlot">
+        <canvas id="premium" role="img"></canvas>
+        <div class="axis" aria-hidden="true"><span>0</span>
+          <span style="--value:15000">15,000</span>
+          <span style="--value:30000">30,000</span>
+          <span style="--value:45000">45,000</span>
+          <span>61,919</span></div>
+      </div>
+    </div>
+    <p id="studyLimit" data-es="Si hay como máximo un cierre y queda una ruta, la distancia recorrida se limita al doble de la ruta abierta más corta.">With at most one closure, travel stays within twice the shortest open distance when a route remains.</p>
+  </div>

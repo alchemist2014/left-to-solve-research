@@ -1,0 +1,23 @@
+{
+  "mixed4": {
+    "budgets": 258048,
+    "graphs": 4096,
+    "local_walks": 178032,
+    "need_0": 36768,
+    "need_1": 96,
+    "oracle_states": 566592,
+    "pairs": 36864,
+    "unreachable": 12288,
+    "walks": 535680
+  },
+  "parallel3": {
+    "budgets": 30336,
+    "graphs": 1024,
+    "local_walks": 21664,
+    "need_0": 5056,
+    "oracle_states": 32880,
+    "pairs": 5056,
+    "unreachable": 1088,
+    "walks": 64992
+  }
+}

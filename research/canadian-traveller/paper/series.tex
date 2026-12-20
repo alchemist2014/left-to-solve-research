@@ -1,0 +1,556 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{THE CANADIAN TRAVELLER PROBLEM\quad / \quad SERIES AND PARALLEL}
+\usepackage{research}
+\hypersetup{pdftitle={Randomized travel on two-terminal series-parallel networks}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bibl}[1]{\textcolor{Ocean}{\textbf{[#1]}}}
+\begin{document}
+\front{Randomized travel on two-terminal\\series-parallel networks}{A traveller learns road closures only at their endpoints. On any two-terminal series-parallel network with positive lengths and at most $k$ closures, we give a polynomial-time randomized strategy with expected competitive ratio
+$K+O(K^{3/4}\log^{3/2}(2K))$, where $K=k+1$. This determines the asymptotic leading coefficient of the optimal ratio. Neither the depth of the composition nor the range of lengths is bounded. We choose one random distance budget for a whole round of recursive searches. A change of scale is allowed to change the charge assigned to every hidden failure. The proof uses a decomposition chosen from the available distances, a charge for each increase in those distances, and a weighted count of comparisons in a random order.}
+
+\section{Result}
+Let $s,t$ be the two distinct ports of a finite undirected network. A single edge is a two-terminal series-parallel network. Series composition identifies the exit of one network with the entry of the next. Parallel composition identifies all entries and all exits respectively. There are no other identifications and the pieces have disjoint edge sets. Arbitrary finite compositions of these two types are allowed. We require $s,t$ to be the ports of such a composition. All edge lengths are positive binary rationals.
+
+The traveller knows this map and a nonnegative integer $k$. Before the private bits are drawn an adversary blocks at most $k$ edges, leaving at least one open $s,t$ path. Write $D$ for the shortest open distance. The traveller sees all incident statuses at each visited vertex including $s$. The cost $C$ is the distance travelled up to first arrival at $t$, infinite on nonarrival.
+
+\begin{theorem}\label{main}
+There is a randomized online strategy with polynomial worst-case running time and random bit complexity such that, for $K=k+1$,
+\[
+                     \E C \ \le\ D\big[K+O(K^{3/4}\log^{3/2}(2K))\big].
+\]
+The constant is absolute.
+\end{theorem}
+
+The lower bound $K$ of Westphal \bibl{1} already holds for internally disjoint paths. On those paths the ratio $K$ is attainable \bibl{2,3}. The present result allows the routes to split and rejoin any number of times. The companion preprint \bibl{4} gives a lower bound $K+\Omega(K^{1/3})$ on a subclass. It remains open how small the excess in Theorem~\ref{main} can be.
+
+\newpage
+\section{Why the structure helps}
+Consider a trip out along an approach that costs almost $D$. If the very last road is closed, the return doubles the bill. An order chosen uniformly between a list and its reverse gives an elementary saving on disjoint routes of the same length. Each closed route precedes a fixed open route with probability $1/2$. The traveller only pays for the closed routes that precede it.
+
+Now let the last road be shared by a large number of approaches. The chance that \emph{one} of them precedes the working route can be nearly one if we order complete paths individually. Even if we keep them consecutive we could choose a very expensive route to the blocked road. In series compositions it can also be worth staying at an intermediate vertex to try another crossing instead of starting over.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=1pt,
+ road/.style={draw=Ocean}, alt/.style={draw=Slate},
+ gate/.style={draw=Clay,line width=1.4pt},
+ pt/.style={circle,draw=Night,fill=white,minimum size=6mm,inner sep=0pt},
+ lbl/.style={font=\small\itshape,fill=white,inner sep=2pt}]
+ \coordinate (l) at (0,0);
+ \coordinate (r) at (11,0);
+ \coordinate (a) at (2,0);
+ \coordinate (b) at (8.8,0);
+ \coordinate (x) at (4,0);
+ \coordinate (y) at (6.8,0);
+ \draw[alt] (l) to[bend left=21] node[lbl] {$G$} (r);
+ \draw[road] (l)-- node[lbl] {$A$}(a);
+ \draw[road] (a)-- node[lbl] {$B$}(x);
+ \draw[road] (x) to[bend left=31] node[lbl] {$C$}(y);
+ \draw[road] (x) to[bend right=31] node[lbl] {$D_1$}(y);
+ \draw[gate] (y)--node[lbl] {$E_1$}(b);
+ \draw[alt] (a) to[bend right=30] node[lbl] {$F_1$}(b);
+ \draw[gate] (b)--node[lbl] {$H$}(r);
+ \foreach \p in {a,b,x,y}{\fill[Night] (\p) circle(2.3pt);}
+ \node[pt] at (l) {$s$};
+ \node[pt] at (r) {$t$};
+\end{tikzpicture}
+\end{center}
+In the figure each label can stand for an entire two-terminal network. Suppose $G,F_1,C,D_1$ are single roads and the two nested parallel choices are the most expensive children in their respective series compositions at the start of a search. Our representation then has four options,
+\[
+          G,\qquad A F_1 H,\qquad A B C E_1 H,\qquad A B D_1 E_1 H.
+\]
+The last three stay together in a random order. So do the last two. We can commit to crossing $A$ and then search between its far endpoint and the start of $H$. The randomness for that new search will be independent of the original order.
+
+\topic{Outline}
+Three details make the reduction useful. First, a single random budget pays for failed crossings of widely differing lengths. Second, the initial representation of a subnetwork waits until it has earned a separate search. Its expensive attempts can be counted on the true shortest path even when many such subnetworks are nested. Finally, we prefer cheap options within a moving interval of the random order. This can hide a cheaper approach behind a cut. We bound the resulting excess by weighting each possible stop by its probability, then counting how many independent order comparisons would have to go the same way.
+
+\topic{The lower-bound subclass}
+To see the inclusion claimed on page one, suppose deleting $s$ leaves a tree rooted at $t$. Ignore edges on no simple $s,t$ route. The routes to any tree vertex from the descendant side consist of the parallel composition of its direct arms from $s$ and, for each child, the routes to the child in series with the edge from that child. Induction gives the required representation. Isolated irrelevant pieces can also be omitted in constructing the examples of \bibl{4}.
+
+\newpage
+\section{One random budget for a round}\label{budget}
+For travel we use only the map with previously recorded failures deleted. A distance in that map is called \emph{optimistic}. Ignore all observations until about to traverse a closed physical edge. Record and delete it then. A forward trial that fails can always be retraced. Fix all deterministic ties before play.
+
+Cap $k$ at the edge count. The final estimate is increasing in $k$. For $k=0$ take a shortest path. Set
+\[
+ \ell=\lceil\log_2(2K)\rceil,\qquad
+ M=2^{\lceil\log_2 K^4\rceil},\qquad
+ N=\left\lfloor(K/\ell^2)^{1/4}\right\rfloor .
+\]
+If $N<2$, repeatedly take a shortest optimistic path, returning home on failure. The cost is at most $(2k+1)D$ on this bounded set of values of $k$. Henceforth $N\ge2$. Put $\eta=1/N$.
+
+Each round begins at $s$. With $m$ the present optimistic $s,t$ distance, take
+\begin{equation}\label{draw}
+        T=mM/J,\qquad J\text{ uniform on }\{1,\ldots,M\}.
+\end{equation}
+All searches of this round use that same $T$. The traveller either arrives or returns to $s$ with a new failure and optimistic distance strictly greater than $T$. Only the deletions carry into the next round. We prove these properties below. In particular there are at most $K$ rounds. On the event $S=\{T\ge D\}$, called coverage, this round must succeed. Success below coverage is also allowed.
+
+\begin{lemma}\label{doubling}
+Over all rounds, $\E\sum T=O(\ell D)$. The expected number of rounds starting with $m\ge D/M$ is $O(\ell)$.
+\end{lemma}
+\begin{proof}
+On a nonterminal round let $m'$ be the next optimistic distance. At termination put $m'=2D$ for this argument. Always $m'\ge m$, and $m'\ge 2m$ when $T\ge2m$, an event of probability $1/2$ by \eqref{draw}. Thus the conditional expected increase is at least $m/2$. Summing through termination gives $\E\sum m\le4D$.
+ The harmonic sum gives $\E[T\mid\text{start}]\le(1+\log M)m$. For the second assertion divide $[D/M,D]$ into half-open doubling intervals and a singleton at $D$. Once entered, an interval is left permanently at each step with conditional probability at least $1/2$.
+\end{proof}
+
+The next lemma is the main reason for \eqref{draw}. Fix the hidden world and the entire history at the start of one round. Each possible payment has a price $r$ fixed at that point. The traveller need never know the price.
+
+\newpage
+\begin{lemma}[Repricing]\label{reprice}
+Let $r\ge0$ be finite. An initial payment outside $S$ is $2r$ on an event $I\subseteq\{r\le T<D\}$. On $S$ allow either of the following two rules, fixed before $T$.
+\begin{enumerate}
+ \item Pay at most $2r$ and only if $r\le T$ and a fixed comparison of probability $1/2$ holds. The comparison is independent of $T$.
+ \item Pay at most $D/2$, without a comparison.
+\end{enumerate}
+Otherwise pay zero. In either case the expected payment is at most
+\[
+                   D\,\Prob(I\cup S)+2D/M .
+\]
+\end{lemma}
+\begin{proof}
+Use $u=\Prob(T\ge r)$, $v=\Prob(S)$ and $t_0=\Prob(I)$. For any positive $y$ the upper tail at $y$ is $\min(1,m/y)$ rounded down to a multiple of $1/M$. When $r>D$, $t_0=0$. The first rule costs at most $ru\le m\le D(v+1/M)$, and the second is immediate. The case $r=0$ is immediate as well.
+
+For $0<r\le D$ set $x=r/D$. If $x\le1/2$ both rules are covered directly, using expectation for the first. Otherwise the two rules each cost at most $xDv$ on coverage in expectation. We have $t_0\le u-v$ and $v\ge xu-1/M$. Dividing by $D$, the excess over $t_0+v$ is therefore at most
+\[
+    (2x-1)t_0-(1-x)v
+    \ \le\ (2x-1)u-xv
+    \ \le\ -(1-x)^2 u+x/M .
+\]
+This proves the claim.
+\end{proof}
+
+\topic{Use of the lemma}
+We will construct at most one position, called a \emph{slot}, for each unrecorded physical failure at the start of a round. Some failures have no slot. Outside coverage every payment requires the discovery of the corresponding physical failure. On coverage charge one indicator for \emph{each} slot, whether the discovery is made or not. The sum of the indicators of $I\cup S$ over all slots and rounds is at most $k$ on every run. Before coverage only new failures count, and no round follows coverage.
+
+All the actual initial payments below include a factor $1+\eta$ multiplying the allowances of Lemma~\ref{reprice}. Since at most $K^2$ slots are considered over all rounds, these payments have total expectation at most
+\begin{equation}\label{initial}
+            (1+\eta)(k+2K^2/M)D.
+\end{equation}
+We do not need to preserve the set of slots, their price tags or the comparison order from one round to the next. The history being fixed is always just that of the current round's start.
+
+\newpage
+\section{Representing a network by ordered options}\label{options}
+A \emph{network search} is started on the whole expression at the beginning of a round. The same operation is used on certain pieces during the round. Each search starts at the entry port and aims for the exit port of its own piece. It can also return to its entry certifying an optimistic distance greater than $T$.
+
+\topic{The option tree}
+At initialization of the network search, drop unavailable alternatives from the current expression. An expression of infinite distance is exhausted immediately. Descend from the finite expression, constructing a rooted tree as follows.
+\begin{itemize}
+ \item At a parallel composition make a branching node and descend into all its remaining children.
+ \item At a series composition select a child of greatest current optimistic distance. Descend into that child only. Make every preceding child a \emph{prefix link} and every following child a \emph{suffix link}. These links are entire networks. Place each at a separate one-child node above the chosen child, prefixes in forward order and then suffixes in reverse order as seen from the root.
+ \item At a physical edge make one leaf. The physical edge is itself a link, called the central link of the leaf. Treat it as a suffix link with a one-leaf subtree.
+\end{itemize}
+The choice of children remains fixed for this network search. Distinct links in the tree have disjoint physical edge sets. We call each leaf an option. An option's path in the tree specifies all the links to use. First traverse the prefixes from the root down, then the central link, then the other suffixes from the bottom up. An option's price is the sum of current optimistic lengths of its links. The prices never decrease.
+
+\begin{lemma}\label{ports}
+Every simple port route of the residual network uses one option and one port route in each link of this option. Such choices concatenate into a port route. The minimum option price equals the current optimistic distance.
+\end{lemma}
+\begin{proof}
+A simple route uses exactly one branch in parallel and all children in order in series. The former follows because the pieces meet only at the two ports. The latter follows because each identification separates the preceding children from the following ones. The construction records these choices exactly, and the same argument after deletions gives the distance formula.
+\end{proof}
+
+\topic{Subtrees}
+Every rooted subtree is itself a two-terminal problem. In particular a prefix link $A$ encloses the same remaining subtree at every option below it. After crossing $A$ one can solve this subtree to its own exit. On return from a successful solution the only remaining links of the original problem are the suffixes strictly above $A$, irrespective of the option used within that subtree. These statements follow by removing the enclosing series links in Lemma~\ref{ports}.
+
+\newpage
+\section{Motion during a round}\label{policy}
+Use these parameters throughout the round, even deep in the network.
+\begin{equation}\label{parameters}
+\begin{gathered}
+ L=N,\quad Q=\lceil K/N\rceil,\quad G=(1+\eta)T,\quad a=8N\ell,\\
+ \frac{N^2}{2K}< b\le\frac{N^2}{K},\qquad b\text{ an inverse power of two}.
+\end{gathered}
+\end{equation}
+All random choices described as fresh are independent.
+
+\topic{Direct tests and activation}
+Before activation a link is tested by following one of its current shortest optimistic routes. Choose this route deterministically using just its own map and deletions. On success retain the crossing. On failure retrace this test locally and delete the failed edge. Write $g$ for the length of the planned crossing and $\Delta$ for the increase in the link's optimistic distance caused by this deletion, possibly infinite.
+
+Activate the link on its $Q$th direct failure with $g>m/4$, using the initial $m$ of the \emph{whole round}. Smaller failures do not count toward $Q$. From activation onward the link is called active. It receives no more direct tests in this round. When its crossing is requested it gets a new network search on the residual link, with the same $T$. In particular the choice at a series composition inside that new search is made using the deletions up to activation.
+
+\topic{Searches and windows}
+Each network search starts one search of its option tree. We also start searches on certain subtrees without rebuilding their trees. Call the latter \emph{inner searches}. Every search has its own entry, exit, order and cuts. Its prices count only links within that search. Draw a fresh depth-first order on its options by independently keeping a fixed child list or reversing it with one fair bit at each branching vertex. The options using any one link form an interval.
+
+An option is eligible when its price is at most $T$. Divide $(0,T]$ into $L$ equal tiers, closed at the right. At a departure start with the first eligible option in the order. If none exists return exhaustion. Take the window from this position up to but excluding the first cut strictly after this start, or to the end if there is no such cut. Choose the earliest eligible option of the lowest tier in the window. A cut immediately before the starting position does not constrain this window. Cuts persist in this search and never change the order.
+
+Begin by visiting the chosen links in their prescribed order. Travel is regular until the first already active link. Every successful crossing is kept on the current path. Arrival at the exit always ends this search successfully. A return means retracing the current path to this search's own entry and choosing anew. This meaning applies even in a search called while the traveller has an exterior approach to its entry.
+
+\newpage
+\subsection{Regular travel}\label{regular}
+Keep a sum of accepted increases on the departure, initially zero. At each link that is not active, make a direct test. On every direct failure in regular travel make the following two fresh draws, even on activation.
+\begin{enumerate}
+ \item With probability $b$ put a mark, meaning a cut immediately before the \emph{chosen option} of this departure.
+ \item Independently signal a return with probability
+ \begin{equation}\label{hazard}
+            p_i=\frac1M\left\lceil M\min(1,a\Delta/T)\right\rceil.
+ \end{equation}
+ An infinite increase gives probability one.
+\end{enumerate}
+On activation put a cut immediately before the \emph{entire interval} of this link. Keep both cuts if both apply. Return if there was a mark, activation or signal. Otherwise return if adding the increase would put the sum above $\eta T$ (an overflow). In all other cases add the increase and try again at that same link.
+
+Before every regular direct test, if $x$ is the retained distance from this search's entry to the link, then
+\begin{equation}\label{approach}
+                        x+g\le G .
+\end{equation}
+Indeed the price at departure was at most $T$ and the only changes on this approach are accepted increases. The same bound $G$ applies to a successful regular arrival and to the approach to a first active link.
+
+\subsection{Passes through active links}\label{pass}
+Encountering an already active link begins a \emph{pass}. This search makes no marks or return draws of its own during a pass. A search that it calls follows the full policy with its own choices.
+\begin{itemize}
+ \item For a first active suffix, run its network search. On exhaustion return. On success continue up the suffix chain.
+ \item For a first active prefix, first run its network search. On success run an inner search on the subtree strictly below this prefix, with a fresh order and no inherited cuts. Use the same $T$ and only the internal prices. On exhaustion of either search return.
+ On success of both continue through just the suffixes strictly above the prefix.
+\end{itemize}
+In either case start a new sum at zero. At each subsequent suffix make direct tests with individual $g\le T$ until success, activation or exhaustion of such tests. An already active link or one activating here gets its network search immediately. On failure of a search to provide a crossing, or exhaustion of affordable direct tests without activation, return. On success of a network search reset the sum to zero. On success of a direct crossing add its length to the sum. If the sum now exceeds $T$, return unless already at the exit. We call this return \emph{retirement}.
+
+\newpage
+\section{Progress and single use}\label{progress}
+It is important that taking an active link creates no obligation to resume its search later. An active crossing might be longer than its optimistic distance, or even longer than $T$. Only the most recent uninterrupted series of \emph{direct} successes is used for retirement.
+
+\begin{lemma}\label{once}
+In a round, each active link receives at most one network search and, for a prefix, at most one associated inner search. Every departure returning to its entry has incurred a new failure somewhere on that departure. An exhausted search has optimistic distance greater than $T$.
+\end{lemma}
+\begin{proof}
+The assertions can be established first on smaller problems. A network search called on a link concerns a proper piece, except for a single central edge which cannot be traversed again after failing. An inner search concerns a strict subtree.
+
+In a pass, exhaustion of a crossing or of an inner search makes every option using the corresponding interval unaffordable. In retirement the successful direct crossings after the most recent active operation are still shortest optimistic crossings. They are compulsory for every option using that active interval and sum to more than $T$. In either case the same obstruction applies to every earlier active interval of this pass. After a prefix and its inner search, the later suffixes of the calling search are compulsory regardless of the inner search's choice.
+
+Prices never decrease. Thus no subsequent departure of this search can use any of these active links. A successful pass ends its search. For a prefix, no option below it could have been visited earlier by this search. A successful direct crossing would have remained available to the same deterministic test forever, preventing activation. Until that crossing or a successful active crossing, all interior links are inaccessible. Once its inner search has run, the entire prefix interval is either finished or unavailable. This also proves single use for searches nested inside it.
+
+Without a fresh failure an affordable departure would have unchanged optimistic prices. Every subproblem called along its chosen option would remain affordable, and the direct sums in the pass could not exceed $T$. Thus no returning departure is possible without a new failure. There are finitely many failures, and a search without an eligible option has optimistic distance above $T$ by Lemma~\ref{ports}. This proves progress, exhaustion and the single-use assertion.
+\end{proof}
+
+Write $n$ for the number of newly recorded failures in this round, $V$ for activations, $U$ for random marks. The failures that trigger different quotas are physically distinct, including those in different network searches. Consequently
+\begin{equation}\label{counts}
+ V\le n/Q\le N,\qquad
+ \#\{\text{searches}\}\le 1+2V,\qquad \E[U\mid T]\le bk.
+\end{equation}
+Here and below conditioning on $T$ also fixes the history at the start of the round. Returning regular departures are at most $n$. Passes are at most $V$ since each starts with a distinct active link. Other successful departures are at most $1+2V$. Thus there are $O(K)$ departures even though one failure can cause several enclosing searches to return.
+
+\newpage
+\section{Making the prices independent of the budget}\label{slots}
+Fix the hidden world and the entire pre-draw history as in Section~\ref{budget}. We next construct the accounting data without $T$, actual orders or stopping bits. This is purely for analysis.
+
+\topic{Lists}
+For each link of the initial option tree, apply its deterministic shortest direct test repeatedly on its own residual graph. List the failures reached with their nominal lengths $g_i$ and increases $\Delta_i$. Stop at success, disconnection or activation. Each entry of this list is one slot. If the quota is reached, form a possible new network search on the link after these deletions and recurse. Disconnected networks have empty lists.
+
+Actual direct failures follow a prefix of this list. Before activation no other search can delete edges within the link. Once a direct crossing succeeds, there is no further failure in that link. Thus each new network starts on exactly the residual graph predicted by the list. The failed physical edges in all these lists are distinct. There are at most as many slots as unrecorded failures in the world.
+
+\topic{Owners of direct tests}
+Within an option tree, call a prefix saturated if its list reaches activation. For a link $A$, its \emph{owner} is the inner search just below its deepest saturated strict prefix ancestor in this tree. If there is no such ancestor its owner is the original search of this tree. The owner is determined even if the search is never executed.
+
+\begin{lemma}\label{owner}
+All direct tests of $A$ belong to its owner, whether in regular travel or in a pass. A network search at $A$ and the associated inner search if $A$ is a prefix are both children of this same owner for accounting.
+\end{lemma}
+\begin{proof}
+Every visit to $A$ first requires crossing every strict prefix ancestor. A saturated prefix cannot succeed directly, so its interior can be reached only through its inner search. No other prefix can receive an inner search. When an inner search strictly below $A$ succeeds, its caller can still have to test $A$ as an enclosing suffix. This test belongs to the caller, never to the search strictly below $A$. Applying this observation from the inside out gives exactly the stated owner.
+\end{proof}
+
+The result is a fixed tree of potential searches. Attach independent order bits at its nodes, including unused nodes. The algorithm can draw them only when needed. In particular the order used within a committed prefix is fresh, even if the parent has already compared options in that prefix.
+
+\newpage
+\subsection{Initial charges}\label{initialcharges}
+In its owner's problem, let $r_A$ be the least length of a \emph{true open} approach to link $A$ following some option through $A$. It ends at the entry port of $A$. Nothing is required of the route after that point. A minimizing option when one exists is denoted $y_A$ with fixed ties. If no such approach exists the link cannot be reached for a test. Its corresponding payments are zero and can be ignored.
+
+Call slot $i$ at $A$ high if $\Delta_i>\eps g_i$, where $\eps=1/(aN)$. This is a property of its list, independent of $T$. Set
+\[
+        r_i=\begin{cases}
+         (r_A+g_i)/(1+\eta),&i\text{ high},\\
+         g_i/(1+\eta),&\text{otherwise}.
+        \end{cases}
+\]
+For a failure at this slot in regular motion pay $2(1+\eta)r_i$. The same is paid in a pass only for a slot that is not high. High failures in passes are budgeted separately. These instructions are subject to the modifications on coverage in Section~\ref{witness}.
+
+\begin{lemma}\label{afford}
+Every indicated payment needs $T\ge r_i$. It covers the local out-and-back cost of the failed direct test. For a high regular failure that signals a return, it also covers the retained approach and its reversal except for at most $2(x-r_A)_+$. For a prefix this excess is zero.
+\end{lemma}
+\begin{proof}
+A regular approach uses actual open crossings. Its cost $x$ is at least $r_A$, so \eqref{approach} gives affordability. A direct test in a pass requires $g_i\le T$. On failing locally the distance including retracing is at most $2g_i$.
+ The remaining charge on a high regular signal pays for up to $2r_A$ of retained movement. Every earlier prefix on a regular approach to a prefix link has been crossed by a successful shortest direct test. A successful shortest optimistic crossing has the true shortest length. This sequence of earlier prefixes is compulsory, giving $x=r_A$.
+\end{proof}
+
+We always count a retained forward step with an allowance for one eventual retracing. A successful path of a called search remains available for its parent's return. If used this way, the retrace is paid by the original allowance in the called search. No successful path is replayed during a pass.
+
+\newpage
+\section{What changes once the budget covers an open route}\label{witness}
+Fix a shortest true open $s,t$ route $W$, once for the entire proof. It survives every deletion. The root search in each round is \emph{critical}. It has a witness option given by $W$. In any critical search every link of its witness option is \emph{compulsory for the witness}. The possible new network search on such a link, and the possible inner search for such a prefix, are also critical. Their witnesses are the restrictions of $W$. Each restricted route is shortest between its ports within that problem, since any shorter crossing would shorten $W$. Their lengths need not be known.
+
+Every slot has a predetermined chain of owners from the root to its own search. Examine the link through which this chain continues at each search, ending with the link of the slot. At the first link that is off the witness option, fix the comparison of its interval with the witness in that critical search. Either the interval is entirely before the witness, or it is entirely after. These outcomes have equal probability by the reversal at their first branching vertex. This comparison is independent of $T$, whether the search is used or not. If there is no such link, the slot itself is a direct test on the witness chain in its critical owner.
+
+\topic{On $S$ only}
+Modify the initial charges as follows.
+\begin{enumerate}
+ \item For a first divergence, keep the initial payment only when the interval is before the witness. This applies to all descendant slots at this divergence.
+
+ \item With no divergence pay only $2g_i$ for a direct failure with $g_i\le D/4$, zero otherwise. This pays the local test only. A failure already excluded as high in a pass need not be charged here.
+\end{enumerate}
+These rules satisfy Lemma~\ref{reprice} after the common factor $1+\eta$, so \eqref{initial} applies. We must pay the actual travel left uncovered by the changes. In particular, we need never refund an unused nominal allowance for an approach.
+
+\begin{lemma}\label{nocross}
+On $S$, in a critical search, no active link whose interval is after the witness can be invoked. Neither can an inner search begin below such a link. A direct failure at a first divergence after the witness can only occur in regular motion.
+\end{lemma}
+\begin{proof}
+The witness option stays eligible since its true price is at most $D$. The first active link of a pass was activated on a regular failure with a cut before its entire interval. An activation in a pass would have been used immediately and could not be seen again by Lemma~\ref{once}. If that interval were after the witness the cut would prevent the choice. Any later link of the pass in this same search is a suffix ancestor of that first interval, hence cannot be strictly after the witness. Searches called in the meantime have their own owners as in Lemma~\ref{owner}.
+\end{proof}
+
+\newpage
+\subsection{How often the witness can be charged}\label{laminar}
+Fix a realized round. Consider the links of critical witness options with at least one direct failure in their owner. Their subpaths on $W$ are disjoint or nested. Indeed distinct links of one option tree have disjoint edge sets, while further expansion inside a link is possible only by activation. Add the whole path $W$ as a formal root. For a selected link $A$ write
+\[
+\begin{array}{rl}
+ d_A&\text{for its true length along }W,\\
+ b_A&\text{for its optimistic length at option-tree construction},\\
+ f_A&\text{for its optimistic length just after its last direct failure}.
+\end{array}
+\]
+
+Here $d_{\rm root}=D$. No central edge on the witness fails.
+
+\begin{lemma}\label{telescoping}
+For any strict selected ancestor $P$ of $A$, including the formal root,
+\begin{equation}\label{light}
+            b_A\le \min(d_A,d_P-d_A).
+\end{equation}
+In addition
+\begin{equation}\label{gaps}
+       \sum_A\sum_{\text{direct failures at }A}\Delta_i
+            =\sum_A(f_A-b_A)\le D .
+\end{equation}
+The sums omit the formal root.
+\end{lemma}
+\begin{proof}
+The choice in Section~\ref{options} left $A$ as a link at a series composition. Its selected sibling at that composition had optimistic distance at least $b_A$ and belongs to $W$ outside $A$ but within $P$. Indeed a selected link strictly containing $A$ comes from an earlier enclosing network, so contains the whole series composition. This proves \eqref{light}.
+
+For the immediate selected descendants $B$ of $A$, use their optimistic crossings at the times $B$ was made a link. These times follow the last direct failure of $A$. Thus those crossings were already available immediately after that failure. Concatenating them with the true intervening portions of $W$ gives
+\[
+            f_A \le d_A-\sum_B(d_B-b_B).
+\]
+Equivalently $d_A-b_A$ pays both $f_A-b_A$ and all the child deficits. Sum from the maximal selected links, whose true lengths total at most $D$. Only direct failures change the price of $A$ between the two measurements, proving \eqref{gaps}.
+\end{proof}
+
+\begin{lemma}\label{costmany}
+All failed local tests left unpaid by the no-divergence rule with $g_i>D/4$ cost at most $8QD$. The number of critical searches actually called is $O(\min(N,D/m))$.
+\end{lemma}
+
+\begin{proof}
+Consider first just the links with $f_A>D/4$. Their segments each have length greater than $D/4$, hence at most three are minimal under inclusion. Cover these links by the chains up from the minimal members. Along a chain the $b_A$ sum to at most $D$ by the complementary bound of \eqref{light}, even with skipped ancestors. By \eqref{gaps} the $f_A$ on the subset total at most $4D$. Since $m\le D$, every test in question counts toward activation and has $g_i\le f_A$. The first assertion follows.
+
+Each new critical search is due to an activation on a witness link with $f_A>m/4$. At most $8D/m$ such links have $b_A\le m/8$, by \eqref{gaps}. For the others take the inclusion tree with the formal root added. Each nonroot member has $d_A>m/8$, and its complement in its immediate parent has length greater than $m/8$ by \eqref{light}. There are at most $8D/m$ leaves and at most that many branching nodes. The complements of unique children are pairwise disjoint, so there are at most $8D/m$ one-child nodes as well. Each activation leads to at most two new searches. Apply \eqref{counts} for the other bound.
+\end{proof}
+
+\subsection{Departures after the witness}
+In a critical search on coverage consider a regular failure at a first divergence after its witness. The chosen option was also after the witness, so the witness was in the same window. Its price was at most $D$ and the chosen option had strictly lower tier by the tie rule. Thus $x+g_i\le D+\eta T$.
+
+A random mark on this failure forces all later choices of this search to precede its position, since the witness stays eligible. All earlier options still eligible were in that window and in strictly higher tiers. Prices never decrease. There can be at most $L$ such marks. The mark bit after each such failure is fresh, so the expected number of these failures is at most $L/b$, conditional on $T$ and the history at entry to the search. We can number the critical searches in order of invocation and apply this bound to each. Lemmas~\ref{nocross} and~\ref{costmany} now bound the total expected omitted cost of this kind in a round, given $T$, by
+\[
+       O\left(\frac{L}{b}
+              \left[D\frac{D}{m}+\eta NT\right]\one_S\right).
+\]
+This allows the actual failed tests and their entire regular approaches. A pass could not have produced any additional cost of this kind.
+
+For the first term use $\Prob(S)\le m/D$ and zero probability for $m<D/M$. For the second use $\eta N=1$. Lemma~\ref{doubling} and $L/b\le 2K/N$ show that the total expectation over all rounds is
+\begin{equation}\label{after}
+                         O(K\ell D/N).
+\end{equation}
+The restriction $g>m/4$ in the activation rule is useful here. Without it, many searches on the witness could be started on the strength of very short failed tests.
+
+\newpage
+\section{Retained travel and local exceptions}\label{retained}
+We now condition on $T$ and bound the remaining costs in one round. All bounds include a return allowance. We may pay for some categories more than once. We will leave out only the excess from Lemma~\ref{afford} on high regular signals, which is the subject of the next section.
+
+\topic{Passes}
+The regular approach at the beginning of a pass costs at most $2G$. Divide a pass into portions, each beginning with one active crossing and continuing up to the next active crossing or termination. The associated inner search, if any, belongs to the first active operation. At most $V$ portions occur in all searches together. Their active operations have separate accounts. Successful direct crossings within a portion total at most $2T$ in forward length, by the sum limit and the last crossing bound.
+
+Consider high failed direct tests in one portion. In a link followed by a successful direct crossing of length $h$, their nominal lengths total at most $h/\eps$ since the increases telescope to at most $h$. There can be at most one other sequence, ending in activation or exhaustion. All but its last failure are covered by $T/\eps$ since there is another affordable test after them. Add $T$ for the last one. Thus the pass costs still to be paid are $O(VT/\eps)$.
+
+\topic{Returns and successful approaches}
+Every random mark and every regular activation can be charged $2G$ for a possible return. Each successful regular arrival in an enclosing or inner search also needs at most $2G$. By \eqref{counts} their total expectation is $O(T(1+bk+N))$.
+
+\topic{Signals on small increases}
+At a regular failure that is not high,
+\[
+       p_i\le a\eps g_i/T+1/M\le(1+\eta)/N+1/M.
+\]
+Pay the full retained approach on such a signal. The test is identified before drawing its signal, so the expected cost is $O(KT/N)$ in total.
+
+\topic{Approaches omitted on the witness}
+On $S$ the retained approaches arising from signals on compulsory links may all be charged at $2G$ apiece. Indeed, on the actual list of their regular failures, \eqref{hazard} and \eqref{gaps} give
+\[
+             \sum_i p_i\le aD/T+k/M\le a+k/M.
+\]
+ The set of realized tests is adaptive, but whether a test belongs to this sum is determined before its fresh signal. Taking expectations gives an $O((a+k/M)T)$ allowance. Local tests on these links were handled in Section~\ref{witness}.
+
+\newpage
+\topic{Overflow}
+At the start of any departure expose its regular motion ignoring only the signal draws, up to a mark, activation, pass, arrival or overflow. A signal would terminate regular motion immediately. Hence the motion without signals specifies the exact sequence needed for an overflow. If that sequence has increments totalling more than $\eta T$, its probability of escaping all signals, including the last, is at most
+\[
+        \prod_i(1-p_i)\le \exp\left(-a\sum_i\Delta_i/T\right)
+                                    \le \exp(-8\ell).
+\]
+For an increase with $a\Delta_i\ge T$ the left side is zero. There are $O(K)$ departures even counting all nested searches, so the expected overflow allowance at $2G$ each is $O(KT\exp(-8\ell))$.
+
+\topic{Summary}
+With $K\ge N^4\ell^2$, the terms
+\[
+ N/\eps=8N^3\ell,\qquad 1+bk+N,\qquad a+k/M,\qquad Q
+\]
+are all $O(K/N)$. The compulsory local bound of Lemma~\ref{costmany} on $S$ is at most $8QT$. The listed exceptions therefore cost $O(KT/N)$ in expectation for fixed $T$, in addition to the initial account \eqref{initial} and the separately summed \eqref{after}.
+
+\section{The price of a hidden approach}\label{rank}
+The last cost to control is excess travel when a regular high signal returns from a suffix link $A$. A closer open approach could have been on the far side of a cut. We first express the excess as an integral. Then we fix one point of the integral and count comparisons of representatives. Only suffix links, including central links, are used in this argument.
+
+In the fixed owner of $A$, let $c_A$ be the optimistic total of $A$ and the suffix links above it within that owner, at the construction of the option tree. Include no prefix costs in $c_A$. Write $c'_A$ for this total at departure. For a regular high test of $A$ let $u$ be the optimistic access length of the chosen option to $A$ at departure. We have
+\[
+              u+c_A\le u+c'_A\le T,\qquad x\le u+\eta T.
+\]
+After allowing $2(\eta+1/L)T$ per failure in Lemma~\ref{afford}, it suffices to pay twice
+\begin{equation}\label{integrand}
+    (u-r_A-T/L)_+
+       =\int_0^T\one_{\{r_A+c_A\le z<u+c_A-T/L\}}\,\dd z .
+\end{equation}
+
+\newpage
+\subsection{From a return to a weighted opportunity}
+Suppose $z$ is in the indicated interval. The representative option $y_A$ has current price at most $r_A+c'_A$, since its true approach is available and the remaining optimistic suffix is common. This is strictly less than the chosen price minus $T/L$. Thus it is eligible and would win on tier if in the window. It must be beyond a cut between the chosen option and itself. Assign the contribution to the first such cut. Both options and the cut lie in the interval of $A$.
+
+Fix $T,z$ and consider every actual high regular test of a suffix link for which \eqref{integrand} has integrand one. There is a cut assigned before the fresh signal. Replace the indicator of a signal at each such test by its conditional probability $p_i$. In expectation this is exact for the sum over all these tests. We can include even occasions where an excess charge will not be needed. The resulting random weighted sum counts opportunities on the actual path, including those that did not signal.
+
+\topic{Fixed weighted lists}
+For this $T,z$, list the direct slots of each suffix link $B$ in its owner satisfying
+\[
+                 r_B+c_B\le z,\qquad g_i\le G.
+\]
+Give slot $i$ weight $p_i$ from \eqref{hazard}. The lists include all possible opportunities. They are fixed before any orders are sampled. Set $R=4a+4$.
+\begin{itemize}
+ \item Each link has total listed weight at most $R$. Up to its last listed failure all earlier gaps together are at most $G$, by monotonicity of $g_i$. Pay the last with weight at most one, and allow $k/M$ in total for rounding. This gives at most $aG/T+1+k/M$.
+ \item Any chain of links traversed by a true open access of length at most $T$ has total listed weight at most $R$. All gaps in each such link sum to at most its true crossing length. These lengths sum to at most $T$, so $a+k/M$ suffices.
+\end{itemize}
+The second statement includes hypothetical failures that have not actually occurred. The upper bound by the true crossing is valid throughout the deterministic list.
+
+\topic{One cut}
+All contributing links at a cut belong to the same search and form a chain since their intervals contain that cut in their interiors. Choose the innermost such link $A$. All other contributing links are strict ancestors of $A$ in its owner. Their positions in the tree, as opposed to their order among siblings, are fixed before play. Write $m_A$ for the total listed weight of all suffix links among these strict ancestors in the same owner, including any that do not contribute at the cut. A slot contributes at most once. Hence the total weight at this cut is at most $m_A+R$.
+
+\newpage
+\subsection{The comparison count}
+\begin{lemma}\label{ranklemma}
+Set $H=8\ell$. If $m_A\ge6RH$, the probability that $A$ is an innermost contributor at any cut at this $z$ is at most $2^{-H}$, conditional on the pre-round history and $T$.
+\end{lemma}
+\begin{proof}
+Concatenate the weighted lists of the strict suffix ancestors from the root toward $A$. Represent each positive weight by a consecutive left-closed, right-open interval of that length. Consider the slots at positions
+\[
+                 0,6R,12R,\ldots,6R(H-1)
+\]
+and denote their links by $B_1,\ldots,B_H$. Each link has weight at most $R$. Thus the links are distinct, and strictly between consecutive selected links the weight exceeds $R$, even after the endpoint links are removed. The same holds between $B_H$ and $A$.
+
+The representative $y_{B_j}$ lies outside the entire subtree of $B_{j+1}$, writing $B_{H+1}=A$. Otherwise its true access to $B_j$ would cross every intervening suffix link. The access has length $r_{B_j}\le z\le T$, contradicting the chain bound. In particular all the representatives lie outside $A$.
+
+At a departure contributing at $A$, each such representative has to follow $A$'s whole interval. To see this put $B=B_j$. The common suffix of $B$ is contained in that of $A$, so
+\[
+                  c'_B-c_B\le c'_A-c_A.
+\]
+At that departure the price of $y_B$ is at most
+\[
+ r_B+c'_B \le z+(c'_A-c_A)< u+c'_A-T/L .
+\]
+If earlier, it would have been eligible in the same window and would have beaten the chosen tier.
+
+The comparison with $y_{B_j}$ uses a branching vertex within $B_j$ but outside $B_{j+1}$. These vertices are distinct. Their independent fair reversals must give all $H$ required outcomes. The comparison is necessary even if reaching $A$ or making the cut depends on these bits. We have not conditioned on either event.
+\end{proof}
+
+There are at most $k$ possible links $A$ with any direct failures in the fixed lists, regardless of the number of options. Except on an event of probability $k2^{-H}$, every cut therefore has total contributing weight at most $(6H+1)R$. There are at most $U+V$ cuts. Even on the exceptional event all weights actually contributing sum to at most $k$, since each failed edge has one slot and is assigned to at most one cut at this $z$.
+
+\newpage
+The weighted sum at fixed $z$ has conditional expectation at most
+\[
+               (6H+1)R\,(bk+k/Q)+k^2 2^{-H}.
+\]
+Integrating over $[0,T]$ and adding the tier and accepted-increase allowance gives a bound for all the remaining regular signals of
+\begin{equation}\label{excess}
+        O\left(T [ K/N+ RH (bk+k/Q) + k^2 2^{-H} ]\right)
+                  = O(TK/N).
+\end{equation}
+Indeed $RH=O(N\ell^2)$, $bk\le N^2$, $k/Q\le N$, and $N^4\ell^2\le K$. Only finite sums and bounded step functions were exchanged. The fair comparisons at different points $z$ need have no independence.
+
+\section{Total cost and computation}
+The accounts are exhaustive. A failed direct test is either paid by its initial slot, excluded as high in a pass, or subject to one of the coverage rules. Retained steps end in a regular arrival, mark, activation, overflow, signal, or pass. Within a pass each piece of retained travel belongs either to the approach, a direct portion, or a separate search. Section~\ref{retained} and \eqref{excess} cover these possibilities together with the coverage accounts.
+
+Summing \eqref{initial}, \eqref{after} and the remaining $O(KT/N)$ per round, Lemma~\ref{doubling} yields
+\[
+             \E C\le (1+1/N)(k+2K^2/M)D+O(K\ell D/N).
+\]
+Since $N\ge (K/\ell^2)^{1/4}/2$ in the range under consideration, this proves the asserted distance bound.
+
+\topic{Running time}
+Each search builds or takes a subtree of size polynomial in the input. A current port distance is evaluated by sums and minima. Price scans, direct paths and actual cuts require only the expression and the known deletions. A direct test with positive finite length is a simple path. Within a departure the only repeated tests are on failures or in their called searches. There are $O(K)$ departures in any round counting fresh calls. Each is polynomial work excluding the work of other departures, since every repeated failure is new. Stored walks can be retraced literally.
+
+The parameters use integer powers, comparisons and ceilings. After multiplying all lengths by a common denominator of polynomial bit length, current distances are sums of input integers. Budget, tier and coin comparisons use integers of polynomial bit length. In particular \eqref{draw} and \eqref{hazard} use at most $\log_2 M$ bits each. No rejection sampling is necessary. This establishes the polynomial worst-case bounds in Theorem~\ref{main}.
+
+\newpage
+\subsection{Obtaining an expression}
+For completeness the two-terminal expression need not be supplied. Repeatedly merge parallel edges or suppress a degree-two nonterminal with distinct neighbours, recording a parallel or series node respectively. Keep orientation information so that a reversed series expression reverses both its children and their order.
+
+\begin{lemma}
+On the stated class these reductions in any order terminate in one $s,t$ edge.
+\end{lemma}
+\begin{proof}
+Every edge is on a simple $s,t$ path, a property preserved by either reduction. A reduction sequence to one edge exists by reducing a valid composition from its smallest pieces upwards.
+
+Ignoring the recorded expressions, any two immediate reductions can be continued to a common graph. Operations on disjoint edge sets commute. Two overlapping parallel merges can be continued by merging the same bundle. A valid series suppression cannot use a member of a parallel pair. Two adjacent suppressions amount to replacing a three-edge chain by its end-to-end edge. Its ends cannot coincide, since a cycle hanging from one vertex with no terminal in its interior would violate the simple-path property.
+
+Every reduction decreases the edge count. Induction on this count now gives uniqueness of the final irreducible graph. For two different first reductions, the common continuation has the same irreducible result as each smaller successor. Apply this to the sequence whose existence was already established.
+\end{proof}
+
+\topic{Limits}
+A general graph of treewidth two need not have a series-parallel expression with the prescribed terminals. In particular an extra cross link can destroy the interval of options that requires a given crossing. The proof does not treat that case. Directed closures, a changing failure set, inaccurate reports or costs that depend on the time of day also change the model. In a small instance a worst-case asymptotic result alone says little about which policy to use.
+
+\topic{What the argument does and does not optimize}
+On coverage the initial charge at a first divergence uses one comparison with the witness. A cut prevents too many discoveries after the witness but can hide a cheaper entry. In the present estimate the two effects are controlled by different terms, $L/b$ and $RHbk$, with both of order at most $K/N$. The proof leaves room for a smaller excess. It does not identify the optimal additive order for this class.
+
+\newpage
+\section{Reproducible checks}
+The online implementation in \code{ctp/series.py} receives the public graph, a closure bound and the result of each attempted step. It never receives the set of failures. An optional expression specifies the port orientation and ordering of children. Otherwise \code{ctp/series_graph.py} computes one by reductions. An explicit stack handles nested searches.
+
+The prescribed policy uses deterministic restart through $k=2702$ after truncation to the edge count. At $k=2703$, $K=2704$, $\ell=13$, $M=2^{46}$ and
+\[
+       N=L=2,\qquad Q=1352,\qquad b=1/1024,\qquad a=208 .
+\]
+Thus a small example needs an explicit change of parameters to exercise the randomized branch.
+
+\topic{Two independent executions}
+The offline reference in \code{checks/series_audit/} constructs all hypothetical failure lists and owner assignments and checks port distances by physical shortest paths. In \code{checks/series.py} it receives the same expression and sequence of private words as the online policy. The table gives cases that matched in every attempt, outcome, word width, word value and total distance. Each trace also passed a separate incidence and movement check. Only the 2,707-edge cases use the full theorem parameters.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Cases & Worlds & Attempts & Draws & Failures\\
+\midrule
+Binary expressions, up to four edges & 5,394 & 11,288 & 20,255 & 2,601\\
+Generated expressions & 10,000 & 31,702 & 87,033 & 11,140\\
+Networks of 2,707 edges & 2 & 8,120 & 5,417 & 2,706\\
+\midrule
+Total & 15,396 & 51,110 & 112,705 & 16,447\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row covers every ordered binary expression on one to four edges with lengths in $\{1,2\}$ and every closure assignment leaving a route. Of 10,788 assignments, 5,394 had such a route. One draw sequence per feasible case was used. The recognition check compared reductions with exhaustive composition splits on all 1,098 labelled simple graphs on two through five vertices for one fixed terminal pair. Isolated unused vertices are ignored.
+
+\topic{Structural checks}
+A separate run of the offline model on 200,000 generated worlds varied the order of the unary nodes, thresholds and sample budgets to exercise rare decisions. Its checks covered 288,615 newly discovered failures and 72,193 activations. Directed tests forced 50 nested inner searches, an overflow after 101 missed signals, and 160 potential contributions to one cut. The finite arithmetic tests used 396,720 endpoint cases for Lemma~\ref{reprice} and 315 gap profiles. These are checks of finite instances. They do not prove a worst-case expectation bound.
+
+For the commands, seeds and expected results see \code{checks/series_audit/README.md}.
+
+\newpage
+\section*{References}
+\small
+\noindent\bibl{1} S. Westphal. \href{https://doi.org/10.1016/j.ipl.2007.10.004}{A note on the $k$-Canadian traveller problem}. \emph{Information Processing Letters} 106(3), 87-89, 2008.\par
+\smallskip
+\noindent\bibl{2} M. Bender and S. Westphal. \href{https://doi.org/10.1007/s10878-013-9634-8}{An optimal randomized online algorithm for the $k$-Canadian Traveller Problem on node-disjoint paths}. \emph{Journal of Combinatorial Optimization} 30(1), 87-96, 2015.\par
+\smallskip
+\noindent\bibl{3} D. Shiri and F. S. Salman. \href{https://doi.org/10.1007/s10878-019-00378-1}{On the randomized online strategies for the $k$-Canadian traveler problem}. \emph{Journal of Combinatorial Optimization} 38(1), 254-267, 2019.\par
+\smallskip
+\noindent\bibl{4} \emph{The cost of unequal routes in tree search}. Companion preprint, Theorem~1. Included as \code{trees.pdf}.\par
+
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) developed the proposed strategy and proof, including the companion work, and produced the tests. Separate AI review passes contributed the recursive search and single-use rules and checked the arguments. This preprint awaits independent human review. It makes no claim of priority.
+\end{document}

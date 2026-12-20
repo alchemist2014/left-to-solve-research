@@ -1,0 +1,821 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{ONLINE ROUTING\quad / \quad ALLOCATING ROAD CHECKS}
+\usepackage{research}
+\hypersetup{pdftitle={Who travels farther when we protect the worst trip?}}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\Lmax}{\Lambda}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+
+\front{Who travels farther when we protect the worst trip?}{
+We study a traveller facing a single possible road closure. Some reports are available to everyone. Additional questions can be chosen once the trip is known. We minimize total clear distance, or first minimize the largest ratio to direct distance. In a historical Puerto Rico experiment with a mean allowance of five extra questions, the second choice reduces the worst ratio from $1.947$ to $1.393$. Its extra distance averages just 23.65 metres. Yet 166 of the 3,660 trips get longer, two by 7.17 kilometres apiece. These comparisons survive all 4,490,640 pairs of tied optima. We give an exact tradeoff between the number of trips that become longer and the largest increase. Keeping the same budget and worst ratio, the largest increase can be cut to 518.13 metres.}
+
+\section{Three ways to use one budget}
+
+Suppose the reporting service has already selected 188 common questions. It can ask up to 20 more about any one trip. In the experiment, 18,300 additional questions can be allocated over 3,660 possible trips. Only one request need ever materialize. The budget specifies a bound on the sum of the individual allowances, equivalent to a bound on their mean for a uniform request.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Choice of objective & Mean detour & Worst ratio & Largest increase\\
+\midrule
+Shortest total &7.589 km &1.947 &Reference\\
+Worst ratio, then total &7.613 km &1.393 &7,170.95 m\\
+Worst ratio, then largest increase, then total &7.615 km &1.393 &518.13 m\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+An increase compares two allocations for the same ordered request on clear roads. Each row still guarantees at most twice the informed distance for every single closure leaving that trip possible. The third row uses one recorded shortest-total reference. The 518.13 m threshold is the same whichever such reference is chosen.
+
+The map is historical. The distances model neither response times nor actual conditions. No journey, facility or reporting method is being recommended.
+
+\newpage
+\section{The observation model}\label{sec:model}
+A finite mixed network has positive rational link lengths. Every physical link permits one or both directions. At most one link is closed, in both directions, before the trip. Arrival at either endpoint reveals its status. For an ordered request $i=(s,t)$ of distinct designated sites, let $D_i$ be the finite clear distance, $D_{ie}$ the distance after deleting link $e$ and $d_{ie}(u)$ the distance from $u$ to $t$ after that deletion. The benchmark is the shortest distance in the actual world. We require an actual journey of length at most $g$ times that benchmark whenever it is finite, for rational $g\ge 1$. Disconnection exempts only the affected request in that world.
+
+Partition the links into chains with disjoint interiors. Each chain is a simple path with distinct retained ends. Every internal vertex is a nonterminal incident only to its two path links. One answer says whether a nonempty consecutive interval of a chain is clear. The sum of lengths in the interval may not exceed a nonnegative rational $H$, with every singleton permitted regardless of length. Endpoints of reports fall on physical segment boundaries. $H=0$ gives individual checks and $H=\infty$ removes the length limit. The question concerns the same physical positions in both directions.
+
+There is a fixed common list, possibly empty. After learning $i$, the service can ask for additional reports before departure. Call these the \emph{supplemental} checks. Once a report reveals a closure, it is sufficient to avoid that chain and take a shortest remaining path. No through route on the chain is possible, and everywhere else is clear. Consequently even strategies that choose the next check based on previous answers need only specify their list on the all-clear input. Its length is a worst-case bound when questioning stops at the first negative answer.
+
+\begin{lemma}\label{lem:first}
+A set of answers suffices if and only if there is a simple clear path of length at most $gD_i$ on which every step $(u,e,v)$ satisfying
+\[
+ D_{ie}<\infty,\qquad L+d_{ie}(u)>gD_{ie}
+\]
+is covered by an answer. Here $L$ is length already walked on the path. We call these the late steps. The shortest such path minimizes clear distance.
+\end{lemma}
+
+\begin{proof}
+In the clear execution of a valid strategy take the parent of each vertex at its first visit. The resulting tree path to $t$ has prefix lengths at most the first arrival lengths. For a step of that path the head was first visited from the tail. Until first reaching the tail, just before incident observations there, neither endpoint has been visited. An unreported failure of the link would have been indistinguishable until then. The stated strict inequality makes recovery too long. Conversely, use the path until a planned step fails, then take an informed completion. This meets the limit. Off-path failures leave the planned walk available, and deletion cannot shorten the benchmark.
+\end{proof}
+
+\newpage
+\section{Finding every useful allowance}
+Use one directed arc for each permitted through traversal of a chain. From the entry $u$, consider the tail of a physical step at distance $z$ down the chain. If the step is closed, an informed completion must undo the prefix or fail if this is forbidden. Between retained vertices every deletion within the chain $C$ has the same effect as deleting $C$. Write $D_{iC},d_{iC}(u)$ for the resulting distances. With $L$ measured at entry, the best total length after discovering this failure is
+\[
+                          L+2z+d_{iC}(u)
+\]
+when the prefix can be reversed. If $D_{iC}=\infty$ no coverage is required. Otherwise the late steps are a suffix. Its size is nondecreasing in $L$.
+
+Mark the positions in this suffix still uncovered by the common list. Let $c_i(a,L)$ be the fewest supplemental checks needed to cover these marks. Start from the last remaining mark and reach as far backward as possible. Include the lengths of intervening unmarked positions. Replacing a report covering that last mark by this one loses no earlier mark, so induction proves optimality. In particular $c_i$ cannot decrease with $L$.
+
+\begin{theorem}\label{thm:curve}
+For a fixed common list, the minimum clear distance for every supplemental allowance is computable in polynomial time. A list of undominated pairs $(q,w)$, giving the fewest checks $q$ attaining each new minimum distance $w$, suffices.
+\end{theorem}
+
+\begin{proof}
+For one request, search forward with states $(v,q)$ giving a vertex and number of supplemental checks charged so far. On departure along $a$ at length $L$, add $c_i(a,L)$ checks and the arc length. Discard arrivals above $gD_i$ or priced above the smaller of the relevant cap and the total number of physical links. At a vertex a label no later and no more expensive dominates. Process labels by increasing length, breaking ties by increasing price. Positive lengths make settlement permanent. One may add the clear remaining distance to the heap key since it gives a consistent bound.
+
+A simple path uses distinct physical chains, so its costs add exactly. The search might charge twice on a walk using a chain repeatedly. Removing a cycle only shortens the surviving prefixes and cannot increase their charges. Thus an optimal nondominated terminal label is attainable by a simple path. Conversely, the witness in Lemma~\ref{lem:first} appears or is dominated. No allowance larger than the number of physical links is useful. All distances and comparisons have polynomial bit length.
+\end{proof}
+
+\topic{Verification}
+The forward code reconstructs paths and the physical intervals. A separate reverse search tries to beat each proposed step of the curve by one centimetre, using the full allowance up to the next improvement. For each possible cost on an arc there is a latest permitted departure since its charge is monotone. The reverse search propagates the lesser of this departure and the latest arrival at the head less the arc length.
+
+\newpage
+\section{Allocating the supplemental checks}
+
+Let $C_i$ be the curve of undominated pairs for request $i$. Declare infeasibility if a curve is empty or if $B$ is below the sum of the minimum prices. Otherwise proceed as follows. Choose one point $(q_i,w_i)\in C_i$ per request with $\sum_i q_i\le B$. The two priorities used here are
+\[
+         S=\sum_i w_i,\qquad R=\max_i w_i/D_i.
+\]
+We compare minimizing $S$ with lexicographically minimizing $(R,S)$. A tie count always counts vectors $(q_i)$ of breakpoint prices. Extra questions which yield no shorter route and different paths of equal length at the same price are immaterial.
+
+\begin{proposition}\label{prop:alloc}
+Both problems are solvable in polynomial time. For a candidate ratio $r$, put
+\[
+    m_i(r)=\min\{q:(q,w)\in C_i,\ w\le rD_i\},\qquad \min\varnothing=\infty .
+\]
+The best possible $R$ is the smallest of the finitely many ratios $w/D_i$ for which $\sum_i m_i(r)\le B$.
+\end{proposition}
+
+\begin{proof}
+The ratio test follows by taking the cheapest qualifying point of each curve. At the best ratio discard points violating it before minimizing $S$. For the latter task, for each exact spend $j$ store the minimum sum attainable on the first $i$ requests,
+\[
+       V_i(j)=\min_{(q,w)\in C_i,\ q\le j}\{V_{i-1}(j-q)+w\}.
+\]
+Start from $V_0(0)=0$ and infinity elsewhere. Take the minimum over $j\le B$ at the end. Each curve can be truncated at the number of physical positions, so the total useful budget is polynomial even if an allowance is written in binary.
+\end{proof}
+
+\topic{All tied optima}
+Keep a count at each finite state. When multiple choices attain the same minimum, add the previous counts. Different last choices have different prices. Propagating the smallest and largest attained maximum ratios at each such state also gives their exact range within all shortest allocations.
+
+\topic{Simultaneous budgets}
+To tighten the optimal ratio strictly below some $r$, every request whose cheapest qualifying point is at ratio $r$ must move at least to its next point. The sum of these price jumps gives the interval of budgets retaining this best ratio, beginning at $\sum_i m_i(r)$. On that interval one need only run the recurrence for the small residual budgets after buying the compulsory points. At the last attainable ratio floor, a single restricted table covers all larger budgets.
+
+\newpage
+\section{An integer certificate and a sharp warning}
+
+For a proposed allocation of sum $S$, choose integers $p\ge0$, $t>0$. In the appropriate curves, possibly restricted by a ratio, set
+\[
+ m_i=\min_{(q,w)\in C_i}(pq+tw),\quad
+ \epsilon_i(q,w)=pq+tw-m_i,\quad G=tS+pB-\sum_i m_i .
+\]
+Every candidate attaining $S$ satisfies the identity
+\[
+           G=\sum_i\epsilon_i(q_i,w_i)+p\bigl(B-\sum_i q_i\bigr).
+\]
+All terms on the right are nonnegative. A candidate with $G=0$ is optimal. To test for strict improvement at $G>0$, discard every point with $\epsilon_i\ge G$, and solve the remaining small dynamic program in the penalties, including the slack term. To enumerate ties, retain equality. A useful $p/t$ is the distance saved per check on the marginal segment of the lower convex envelopes of the curves. The certificate works for any chosen price. It requires only integer arithmetic.
+
+\begin{theorem}\label{thm:jump}
+For $g=2$ and any finite range bound, increasing $B$ by one can increase the total clear distance of the ratio-first optimum by a factor arbitrarily close to two. Two ordered trips suffice. A larger factor is impossible.
+\end{theorem}
+
+\begin{proof}
+Use two terminals $s,t$, both ordered requests and no common checks. Take integers $K>H$ and $N>3K+1$. The only simple through routes in each direction are private one-way chains as follows.
+
+\begin{center}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Request & Fast route, link lengths & Other route & Curve $(q,w)$\\
+\midrule
+$s\to t$ & $1,\ N-1$ & $2N-1$ & $(0,2N-1),(1,N)$\\
+$t\to s$ & $K,\ K,\ K$ & $6K$ & $(0,6K),(2,3K)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are no side exits. Beyond the first step, discovering a closure on a fast route precludes recovery. These steps must be reported, and the two required steps on the return route cannot be combined. Both alternative single links meet the clear limit, with closure known before entry. This proves the displayed curves.
+
+At $B=1$ the return ratio is two regardless, and total distance is minimized at $N+6K$. At $B=2$ the new optimal maximum is $2-1/N$ and forces the total to $2N-1+3K$. Their quotient tends to two as $N$ grows with $K$ fixed. Every allocation lies between $\sum_i D_i$ and $2\sum_i D_i$, proving sharpness.
+\end{proof}
+
+This effect arises when the primary objective is strictly improved. One can keep the old allocation after the budget grows if one is willing to retain its old maximum ratio.
+
+\newpage
+\section{Limiting how much each trip can lose}\label{sec:protection}
+
+Fix a feasible ratio target $r$ and a reference distance $a_i$ for each trip. The references need not be attainable simultaneously. Each is taken from its own curve. Suppose at most $h$ trips may become longer than their references and no increase may exceed $\delta\ge0$. Define
+\[
+ c_i(\delta)=\min\{q:(q,w)\in C_i,\ w\le rD_i,\ w\le a_i+\delta\}.
+\]
+These minima exist since both limits are attainable separately and both favor shorter trips. Put $u_i(\delta)=c_i(0)-c_i(\delta)$ and sort these savings in decreasing order.
+
+\begin{theorem}\label{thm:protection}
+For $0\le h\le |\mathcal D|$, where $\mathcal D$ is the set of requests, the minimum budget under these constraints is exactly
+\[
+                     \sum_i c_i(0)-\sum_{j=1}^h u_{(j)}(\delta).
+\]
+The entire tradeoff between $h$ and $\delta$ is computable in polynomial time.
+\end{theorem}
+
+\begin{proof}
+Outside the set of longer trips we must pay at least $c_i(0)$. Within it we can save at most $u_i(\delta)$. The largest $h$ savings are attainable by assigning those trips their cheapest permitted points and retaining the $c_i(0)$ choices elsewhere. Only the positive differences $w-a_i$ at points satisfying the ratio target can change the result as $\delta$ increases. Process tied thresholds together. At each step update the histogram of savings and take the shortest prefix of the sorted savings covering any deficit. This produces every change in the least feasible $h$ at a specified budget.
+\end{proof}
+
+\topic{When the reference itself is tied}
+Suppose the reference is any shortest-total allocation. There are two different planning questions.
+\begin{enumerate}
+\item Choose the reference first, then protect each of its distances. Different reference vectors may give different answers. A small certificate below bounds this sensitivity without enumerating all pairs of tied schedules.
+\item Commit to one replacement without knowing which reference will be used. To guarantee a given maximum increase against every reference, take the smallest distance each trip attains in any reference. Then $h$ counts the union of trips that become longer relative to at least one reference. This can exceed the count against any one reference.
+\end{enumerate}
+
+A minimum sum under the ratio and increase limits alone is also easy. Delete the disallowed points and apply Proposition~\ref{prop:alloc}. The result can lengthen more trips than the formula in Theorem~\ref{thm:protection} requires. They optimize different quantities.
+
+\newpage
+\section{An experiment with 61 sites in Puerto Rico}
+
+We use a January 2018 historical street map and 61 distinct network vertices obtained from a pre-storm hospital inventory. We take all $61\cdot60=3{,}660$ ordered pairs with equal weights. Direction permissions are enforced at the physical positions, including when considering a retreat along a partly traversed chain. Lengths are integer centimetres. Mean direct distance is 68.472 km.
+
+The graph contains 94,259 retained chains with 572,680 retained positions. Every trip is subject to the single-closure model at $g=2$. Disconnection remains a serious limitation. For 3,238 pairs at least one individual deletion disconnects the pair. The distance promise for a trip holds only in worlds where that trip remains possible. Here the threat set is all individual road failures. This experiment uses no assumption that the historical storm produced only one closure.
+
+\topic{Each common list is fixed}
+For each range rule we use one recorded minimum common list from the companion study \emph{One list of road reports for every trip}. Other lists tied in count can have different clear travel costs. We study what extra checks buy with this choice fixed. We do not reoptimize the common list at each allowance.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & Common & \multicolumn{5}{c}{Mean clear detour (km) at supplemental cap}\\
+\cmidrule(l){3-7}
+Rule & checks &0&1&5&10&20\\
+\midrule
+Individual &533&13.52&12.75&11.33&9.88&8.28\\
+100 m &304&13.22&12.47&10.05&8.46&6.87\\
+250 m &188&13.29&12.18&9.00&7.43&5.78\\
+500 m &156&13.39&12.06&8.73&6.99&5.06\\
+Uncapped &133&13.60&12.30&8.34&6.28&4.10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here each trip independently minimizes distance under its own cap. The mean subtracts direct distance for each pair before averaging. At 250 m, allowing five supplemental questions per trip shortens 3,504 trips relative to the common list alone. The least allowances attaining those distances sum to 16,459. The 95th percentile detour, using the nearest rank, drops from 35.06 to 26.16 km. The maximum ratio is still $1.792$.
+
+\topic{A separate ceiling on clear journeys}
+The same 188 common reports permit a ratio of $1.5$ or less on every clear trip with 1,199 total supplemental checks and a per-trip limit of 20. A ratio of $1.4$ requires 3,092. At $1.35$, 21 requests cannot meet the target under that per-trip limit. Removing that limit makes $1.35$ attainable at a total of 4,745. These ratios apply only to the clear input. The twofold bound on feasible failure inputs is unchanged.
+
+\newpage
+\section{Pooling versus a uniform limit}
+Fix the 250 m list. The following table permits up to 20 supplemental checks per request, varying the budget $B$ over all 3,660 requests. We give each minimized total as mean detour and each maximum ratio relative to direct distance. Ratio-first ties are resolved by shortest total.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Shortest total}&\multicolumn{2}{c}{Ratio first}\\
+\cmidrule(r){2-3}\cmidrule(l){4-5}
+$B$ & Mean (km) & Maximum & Mean (km) & Maximum\\
+\midrule
+915 & 12.121 &1.965&13.006&1.524\\
+1,830 & 11.524&1.965&12.760&1.459\\
+3,660 & 10.614&1.965&11.709&1.393\\
+7,320 & 9.516&1.965&9.758&1.393\\
+18,300 &7.589&1.947&7.613&1.393\\
+36,600 &6.283&1.692&6.284&1.393\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $B=18{,}300$ the mean allowance is five checks. With five for each trip, mean detour is 8.996 km. Pooling and prioritizing the largest ratio reduces this to 7.613 km. The largest ratio drops from 1.792 to 1.393. Optimizing the total alone raises it to 1.947. This uses freedom to transfer checks and may lengthen individual trips. No probabilities of a closure enter either calculation.
+
+\topic{All pooled budgets with the per-trip limit}
+The price of buying the last useful point on every curve sums to 61,919. We computed both objectives at all 61,920 budgets including zero. There are 3,102 distinct optimal maximum ratios. The best achievable maximum,
+\[
+           R_*=\frac{7{,}068{,}477}{5{,}073{,}035}\simeq1.393343,
+\]
+first becomes affordable at $B=3{,}285$. From there on, the sum needed to reach the best maximum is minimized using one fixed set of restricted curves. In this range the premium over a shortest total first vanishes at 46,318 checks, is positive again at some larger budgets and is zero for every budget from 46,328 onward.
+
+We recorded 123 increases in the ratio-first distance total as the budget increased by one. The largest is 66.12941 km in the sum over trips, from 638 to 639. The maximum ratio is nonincreasing throughout.
+
+\topic{Removing the per-trip limit}
+At the same $B=18{,}300$, the best maximum falls to 1.185 but now entails a mean detour of 9.192 km. The previous 7.613 km allocation is still feasible. It no longer attains the primary objective. Requiring direct distance on every clear trip takes 600,610 supplemental checks in total, with the most demanding trip requiring 732.
+
+\newpage
+\section{Does the choice among ties matter?}
+
+We return to the individual limit of 20 checks and $B=18{,}300$. Let $A$ minimize the total and $P$ minimize the maximum ratio, then the total. Their exact total distances are respectively 27,838,239,540 cm and 27,846,896,665 cm. The worst ratio of $A$ is $2{,}235/1{,}148$ for every tie. The ratio of $P$ is $R_*$. There are 630 distinct vectors for $A$ and 7,128 for $P$.
+
+\topic{Exchange certificate}
+With prices $p/t=231742/5$ and $48355/1$ respectively, the scaled gaps $G$ are 1,334 and 634. Restrict to points with penalty at most the gap, also requiring $w_i/D_i\le R_*$ for $P$. Each remaining binary choice offers an upgrade for a specific number of checks and saving in centimetres. In each row of the following table choose any subset of the indicated size to receive the upgrade.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Allocation & Group size & Choose & Extra checks & Saving (cm)\\
+\midrule
+$A$ &4 &2 &1 &46,215\\
+$A$ &15 &2 &10 &463,484\\
+\midrule
+$P$ &18 &1 &1 &47,888\\
+$P$ &36 &1 &2 &96,543\\
+$P$ &11 &1 &4 &193,420\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Keep every other choice as in the recorded allocation. Within a group, swapping a recipient for a nonrecipient leaves total price and total distance unchanged. The counts are $\binom42\binom{15}2=630$ and $18\cdot36\cdot11=7{,}128$, matching the dynamic program. Hence these groups exhaust both families.
+
+\topic{A comparison valid for all 4,490,640 pairings}
+The two sets of variable coordinates do not overlap. Within each group the differences in allowance and distance between its lower choice and the other family's fixed choice are constant. Consequently the entire histogram of changes is independent of all swaps. Switching from $A$ to $P$ moves 413 checks. It shortens 99 trips by a combined 109.06120 km, lengthens 166 by 195.63245 km and leaves 3,395 unchanged. Which particular trips lose distance can depend on the tie. The largest increase is 7,170.95 m and the largest reduction is 6,765.68 m.
+
+\newpage
+\section{How much individual protection can the same budget buy?}
+
+Set the ratio target to $R_*$ and keep the same cap of 20. First choose any of the 630 shortest-total allocations as reference. Theorem~\ref{thm:protection} gives the following ranges over those 630 possibilities for the total number of supplemental checks required, with no limit on the number of affected trips.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Allowed increase & Minimum budget across references & Maximum\\
+\midrule
+0 m &18,683&18,683\\
+518.12 m &18,341&18,342\\
+518.13 m &18,257&18,258\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the two exchange groups of $A$, compute how $c_i(\delta)$ changes when the trip receives its upgrade. To minimize or maximize the sum, select the indicated number of smallest or largest changes within each group. This proves the ranges without treating the 630 optima as independent observations.
+
+\begin{proposition}
+At 18,300 supplemental checks the smallest possible maximum increase over any one specified shortest-total reference, while attaining $R_*$, is 518.13 m. An additional 383 checks are necessary and sufficient to avoid every increase. A single schedule avoiding every increase against all references at once requires exactly 18,815 checks.
+\end{proposition}
+
+\begin{proof}
+The threshold assertion follows from the table and integrality in centimetres. The zero-increase rows require $18{,}683-18{,}300=383$ additional checks. For protection against all references, compare with the better choice for every variable request in $A$. Each such choice occurs somewhere. For these coordinates both price choices already meet $R_*$ and the full sum of the additional required prices is
+\[
+                    (4-2)\cdot 1+(15-2)\cdot 10=132.
+\]
+Adding this to 18,683 gives the simultaneous requirement. Equivalently it is the sum of the $c_i(0)$ values evaluated against the pointwise best distances.
+\end{proof}
+
+\topic{Effect of resolving remaining ties by the shortest total}
+For the recorded $A$, under the 518.13 m increase limit the minimum sum is 27,847,837,834 cm. Compared with $P$ this costs a further 2.57 m per trip on average. One attaining allocation lengthens 412 trips and shortens 99 relative to $A$. Giving priority instead to minimizing the number with an increase at this threshold reduces 412 to 383. Achieving the same ratio with no increase at 18,683 checks shortens 99 trips and saves 85.55185 km in total relative to $A$.
+
+\newpage
+\section{Concentrating the increases or spreading them out}
+
+At 18,300 checks the marked fall from 383 affected trips to only 20 in the first column below requires a large rise in the permitted individual increase. The comparison uses the recorded $A$ for the first column. For simultaneous protection the count covers the union of affected trip identities over all possible $A$. In both columns $R_*$ is attained.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Allowable increase & One reference & Simultaneous protection\\
+\midrule
+518.13 m &383 & Infeasible\\
+552.38 m &383 &515\\
+1 km &319 &451\\
+2 km &123 &167\\
+4 km &55 &74\\
+8 km &28 &38\\
+No additional limit &20 &26\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=.62cm,y=.0103cm,font=\sffamily\small]
+\foreach \y in {0,100,200,300,400,500}{
+ \draw[Slate!22] (0,\y)--(22,\y);
+ \node[left,text=Slate] at (0,\y) {\y};}
+\foreach \x in {0,2,...,22}
+ \node[below,text=Slate] at (\x,-7) {\x};
+\node[anchor=west,text=Night] at (0,570){Minimum number of trips with an increase};
+\node[anchor=north,text=Slate] at (11,-70){Largest permitted increase per trip (km)};
+\draw[Clay,line width=1.1pt] (0.55238,515) --
+(0.93089,515) --
+(0.93089,493) --
+(0.94797,493) --
+(0.94797,492) --
+(0.95508,492) --
+(0.95508,491) --
+(0.96543,491) --
+(0.96543,455) --
+(0.96689,455) --
+(0.96689,451) --
+(1.00136,451) --
+(1.00136,436) --
+(1.02692,436) --
+(1.02692,430) --
+(1.02744,430) --
+(1.02744,425) --
+(1.03836,425) --
+(1.03836,417) --
+(1.04330,417) --
+(1.04330,414) --
+(1.05139,414) --
+(1.05139,406) --
+(1.05188,406) --
+(1.05188,394) --
+(1.05353,394) --
+(1.05353,390) --
+(1.06040,390) --
+(1.06040,389) --
+(1.06181,389) --
+(1.06181,388) --
+(1.06988,388) --
+(1.06988,384) --
+(1.07712,384) --
+(1.07712,369) --
+(1.09382,369) --
+(1.09382,349) --
+(1.09421,349) --
+(1.09421,329) --
+(1.09851,329) --
+(1.09851,322) --
+(1.10023,322) --
+(1.10023,321) --
+(1.12493,321) --
+(1.12493,317) --
+(1.12608,317) --
+(1.12608,315) --
+(1.12862,315) --
+(1.12862,311) --
+(1.13227,311) --
+(1.13227,305) --
+(1.13425,305) --
+(1.13425,304) --
+(1.14648,304) --
+(1.14648,301) --
+(1.15406,301) --
+(1.15406,300) --
+(1.15954,300) --
+(1.15954,264) --
+(1.16237,264) --
+(1.16237,260) --
+(1.16730,260) --
+(1.16730,259) --
+(1.17561,259) --
+(1.17561,258) --
+(1.41012,258) --
+(1.41012,257) --
+(1.46444,257) --
+(1.46444,255) --
+(1.48356,255) --
+(1.48356,248) --
+(1.48534,248) --
+(1.48534,247) --
+(1.48647,247) --
+(1.48647,246) --
+(1.48844,246) --
+(1.48844,236) --
+(1.49512,236) --
+(1.49512,235) --
+(1.50654,235) --
+(1.50654,230) --
+(1.50973,230) --
+(1.50973,222) --
+(1.58867,222) --
+(1.58867,172) --
+(1.89662,172) --
+(1.89662,171) --
+(1.93420,171) --
+(1.93420,167) --
+(2.04351,167) --
+(2.04351,166) --
+(2.06356,166) --
+(2.06356,162) --
+(2.07683,162) --
+(2.07683,159) --
+(2.08934,159) --
+(2.08934,158) --
+(2.10515,158) --
+(2.10515,156) --
+(2.11519,156) --
+(2.11519,155) --
+(2.14359,155) --
+(2.14359,153) --
+(2.16240,153) --
+(2.16240,151) --
+(2.16937,151) --
+(2.16937,139) --
+(2.18122,139) --
+(2.18122,137) --
+(2.20390,137) --
+(2.20390,134) --
+(2.20524,134) --
+(2.20524,132) --
+(2.21350,132) --
+(2.21350,130) --
+(2.23300,130) --
+(2.23300,129) --
+(2.33371,129) --
+(2.33371,127) --
+(2.35298,127) --
+(2.35298,122) --
+(2.46484,122) --
+(2.46484,121) --
+(2.47062,121) --
+(2.47062,120) --
+(2.58178,120) --
+(2.58178,118) --
+(2.61140,118) --
+(2.61140,116) --
+(2.61667,116) --
+(2.61667,115) --
+(2.63295,115) --
+(2.63295,114) --
+(2.68501,114) --
+(2.68501,109) --
+(2.68900,109) --
+(2.68900,108) --
+(2.68960,108) --
+(2.68960,107) --
+(2.72448,107) --
+(2.72448,106) --
+(2.72836,106) --
+(2.72836,105) --
+(2.78783,105) --
+(2.78783,104) --
+(2.80863,104) --
+(2.80863,103) --
+(2.92139,103) --
+(2.92139,101) --
+(2.96514,101) --
+(2.96514,98) --
+(2.97151,98) --
+(2.97151,97) --
+(2.99722,97) --
+(2.99722,95) --
+(2.99817,95) --
+(2.99817,94) --
+(3.08786,94) --
+(3.08786,88) --
+(3.09521,88) --
+(3.09521,86) --
+(3.48804,86) --
+(3.48804,85) --
+(3.56563,85) --
+(3.56563,84) --
+(3.63594,84) --
+(3.63594,79) --
+(3.78701,79) --
+(3.78701,78) --
+(3.82898,78) --
+(3.82898,77) --
+(3.87765,77) --
+(3.87765,76) --
+(3.90745,76) --
+(3.90745,75) --
+(3.91932,75) --
+(3.91932,74) --
+(4.10382,74) --
+(4.10382,73) --
+(4.28767,73) --
+(4.28767,69) --
+(4.31427,69) --
+(4.31427,68) --
+(4.40011,68) --
+(4.40011,67) --
+(4.43681,67) --
+(4.43681,66) --
+(4.44170,66) --
+(4.44170,65) --
+(4.51268,65) --
+(4.51268,64) --
+(4.52607,64) --
+(4.52607,63) --
+(4.62038,63) --
+(4.62038,62) --
+(4.63484,62) --
+(4.63484,60) --
+(4.80466,60) --
+(4.80466,59) --
+(5.03673,59) --
+(5.03673,56) --
+(5.39874,56) --
+(5.39874,55) --
+(5.50806,55) --
+(5.50806,54) --
+(5.64477,54) --
+(5.64477,53) --
+(5.84876,53) --
+(5.84876,52) --
+(5.92880,52) --
+(5.92880,51) --
+(6.08827,51) --
+(6.08827,50) --
+(6.22450,50) --
+(6.22450,49) --
+(6.48133,49) --
+(6.48133,48) --
+(6.67684,48) --
+(6.67684,47) --
+(6.92275,47) --
+(6.92275,46) --
+(7.00034,46) --
+(7.00034,45) --
+(7.10258,45) --
+(7.10258,44) --
+(7.15969,44) --
+(7.15969,43) --
+(7.27037,43) --
+(7.27037,42) --
+(7.49116,42) --
+(7.49116,41) --
+(7.65955,41) --
+(7.65955,40) --
+(7.74807,40) --
+(7.74807,39) --
+(7.93985,39) --
+(7.93985,38) --
+(8.15680,38) --
+(8.15680,37) --
+(8.23267,37) --
+(8.23267,36) --
+(8.35483,36) --
+(8.35483,35) --
+(8.42744,35) --
+(8.42744,34) --
+(8.73889,34) --
+(8.73889,33) --
+(8.96880,33) --
+(8.96880,32) --
+(10.10726,32) --
+(10.10726,31) --
+(10.74848,31) --
+(10.74848,30) --
+(12.22283,30) --
+(12.22283,29) --
+(12.81235,29) --
+(12.81235,28) --
+(16.47204,28) --
+(16.47204,27) --
+(21.62902,27) --
+(21.62902,26) -- (22,26);
+\draw[Ocean,line width=1.1pt] (0.51813,383) --
+(0.93089,383) --
+(0.93089,361) --
+(0.94797,361) --
+(0.94797,360) --
+(0.95508,360) --
+(0.95508,359) --
+(0.96543,359) --
+(0.96543,323) --
+(0.96689,323) --
+(0.96689,319) --
+(1.00136,319) --
+(1.00136,304) --
+(1.02692,304) --
+(1.02692,298) --
+(1.02744,298) --
+(1.02744,293) --
+(1.03836,293) --
+(1.03836,285) --
+(1.04330,285) --
+(1.04330,282) --
+(1.05139,282) --
+(1.05139,274) --
+(1.05188,274) --
+(1.05188,262) --
+(1.05353,262) --
+(1.05353,258) --
+(1.06040,258) --
+(1.06040,257) --
+(1.06181,257) --
+(1.06181,256) --
+(1.06988,256) --
+(1.06988,252) --
+(1.07712,252) --
+(1.07712,237) --
+(1.09382,237) --
+(1.09382,217) --
+(1.09421,217) --
+(1.09421,197) --
+(1.09851,197) --
+(1.09851,192) --
+(1.41012,192) --
+(1.41012,191) --
+(1.46444,191) --
+(1.46444,189) --
+(1.48356,189) --
+(1.48356,182) --
+(1.48534,182) --
+(1.48534,181) --
+(1.48647,181) --
+(1.48647,180) --
+(1.48844,180) --
+(1.48844,170) --
+(1.49512,170) --
+(1.49512,169) --
+(1.50654,169) --
+(1.50654,164) --
+(1.50973,164) --
+(1.50973,156) --
+(1.58867,156) --
+(1.58867,128) --
+(1.89662,128) --
+(1.89662,127) --
+(1.93420,127) --
+(1.93420,123) --
+(2.04351,123) --
+(2.04351,122) --
+(2.06356,122) --
+(2.06356,118) --
+(2.07683,118) --
+(2.07683,115) --
+(2.08934,115) --
+(2.08934,114) --
+(2.10515,114) --
+(2.10515,112) --
+(2.11519,112) --
+(2.11519,111) --
+(2.14359,111) --
+(2.14359,109) --
+(2.16240,109) --
+(2.16240,107) --
+(2.16937,107) --
+(2.16937,96) --
+(2.33371,96) --
+(2.33371,94) --
+(2.35298,94) --
+(2.35298,89) --
+(2.46484,89) --
+(2.46484,88) --
+(2.47062,88) --
+(2.47062,87) --
+(2.58178,87) --
+(2.58178,85) --
+(2.61140,85) --
+(2.61140,83) --
+(2.61667,83) --
+(2.61667,82) --
+(2.63295,82) --
+(2.63295,81) --
+(2.68501,81) --
+(2.68501,77) --
+(2.92139,77) --
+(2.92139,75) --
+(2.93990,75) --
+(2.93990,74) --
+(2.96514,74) --
+(2.96514,71) --
+(2.99722,71) --
+(2.99722,68) --
+(3.08786,68) --
+(3.08786,64) --
+(3.48804,64) --
+(3.48804,63) --
+(3.56563,63) --
+(3.56563,62) --
+(3.63594,62) --
+(3.63594,57) --
+(3.78701,57) --
+(3.78701,56) --
+(3.82898,56) --
+(3.82898,55) --
+(4.18832,55) --
+(4.18832,54) --
+(4.28767,54) --
+(4.28767,50) --
+(4.32252,50) --
+(4.32252,49) --
+(4.42500,49) --
+(4.42500,48) --
+(4.60137,48) --
+(4.60137,47) --
+(4.77175,47) --
+(4.77175,46) --
+(4.94511,46) --
+(4.94511,45) --
+(5.03673,45) --
+(5.03673,43) --
+(5.38415,43) --
+(5.38415,42) --
+(5.50461,42) --
+(5.50461,41) --
+(5.57906,41) --
+(5.57906,40) --
+(5.81780,40) --
+(5.81780,39) --
+(5.91147,39) --
+(5.91147,38) --
+(6.07789,38) --
+(6.07789,37) --
+(6.20896,37) --
+(6.20896,36) --
+(6.48133,36) --
+(6.48133,35) --
+(6.77938,35) --
+(6.77938,34) --
+(6.96436,34) --
+(6.96436,33) --
+(7.10258,33) --
+(7.10258,32) --
+(7.15969,32) --
+(7.15969,31) --
+(7.27037,31) --
+(7.27037,30) --
+(7.65955,30) --
+(7.65955,29) --
+(7.74807,29) --
+(7.74807,28) --
+(8.14930,28) --
+(8.14930,27) --
+(8.45439,27) --
+(8.45439,26) --
+(8.73889,26) --
+(8.73889,25) --
+(8.96880,25) --
+(8.96880,24) --
+(9.57337,24) --
+(9.57337,23) --
+(10.71304,23) --
+(10.71304,22) --
+(12.81235,22) --
+(12.81235,21) --
+(15.16726,21) --
+(15.16726,20) -- (22,20);
+\fill[Ocean] (.51813,383) circle (2pt);
+\fill[Clay] (.55238,515) circle (2pt);
+\draw[Clay,line width=1.5pt] (9,443)--(10.5,443);
+\node[right,text=Night] at (10.5,443){Simultaneous protection};
+\draw[Ocean,line width=1.5pt] (9,380)--(10.5,380);
+\node[right,text=Night] at (10.5,380){One reference};
+\end{tikzpicture}
+\end{center}
+
+Each step is an exact change in the optimum for this historical model. There are 92 distinct levels for the recorded reference and 131 for simultaneous protection. Absence of a curve to the left of its first dot means infeasibility. The minimum of 20 trips for the recorded reference first becomes attainable at 15.16726 km, and the simultaneous minimum of 26 at 21.62902 km.
+
+With a different choice of $A$, the minimum number of longer trips at a given tolerance can change. For instance a tied choice may use its extra checks in places from which fewer can be reclaimed within one kilometre. The exchange test for the threshold is distinct from a test on affected identities.
+
+\newpage
+\section{What changes across ties?}
+
+With 18,300 checks, at most 20 per request and ratio $R_*$, the 515 trips at 552.38 m count a union. For each single reference at least 513 trips become longer under any simultaneous solution at this tolerance. One solution attains 513 for every reference.
+
+To see this, from the 18,815-check schedule each trip can release at most one check at this tolerance. Exactly 522 can release one, compared with 506 one centimetre below. They include all four members of the one-check exchange group and none of the 15 in the ten-check group. Each reference already uses the cheaper choice on two of the four. Thus at most two of the 515 required releases can escape an increase against it. Releasing all four and 511 outside both groups attains equality.
+
+\section{Reproduction and scope}
+
+\topic{Road searches}
+The archived tables contain 285,874 undominated points over five range rules with a 20-check per-trip limit. The additional unrestricted 250 m table contains 490,791 points, including its limited portion. The first forward calculation uses precomputed replacement distances. The separate reverse calculation reconstructs deadline tests from physical positions and uses a dynamic program for interval cost. Both use the same historical model. Verification commands and required inputs are given in \code{experiments/staged/README.md}. The primary table is \code{experiments/results/staged/panel.json}.
+
+\topic{Allocations}
+The budget curve is stored in \code{priority.csv.gz}. See \code{allocations.json.gz} for the choices and \code{comparison.json.gz} for the protection analysis. All ratios use integer comparisons. The graph verifier and the allocation solver have separate responsibilities. The latter needs only the undominated points. Sampled scenarios, numerical optimization and traffic assumptions play no role in the exact allocation certificates.
+
+\topic{Checks on small problems}
+For seeded panels with up to five requests, independent enumeration covers every combination of prices. The tests compare the assignment optimum, objective ties, and attainable pairs of allowed distance increase and number of longer trips. Other tests enumerate physical paths, reports and single closures on small networks. These checks complement the arguments and the separate verifiers.
+
+\topic{Related problems}
+\href{https://arxiv.org/pdf/1206.5959}{Adjiashvili and Senatore} study online replacement paths with worst-case arrival costs. \href{https://ijcai.org/proceedings/2009/0080.pdf}{Bnaya, Felner and Shimony} consider remote sensing in a stochastic model. Here questions precede departure, and we require a separate guarantee in every connected world. The common list problem and its hardness are treated in the companion paper. This note studies a fixed choice of that list.
+
+\topic{Scope}
+Reports are assumed accurate, immediate and equally costly. The uniform weights specify a comparison panel. We make no estimate of the number or urgency of actual requests, or the availability of roads, healthcare facilities, communications or personnel. Multiple closures, turn restrictions, delays and changing conditions can invalidate the distance bounds.
+
+\topic{Sources}
+Roads \copyright{} \href{https://www.openstreetmap.org/copyright}{OpenStreetMap contributors}, \href{https://opendatacommons.org/licenses/odbl/1-0/}{ODbL 1.0}, via the \href{https://download.geofabrik.de/north-america/us/puerto-rico/puerto-rico-180101.osm.pbf}{Geofabrik snapshot}. Sites from the U.S. Department of Homeland Security, \href{https://www.hydroshare.org/resource/56cd16e529e14f7dbf26016374d8df9f/}{\emph{Hospitals of Puerto Rico}}, HydroShare (2026).
+
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) developed the mathematical arguments, programs and computations, with additional AI review and independent implementations. Independent human review is unconfirmed. No priority claim is made.
+\end{document}

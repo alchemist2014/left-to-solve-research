@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "exhaustive_maps": 7008,
+    "extra_retrace": 724,
+    "infeasible": 7404,
+    "maps": 7308,
+    "reverse_blocked": 9293,
+    "seen_at_start": 349140,
+    "untried_reverse_steps": 59960,
+    "worlds_0": 7308,
+    "worlds_1": 81214,
+    "worlds_2": 421291
+  },
+  "peak_ratio": "309681101584575109/103201659000000000"
+}

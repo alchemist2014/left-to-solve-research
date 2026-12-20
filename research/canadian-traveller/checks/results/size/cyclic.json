@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "attempts": 160449,
+    "cheap": 92551,
+    "draws": 14743,
+    "known_accept": 746,
+    "known_other": 121,
+    "known_reject": 297,
+    "new_accept": 544,
+    "new_other": 141,
+    "new_reject": 255,
+    "notes": 102437,
+    "padding": 1820,
+    "sampled_open": 55,
+    "sweep": 5907,
+    "walks": 8922
+  },
+  "groups": {
+    "equal": 288,
+    "group": 896,
+    "small": 5238,
+    "unequal": 2500
+  }
+}

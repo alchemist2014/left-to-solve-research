@@ -1,0 +1,23 @@
+{
+  "additive": 3459,
+  "attempts": 70370,
+  "bridge": 11386,
+  "draws": 74992,
+  "finished": 7053,
+  "four_vertices": 729,
+  "history": 3459,
+  "install": 4631,
+  "keep": 416,
+  "multigraphs": 2600,
+  "no_route": 3324,
+  "nonbridge": 7649,
+  "notes": 87729,
+  "prefix": 3459,
+  "prefix_minimum_changed": 932,
+  "raise": 8304,
+  "raise_changed": 4135,
+  "redraw": 891,
+  "stars": 130,
+  "veto": 2207,
+  "veto_changed": 1545
+}

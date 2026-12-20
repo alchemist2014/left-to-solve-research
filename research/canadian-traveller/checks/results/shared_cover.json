@@ -1,0 +1,26 @@
+[
+  {
+    "ratio": "1",
+    "graphs": 110,
+    "pairs": 2964,
+    "destination_deletions": 27166
+  },
+  {
+    "ratio": "3/2",
+    "graphs": 110,
+    "pairs": 1206,
+    "destination_deletions": 37064
+  },
+  {
+    "ratio": "2",
+    "graphs": 110,
+    "pairs": 1206,
+    "destination_deletions": 19328
+  },
+  {
+    "ratio": "7/3",
+    "graphs": 110,
+    "pairs": 1206,
+    "destination_deletions": 37064
+  }
+]

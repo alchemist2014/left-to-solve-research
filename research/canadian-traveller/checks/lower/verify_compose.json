@@ -1,0 +1,204 @@
+{
+  "geometric": {
+    "steps": 45,
+    "upper_error": "61569/48884000",
+    "step_gain": "1/500"
+  },
+  "trees": [
+    {
+      "seed": 1,
+      "levels": [
+        1
+      ],
+      "rank": 4,
+      "q": 3,
+      "live": 6,
+      "dead": 2,
+      "arms": 6,
+      "states": 31,
+      "lower": "14861/3690",
+      "exact": "1492/369",
+      "informed": "1877/1845",
+      "max_stopping_advantage": 0
+    },
+    {
+      "seed": 1,
+      "levels": [
+        2
+      ],
+      "rank": 5,
+      "q": 3,
+      "live": 18,
+      "dead": 6,
+      "arms": 12,
+      "states": 174,
+      "lower": "2291/455",
+      "exact": "82889/16380",
+      "informed": "16631/16380",
+      "max_stopping_advantage": 0
+    },
+    {
+      "seed": 1,
+      "levels": [
+        3
+      ],
+      "rank": 6,
+      "q": 3,
+      "live": 36,
+      "dead": 12,
+      "arms": 18,
+      "states": 658,
+      "lower": "130807/21690",
+      "exact": "65728/10845",
+      "informed": "2200/2169",
+      "max_stopping_advantage": 0
+    },
+    {
+      "seed": 2,
+      "levels": [
+        1
+      ],
+      "rank": 5,
+      "q": 4,
+      "live": 8,
+      "dead": 2,
+      "arms": 8,
+      "states": 63,
+      "lower": "1241/246",
+      "exact": "9337/1845",
+      "informed": "1877/1845",
+      "max_stopping_advantage": 0
+    },
+    {
+      "seed": 2,
+      "levels": [
+        2
+      ],
+      "rank": 6,
+      "q": 4,
+      "live": 24,
+      "dead": 6,
+      "arms": 16,
+      "states": 358,
+      "lower": "8254/1365",
+      "exact": "26519/4368",
+      "informed": "211/208",
+      "max_stopping_advantage": 0
+    },
+    {
+      "seed": 2,
+      "levels": [
+        3
+      ],
+      "rank": 7,
+      "q": 4,
+      "live": 48,
+      "dead": 12,
+      "arms": 24,
+      "states": 1366,
+      "lower": "152689/21690",
+      "exact": "306617/43380",
+      "informed": "14647/14460",
+      "max_stopping_advantage": 0
+    },
+    {
+      "seed": 3,
+      "levels": [
+        1
+      ],
+      "rank": 6,
+      "q": 5,
+      "live": 10,
+      "dead": 2,
+      "arms": 10,
+      "states": 127,
+      "lower": "22369/3690",
+      "exact": "1246/205",
+      "informed": "1877/1845",
+      "max_stopping_advantage": 0
+    },
+    {
+      "seed": 3,
+      "levels": [
+        2
+      ],
+      "rank": 7,
+      "q": 5,
+      "live": 30,
+      "dead": 6,
+      "arms": 20,
+      "states": 726,
+      "lower": "1927/273",
+      "exact": "14873/2100",
+      "informed": "27679/27300",
+      "max_stopping_advantage": 0
+    },
+    {
+      "seed": 3,
+      "levels": [
+        3
+      ],
+      "rank": 8,
+      "q": 5,
+      "live": 60,
+      "dead": 12,
+      "arms": 30,
+      "states": 2782,
+      "lower": "174571/21690",
+      "exact": "437932/54225",
+      "informed": "6098/6025",
+      "max_stopping_advantage": 0
+    },
+    {
+      "seed": 1,
+      "levels": [
+        1,
+        1
+      ],
+      "rank": 7,
+      "q": 5,
+      "live": 20,
+      "dead": 4,
+      "arms": 16,
+      "states": 495,
+      "lower": "37950191/5673375",
+      "exact": "1523851/226935",
+      "informed": "5831839/5673375",
+      "max_stopping_advantage": 0
+    },
+    {
+      "seed": 1,
+      "levels": [
+        2,
+        1
+      ],
+      "rank": 8,
+      "q": 5,
+      "live": 60,
+      "dead": 12,
+      "arms": 28,
+      "states": 2783,
+      "lower": "61318087/8394750",
+      "exact": "369489073/50368500",
+      "informed": "51713227/50368500",
+      "max_stopping_advantage": 0
+    },
+    {
+      "seed": 1,
+      "levels": [
+        1,
+        2
+      ],
+      "rank": 8,
+      "q": 5,
+      "live": 60,
+      "dead": 12,
+      "arms": 32,
+      "states": 2842,
+      "lower": "4960817/645750",
+      "exact": "51882647/6715800",
+      "informed": "17199353/16789500",
+      "max_stopping_advantage": 0
+    }
+  ]
+}

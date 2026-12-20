@@ -1,0 +1,1136 @@
+{
+  "ordinary": [
+    {
+      "arcs": 87,
+      "essential": 7,
+      "limit": 4,
+      "queries": 3,
+      "raw": false,
+      "sites": 5,
+      "vertices": 48,
+      "worlds": 99
+    },
+    {
+      "arcs": 69,
+      "essential": 15,
+      "limit": 2,
+      "queries": 5,
+      "raw": false,
+      "sites": 6,
+      "vertices": 43,
+      "worlds": 121
+    },
+    {
+      "arcs": 241,
+      "essential": 25,
+      "limit": 3,
+      "queries": 5,
+      "raw": false,
+      "sites": 12,
+      "vertices": 134,
+      "worlds": 2626
+    },
+    {
+      "arcs": 369,
+      "essential": 41,
+      "limit": 3,
+      "queries": 6,
+      "raw": false,
+      "sites": 17,
+      "vertices": 206,
+      "worlds": 11522
+    },
+    {
+      "arcs": 215,
+      "essential": 15,
+      "limit": 4,
+      "queries": 4,
+      "raw": false,
+      "sites": 9,
+      "vertices": 116,
+      "worlds": 1941
+    },
+    {
+      "arcs": 460,
+      "essential": 30,
+      "limit": 4,
+      "queries": 5,
+      "raw": false,
+      "sites": 16,
+      "vertices": 246,
+      "worlds": 31931
+    }
+  ],
+  "raw": [
+    {
+      "arcs": 5,
+      "essential": 1,
+      "limit": 1,
+      "queries": 1,
+      "raw": true,
+      "sites": 2,
+      "vertices": 4,
+      "worlds": 6
+    },
+    {
+      "arcs": 7,
+      "essential": 3,
+      "limit": 1,
+      "queries": 3,
+      "raw": true,
+      "sites": 2,
+      "vertices": 6,
+      "worlds": 8
+    },
+    {
+      "arcs": 21,
+      "essential": 3,
+      "limit": 2,
+      "queries": 2,
+      "raw": true,
+      "sites": 3,
+      "vertices": 13,
+      "worlds": 232
+    },
+    {
+      "arcs": 36,
+      "essential": 6,
+      "limit": 2,
+      "queries": 3,
+      "raw": true,
+      "sites": 4,
+      "vertices": 22,
+      "worlds": 667
+    },
+    {
+      "arcs": 52,
+      "essential": 10,
+      "limit": 2,
+      "queries": 4,
+      "raw": true,
+      "sites": 5,
+      "vertices": 32,
+      "worlds": 1379
+    },
+    {
+      "arcs": 71,
+      "essential": 7,
+      "limit": 3,
+      "queries": 3,
+      "raw": true,
+      "sites": 5,
+      "vertices": 40,
+      "worlds": 59712
+    }
+  ],
+  "reductions": [
+    {
+      "adaptive": 4,
+      "cover": 1,
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "n": 2,
+      "worlds": 22
+    },
+    {
+      "adaptive": 5,
+      "cover": 1,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "n": 3,
+      "worlds": 46
+    },
+    {
+      "adaptive": 5,
+      "cover": 1,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "n": 3,
+      "worlds": 46
+    },
+    {
+      "adaptive": 5,
+      "cover": 1,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "n": 3,
+      "worlds": 46
+    },
+    {
+      "adaptive": 6,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "n": 3,
+      "worlds": 46
+    },
+    {
+      "adaptive": 6,
+      "cover": 1,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 6,
+      "cover": 1,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 6,
+      "cover": 1,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 6,
+      "cover": 1,
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 7,
+      "cover": 2,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    },
+    {
+      "adaptive": 8,
+      "cover": 3,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "n": 4,
+      "worlds": 79
+    }
+  ]
+}

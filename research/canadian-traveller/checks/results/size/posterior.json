@@ -1,0 +1,202 @@
+{
+  "poor_boundary": {
+    "N": 14,
+    "alternative_trials": 91,
+    "cdf_groups": 1,
+    "d": 1,
+    "draws": 14,
+    "h": 1,
+    "jumps": 0,
+    "paying": 90,
+    "poor": 2,
+    "prefixes": 14,
+    "rule": "final"
+  },
+  "states": [
+    {
+      "N": 3,
+      "alternative_equalities": 1920,
+      "h": 4,
+      "states": 512
+    },
+    {
+      "N": 4,
+      "alternative_equalities": 7776,
+      "h": 3,
+      "states": 1296
+    },
+    {
+      "N": 5,
+      "alternative_equalities": 7680,
+      "h": 2,
+      "states": 1024
+    }
+  ],
+  "totals": {
+    "alternative_trials": 44698,
+    "cdf_groups": 1464,
+    "draws": 25752,
+    "jumps": 1999,
+    "paying": 44698,
+    "poor": 2140,
+    "prefixes": 34051
+  },
+  "trials": [
+    {
+      "N": 3,
+      "alternative_trials": 0,
+      "cdf_groups": 432,
+      "d": 3,
+      "draws": 1728,
+      "h": 2,
+      "jumps": 0,
+      "paying": 0,
+      "poor": 0,
+      "prefixes": 8208,
+      "rule": "sides"
+    },
+    {
+      "N": 3,
+      "alternative_trials": 5184,
+      "cdf_groups": 432,
+      "d": 3,
+      "draws": 1728,
+      "h": 2,
+      "jumps": 960,
+      "paying": 5184,
+      "poor": 0,
+      "prefixes": 3456,
+      "rule": "final"
+    },
+    {
+      "N": 3,
+      "alternative_trials": 4014,
+      "cdf_groups": 432,
+      "d": 3,
+      "draws": 1728,
+      "h": 2,
+      "jumps": 580,
+      "paying": 4014,
+      "poor": 0,
+      "prefixes": 6682,
+      "rule": "adaptive"
+    },
+    {
+      "N": 3,
+      "alternative_trials": 0,
+      "cdf_groups": 54,
+      "d": 2,
+      "draws": 729,
+      "h": 3,
+      "jumps": 0,
+      "paying": 0,
+      "poor": 0,
+      "prefixes": 2295,
+      "rule": "sides"
+    },
+    {
+      "N": 3,
+      "alternative_trials": 1458,
+      "cdf_groups": 54,
+      "d": 2,
+      "draws": 729,
+      "h": 3,
+      "jumps": 243,
+      "paying": 1458,
+      "poor": 0,
+      "prefixes": 729,
+      "rule": "final"
+    },
+    {
+      "N": 3,
+      "alternative_trials": 1274,
+      "cdf_groups": 54,
+      "d": 2,
+      "draws": 729,
+      "h": 3,
+      "jumps": 216,
+      "paying": 1274,
+      "poor": 0,
+      "prefixes": 2040,
+      "rule": "adaptive"
+    },
+    {
+      "N": 7,
+      "alternative_trials": 0,
+      "cdf_groups": 1,
+      "d": 1,
+      "draws": 5103,
+      "h": 3,
+      "jumps": 0,
+      "paying": 0,
+      "poor": 729,
+      "prefixes": 3279,
+      "rule": "sides"
+    },
+    {
+      "N": 7,
+      "alternative_trials": 15309,
+      "cdf_groups": 1,
+      "d": 1,
+      "draws": 5103,
+      "h": 3,
+      "jumps": 0,
+      "paying": 15309,
+      "poor": 729,
+      "prefixes": 1093,
+      "rule": "final"
+    },
+    {
+      "N": 7,
+      "alternative_trials": 11969,
+      "cdf_groups": 1,
+      "d": 1,
+      "draws": 5103,
+      "h": 3,
+      "jumps": 0,
+      "paying": 11969,
+      "poor": 327,
+      "prefixes": 4940,
+      "rule": "adaptive"
+    },
+    {
+      "N": 8,
+      "alternative_trials": 0,
+      "cdf_groups": 1,
+      "d": 1,
+      "draws": 1024,
+      "h": 2,
+      "jumps": 0,
+      "paying": 0,
+      "poor": 128,
+      "prefixes": 510,
+      "rule": "sides"
+    },
+    {
+      "N": 8,
+      "alternative_trials": 3584,
+      "cdf_groups": 1,
+      "d": 1,
+      "draws": 1024,
+      "h": 2,
+      "jumps": 0,
+      "paying": 3584,
+      "poor": 128,
+      "prefixes": 255,
+      "rule": "final"
+    },
+    {
+      "N": 8,
+      "alternative_trials": 1906,
+      "cdf_groups": 1,
+      "d": 1,
+      "draws": 1024,
+      "h": 2,
+      "jumps": 0,
+      "paying": 1906,
+      "poor": 99,
+      "prefixes": 564,
+      "rule": "adaptive"
+    }
+  ]
+}

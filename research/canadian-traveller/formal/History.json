@@ -1,0 +1,67 @@
+{
+  "dependencies": {
+    "History.above_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "History.block_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "History.block_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "History.clip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "History.forest_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "History.joint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "History.linear_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "History.one_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "History.ordinary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "History.square_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "History.tolerance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "History.two_prices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "sha256": "1c5ecc578403fed0ed72c1262bd707522d30c95e45946b4a67ea4112eb095914",
+  "source": "History.lean",
+  "toolchain": "leanprover/lean4:v4.33.1"
+}

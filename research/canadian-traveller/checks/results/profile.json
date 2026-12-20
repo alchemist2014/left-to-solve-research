@@ -1,0 +1,170 @@
+[
+  {
+    "exact_all_pairs": true,
+    "graphs": 56,
+    "requests": 558,
+    "prices": 198
+  },
+  {
+    "profile": true,
+    "g": "1",
+    "r": 1,
+    "graphs": 3,
+    "requests": 3,
+    "destination_deletions": 90,
+    "prices": 9
+  },
+  {
+    "profile": false,
+    "g": "1",
+    "r": 1,
+    "b": 1,
+    "graphs": 3,
+    "requests": 6,
+    "destination_deletions": 108
+  },
+  {
+    "profile": false,
+    "g": "1",
+    "r": 1,
+    "b": 2,
+    "graphs": 3,
+    "requests": 6,
+    "destination_deletions": 126
+  },
+  {
+    "profile": true,
+    "g": "1",
+    "r": 2,
+    "graphs": 14,
+    "requests": 28,
+    "destination_deletions": 1267,
+    "prices": 48
+  },
+  {
+    "profile": false,
+    "g": "1",
+    "r": 2,
+    "b": 1,
+    "graphs": 14,
+    "requests": 84,
+    "destination_deletions": 1272
+  },
+  {
+    "profile": false,
+    "g": "1",
+    "r": 2,
+    "b": 2,
+    "graphs": 14,
+    "requests": 84,
+    "destination_deletions": 1422
+  },
+  {
+    "profile": true,
+    "g": "1",
+    "r": 3,
+    "graphs": 39,
+    "requests": 117,
+    "destination_deletions": 6990,
+    "prices": 141
+  },
+  {
+    "profile": false,
+    "g": "1",
+    "r": 3,
+    "b": 1,
+    "graphs": 93,
+    "requests": 1116,
+    "destination_deletions": 15496
+  },
+  {
+    "profile": false,
+    "g": "1",
+    "r": 3,
+    "b": 2,
+    "graphs": 93,
+    "requests": 1116,
+    "destination_deletions": 16920
+  },
+  {
+    "profile": true,
+    "g": "2",
+    "r": 1,
+    "graphs": 3,
+    "requests": 6,
+    "destination_deletions": 308,
+    "prices": 9
+  },
+  {
+    "profile": false,
+    "g": "2",
+    "r": 1,
+    "b": 1,
+    "graphs": 3,
+    "requests": 6,
+    "destination_deletions": 276
+  },
+  {
+    "profile": false,
+    "g": "2",
+    "r": 1,
+    "b": 2,
+    "graphs": 3,
+    "requests": 6,
+    "destination_deletions": 390
+  },
+  {
+    "profile": true,
+    "g": "2",
+    "r": 2,
+    "graphs": 14,
+    "requests": 84,
+    "destination_deletions": 7491,
+    "prices": 48
+  },
+  {
+    "profile": false,
+    "g": "2",
+    "r": 2,
+    "b": 1,
+    "graphs": 14,
+    "requests": 84,
+    "destination_deletions": 3480
+  },
+  {
+    "profile": false,
+    "g": "2",
+    "r": 2,
+    "b": 2,
+    "graphs": 14,
+    "requests": 84,
+    "destination_deletions": 4902
+  },
+  {
+    "profile": true,
+    "g": "2",
+    "r": 3,
+    "graphs": 39,
+    "requests": 468,
+    "destination_deletions": 59496,
+    "prices": 141
+  },
+  {
+    "profile": false,
+    "g": "2",
+    "r": 3,
+    "b": 1,
+    "graphs": 93,
+    "requests": 1116,
+    "destination_deletions": 43768
+  },
+  {
+    "profile": false,
+    "g": "2",
+    "r": 3,
+    "b": 2,
+    "graphs": 93,
+    "requests": 1116,
+    "destination_deletions": 61560
+  }
+]

@@ -1,0 +1,346 @@
+{
+  "full": true,
+  "panels": {
+    "forward2": {
+      "counts": {
+        "actions": 4,
+        "exhausted": 2,
+        "leaves": 4,
+        "no_plan": 1,
+        "promised": 2,
+        "routes": 4,
+        "thresholds": 4,
+        "words": 0
+      },
+      "worst": null
+    },
+    "forward3": {
+      "counts": {
+        "actions": 488,
+        "exhausted": 54,
+        "leaves": 244,
+        "no_plan": 9,
+        "promised": 62,
+        "routes": 180,
+        "thresholds": 196,
+        "words": 1280
+      },
+      "worst": {
+        "L": 2,
+        "closed": [
+          2
+        ],
+        "directed": true,
+        "graph": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            1
+          ]
+        ],
+        "means": [
+          "2",
+          "2"
+        ],
+        "s": 0,
+        "slope": "0",
+        "t": 2
+      }
+    },
+    "forward4": {
+      "counts": {
+        "actions": 166140,
+        "exhausted": 6058,
+        "leaves": 50516,
+        "no_plan": 341,
+        "promised": 9226,
+        "routes": 40500,
+        "thresholds": 37844,
+        "words": 360960
+      },
+      "worst": {
+        "L": 5,
+        "closed": [
+          2
+        ],
+        "directed": true,
+        "graph": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            3,
+            1
+          ]
+        ],
+        "means": [
+          "9",
+          "9"
+        ],
+        "s": 0,
+        "slope": "4/5",
+        "t": 3
+      }
+    },
+    "forward5_unit": {
+      "counts": {
+        "actions": 889088,
+        "exhausted": 23481,
+        "leaves": 221286,
+        "no_plan": 2471,
+        "promised": 33097,
+        "routes": 182250,
+        "thresholds": 155518,
+        "words": 1769664
+      },
+      "worst": {
+        "L": 4,
+        "closed": [
+          3,
+          4
+        ],
+        "directed": true,
+        "graph": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            2,
+            4,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ]
+        ],
+        "means": [
+          "29/3",
+          "155/16"
+        ],
+        "s": 0,
+        "slope": "91/128",
+        "t": 4
+      }
+    },
+    "multigraphs": {
+      "counts": {
+        "actions": 174594,
+        "exhausted": 1192,
+        "leaves": 29113,
+        "promised": 2640,
+        "routes": 89237,
+        "thresholds": 19026,
+        "words": 300416
+      },
+      "worst": {
+        "L": 18,
+        "closed": [
+          2,
+          5
+        ],
+        "directed": true,
+        "graph": [
+          [
+            3,
+            0,
+            17
+          ],
+          [
+            3,
+            1,
+            8
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            3,
+            1,
+            8
+          ],
+          [
+            1,
+            0,
+            9
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            10
+          ]
+        ],
+        "means": [
+          "52",
+          "52"
+        ],
+        "s": 3,
+        "slope": "17/18",
+        "t": 2
+      }
+    },
+    "shortest2": {
+      "counts": {
+        "actions": 8,
+        "exhausted": 4,
+        "leaves": 8,
+        "no_plan": 2,
+        "promised": 4,
+        "routes": 8,
+        "thresholds": 8,
+        "words": 0
+      },
+      "worst": null
+    },
+    "shortest3": {
+      "counts": {
+        "actions": 1317,
+        "exhausted": 366,
+        "leaves": 960,
+        "no_plan": 54,
+        "promised": 330,
+        "routes": 744,
+        "thresholds": 840,
+        "words": 2304
+      },
+      "worst": {
+        "L": 2,
+        "closed": [
+          2
+        ],
+        "directed": false,
+        "graph": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            2
+          ]
+        ],
+        "means": [
+          "2",
+          "2"
+        ],
+        "s": 1,
+        "slope": "0",
+        "t": 2
+      }
+    },
+    "shortest4": {
+      "counts": {
+        "actions": 530864,
+        "exhausted": 96684,
+        "leaves": 307776,
+        "no_plan": 3324,
+        "promised": 87492,
+        "routes": 216240,
+        "thresholds": 245424,
+        "words": 979968
+      },
+      "worst": {
+        "L": 4,
+        "closed": [
+          3
+        ],
+        "directed": false,
+        "graph": [
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            3,
+            2
+          ]
+        ],
+        "means": [
+          "20/3",
+          "27/4"
+        ],
+        "s": 0,
+        "slope": "11/16",
+        "t": 2
+      }
+    }
+  },
+  "seed": 80549,
+  "total": {
+    "actions": 1762503,
+    "exhausted": 127841,
+    "leaves": 609907,
+    "no_plan": 6202,
+    "promised": 132853,
+    "routes": 529163,
+    "thresholds": 458860,
+    "words": 3414592
+  }
+}

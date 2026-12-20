@@ -1,0 +1,57 @@
+{
+  "factors": [
+    "1",
+    "6/5",
+    "3/2",
+    "2"
+  ],
+  "families": {
+    "mixed": {
+      "layouts": 120,
+      "randomized": {
+        "games": 473,
+        "leaves": 15975,
+        "prior": 477,
+        "states": 52549,
+        "worlds": 12314
+      },
+      "records": {
+        "cases": 1892,
+        "replays": 98512,
+        "states": 230238
+      }
+    },
+    "three_link": {
+      "layouts": 156,
+      "randomized": {
+        "games": 588,
+        "leaves": 3537264,
+        "prior": 2612,
+        "states": 1681718,
+        "worlds": 27948
+      },
+      "records": {
+        "cases": 2352,
+        "replays": 223584,
+        "states": 8925276
+      }
+    },
+    "two_link": {
+      "layouts": 3250,
+      "randomized": {
+        "games": 12675,
+        "leaves": 313302,
+        "prior": 14239,
+        "states": 1117612,
+        "worlds": 192886
+      },
+      "records": {
+        "cases": 50700,
+        "replays": 1543088,
+        "states": 4850821
+      }
+    }
+  },
+  "full": true,
+  "mixed_seed": 10531
+}

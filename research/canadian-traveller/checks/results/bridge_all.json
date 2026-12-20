@@ -1,0 +1,480 @@
+[
+  {
+    "assignments": 7,
+    "budget": "exact",
+    "feasible_pairs": 6,
+    "max_ratio": "1",
+    "n": 2,
+    "phases": 6,
+    "policy": "bridge",
+    "unreachable_pairs": 8,
+    "walks": 6,
+    "weights": [
+      1,
+      2,
+      8
+    ],
+    "witness": [
+      [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      [],
+      0,
+      1,
+      "1",
+      1
+    ],
+    "zero_k": 6
+  },
+  {
+    "assignments": 343,
+    "budget": "exact",
+    "early_successes": 0,
+    "exhaustions": 1614,
+    "feasible_pairs": 1098,
+    "grid_indices": 1769472,
+    "max_ratio": "2",
+    "n": 3,
+    "phases": 3738,
+    "policy": "bridge",
+    "profiles": 2322,
+    "unreachable_pairs": 960,
+    "walks": 3834,
+    "weights": [
+      1,
+      2,
+      8
+    ],
+    "with_history": 2148,
+    "witness": [
+      [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      [
+        1
+      ],
+      1,
+      2,
+      "4",
+      2
+    ],
+    "zero_k": 342
+  },
+  {
+    "assignments": 7,
+    "budget": "loose",
+    "early_successes": 0,
+    "exhaustions": 0,
+    "feasible_pairs": 6,
+    "grid_indices": 3072,
+    "max_ratio": "1",
+    "n": 2,
+    "phases": 12,
+    "policy": "bridge",
+    "profiles": 12,
+    "unreachable_pairs": 8,
+    "walks": 12,
+    "weights": [
+      1,
+      2,
+      8
+    ],
+    "with_history": 0,
+    "witness": [
+      [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      [],
+      0,
+      1,
+      "1",
+      1
+    ]
+  },
+  {
+    "assignments": 343,
+    "budget": "loose",
+    "early_successes": 0,
+    "exhaustions": 1614,
+    "feasible_pairs": 1098,
+    "grid_indices": 3391488,
+    "max_ratio": "2",
+    "n": 3,
+    "phases": 4104,
+    "policy": "bridge",
+    "profiles": 3030,
+    "unreachable_pairs": 960,
+    "walks": 4368,
+    "weights": [
+      1,
+      2,
+      8
+    ],
+    "with_history": 2148,
+    "witness": [
+      [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      [
+        1
+      ],
+      1,
+      2,
+      "4",
+      2
+    ]
+  },
+  {
+    "assignments": 7,
+    "budget": "unknown",
+    "early_successes": 0,
+    "exhaustions": 0,
+    "feasible_pairs": 6,
+    "grid_indices": 768,
+    "max_ratio": "1",
+    "n": 2,
+    "phases": 12,
+    "policy": "bridge",
+    "profiles": 12,
+    "unreachable_pairs": 8,
+    "walks": 12,
+    "weights": [
+      1,
+      2,
+      8
+    ],
+    "with_history": 0,
+    "witness": [
+      [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      [],
+      0,
+      1,
+      "1",
+      1
+    ]
+  },
+  {
+    "assignments": 343,
+    "budget": "unknown",
+    "early_successes": 0,
+    "exhaustions": 1614,
+    "feasible_pairs": 1098,
+    "grid_indices": 486144,
+    "max_ratio": "2",
+    "n": 3,
+    "phases": 4104,
+    "policy": "bridge",
+    "profiles": 3030,
+    "unreachable_pairs": 960,
+    "walks": 4368,
+    "weights": [
+      1,
+      2,
+      8
+    ],
+    "with_history": 2148,
+    "witness": [
+      [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      [
+        1
+      ],
+      1,
+      2,
+      "4",
+      2
+    ]
+  },
+  {
+    "assignments": 15625,
+    "budget": "loose",
+    "early_successes": 896,
+    "exhaustions": 364536,
+    "feasible_pairs": 113304,
+    "grid_indices": 819535872,
+    "max_ratio": "11405/4608",
+    "n": 4,
+    "phases": 715884,
+    "policy": "bridge",
+    "profiles": 480348,
+    "unreachable_pairs": 74196,
+    "walks": 845016,
+    "weights": [
+      1,
+      8
+    ],
+    "with_history": 470424,
+    "witness": [
+      [
+        [
+          0,
+          2,
+          8
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          8
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ],
+      [
+        2,
+        4
+      ],
+      0,
+      1,
+      "11405/512",
+      9
+    ]
+  },
+  {
+    "assignments": 15625,
+    "budget": "unknown",
+    "early_successes": 896,
+    "exhaustions": 364536,
+    "feasible_pairs": 113304,
+    "grid_indices": 100912128,
+    "max_ratio": "2851/1152",
+    "n": 4,
+    "phases": 715884,
+    "policy": "bridge",
+    "profiles": 480348,
+    "unreachable_pairs": 74196,
+    "walks": 845016,
+    "weights": [
+      1,
+      8
+    ],
+    "with_history": 470424,
+    "witness": [
+      [
+        [
+          0,
+          2,
+          8
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          8
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ],
+      [
+        2,
+        4
+      ],
+      0,
+      1,
+      "2851/128",
+      9
+    ]
+  },
+  {
+    "assignments": 117649,
+    "budget": "exact",
+    "early_successes": 4280,
+    "exhaustions": 2728596,
+    "feasible_pairs": 915660,
+    "grid_indices": 4579061760,
+    "max_ratio": "3",
+    "n": 4,
+    "phases": 4837896,
+    "policy": "bridge",
+    "profiles": 3054684,
+    "unreachable_pairs": 496128,
+    "walks": 5454968,
+    "weights": [
+      1,
+      2,
+      8
+    ],
+    "with_history": 3472584,
+    "witness": [
+      [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          3,
+          2
+        ]
+      ],
+      [
+        1,
+        3
+      ],
+      2,
+      3,
+      "6",
+      2
+    ],
+    "zero_k": 47448
+  },
+  {
+    "assignments": 59049,
+    "budget": "exact",
+    "early_successes": 0,
+    "exhaustions": 443520,
+    "feasible_pairs": 699060,
+    "grid_indices": 7393935360,
+    "max_ratio": "3",
+    "n": 5,
+    "phases": 1150140,
+    "policy": "bridge",
+    "profiles": 907120,
+    "unreachable_pairs": 481920,
+    "walks": 1150140,
+    "weights": [
+      1
+    ],
+    "with_history": 451080,
+    "witness": [
+      [
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          1
+        ],
+        [
+          3,
+          4,
+          1
+        ]
+      ],
+      [
+        1,
+        5
+      ],
+      0,
+      3,
+      "9",
+      3
+    ],
+    "zero_k": 17480
+  }
+]

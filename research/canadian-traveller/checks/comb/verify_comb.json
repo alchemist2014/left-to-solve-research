@@ -1,0 +1,27 @@
+{
+  "finite": {
+    "edges": 119,
+    "first_choices": 59,
+    "guaranteed": "3.005167057415",
+    "informed_upper": "1.042926171924",
+    "left_lower": "3.134186875008",
+    "n": 56,
+    "right_lower": "3.134171955247",
+    "scale": 37400000,
+    "second_choices": 48900,
+    "vertices": 62,
+    "worlds": 85
+  },
+  "limits": {
+    "A_upper": "0.076290053182",
+    "B_upper": "0.011409271930",
+    "guaranteed_lower": "3.00589429",
+    "informed_upper": "1.044464596375",
+    "left_lower": "3.139550175655",
+    "right_lower": "3.139550286419"
+  },
+  "small_first_choices": 196,
+  "small_graphs": 21,
+  "small_posteriors": 6127,
+  "small_second_choices": 4645
+}

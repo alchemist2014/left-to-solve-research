@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "moment_inequalities": 245544,
+    "rank_laws": 1129,
+    "rank_order_label_vectors": 712756,
+    "trees": 84,
+    "with_candidate_masks": 7853010
+  },
+  "exponential_lower_bound_degree": 12,
+  "label_denominators": [
+    1,
+    2,
+    8,
+    19342813113834066795298816
+  ]
+}

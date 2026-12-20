@@ -1,0 +1,1253 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{THE CANADIAN TRAVELLER PROBLEM\quad / \quad ROUTE COUNT}
+\usepackage{research}
+\hypersetup{pdftitle={Route count and the cost of tree search}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\risk}{\mathcal R}
+\newcommand{\sav}{\mathcal S}
+\newcommand{\omitcost}{\mathcal A}
+\newcommand{\varcost}{\mathcal V}
+\newcommand{\prem}{\Gamma}
+\newcommand{\bibl}[1]{\textcolor{Ocean}{\textbf{[#1]}}}
+\newcommand{\companion}{\bibl{4}}
+\newcommand{\ceilpow}[1]{\left\lceil #1\right\rceil_{\!2}}
+\newcommand{\floorpow}[1]{\left\lfloor #1\right\rfloor_{\!2}}
+\begin{document}
+
+\front{Route count and the cost\\of tree search}{
+In the Canadian Traveller Problem, suppose deleting the source leaves a tree. Set $K=k+1$ for a bound $k$ on the number of blocked roads. How much can the randomized competitive ratio exceed $K$ on a map of polynomial size? We construct simple maps of size $O(K^{9/5})$ forcing an excess of at least $K^{1/5}/40$. On every polynomial-size map in this class a polynomial-time strategy limits the excess to $O(K^{1/5}\log^{11/5}K)$. For every route budget of at least $K^2$ the bounds agree up to logarithmic factors, uniformly in the allowed spread of route lengths. The lower bound permits arbitrary adaptive walks. The upper bound allows several blocked roads on a single route.}
+
+\section{The size question}\label{sec:results}
+The traveller knows a finite undirected graph with positive rational lengths, distinct vertices $s,t$ and the bound $k$. An adversary blocks at most $k$ edges before seeing the private random bits, leaving some open route. At each vertex, including $s$, the traveller learns the status of every incident edge. Walking an open edge costs its length. Write $p$ for the shortest open distance and $C$ for total distance walked from $s$ until first reaching $t$, infinite on nonarrival. We bound $\E C/p$.
+
+Suppose $G-s$ is a tree. Let $M$ be the number of simple $s,t$ paths in the original graph. These are the routes. Write
+\[
+ K=k+1,\qquad D=1+\lfloor\log_2 M\rfloor,\qquad J=\lceil12\log_2(2K)\rceil.
+\]
+We use natural logarithms unless a base is shown. The \emph{antichain promise} means no route has two blocked edges. Write $1+\eps$ for the ratio of the largest to the smallest route length. An excess is the amount by which the competitive ratio exceeds $K$.
+
+\begin{theorem}[Upper bounds]\label{thm:upper}
+With arbitrary positive lengths there is a randomized strategy satisfying
+\[
+              \E C/p\le K+O\big(K^{1/5}D^{2/5}J^{9/5}\big).
+\]
+Under the antichain promise there is a strategy with excess $O(K^{1/5}D^{2/5})$. For small spread there is a bound $K+O((K\eps D)^{1/3}+K\eps^2)$, with the last term unnecessary under the promise. Each rule takes polynomial worst-case time and uses $O(K(M+\log(2K)))$ fair bits. All implicit constants here are absolute.
+\end{theorem}
+
+\topic{How many routes can be necessary}
+Suppose maps with $M$ routes force excess at least $c K^{1/3}$ for a fixed $c>0$. Theorem~\ref{thm:upper} implies
+\[
+       \log(2M)=\Omega\big(K^{1/3}/\log^{9/2} K\big).
+\]
+If the hard instances all satisfy the antichain promise, then $\log(2M)=\Omega(K^{1/3})$. We construct such instances with $\log(2M)=O(K^{1/3}\log K)$.
+
+\newpage
+\begin{theorem}[Lower bounds]\label{thm:lower}
+For positive integers $d,h,N$ satisfying
+\begin{equation}\label{eq:conditions}
+                  4096d^2 h^4\le N,\qquad 8dNh\le K ,
+\end{equation}
+there is a simple map with $G-s$ a tree and $O(KN^d)$ edges and vertices, at most $K^{d+1}$ in total. Every randomized strategy has a fixed instance on this map with
+\[
+           \E C/p\ge K+\tfrac25 dh .
+\]
+There are exactly $K-1$ blocked edges, satisfying the antichain promise. The spread minus one is at most $14dh^2/N+2/K^3$.
+\end{theorem}
+
+\begin{corollary}[The range of sizes]\label{cor:range}
+For any integer $d\ge1$ with $32768d^3\le K$, maps of size at most $K^{d+1}$ can force excess
+\[
+                       \Omega(K^{1/5}d^{2/5}).
+\]
+If a spread cap $1+\eps$ is imposed and $K\eps\ge256d^2$, they can force
+\[
+              \Omega\big(\min\{K^{1/5}d^{2/5},(K\eps d)^{1/3}\}\big).
+\]
+These maps have $D=\Theta(d\log K)$. For $d=1$ without a spread cap one may use $O(K^{9/5})$ edges and vertices and force at least $K^{1/5}/40$ excess for all $K\ge32768$.
+\end{corollary}
+
+\topic{Interpretation}
+For every fixed polynomial bound on map size, $D=O(\log K)$. The general upper bound then has the logarithmic exponent $2/5+9/5=11/5$. Under the antichain promise the exponent is $2/5$. The lower examples have this promise even when $d$ grows with $K$. For them the fifth-root expression in Corollary~\ref{cor:range} has order $K^{1/5}(D/\log K)^{2/5}$.
+
+\topic{Context}
+The classical lower bound is $K$ \bibl{1}. On internally disjoint routes it is sharp by Bender and Westphal \bibl{2} with the implementation correction of Shiri and Salman \bibl{5}. It is also sharp when deleting $s$ leaves a tree and all route lengths are equal \bibl{3}, Lemma~1. For the latter graph class with unrestricted prices and sizes, Theorem~1 of the companion preprint \companion\ gives $K+\Theta(K^{1/3})$. Taking $d$ of order $K^{1/3}$ in Corollary~\ref{cor:range} recovers that lower order. Our lower bounds also apply to unrestricted undirected graphs. Bergé et al.\ \bibl{6} rule out a ratio of the actual count plus one on a three-route apex tree using one and two closures. Here the traveller knows the count bound.
+
+\topic{Two ideas}
+A cheap test can distinguish whether other tests share its failure. To bound the cost of skipping such a test, we change the hidden choices in just one group while keeping the entire observed history. In the other direction, each failed trip supplies information to at most one path in a decomposition of the tree. This limits how many later trips can use the same information to justify paying a higher price.
+
+\newpage
+\subsection{A uniform bound with a route budget}\label{sec:uniform}
+For a budget $m$ on the number of routes and a cap $1+\eps$ on their length ratio, let $R(K,m,\eps)$ be the infimum over randomized strategies of the worst-case expected ratio in this tree class. Write $R_{\rm ac}$ when the antichain promise is given. We allow $\eps=\infty$ by dropping terms involving $\eps$.
+
+\begin{corollary}[Size and spread together]\label{cor:uniform}
+For $K\ge64000$, $m\ge K^2$ and $\eps\ge0$, put $a=\log_K m$ and
+\[
+   \Phi=\min\left\{K\eps,\ \sqrt{K\eps},\ K^{1/3},\
+                     K^{1/5}a^{2/5},\ (K\eps a)^{1/3}\right\}.
+\]
+There are absolute constants $c,C>0$ such that
+\[
+ \begin{aligned}
+      K+c\Phi&\le R_{\rm ac}(K,m,\eps)\le R(K,m,\eps)
+                              \le K+C(\log K)^{11/5}\Phi,\\
+              R_{\rm ac}(K,m,\eps)&\le K+C(\log K)^{2/5}\Phi .
+ \end{aligned}
+\]
+The same bounds hold with $m$ a budget on vertices plus edges.
+\end{corollary}
+
+\topic{Reading the estimates}
+Let $r=\min(a,K^{1/3})$ and $s_0=K\eps$. Splitting the minimum at its successive crossings gives the following form.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textcolor{Ocean}{\textbf{Range of the spread parameter}}&
+\textcolor{Ocean}{\textbf{Value of $\Phi$}}\\
+\midrule
+$0\le s_0\le1$ & $s_0$\\
+$1\le s_0\le r^2$ & $\sqrt{s_0}$\\
+$r^2\le s_0\le K^{3/5} r^{1/5}$\hspace{2cm} & $(s_0 r)^{1/3}$\\
+$K^{3/5} r^{1/5}\le s_0$ & $K^{1/5} r^{2/5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+When $a\ge K^{1/3}$ the third range reduces to a point and the last value is $K^{1/3}$. We make no matching claim for every budget below $K^2$.
+
+\topic{Upper estimate}
+Use the actual spread in selecting a policy. By \companion, Theorem~1, one polynomial-time rule gives excess $O(F)$ for $F=\min\{K\eps,\sqrt{K\eps},K^{1/3}\}$. Compare $F$ with
+\[
+                 X=K^{1/5}D^{2/5},\qquad Y=(K\eps D)^{1/3}.
+\]
+If $X$ is smallest, use the arbitrary-price rule in Theorem~\ref{thm:upper}. If $Y$ is smallest then $\eps\le D^{1/5}K^{-2/5}$ and $K\eps^2\le Y$, so use the small-spread rule. Compare thirtieth powers to avoid roots. The common upper bounds $O(J^{9/5}\min\{F,X,Y\})$ in general and $O(\min\{F,X,Y\})$ under the promise are nondecreasing in the spread and $D$. Now $D\le1+a\log_2 K$ and $J=O(\log K)$, which gives the stated upper estimates. The lower estimate is proved in Section~\ref{sec:lowerparams}.
+
+\topic{Proof order}
+Sections~\ref{sec:maps} and~\ref{sec:skips} give the lower bounds. Sections~\ref{sec:routes} and~\ref{sec:narrow} set up the search and prove the small-spread result. The arbitrary-price policies share a proof through Lemma~\ref{lem:direct}. The rest of the cost analysis treats nested failures.
+
+\newpage
+\section{A family of maps with a hidden address}\label{sec:maps}
+We prove Theorem~\ref{thm:lower}. Use parameters satisfying \eqref{eq:conditions} and set
+\[
+       \Delta=14h/N,\qquad e=(dh+1)\Delta\le28dh^2/N<1/140 .
+\]
+
+\subsection{The physical map}
+Root the tree at $t$. A \emph{group} consists of $N$ combs starting from the same vertex $v_0$. A comb has a chain $v_0,v_1,\ldots,v_h$ with edges $b_r=v_{r-1}v_r$. At $v_r$ attach one side leaf by an edge $a_r$, for $1\le r\le h$. All vertices below $v_0$ are private to the comb.
+
+Start with one group at $t$ at level 1. At the bottom $v_h$ of \emph{each} comb at level $\ell<d$, start another group at level $\ell+1$. At every last bottom put a fixed full binary tree with $K$ final leaves, identifying its root with $v_h$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.83cm,
+    dot/.style={circle,fill=Night,inner sep=1.9pt},
+    side/.style={circle,draw=Ocean,fill=Mist,inner sep=2.2pt},
+    slot/.style={Clay,line width=1.65pt},
+    note/.style={font=\sffamily\footnotesize,text=Slate}]
+\foreach \r in {0,1,2,3,4}{
+   \node[dot] (v\r) at (1.85*\r,0) {};
+   \node[below=2pt of v\r,font=\small] {$v_{\r}$};
+}
+\foreach \r in {1,2,3,4}{
+   \pgfmathtruncatemacro{\prev}{\r-1}
+   \draw[Slate,thick] (v\prev)--(v\r);
+   \node[side] (a\r) at (1.85*\r,1.55) {};
+   \draw[Ocean,thick] (v\r)--(a\r);
+   \node[note,above=2pt of a\r] {side \r};
+}
+\draw[slot] (v1)--(a1) (v2)--(a2) (v2)--(v3);
+\node[Clay,left=2pt,font=\small] at (1.85,.72) {$a_1$};
+\node[Clay,left=2pt,font=\small] at (3.7,.72) {$a_2$};
+\node[Clay,above=2pt,font=\small] at (4.625,0) {$b_3$};
+\draw[Slate,thick] (v4)--(8.3,0);
+\draw[Slate,thick] (8.3,0)--(9,1.05) (8.3,0)--(9,0) (8.3,0)--(9,-1.05);
+\node[note,right,align=left] at (9.1,0) {next group\\or final tree};
+\end{tikzpicture}
+
+{\small\color{Slate}A comb with $h=4$ and collapse index $3$. The three highlighted edges are slots.\\
+The slot $b_3$ covers sides $3,4$ and the entire continuation.}
+\end{center}
+
+Join every leaf to $s$ by its own edge, called an \emph{arm}. Its price is its length. The prices on side $r$ at level $\ell$ and on a final leaf are respectively
+\[
+                  p_{\ell,r}=1+((\ell-1)h+r)\Delta,\qquad
+                  p_*=1+(dh+1)\Delta .
+\]
+All tree edges have length $K^{-4}$. The tree part of a simple route has at most $dh+K\le2K$ edges. Comparing its possible full prices gives
+\[
+          \frac{1+e+2/K^3}{1+\Delta}\le1+dh\Delta+2/K^3 .
+\]
+There are $M=h\sum_{\ell=1}^d N^\ell+KN^d$ arms. The tree has $1+2h\sum_{\ell=1}^d N^\ell+(2K-2)N^d$ vertices. The graph is simple. Since $\sum_{\ell=1}^d N^\ell\le2N^d$ and $h\le K/32768$, the number of vertices plus edges, including $s$ and its arms, is at most
+\[
+      (5K+10h)N^d\le6KN^d\le6K\left(\frac{K}{8dh}\right)^d\le K^{d+1}.
+\]
+
+\newpage
+\subsection{The hidden choices}
+Independently at each level $\ell$ choose an index $I_\ell$ uniformly from $1,\ldots,N$. For each $i\ne I_\ell$ choose an independent collapse index $J_{\ell,i}$ uniformly from $1,\ldots,h$. The vector of these choices at a level refers to a single group. At level 1 use the group at $t$. In the group being used, comb $I_\ell$ is active. Use only the group below that comb for the next level. Call the full product law of the index vectors $\mathbb P$.
+
+A \emph{slot} is an edge selected by the following construction. An inactive comb of index $i$ in the group at level $\ell$, with $j=J_{\ell,i}$, supplies
+\[
+                         a_1,\ldots,a_{j-1},b_j .
+\]
+At each level the active comb supplies its $h$ side edges. At the final active bottom select a frontier of
+\[
+             L=K-dh-\sum_{\ell=1}^d\sum_{i\ne I_\ell}J_{\ell,i}
+                    \ \ge\ K-dNh\ \ge\ 7K/8
+\]
+edges of the binary tree. Fix one frontier for each possible $L$. Start with both edges out of its root, repeatedly replacing one edge to a nonleaf by the two child edges. This realizes every size from 2 through $K$.
+
+The $K$ slots form an antichain of tree edges. Each arm has exactly one slot on its way to $t$. For slot $f$ let $c_f$ be the least price among the arms below it. For a collapse $b_j$ at level $\ell$ this is $p_{\ell,j}$, attained at side $j$. For the final frontier it is $p_*$. Put
+\[
+                 w_f=\begin{cases}
+                    c_f-1 &\text{for an active side},\\
+                    c_f   &\text{otherwise}.
+                 \end{cases}
+\]
+These weights are positive. For each draw make a world for each winner $f$, closing all slots except $f$. Give the world mass equal to its draw probability times $w_f$. All expectations over draws below use $\mathbb P$, with the weights kept inside sums over winners. In particular a conditional comparison of draws does not reweight by the probability of surviving the search.
+
+\subsection{What an arbitrary walk can learn}
+Remove $s$ and all slots. Each descendant component has just one slot on its boundary and all its internal edges are open. Entering a losing component, give the traveller its failed slot immediately and free inspection inside. That identity determines the entire component and all possible incident reports there. Every return to $s$ still costs at least $c_f$ in the component of $f$. On entering the winning component grant immediate arrival after paying for the actual arm used.
+
+These concessions lower cost and permit simulation of the physical walk, including reversals before reaching the blockage and visits to previously known components. Top endpoints of other closed slots cannot be visited from a losing component. Every entry into a new component is by a source arm chosen before receiving its report.
+
+\newpage
+\section{The price of skipping a side}\label{sec:skips}
+Fix a deterministic strategy with finite cost on the support. For a given draw simulate failures and count a new test only on first entry into a slot component. The order must include every slot. Each prefix with an untested slot is consistent with that slot being the winner. On that world the strategy must eventually make a further test. We need no response to a fictitious failure of the last slot.
+
+\subsection{A price identity}
+Write $g<f$ for the resulting order and put
+\[
+            I_0=\sum_f c_f w_f,\qquad
+            C_0=I_0+2\sum_{g<f} c_g w_f .
+\]
+The informed weighted cost lies between $I_0$ and $I_0+2K^{-3}\sum_f w_f$. The online weighted cost is at least $C_0$. If the actual arm used at $g$ costs $c_g+\xi$, add a further $\xi$ times the weight of all slots still untested just before that test, including $g$. Indeed those winners share this outward trip. We will use only outward premiums before the first test of an active final frontier slot. An arm from a final leaf can hit an inactive collapse much earlier.
+
+At $w_f=c_f$ the expression $C_0$ is $(\sum_f c_f)^2$ and $K I_0=K\sum_f c_f^2$. Subtracting the active side discounts gives the identity from \companion, equation~(1), in the form
+\begin{equation}\label{eq:price}
+ C_0-KI_0=-\sum_{g<f}(c_g-c_f)^2+
+   \sum_{f\ \mathrm{active\ side}}
+        \left((K-1)c_f-2\sum_{g<f}c_g\right).
+\end{equation}
+At most $dNh$ slots have a price other than $p_*$. Each price difference is at most $dh\Delta$. The quadratic loss in \eqref{eq:price} is at most
+\[
+                KdNh(dh\Delta)^2
+                   =196K d^3 h^5/N < Kdh/20 .
+\]
+
+\topic{Record jumps}
+At an active comb count any arm continuing below it as index $h+1$. When the index exceeds the greatest index $r$ previously tested there, initially zero, let $s'$ be the new index and count $s'-r-1$ skipped sides. Count them even if tested later. End this count on entering the continuation. Write $S$ for the sum of these counts on all $d$ active combs. One arm can increase several counts.
+
+Every unskipped active side has been tested before the first active final frontier test. For each such side the bracket in \eqref{eq:price} is at least $K-1-2dNh(1+e)>.74K$. For every other side it is at least $(K-1)(1-2(1+e))>-1.02K$. Here $K\ge32768$ by \eqref{eq:conditions}. Thus
+\begin{equation}\label{eq:skipdebit}
+                 C_0-KI_0\ge .69Kdh-1.76KS .
+\end{equation}
+
+\newpage
+\subsection{Likelihoods under adaptive testing}\label{sec:posterior}
+Fix a level $\ell$ and condition on all the other \emph{index vectors}. This fixes the physical group at level $\ell$. Later vectors are fixed as abstract choices to be made at their respective addresses. We do not condition on the physical locations selected below this group, or on the frontier size $L$.
+
+Drop $\ell$ from the indices. As a reference law $\mathbb Q$ give all $N$ combs here independent uniform collapse indices in $1,\ldots,h$. This is only a device for comparing histories. Stop the comparison in the original draw on the first entry into the active continuation at this level or the first individual response $a_h$ here. That response is impossible on an inactive comb. Count jumps on the stopping test itself. No positive skips in this group remain after it.
+
+Before the stop all observations outside this group are fixed by earlier levels. Inside the group a side query at index $r$ on an inactive comb $i$ reports $a_r$ for $r<J_i$, and $b_{J_i}$ otherwise. An arm continuing below that comb reports $b_{J_i}$. On the active comb all individual side queries report their respective $a_r$. No final frontier has yet been observed.
+
+Consider a history $H$ just before a new test in this comparison. An available comb is one that has not reported a collapse. For each such $i$ let $r_i$ be the greatest individually tested side, or zero. Put
+\[
+       \lambda_i=\begin{cases}
+           h/(h-r_i)&i\text{ available},\\
+           0&i\text{ collapsed},
+       \end{cases}
+           \qquad Z=\sum_{i=1}^N\lambda_i .
+\]
+For each history,
+\begin{equation}\label{eq:likelihood}
+           \mathbb P(H,I=i)=\mathbb Q(H)\lambda_i/N .
+\end{equation}
+Indeed the reference vector must have $J_i>r_i$ at every available comb and one fixed value at each collapsed comb. These are also sufficient conditions. The responses fix every subsequent arm choice up to the end of that history. Making $i$ active removes just its inequality and costs a factor $1/N$.
+
+One can end the reference simulation whenever no active hypothesis remains. The prefixes under consideration have finite length because every new test uses a new slot. At a \emph{poor} history $Z<3N/20$. The first poor prefixes are pairwise disjoint as events under the reference law. Indeed before the stop the history itself records whether a comb has collapsed and which sides have been tested. A poor prefix of a given history would be poor under every choice consistent with the history.
+
+Write $\mathcal P$ for these first poor histories. Summing \eqref{eq:likelihood} gives
+\[
+ \mathbb P(\text{some poor history})
+       =\sum_{H\in\mathcal P}\mathbb Q(H)\frac{Z(H)}N
+       \le\frac{3}{20}\sum_{H\in\mathcal P}\mathbb Q(H)
+       \le\frac{3}{20}.
+\]
+At most $h$ sides are skipped in this group. Thus the expected number skipped at poor histories is at most $3h/20$. This step controls the late stages of an adaptive search, when the strategy might have nearly identified the active comb.
+
+\newpage
+\subsection{An alternative draw pays for each jump}
+At a nonpoor history suppose the next test uses an arm at index $s'>r_i+1$ of an available comb $i$. For each $r_i<t'<s'$ and each other available $j$, compare the event that $i$ is active with the event that $j$ is active and $J_i=t'$. The pretest history and the next arm are identical. Equation~\eqref{eq:likelihood} and the uniform conditional law on $J_i>r_i$ give
+\begin{equation}\label{eq:alt}
+       \mathbb P(H,I=j,J_i=t')
+                   = \mathbb P(H,I=i)\,\lambda_j/h .
+\end{equation}
+This also follows by counting completions. If there are $A$ reference completions, the two events have $A/(h-r_i)$ and $A/((h-r_i)(h-r_j))$ completions of the remaining inactive indices, respectively.
+
+In the second event this arm first probes the collapse $b_{t'}$. Its outward premium is at least $\Delta$, including when $s'=h+1$. Every active final frontier winner is still untested and their total weight is at least $7K/8$. The factor from summing \eqref{eq:alt} over $j$ is $(Z-\lambda_i)/h$. Since $\lambda_i\le h\le N/4096$, the expected premium in the comparison is at least
+\[
+              \frac{7K}{8}\Delta\frac{3N/20-h}{h}
+                 \ \ge\ \frac{7K}{8}\,14(3/20-1/4096)>1.76K
+\]
+times the probability of the given skip in the first event.
+
+\topic{Summing across levels}
+Disjointness is needed in the draws that \emph{pay} the premiums. Fix one such complete draw and one actual new test. The probed slot determines a unique level, comb and collapse index $t'$ if it is a collapse at all. The actual active index $j$, the other level vectors and the preceding history are fixed. Thus only one comparison can charge this premium. The possible values of the original $J_j$ are already summed in \eqref{eq:alt}. In particular one long arm making several jumps in an original draw causes no duplication in the alternative draws.
+
+\subsection{The ratio}
+Uncondition and sum over all levels. The expected number of poor skips is at most $3dh/20$. All other skips are covered at rate $1.76K$. By \eqref{eq:skipdebit}, the expected online weighted cost exceeds $K\E I_0$ by at least
+\[
+                  (.69-1.76\cdot 3/20)Kdh=.426Kdh .
+\]
+Replacing $K\E I_0$ by $K$ times the actual informed weighted cost uses at most $2K^{-2}\sum_f w_f<3/K$ in each draw. The informed weighted cost is less than $1.02K$ since $e<1/140$. The ratio of weighted costs therefore exceeds $K+2dh/5$.
+
+Average the comparison over private random tapes. If the expected cost is finite in each world, almost every tape has finite cost throughout this finite support. Otherwise the lower bound already holds. A ratio of weighted expectations at least $K+2dh/5$ gives a fixed world with at least that expected ratio. This proves Theorem~\ref{thm:lower}.
+
+\newpage
+\subsection{Choosing the parameters}\label{sec:lowerparams}
+For Corollary~\ref{cor:range} take
+\[
+ \begin{aligned}
+ u&=\left(\frac{K}{32768d^3}\right)^{1/5},&
+ v&=\left(\frac{K\eps}{256d^2}\right)^{1/3},\\
+ h&=\lfloor\min(u,v)\rfloor,&
+ N&=\max\{4096d^2h^4,\lceil28dh^2/\eps\rceil\}.
+ \end{aligned}
+\]
+Without a spread cap omit the terms involving $\eps$. Under the hypotheses $h$ is at least one and at least half the minimum. Both lower bounds on $N$ fit below $K/(8dh)$. For the second use
+\[
+              28dh^2/\eps+1\le(28/256)K/(dh)+1\le K/(8dh).
+\]
+Also $2/K^3\le\eps/2$ when the cap is present. By Theorem~\ref{thm:lower} the excess is at least
+\[
+       \tfrac25dh\ \ge\ \tfrac15\min\left\{
+           K^{1/5}d^{2/5}/8,\ (K\eps d)^{1/3}/256^{1/3}\right\}.
+\]
+When $d=1$ and there is no cap, $h=\lfloor K^{1/5}/8\rfloor$ and $N=4096h^4$. This gives the asserted $K^{1/5}/40$ and $O(K^{9/5})$.
+
+For the general size estimate, $K/(256dh)\le N\le K/(8dh)$. The lower inequality follows from $4096d^3h^5\ge K/256$ when $u$ limits the choice, or from $28d^2h^3/\eps\ge K/256$ when $v$ does. Since $dh\le K^{1/3}/32$, this gives $N\ge K^{2/3}/8$. The formula for $M$ now gives $D=\Theta(d\log K)$. This proves Corollary~\ref{cor:range}.
+
+\topic{Lower estimate for a route budget}
+In Corollary~\ref{cor:uniform} first suppose $K\eps\ge256$. Use
+\[
+           d=\left\lfloor\min\left\{a/2,\ K^{1/3}/32,\ \sqrt{K\eps}/16\right\}\right\rfloor .
+\]
+Then $d\ge1$, $d+1\le a$ and both feasibility conditions of Corollary~\ref{cor:range} hold. The map fits either budget. When $a/2$ limits the choice, that corollary gives $\Omega(\Phi)$. When one of the other two terms limits it, $h\ge1$ alone gives excess at least $2d/5=\Omega(\Phi)$.
+
+\topic{Very small spread}
+For $0<K\eps<256$, take $d=h=1$, $N=\lfloor K/8\rfloor$ and a rational $\alpha\in[K\eps/512,K\eps/256]$. Multiply $\Delta$ and all tree lengths by $\alpha$ and use active side weight $c_f-\alpha$. The excess in Theorem~\ref{thm:lower} now has the lower bound $2\alpha/5$. Indeed the discount term in \eqref{eq:price} gains a factor $\alpha$ with the same bracket bounds, the quadratic loss scales by $\alpha^2\le\alpha$, and each premium comparison keeps at least $\alpha$ times its former lower bound. The tree correction is at most $3\alpha/K$. The proof of \eqref{eq:likelihood} applies to any strategy on the new map. Since $N\ge K/16$, the spread minus one is at most $\alpha(14/N+2/K^3)\le\eps$. This gives $\Omega(K\eps)$ excess.
+
+At $\eps=0$ use $K$ two-edge paths of length one with a uniform winner and the other last edges blocked. As the common last-edge length tends to zero the expected ratio is at least $K$ in the limit, by the mean of $(K-1)/2$ failed tests. This proves Corollary~\ref{cor:uniform}.
+
+\newpage
+\section{Search in a tree of routes}\label{sec:routes}
+We turn to the upper bounds. Replace each edge from $s$ by an edge to a new virtual leaf at its other endpoint and root the remaining tree at $t$. A direct edge to $t$ gives a leaf at $t$. Keep separate leaves for parallel source edges. Ignore loops at $s$ and trim unused branches. A leaf $x$ represents one route with full price $p_x$. Refine branching to binary if necessary, using formal zero-length edges that never fail. This is a representation of the input, with no extra physical tests.
+
+\topic{Trials}
+Try an unresolved leaf by following its route from $s$. On first failure at $f$, retrace the successful prefix and exclude the entire descendant leaf set $T_f$ permanently. Other incident reports can be ignored. A blocked first step can be processed at zero cost. A failure costs at most $2p_x$. Each reveals a new closure, so there are at most $K$ trials including success. Cap $k$ by the number of edges for the algorithms. Our upper expressions are nondecreasing in $K$. For $k=0$ simply use a shortest route.
+
+\topic{Objects fixed before the search}
+Choose an optimal open leaf $w$ of price $p$. Call a closure $f$ active if it is the first closure on at least one route. Among such routes choose one of minimum price $r_f$ and call its leaf $y_f$. Just before a failure at $f$, the leaf $y_f$ is still available. A closure excluding $y_f$ would have to be $f$ or an ancestor of $f$, and would also exclude the attempted leaf. The sets of leaves with a given first closure may have holes when failures are nested.
+
+\topic{The order}
+A fresh depth first order uses independent fair bits at all branching vertices to keep or reverse a fixed child order. Each $T_f$ is an interval, and disjoint subtrees have a fair relative order. Along a chain of nested active closures, comparisons of higher representatives with a fixed lower subtree use distinct divergence vertices. Indeed each representative lies outside every strictly lower closed subtree. These comparisons thus have independent fair bits.
+
+\topic{Heavy paths}
+At each internal vertex designate a child with most descendant leaves as heavy, breaking ties deterministically. Heavy edges partition the vertices into paths, allowing singleton paths. Assign each edge to the path of its lower endpoint, including the light edge entering a path. Edges assigned to one path form a chain. Write $\mathcal T_H$ for the subtree rooted at the top of path $H$. Every light edge at least halves the number of descendant leaves, so a route visits at most $D$ heavy paths. We identify subtrees with their leaf sets when comparing positions. The choice of heavy edges never changes the distribution of the order.
+
+\begin{center}
+\begin{tikzpicture}[x=.92cm,y=.90cm,
+  dot/.style={circle,fill=Night,inner sep=1.9pt},
+  leaf/.style={circle,draw=Ocean,fill=Mist,inner sep=1pt,minimum size=5.1mm,font=\small},
+  info/.style={anchor=west,align=left,font=\small,text=Slate}]
+\coordinate (t) at (3.0,3.6);
+\coordinate (a) at (1.8,2.4);
+\coordinate (b) at (5.4,2.4);
+\coordinate (c) at (.6,1.2);
+\coordinate (d) at (3.0,1.2);
+\foreach \i in {1,...,6}{\coordinate (l\i) at (1.2*\i-1.2,0);}
+\draw[Slate,thick] (t)--(b)--(l6) (a)--(d)--(l4) (c)--(l2);
+\draw[Ocean,line width=1.8pt] (t)--(a)--(c)--(l1) (b)--(l5) (d)--(l3);
+\foreach \v in {t,a,b,c,d}{\node[dot] at (\v) {};}
+\node[above,font=\small] at (t){$t$};
+\foreach \i in {1,...,6}{\node[leaf] at (l\i){$\i$};}
+\draw[Clay,line width=2pt] (2.20,3.2)--(2.60,2.8) (2.47,.73)--(2.93,.47);
+\node[Clay,left,font=\small] at (2.18,3.03) {$f$};
+\node[Clay,left,font=\small] at (2.47,.58) {$g$};
+\node[info] at (6.8,3.10) {Heavy edges appear in green.};
+\node[info] at (6.8,2.30) {Closures $f,g$ have leaf sets\\$T_f=\{1,2,3,4\}$ and $T_g=\{3\}$.};
+\node[info] at (6.8,1.08) {Trying leaf 3 first can reveal $g$\\and then leaf 4 can reveal $f$.\\Trying leaf 4 first excludes both.};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\subsection{A baseline for eligible failures}\label{sec:baseline}
+Here we give the price calculation of \companion, Lemma~2, to specify both its normalization and its finite randomness. Rescale the least full route price to one. Let $U$ be the least power of two at least $K^2$, draw $i$ uniformly in $\{0,\ldots,U-1\}$ and put
+\[
+ P(z)=\sum_{j=0}^{\log_2 U+3} z^j/j!,\qquad B=P(1),\qquad
+                       a=P(i/U)B^\ell\quad(\ell\in\mathbb Z).
+\]
+Process buckets $[a,aB)$ in increasing order of price with fresh depth first orders. Use only unresolved leaves of the current bucket. Keep all exclusions. For analysis only, assign orders even to buckets never visited. We have $2\le B<3$ and the lower endpoints through the bucket of $p$ sum to at most $2p$.
+
+An active $f$ belongs to the bucket of $r_f$. It is \emph{eligible} if that bucket precedes the bucket of $p$, or if it is the bucket of $p$ and $T_f$ precedes $w$. On a trial failing at $f$, the still available $y_f$ is no dearer than the chosen leaf, so $r_f$ lies in the current bucket. Hence a failed trial outside the eligible set can occur only to the right of $w$ in its own bucket. Call this a \emph{right failure}. No price paid exceeds $3p$.
+
+\begin{lemma}\label{lem:baseline}
+The expected sum of $2r_f$ over all eligible closures, attempted or omitted, is at most
+\[
+          kp-\sav/6+O(p),\qquad
+          \sav=\sum_{f\ {\rm active},\ r_f\le3p}(r_f-p)^2/p .
+\]
+\end{lemma}
+\begin{proof}
+With exact exponentials and a continuous uniform shift modulo one in logarithmic price, the expected charge divided by $p$ at $v=r_f/p$ is
+\[
+                 v\max\{0,\min\{2,1-\log v\}\}.
+\]
+Indeed the probability of bucket separation is $\min(1,|\log v|)$, and the order comparison within a shared bucket is fair. On $[\exp(-1),\exp(1)]$ the difference from one has second derivative $1/v\ge1/3$ and vanishes with its derivative at 1. It is at least $(v-1)^2/6$ there and also on the two outer portions of $0<v\le3$ by substitution.
+
+On $[0,1]$ the truncated exponential has $|\log P(z)-z|=O(1/U)$ by its factorial remainder. Thus $\log P(i/U)/\log B$ differs from $i/U$ by $O(1/U)$. For clarity, the separation interval on the unit circle now has length $\min(1,|\log v|/\log B)$. The change in this length is $O(1/U)$ uniformly in $v$, since only $|\log v|\le1$ can matter. Changing the location of the interval presents no problem. Points within $O(1/U)$ of a uniform grid give discrepancy $O(1/U)$ on every interval, endpoints included. Thus each normalized expected charge for $v\le3$ changes by $O(1/U)$. No $v>3$ is eligible. Summing over at most $k$ active closures gives total rounding error $O(kp/U)$ and proves the lemma.
+\end{proof}
+
+\newpage
+\subsection{The choice within a bucket}\label{sec:choice}
+Within a bucket we use local prices
+\[
+                \xi_x=p_x/a,\qquad \rho_f=r_f/a,\qquad \pi=p/a .
+\]
+The chosen price $\xi_x$ and effective price $\rho_f$ are in $[1,B)$ for leaves and closures in this bucket. The value $\pi$ can be larger. The search uses only its observed data. In particular $p,w,y_f$ and $\rho_f$ are analysis quantities.
+
+A failure leaves a marker at a position of the full order, even if that position becomes unavailable. Start at the first unresolved leaf of this bucket, scanning to the right. Consider markers strictly after this starting position. When a marker stops the scan, end the window just \emph{before} its position. Without a stop, scan to the end. Write $q$ for the minimum available price in the window. Here and below availability within a scan refers to unresolved leaves of the current bucket.
+
+\topic{Ordinary choice}
+Use a cutoff $T\ge q$. Let $y$ be the first available leaf in the window of local price at most $T$. The rules below test readiness of the heavy paths on its route. If some path is not ready, take the highest such path $H$ and set $E=\mathcal T_H$. Otherwise set $E=\{y\}$. The ordinary choice is the first cheapest available leaf of $E$ in the window. Write $u$ for its price. Thus $q\le u\le T$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.12cm,y=.95cm,
+  lab/.style={font=\sffamily\footnotesize,text=Slate},pt/.style={circle,fill=Night,inner sep=1.8pt}]
+\fill[rounded corners=3pt,Mist] (2.35,.15) rectangle (7.15,1.83);
+\draw[Slate,thick] (0,.55)--(10.6,.55);
+\foreach \i/\p in {0/1.8,1/1.7,2/1.5,3/1.2,4/1.4,5/1.1,6/1.6,7/1.3}{
+ \node[pt] at (.45+1.2*\i,.55) {};
+ \node[font=\small,above] at (.45+1.2*\i,.62) {$\p$};
+}
+\node[font=\small,Ocean] at (4.75,1.5) {$E$};
+\node[lab,below] at (4.05,.43) {first affordable};
+\node[lab,below] at (6.45,.43) {ordinary choice};
+\draw[Clay,very thick] (8.25,.16)--(8.25,1.55);
+\node[lab,right] at (8.35,1.27) {stop};
+\draw[Clay,thick,-{Stealth}] (2.85,-.47)--(2.85,.4);
+\node[lab,left] at (2.85,-.47) {new marker};
+\end{tikzpicture}
+
+{\small\color{Slate}With $T=1.25$ the first affordable price is $1.2$. If a path selects $E$, the ordinary\\
+trial has local price $1.1$. On failure it marks the start of $E$.}
+\end{center}
+
+\topic{Permitted replacement}
+One policy occasionally replaces the ordinary choice. For a value $Z>u$ the replacement is the first available leaf of price at most $Z$. It is no later than the ordinary choice, so it lies in the window. Section~\ref{sec:pilot} specifies when to make this replacement, called a pilot trial.
+
+\topic{One credit}
+Let $x$ be the actual leaf tested. If $\xi_x\le T$, use $E'=E$. If $\xi_x>T$, use $E'=\{x\}$. On failure mark the first position of $E'$. When $E$ came from a nonready path $H$ and $\xi_x\le T$, give one credit to $H$ alone. Otherwise give no credit. Let $n_H$ count its credits. All markers and credits expire at the end of the bucket.
+
+In the illustration a pilot with $Z=1.4$ would select the leaf costing $1.2$. On failure this keeps the same marker and credit. A pilot with $Z=1.7$ would select the leaf costing $1.7$, put a marker at that position on failure, and give no credit.
+
+\newpage
+\subsection{Consequences of the choice}\label{sec:geometry}
+\begin{lemma}[Positions]\label{lem:positions}
+Every available leaf before the chosen $x$ has price strictly greater than $\xi_x$. The subtree $E'$ contains $x$, and every available leaf before $E'$ costs strictly more than $T$.
+\end{lemma}
+\begin{proof}
+Every available leaf before $E$ precedes $y$ and is too dear at $T$. The ordinary choice takes the first minimum in $E$ within the window. A replacement has all earlier available prices above $Z$. If it costs at most $T$ it must be in $E$, since it is no later than the ordinary choice. Otherwise $Z>T$, so the singleton $E'$ works.
+\end{proof}
+
+A right failure with $w\in E'$ must credit a nonready path on the route to $w$. For any other right failure $E'$ lies entirely after $w$. If this marker always stops a subsequent scan that reaches it, every later window has minimum strictly above the current $T$. Indeed $w$ remains unresolved until success, so no later scan starts at or after that marker. Apply Lemma~\ref{lem:positions} and monotonicity of exclusions.
+
+\begin{lemma}[Positive premiums]\label{lem:ready}
+At an ordinary trial failing at $f$, decompose the premium in local units as
+\begin{equation}\label{eq:split}
+            \xi_x-\rho_f=(q-\rho_f)_+
+                           +(\xi_x-\max\{q,\rho_f\})_+ .
+\end{equation}
+A positive first term requires an earlier failure strictly below $f$. A positive second term requires that $f$ be assigned to a ready heavy path.
+\end{lemma}
+\begin{proof}
+For the first term, positivity puts $y_f$ beyond the window. Its stopping marker is after $x$ and at or before $y_f$. The subtree anchored at that marker begins inside $T_f$ after a position in $T_f$. Since rooted subtrees are nested or disjoint, the anchored subtree is contained in $T_f$. Its earlier trial lay in $T_f$ and must have failed strictly below $f$, as a failure at or above $f$ would have excluded $x$.
+
+For the second term suppose $T_f\subseteq E$. If $y_f$ is in the window then $\xi_x\le\rho_f$. Otherwise the stopping marker cuts through $E$. All earlier available leaves outside $E$ are dearer than $T$, so $q=\xi_x$. In either case the second term vanishes. Thus $T_f$ must strictly contain $E$. If $E=\{y\}$ because every path was ready, the conclusion follows at once. Otherwise $E$ is the subtree at the top of path $H$. An edge assigned to $H$, including its entering edge, has its subtree contained in $E$. Strict containment in the other direction thus places $f$ on a path higher than $H$, which must have been ready.
+\end{proof}
+
+\topic{Two different ways a failure is counted}
+The path receiving a credit is selected before the trial. The path of the failed edge is learned after it. For instance, if a trial is taken from the root path's whole subtree, a failure confined to one small branch can still give the root path its credit. The distinction will let us use the number of credits as evidence of readiness, and the chain of actual failed edges as evidence of nesting.
+
+\newpage
+\section{A short rule for small spread}\label{sec:narrow}
+Use the actual spread $1+\eps$. If $K\eps D<1$ use ordinary random depth first search without buckets, of ratio at most $K+K\eps$. Indeed any failure requires its subtree before $w$, an event of probability $1/2$. Here $K\eps\le(K\eps D)^{1/3}$.
+
+Otherwise let $Q$ be the least power of two at least $(K\eps D)^{1/3}$, set $c_0=Q/D$, and take $\delta=\eps/Q$ in the original units with minimum route price one. Use the buckets and the common choice rule. Every marker stops the scan when considered. There is no pilot. Set $T=\min(B,q+\delta/a)$ and require $n_H\ge c_0$ for readiness, waiving this requirement when $c_0<1$.
+
+\topic{Right failures}
+When $c_0\ge1$, at most $D\lceil c_0\rceil$ right trials can credit nonready paths above $w$. There are none of this kind if $c_0<1$. The other right failures have successive window minima increasing by more than $\delta$ in original units. A cutoff equal to $B$ precludes further trials after such a marker. There are at most $1+\eps/\delta$ of these failures. Thus the right cost is $O(pQ)$.
+
+\topic{Premiums}
+Call a tested failure affected if a strict descendant failed earlier. There is at most one unaffected failure assigned to a given heavy path, even within one bucket. Its edges form a chain and the descendant must be tested first. By Lemma~\ref{lem:ready} an unaffected positive premium is at most $\delta$ in original units and requires a ready path. Since each probe supplies at most one credit, the sum of unaffected premiums over buckets is at most
+\[
+                   K\delta/c_0=K\eps D/Q^2\le Q .
+\]
+For $c_0<1$ use $K\delta\le K\delta/c_0$. Under the antichain promise these are all the premiums. The baseline and the cost at success prove the promised small-spread bound.
+
+\topic{Nested failures}
+Let $\mathcal H$ be the set of inactive closures and closures with a strict active closed ancestor. The number of affected failures is at most $|\mathcal H|$. In the inclusion forest of all tested failures, assign to each affected edge one immediate child. These children are distinct and belong to $\mathcal H$. Each affected premium is at most $\eps$, so the ratio is bounded by $K+O(Q)+2\eps|\mathcal H|$.
+
+Ordinary random depth first search has bound $(1+\eps)(K-|\mathcal H|/2)$ by \companion, equation~(3). An inactive closure cannot be reached as a first failure. For a tested active descendant of a closed active edge, the ancestor must precede $w$ and the descendant must precede the ancestor's representative. These comparisons use two independent bits, so the probability is at most $1/4$. This saves at least half the usual charge of $1+\eps$ for each member of $\mathcal H$.
+
+Mix in this search with probability $\beta=\min(1,\lceil8\eps U\rceil/U)$, with $U$ from Section~\ref{sec:baseline}. If $\beta<1$ then the coefficient of $|\mathcal H|$ in the combined cost is
+\[
+                  2(1-\beta)\eps-\beta(1+\eps)/2\le0 .
+\]
+The additional cost is at most $\beta K\eps=O(1+K\eps^2)$. When $\beta=1$, this bound on $K\eps$ still holds by $1\le8\eps+1/U$ and $U\ge K^2$. Since $Q$ is less than twice $(K\eps D)^{1/3}$, this proves the small-spread assertion.
+
+\newpage
+\section{The rule for arbitrary prices}\label{sec:wide}
+We give the two unrestricted-price policies together. The antichain policy uses every marker and never makes a pilot trial. The general policy sometimes looks past a marker and sometimes uses a pilot instead of the ordinary choice. These changes let the search avoid testing some descendants of a hidden failure. The resulting savings will pay for the first term in \eqref{eq:split} and some repetitions of the second.
+
+\subsection{Scales and observations}
+For $v>0$ write $\ceilpow{v}$ for the least integral power of two at least $v$ and $\floorpow{v}$ for the largest at most $v$. Set
+\[
+ D_0=\min(D,K),\qquad
+ \lambda=\begin{cases}1&\text{antichain policy},\\ J&\text{general policy},\end{cases}
+ \qquad Q=\ceilpow{(KD_0^2/\lambda)^{1/5}} .
+\]
+We will obtain $K+O(Q\lambda^2)$. Even if $D>K$, at most $K$ different paths can receive credits during an execution. Thus the cap $D_0$ is sufficient when counting paths that actually receive credits above $w$.
+
+Use the following constants, chosen to separate the error bounds.
+\[
+   \gamma=2^{-30},\qquad b=2^{-50},\qquad L=2^{50},\qquad
+   A_*=2^{80},\qquad \Omega_*=2^{128},\qquad G=\Omega_* Q .
+\]
+Here $L$ is a fixed upper-bound parameter, independent of the frontier in Section~\ref{sec:maps}. Our price and count scales are
+\begin{equation}\label{eq:scales}
+ c_0=\frac{Q}{D_0},\qquad \sigma=\frac{Q}{D_0\lambda},\qquad
+              \eta=\frac{D_0\lambda}{Q^3}.
+\end{equation}
+
+\topic{Where the fifth root comes from}
+The count threshold will be of order $c_0$, allowing order $D_0 c_0=Q$ failures on the paths of the optimal route. The variable cutoff will have a central increment of order $\eta$ and a quadratic coefficient of order $\sigma$ near the last epoch. Their product $\eta\sigma=Q^{-2}$ makes the count from spacing of order $Q$. The central price increments cost order $K\eta/c_0=KD_0^2\lambda/Q^4$. Balancing this against $Q\lambda^2$ yields the fifth power in the choice of $Q$. The next sections make these estimates uniform in the epochs and the hidden failures.
+
+\topic{Data kept in a bucket}
+On a failure $g$ store the chosen position, the actual local price and the minimum $m_g$ of the available local prices in $T_g$ just before exclusion. Take the minimum throughout that subtree, including leaves outside the window.
+
+\begin{lemma}[Record owners]\label{lem:owners}
+We have $m_g\le\rho_g$ and $m_g=\rho_l$ for an active closure $l$ in this bucket at or below $g$. The owners $l$ can be chosen distinct.
+\end{lemma}
+\begin{proof}
+Use the first closure $l$ of a minimizing leaf. Its representative $y_l$ must still be available and no earlier bucket has any available leaf. Hence $m_g=\rho_l$. The exclusion of $T_g$ rules out using the same owner again. Taking $y_g$ as a competitor gives $m_g\le\rho_g$. This is the observation of \companion, Lemma~5.
+\end{proof}
+
+\newpage
+\subsection{Windows, cutoffs and readiness}\label{sec:readiness}
+Number the trials in each bucket from 1. Use epochs $[N,2N)$ of trial indices for powers of two $N$. In an epoch let $\mu$ be the average of the $m_g$ recorded in the preceding epoch $[N/2,N)$, or 1 if $N=1$. For trial $i$ write
+\[
+              \mathcal B_i(v)=\sum_{j<i}(v-m_{g_j})_+^2
+\]
+using all earlier records of this bucket. Each credit to $H$ increases $n_H$ by one and adds $(\xi_x-\mu)^2$ to a sum $V_H$ at the values on that trial. Both records start at zero and persist across epochs in the bucket.
+
+\topic{Scan}
+In the general policy each failure $g$ leaves a marker with fresh independent label $U_g$ uniform in $\{1/2^J,2/2^J,\ldots,1\}$. The scan of Section~\ref{sec:choice} stops just before the first considered marker satisfying
+\begin{equation}\label{eq:marker}
+                      U_g\le b/(1+\mathcal B_i(q)/G),
+\end{equation}
+with $q$ the running minimum up to that point. At coincident markers use any fixed order. A marker that fails the test is passed for this scan and remains available on later scans. The antichain policy stops at its first considered marker. Now $q$ denotes the final window minimum.
+
+\topic{Cutoff}
+In epoch $N$ put
+\[
+         \eta_N=\eta\ceilpow{(K/N)^{1/2}},\qquad
+         \sigma_N=\sigma\floorpow{(N/K)^{1/4}},\qquad
+         s_N=\sqrt{\eta_N/\sigma_N}.
+\]
+For $d=|q-\mu|<s_N$ set $\delta=\eta_N$. Otherwise find $j\ge0$ with $2^j s_N\le d<2^{j+1}s_N$, and put
+\[
+              \theta_j=2^{-\lfloor j/2\rfloor},\qquad
+              \delta=\min\{d/2,\eta_N+\sigma_N\theta_j d^2\}.
+\]
+Use $T=\min(B,q+\delta)$. In the general policy set $R=1+\mathcal B_i(T)/G$. In the antichain policy set $R=1$.
+
+\topic{Readiness}
+A heavy path $H$ is ready if it passes both tests below whenever they apply.
+\begin{align*}
+  n_H&\ge c_0 R
+       &&\text{if } c_0R\ge1,\\
+  V_H&\ge A_*\lambda R\sigma_N\theta_j d^2
+       &&\text{if } d\ge s_N\text{ and }A_*\lambda\sigma_N\theta_j\ge1 .
+\end{align*}
+Use the highest nonready path above the first affordable leaf as in Section~\ref{sec:choice}. The antichain policy makes this ordinary choice and updates its records. For the general policy there is one more step.
+
+\topic{How the tests work}
+The first test counts credits at every price. The second compares their observed squared deviations with the proposed quadratic increment. The quantities on the left can only increase within a bucket. The thresholds on the right can change on each trial, so readiness is tested afresh. A path that passed the tests can later fail them.
+
+\newpage
+\subsection{The pilot and its veto}\label{sec:pilot}
+Independently in each bucket of the general policy, activate a pilot with probability $\gamma$. If active, draw $Z$ uniformly in $[1,B]$ and draw $W$ independently with probability $2^{-j}$ at $2^{-j}$ for $1\le j\le J$, placing the remaining mass at 1. Keep these values for the bucket. We have $\E(1/W)\le J+1$. Section~\ref{sec:finite} supplies a finite grid for $Z$.
+
+If the pilot is active and $u<Z$, consider replacing the ordinary choice by the first available leaf $y'$ of price at most $Z$. Use the counts
+\[
+ \begin{aligned}
+   F(v)&=\#\{\text{earlier trial positions before }y'\text{ with }m_g\le Z-v\},\\
+   I(v)&=\#\{\text{earlier records with } Z-v<m_g\le Z\}.
+ \end{aligned}
+\]
+Veto the replacement if some $v>0$ satisfies both
+\begin{equation}\label{eq:veto}
+                      F(v)>2G/(Wv^2),\qquad F(v)>I(v).
+\end{equation}
+It suffices to test the positive numbers $Z-m_g$ from all records. Between consecutive values the counts are constant up to and including the right endpoint, and the first inequality becomes easier there. Beyond the last value $F=0$. Use $y'$ if the replacement is considered and passes the veto. Count this as a pilot trial even if $y'$ agrees with the ordinary choice. In all other cases use the ordinary choice.
+
+\topic{After the choice}
+Test $x$, the leaf actually selected. On failure store the actual position for future computations of $F$. Mark the first position of $E$ if $\xi_x\le T$ and the actual position if $\xi_x>T$. Give one credit only if $E$ was selected by a nonready path and $\xi_x\le T$. Record $m_g$ before exclusion, then exclude $T_g$. In particular the marker depends on the actual price comparison with $T$. Merely moving $Z$ past $T$ while keeping the same choice changes no record.
+
+\topic{Why the two counts differ}
+The first inequality in \eqref{eq:veto} limits repeated increases far above prices already observed. The second lets a pilot proceed when there are at least as many nearby observations, wherever they occurred. The proof of Lemma~\ref{lem:omit} uses the location restriction in $F$ to identify owners on one side of an order cut, then uses all locations in $I$ to control the number of exceptions. The argument adapts the veto and conditioning of \companion, Sections~6 and~11.
+
+\topic{Summary of a general trial}
+At the start of a nonempty bucket initialize its order, pilot data and empty records. Repeat the following steps while a leaf of this bucket remains unresolved.
+\begin{enumerate}[label=\textcolor{Ocean}{\bfseries\arabic*.}]
+\item Update the epoch mean if needed. Scan from the first available leaf, using the running minimum in \eqref{eq:marker}.
+\item Use the final minimum $q$ to compute $T$ and $R$. At the first affordable leaf, check readiness from the root down. Find $E$ and the ordinary choice.
+\item Apply the pilot rule, including \eqref{eq:veto}, to obtain $x$. Walk its route, terminating the search on success.
+\item On failure retrace the prefix. Save the position, price and subtree minimum, place the labeled marker, update any credit and exclude the failed subtree.
+\end{enumerate}
+
+\newpage
+\section{The cost estimates}\label{sec:accounts}
+From here through Section~\ref{sec:combine} all bucket sums stop at the bucket of $p$. All sums use the actual world, with randomness in the shift, orders and decisions. Let $A_a$ count the eligible closures belonging to bucket $a$ that are never tested, even if the whole bucket is skipped. In original units define
+\[
+ \begin{aligned}
+ \omitcost&=\E\sum_a a A_a,&
+ \prem&=\E\sum_{\text{eligible failures}} (p_x-r_f),\\
+ \risk&=6p\,\E\#\{\text{right failures}\},&
+ \varcost&=\E\sum_{\text{failures}}(p_x-p)^2/p .
+ \end{aligned}
+\]
+Eligible failures in a trial sum are actual failures at eligible closures. Each omission saves at least $2a$ against the baseline. By Lemma~\ref{lem:baseline}, including at most $3p$ for success,
+\begin{align}
+        \E C&\le Kp+O(p)-\sav/6+2\prem+\risk-2\omitcost ,
+                                      \label{eq:budget}\\
+        \varcost&\le 2\sav+6\prem+\risk . \label{eq:var}
+\end{align}
+The second inequality uses $(p_x-p)^2\le2(r_f-p)^2+2(p_x-r_f)^2$ and $0\le p_x-r_f\le3p$ at eligible failures. A right failure adds at most $4p$ to the variance sum.
+
+The terms $\sav$ and $\omitcost$ provide two sources of savings. The first is deterministic once the closures are fixed. The second depends on which closures the policy avoids. We first relate recorded price deviations to the first source and to the premium we seek to bound.
+
+\begin{lemma}[Variance records]\label{lem:var}
+With prices on the left in local units,
+\begin{equation}\label{eq:squares}
+  \E\sum_a a\sum_H V_H
+  \le \E\sum_a a\sum_{\text{failures in bucket}}(\xi_x-\mu)^2
+  \le 12\varcost+24\sav+100p .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first inequality is precisely the restriction to one recipient on a trial. Write $S_a=\sum_l(\rho_l-\pi)^2$ over the active closures in this bucket. For $a\ge p/6$,
+\[
+          (\xi_x-\mu)^2\le2(\xi_x-\pi)^2+2(\mu-\pi)^2 .
+\]
+For the first epoch $(\mu-\pi)^2\le25$ since $1\le\pi\le6$. At a later epoch Jensen's inequality gives
+\[
+       N(\mu-\pi)^2\le 2\sum_{N/2\le j<N}(m_{g_j}-\pi)^2 .
+\]
+Each preceding epoch is used only once. By Lemma~\ref{lem:owners} its records have distinct owners even across epochs, so the sum of mean errors over trials is at most $25+2S_a$. Multiplication by $a$ converts local squared deviations into at most six times the corresponding terms of $\varcost$ or $\sav$. Also $\sum_a 50a\le100p$. If $a<p/6$ then $r_f< p/2$ at each failure here and $a(\xi_x-\mu)^2\le4a\le(8/3)(r_f-p)^2/p$. These latter closures are separate from those already counted.
+\end{proof}
+
+\newpage
+\section{Failures to the right of the witness}\label{sec:right}
+We prove for both policies
+\begin{equation}\label{eq:risk}
+                     \risk\le O(pQ)+2^{-20}\sav .
+\end{equation}
+Fix the price shift. Work in the bucket containing $p$, with $S_a$ as in Lemma~\ref{lem:var}, and put $Y=1+S_a/G$. In the antichain policy one may take $Y=1$. Throughout the cost proof we can assume $K$ sufficiently large. In particular
+\[
+         J^2\le Q,\qquad
+         K\eta^2\le\lambda^3/Q\le Q,\qquad
+         N\eta_N^2\le4K\eta^2 .
+\]
+The middle estimate follows from $Q^5\ge KD_0^2/\lambda$, and the first holds uniformly because $Q\ge(K/J)^{1/5}$.
+
+\topic{The test multiplier}
+At a right trial we have $q\le\pi$ and $\xi_x<\pi$, since $w$ was available before the choice. We claim
+\[
+                      T\le\pi+|\mu-\pi|+\eta_N,\qquad R\le64Y.
+\]
+For the first inequality use $q\le\pi$ in the central band, and $\delta\le |q-\mu|/2$ otherwise. For $N\ge2$ the preceding epoch gives $N(\mu-\pi)^2\le2S_a$ by distinct ownership. Hence
+\[
+          \mathcal B_i(T)\le2S_a+4N(T-\pi)_+^2
+                   \le18S_a+8N\eta_N^2\le18S_a+32Q .
+\]
+For $N=1$ there are no prior records. This proves the claim.
+
+\topic{When the marked subtree contains the witness}
+Each such right failure gives a credit to a nonready path above $w$. On a fixed path, a failed count test has $1\le c_0R\le64c_0Y$. There are at most $128c_0Y$ corresponding credits in the entire bucket, including rounding. A failed variance test in epoch $N$ and band $s=2^j s_N\le d<2s$ requires
+\[
+                 V_H<256 A_*\lambda Y\sigma_N\theta_j s^2 .
+\]
+Since $q\le\xi_x\le T$ in this case and $\delta\le d/2$, the credit increases $V_H$ by at least $s^2/4$. Thus this band accounts for at most $1025 A_*\lambda Y\sigma_N\theta_j$ credits to this path. The condition $A_*\lambda\sigma_N\theta_j\ge1$ absorbs the integer rounding. These are deterministic counts and do not require knowing which paths will receive credits.
+
+Sum using $\sum_{j\ge0}\theta_j=4$, $\sum_N\sigma_N\le7\sigma$ over powers $N\le K$, and at most $D_0$ paths above $w$ receiving credits. The number of right failures of this type is bounded by
+\begin{equation}\label{eq:anchored}
+           128 D_0 c_0Y+28700 A_*D_0\lambda Y\sigma
+                      \le 2^{15} A_* QY .
+\end{equation}
+The single recipient in Section~\ref{sec:choice} allows the factor $D_0$ here without another such factor in the variance estimate \eqref{eq:squares}.
+
+\newpage
+\subsection{When the marker follows the witness}
+For every other right failure the first position of $E'$ follows $w$. A marker of this type is \emph{permanent} if $U_g\le b/Y$ in the general policy. All such markers are permanent in the antichain policy. A later scan reaching a permanent marker while $w$ remains unresolved has a running minimum at most $\pi$, giving $\mathcal B_i(q)\le S_a$ by distinct ownership. The scan must therefore stop at this marker or earlier. Lemma~\ref{lem:positions} shows that the next window minimum strictly exceeds the cutoff at the permanent trial.
+
+\topic{Spacing}
+In a single epoch $\mu$ is fixed. The sequence of minima at permanent right trials is strictly increasing, with gaps greater than the earlier $\delta$ unless the earlier $T$ equals $B$, in which case another trial is impossible. At distance strictly less than $s_N$ from $\mu$ the count is at most $1+2/\sqrt{\eta_N\sigma_N}$. On either side and in band $j$, the gap is at least
+\[
+                  \min\{2^{j-1}s_N,\ \sigma_N\theta_j 4^j s_N^2\}.
+\]
+That side of the band has length $2^j s_N$, so its count is at most $3+2^{-j/2}/\sqrt{\eta_N\sigma_N}$. There are at most $J$ possible bands for large $K$ since $d\le2$ and $s_N\ge D_0\lambda/Q^2$. In each epoch this gives at most $1+6J+10/\sqrt{\eta_N\sigma_N}$ permanent trials. By the directions of the two dyadic roundings,
+\[
+ (\eta_N\sigma_N)^{-1/2}\le \sqrt2\,Q(N/K)^{1/8},\qquad
+ \sum_N(\eta_N\sigma_N)^{-1/2}
+            \le\frac{\sqrt2\,Q}{1-2^{-1/8}}\le18Q .
+\]
+There are at most $J$ epochs, giving at most $J+6J^2+180Q\le2^8 Q$ permanent trials.
+
+\topic{Fresh labels}
+Let $D_i$ indicate a right failure of the present type at trial $i$ and $P_i$ indicate that it also leaves a permanent marker. Use zero for nonexistent trials. The value of $D_i$ is determined before the label is inspected. Since $Y\le1+4K$ and the mesh is $2^{-J}$, the conditional probability of a permanent label is at least $b/(2Y)$ for large $K$. With the shift fixed,
+\[
+         \E\sum_i D_i\le(2Y/b)\E\sum_i P_i\le 2^9 b^{-1}QY .
+\]
+This uses fresh labels at their arrival times. The later locations of right failures can depend on all labels seen.
+
+\topic{Changing units}
+Combining with \eqref{eq:anchored}, the contribution to $\risk$ is at most
+\[
+      6p(2^{15}A_*+2^9/b)\left(Q+S_a/\Omega_*\right).
+\]
+For this bucket $1\le\pi<3$, so $p S_a\le9\sav$. Since $54(2^{15}A_*+2^9/b)/\Omega_*<2^{-20}$, averaging in the shift proves \eqref{eq:risk}.
+
+\newpage
+\section{Paying for the chosen price}\label{sec:pay}
+
+\subsection{Ordinary trials with a direct charge}
+At an ordinary eligible failure call the first term of \eqref{eq:split} the gap. To classify the second term, let $a_H$ count all prior failures in the bucket whose \emph{edges} were assigned to $H$. In contrast, $n_H$ counts only credits, which can be given to $H$ even if the actual failed edge lies on another path. For the path $H$ of the failed edge $f$, call its positive second term direct when
+\begin{equation}\label{eq:direct}
+                              a_H\le L R .
+\end{equation}
+Under the antichain promise every charge is direct and there are no gaps by Lemma~\ref{lem:ready}. Indeed edges assigned to one heavy path form a chain.
+
+\begin{lemma}\label{lem:direct}
+The expected sum of direct terms in original units is at most
+\[
+                O(pQ\lambda^2)+2^{-20}(\varcost+\sav).
+\]
+\end{lemma}
+\begin{proof}
+A direct term is at most $\delta$ and its path was ready. First pay for the part $\eta_N$. At the last direct charge on path $H$ in epoch $N$ with a count test in effect,
+\[
+                       a_H\le L R\le L n_H/c_0 .
+\]
+This includes in $a_H$ all earlier such charges. Since $n_H\ge c_0$, the number including this last one is at most $(L+1)n_H/c_0$. Replace the counts by their end-of-epoch values. Their sum over paths is at most $2N$ by the single recipient rule. When no count test applies $c_0<1$, and $N/c_0$ suffices for all such trials in the epoch. Therefore this part in local units costs
+\[
+            O_L\left(\sum_N N\eta_N/c_0\right)
+             =O_L(K\eta/c_0)=O_L(KD_0^2\lambda/Q^4)=O_L(Q\lambda^2)
+\]
+per bucket. Multiplying by $a$ and summing costs $O(pQ\lambda^2)$.
+
+For the varying term $\sigma_N\theta_jd^2$ on a band where the variance test is waived, use the trial itself. Since $\xi_x\in[q,T]$ and $\delta\le d/2$,
+\[
+              \sigma_N\theta_jd^2\le\frac{d^2}{A_*\lambda}
+                 \le\frac{4(\xi_x-\mu)^2}{A_*\lambda}.
+\]
+There is no varying term in the central interval.
+
+With the variance test in effect, group charges by powers of two $l\le R<2l$. At fixed $l$ there are at most $2Ll+1$ direct charges on any one path in the entire bucket, by \eqref{eq:direct}. Each varying term is at most $V_H/(A_*\lambda l)$ using the final $V_H$. There are at most $\lambda$ scales, since $R=1$ in the antichain policy and $R\le1+4K$ otherwise. The total of all varying terms, after changing units, is at most
+\[
+         \frac{3L+4}{A_*}\big(12\varcost+24\sav+100p\big)
+\]
+in expectation, by Lemma~\ref{lem:var}. This proves the estimate with our constants.
+\end{proof}
+
+\newpage
+\topic{The antichain conclusion}
+All premiums here are covered by Lemma~\ref{lem:direct}. Inserting \eqref{eq:var} and \eqref{eq:risk} into its bound gives $\prem\le O(pQ)+\sav/64$. Thus \eqref{eq:budget} yields $K+O(Q)$ with $Q=O(K^{1/5}D^{2/5})$. This policy needs no further random draws beyond the buckets and the orders.
+
+\subsection{Increases made by the pilot}\label{sec:pilotcost}
+We now use the general policy, so $\lambda=J$. Bound the \emph{entire} premium at an eligible pilot trial by $(Z-\rho_f)_+$ in local units. We prove its sum has expectation in original units at most
+\begin{equation}\label{eq:pilotsum}
+                       66\gamma\sav+O(pQJ^2).
+\end{equation}
+
+First consider a bucket with $a\ge p/6$. Conditional on activation, integrate over the continuous pilot draw $Z$, of density at most one. For $Z\le\pi$, integrating $(Z-\rho_f)_+$ costs at most $(\pi-\rho_f)_+^2/2$ per possible closure. For $Z=\pi+v>\pi$ and $\rho_f\le\pi-v$, its integral is at most $2(\pi-\rho_f)_+^2$ since both $v$ and $\pi-\rho_f$ are then at most $(\pi-\rho_f)_+$. We sum over all possible closures because different values of $Z$ may give different histories.
+
+For the remaining trials the excess is at most $2v$. Put
+\[
+          U(v)=\#\{l\text{ active in this bucket with }\rho_l>\pi+v/2\}.
+\]
+At most $U(v)$ trials have such high effective prices. Also $I(v/2)\le U(v)$ throughout the run, by the distinct owners of the $m_g$.
+
+The positions selected in pilot trials strictly increase, since they are the first available positions at the fixed price $Z$ and availability only shrinks. At the last pilot trial with $\rho_f\le\pi+v/2$, all earlier pilot trials with such effective prices contribute to $F(v/2)$, using $m_g\le\rho_g$. The veto did not apply. Including the high group, the number still to charge is at most
+\[
+                      1+2U(v)+\min\{K,8G/(Wv^2)\}.
+\]
+The same bound holds if there is no such last low trial. For the high-price part of this count,
+\[
+   \int_0^{B-\pi}4v U(v)\dd v
+   \le\sum_l\int_0^{2(\rho_l-\pi)_+}4v\dd v
+   =8\sum_l(\rho_l-\pi)_+^2
+\]
+when $\pi<B$. The term with the minimum costs
+\[
+         \int_0^3 2v\min\{K,8G/(Wv^2)\}\dd v=O(GJ/W),
+\]
+by splitting at $1/K$. Use $\E(1/W)\le J+1$. Multiplication by $a$ costs a factor at most six on squared deviations, giving coefficient at most $6(1/2+2+8)=63$. In a cheaper bucket $a<p/6$ the local premium is at most two and $r_f<p/2$ in original units. Then $2a\le(4/3)(r_f-p)^2/p$. Summing over buckets, with $\sum_a a\le2p$ and activation probability $\gamma$, proves \eqref{eq:pilotsum}.
+
+\newpage
+\section{How omissions pay for the remaining premiums}\label{sec:omissions}
+Fix the hidden world, shift and one bucket through that of $p$. Keep its order random. Besides the pilot and direct terms already controlled, an ordinary eligible failure at $f$ may contribute
+\begin{itemize}
+ \item the gap $(q-\rho_f)_+$, or
+ \item the second term of \eqref{eq:split} when $a_H>LR$.
+\end{itemize}
+Both terms can occur at the same trial. We show that the expected sum of these remaining terms in the bucket, in local units, is at most
+\begin{equation}\label{eq:omitgoal}
+                         O(J^2)+\tfrac18\E A_a .
+\end{equation}
+We draw comparison orders and pilots even in a skipped bucket. In such a bucket every eligible closure there is omitted.
+
+For a dummy price $z\in[1,B]$, the integrand counting the remaining costs charges $f$ once if $\rho_f\le z<q$ or if $\max(q,\rho_f)\le z<\xi_x$ and $a_H>LR$. The intervals are disjoint. The price $z$ here is independent of the run. We will compare this count with an execution in which the pilot is active and $Z=z$. No agreement of the observed histories of those executions is required.
+
+\subsection{Two counts at a cut}\label{sec:cuts}
+A qualifying closure is an active one of this bucket with $\rho_f\le z$. A candidate is an eligible closure $g$ of this bucket with a strict qualifying ancestor. Write $h_g$ for its nearest such ancestor. This ancestor is eligible as well. In the target bucket the two closed subtrees are on the same side of $w$.
+
+A cut lies just before any leaf of the full order or at an end sentinel. In this section $u$ denotes a cut. Put
+\begin{align*}
+ M_u(v)&=\#\{l\text{ eligible in this bucket with }y_l<u,\ \rho_l\le z-v\},\\
+ L_u&=\#\{g\text{ candidate with } T_{h_g}\text{ wholly before }u\}.
+\end{align*}
+We call the candidates in $L_u$ interior at $u$. These counts are independent of marker labels and pilot choices. Fix $c=1/100$. For each $\omega=2^{-j}$, $1\le j\le J$, let $u(\omega)$ be the \emph{last} cut satisfying
+\begin{equation}\label{eq:cut}
+ M_u(v)\ge c L_u\quad\Longrightarrow\quad v^2 M_u(v)\le 2G/\omega
+                   \qquad\text{for every }v>0 .
+\end{equation}
+The initial cut qualifies. A second cut $u_0$ is the last one with $L_u\le 2A_a/c$. It can depend on the run. We will use the next order comparison only at $u(\omega)$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.01cm,y=.87cm,
+ note/.style={text=Slate,font=\small},area/.style={fill=Mist,draw=Ocean,rounded corners=2pt}]
+\draw[Slate] (0,0)--(12,0);
+\filldraw[area] (.6,.15) rectangle (5.55,.95);
+\filldraw[area] (6.2,.15) rectangle (11.4,.95);
+\draw[Ocean,line width=1.4pt] (3.2,.25)--(5.05,.25) (6.6,.25)--(7.9,.25);
+\node[note] at (4.12,.60) {$T_g$};
+\node[note] at (7.25,.60) {$T_{g'}$};
+\node[note] at (3.0,1.26) {$T_{h_g}$};
+\node[note] at (9.1,1.26) {$T_{h_{g'}}$};
+\fill[Clay] (1.45,.25) circle(2pt);
+\node[note] at (1.45,.60) {$y_{h_g}$};
+\draw[Clay,thick] (8.55,-.14)--(8.55,1.12);
+\node[below,font=\small,Clay] at (8.55,-.14) {$u$};
+\end{tikzpicture}
+
+{\small\color{Slate}Both candidate intervals precede $u$. Only $g$ is interior because the nearest\\
+qualifying ancestor of $g'$ crosses the cut.}
+\end{center}
+
+\newpage
+\begin{lemma}[Fresh interior orders]\label{lem:fresh}
+At $u=u(\omega)$ the expected number of interior candidates with $y_{h_g}$ before $T_g$ is $\frac12\E L_u$.
+\end{lemma}
+\begin{proof}
+Fix the leaf at the cut or the sentinel, the maximal eligible qualifying subtrees wholly preceding the cut, and all order bits exterior to their interiors. Changing any of the remaining bits preserves the cut leaf and the set of leaves preceding it. The same holds at every later cut. No closed subtree contains $w$, so changing orders inside these intervals preserves eligibility. The counts defining \eqref{eq:cut} at this cut and all later ones are unchanged. In particular this cut remains the last satisfactory one, even if earlier cuts change status.
+
+All assignments to the remaining bits are therefore still equally likely. The set of interior candidates is fixed, and each of the stated comparisons takes place within one of the maximal subtrees. Summing the fair marginal probabilities proves the result.
+\end{proof}
+
+This conditioning follows \companion, Lemma~7. No such fairness is asserted at the cut $u_0$ chosen using the realized omissions.
+
+\subsection{The savings from a fixed pilot}
+\begin{lemma}\label{lem:omit}
+With expectation over the actual policy, and the shift fixed,
+\begin{equation}\label{eq:omit}
+       \int_1^B \sum_{j=1}^J 2^{-j}\,\E L_{u(2^{-j})}\dd z
+                              \le 5(1+\E A_a/\gamma).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $z,\omega$ and consider a run with pilot active, $Z=z$ and $W=\omega$. Write $u=u(\omega)$ and $n=L_u$. Take an interior candidate $g$ with $y_{h_g}$ before $T_g$. On a trial actually failing at $g$, the leaf $y_{h_g}$ would still be available. Any exclusion of it would already exclude $T_g$. Lemma~\ref{lem:positions} then implies $\xi_x<\rho_{h_g}\le z$. A pilot trial would choose a leaf at or before $y_{h_g}$, so the ordinary choice was used and the veto must have applied. Its new record has $m_g<z$.
+
+Choose a witness $v$ for the veto on each such attempted candidate. Every earlier record counted by $F(v)$ precedes the first affordable leaf at $z$, which is at or before $y_{h_g}$. Its closed subtree is wholly before $T_g$ because it cannot contain the still available choice in $T_g$. Its distinct owner is therefore eligible and has representative before $u$. It follows that
+\[
+                       I(v)<F(v)\le M_u(v)< c n .
+\]
+The last inequality follows because $M_u(v)\ge cn$ would violate \eqref{eq:cut} by the first inequality of \eqref{eq:veto}.
+
+\topic{All witnesses together}
+If there are any such attempts, let $v_*$ be the smallest chosen witness. Each attempt with $m_g\le z-v_*$ has its owner in $T_g$, hence before the cut. These attempts number less than $cn$ by the bound on $M_u(v_*)$. Among the others we have $z-v_*<m_g<z$. At the last of these attempts the witness is $v'\ge v_*$. All earlier attempts of this latter kind count in $I(v')<cn$. There are at most $2cn+1$ attempts in total.
+
+Every remaining interior candidate with the indicated order is omitted. Lemma~\ref{lem:fresh} gives expected omissions at least $(1/2-2c)\E L_u-1$ in the specified pilot experiment. This uses no conditioning of the order on a trial history. Average in $W$ and $Z$ and use the activation probability $\gamma$. Omissions in the other runs are nonnegative. Equation~\eqref{eq:omit} follows from $(B-1)/(1/2-2c)<5$.
+\end{proof}
+
+\newpage
+\subsection{Associating charges to candidates}\label{sec:assign}
+Fix $z$ and return to the actual run. Every charged $f$ has $\rho_f\le z<\xi_x$ on an ordinary eligible trial. For each strict qualifying ancestor $l$ the representative $y_l$ must be after the whole of $T_f$. Otherwise it would still be available before the chosen leaf, contradicting Lemma~\ref{lem:positions}.
+
+\topic{Crossing a cut}
+For each possible active closure $g$ list its strict qualifying ancestors from the root down, ignoring eligibility for this list. Their representative comparisons with $T_g$ use independent fair bits as explained in Section~\ref{sec:routes}. Except with probability at most $K2^{-J}$, no list starts with more than $J$ comparisons placing those representatives after $T_g$. Therefore every chain of charged closures has length at most $J+1$, by applying this observation to the innermost charge. This holds simultaneously for every cut, since all intervals containing the cut leaf form a chain. On the exceptional event at most $K$ charges are possible in total.
+
+\topic{Gap charges}
+For $\rho_f\le z<q$, let $u$ be the cut at the stopping marker. Its position is after $x$ and at or before $y_f$. The earlier trial that placed this marker failed at a strict descendant $g$ of $f$, by Lemma~\ref{lem:ready}. Thus $g$ is a candidate. This conclusion also covers a marker placed at the start of a subtree well before its actual trial.
+
+Choose $\omega=2^{-j}$ with $\omega\le U_g/b\le2\omega$, breaking ties deterministically. It exists since $U_g\ge2^{-J}$ and \eqref{eq:marker} held. Then $U_g\le2b\omega$ and $\mathcal B_i(q)\le G/\omega$. Every representative counted in $M_u(v)$ belongs to a closure already tried or forever omitted. If still available it would be in the window with price at most $z$, contrary to $q>z$. If excluded it can never be used, nor can its closure later be tested. Using $m_l\le\rho_l$ for each prior trial gives
+\begin{equation}\label{eq:cutbound}
+                        v^2(M_u(v)-A_a)\le G/\omega .
+\end{equation}
+
+\topic{Nondirect second terms}
+For $\max(q,\rho_f)\le z<\xi_x$ with $a_H>LR$, let $u$ be the cut at the chosen position. Choose a dyadic $\omega$ in the same range with $\omega\le1/R\le2\omega$. This exists as $R\le1+4K$. Every representative counted by $M_u(v)$ is again already tried or forever omitted, now by Lemma~\ref{lem:positions}. Since $T\ge\xi_x>z$ and $\mathcal B_i(T)\le G/\omega$, we obtain \eqref{eq:cutbound} again.
+
+This time the charge has more than $L R\ge L/(2\omega)$ candidate descendants. Indeed every earlier failure assigned by edge to this heavy path is strictly below $f$. All such edges lie on a single chain, and a prior ancestor failure would exclude the present trial. Each is eligible because it was tested in this bucket and $T_f$ lies on the eligible side.
+
+\topic{Two common cuts}
+In both cases, if $L_u\le2A_a/c$ then $u\le u_0$. Otherwise $M_u(v)\ge cL_u$ implies $M_u(v)>2A_a$, and \eqref{eq:cutbound} implies \eqref{eq:cut}. Thus $u\le u(\omega)$. Assign the charge to $u_0$ in the first case and $u(\omega)$ in the second. Both assignments move the cut weakly to the right. This direction matters for the next argument. In each case $T_f$ contains the position at $u$. Therefore $T_f$ is either wholly before the assigned cut or contains the leaf at that cut. In the former case every candidate used above is interior there, since its nearest qualifying ancestor lies at or below $f$. In the latter case the chain estimate applies.
+
+\newpage
+\section{A count valid at every cut}\label{sec:moment}
+A factor $J$ for every charge in an interior subtree would weaken the size estimate. Instead we count charges with sampled descendants by an exponential moment. This adapts \companion, Lemma~8. We use two kinds of samples, one from the actual marker labels and one independent of the search.
+
+\begin{lemma}\label{lem:sample}
+Fix $z$. Give all active closures independent marks of probabilities at most $\beta$ independently of the order. Use the marks of candidates as the sample. The run may depend on these marks. Except with probability $O(K^{-4})$, simultaneously for all cuts $u$, the number of charged $f$ wholly before $u$ having at least one strictly descendant sampled candidate is at most
+\[
+                         4\beta L_u+24\log(2K).
+\]
+A candidate may be shared by several charged ancestors in this count.
+\end{lemma}
+\begin{proof}
+First take a cut at which conditioning on the exterior leaves the internal order bits of its maximal wholly preceding eligible qualifying subtrees independent and fair. Consider the inclusion forest of all such wholly preceding eligible qualifying closures, including those below the maximal ones. At vertex $f$ let $n_f$ count all strict candidate descendants. Thus the sum of $n_f$ at the roots is $L_u$. The populations counted by different immediate children are disjoint subsets of the population at $f$.
+
+Let $E_f$ be the event that at least one of the $n_f$ candidates is sampled. Define
+\[
+             X_f=\ind_{E_f}+Y_f,\qquad
+             Y_f=\sum_{h:\ T_h\text{ before }y_f}X_h ,
+\]
+where $h$ ranges over the immediate forest children satisfying the order test.
+
+This is an upper bound for the number of relevant charges in the subtree. A charge in $T_h$ requires $y_f$ after the charged subtree by Section~\ref{sec:assign}. Since $y_f$ lies outside $T_h$, it must be after all of $T_h$. This implication is the only dependence on the search needed in the recursive bound.
+
+We show by induction that $\E[(4/3)^{X_f}]\le (1+\beta)^{n_f}$. The case $n_f=0$ is immediate. The subset of children retained in $Y_f$ is determined by order comparisons outside their interiors. Given those exterior bits, their internal counts use independent orders and disjoint sets of marks. Let $R'$ be the sum of $n_h$ over retained children. We have $0\le R'\le n_f$ and $\E R'\le n_f/2$ by the fair marginal comparisons. By induction and the secant bound for a convex function,
+\[
+      \E[(4/3)^{Y_f}]\le\E[(1+\beta)^{R'}]
+                       \le 1+\tfrac12\big((1+\beta)^{n_f}-1\big).
+\]
+Pointwise,
+\[
+       (4/3)^{X_f}
+           \le 1+\tfrac43\big((4/3)^{Y_f}-1\big)+\tfrac13\ind_{E_f}.
+\]
+Use $\Prob(E_f)\le\beta n_f\le(1+\beta)^{n_f}-1$ to complete the induction. This permits arbitrary dependence between $E_f$ and $Y_f$.
+
+Multiply over independent roots. The total has moment at most $(1+\beta)^{L_u}\le\exp(\beta L_u)$. Since $\log(4/3)>1/4$, the probability of exceeding the stated bound is at most $(2K)^{-6}$.
+
+\newpage
+\topic{Uniformity}
+It suffices to check the sentinel and the cut immediately before the last leaf of each specified eligible qualifying subtree. From any cut move to the next such endpoint at or after that cut, or the sentinel. The collection of wholly preceding eligible qualifying subtrees, and hence $L_u$ and the count of interest, stays the same.
+
+For each specified qualifying edge, condition on its eligibility, its last leaf, the maximal wholly preceding eligible qualifying subtrees and their exterior bits. Their interior permutations preserve the fact that this leaf is last in the specified subtree, since these permutations cannot move any leaf past the cut. They preserve the prefix set, all eligibilities and the conditioned subtrees. The sentinel works the same way. Thus the conditional moment proof applies. A union bound over at most $K+1$ possible endpoints proves the simultaneous assertion.
+\end{proof}
+
+\section{Combining the comparisons}\label{sec:combine}
+
+\topic{Interior gap charges}
+Use Lemma~\ref{lem:sample} with actual marks $U_g\le2b\omega$. These labels may be assigned independently to all possible failures in advance. They are read only after the corresponding failure. At a fixed $\omega$ each interior gap charge at either common cut has a sampled descendant. Apart from an additive $O(J)$ for both cuts, the simultaneous estimate gives the bound
+\[
+                         8b\omega (L_{u_0}+L_{u(\omega)}).
+\]
+This includes the cut $u_0$ chosen using the entire run. Exceptional events in the count estimates cost $O(1)$ in expectation, since there are at most $K$ charges.
+
+\topic{Other interior charges}
+For the nondirect second terms at this $\omega$, draw a fresh auxiliary sample with probability exactly $2\omega/L$ independently per candidate. Conditional on the entire run each such interior charge has more than $L/(2\omega)$ candidate descendants. Its chance of having at least one sampled descendant is at least $1-\exp(-1)>1/2$. Thus its expected count before sampling is at most twice the expected covered count. Applying Lemma~\ref{lem:sample} to this fresh sample gives an upper bound
+\[
+                   (16\omega/L)\E(L_{u_0}+L_{u(\omega)})+O(J).
+\]
+Only the lower estimate of the coverage probability conditions on the run. The upper estimate is uniform in the cuts and averaged over the order and the marks.
+
+\topic{Integration}
+The crossing chains cost $O(J)$ per scale in expectation. Sum over $\omega$, integrate the dummy price $z$ over $[1,B]$ and use $L_{u_0}\le 2A_a/c=200 A_a$ and Lemma~\ref{lem:omit}. The expected remaining premium in local units is at most
+\[
+       O(J^2)+(8b+16/L)\big(400\,\E A_a+5(1+\E A_a/\gamma)\big).
+\]
+The coefficient of $\E A_a$ is less than $1/8$. This proves \eqref{eq:omitgoal}.
+
+\topic{The total cost}
+Multiplication by $a$ and summation, Lemma~\ref{lem:direct} and \eqref{eq:pilotsum} give
+\[
+    \prem\le O(pQJ^2)+2^{-18}(\varcost+\sav)+\omitcost/8 .
+\]
+By \eqref{eq:var} and \eqref{eq:risk}, absorbing the resulting term $6\cdot 2^{-18}\prem$ yields $\prem\le O(pQJ^2)+\sav/64+\omitcost/4$. The savings in \eqref{eq:budget} cover both error terms. Hence $\E C/p\le K+O(QJ^2)$, which gives the claimed $K+O(K^{1/5}D^{2/5}J^{9/5})$ for the general policy.
+
+\newpage
+\section{Finite random bits and running time}\label{sec:finite}
+
+\topic{A grid for the pilot}
+The general policy uses a continuous variable $Z$ in each active bucket. Divide $[1,B]$ into $P_0$ equal intervals where
+\[
+                   P_0=\ceilpow{(M+1)(K+1)^5}.
+\]
+Use the left endpoint of a uniformly random interval. Couple this choice to the continuous draw by rounding down, with the endpoint $B$ irrelevant. Use the same bits for all the other decisions.
+
+Fix $W$ in one bucket. Until the first disagreement the histories coincide. At a given history the ordinary choice and $T$ are determined before consulting $Z$. The comparison $u<Z$ and the first available choice at $Z$ can change only at local leaf prices. For a possible veto witness $v=Z-m_l>0$, the cutoff $Z-v=m_l$ is a leaf price. The two counts in the veto can therefore change only at leaf prices as well. The other thresholds arise from $F(v)>2G/(Wv^2)$. With $F(v)=n>0$ they have the form
+\[
+                   m_l+\sqrt{2G/(Wn)},\qquad 1\le n\le K .
+\]
+All possible histories in this bucket use the same list of at most $M(K+1)$ potential thresholds, formed from the leaf prices and this $W$. Once the actual choice agrees, the marker and credit rules agree, even if the rounded draw has crossed $T$.
+
+An interval whose closure avoids this list cannot cause a disagreement. Each listed value touches at most two intervals. Thus the probability of any disagreement in the bucket is $O(K^{-4})$. The event of entering a bucket with an unresolved leaf is determined before drawing that bucket's pilot. At most $K$ buckets require trials. Summing the bounds up to the first disagreement gives $O(K^{-3})$. Both walks cost at most $6Kp$ pointwise, so this rounding changes the expected ratio by $O(1)$.
+
+\topic{Exact arithmetic}
+The shifts, reversals, marker labels, pilot activation, grid index, $W$ and the mixture for small spread all use dyadic probabilities. Compute $J$ by comparison with $(2K)^{12}$. Powers of two bounding roots in $Q,\eta_N,\sigma_N$ can be found by integer power comparisons, and the bands by comparing squares. Neither $s_N$ nor the square roots in the analysis of the grid need be represented in the algorithm. Test \eqref{eq:veto} on the rational differences $Z-m_l$.
+
+\topic{Bit lengths}
+The number of routes is at most the number of input edges. Their original prices are sums of input lengths, and rescaling by the minimum uses polynomial bit length. The number of bucket exponents between the first and last nonempty buckets is at most a constant plus the binary logarithm of the price ratio, since $B\ge2$. The exponents and the degree of the truncated polynomial in Section~\ref{sec:baseline} are therefore polynomially bounded. All local prices have polynomial bit length. The records, means and credit sums are sums or averages of at most $K$ prices or squared differences. Cutoffs are computed anew from these and the current prices. There is no recursive squaring of computed cutoffs.
+
+\newpage
+\topic{Work per trial}
+Write $n$ for the number of input vertices plus edges. After the buckets are computed, direct scans suffice. The refined tree has $O(n)$ vertices, with at most $M-1$ branching vertices. We can evaluate the running sum $\mathcal B_i$ separately at each of at most $K$ markers and count $F,I$ separately for each of at most $K$ veto witnesses. The order scans, subtree minima and readiness tests fit within $O((n+K)^2)$ rational operations and comparisons per trial.
+
+\topic{Random bits}
+Draw an order and pilot data only when entering a bucket with an unresolved leaf. Each such bucket uses at most $M-1$ reversal bits, a constant number for activation, $J$ for $W$ and $\log_2 P_0$ for $Z$. Each new label uses $J$ bits. The initial shift and the small-spread mixture each need at most $\log_2 U$ bits. At most $K$ buckets require trials and at most $K$ labels are used in total. This gives $O(K(M+\log(2K)))$ bits. Capping $k$ by the number of edges keeps these quantities polynomial even when the input gives $k$ in binary.
+
+\topic{Uniform constants}
+All estimates requiring sufficiently large $K$ hold with one absolute threshold, uniformly in $M$ and the prices. Below that threshold the bound $6Kp$ is absorbed by increasing the constants for the unrestricted-price rules. This completes Theorem~\ref{thm:upper}.
+
+\section{Explicit bounds for finite maps}\label{sec:examples}
+
+\topic{A uniform constant}
+One may take $c=1/1280$ in Corollary~\ref{cor:uniform}. At $0<K\eps<256$ the proof gives excess at least $K\eps/1280$. At larger spread, if $a/2$ limits the depth in Section~\ref{sec:lowerparams}, use $d\ge a/4$. Substitution in the lower bound on $2dh/5$ there gives coefficients $1/(40\cdot4^{2/5})$ and $1/(5\cdot1024^{1/3})$ on the last two terms in $\Phi$. If the second or third depth limit binds, use respectively $d\ge K^{1/3}/64$ or $d\ge\sqrt{K\eps}/32$ and $h\ge1$. Each case suffices. At zero spread the two-edge paths give the required supremum.
+
+\topic{Smaller budgets}
+A consequence of Theorem~\ref{thm:lower} concerns any size budget $m\ge24576K$ when $K\ge32768$. No spread cap is needed. Take
+\[
+ d=1,\qquad
+ h=\left\lfloor\min\{(m/(24576K))^{1/4},\,K^{1/5}/8\}\right\rfloor,
+ \qquad N=4096h^4 .
+\]
+Then $h\ge1$, $8Nh\le K$ and $6KN\le m$. Counting vertices and edges together, the lower construction fits the budget and forces
+\[
+         \E C/p\ \ge\ K+\tfrac25 h
+             =K+\Omega\big(\min\{(m/K)^{1/4},K^{1/5}\}\big).
+\]
+Thus at budget $\lfloor K^{1+\beta}\rfloor$ with any fixed $0<\beta\le4/5$, the excess can be at least of order $K^{\beta/4}$. The bound above uses only one level of groups.
+
+\newpage
+\subsection{A rank calculation for one side per comb}\label{sec:rank}
+There is an exact solution of the relaxed search when $d=h=1$. Allow general $\Delta>0$, $0<\alpha\le1$ and $2\le N\le K-2$, with rational parameters. Put
+\[
+  L=K-N,\quad c=1+\Delta,\quad t_*=1+2\Delta,\quad
+  w=c-\alpha,\quad A=Nc+Lt_* .
+\]
+The active side has weight $w$. Other slots have weight equal to their cheapest arm price. Suppress the common draw factor $1/N$ in both costs, writing $I$ for the informed weighted cost with positive tree lengths, and
+$ I_0=N[(Nc-\alpha)c+Lt_*^2]$ when those lengths are zero.
+
+\begin{lemma}\label{lem:rank}
+Put $R_j=jc+Lt_*$, $H_j=R_j+w$ and $D_j=2\alpha R_j-j\Delta H_j$. The minimum online weighted cost in the relaxed search is
+\[
+              U=N(A^2-\alpha Nc)-\sum_{j=0}^{N-1}(D_j)_+ .
+\]
+Every randomized physical walk therefore has a fixed world of expected ratio at least $U/I$.
+\end{lemma}
+\begin{proof}
+Follow the deterministic transcript of first probes of combs reporting inactive collapses. Continue up to the choice at the last possible active address. This gives a permutation and a first arm in each comb. If any probe reports a failure specific to the active comb, the address becomes known. Every ordinary slot remaining then has a cheapest arm of price equal to its weight. An adjacent exchange putting the discounted side after a slot of price $v$ saves $2\alpha v$. Thus the remaining ordinary slots can be tried in any order, leaving the discounted side last if still present.
+
+Suppose first that all initial probes use sides. In a draw with active rank $r$ the total without discount is $A^2$. The discount subtracts $\alpha(2r-1)c$, averaging $\alpha Nc$ over ranks. Now change the first probe at rank $r=N-j$ to a final arm. When this comb is active the change moves the discounted side past all other remaining slots, saving $2\alpha R_j$. In each of the $j$ draws active later it adds just the outward premium $\Delta$ on the remaining mass $H_j$, including the possible winner at that probe. Earlier active draws have already left this transcript.
+
+These gains add independently across ranks. Inactive responses are the same for either arm. The optimized continuation after identifying the address uses only the remaining slots. Taking each positive gain gives the formula, and the simulated relaxation and averaging argument of Sections~\ref{sec:maps} and~\ref{sec:skips} give the last claim.
+\end{proof}
+
+\topic{Evaluation}
+$D_j$ is a quadratic with positive constant term and negative leading coefficient. Find the number of positive terms by binary search and sum the polynomial on that interval using the sums of $1,j,j^2$. This takes $O(\log N)$ arithmetic operations. For comparison let $U_m$ denote the minimum summed over the $m$ still possible addresses on the inactive transcript. Set $U_0=0$. For $j=m-1$, $H=H_j$, $R=R_j$, the direct recursion in \code{verify_lower.py} uses
+\[
+\begin{aligned}
+ S&=mHc+cR+R^2,\\
+ T&=mHt_*+t_*(H-t_*)+(R-t_*)^2+w\big(c+2(R-t_*)\big),\\
+ U_m&=U_{m-1}+jc(H-c)+\min\{S,T\}.
+\end{aligned}
+\]
+The common return term is for the $j$ inactive probes across draws. Both branches pay for the outward trip on all $mH$ remaining mass. The other terms cover the active case by the exchange order just proved. Indeed $S-T=D_j$ and $U_N=U$.
+
+\newpage
+\subsection{What the rank calculation forces}
+\begin{proposition}\label{prop:seven}
+With $N\ge4096$, $K\ge8N$, $\Delta=14\alpha/N$ and every tree edge of length $\tau=\alpha/K^4$, the ratio $U/I$ exceeds $K+7\alpha/10$.
+\end{proposition}
+\begin{proof}
+Expanding Lemma~\ref{lem:rank} gives
+\[
+        U-KI_0=N(\alpha Lc-NL\Delta^2)-\sum_j(D_j)_+ .
+\]
+Positive terms require $j<N/7$. Put $f(x)=(2-14x/N)(Lt_*+xc)$ and $q=\lfloor N/7\rfloor$. By concavity the trapezoidal sum on $[0,q]$ is at most the integral. Also $f(0)=2Lt_*$ and $f(q)\le(14/N)(Lt_*+Nc/7)\le Lt_*$. Hence
+\[
+ \frac1\alpha\sum_j(D_j)_+\le\sum_{j=0}^q f(j)
+ \le\int_0^{N/7} f(x)\,\dd x+\tfrac32Lt_*
+ =\frac{NLt_*}{7}+\frac{N^2c}{147}+\tfrac32Lt_* .
+\]
+Take $B_0=32768$, $c'=1+14/4096$, $t'=1+28/4096$. Since $N/L\le1/7$ and each tree part has length at most $2\alpha/K^3$, we have $I-I_0\le3\alpha NL/K^3$. Consequently
+\[
+ \begin{aligned}
+ \frac{U-KI}{\alpha NL}
+ &\ge 1-\frac{182}{4096}-t'\left(\frac17+\frac3{8192}\right)
+            -\frac{c'}{1029}-\frac3{B_0^2},\\
+ \frac{I}{NL}&\le (c')^2/7+(t')^2+3/B_0^3 .
+ \end{aligned}
+\]
+The first right side exceeds seven tenths of the second by more than $1/10000$.
+\end{proof}
+
+\topic{A map with just $3K-6$ routes}
+For a separate construction take $K\ge6$, $3\le N\le K/2$ and replace each final tree by a star of exactly $L$ leaves. All final edges of the active comb are slots. There are $M=N(L+1)$ routes and $2+2N+3M$ vertices plus edges. Lemma~\ref{lem:rank} is unchanged.
+
+Choose $0<\Delta\le\min\{1/100,6/N\}$, $\alpha=N\Delta/6$, $\tau=\Delta/K^4$. With $x=N/3\ge1$, the savings total at most $\Delta(Lt_*x^2+cx^3/4)$. Indeed use $D_j\le\Delta(x-j)(Lt_*+jc)$ on $0\le j<x$, $\sum_{0\le j<x}(x-j)\le x^2$ and $j(x-j)\le x^2/4$. The sum bound follows by writing it as $qx-q(q-1)/2$ for $q=\lceil x\rceil$. Since all tree parts cost $2\tau$ and $L\ge N$,
+\[
+ \frac{U-KI}{\Delta N^2L}
+ \ge\frac{c}{6}-\Delta-\frac{t_*}{9}-\frac{c}{108}-\frac{2t_*}{K^2NL}
+ =\frac{5-115\Delta}{108}-\frac{2t_*}{K^2NL}.
+\]
+With $NL\ge9$ and $I\le NKt_*(t_*+2\tau)$ this gives $U/I>K+N\Delta/80$. In particular $N=3$ works for every $K\ge6$ with the stated linear route count. The spread minus one is $\Delta/(c+2\tau)$.
+
+\newpage
+\topic{A route budget and a cap}
+Given $K\ge6$, a budget $m\ge3K-6$ and $\eps>0$, take
+\[
+ N=\max\{3,\min(\lfloor m/K\rfloor,\lfloor K/2\rfloor)\}
+ \quad\text{and}\quad \tfrac12\min\{\eps,1/100,6/N\}\le\Delta\le\min\{\eps,1/100,6/N\}.
+\]
+The star construction fits the budget and spread. As $N\ge\min(m/K,K)/3$ and $N\ge3$, this proves excess greater than $\frac3{16000}\min\{1,(m/K)\eps,K\eps\}$. The three-comb case uses $9K-10$ vertices plus edges. In this paragraph the budget counts routes only.
+
+\subsection{Exact costs with positive lengths}\label{sec:positive}
+We compute the minimum weighted physical cost. The ratio to the equally scaled informed total gives a lower bound on the minimax competitive ratio.
+
+\begin{lemma}[Full probes]\label{lem:full}
+With the slot structure of Section~\ref{sec:maps} but without its numerical restrictions, let arm prices be in $[1,P]$ and all tree parts have length at most $b_0$. Assume every slot has weight in $(0,P]$ and each slot of weight below one has its lower endpoint at an arm leaf. If $b_0(1+2KP)\le2$, an optimal policy for this distribution uses only full probes. Such a probe follows the chosen arm towards $t$ up to arrival or the first blocked edge. On failure it returns by a shortest route to $s$ within the component.
+\end{lemma}
+\begin{proof}
+Simulate any deterministic finite walk privately. On its first entry into each new component make a physical full probe by that arm. Stop on success. On failure the reported slot determines every observation inside that component. Thus we can simulate an early return and all intervening visits to known losses until the next new entry, without knowing the hidden address.
+
+Fix a draw. At a new entry the simulated walk has identical previous histories for all untested winners. For the chosen leaf $x$, its slot $f$, the lower endpoint $v$ of $f$ and tree distance $d_T$, the full probe pays
+\[
+ S=p_x+d_T(x,t)\quad\text{or}\quad
+ F=p_x+d_T(x,v)+\min_{y\text{ below }f}\{p_y+d_T(y,v)\}.
+\]
+Compare $S$ to the entire remaining cost when $f$ wins. Compare $F$ to this excursion through the next return to $s$ in each losing case. These comparisons are disjoint in each world.
+
+Until reaching $v$ or returning to $s$, the simulated decisions agree for all these winners. If $v$ is reached first, each loss costs at least $F$. A win without returning costs at least $S$ by uniqueness of the tree path. A return costs at least two further arms to complete the trip, which covers $b_0$.
+
+If the simulated walk returns early, it does so in all remaining cases. This implies $w_f\ge1$ since a leaf slot reports immediately. On a win, the surplus over $S$ is at least $2-b_0$. On each loss the return arm $y$ lies below $f$, so the deficit against $F$ is at most $d_T(x,v)+d_T(y,v)\le2b_0$. The weighted deficit totals at most $2b_0 KP$, covered by the winning surplus. Summing proves the comparison. Full probes admit a finite decision tree, and randomization cannot improve its minimum.
+\end{proof}
+
+\newpage
+\subsection{Solving the full probes without constructing the map}
+Take $d=h=1$, $K$ a power of two, $2N\le K$, $N\ge2$, and $\tau=\alpha/K^4$. Assume Lemma~\ref{lem:full} applies. Use perfect binary trees and obtain the $L$ final slots by splitting the shallowest frontier edges first. Put
+\[
+ a=c+2\tau,\qquad b=t_*+(1+\log_2 K)\tau,\qquad
+ I=N\big[(Nc-\alpha)a+Lt_* b\big].
+\]
+Here $a,b$ are the full success costs. Inactive collapse winners use a side for the informed cost. A first test in an inactive comb costs $a$ or $b$ on success and $a+c$ or $b+c$ on failure, according as it uses a side or final arm.
+
+\topic{The order once the address is known}
+For each remaining slot use an arm minimizing both its success cost and its failure cost. This is possible since the distances above the slot's lower endpoint are the same for all its arms. A block $(q,r,p)$ consists of $q$ slots of failure cost $2r$ and weight $p$. For a list of blocks $\mathcal L$, write
+\[
+           F(\mathcal L)=\sum_{i<l}2r_i p_l
+\]
+on the expanded list. Each block contributes $qp(2R+(q-1)r)$, where $R$ sums the preceding $r_i$. Adjacent exchange orders blocks by increasing $r/p$. With $j$ remaining inactive combs the order, omitting any tested slot, is
+\[
+ A=(K-2N,t_*,t_*),\quad B=(N,t_*+\tau,t_*),\quad
+ C_j=(j,c+\tau,c),\quad W=(1,c,w).
+\]
+The frontier has $K-2N$ single leaves and $N$ sibling pairs. For the last comparison use $\tau w\le c\alpha$.
+
+\topic{Before the address is known}
+At rank $N-j$ define $E_j=(jc+w)a+Lt_*b$. The side and final alternatives contribute
+\[
+\begin{aligned}
+ S_j^+&=j[ca+(H_j-c)(a+c)]+E_j+F(W,A,B,C_j),\\
+ T_j^+&=j[cb+(H_j-c)(b+c)]+E_j+F(A,B,C_j,W).
+\end{aligned}
+\]
+The terms in brackets treat each later active address up to this probe. The other terms cover the entire remainder when this address is active. A final test starts in the earliest nonempty final block, since its inactive cost does not depend on the final leaf. Inactive failures lead to precisely the same remaining decision problem. Hence the optimum is $V=\sum_{j=0}^{N-1}\min\{S_j^+,T_j^+\}$. Subtraction gives
+\[
+   S_j^+-T_j^+=2\alpha R_j-2w(j+N)\tau-jH_j(b-a).
+\]
+Again this is a downward quadratic positive at zero, and $S_j^+$ is quadratic as well. Binary search and two polynomial sums give $V$ with $O(\log N)$ arithmetic operations.
+
+\newpage
+\section{Reproducible calculations}\label{sec:calculations}
+\topic{Two large examples}
+Set $N=K/8$, $\Delta=14\alpha/N$, $\tau=\alpha/K^4$. Use the perfect trees above. At $K=32768$, $\alpha=1$ the map has $134\,221\,824$ routes and $671\,092\,738$ vertices plus edges. The relaxed and full-probe ratios have respective excesses
+\[
+ \frac{13396366828628985085952}{19131800968252690241069},
+ \qquad
+ \frac{112376869949572515003865983557}{160489178656692263377753341952}.
+\]
+Both are approximately $0.7002146244$. A final probe is strictly preferable with at most $586$ untouched combs in either calculation. For $K=65536$, $\alpha=1/512$, the cutoff becomes $1171$ and the physical excess is approximately $0.0014628845$. The second map meets the cap $1+1/K$. The calculations use integer costs and weights after multiplication by a common denominator. No enumeration of these maps is necessary.
+
+\topic{Independent comparisons on small maps}
+The programs in \code{checks/size} work with exact rational arithmetic. For all small cases set $\tau=\alpha/K^4$. Form each final tree by splitting its shallowest leaves first, in queue order. The size-$L$ frontier consists of the incoming edges of the leaves present when the queue first has size $L$. For 30 settings with one side per comb, a separate solver optimizes over arbitrary walks with incident observations. At a vertex giving new information, it splits the remaining worlds by the full set of incident reports. Between such vertices it computes shortest continuations on certainly open edges. This solver agrees with the full-probe calculation in all 30 cases, including all 12 where the perfect-tree formula was also tested.
+
+For a separate table take $N=2$, $\alpha=1$, $\Delta=1/j$. The table gives $V$ and $I$ for the specified supports, with the common draw probability omitted and costs and weights each scaled by $\operatorname{lcm}(K^4,j)$. The last column counts states of the full-probe recursion, indexed by sets of previously observed failures.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$d$&$h$&$K$&$j$&Worlds&$V$&$I$&States\\
+\midrule
+1&1&4&32&8&1350832&443904&29\\
+1&2&6&12&24&175898088&40712328&232\\
+1&3&8&128&48&2703443808&533167232&1386\\
+2&1&6&32&24&524612781&126184392&243\\
+2&1&7&12&28&133692993413&24959960452&499\\
+\midrule
+3&1&8&32&64&4373817344&822337536&1967\\
+2&2&10&32&160&323061585000&50005085000&14028\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first five rows also agree with the unrestricted solver. The first row overlaps the one-level panel, giving 34 distinct settings checked both ways. The final two rows rely on Lemma~\ref{lem:full}. Throughout the table $P\le3$, $K\ge4$ and $b_0\le2/K^3$, sufficient for that lemma. The small maps test the reductions outside the asymptotic parameter range.
+
+\newpage
+\topic{Adaptive histories}
+A separate count uses $2\,832$ combinatorial states, including zero-probability cases, to test the likelihood identity. Exhaustive draws for three specified policies and four parameter triples give $25\,752$ policy and draw pairs and $1\,999$ tests that jump at multiple levels. Each alternative paying trial was charged at most once. Another calculation groups all $512$ depth first orders of a ten-leaf example by their exposed bits to check the cut argument. These checks address the mechanisms in the proofs. They cover finite families only.
+
+\topic{Walks on the public map}
+The implementation in \code{ctp/size.py} uses the five-term comparison in Corollary~\ref{cor:uniform}. In separate tests we force each new policy and reconstruct its choices independently. For all reduced unordered binary shapes on two to four leaves, use every feasible closure set, every binary price assignment and every reversal mask. Prices are $1$ and $7/4$ for the arbitrary-price rule, $1$ and $11/10$ for small spread. We use selected shifts, labels, mixture draws and pilot outcomes. The antichain policy is applied only when its promise holds.
+
+The main panel gives $43\,416$ walk comparisons. Another $88$ runs exercise a pilot on a three-route map with a common path to $t$, and $256$ test a quadratic band boundary on eight routes. All $43\,760$ comparisons agreed on the bits consumed, the physical actions, the attempted-edge reports, the failure records and the total cost. Reproduction instructions and the exact ranges are in \code{checks/size/README.md}.
+
+\section{Scope}
+The results concern one trip with a fixed hidden set of closures. They allow any incident observations in the lower bound. The upper bounds use only the reports needed along individual trials. The hierarchy of subtrees used for those bounds requires a tree after deleting the source. A lower example from that class remains an example on general undirected maps.
+
+The powers of $K$ and of the size parameter are asymptotic statements. The large numerical constants in the policies separate terms in the proof and give no practical calibration for small instances. The logarithmic factors between the size bounds remain open.
+
+\section*{References}
+\small
+\noindent\bibl{1} S. Westphal. \href{https://doi.org/10.1016/j.ipl.2007.10.004}{A note on the $k$-Canadian traveller problem}. \emph{Information Processing Letters} 106(3), 87-89, 2008.\par
+\smallskip
+\noindent\bibl{2} M. Bender and S. Westphal. \href{https://doi.org/10.1007/s10878-013-9634-8}{An optimal randomized online algorithm for the $k$-Canadian Traveller Problem on node-disjoint paths}. \emph{Journal of Combinatorial Optimization} 30(1), 87-96, 2015.\par
+\smallskip
+\noindent\bibl{3} E. D. Demaine, Y. Huang, C.-S. Liao and K. Sadakane. \href{https://erikdemaine.org/papers/CanadianTraveler_ICALP2014/paper.pdf\#page=7}{Canadians Should Travel Randomly}. \emph{ICALP 2014}, LNCS 8572, 380-391, Lemma~1.\par
+\smallskip
+\noindent\bibl{4} \emph{The cost of unequal routes in tree search}. Companion preprint, 20 December 2026. Included as \textsf{trees.pdf}.\par
+\smallskip
+\noindent\bibl{5} D. Shiri and F. S. Salman. \href{https://doi.org/10.1007/s10878-019-00378-1}{On the randomized online strategies for the $k$-Canadian traveler problem}. \emph{Journal of Combinatorial Optimization} 38(1), 254-267, 2019.\par
+\smallskip
+\noindent\bibl{6} P. Bergé, J. Hemery, A. Rimmel and J. Tomasik. \href{https://doi.org/10.1007/978-3-030-00840-6_11}{The Competitiveness of Randomized Strategies for Canadians via Systems of Linear Inequalities}. \emph{ISCIS 2018}, CCIS 935, 96-103. \href{https://lig-membres.imag.fr/bergep/article_iscis.pdf\#page=8}{Section~5}.\par
+
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) developed these constructions, strategies and proofs. Separate AI review found and corrected an issue in the finite-bit coupling for pilot markers. This preprint awaits independent human review and makes no priority claim.
+\end{document}

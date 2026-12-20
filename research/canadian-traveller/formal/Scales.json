@@ -1,0 +1,137 @@
+{
+  "dependencies": {
+    "Scales.Rounded.error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.Rounded.logs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.bill_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.bill_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.competitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.ell_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.ideal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.log_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.log_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.log_precision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.mixture": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.overhead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.per_blocker": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.primitive_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.ratio_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.rotate_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.rotation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.rounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.schedule": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.shift_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.shifted_mixture": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.tick_end": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.tick_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.tick_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.tick_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Scales.tick_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "sha256": "ac40ee76ba8640ce4b25bbc4a22273b07b4efe7ca6e58cea5793ebda7e2ed4e9",
+  "source": "Scales.lean",
+  "toolchain": "leanprover/lean4:v4.33.1"
+}

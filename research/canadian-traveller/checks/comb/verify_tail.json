@@ -1,0 +1,25 @@
+{
+  "finite": {
+    "edges": 135,
+    "first": 67,
+    "k": 22,
+    "m": 8,
+    "n": 56,
+    "ratio_lower": "3.005086437785",
+    "scale": 130900000000000,
+    "second": 74284,
+    "vertices": 70,
+    "worlds": 109
+  },
+  "limits": {
+    "extra_lower": "3.137301379940",
+    "informed_upper": "1.043615037024",
+    "ordinary_lower": "3.137301376599",
+    "ratio_lower": "3.006186443549",
+    "right_lower": "3.137301376585"
+  },
+  "small_first_choices": 300,
+  "small_maps": 30,
+  "small_posteriors": 14336,
+  "small_second_choices": 7483
+}

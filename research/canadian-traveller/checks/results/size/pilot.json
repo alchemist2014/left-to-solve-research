@@ -1,0 +1,15 @@
+{
+  "brute_comparisons": 27840,
+  "listed_changes": 39392,
+  "nontrivial_anchor": 3796,
+  "same_pilot_across_cutoff": 22229,
+  "squared_thresholds": [
+    17,
+    95,
+    208,
+    1152,
+    1361129467683753853853498429727072845824
+  ],
+  "states": 2264320,
+  "vetoes": 778472
+}

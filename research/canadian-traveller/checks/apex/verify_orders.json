@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "candidate_classes": 271470,
+    "candidate_orders": 834784,
+    "conditioning_classes": 1721907,
+    "depth_1": 260388,
+    "depth_2": 10874,
+    "depth_3": 208,
+    "endpoint_classes": 1243936,
+    "free_classes": 234353,
+    "orders": 616896,
+    "pilot_classes": 477971,
+    "pilot_interior": 300368,
+    "pilot_nonterminal": 80800,
+    "priced_worlds": 17712,
+    "shapes": 20
+  },
+  "endpoint_example": {
+    "after": [
+      0,
+      1
+    ],
+    "before": [
+      1,
+      1
+    ]
+  }
+}

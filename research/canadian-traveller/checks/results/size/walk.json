@@ -1,0 +1,100 @@
+{
+  "additional": {
+    "stem": {
+      "actions": 1172,
+      "bits": 14184,
+      "buckets": 88,
+      "changed": 71,
+      "coincident": 16,
+      "credits": 56,
+      "draws": 584,
+      "failures": 56,
+      "other_owner": 28,
+      "pilots": 144,
+      "walks": 88
+    },
+    "variance": {
+      "actions": 1472,
+      "bits": 3328,
+      "buckets": 256,
+      "coincident": 112,
+      "credits": 448,
+      "draws": 2048,
+      "failures": 448,
+      "other_owner": 320,
+      "quadratic_band": 192,
+      "walks": 256
+    }
+  },
+  "overall": {
+    "actions": 136568,
+    "bits": 2116952,
+    "buckets": 32520,
+    "coincident": 680,
+    "credits": 2184,
+    "dfs": 10896,
+    "draws": 228592,
+    "failures": 37620,
+    "other_owner": 1422,
+    "pilots": 20704,
+    "quadratic_band": 892,
+    "shortened": 2144,
+    "walks": 43416
+  },
+  "panel": {
+    "orders": 10872,
+    "priced_worlds": 1412,
+    "shapes": 4
+  },
+  "runs": {
+    "narrow": {
+      "actions": 34936,
+      "bits": 70744,
+      "buckets": 4480,
+      "dfs": 6392,
+      "draws": 41176,
+      "failures": 9984,
+      "shortened": 1728,
+      "walks": 10872
+    },
+    "narrow_promise": {
+      "actions": 15904,
+      "bits": 19480,
+      "buckets": 896,
+      "dfs": 4504,
+      "draws": 16792,
+      "failures": 3960,
+      "shortened": 416,
+      "walks": 5400
+    },
+    "pilot": {
+      "actions": 34736,
+      "bits": 1248584,
+      "buckets": 10872,
+      "draws": 85536,
+      "failures": 9832,
+      "pilots": 20704,
+      "walks": 10872
+    },
+    "wide": {
+      "actions": 34736,
+      "bits": 744600,
+      "buckets": 10872,
+      "draws": 63792,
+      "failures": 9832,
+      "walks": 10872
+    },
+    "wide_promise": {
+      "actions": 16256,
+      "bits": 33544,
+      "buckets": 5400,
+      "coincident": 680,
+      "credits": 2184,
+      "draws": 21296,
+      "failures": 4012,
+      "other_owner": 1422,
+      "quadratic_band": 892,
+      "walks": 5400
+    }
+  }
+}

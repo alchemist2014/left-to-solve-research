@@ -1,0 +1,602 @@
+{
+  "dependencies": {
+    "Short.Access.bounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Access.minimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Access.prev": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Ahead.interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Ahead.irrefl": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Ahead.trans": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Approach.cons": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Approach.mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Approach.probe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Branch.exclusive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Branch.high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Branch.label": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Branch.less": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Branch.same": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Coarse.before": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Coarse.extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Entry.mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Entry.near": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Exit.two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Link.ends": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Link.symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Near.access": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Near.dist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Near.entry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Near.inside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Near.join": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Near.mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Phase.restart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Phase.resume": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Probe.append": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Probe.empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Probe.loosen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Probe.one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Probe.tree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Transfer.comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Transfer.id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Transfer.up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.Last.below": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.Last.free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.branch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.climb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.closer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.connect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.edge_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.escape": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.last_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.length": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.lessLabels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.lessMarks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.no_repeat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.retry_label": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.slice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Tree.zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Walk.access": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Walk.avoid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Walk.back": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Walk.join": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Walk.min": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Walk.mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Walk.positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Walk.probe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Walk.shortProbe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Walk.splitAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Wins.miss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Wins.mix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Wins.pass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.Wins.up": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.all_mix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.allowance.mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.allowance.tight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.average": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.charge.floor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.charge.late": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.charge.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.charge.token": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.charge.total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.choice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.competitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.effort_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.exit_choice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.extreme": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.gap.count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.gap.mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.gap.nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.gap.one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.gap.single": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.gap.strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.gap.sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.key.height_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.key.inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.more": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.offsets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.peak": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.phase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.price_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.probe_success": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.purse.mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.purse.nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.purse.spend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.purse.total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.rate.hi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.rate.lo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.retry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.root_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.schedule": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.span.pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.tokens.mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.tokens.mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.tokens.shrink": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.tokens.two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.tree_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.trip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.win_stop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.work.nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Short.work.sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "sha256": "36535b26f1f18ff52ca44e5a9462cd9005804e07af031a821ec80efe3be0ba99",
+  "source": "Short.lean",
+  "toolchain": "leanprover/lean4:v4.33.1"
+}

@@ -1,0 +1,408 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{ONLINE ROUTING\quad / \quad SHARED OBSERVATIONS}
+\usepackage{research}
+\hypersetup{pdftitle={One list of road reports for every trip}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\ds}{\operatorname{dist}}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+
+\front{One list of road reports for every trip}{
+Which roads should be checked before we know who needs to travel? We seek a common set of observations guaranteeing a bound on the distance of each individual journey, under any single closure that leaves that journey possible. A fixed list can be tested in polynomial time. Finding a minimum list is NP-hard even on simple unweighted bipartite graphs with every ordered terminal pair required and every terminal distance unchanged by every single deletion. We give certificates for lower bounds that can be checked without the optimization software. On a historical model of Puerto Rico roads, 533 individual reports are necessary and sufficient to guarantee twice the informed distance for each of 3,660 ordered journeys. If one answer can cover a 250 m interval along one chain, the exact count falls to 188.}
+
+\section{A distance limit for each possible journey}
+Consider a network with 61 designated sites. An information service must choose one list of questions before it learns the requested origin or destination. Only one trip may ever be needed. The traveller gets the answers and learns the status of incident links upon reaching either endpoint. Nobody else has to move.
+
+The guarantee is relative to what could have been achieved with full information \emph{in the same world}. A trip with a short detour when a road is closed may impose a tighter limit than a trip whose only remaining route is long. Disconnection from the requested origin exempts that trip in that world. Disconnection of another pair gives no exemption.
+
+\topic{What sharing saves}
+In the individual segment experiment, adding up separate minima gives 8,018 checks. Reusing identical checks on those particular routes gives 747 distinct checks. Choosing routes together brings this down to 533. The last step alone removes 214 checks, or $28.6\%$. A lower certificate rules out every shorter list, including ones using routes the search never tried.
+
+\topic{What the count omits}
+The tested minimum list left an average of 13.52 additional kilometres per trip on clear roads. Minimizing the number of checks can send the traveller a long way around an uncertain road even when it is open. We assess clear distance separately. This is a static model with immediate, truthful reports and at most one closure. It gives no evidence of present road access or hospital availability.
+
+\newpage
+\section{A test for a fixed list}
+A finite graph has physical links of positive rational length. A link permits travel in one direction or in both, with one status. A demand $i=(s,t)\in\D$ has clear distance $D_i<\infty$. Write $d_{ie}(x)$ for the distance from $x$ to $t$ with link $e$ deleted in both directions, and $D_{ie}=d_{ie}(s)$. These numbers may be infinite. We require a distance of at most $gD_i$ on the clear input and $gD_{ie}$ after each deletion with $D_{ie}<\infty$, for a given rational $g\ge1$. We take $s\ne t$. A realized walk must satisfy the limit. There is no averaging over possible closures.
+
+A report on a link says whether it is open. All the reports in a fixed common list $\R$ are received before departure. Rules permitting one report on a longer interval are specified in Section~\ref{sec:interval}. At every visited vertex, including $s$, the traveller observes all incident statuses for free. Assume no other information.
+
+On a clear path $P$, consider a step $(u,e,v)$ entered after walking length $L$. Call the step \emph{late} if
+\begin{equation}\label{eq:late}
+                 D_{ie}<\infty,\qquad L+d_{ie}(u)>gD_{ie}.
+\end{equation}
+The inequality is strict. The first step cannot be late.
+
+\begin{theorem}\label{thm:test}
+A list of individual reports suffices if and only if for each demand there is a simple clear path of length at most $gD_i$ on which every late step is reported. The shortest such path minimizes the clear distance among all strategies with that list. Both tests are polynomial in the input length.
+\end{theorem}
+
+\begin{proof}
+Fix a demand and follow the clear execution of a feasible strategy. Keep the entering link at the first visit to each vertex other than $s$. Parents were visited earlier, so these links give a tree and hence a simple $s$-to-$t$ path $P$. The tree path to each vertex has length at most its first arrival time, by induction on visit order.
+
+Consider a late step of $P$. Its head $v$ was first visited from $u$. Until the first arrival at $u$, neither endpoint has been visited. Unless $e$ is reported, its single failure is indistinguishable from the clear input until arrival at $u$, just before observing the incident statuses. By \eqref{eq:late}, even an informed completion then exceeds the limit. This proves necessity and bounds the length of $P$ by the clear walk's length.
+
+Conversely, if a report identifies a failure, take an informed shortest path. Otherwise follow $P$. Ignore other information until a planned step is closed. It is unreported and hence on time. Take a shortest remaining route. A failure off $P$ leaves the whole path usable, and deletion cannot decrease the benchmark. Finally compute deletion distances by ordinary shortest path searches. Keep one earliest arrival per vertex, permitting a step when it is reported or on time. Earlier arrival only helps, so Dijkstra's method with these tests gives the least clear length. Compare it with $gD_i$.
+\end{proof}
+
+\newpage
+\section{When is choosing the common list hard?}\label{sec:hard}
+
+\begin{theorem}\label{thm:complex}
+For every fixed rational $1\le g<3$, deciding whether $b$ individual reports suffice is NP-complete, even on simple unweighted undirected bipartite graphs, requiring all ordered pairs of $n$ designated terminals. Every single deletion preserves all terminal distances in these instances. For every fixed $0<\epsilon<1$, finding a list within $(1-\epsilon)\ln n$ of minimum is NP-hard for sufficiently large $n$. For $g\ge3$ no reports are needed on any undirected graph in the model.
+\end{theorem}
+
+Membership in NP follows from Theorem~\ref{thm:test}. For the last assertion take a shortest clear path. Upon a failure after length $L$, return to the origin and take an informed path. The cost is at most $2L+D_{ie}\le3D_{ie}$. We prove the remaining assertions by reductions from Set Cover.
+
+Let the universe have $r\ge1$ elements. Remove empty sets and duplicate every set to give at least two choices per element. We restrict to instances whose union covers the universe. Write $U_j$ for the resulting sets, $\tau$ for the original optimum and $u_j$ for a vertex per set. Duplicating does not change $\tau$. A terminal $s_i$ represents each element.
+
+\subsection{A stretch allowance \texorpdfstring{$1<g<3$}{between one and three}}
+Choose an even integer $A\ge2$, depending only on $g$, with
+\begin{equation}\label{eq:arm}
+     A+3\le g(A+1),\qquad 3A+1>g(A+1).
+\end{equation}
+A connection of length $A$ consists of $A/2$ consecutive diamonds, each with two private paths of length two between its ends. Each link has length one. Add a terminal $t$ and an auxiliary vertex $w$. Join $s_i$ to $w$ and to each $u_j$ with $i\in U_j$ by separate such connections. Add one edge $u_jt$ per set.
+
+\begin{center}
+\begin{tikzpicture}[scale=.89,thick,
+ vx/.style={circle,draw=Night,fill=white,inner sep=2pt,minimum size=7mm},
+ tip/.style={circle,draw=Ocean,fill=Mist,inner sep=2pt,minimum size=7mm}]
+\node[tip] (a) at (0,1.2) {$s_i$};
+\node[tip] (b) at (0,-1.2) {$s_h$};
+\node[vx] (c) at (3,1.2) {$u_j$};
+\node[vx] (d) at (3,-1.2) {$w$};
+\node[tip] (e) at (4.6,1.2) {$t$};
+\foreach \v/\z in {a/c,b/d,a/d}
+ {\draw[Ocean] (\v) -- ($(\v)!.5!(\z)+(0,.38)$) -- (\z)
+      (\v) -- ($(\v)!.5!(\z)+(0,-.38)$) -- (\z);
+  \foreach \k in {-.38,.38}
+   \fill[Ocean] ($(\v)!.5!(\z)+(0,\k)$) circle (2pt);}
+\draw[Clay,very thick] (c) -- (e);
+\node[anchor=west,align=left,font=\sffamily\small,text=Night] at (5.45,0)
+{Part of the graph for $g=2$, $A=2$.\\[4pt]
+Each diamond tolerates a deletion.\\
+The red edge represents the set $U_j$.\\
+The vertex $w$ joins all element sites.};
+\end{tikzpicture}
+\end{center}
+All diamond ends lie in one bipartition class. Their intermediate vertices and $t$ are in the other. The distances between element terminals are $2A$. The distance between $s_i$ and $t$ is $A+1$. Every single deletion preserves these distances, by the diamonds and duplicate sets.
+
+\newpage
+The last edge of any feasible clear path from $s_i$ to $t$ must have the form $u_jt$ for an incident set. To reach a nonincident $u_j$ without visiting $t$ already would require at least three entire connections, violating \eqref{eq:arm}. At $u_j$ at least $A$ steps have been taken. If $u_jt$ fails, the remaining distance is at least $2A+1$, since a different set vertex must be reached through an element vertex. Thus this edge is late. The paid last edges give a cover.
+
+Conversely, buy the last edge of each set in a cover. Use a covered set for each trip to $t$, any incident set for the reverse trip, and $w$ for trips between elements. A failed first step of a diamond can be bypassed without loss. A failed second step costs two extra steps by returning to the diamond entrance. These costs fit \eqref{eq:arm} and $2A+2\le 2Ag$. A failed edge out of $t$ is known at departure. Thus the optimum is exactly $\tau$.
+
+\subsection{Exact shortest distances, \texorpdfstring{$g=1$}{g=1}}
+For a positive integer $L$ add $L$ target terminals $t_1,\ldots,t_L$ adjacent to every $u_j$. Give $s_i$ two private neighbours $a_i,b_i$. Join both to every incident $u_j$ and to two common auxiliary vertices $w,w'$. These are all the links and have length one. The $s_i$, set vertices and auxiliary vertices are in one bipartition class. Terminal distances between two element vertices, between an element and a target, and between two targets are respectively $4,3,2$. Each has two edge-disjoint shortest paths, so every deletion preserves these distances.
+
+All last steps of shortest paths into terminals are late. Indeed the graph is simple, and after the deletion the last neighbour can no longer reach the terminal in one step. For each $t_l$ the trips from the $s_i$ therefore require a cover on the edges into $t_l$. At each $s_i$ a further edge incident to $s_i$ is necessary. This gives the bound $L\tau+r$.
+
+Buy $L$ copies of an optimal cover and the edges $a_i s_i$. The following choices give shortest clear routes, with $j$ chosen to have its edge to the destination target in the purchased cover when relevant.
+\[
+\begin{array}{ll}
+s_i,a_i,u_j,t_l\quad (i\in U_j),&
+t_l,u_j,a_i,s_i\quad (i\in U_j),\\
+s_i,a_i,w,a_h,s_h,&t_l,u_j,t_m.
+\end{array}
+\]
+If the first step fails, take any surviving shortest path. A failed intermediate step still leaves a shortest completion by changing the next set vertex to another incident one, $a_i$ or $a_h$ to its twin, or $w$ to $w'$, as applicable. The last step is paid. This proves equality.
+
+\newpage
+\subsection{Approximation and finite checks}
+For $g>1$, $n=r+1$ and extracting a cover can only reduce the cardinality of the list. For $g=1$ take $L=r\lceil\log_2(2r)\rceil$ and extract the smallest of the $L$ covers. An $\alpha$-approximation to the list gives a cover of size at most
+\[
+        \frac{\alpha(L\tau+r)}{L}
+          \le \alpha\left(1+\frac r L\right)\tau.
+\]
+Here $n=r+L$ and $\ln n=(1+o(1))\ln r$. In both cases $\alpha=(1-\epsilon)\ln n$ would give a $(1-\epsilon/2)\ln r$ approximation for all sufficiently large $r$. Bounded $r$ is easy by subset dynamic programming. This contradicts the Set Cover hardness threshold of \href{https://www.dsteurer.org/paper/productgames.pdf\#page=4}{Dinur and Steurer, Corollary 1.5}, unless P equals NP. Using the size of an explicitly listed Set Cover input in place of $r$ in their logarithm also suffices, since it is at least $r$. This completes the proof of Theorem~\ref{thm:complex}.
+
+\topic{Tests of the constructions}
+We checked every admissible multiset of two to four nonempty subsets on one to three labelled elements, requiring every element twice. At each of $g=1,3/2,2,7/3$ this gave 110 graphs. The test at $g=1$ used $L=r$. The checker computed distances after each individual deletion and all inclusion-minimal sets of late edges, retaining nondominated pairs of length and set at each vertex. It used no numerical optimizer.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Factor & Graphs & Ordered trips & Destination and deletion pairs \\
+\midrule
+$1$ &110&2,964&27,166\\
+$3/2$ &110&1,206&37,064\\
+$2$ &110&1,206&19,328\\
+$7/3$ &110&1,206&37,064\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All terminal distances and all minimal report families matched. In particular, for $g>1$ the only nontrivial requirement was one last edge representing a set containing the requested element. These finite tests, in \code{checks/shared_cover.py}, check examples of the proof.
+
+\topic{Why an easy single trip can give a hard planning problem}
+At $g=2$ the construction uses $A=2$. Every trip needs at most one remote check when the pair is known ahead of time. The difficulty comes entirely from requiring one list that can serve every pair. Even the information that all terminal distances survive every deletion does not identify the safe shortest paths.
+
+\newpage
+\section{Reports on intervals of a chain}\label{sec:interval}
+The retained physical links are partitioned into chains with disjoint interiors. Each chain is a simple path with distinct retained ends. Every internal vertex is a nonterminal incident only to its two path links. Physical links have positive lengths and fixed direction permissions. A report says whether \emph{all} links of a nonempty contiguous interval on a chain are open. It costs one. An interval may have length at most $H$. We always permit a singleton, including one longer than $H$. We allow $H=\infty$. A report concerns physical links and is usable in both directions.
+
+A negative answer makes every through traversal of that chain impossible. Both endpoints of each trip are retained, so a shortest path avoiding the whole chain is optimal in every feasible world consistent with the negative answer. Elsewhere the road is clear. Thus a path used when every answer is positive must have a simple witness with all late physical steps covered by the union of the reports. Coverage suffices by the same argument as Theorem~\ref{thm:test}.
+
+\topic{Preserving the reversal points}
+Contract each chain to its end vertices and retain a directed arc $a$ for each permitted through direction. For demand $i$ let $C$ denote the physical chain traversed by $a$, $u$ its starting vertex and $L$ the arrival time at $u$. Write $D_{iC}$ and $d_{iC}(u)$ for the distances after deleting $C$. Every single deletion in $C$ has this same effect between retained vertices. At the tail of a failed link, a distance $z$ along $C$, the only escape is to undo the traversed part. If permitted, the total with best possible recovery is
+\[
+                       L+2z+d_{iC}(u).
+\]
+Otherwise the cost is infinite. Once a prefix cannot be reversed, no longer prefix can be reversed either. Thus the late positions form a terminal interval in traversal order. Denote its number of physical links by $q_i(a,L)$, setting it to zero if $D_{iC}=\infty$. The function is nondecreasing in $L$.
+
+\topic{Testing coverage}
+For each arc $a$, compute the number $b_a$ of consecutively covered positions counted back from its far end. A step is permitted precisely for
+\[
+                         q_i(a,L)\le b_a.
+\]
+Using this test in the earliest-arrival search of Theorem~\ref{thm:test} gives the exact minimum clear distance on the original links. Contracting chains in this way preserves the information and reversal costs relevant to a single deletion.
+
+\topic{Price of a pair of requirements}
+The two directions of one chain can require different numbers of positions. Mark their union. Its price is the minimum number of allowed intervals covering the marks. Starting at the first remaining mark, buy an interval that extends as far as permitted and repeat. In an optimal solution a report covering the first mark can be replaced by this one without losing any later marks. This proves optimality by induction. A buyer may stop a report at the last mark it covers.
+
+\newpage
+\section{Certifying that fewer reports cannot suffice}\label{sec:dual}
+A short list plus one admissible path per trip proves an upper bound. To prove a lower bound, we distribute numerical weights over possible obligations of travellers. These weights are mathematical devices. They are unrelated to travel distances or financial costs.
+
+\subsection{A claim about one trip}
+Fix a positive integer scale $B$. In one claim choose a demand $i$ and finitely many positive integer tolls $w_{a,j}$ on directed arcs and depths $1\le j\le |C(a)|$. Here $|C|$ counts the segments of the chain. Let $q_{iP}(a)$ be the number of late positions at the actual arrival time of $P$, or zero if the path omits the arc. Put
+\[
+          W(P)=\sum_{a,j}w_{a,j}\ind\{q_{iP}(a)\ge j\},
+          \qquad m=\min_{P\in\Pset_i} W(P),
+\]
+where $\Pset_i$ consists of \emph{all} simple clear routes of length at most $gD_i$. A route pays every toll up to its required depth. A valid list must therefore give a value of at least $m$ if scored on depths $b_a$ instead of route depths.
+
+\subsection{Adding claims}
+Use finitely many claims indexed by $l$. They can concern any subset of trips, with repetition. For a chain $C$ and a pair $b=(f,r)$ of covered depths, let $V_C(b)$ be the sum, over all claims, of the tolls triggered by these two depths on $C$. For a direction that does not exist there are no tolls. Let $c_C(b)$ be the least number of intervals giving \emph{exactly} those depths at the two ends. For a set $\mathcal B_C$ of allowed pairs define
+\[
+        \pi_C=\max_{b\in\mathcal B_C}\bigl(V_C(b)-B c_C(b)\bigr).
+\]
+We can discard a case with an empty set of allowable states.
+
+\begin{theorem}\label{thm:price}
+Any valid common list with its covered depths in the allowed sets satisfies
+\[
+        |\R| \ \ge\
+        \left\lceil\frac{\sum_l m_l-\sum_C \pi_C}{B}\right\rceil .
+\]
+\end{theorem}
+
+\begin{proof}
+At the actual depths $b_C$ the list scores at least $m_l$ for each claim. Charge each purchased interval only to its own chain. Thus
+\[
+     \sum_l m_l \ \le\ \sum_C V_C(b_C)
+            \ \le\ B\sum_C c_C(b_C)+\sum_C\pi_C
+            \ \le\ B|\R|+\sum_C\pi_C .
+\]
+The count is integral.
+\end{proof}
+
+\newpage
+\subsection{Computing the chain maxima}
+For a chain of $h$ segments, the only possible pairs are $(h,h)$ and pairs $f+r<h$. Up to reversal, $f$ measures continuous coverage of the suffix and $r$ the prefix. With an uncovered gap, a report cannot join the two ends. Cover each side separately at its minimum price, truncating at its exact boundary. Conversely those two covers realize the requested depths. For $(h,h)$ use the price of the entire chain. The same calculation applies on one-way chains by tracking coverage at both physical ends.
+
+\begin{center}
+\begin{tikzpicture}[x=1.08cm,y=1cm,thick]
+\foreach \x in {0,...,7} {
+ \fill[Slate!9] (\x,.1) rectangle ++(.94,.42);
+ \node[text=Night] at (\x+.47,.31) {\footnotesize\the\numexpr\x+1\relax};}
+\draw[very thick,Ocean] (0,.68)--(1.94,.68);
+\node[above,font=\sffamily\small,text=Ocean] at (.97,.72) {prefix $r=2$};
+\draw[very thick,Clay] (5,.68)--(7.94,.68);
+\node[above,font=\sffamily\small,text=Clay] at (6.47,.72) {suffix $f=3$};
+\draw[thin,Slate] (2,0)--(2,-.12)--(4.94,-.12)--(4.94,0);
+\node[below,font=\sffamily\small,text=Slate] at (3.47,-.13) {at least one uncovered position};
+\end{tikzpicture}
+\end{center}
+
+A branch can impose a lower or upper bound on either depth. Within the incomplete pairs it is enough to test each relevant positive toll threshold and the branch's minimum allowed depth on that side. Shortening any larger depth to the preceding such value preserves revenue, cannot increase cost and preserves a gap. Check full coverage separately if allowed. Without restrictions the pair $(0,0)$ is feasible, so $\pi_C\ge0$. If some coverage is forced, the maximum may be negative. Retain that sign even when no toll involves the chain.
+
+\subsection{Why branching matters}
+In the 100 m test we considered two exhaustive possibilities for the last two positions of directed arc 119707. Either at least one is uncovered, or both are covered. We used different claims in the two cases. A list belongs to exactly one case. Taking the smaller of the two lower bounds certifies a bound for all lists.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Case & Sum of minima & Sum of maxima $\pi_C$ & Scaled bound before rounding \\
+\midrule
+Insufficient depth & $3{,}034{,}963{,}167$ & $0$ & $303.4963167$\\
+Both positions covered & $3{,}025{,}215{,}999$ & $-9{,}500{,}000$ & $303.4715999$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $B=10^7$. The two segments together measure 94.18 m, and need not be covered by the same report. Both lower bounds round up to 304. The split concerns what the list covers, independent of the answers it will return.
+
+\newpage
+\section{Computing the toll minima exactly}\label{sec:prices}
+For one claim let $w_a(L)$ be the total toll triggered by arc $a$ at travel time $L$. It is nondecreasing. A search label at vertex $v$ consists of elapsed length $x$ and accumulated toll $y$. A label with no greater length and no greater toll can follow every continuation of the other label with no greater cost. If this introduces a repeated vertex, deletion of the intervening cycle preserves feasibility and cannot increase any later toll.
+
+\topic{Forward calculation}
+First compute clear distances to the target, $h(v)$. Start at $(s,0,0)$. Extend a label across $a=uv$ of length $d_a$ using
+\[
+                (x,y)\longmapsto (x+d_a,\ y+w_a(x)).
+\]
+Discard extensions with $x+d_a+h(v)>gD_i$. Process the queue in increasing order of $x+h(u)$, breaking ties by $y$. The potential is consistent, so arrivals processed at the same vertex are in order of elapsed distance. Retain each strict toll improvement and discard the rest. Once a target price has been found, states with at least that price can be omitted. Positive lengths and nonnegative tolls preclude a repeated vertex on a surviving label's path. This gives $m$ exactly.
+
+\topic{Complexity}
+Writing $M=\sum_{a,j} w_{a,j}$, at most $M+1$ distinct toll values on simple paths reach a given vertex. This gives a pseudo-polynomial bound. No polynomial bound on the length of a full lower certificate or on its verification time in the bit model is claimed.
+
+\topic{Separate check}
+A second program uses reverse labels with independently computed replacement distances. Let $p(v)$ be clear distance from the source. At $t$ the latest admissible arrival is $gD_i$ and the available toll budget is the claimed $m$. To extend a suffix at $v$ over $a=uv$, try each affordable initial sequence of the positive tolls of $a$, in increasing order of depth. Subtract their sum. The latest permissible departure at $u$ is the lesser of the following two quantities.
+\begin{enumerate}
+\item The latest arrival of the suffix at $v$, minus $d_a$.
+\item The last departure avoiding the next unpaid threshold, with no bound if all are paid. For threshold $j$, use the tail of the $j$-th position counted from the far end. Its deadline is $gD_{iC}-2z-d_{iC}(u)$ under the reversible-prefix rule, with the impossible and exempt cases of Section~\ref{sec:interval}.
+\end{enumerate}
+
+Subtract $p(u)$ to get remaining slack. Reject negative slack or unreachable vertices. Prioritize larger remaining budget, then larger slack. Both decrease weakly on a reverse extension by the triangle inequality for $p$. When removing labels from the queue at a vertex keep only strict slack improvements over earlier removals there. Each affordable continuation is represented since its actual charges form an initial sequence. A partial reservation in excess of the actual charges only wastes budget. The first label removed at $s$ must have exactly zero money left. Positive money refutes the claimed minimum and no such label refutes attainability.
+
+\newpage
+\section{Finding useful lists and lower certificates}\label{sec:find}
+The checks above can start with the supplied files. For completeness, we describe how to search for them. This section uses numerical optimization only for discovery.
+
+\subsection{Restricted path families}
+For each trip retain a finite family of routes. Store a route as a sparse vector of its positive depths $q_{iP}(a)$. For purchasing purposes discard a vector if another for that trip is no larger in every coordinate. For chain $C$, form states $\sigma=(f,r)$ by taking zero or a depth encountered on each direction. A state \emph{requests} the union of the indicated end intervals. Buy the minimum cover of this union at cost $c^*_C(\sigma)$. Extra coverage is allowed. Thus $c^*$ can differ from the exact-depth price of Section~\ref{sec:dual}.
+
+Choose binary variables $x_{C\sigma}$ for nonzero states. Let $\lambda_{iP}$ be nonnegative path weights. Minimize $\sum_{C,\sigma}c^*_C(\sigma)x_{C\sigma}$ subject to
+\begin{align*}
+ \sum_{\sigma}x_{C\sigma}&\le1 & &\text{for each chain},\\
+ \sum_{P}\lambda_{iP}&=1 & &\text{for each included trip},\\
+ \sum_{P:\ q_{iP}(a)\ge j}\lambda_{iP}
+      &\le\sum_{\sigma:\ \sigma_a\ge j}x_{C(a)\sigma}
+        & &\text{for each }(i,a,j).
+\end{align*}
+The last rows use the distinct positive depths on that arc for that trip. The symbol $\sigma_a$ denotes the coordinate for its orientation.
+
+With integral state choices, every route of positive weight is covered. Conversely, for each included trip choose a served route from its family. On each chain take the largest requested depth in each direction. Those requests are served at no greater cost by the corresponding state. The model is therefore exact for the restricted choices. Missing trips can make it too cheap, and missing paths too expensive. It does not by itself certify a bound on the full problem.
+
+\topic{The full relaxation can be weak}
+Even with all paths present, relaxing $x$ to be nonnegative can lose a factor of order $\log n$. In the construction for $1<g<3$, take $h$ even and use all $h/2$-element subsets of $[h]$ as elements. Set $j$ covers subsets containing $j$. No duplication is necessary for $h\ge4$. The optimum is $h/2+1$. A fractional list buys each of the $h$ last edges to depth one with weight $2/h$ and pays just two in total. For each element-to-target trip use its incident sets with equal weights, choosing one shortest route per set. Only the last edge is late. All other trips need no information. Here $n=1+\binom h{h/2}$.
+
+\topic{A useful simplification}
+In the relaxation the per-chain upper bounds on total mass may be omitted. Among optimum solutions take one minimizing total mass. If a chain has mass above one, choose positive states attaining its least forward and least reverse depth. If different, merge a small equal amount of the two into their coordinatewise maximum at no greater cost. If identical, remove a small amount directly. Any row losing mass was met by both minima in its direction, hence by every positive state there. Its right side remains at least one. This contradicts minimal mass.
+
+\newpage
+\subsection{Generating routes and prices}
+The dual prices of the last rows suggest tolls for each trip. Multiply by $B=10^7$, round to integers and discard nonpositive terms. Search for the least expensive route in the \emph{whole} graph. A cheap unrepresented route suggests a new column. Conversely an integer solution on a small selection of trips suggests an upper bound. Recheck the other trips and add any failures to the model. A trip absent from the model may already be served by an unregistered route.
+
+For initial columns we used previously minimized paths and paths found under shared lists. We removed the 2,158 demands that can be served without reports during discovery. Some rounds added a small charge per late segment to discourage long detours with zero toll. Only exact prices for the archived tolls enter the lower proof.
+
+\topic{Filling unpriced regions}
+When many chains have no priced events, a new path can be artificially cheap. For each such chain we sometimes added a small integer multiple of the minimum report count for covering the required depth. This gives a nondecreasing cumulative price. Positive successive increments are ordinary tolls at the corresponding depths. Different claims can now draw on the same physical positions, which is why the chain maxima in Theorem~\ref{thm:price} matter.
+
+\topic{Removing superfluous prices}
+There is a way to retain just enough tolls to support the trip minimum. Let $F_v(x)$ be the lowest toll of reaching $v$ by time $x$, truncated at the minimum target toll $m$, with value $m$ for unreachable states. Only times with $x+h(v)\le gD_i$ matter. Then $F_s(0)=0$ and $F_t(gD_i)=m$. Each arc $a=uv$ of length $d_a$ obeys
+\[
+ F_v(x+d_a)-F_u(x)\ \le\ w_a(x)
+ \qquad(x+d_a+h(v)\le gD_i).
+\]
+This follows by extension when $F_u(x)<m$ and by truncation otherwise.
+
+For each depth $j$, take the maximum positive difference in this display over times with $q_i(a,x)\le j$, using zero if there is none. Use this as the new cumulative charge through $j$. It is nondecreasing and bounded by the old cumulative charge through $j$. Its value at zero is zero. It suffices to inspect the times when $F_u$ decreases, including the initial reachable time. Between these times the left side cannot increase, and later times can only demand deeper coverage. Along any admissible route the retained charges telescope to at least $m$. The old minimizing route still costs at most $m$. Thus the minimum stays exact.
+
+\topic{Settling the last differences}
+Reducing prices proportionately on overcharged chains can help if the affected detours remain expensive. We recomputed all changed minima. For the 100 m split, a small change to the objective of the restricted problem was used to find different tolls in the two cases. Only the original physical report prices were used for certification.
+
+\newpage
+\section{The Puerto Rico experiment}
+\topic{Inputs}
+The road graph represents a January 2018 snapshot with simplified direction flags, positive lengths in integer centimetres, 984,579 vertices and 1,019,101 physical segments. A historical hospital inventory gives 61 distinct site vertices after filtering and deduplication. We used all $61\cdot60=3{,}660$ ordered trips with equal weight. No reported hurricane blockages were used here. The experiment is exploratory, following earlier single-trip comparisons.
+
+We removed nonterminal dead ends and contracted chains, retaining all sites. A dead-end excursion cannot improve the first-visit path test. An excursion cannot bypass an interior failure where there is no other exit. The resulting graph has 61,067 retained vertices and 94,259 chains containing 572,680 segments. Of these chains 79,808 permit travel both ways, 14,448 one way, and three neither way through. Reports may cover an interval of one chain, irrespective of street naming.
+
+\subsection{How many checks?}
+We required $g=2$ separately for clear roads and every feasible single deletion. No reports suffice for 2,158 trips. The other 1,502 require at least one. The following count comparisons concern all trips.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Report reach & Separate & Deduplicated & Regrouped & Minimum & Reduction\\
+\midrule
+Individual  &8,018&747&747&\textbf{533}&214\\
+100 m       &5,586&469&449&\textbf{304}&145\\
+250 m       &3,828&349&324&\textbf{188}&136\\
+500 m       &3,461&287&255&\textbf{156}&99\\
+Uncapped &3,283&290&244&\textbf{133}&111\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Separate purchases minimize each trip's number of reports, then its clear distance, with fixed tie choices. Deduplication retains each identical interval only once. Regrouping covers the same required physical positions on these routes with as few intervals as possible. The last column measures the further reduction obtained by changing routes. For instance, at 250 m, regrouping saved 25 reports. Allowing routes to change saved a further 136.
+
+Every minimum in the table is certified by a physical list of that size and a matching lower bound. The separate totals describe an alternative information model in which travellers buy answers individually. They do not measure workload for a common reporting service.
+
+\topic{Range convention}
+Every rule permits a singleton of any length. A multi-segment interval must fit within the stated range. In the uncapped list 86 of the 133 intervals span their entire chain. Equal report counts do not imply equal cost or difficulty of obtaining the information.
+
+\newpage
+\subsection{Clear distances under the selected lists}
+For each supplied minimum list we found a shortest guaranteed route on each trip. The ratio divides this clear distance by the informed clear distance for that trip. We average the ratios themselves. Percentiles use nearest rank, with rank 3,477 for the 95th percentile. The distance columns are excesses over informed travel. The last column counts trips on a clear shortest path.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Ratio} & \multicolumn{3}{c}{Extra kilometres} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Reach & Mean & 95th & Max. & Mean & 95th & Max. & Shortest \\
+\midrule
+Individual & 1.225 & 1.533 & 1.980 & 13.52 & 33.86 & 72.92 & 102 \\
+100 m      & 1.223 & 1.542 & 1.971 & 13.22 & 34.97 & 72.92 & 119 \\
+250 m      & 1.222 & 1.551 & 1.965 & 13.29 & 35.06 & 72.92 & 122 \\
+500 m      & 1.224 & 1.554 & 1.965 & 13.39 & 35.30 & 72.92 & 111 \\
+Uncapped& 1.232 & 1.567 & 1.926 & 13.60 & 35.93 & 73.81 & 113 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The lists were optimized for count. Another list of the same size may yield shorter clear trips. In particular, the small differences between rows should not be interpreted as a causal effect of changing range.
+
+\topic{A different objective can prefer a larger list}
+For individual reports the regrouped 747-check list gives a mean clear penalty of 12.76 km. The selected minimum list adds about 0.76 km to that mean. The 250 m list obtained by regrouping uses 324 checks and gives a mean excess of 12.39 km, compared with 13.29 km for the selected 188. These figures use the best routes \emph{given} each list. They need not use the earlier routes that generated the regrouped list.
+
+\subsection{Exact numerical lower bounds}
+The table uses $B=10^7$ throughout. The 100 m row counts both cases and shows the weaker scaled bound. The last column is the numerator in Theorem~\ref{thm:price} divided by $B$, before taking the ceiling.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Reach & Trip minima checked & Positive tolls & Lower bound\\
+\midrule
+Individual  & 91 &45,306 &532.0786760\\
+100 m       &182 &107,159&303.4715999\\
+250 m       & 99 &57,811 &187.3745515\\
+500 m       &101 &45,449 &155.0388870\\
+Uncapped &105 &50,502 &132.1444896\\
+\bottomrule
+\end{tabular}
+\end{center}
+For individual reports the penalty is $4{,}817{,}766$ in scaled units. For the last three rules it is zero. All five ceilings equal the reported list sizes.
+
+\newpage
+\section{Reproduction and scope}
+
+\topic{Upper bounds}
+All five selected plans were replayed on the retained physical positions, including direction permissions at each step. Their 18,300 trip records contain 41,386,288 physical steps, of which 416,954 were late, counting repetitions across records. A reverse deadline search attempted to improve each guaranteed clear distance by at least one centimetre. None could be improved. We also checked the two comparison lists per rule and the empty list.
+
+\topic{Lower bounds}
+The six price profiles including both 100 m branches contain 578 claims and 306,227 positive terms. A separate implementation checked the trip minima by the reverse calculation in Section~\ref{sec:prices} and computed interval costs by dynamic programming. Every certificate uses the same segment order and direction data. Numerical optimization helped find the lists and prices. No numerical solver or assumption of solver optimality enters the checks.
+
+\topic{Files}
+The protocol is in \code{experiments/SHARED.md}. Under \code{experiments/results/shared}, compressed files give complete paths, reports, prices and earlier comparisons. The table of distances includes the empty list and each of the 15 nonempty lists. Reproduction from the frozen inputs is described in \code{experiments/shared/README.md}. A path comprises chain identifiers, with its current vertex specifying the traversal direction.
+
+\topic{Related work}
+The \href{https://arxiv.org/pdf/1206.5959}{online replacement paths of Adjiashvili and Senatore} also involve a nominal path with recovery costs. They consider a failure discovered when an edge is tried and a worst-case arrival objective. \href{https://ijcai.org/proceedings/2009/0080.pdf}{Bnaya, Felner and Shimony} study remote sensing for a stochastic traveller with sensing and travel costs. Here the common purchase precedes selection of a trip. We impose a separate distance constraint in every feasible world.
+
+\topic{Limitations}
+A status answer is a unit of information in the model. No correspondence with a worker, sensor or site inspection was measured. Unequal demands, changing conditions, stale reports, missing turns, multiple failures or an inability to reverse as coded can all change the result. The guarantee does not establish travel time, passability, medical access or an operational plan. The 61 sites are a reproducible test set.
+
+\topic{Data}
+Roads \copyright{} \href{https://www.openstreetmap.org/copyright}{OpenStreetMap contributors}, \href{https://opendatacommons.org/licenses/odbl/1-0/}{ODbL 1.0}, via \href{https://download.geofabrik.de/north-america/us/puerto-rico/puerto-rico-180101.osm.pbf}{Geofabrik}. Sites from the U.S. Department of Homeland Security, \href{https://www.hydroshare.org/resource/56cd16e529e14f7dbf26016374d8df9f/}{\emph{Hospitals of Puerto Rico}}, HydroShare (2026). No present facility status is inferred.
+
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) developed the questions, proofs, software and computations. Additional AI review and independent implementations were used. This preprint awaits independent human review and makes no priority claim.
+\end{document}

@@ -1,0 +1,40 @@
+{
+  "dependencies": {
+    "Three.cap_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Three.certificate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Three.check": [
+      "propext"
+    ],
+    "Three.fixedData": [
+      "propext"
+    ],
+    "Three.obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Three.returns": [],
+    "Three.row": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Three.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Three.valid": [
+      "propext"
+    ]
+  },
+  "sha256": "3416ae88aafc3cf00b0034c26bc5acd7027215fb00eb0f1ccb356e1acc990b16",
+  "source": "Three.lean",
+  "toolchain": "leanprover/lean4:v4.33.1"
+}

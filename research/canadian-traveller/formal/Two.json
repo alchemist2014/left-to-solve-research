@@ -1,0 +1,40 @@
+{
+  "dependencies": {
+    "Two.cap_le": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Two.certificate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Two.check": [
+      "propext"
+    ],
+    "Two.fixedData": [
+      "propext"
+    ],
+    "Two.obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Two.returns": [],
+    "Two.row": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Two.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Two.valid": [
+      "propext"
+    ]
+  },
+  "sha256": "b6893d2ad80768d2574fdef814fbc055b623744300d64ba37cf9cf5e9611dde5",
+  "source": "Two.lean",
+  "toolchain": "leanprover/lean4:v4.33.1"
+}

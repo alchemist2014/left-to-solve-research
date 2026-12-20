@@ -1,0 +1,75 @@
+{
+  "count_free": {
+    "additive_upper": "1.147992707114",
+    "at": [
+      "52777/64000",
+      "11999/12800"
+    ],
+    "boxes": 300,
+    "coefficient": "326879/200000",
+    "depth": 8,
+    "large_upper": "1.634394887224",
+    "leaves": 225,
+    "modes": [
+      {
+        "L_dagger_upper": "0.458912947845",
+        "cells": 4096,
+        "depth_upper": "0.063087052156",
+        "enabled": false,
+        "induction_gaps_lower": [
+          "0.000029622840",
+          "0.048770490923"
+        ]
+      },
+      {
+        "L_dagger_upper": "0.445843891592",
+        "cells": 4096,
+        "depth_upper": "0.076156108409",
+        "enabled": true,
+        "induction_gaps_lower": [
+          "0.000100674115",
+          "0.052903157032"
+        ]
+      }
+    ],
+    "small_upper": "1.634394011339",
+    "variation_upper": "0.806952195854"
+  },
+  "public": {
+    "additive_upper": "1.154824908983",
+    "at": [
+      "2227/2500",
+      "1645753/2013250"
+    ],
+    "boxes": 13152,
+    "coefficient": "1632943/1000000",
+    "columns": 322,
+    "fee_upper": "0.000000003200",
+    "mesh": 320,
+    "modes": [
+      {
+        "L_dagger_upper": "0.458912947845",
+        "cells": 4096,
+        "depth_upper": "0.063087052156",
+        "enabled": false,
+        "induction_gaps_lower": [
+          "0.000029622840",
+          "0.048770490923"
+        ]
+      },
+      {
+        "L_dagger_upper": "0.445843891592",
+        "cells": 4096,
+        "depth_upper": "0.076156108409",
+        "enabled": true,
+        "induction_gaps_lower": [
+          "0.000100674115",
+          "0.052903157032"
+        ]
+      }
+    ],
+    "total_upper": "1.632942073132",
+    "variation_upper": "0.806553355362",
+    "vertices": 223077
+  }
+}

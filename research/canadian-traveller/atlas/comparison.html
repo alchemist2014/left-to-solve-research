@@ -1,0 +1,57 @@
+  <div id="context" hidden>
+    <section id="ordering">
+      <h3 data-es="¿Por qué hay dos órdenes?">Why two orders?</h3>
+      <div class="story">
+        <p data-es="Una lista fija no alcanza todos los mínimos por separado. Un orden limita el exceso a tres consultas comunes en cualquier nivel. Su mayor aumento relativo se da al permitir 13 consultas propias. Se necesitan 18 comunes en vez de 17, un 5.88% más.">No fixed order reaches all the separate minima. One order needs at most three extra shared checks at any level. Its largest percentage increase comes with 13 extra checks per trip. It needs 18 shared checks in place of 17, a 5.88% increase.</p>
+        <p data-es="El otro orden limita el aumento al 4.79%, pero requiere nueve consultas más al empezar, 197 en lugar de 188. Ambos órdenes alcanzan los mínimos por separado desde las 14 consultas propias.">The other order keeps every increase within 4.79%. That costs nine more checks at the start, 197 in place of 188. Both orders reach every separate minimum from 14 extra checks per trip onward.</p>
+      </div>
+      <details id="allPlans">
+        <summary data-es="Comparar los 26 límites">Compare all 26 allowances</summary>
+        <table class="results">
+          <thead><tr><th data-es="Por viaje">Per trip</th><th data-es="Por separado">Separate</th><th data-es="Menor exceso">Least excess</th><th data-es="Menor porcentaje">Least percentage</th></tr></thead>
+          <tbody id="allRows"></tbody>
+        </table>
+      </details>
+    </section>
+
+    <section id="complements">
+      <h3 data-es="Dos consultas que solo ayudan juntas">Two checks that help only together</h3>
+      <p id="bothNeeded"></p>
+    </section>
+
+    <section id="detailStory">
+      <h3 data-es="Qué ocurre con 18,300 consultas">Who benefits at 18,300 checks?</h3>
+      <div class="story">
+        <p id="benefits"></p>
+        <p id="maximumChange"></p>
+      </div>
+      <table class="results">
+        <thead><tr><th data-es="Prioridad">Priority</th><th data-es="Desvío medio">Mean detour</th><th data-es="Peor proporción">Worst ratio</th><th data-es="Viajes más largos">Trips longer</th></tr></thead>
+        <tbody id="detailRows"></tbody>
+      </table>
+      <p class="note" data-es="Se usa un ejemplo por criterio. Las 4,490,640 combinaciones óptimas de las dos primeras filas dan los mismos recuentos de viajes más largos, más cortos e iguales. Los viajes concretos pueden variar.">Each row uses one example. All 4,490,640 pairings of optimal allocations in the first two rows give the same counts of longer, shorter and unchanged trips. The individual trips can differ.</p>
+    </section>
+
+    <section id="planJourney">
+      <h3 data-es="Comparar un viaje sin cierres">Compare one trip on clear roads</h3>
+      <div class="caseTools">
+        <label><span data-es="Origen">From</span><select id="planFrom"></select></label>
+        <button id="planSwap" data-es="Invertir">Reverse</button>
+        <label><span data-es="Destino">To</span><select id="planTo"></select></label>
+        <div class="jump">
+          <button id="loses" data-es="Mayor aumento">Largest increase</button>
+          <button id="gains" data-es="Mayor ahorro">Largest saving</button>
+        </div>
+      </div>
+      <p id="pairLabel"></p>
+      <p id="pairChange" class="lead" aria-live="polite"></p>
+      <table class="results">
+        <thead><tr><th data-es="Criterio">Choice</th><th id="checksType"></th><th data-es="Distancia">Distance</th><th data-es="Cambio">Change</th></tr></thead>
+        <tbody id="individualRows"></tbody>
+      </table>
+      <p id="compareDirect"></p>
+      <button id="viewOriginal" class="action" data-es="Ver la ruta original con 188 consultas">View original route with 188 checks</button>
+    </section>
+
+    <p class="recordNote" data-es="Las 3,660 solicitudes se ponderan por igual. No se usan cierres observados durante una tormenta. En 3,238 viajes existe al menos un cierre individual que imposibilita el viaje.">All 3,660 requests have equal weight. No observed storm closures enter this comparison. For 3,238 trips, at least one possible single closure cuts all routes.</p>
+  </div>

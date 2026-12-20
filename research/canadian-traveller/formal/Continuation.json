@@ -1,0 +1,49 @@
+{
+  "dependencies": {
+    "Continuation.Walk.available": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Continuation.Walk.join": [],
+    "Continuation.Walk.restrict": [],
+    "Continuation.Walk.weaken": [],
+    "Continuation.arc_contact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Continuation.continuation_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Continuation.cost_append": [
+      "propext"
+    ],
+    "Continuation.meet": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Continuation.minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Continuation.necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Continuation.sufficient": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Continuation.survival_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "sha256": "69236159249aa4edd9ce0d84e32b247bd0fd2476a05ab61863b43361b24478f5",
+  "source": "Continuation.lean",
+  "toolchain": "leanprover/lean4:v4.33.1"
+}

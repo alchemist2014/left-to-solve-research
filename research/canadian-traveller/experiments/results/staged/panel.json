@@ -1,0 +1,3231 @@
+{
+  "ceilings": {
+    "250m": [
+      {
+        "metrics": {
+          "above_125": 1295,
+          "max_checks": 9,
+          "max_extra_cm": 7291683,
+          "maximum": [
+            2394618,
+            1370633
+          ],
+          "p95_extra_cm": 3505804,
+          "p95_ratio": [
+            7856853,
+            5068400
+          ],
+          "shorter": 14,
+          "shortest": 122,
+          "sum_checks": 38,
+          "sum_cm": 29922965185,
+          "sum_extra_cm": 4862257238,
+          "users": 14,
+          "within_105": 416,
+          "worst_pair": [
+            58375,
+            3594
+          ]
+        },
+        "missing": 0,
+        "percent": 175
+      },
+      {
+        "metrics": {
+          "above_125": 1282,
+          "max_checks": 15,
+          "max_extra_cm": 7291683,
+          "maximum": [
+            7843955,
+            4903176
+          ],
+          "p95_extra_cm": 3444746,
+          "p95_ratio": [
+            8913919,
+            5840895
+          ],
+          "shorter": 106,
+          "shortest": 125,
+          "sum_checks": 278,
+          "sum_cm": 29877930058,
+          "sum_extra_cm": 4817222111,
+          "users": 106,
+          "within_105": 421,
+          "worst_pair": [
+            53179,
+            59023
+          ]
+        },
+        "missing": 0,
+        "percent": 160
+      },
+      {
+        "metrics": {
+          "above_125": 1263,
+          "max_checks": 17,
+          "max_extra_cm": 7291683,
+          "maximum": [
+            1812672,
+            1208471
+          ],
+          "p95_extra_cm": 3366380,
+          "p95_ratio": [
+            3548853,
+            2396923
+          ],
+          "shorter": 278,
+          "shortest": 127,
+          "sum_checks": 1199,
+          "sum_cm": 29791071594,
+          "sum_extra_cm": 4730363647,
+          "users": 278,
+          "within_105": 425,
+          "worst_pair": [
+            9047,
+            34536
+          ]
+        },
+        "missing": 0,
+        "percent": 150
+      },
+      {
+        "metrics": {
+          "above_125": 1249,
+          "max_checks": 17,
+          "max_extra_cm": 7291683,
+          "maximum": [
+            6578925,
+            4537696
+          ],
+          "p95_extra_cm": 3323131,
+          "p95_ratio": [
+            1844929,
+            1284062
+          ],
+          "shorter": 434,
+          "shortest": 127,
+          "sum_checks": 1983,
+          "sum_cm": 29715690635,
+          "sum_extra_cm": 4654982688,
+          "users": 434,
+          "within_105": 430,
+          "worst_pair": [
+            51501,
+            20949
+          ]
+        },
+        "missing": 0,
+        "percent": 145
+      },
+      {
+        "metrics": {
+          "above_125": 1226,
+          "max_checks": 19,
+          "max_extra_cm": 6869236,
+          "maximum": [
+            2096800,
+            1497817
+          ],
+          "p95_extra_cm": 3269750,
+          "p95_ratio": [
+            2957892,
+            2124275
+          ],
+          "shorter": 625,
+          "shortest": 128,
+          "sum_checks": 3092,
+          "sum_cm": 29589819926,
+          "sum_extra_cm": 4529111979,
+          "users": 625,
+          "within_105": 434,
+          "worst_pair": [
+            4399,
+            16657
+          ]
+        },
+        "missing": 0,
+        "percent": 140
+      },
+      {
+        "missing": 21,
+        "percent": 135
+      },
+      {
+        "missing": 65,
+        "percent": 130
+      },
+      {
+        "missing": 127,
+        "percent": 125
+      },
+      {
+        "missing": 199,
+        "percent": 120
+      },
+      {
+        "missing": 539,
+        "percent": 115
+      },
+      {
+        "missing": 1165,
+        "percent": 110
+      },
+      {
+        "missing": 1863,
+        "percent": 105
+      },
+      {
+        "missing": 3032,
+        "percent": 100
+      }
+    ],
+    "250m-all": [
+      {
+        "metrics": {
+          "above_125": 1295,
+          "max_checks": 9,
+          "max_extra_cm": 7291683,
+          "maximum": [
+            2394618,
+            1370633
+          ],
+          "p95_extra_cm": 3505804,
+          "p95_ratio": [
+            7856853,
+            5068400
+          ],
+          "shorter": 14,
+          "shortest": 122,
+          "sum_checks": 38,
+          "sum_cm": 29922965185,
+          "sum_extra_cm": 4862257238,
+          "users": 14,
+          "within_105": 416,
+          "worst_pair": [
+            58375,
+            3594
+          ]
+        },
+        "missing": 0,
+        "percent": 175
+      },
+      {
+        "metrics": {
+          "above_125": 1282,
+          "max_checks": 15,
+          "max_extra_cm": 7291683,
+          "maximum": [
+            7843955,
+            4903176
+          ],
+          "p95_extra_cm": 3444746,
+          "p95_ratio": [
+            8913919,
+            5840895
+          ],
+          "shorter": 106,
+          "shortest": 125,
+          "sum_checks": 278,
+          "sum_cm": 29877930058,
+          "sum_extra_cm": 4817222111,
+          "users": 106,
+          "within_105": 421,
+          "worst_pair": [
+            53179,
+            59023
+          ]
+        },
+        "missing": 0,
+        "percent": 160
+      },
+      {
+        "metrics": {
+          "above_125": 1263,
+          "max_checks": 17,
+          "max_extra_cm": 7291683,
+          "maximum": [
+            1812672,
+            1208471
+          ],
+          "p95_extra_cm": 3366380,
+          "p95_ratio": [
+            3548853,
+            2396923
+          ],
+          "shorter": 278,
+          "shortest": 127,
+          "sum_checks": 1199,
+          "sum_cm": 29791071594,
+          "sum_extra_cm": 4730363647,
+          "users": 278,
+          "within_105": 425,
+          "worst_pair": [
+            9047,
+            34536
+          ]
+        },
+        "missing": 0,
+        "percent": 150
+      },
+      {
+        "metrics": {
+          "above_125": 1249,
+          "max_checks": 17,
+          "max_extra_cm": 7291683,
+          "maximum": [
+            6578925,
+            4537696
+          ],
+          "p95_extra_cm": 3323131,
+          "p95_ratio": [
+            1844929,
+            1284062
+          ],
+          "shorter": 434,
+          "shortest": 127,
+          "sum_checks": 1983,
+          "sum_cm": 29715690635,
+          "sum_extra_cm": 4654982688,
+          "users": 434,
+          "within_105": 430,
+          "worst_pair": [
+            51501,
+            20949
+          ]
+        },
+        "missing": 0,
+        "percent": 145
+      },
+      {
+        "metrics": {
+          "above_125": 1226,
+          "max_checks": 19,
+          "max_extra_cm": 6869236,
+          "maximum": [
+            2096800,
+            1497817
+          ],
+          "p95_extra_cm": 3269750,
+          "p95_ratio": [
+            2957892,
+            2124275
+          ],
+          "shorter": 625,
+          "shortest": 128,
+          "sum_checks": 3092,
+          "sum_cm": 29589819926,
+          "sum_extra_cm": 4529111979,
+          "users": 625,
+          "within_105": 434,
+          "worst_pair": [
+            4399,
+            16657
+          ]
+        },
+        "missing": 0,
+        "percent": 140
+      },
+      {
+        "metrics": {
+          "above_125": 1170,
+          "max_checks": 24,
+          "max_extra_cm": 5995349,
+          "maximum": [
+            5641313,
+            4178792
+          ],
+          "p95_extra_cm": 3211608,
+          "p95_ratio": [
+            6908443,
+            5140072
+          ],
+          "shorter": 858,
+          "shortest": 130,
+          "sum_checks": 4745,
+          "sum_cm": 29405179310,
+          "sum_extra_cm": 4344471363,
+          "users": 858,
+          "within_105": 441,
+          "worst_pair": [
+            45517,
+            39581
+          ]
+        },
+        "missing": 0,
+        "percent": 135
+      },
+      {
+        "metrics": {
+          "above_125": 1054,
+          "max_checks": 28,
+          "max_extra_cm": 5208406,
+          "maximum": [
+            912926,
+            702257
+          ],
+          "p95_extra_cm": 3082042,
+          "p95_ratio": [
+            10939615,
+            8435256
+          ],
+          "shorter": 1118,
+          "shortest": 133,
+          "sum_checks": 6905,
+          "sum_cm": 29180623851,
+          "sum_extra_cm": 4119915904,
+          "users": 1118,
+          "within_105": 445,
+          "worst_pair": [
+            59870,
+            34443
+          ]
+        },
+        "missing": 0,
+        "percent": 130
+      },
+      {
+        "metrics": {
+          "above_125": 0,
+          "max_checks": 34,
+          "max_extra_cm": 4361385,
+          "maximum": [
+            4690496,
+            3752435
+          ],
+          "p95_extra_cm": 2866137,
+          "p95_ratio": [
+            6171044,
+            4946979
+          ],
+          "shorter": 1295,
+          "shortest": 137,
+          "sum_checks": 10284,
+          "sum_cm": 28891524303,
+          "sum_extra_cm": 3830816356,
+          "users": 1295,
+          "within_105": 455,
+          "worst_pair": [
+            60986,
+            38294
+          ]
+        },
+        "missing": 0,
+        "percent": 125
+      },
+      {
+        "metrics": {
+          "above_125": 0,
+          "max_checks": 44,
+          "max_extra_cm": 3888909,
+          "maximum": [
+            7506947,
+            6255836
+          ],
+          "p95_extra_cm": 2577734,
+          "p95_ratio": [
+            8994511,
+            7503557
+          ],
+          "shorter": 1538,
+          "shortest": 137,
+          "sum_checks": 15511,
+          "sum_cm": 28560311324,
+          "sum_extra_cm": 3499603377,
+          "users": 1538,
+          "within_105": 463,
+          "worst_pair": [
+            45517,
+            53179
+          ]
+        },
+        "missing": 0,
+        "percent": 120
+      },
+      {
+        "metrics": {
+          "above_125": 0,
+          "max_checks": 72,
+          "max_extra_cm": 2963893,
+          "maximum": [
+            8747023,
+            7606110
+          ],
+          "p95_extra_cm": 2153448,
+          "p95_ratio": [
+            4743391,
+            4126069
+          ],
+          "shorter": 2107,
+          "shortest": 140,
+          "sum_checks": 30129,
+          "sum_cm": 28018760626,
+          "sum_extra_cm": 2958052679,
+          "users": 2107,
+          "within_105": 493,
+          "worst_pair": [
+            51048,
+            3837
+          ]
+        },
+        "missing": 0,
+        "percent": 115
+      },
+      {
+        "metrics": {
+          "above_125": 0,
+          "max_checks": 132,
+          "max_extra_cm": 1983265,
+          "maximum": [
+            3550567,
+            3227789
+          ],
+          "p95_extra_cm": 1469713,
+          "p95_ratio": [
+            5125579,
+            4660356
+          ],
+          "shorter": 2646,
+          "shortest": 147,
+          "sum_checks": 68374,
+          "sum_cm": 27221741573,
+          "sum_extra_cm": 2161033626,
+          "users": 2646,
+          "within_105": 609,
+          "worst_pair": [
+            16657,
+            24136
+          ]
+        },
+        "missing": 0,
+        "percent": 110
+      },
+      {
+        "metrics": {
+          "above_125": 0,
+          "max_checks": 280,
+          "max_extra_cm": 991986,
+          "maximum": [
+            7223278,
+            6879313
+          ],
+          "p95_extra_cm": 739053,
+          "p95_ratio": [
+            8905306,
+            8481749
+          ],
+          "shorter": 3244,
+          "shortest": 191,
+          "sum_checks": 155561,
+          "sum_cm": 26209344890,
+          "sum_extra_cm": 1148636943,
+          "users": 3244,
+          "within_105": 3660,
+          "worst_pair": [
+            39581,
+            59516
+          ]
+        },
+        "missing": 0,
+        "percent": 105
+      },
+      {
+        "metrics": {
+          "above_125": 0,
+          "max_checks": 732,
+          "max_extra_cm": 0,
+          "maximum": [
+            1,
+            1
+          ],
+          "p95_extra_cm": 0,
+          "p95_ratio": [
+            1,
+            1
+          ],
+          "shorter": 3538,
+          "shortest": 3660,
+          "sum_checks": 600610,
+          "sum_cm": 25060707947,
+          "sum_extra_cm": 0,
+          "users": 3538,
+          "within_105": 3660,
+          "worst_pair": [
+            3594,
+            1306
+          ]
+        },
+        "missing": 0,
+        "percent": 100
+      }
+    ]
+  },
+  "comparisons": {
+    "100m": 52920,
+    "250m": 56946,
+    "250m-all": 59194,
+    "500m": 58218,
+    "full": 59404,
+    "individual": 42057
+  },
+  "panel_order": "destination then source, ascending integer keys",
+  "priority": {
+    "budgets": 61920,
+    "first_zero": 46318,
+    "floor": [
+      7068477,
+      5073035
+    ],
+    "from_budget": 638,
+    "increases": 123,
+    "largest_rise_cm": 6612941,
+    "last_positive": 46327,
+    "maximum_premium_cm": 570367441,
+    "peak_at": 3277,
+    "premium_increases": 7540,
+    "ratios": 3102,
+    "required": 3285
+  },
+  "sum_direct_cm": 25060707947,
+  "trips": 3660,
+  "uncompressed_sha256": {
+    "allocations.json": "c2defa9138b298fdbcfe044940a836739c10c8a6f083e87c478b6080cd134528",
+    "priority.csv": "520a6fca81a774c8e7bd0687f3fddab636087d686dd2ba17aaaa588d131af84b"
+  },
+  "uniform": {
+    "100m": [
+      {
+        "above_125": 1312,
+        "max_checks": 0,
+        "max_extra_cm": 7291683,
+        "maximum": [
+          103820,
+          52679
+        ],
+        "p95_extra_cm": 3496749,
+        "p95_ratio": [
+          896459,
+          581347
+        ],
+        "shorter": 0,
+        "shortest": 119,
+        "sum_checks": 0,
+        "sum_cm": 29899065620,
+        "sum_extra_cm": 4838357673,
+        "users": 0,
+        "within_105": 389,
+        "worst_pair": [
+          37060,
+          38294
+        ]
+      },
+      {
+        "above_125": 1225,
+        "max_checks": 1,
+        "max_extra_cm": 7034426,
+        "maximum": [
+          2235,
+          1148
+        ],
+        "p95_extra_cm": 3330748,
+        "p95_ratio": [
+          65695,
+          42989
+        ],
+        "shorter": 3037,
+        "shortest": 165,
+        "sum_checks": 3037,
+        "sum_cm": 29623232715,
+        "sum_extra_cm": 4562524768,
+        "users": 3037,
+        "within_105": 462,
+        "worst_pair": [
+          34443,
+          51501
+        ]
+      },
+      {
+        "above_125": 1105,
+        "max_checks": 2,
+        "max_extra_cm": 6889899,
+        "maximum": [
+          267141,
+          137309
+        ],
+        "p95_extra_cm": 2897108,
+        "p95_ratio": [
+          8851477,
+          5899480
+        ],
+        "shorter": 3285,
+        "shortest": 184,
+        "sum_checks": 6039,
+        "sum_cm": 29274127936,
+        "sum_extra_cm": 4213419989,
+        "users": 3285,
+        "within_105": 548,
+        "worst_pair": [
+          50955,
+          38294
+        ]
+      },
+      {
+        "above_125": 1012,
+        "max_checks": 3,
+        "max_extra_cm": 6778578,
+        "maximum": [
+          197745,
+          102172
+        ],
+        "p95_extra_cm": 2832452,
+        "p95_ratio": [
+          8836129,
+          5964660
+        ],
+        "shorter": 3429,
+        "shortest": 202,
+        "sum_checks": 9520,
+        "sum_cm": 29028585265,
+        "sum_extra_cm": 3967877318,
+        "users": 3429,
+        "within_105": 655,
+        "worst_pair": [
+          34443,
+          51501
+        ]
+      },
+      {
+        "above_125": 974,
+        "max_checks": 4,
+        "max_extra_cm": 6703672,
+        "maximum": [
+          197745,
+          102172
+        ],
+        "p95_extra_cm": 2752701,
+        "p95_ratio": [
+          154975,
+          105336
+        ],
+        "shorter": 3454,
+        "shortest": 226,
+        "sum_checks": 12624,
+        "sum_cm": 28908811662,
+        "sum_extra_cm": 3848103715,
+        "users": 3454,
+        "within_105": 727,
+        "worst_pair": [
+          34443,
+          51501
+        ]
+      },
+      {
+        "above_125": 853,
+        "max_checks": 5,
+        "max_extra_cm": 6663387,
+        "maximum": [
+          1942541,
+          1086019
+        ],
+        "p95_extra_cm": 2720905,
+        "p95_ratio": [
+          223050,
+          154373
+        ],
+        "shorter": 3478,
+        "shortest": 240,
+        "sum_checks": 16029,
+        "sum_cm": 28740770190,
+        "sum_extra_cm": 3680062243,
+        "users": 3478,
+        "within_105": 796,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 757,
+        "max_checks": 6,
+        "max_extra_cm": 6641998,
+        "maximum": [
+          957119,
+          540624
+        ],
+        "p95_extra_cm": 2678737,
+        "p95_ratio": [
+          6705631,
+          4681718
+        ],
+        "shorter": 3501,
+        "shortest": 274,
+        "sum_checks": 19410,
+        "sum_cm": 28622473403,
+        "sum_extra_cm": 3561765456,
+        "users": 3501,
+        "within_105": 857,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 644,
+        "max_checks": 7,
+        "max_extra_cm": 6524541,
+        "maximum": [
+          119489,
+          67578
+        ],
+        "p95_extra_cm": 2622149,
+        "p95_ratio": [
+          526853,
+          372300
+        ],
+        "shorter": 3503,
+        "shortest": 298,
+        "sum_checks": 22512,
+        "sum_cm": 28470561734,
+        "sum_extra_cm": 3409853787,
+        "users": 3503,
+        "within_105": 903,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 598,
+        "max_checks": 8,
+        "max_extra_cm": 6413220,
+        "maximum": [
+          636203,
+          360416
+        ],
+        "p95_extra_cm": 2581429,
+        "p95_ratio": [
+          13399130,
+          9611823
+        ],
+        "shorter": 3509,
+        "shortest": 322,
+        "sum_checks": 25836,
+        "sum_cm": 28357461900,
+        "sum_extra_cm": 3296753953,
+        "users": 3509,
+        "within_105": 935,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 501,
+        "max_checks": 9,
+        "max_extra_cm": 6317794,
+        "maximum": [
+          317263,
+          180208
+        ],
+        "p95_extra_cm": 2545599,
+        "p95_ratio": [
+          6569974,
+          4756999
+        ],
+        "shorter": 3511,
+        "shortest": 334,
+        "sum_checks": 28939,
+        "sum_cm": 28245694486,
+        "sum_extra_cm": 3184986539,
+        "users": 3511,
+        "within_105": 998,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 443,
+        "max_checks": 10,
+        "max_extra_cm": 6242888,
+        "maximum": [
+          316023,
+          180208
+        ],
+        "p95_extra_cm": 2513870,
+        "p95_ratio": [
+          12998411,
+          9461970
+        ],
+        "shorter": 3517,
+        "shortest": 345,
+        "sum_checks": 32090,
+        "sum_cm": 28157069138,
+        "sum_extra_cm": 3096361191,
+        "users": 3517,
+        "within_105": 1063,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 407,
+        "max_checks": 11,
+        "max_extra_cm": 6202603,
+        "maximum": [
+          1832411,
+          1086019
+        ],
+        "p95_extra_cm": 2485200,
+        "p95_ratio": [
+          16635593,
+          12199046
+        ],
+        "shorter": 3521,
+        "shortest": 378,
+        "sum_checks": 35139,
+        "sum_cm": 28086166250,
+        "sum_extra_cm": 3025458303,
+        "users": 3521,
+        "within_105": 1108,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 368,
+        "max_checks": 12,
+        "max_extra_cm": 6142030,
+        "maximum": [
+          1830402,
+          1086019
+        ],
+        "p95_extra_cm": 2452815,
+        "p95_ratio": [
+          16549361,
+          12262259
+        ],
+        "shorter": 3521,
+        "shortest": 397,
+        "sum_checks": 38249,
+        "sum_cm": 28014875023,
+        "sum_extra_cm": 2954167076,
+        "users": 3521,
+        "within_105": 1137,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 353,
+        "max_checks": 13,
+        "max_extra_cm": 6101745,
+        "maximum": [
+          1820042,
+          1086019
+        ],
+        "p95_extra_cm": 2406656,
+        "p95_ratio": [
+          12883935,
+          9576922
+        ],
+        "shorter": 3521,
+        "shortest": 408,
+        "sum_checks": 41441,
+        "sum_cm": 27932861801,
+        "sum_extra_cm": 2872153854,
+        "users": 3521,
+        "within_105": 1188,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 333,
+        "max_checks": 14,
+        "max_extra_cm": 5897735,
+        "maximum": [
+          1805768,
+          1086019
+        ],
+        "p95_extra_cm": 2377412,
+        "p95_ratio": [
+          955929,
+          715369
+        ],
+        "shorter": 3521,
+        "shortest": 422,
+        "sum_checks": 44565,
+        "sum_cm": 27869818824,
+        "sum_extra_cm": 2809110877,
+        "users": 3521,
+        "within_105": 1208,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 322,
+        "max_checks": 15,
+        "max_extra_cm": 5840387,
+        "maximum": [
+          1800349,
+          1086019
+        ],
+        "p95_extra_cm": 2342403,
+        "p95_ratio": [
+          1873258,
+          1406365
+        ],
+        "shorter": 3526,
+        "shortest": 443,
+        "sum_checks": 47566,
+        "sum_cm": 27815495882,
+        "sum_extra_cm": 2754787935,
+        "users": 3526,
+        "within_105": 1244,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 315,
+        "max_checks": 16,
+        "max_extra_cm": 5822047,
+        "maximum": [
+          1797451,
+          1086019
+        ],
+        "p95_extra_cm": 2312951,
+        "p95_ratio": [
+          1029119,
+          778979
+        ],
+        "shorter": 3526,
+        "shortest": 461,
+        "sum_checks": 50736,
+        "sum_cm": 27753771478,
+        "sum_extra_cm": 2693063531,
+        "users": 3526,
+        "within_105": 1297,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 310,
+        "max_checks": 17,
+        "max_extra_cm": 5818492,
+        "maximum": [
+          163222,
+          98729
+        ],
+        "p95_extra_cm": 2283159,
+        "p95_ratio": [
+          12527514,
+          9513709
+        ],
+        "shorter": 3526,
+        "shortest": 473,
+        "sum_checks": 53506,
+        "sum_cm": 27710818535,
+        "sum_extra_cm": 2650110588,
+        "users": 3526,
+        "within_105": 1328,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 297,
+        "max_checks": 18,
+        "max_extra_cm": 5813227,
+        "maximum": [
+          1785299,
+          1086019
+        ],
+        "p95_extra_cm": 2261373,
+        "p95_ratio": [
+          2004323,
+          1532008
+        ],
+        "shorter": 3526,
+        "shortest": 485,
+        "sum_checks": 56536,
+        "sum_cm": 27663235048,
+        "sum_extra_cm": 2602527101,
+        "users": 3526,
+        "within_105": 1355,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 289,
+        "max_checks": 19,
+        "max_extra_cm": 5764266,
+        "maximum": [
+          1773491,
+          1086019
+        ],
+        "p95_extra_cm": 2219043,
+        "p95_ratio": [
+          12390513,
+          9513709
+        ],
+        "shorter": 3526,
+        "shortest": 490,
+        "sum_checks": 59634,
+        "sum_cm": 27614463911,
+        "sum_extra_cm": 2553755964,
+        "users": 3526,
+        "within_105": 1414,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 279,
+        "max_checks": 20,
+        "max_extra_cm": 5724082,
+        "maximum": [
+          1759217,
+          1086019
+        ],
+        "p95_extra_cm": 2198516,
+        "p95_ratio": [
+          889193,
+          686479
+        ],
+        "shorter": 3526,
+        "shortest": 507,
+        "sum_checks": 62744,
+        "sum_cm": 27573775228,
+        "sum_extra_cm": 2513067281,
+        "users": 3526,
+        "within_105": 1445,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      }
+    ],
+    "250m": [
+      {
+        "above_125": 1295,
+        "max_checks": 0,
+        "max_extra_cm": 7291683,
+        "maximum": [
+          101167,
+          51488
+        ],
+        "p95_extra_cm": 3505804,
+        "p95_ratio": [
+          1493311,
+          962947
+        ],
+        "shorter": 0,
+        "shortest": 122,
+        "sum_checks": 0,
+        "sum_cm": 29925203063,
+        "sum_extra_cm": 4864495116,
+        "users": 0,
+        "within_105": 416,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 1192,
+        "max_checks": 1,
+        "max_extra_cm": 7034426,
+        "maximum": [
+          1054069,
+          540624
+        ],
+        "p95_extra_cm": 3330748,
+        "p95_ratio": [
+          57853,
+          38052
+        ],
+        "shorter": 3239,
+        "shortest": 194,
+        "sum_checks": 3239,
+        "sum_cm": 29517857017,
+        "sum_extra_cm": 4457149070,
+        "users": 3239,
+        "within_105": 527,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 1013,
+        "max_checks": 2,
+        "max_extra_cm": 6869236,
+        "maximum": [
+          197745,
+          102172
+        ],
+        "p95_extra_cm": 2877112,
+        "p95_ratio": [
+          1918184,
+          1299907
+        ],
+        "shorter": 3394,
+        "shortest": 227,
+        "sum_checks": 6415,
+        "sum_cm": 29076657656,
+        "sum_extra_cm": 4015949709,
+        "users": 3394,
+        "within_105": 651,
+        "worst_pair": [
+          34443,
+          51501
+        ]
+      },
+      {
+        "above_125": 901,
+        "max_checks": 3,
+        "max_extra_cm": 6772676,
+        "maximum": [
+          197745,
+          102172
+        ],
+        "p95_extra_cm": 2750743,
+        "p95_ratio": [
+          8379206,
+          5772017
+        ],
+        "shorter": 3456,
+        "shortest": 254,
+        "sum_checks": 9757,
+        "sum_cm": 28861441946,
+        "sum_extra_cm": 3800733999,
+        "users": 3456,
+        "within_105": 765,
+        "worst_pair": [
+          34443,
+          51501
+        ]
+      },
+      {
+        "above_125": 746,
+        "max_checks": 4,
+        "max_extra_cm": 6560881,
+        "maximum": [
+          279139,
+          154464
+        ],
+        "p95_extra_cm": 2659814,
+        "p95_ratio": [
+          1739377,
+          1237008
+        ],
+        "shorter": 3474,
+        "shortest": 275,
+        "sum_checks": 12991,
+        "sum_cm": 28578113155,
+        "sum_extra_cm": 3517405208,
+        "users": 3474,
+        "within_105": 863,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 554,
+        "max_checks": 5,
+        "max_extra_cm": 6503878,
+        "maximum": [
+          161467,
+          90104
+        ],
+        "p95_extra_cm": 2616381,
+        "p95_ratio": [
+          2145086,
+          1546909
+        ],
+        "shorter": 3504,
+        "shortest": 324,
+        "sum_checks": 16459,
+        "sum_cm": 28353133091,
+        "sum_extra_cm": 3292425144,
+        "users": 3504,
+        "within_105": 991,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 455,
+        "max_checks": 6,
+        "max_extra_cm": 6383227,
+        "maximum": [
+          1930381,
+          1081248
+        ],
+        "p95_extra_cm": 2546411,
+        "p95_ratio": [
+          16775873,
+          12262259
+        ],
+        "shorter": 3509,
+        "shortest": 360,
+        "sum_checks": 19631,
+        "sum_cm": 28220167744,
+        "sum_extra_cm": 3159459797,
+        "users": 3509,
+        "within_105": 1051,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 397,
+        "max_checks": 7,
+        "max_extra_cm": 5995349,
+        "maximum": [
+          958031,
+          540624
+        ],
+        "p95_extra_cm": 2476924,
+        "p95_ratio": [
+          5548286,
+          4126069
+        ],
+        "shorter": 3510,
+        "shortest": 377,
+        "sum_checks": 22599,
+        "sum_cm": 28093493473,
+        "sum_extra_cm": 3032785526,
+        "users": 3510,
+        "within_105": 1123,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 360,
+        "max_checks": 8,
+        "max_extra_cm": 5938001,
+        "maximum": [
+          1908839,
+          1081248
+        ],
+        "p95_extra_cm": 2426100,
+        "p95_ratio": [
+          12931931,
+          9683367
+        ],
+        "shorter": 3518,
+        "shortest": 401,
+        "sum_checks": 25706,
+        "sum_cm": 27984780625,
+        "sum_extra_cm": 2924072678,
+        "users": 3518,
+        "within_105": 1155,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 328,
+        "max_checks": 9,
+        "max_extra_cm": 5879395,
+        "maximum": [
+          1818221,
+          1086019
+        ],
+        "p95_extra_cm": 2362590,
+        "p95_ratio": [
+          5014581,
+          3785438
+        ],
+        "shorter": 3522,
+        "shortest": 424,
+        "sum_checks": 28854,
+        "sum_cm": 27873777162,
+        "sum_extra_cm": 2813069215,
+        "users": 3522,
+        "within_105": 1215,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 313,
+        "max_checks": 10,
+        "max_extra_cm": 5822047,
+        "maximum": [
+          1790583,
+          1086019
+        ],
+        "p95_extra_cm": 2321945,
+        "p95_ratio": [
+          895159,
+          681065
+        ],
+        "shorter": 3523,
+        "shortest": 457,
+        "sum_checks": 32119,
+        "sum_cm": 27779100438,
+        "sum_extra_cm": 2718392491,
+        "users": 3523,
+        "within_105": 1262,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 300,
+        "max_checks": 11,
+        "max_extra_cm": 5818492,
+        "maximum": [
+          1782401,
+          1086019
+        ],
+        "p95_extra_cm": 2279197,
+        "p95_ratio": [
+          1226130,
+          941731
+        ],
+        "shorter": 3524,
+        "shortest": 491,
+        "sum_checks": 35130,
+        "sum_cm": 27680365478,
+        "sum_extra_cm": 2619657531,
+        "users": 3524,
+        "within_105": 1320,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 292,
+        "max_checks": 12,
+        "max_extra_cm": 5803274,
+        "maximum": [
+          1764501,
+          1086019
+        ],
+        "p95_extra_cm": 2237666,
+        "p95_ratio": [
+          468541,
+          361494
+        ],
+        "shorter": 3524,
+        "shortest": 505,
+        "sum_checks": 38199,
+        "sum_cm": 27610446004,
+        "sum_extra_cm": 2549738057,
+        "users": 3524,
+        "within_105": 1424,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 274,
+        "max_checks": 13,
+        "max_extra_cm": 5724082,
+        "maximum": [
+          1756319,
+          1086019
+        ],
+        "p95_extra_cm": 2194411,
+        "p95_ratio": [
+          642767,
+          499025
+        ],
+        "shorter": 3524,
+        "shortest": 529,
+        "sum_checks": 41410,
+        "sum_cm": 27546906002,
+        "sum_extra_cm": 2486198055,
+        "users": 3524,
+        "within_105": 1507,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 250,
+        "max_checks": 14,
+        "max_extra_cm": 5606859,
+        "maximum": [
+          2078317,
+          1294491
+        ],
+        "p95_extra_cm": 2165849,
+        "p95_ratio": [
+          174303,
+          136213
+        ],
+        "shorter": 3524,
+        "shortest": 558,
+        "sum_checks": 44374,
+        "sum_cm": 27490282813,
+        "sum_extra_cm": 2429574866,
+        "users": 3524,
+        "within_105": 1539,
+        "worst_pair": [
+          24136,
+          3594
+        ]
+      },
+      {
+        "above_125": 187,
+        "max_checks": 15,
+        "max_extra_cm": 5495538,
+        "maximum": [
+          4100632,
+          2596431
+        ],
+        "p95_extra_cm": 2137684,
+        "p95_ratio": [
+          21809389,
+          17436070
+        ],
+        "shorter": 3524,
+        "shortest": 573,
+        "sum_checks": 47379,
+        "sum_cm": 27417989790,
+        "sum_extra_cm": 2357281843,
+        "users": 3524,
+        "within_105": 1578,
+        "worst_pair": [
+          3594,
+          24136
+        ]
+      },
+      {
+        "above_125": 173,
+        "max_checks": 16,
+        "max_extra_cm": 5358724,
+        "maximum": [
+          4043791,
+          2596431
+        ],
+        "p95_extra_cm": 2074275,
+        "p95_ratio": [
+          7524656,
+          6038991
+        ],
+        "shorter": 3524,
+        "shortest": 590,
+        "sum_checks": 50303,
+        "sum_cm": 27368381906,
+        "sum_extra_cm": 2307673959,
+        "users": 3524,
+        "within_105": 1593,
+        "worst_pair": [
+          3594,
+          24136
+        ]
+      },
+      {
+        "above_125": 159,
+        "max_checks": 17,
+        "max_extra_cm": 5241501,
+        "maximum": [
+          7288509,
+          5073035
+        ],
+        "p95_extra_cm": 2036564,
+        "p95_ratio": [
+          6138271,
+          4970786
+        ],
+        "shorter": 3524,
+        "shortest": 596,
+        "sum_checks": 53225,
+        "sum_cm": 27316462353,
+        "sum_extra_cm": 2255754406,
+        "users": 3524,
+        "within_105": 1635,
+        "worst_pair": [
+          38500,
+          59023
+        ]
+      },
+      {
+        "above_125": 143,
+        "max_checks": 18,
+        "max_extra_cm": 5130180,
+        "maximum": [
+          6682019,
+          4759667
+        ],
+        "p95_extra_cm": 2012506,
+        "p95_ratio": [
+          297427,
+          242373
+        ],
+        "shorter": 3524,
+        "shortest": 603,
+        "sum_checks": 56081,
+        "sum_cm": 27272272890,
+        "sum_extra_cm": 2211564943,
+        "users": 3524,
+        "within_105": 1685,
+        "worst_pair": [
+          50955,
+          59023
+        ]
+      },
+      {
+        "above_125": 133,
+        "max_checks": 19,
+        "max_extra_cm": 5034754,
+        "maximum": [
+          569969,
+          408598
+        ],
+        "p95_extra_cm": 1957536,
+        "p95_ratio": [
+          1140838,
+          941731
+        ],
+        "shorter": 3524,
+        "shortest": 618,
+        "sum_checks": 58986,
+        "sum_cm": 27229841886,
+        "sum_extra_cm": 2169133939,
+        "users": 3524,
+        "within_105": 1735,
+        "worst_pair": [
+          53179,
+          59023
+        ]
+      },
+      {
+        "above_125": 127,
+        "max_checks": 20,
+        "max_extra_cm": 4959848,
+        "maximum": [
+          7068477,
+          5073035
+        ],
+        "p95_extra_cm": 1909505,
+        "p95_ratio": [
+          538262,
+          445669
+        ],
+        "shorter": 3524,
+        "shortest": 628,
+        "sum_checks": 61919,
+        "sum_cm": 27176652770,
+        "sum_extra_cm": 2115944823,
+        "users": 3524,
+        "within_105": 1797,
+        "worst_pair": [
+          38500,
+          59023
+        ]
+      }
+    ],
+    "500m": [
+      {
+        "above_125": 1314,
+        "max_checks": 0,
+        "max_extra_cm": 7291683,
+        "maximum": [
+          101167,
+          51488
+        ],
+        "p95_extra_cm": 3529582,
+        "p95_ratio": [
+          1028164,
+          661797
+        ],
+        "shorter": 0,
+        "shortest": 111,
+        "sum_checks": 0,
+        "sum_cm": 29960378019,
+        "sum_extra_cm": 4899670072,
+        "users": 0,
+        "within_105": 424,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 1108,
+        "max_checks": 1,
+        "max_extra_cm": 6917203,
+        "maximum": [
+          1054069,
+          540624
+        ],
+        "p95_extra_cm": 3342014,
+        "p95_ratio": [
+          1938106,
+          1287183
+        ],
+        "shorter": 3353,
+        "shortest": 176,
+        "sum_checks": 3353,
+        "sum_cm": 29475673998,
+        "sum_extra_cm": 4414966051,
+        "users": 3353,
+        "within_105": 589,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 959,
+        "max_checks": 2,
+        "max_extra_cm": 6772676,
+        "maximum": [
+          685673,
+          360416
+        ],
+        "p95_extra_cm": 2855688,
+        "p95_ratio": [
+          136915,
+          93566
+        ],
+        "shorter": 3466,
+        "shortest": 243,
+        "sum_checks": 6652,
+        "sum_cm": 29000516722,
+        "sum_extra_cm": 3939808775,
+        "users": 3466,
+        "within_105": 709,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 846,
+        "max_checks": 3,
+        "max_extra_cm": 6661355,
+        "maximum": [
+          168997,
+          90104
+        ],
+        "p95_extra_cm": 2709634,
+        "p95_ratio": [
+          569731,
+          402396
+        ],
+        "shorter": 3501,
+        "shortest": 298,
+        "sum_checks": 9960,
+        "sum_cm": 28712211347,
+        "sum_extra_cm": 3651503400,
+        "users": 3501,
+        "within_105": 807,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 666,
+        "max_checks": 4,
+        "max_extra_cm": 6420199,
+        "maximum": [
+          659305,
+          360416
+        ],
+        "p95_extra_cm": 2604837,
+        "p95_ratio": [
+          160638,
+          115271
+        ],
+        "shorter": 3512,
+        "shortest": 334,
+        "sum_checks": 13132,
+        "sum_cm": 28465637567,
+        "sum_extra_cm": 3404929620,
+        "users": 3512,
+        "within_105": 936,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 505,
+        "max_checks": 5,
+        "max_extra_cm": 6275672,
+        "maximum": [
+          279139,
+          154464
+        ],
+        "p95_extra_cm": 2529590,
+        "p95_ratio": [
+          16898939,
+          12352692
+        ],
+        "shorter": 3519,
+        "shortest": 350,
+        "sum_checks": 16433,
+        "sum_cm": 28257172337,
+        "sum_extra_cm": 3196464390,
+        "users": 3519,
+        "within_105": 1009,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 444,
+        "max_checks": 6,
+        "max_extra_cm": 6164351,
+        "maximum": [
+          35947,
+          20219
+        ],
+        "p95_extra_cm": 2463420,
+        "p95_ratio": [
+          206553,
+          153223
+        ],
+        "shorter": 3524,
+        "shortest": 371,
+        "sum_checks": 19530,
+        "sum_cm": 28123872892,
+        "sum_extra_cm": 3063164945,
+        "users": 3524,
+        "within_105": 1086,
+        "worst_pair": [
+          59869,
+          59870
+        ]
+      },
+      {
+        "above_125": 406,
+        "max_checks": 7,
+        "max_extra_cm": 5995349,
+        "maximum": [
+          156781,
+          90104
+        ],
+        "p95_extra_cm": 2416121,
+        "p95_ratio": [
+          16588108,
+          12415905
+        ],
+        "shorter": 3525,
+        "shortest": 388,
+        "sum_checks": 22693,
+        "sum_cm": 27992048813,
+        "sum_extra_cm": 2931340866,
+        "users": 3525,
+        "within_105": 1190,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      },
+      {
+        "above_125": 356,
+        "max_checks": 8,
+        "max_extra_cm": 5928672,
+        "maximum": [
+          920869,
+          545913
+        ],
+        "p95_extra_cm": 2386464,
+        "p95_ratio": [
+          16310077,
+          12460088
+        ],
+        "shorter": 3534,
+        "shortest": 430,
+        "sum_checks": 25966,
+        "sum_cm": 27862187591,
+        "sum_extra_cm": 2801479644,
+        "users": 3534,
+        "within_105": 1234,
+        "worst_pair": [
+          59869,
+          59870
+        ]
+      },
+      {
+        "above_125": 290,
+        "max_checks": 9,
+        "max_extra_cm": 5687516,
+        "maximum": [
+          902327,
+          545913
+        ],
+        "p95_extra_cm": 2265308,
+        "p95_ratio": [
+          3229123,
+          2496752
+        ],
+        "shorter": 3535,
+        "shortest": 471,
+        "sum_checks": 29142,
+        "sum_cm": 27726469530,
+        "sum_extra_cm": 2665761583,
+        "users": 3535,
+        "within_105": 1302,
+        "worst_pair": [
+          59869,
+          59870
+        ]
+      },
+      {
+        "above_125": 227,
+        "max_checks": 10,
+        "max_extra_cm": 5542989,
+        "maximum": [
+          7482368,
+          5073035
+        ],
+        "p95_extra_cm": 2215057,
+        "p95_ratio": [
+          9718965,
+          7638077
+        ],
+        "shorter": 3535,
+        "shortest": 505,
+        "sum_checks": 32185,
+        "sum_cm": 27619458534,
+        "sum_extra_cm": 2558750587,
+        "users": 3535,
+        "within_105": 1398,
+        "worst_pair": [
+          38500,
+          59023
+        ]
+      },
+      {
+        "above_125": 200,
+        "max_checks": 11,
+        "max_extra_cm": 5431668,
+        "maximum": [
+          673434,
+          461185
+        ],
+        "p95_extra_cm": 2160029,
+        "p95_ratio": [
+          5984113,
+          4756999
+        ],
+        "shorter": 3535,
+        "shortest": 535,
+        "sum_checks": 35278,
+        "sum_cm": 27518858667,
+        "sum_extra_cm": 2458150720,
+        "users": 3535,
+        "within_105": 1455,
+        "worst_pair": [
+          38500,
+          59023
+        ]
+      },
+      {
+        "above_125": 154,
+        "max_checks": 12,
+        "max_extra_cm": 5254382,
+        "maximum": [
+          669318,
+          461185
+        ],
+        "p95_extra_cm": 2116863,
+        "p95_ratio": [
+          1888877,
+          1526368
+        ],
+        "shorter": 3541,
+        "shortest": 552,
+        "sum_checks": 38469,
+        "sum_cm": 27434617116,
+        "sum_extra_cm": 2373909169,
+        "users": 3541,
+        "within_105": 1533,
+        "worst_pair": [
+          38500,
+          59023
+        ]
+      },
+      {
+        "above_125": 140,
+        "max_checks": 13,
+        "max_extra_cm": 5109855,
+        "maximum": [
+          1157385,
+          817196
+        ],
+        "p95_extra_cm": 2057109,
+        "p95_ratio": [
+          16580059,
+          13512226
+        ],
+        "shorter": 3541,
+        "shortest": 562,
+        "sum_checks": 41602,
+        "sum_cm": 27357444632,
+        "sum_extra_cm": 2296736685,
+        "users": 3541,
+        "within_105": 1583,
+        "worst_pair": [
+          53179,
+          59023
+        ]
+      },
+      {
+        "above_125": 126,
+        "max_checks": 14,
+        "max_extra_cm": 4998534,
+        "maximum": [
+          6682019,
+          4759667
+        ],
+        "p95_extra_cm": 2013609,
+        "p95_ratio": [
+          3642499,
+          2997200
+        ],
+        "shorter": 3547,
+        "shortest": 592,
+        "sum_checks": 44709,
+        "sum_cm": 27279212482,
+        "sum_extra_cm": 2218504535,
+        "users": 3547,
+        "within_105": 1705,
+        "worst_pair": [
+          50955,
+          59023
+        ]
+      },
+      {
+        "above_125": 114,
+        "max_checks": 15,
+        "max_extra_cm": 4923628,
+        "maximum": [
+          6809147,
+          4903176
+        ],
+        "p95_extra_cm": 1949471,
+        "p95_ratio": [
+          16315175,
+          13512226
+        ],
+        "shorter": 3547,
+        "shortest": 611,
+        "sum_checks": 47858,
+        "sum_cm": 27211500636,
+        "sum_extra_cm": 2150792689,
+        "users": 3547,
+        "within_105": 1752,
+        "worst_pair": [
+          53179,
+          59023
+        ]
+      },
+      {
+        "above_125": 97,
+        "max_checks": 16,
+        "max_extra_cm": 4909918,
+        "maximum": [
+          2236777,
+          1634392
+        ],
+        "p95_extra_cm": 1906782,
+        "p95_ratio": [
+          3885360,
+          3235961
+        ],
+        "shorter": 3547,
+        "shortest": 636,
+        "sum_checks": 50746,
+        "sum_cm": 27155227764,
+        "sum_extra_cm": 2094519817,
+        "users": 3547,
+        "within_105": 1817,
+        "worst_pair": [
+          53179,
+          59023
+        ]
+      },
+      {
+        "above_125": 82,
+        "max_checks": 17,
+        "max_extra_cm": 4896525,
+        "maximum": [
+          582955,
+          432697
+        ],
+        "p95_extra_cm": 1862487,
+        "p95_ratio": [
+          2699935,
+          2257898
+        ],
+        "shorter": 3548,
+        "shortest": 660,
+        "sum_checks": 53644,
+        "sum_cm": 27095524220,
+        "sum_extra_cm": 2034816273,
+        "users": 3548,
+        "within_105": 1885,
+        "worst_pair": [
+          50955,
+          59023
+        ]
+      },
+      {
+        "above_125": 79,
+        "max_checks": 18,
+        "max_extra_cm": 4843100,
+        "maximum": [
+          7946756,
+          5928055
+        ],
+        "p95_extra_cm": 1816343,
+        "p95_ratio": [
+          2798042,
+          2350943
+        ],
+        "shorter": 3549,
+        "shortest": 680,
+        "sum_checks": 56557,
+        "sum_cm": 27020343898,
+        "sum_extra_cm": 1959635951,
+        "users": 3549,
+        "within_105": 1969,
+        "worst_pair": [
+          4399,
+          59023
+        ]
+      },
+      {
+        "above_125": 71,
+        "max_checks": 19,
+        "max_extra_cm": 4751704,
+        "maximum": [
+          3368138,
+          2546391
+        ],
+        "p95_extra_cm": 1783396,
+        "p95_ratio": [
+          627163,
+          528947
+        ],
+        "shorter": 3549,
+        "shortest": 708,
+        "sum_checks": 59597,
+        "sum_cm": 26962648109,
+        "sum_extra_cm": 1901940162,
+        "users": 3549,
+        "within_105": 2023,
+        "worst_pair": [
+          39581,
+          59023
+        ]
+      },
+      {
+        "above_125": 61,
+        "max_checks": 20,
+        "max_extra_cm": 4607050,
+        "maximum": [
+          7799361,
+          5928055
+        ],
+        "p95_extra_cm": 1758667,
+        "p95_ratio": [
+          3823073,
+          3235961
+        ],
+        "shorter": 3549,
+        "shortest": 731,
+        "sum_checks": 62630,
+        "sum_cm": 26914139159,
+        "sum_extra_cm": 1853431212,
+        "users": 3549,
+        "within_105": 2059,
+        "worst_pair": [
+          4399,
+          59023
+        ]
+      }
+    ],
+    "full": [
+      {
+        "above_125": 1357,
+        "max_checks": 0,
+        "max_extra_cm": 7380779,
+        "maximum": [
+          674783,
+          350313
+        ],
+        "p95_extra_cm": 3592741,
+        "p95_ratio": [
+          1938709,
+          1237186
+        ],
+        "shorter": 0,
+        "shortest": 113,
+        "sum_checks": 0,
+        "sum_cm": 30038338573,
+        "sum_extra_cm": 4977630626,
+        "users": 0,
+        "within_105": 409,
+        "worst_pair": [
+          59869,
+          5627
+        ]
+      },
+      {
+        "above_125": 1200,
+        "max_checks": 1,
+        "max_extra_cm": 7006299,
+        "maximum": [
+          999451,
+          529250
+        ],
+        "p95_extra_cm": 3394790,
+        "p95_ratio": [
+          4102863,
+          2687885
+        ],
+        "shorter": 3286,
+        "shortest": 180,
+        "sum_checks": 3286,
+        "sum_cm": 29563814475,
+        "sum_extra_cm": 4503106528,
+        "users": 3286,
+        "within_105": 539,
+        "worst_pair": [
+          59870,
+          59869
+        ]
+      },
+      {
+        "above_125": 1025,
+        "max_checks": 2,
+        "max_extra_cm": 6861772,
+        "maximum": [
+          1982971,
+          1058500
+        ],
+        "p95_extra_cm": 2870751,
+        "p95_ratio": [
+          1884995,
+          1274082
+        ],
+        "shorter": 3428,
+        "shortest": 218,
+        "sum_checks": 6523,
+        "sum_cm": 29065819214,
+        "sum_extra_cm": 4005111267,
+        "users": 3428,
+        "within_105": 652,
+        "worst_pair": [
+          59870,
+          59869
+        ]
+      },
+      {
+        "above_125": 893,
+        "max_checks": 3,
+        "max_extra_cm": 6675984,
+        "maximum": [
+          1990729,
+          1091826
+        ],
+        "p95_extra_cm": 2687767,
+        "p95_ratio": [
+          925726,
+          652269
+        ],
+        "shorter": 3473,
+        "shortest": 251,
+        "sum_checks": 9888,
+        "sum_cm": 28703719537,
+        "sum_extra_cm": 3643011590,
+        "users": 3473,
+        "within_105": 763,
+        "worst_pair": [
+          59869,
+          59870
+        ]
+      },
+      {
+        "above_125": 646,
+        "max_checks": 4,
+        "max_extra_cm": 6509295,
+        "maximum": [
+          1969183,
+          1091826
+        ],
+        "p95_extra_cm": 2551480,
+        "p95_ratio": [
+          1579349,
+          1145396
+        ],
+        "shorter": 3499,
+        "shortest": 285,
+        "sum_checks": 13245,
+        "sum_cm": 28357965724,
+        "sum_extra_cm": 3297257777,
+        "users": 3499,
+        "within_105": 914,
+        "worst_pair": [
+          59869,
+          59870
+        ]
+      },
+      {
+        "above_125": 452,
+        "max_checks": 5,
+        "max_extra_cm": 6256050,
+        "maximum": [
+          217061,
+          121314
+        ],
+        "p95_extra_cm": 2445081,
+        "p95_ratio": [
+          16627389,
+          12262259
+        ],
+        "shorter": 3528,
+        "shortest": 307,
+        "sum_checks": 16662,
+        "sum_cm": 28112372337,
+        "sum_extra_cm": 3051664390,
+        "users": 3528,
+        "within_105": 992,
+        "worst_pair": [
+          59869,
+          59870
+        ]
+      },
+      {
+        "above_125": 375,
+        "max_checks": 6,
+        "max_extra_cm": 6111523,
+        "maximum": [
+          1871279,
+          1091826
+        ],
+        "p95_extra_cm": 2313721,
+        "p95_ratio": [
+          11217557,
+          8442791
+        ],
+        "shorter": 3532,
+        "shortest": 359,
+        "sum_checks": 19849,
+        "sum_cm": 27929410838,
+        "sum_extra_cm": 2868702891,
+        "users": 3532,
+        "within_105": 1080,
+        "worst_pair": [
+          59869,
+          59870
+        ]
+      },
+      {
+        "above_125": 336,
+        "max_checks": 7,
+        "max_extra_cm": 5853682,
+        "maximum": [
+          920869,
+          545913
+        ],
+        "p95_extra_cm": 2195977,
+        "p95_ratio": [
+          988561,
+          751298
+        ],
+        "shorter": 3532,
+        "shortest": 389,
+        "sum_checks": 23103,
+        "sum_cm": 27747218356,
+        "sum_extra_cm": 2686510409,
+        "users": 3532,
+        "within_105": 1211,
+        "worst_pair": [
+          59869,
+          59870
+        ]
+      },
+      {
+        "above_125": 274,
+        "max_checks": 8,
+        "max_extra_cm": 5709155,
+        "maximum": [
+          1615909,
+          1091826
+        ],
+        "p95_extra_cm": 2149288,
+        "p95_ratio": [
+          9765653,
+          7589508
+        ],
+        "shorter": 3542,
+        "shortest": 422,
+        "sum_checks": 26424,
+        "sum_cm": 27602045431,
+        "sum_extra_cm": 2541337484,
+        "users": 3542,
+        "within_105": 1308,
+        "worst_pair": [
+          59869,
+          59870
+        ]
+      },
+      {
+        "above_125": 209,
+        "max_checks": 9,
+        "max_extra_cm": 5596180,
+        "maximum": [
+          657662,
+          461185
+        ],
+        "p95_extra_cm": 2065995,
+        "p95_ratio": [
+          1559632,
+          1233019
+        ],
+        "shorter": 3543,
+        "shortest": 476,
+        "sum_checks": 29515,
+        "sum_cm": 27484336304,
+        "sum_extra_cm": 2423628357,
+        "users": 3543,
+        "within_105": 1370,
+        "worst_pair": [
+          38500,
+          59023
+        ]
+      },
+      {
+        "above_125": 164,
+        "max_checks": 10,
+        "max_extra_cm": 5356678,
+        "maximum": [
+          653546,
+          461185
+        ],
+        "p95_extra_cm": 1987538,
+        "p95_ratio": [
+          2162320,
+          1743607
+        ],
+        "shorter": 3543,
+        "shortest": 504,
+        "sum_checks": 32609,
+        "sum_cm": 27357942401,
+        "sum_extra_cm": 2297234454,
+        "users": 3543,
+        "within_105": 1481,
+        "worst_pair": [
+          38500,
+          59023
+        ]
+      },
+      {
+        "above_125": 129,
+        "max_checks": 11,
+        "max_extra_cm": 5204257,
+        "maximum": [
+          7068477,
+          5073035
+        ],
+        "p95_extra_cm": 1926733,
+        "p95_ratio": [
+          5885567,
+          4803107
+        ],
+        "shorter": 3545,
+        "shortest": 532,
+        "sum_checks": 35936,
+        "sum_cm": 27253764166,
+        "sum_extra_cm": 2193056219,
+        "users": 3545,
+        "within_105": 1605,
+        "worst_pair": [
+          38500,
+          59023
+        ]
+      },
+      {
+        "above_125": 94,
+        "max_checks": 12,
+        "max_extra_cm": 5059730,
+        "maximum": [
+          7066644,
+          5073035
+        ],
+        "p95_extra_cm": 1878675,
+        "p95_ratio": [
+          7068863,
+          5844995
+        ],
+        "shorter": 3545,
+        "shortest": 571,
+        "sum_checks": 38996,
+        "sum_cm": 27166272910,
+        "sum_extra_cm": 2105564963,
+        "users": 3545,
+        "within_105": 1699,
+        "worst_pair": [
+          38500,
+          59023
+        ]
+      },
+      {
+        "above_125": 83,
+        "max_checks": 13,
+        "max_extra_cm": 4873942,
+        "maximum": [
+          624958,
+          461185
+        ],
+        "p95_extra_cm": 1819131,
+        "p95_ratio": [
+          4642648,
+          3857229
+        ],
+        "shorter": 3546,
+        "shortest": 602,
+        "sum_checks": 42007,
+        "sum_cm": 27082734950,
+        "sum_extra_cm": 2022027003,
+        "users": 3546,
+        "within_105": 1770,
+        "worst_pair": [
+          38500,
+          59023
+        ]
+      },
+      {
+        "above_125": 77,
+        "max_checks": 14,
+        "max_extra_cm": 4729415,
+        "maximum": [
+          1348125,
+          1014607
+        ],
+        "p95_extra_cm": 1752200,
+        "p95_ratio": [
+          8873748,
+          7407367
+        ],
+        "shorter": 3546,
+        "shortest": 624,
+        "sum_checks": 44999,
+        "sum_cm": 27005940020,
+        "sum_extra_cm": 1945232073,
+        "users": 3546,
+        "within_105": 1840,
+        "worst_pair": [
+          38500,
+          59023
+        ]
+      },
+      {
+        "above_125": 61,
+        "max_checks": 15,
+        "max_extra_cm": 4577017,
+        "maximum": [
+          6715773,
+          5073035
+        ],
+        "p95_extra_cm": 1705798,
+        "p95_ratio": [
+          5832504,
+          4921051
+        ],
+        "shorter": 3546,
+        "shortest": 650,
+        "sum_checks": 47951,
+        "sum_cm": 26927047915,
+        "sum_extra_cm": 1866339968,
+        "users": 3546,
+        "within_105": 1919,
+        "worst_pair": [
+          38500,
+          59023
+        ]
+      },
+      {
+        "above_125": 45,
+        "max_checks": 16,
+        "max_extra_cm": 4432363,
+        "maximum": [
+          6709392,
+          5073035
+        ],
+        "p95_extra_cm": 1643084,
+        "p95_ratio": [
+          1333829,
+          1133753
+        ],
+        "shorter": 3546,
+        "shortest": 673,
+        "sum_checks": 51002,
+        "sum_cm": 26849083821,
+        "sum_extra_cm": 1788375874,
+        "users": 3546,
+        "within_105": 2009,
+        "worst_pair": [
+          38500,
+          59023
+        ]
+      },
+      {
+        "above_125": 29,
+        "max_checks": 17,
+        "max_extra_cm": 4340561,
+        "maximum": [
+          6600832,
+          5073035
+        ],
+        "p95_extra_cm": 1597141,
+        "p95_ratio": [
+          1762794,
+          1506301
+        ],
+        "shorter": 3546,
+        "shortest": 698,
+        "sum_checks": 53953,
+        "sum_cm": 26770472207,
+        "sum_extra_cm": 1709764260,
+        "users": 3546,
+        "within_105": 2096,
+        "worst_pair": [
+          38500,
+          59023
+        ]
+      },
+      {
+        "above_125": 12,
+        "max_checks": 18,
+        "max_extra_cm": 4249165,
+        "maximum": [
+          15553461,
+          12194627
+        ],
+        "p95_extra_cm": 1561952,
+        "p95_ratio": [
+          13504985,
+          11577066
+        ],
+        "shorter": 3547,
+        "shortest": 742,
+        "sum_checks": 57036,
+        "sum_cm": 26694335154,
+        "sum_extra_cm": 1633627207,
+        "users": 3547,
+        "within_105": 2202,
+        "worst_pair": [
+          3594,
+          59023
+        ]
+      },
+      {
+        "above_125": 5,
+        "max_checks": 19,
+        "max_extra_cm": 4104511,
+        "maximum": [
+          15461659,
+          12194627
+        ],
+        "p95_extra_cm": 1529567,
+        "p95_ratio": [
+          5468629,
+          4710864
+        ],
+        "shorter": 3547,
+        "shortest": 761,
+        "sum_checks": 59936,
+        "sum_cm": 26626030322,
+        "sum_extra_cm": 1565322375,
+        "users": 3547,
+        "within_105": 2253,
+        "worst_pair": [
+          3594,
+          59023
+        ]
+      },
+      {
+        "above_125": 3,
+        "max_checks": 20,
+        "max_extra_cm": 4012709,
+        "maximum": [
+          15378211,
+          12194627
+        ],
+        "p95_extra_cm": 1451269,
+        "p95_ratio": [
+          10006804,
+          8677379
+        ],
+        "shorter": 3547,
+        "shortest": 791,
+        "sum_checks": 62945,
+        "sum_cm": 26559924887,
+        "sum_extra_cm": 1499216940,
+        "users": 3547,
+        "within_105": 2330,
+        "worst_pair": [
+          3594,
+          59023
+        ]
+      }
+    ],
+    "individual": [
+      {
+        "above_125": 1314,
+        "max_checks": 0,
+        "max_extra_cm": 7291683,
+        "maximum": [
+          730242,
+          368753
+        ],
+        "p95_extra_cm": 3385699,
+        "p95_ratio": [
+          11577859,
+          7549959
+        ],
+        "shorter": 0,
+        "shortest": 102,
+        "sum_checks": 0,
+        "sum_cm": 30008032946,
+        "sum_extra_cm": 4947324999,
+        "users": 0,
+        "within_105": 376,
+        "worst_pair": [
+          37060,
+          38294
+        ]
+      },
+      {
+        "above_125": 1225,
+        "max_checks": 1,
+        "max_extra_cm": 7034426,
+        "maximum": [
+          267141,
+          137309
+        ],
+        "p95_extra_cm": 3229536,
+        "p95_ratio": [
+          1288271,
+          851366
+        ],
+        "shorter": 2827,
+        "shortest": 125,
+        "sum_checks": 2827,
+        "sum_cm": 29726260403,
+        "sum_extra_cm": 4665552456,
+        "users": 2827,
+        "within_105": 450,
+        "worst_pair": [
+          50955,
+          38294
+        ]
+      },
+      {
+        "above_125": 1192,
+        "max_checks": 2,
+        "max_extra_cm": 6923105,
+        "maximum": [
+          267141,
+          137309
+        ],
+        "p95_extra_cm": 3154630,
+        "p95_ratio": [
+          6311794,
+          4202941
+        ],
+        "shorter": 3197,
+        "shortest": 162,
+        "sum_checks": 5682,
+        "sum_cm": 29637320216,
+        "sum_extra_cm": 4576612269,
+        "users": 3197,
+        "within_105": 478,
+        "worst_pair": [
+          50955,
+          38294
+        ]
+      },
+      {
+        "above_125": 1162,
+        "max_checks": 3,
+        "max_extra_cm": 6848199,
+        "maximum": [
+          2069316,
+          1086019
+        ],
+        "p95_extra_cm": 3138548,
+        "p95_ratio": [
+          1923194,
+          1287183
+        ],
+        "shorter": 3299,
+        "shortest": 180,
+        "sum_checks": 8578,
+        "sum_cm": 29546511747,
+        "sum_extra_cm": 4485803800,
+        "users": 3299,
+        "within_105": 509,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 1051,
+        "max_checks": 4,
+        "max_extra_cm": 6807914,
+        "maximum": [
+          2065193,
+          1086019
+        ],
+        "p95_extra_cm": 2952518,
+        "p95_ratio": [
+          3523828,
+          2382119
+        ],
+        "shorter": 3376,
+        "shortest": 214,
+        "sum_checks": 11885,
+        "sum_cm": 29380393391,
+        "sum_extra_cm": 4319685444,
+        "users": 3376,
+        "within_105": 547,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 992,
+        "max_checks": 5,
+        "max_extra_cm": 6778578,
+        "maximum": [
+          2058868,
+          1086019
+        ],
+        "p95_extra_cm": 2906979,
+        "p95_ratio": [
+          6193328,
+          4212743
+        ],
+        "shorter": 3451,
+        "shortest": 226,
+        "sum_checks": 15606,
+        "sum_cm": 29205667572,
+        "sum_extra_cm": 4144959625,
+        "users": 3451,
+        "within_105": 601,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 953,
+        "max_checks": 6,
+        "max_extra_cm": 6703672,
+        "maximum": [
+          2043234,
+          1086019
+        ],
+        "p95_extra_cm": 2867425,
+        "p95_ratio": [
+          2961596,
+          2034645
+        ],
+        "shorter": 3460,
+        "shortest": 237,
+        "sum_checks": 18703,
+        "sum_cm": 29071728431,
+        "sum_extra_cm": 4011020484,
+        "users": 3460,
+        "within_105": 665,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 913,
+        "max_checks": 7,
+        "max_extra_cm": 6663387,
+        "maximum": [
+          2043234,
+          1086019
+        ],
+        "p95_extra_cm": 2829530,
+        "p95_ratio": [
+          10901794,
+          7549959
+        ],
+        "shorter": 3488,
+        "shortest": 254,
+        "sum_checks": 21776,
+        "sum_cm": 28978502815,
+        "sum_extra_cm": 3917794868,
+        "users": 3488,
+        "within_105": 714,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 839,
+        "max_checks": 8,
+        "max_extra_cm": 6662216,
+        "maximum": [
+          2043234,
+          1086019
+        ],
+        "p95_extra_cm": 2790759,
+        "p95_ratio": [
+          8770324,
+          6099523
+        ],
+        "shorter": 3493,
+        "shortest": 255,
+        "sum_checks": 25166,
+        "sum_cm": 28882622323,
+        "sum_extra_cm": 3821914376,
+        "users": 3493,
+        "within_105": 739,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 801,
+        "max_checks": 9,
+        "max_extra_cm": 6641998,
+        "maximum": [
+          2042956,
+          1086019
+        ],
+        "p95_extra_cm": 2730966,
+        "p95_ratio": [
+          8965403,
+          6327006
+        ],
+        "shorter": 3497,
+        "shortest": 272,
+        "sum_checks": 28310,
+        "sum_cm": 28775182669,
+        "sum_extra_cm": 3714474722,
+        "users": 3497,
+        "within_105": 754,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 743,
+        "max_checks": 10,
+        "max_extra_cm": 6503305,
+        "maximum": [
+          2042956,
+          1086019
+        ],
+        "p95_extra_cm": 2707416,
+        "p95_ratio": [
+          2977163,
+          2109671
+        ],
+        "shorter": 3508,
+        "shortest": 282,
+        "sum_checks": 31695,
+        "sum_cm": 28677186669,
+        "sum_extra_cm": 3616478722,
+        "users": 3508,
+        "within_105": 835,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 699,
+        "max_checks": 11,
+        "max_extra_cm": 6391984,
+        "maximum": [
+          184738,
+          98729
+        ],
+        "p95_extra_cm": 2678278,
+        "p95_ratio": [
+          13365039,
+          9507478
+        ],
+        "shorter": 3508,
+        "shortest": 297,
+        "sum_checks": 34649,
+        "sum_cm": 28616788506,
+        "sum_extra_cm": 3556080559,
+        "users": 3508,
+        "within_105": 853,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 652,
+        "max_checks": 12,
+        "max_extra_cm": 6317078,
+        "maximum": [
+          2027995,
+          1086019
+        ],
+        "p95_extra_cm": 2652589,
+        "p95_ratio": [
+          84391,
+          60249
+        ],
+        "shorter": 3513,
+        "shortest": 300,
+        "sum_checks": 38016,
+        "sum_cm": 28557126894,
+        "sum_extra_cm": 3496418947,
+        "users": 3513,
+        "within_105": 867,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 602,
+        "max_checks": 13,
+        "max_extra_cm": 6276793,
+        "maximum": [
+          2018154,
+          1086019
+        ],
+        "p95_extra_cm": 2637808,
+        "p95_ratio": [
+          861875,
+          617492
+        ],
+        "shorter": 3514,
+        "shortest": 306,
+        "sum_checks": 41183,
+        "sum_cm": 28489330003,
+        "sum_extra_cm": 3428622056,
+        "users": 3514,
+        "within_105": 892,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 574,
+        "max_checks": 14,
+        "max_extra_cm": 6247457,
+        "maximum": [
+          2006036,
+          1086019
+        ],
+        "p95_extra_cm": 2600997,
+        "p95_ratio": [
+          8356543,
+          6006015
+        ],
+        "shorter": 3520,
+        "shortest": 312,
+        "sum_checks": 44177,
+        "sum_cm": 28447390701,
+        "sum_extra_cm": 3386682754,
+        "users": 3520,
+        "within_105": 914,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 544,
+        "max_checks": 15,
+        "max_extra_cm": 6172551,
+        "maximum": [
+          2006036,
+          1086019
+        ],
+        "p95_extra_cm": 2571655,
+        "p95_ratio": [
+          8325176,
+          6006015
+        ],
+        "shorter": 3520,
+        "shortest": 317,
+        "sum_checks": 47522,
+        "sum_cm": 28397000696,
+        "sum_extra_cm": 3336292749,
+        "users": 3520,
+        "within_105": 918,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 490,
+        "max_checks": 16,
+        "max_extra_cm": 6132266,
+        "maximum": [
+          1985067,
+          1086019
+        ],
+        "p95_extra_cm": 2557863,
+        "p95_ratio": [
+          686549,
+          496900
+        ],
+        "shorter": 3523,
+        "shortest": 318,
+        "sum_checks": 50548,
+        "sum_cm": 28328350267,
+        "sum_extra_cm": 3267642320,
+        "users": 3523,
+        "within_105": 968,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 481,
+        "max_checks": 17,
+        "max_extra_cm": 6131095,
+        "maximum": [
+          1969433,
+          1086019
+        ],
+        "p95_extra_cm": 2539727,
+        "p95_ratio": [
+          212042,
+          154373
+        ],
+        "shorter": 3525,
+        "shortest": 324,
+        "sum_checks": 53879,
+        "sum_cm": 28286288586,
+        "sum_extra_cm": 3225580639,
+        "users": 3525,
+        "within_105": 1007,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 456,
+        "max_checks": 18,
+        "max_extra_cm": 6110877,
+        "maximum": [
+          1965310,
+          1086019
+        ],
+        "p95_extra_cm": 2520159,
+        "p95_ratio": [
+          1072441,
+          784018
+        ],
+        "shorter": 3525,
+        "shortest": 327,
+        "sum_checks": 56848,
+        "sum_cm": 28229252099,
+        "sum_extra_cm": 3168544152,
+        "users": 3525,
+        "within_105": 1039,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 435,
+        "max_checks": 19,
+        "max_extra_cm": 6070592,
+        "maximum": [
+          1958985,
+          1086019
+        ],
+        "p95_extra_cm": 2479120,
+        "p95_ratio": [
+          250781,
+          183849
+        ],
+        "shorter": 3528,
+        "shortest": 340,
+        "sum_checks": 60057,
+        "sum_cm": 28154969797,
+        "sum_extra_cm": 3094261850,
+        "users": 3528,
+        "within_105": 1068,
+        "worst_pair": [
+          5627,
+          59870
+        ]
+      },
+      {
+        "above_125": 401,
+        "max_checks": 20,
+        "max_extra_cm": 6069421,
+        "maximum": [
+          135371,
+          77232
+        ],
+        "p95_extra_cm": 2456932,
+        "p95_ratio": [
+          6354389,
+          4681718
+        ],
+        "shorter": 3528,
+        "shortest": 362,
+        "sum_checks": 63300,
+        "sum_cm": 28090829998,
+        "sum_extra_cm": 3030122051,
+        "users": 3528,
+        "within_105": 1101,
+        "worst_pair": [
+          59870,
+          5627
+        ]
+      }
+    ]
+  }
+}

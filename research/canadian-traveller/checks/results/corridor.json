@@ -1,0 +1,331 @@
+{
+  "full": true,
+  "panels": {
+    "forward2": {
+      "counts": {
+        "actions": 8,
+        "exhausted": 2,
+        "full_mesh_comparisons": 4,
+        "leaves": 8,
+        "no_plan": 1,
+        "promised": 2,
+        "routes": 4,
+        "thresholds": 4
+      },
+      "worst": null
+    },
+    "forward3": {
+      "counts": {
+        "actions": 2344,
+        "exhausted": 54,
+        "full_mesh_comparisons": 116,
+        "leaves": 1032,
+        "no_plan": 9,
+        "promised": 62,
+        "routes": 180,
+        "thresholds": 196,
+        "words": 1280
+      },
+      "worst": {
+        "L": 2,
+        "closed": [
+          2
+        ],
+        "directed": true,
+        "graph": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            1
+          ]
+        ],
+        "mean": "3",
+        "s": 0,
+        "slope": "1/2",
+        "t": 2
+      }
+    },
+    "forward4": {
+      "counts": {
+        "actions": 1769608,
+        "exhausted": 6058,
+        "full_mesh_comparisons": 15284,
+        "leaves": 442536,
+        "no_plan": 341,
+        "promised": 9226,
+        "routes": 40500,
+        "thresholds": 37844,
+        "words": 360960
+      },
+      "worst": {
+        "L": 4,
+        "closed": [
+          3
+        ],
+        "directed": true,
+        "graph": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            2
+          ],
+          [
+            2,
+            3,
+            1
+          ]
+        ],
+        "mean": "7",
+        "s": 0,
+        "slope": "3/4",
+        "t": 3
+      }
+    },
+    "forward5_unit": {
+      "counts": {
+        "actions": 16567398,
+        "exhausted": 23481,
+        "full_mesh_comparisons": 56578,
+        "leaves": 2933628,
+        "no_plan": 2471,
+        "promised": 33097,
+        "routes": 182250,
+        "thresholds": 155518,
+        "words": 1769664
+      },
+      "worst": {
+        "L": 3,
+        "closed": [
+          4
+        ],
+        "directed": true,
+        "graph": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            4,
+            1
+          ],
+          [
+            3,
+            4,
+            1
+          ]
+        ],
+        "mean": "5",
+        "s": 0,
+        "slope": "2/3",
+        "t": 4
+      }
+    },
+    "multigraphs": {
+      "counts": {
+        "actions": 10880503,
+        "exhausted": 1192,
+        "full_mesh_comparisons": 2530,
+        "leaves": 806552,
+        "promised": 2640,
+        "routes": 89237,
+        "thresholds": 19026,
+        "two_bit_comparisons": 1302,
+        "words": 300416
+      },
+      "worst": {
+        "L": 18,
+        "closed": [
+          2,
+          5
+        ],
+        "directed": true,
+        "graph": [
+          [
+            3,
+            0,
+            17
+          ],
+          [
+            3,
+            1,
+            8
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            3,
+            1,
+            8
+          ],
+          [
+            1,
+            0,
+            9
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            2,
+            10
+          ]
+        ],
+        "mean": "52",
+        "s": 3,
+        "slope": "17/18",
+        "t": 2
+      }
+    },
+    "shortest2": {
+      "counts": {
+        "actions": 16,
+        "exhausted": 4,
+        "full_mesh_comparisons": 8,
+        "leaves": 16,
+        "no_plan": 2,
+        "promised": 4,
+        "routes": 8,
+        "thresholds": 8
+      },
+      "worst": null
+    },
+    "shortest3": {
+      "counts": {
+        "actions": 3984,
+        "exhausted": 366,
+        "full_mesh_comparisons": 696,
+        "leaves": 2496,
+        "no_plan": 54,
+        "promised": 330,
+        "routes": 744,
+        "thresholds": 840,
+        "words": 2304
+      },
+      "worst": {
+        "L": 2,
+        "closed": [
+          2
+        ],
+        "directed": false,
+        "graph": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            1
+          ]
+        ],
+        "mean": "3",
+        "s": 0,
+        "slope": "1/2",
+        "t": 2
+      }
+    },
+    "shortest4": {
+      "counts": {
+        "actions": 2371320,
+        "exhausted": 96684,
+        "full_mesh_comparisons": 184176,
+        "leaves": 1050048,
+        "no_plan": 3324,
+        "promised": 87492,
+        "routes": 216240,
+        "thresholds": 245424,
+        "words": 979968
+      },
+      "worst": {
+        "L": 4,
+        "closed": [
+          1
+        ],
+        "directed": false,
+        "graph": [
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            3,
+            2
+          ]
+        ],
+        "mean": "7",
+        "s": 0,
+        "slope": "3/4",
+        "t": 2
+      }
+    }
+  },
+  "seed": 80549,
+  "total": {
+    "actions": 31595181,
+    "exhausted": 127841,
+    "full_mesh_comparisons": 259392,
+    "leaves": 5236316,
+    "no_plan": 6202,
+    "promised": 132853,
+    "routes": 529163,
+    "thresholds": 458860,
+    "two_bit_comparisons": 1302,
+    "words": 3414592
+  }
+}

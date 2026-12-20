@@ -1,0 +1,524 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{ONLINE ROUTING\quad / \quad THE PRICE OF A DISTANCE GUARANTEE}
+\usepackage{research}
+\hypersetup{pdftitle={How much must a traveller check to limit a detour?}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+
+\front{How much must a traveller check\\to limit a detour?}{On a road network with at most one closure, a traveller may ask about a road before reaching it. We minimize the worst cost of these checks under a travel limit that must hold separately in each possible world. An optimal policy chooses a simple path and checks a set of links before departure. We give a strongly polynomial algorithm for unit prices, including optimization of the distance factor. With arbitrary positive integer prices the budget decision on undirected networks is weakly NP-complete at each fixed rational factor strictly between one and three with no additive allowance. Both endpoints are easy. Allowing queries that cover three positions in two intervals makes even a unit cycle hard. We approximate the price while preserving every travel limit exactly. An offline study measures the tradeoff on two models of the same Puerto Rico roads.}
+
+\section{An information budget}
+In the network below, the short route uses a one-way approach to an exit. The traveller can see any closure on reaching its endpoint. If the exit is closed, that is already too late. One remote check suffices to use the short route whenever it is clear.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,
+ pt/.style={circle,draw=Night,fill=white,minimum size=7mm,inner sep=0pt}]
+\node[pt] (s) at (0,0) {$s$};
+\node[pt] (v) at (2.25,0) {$v$};
+\node[pt] (t) at (4.5,0) {$t$};
+\draw[->,Ocean] (s)--node[above]{$9$}(v);
+\draw[->,Clay] (v)--node[above]{$1$}(t);
+\draw[->,Slate] (s) to[bend right=30] node[below]{$16$}(t);
+\node[anchor=west,align=left,font=\sffamily\small,text=Night] at (5.25,-.36)
+ {Limit $1.5$ times optimum\quad one check\\[4pt]
+  Limit $1.6$ times optimum\quad zero checks};
+\end{tikzpicture}
+\end{center}
+
+\noindent With the second limit, use the direct road if open. If it is closed at $s$, the short route must be open. The check in the first case concerns the exit $v\to t$. Its status is unknown when committing to the short road.
+
+\topic{Model}
+A finite graph has $n$ vertices and $m$ physical links with positive rational lengths. A link permits travel in one direction or both, with a common status and length. Parallel links are distinct. The terminals are $s$ and $t$. The clear world and every single deletion preserving an $s$-to-$t$ path are possible. At each visited vertex, including $s$, all incident statuses are disclosed for free. A remote check of link $e$ gives its true status at price $q_e\ge0$ and takes no time. The status assignment is fixed.
+
+Write $d(u)$ for clear distance from $u$ to $t$, and $d_e(u)$ for that distance after deleting $e$ in every direction. Put $D=d(s)<\infty$ and $D_e=d_e(s)$. Our principal limits are $gD+B$ and $gD_e+B$ with $g\ge1$, $B\ge0$. The comparator knows the actual closure in advance. The traveller must obey the limit on every trip. We minimize worst-case total check price, breaking ties by distance on the clear input. If $s=t$, no travel or checks are needed.
+
+\newpage
+\section{An exact path formula}\label{sec:price}
+Let the finite distance limits be $C_0$ when clear and $C_e$ for every possible deletion. It suffices that
+\[
+ D\le C_0,\qquad \max\{C_0,D_e\}\le C_e \quad(D_e<\infty).
+\]
+A path $P$ of clear length at most $C_0$ reaches the tail $u$ of step $(u,e,v)$ at distance $L_u$. Call this step \emph{late} when
+\begin{equation}\label{eq:late}
+           D_e<\infty \quad\text{and}\quad L_u+d_e(u)>C_e.
+\end{equation}
+Equality is free. In particular, a step from $s$ on a simple path is never late. A possible failure with $d_e(u)=\infty$ is late at every visit to $u$.
+
+\begin{theorem}\label{thm:path}
+For arbitrary nonnegative check prices the minimum worst-case expenditure is
+\[
+ \min_{\substack{P:s\leadsto t\ \mathrm{simple}\\\len(P)\le C_0}}
+            \ \sum_{\substack{(u,e,v)\in P\\\mathrm{late}}} q_e .
+\]
+A shortest minimizer also gives the least clear distance at this expenditure. More generally the best clear distance at any check budget is the minimum length among the paths whose displayed sum fits it.
+\end{theorem}
+
+\begin{proof}
+Follow any policy in the clear world. For each vertex other than $s$ keep the incoming step on its first visit. These steps form a directed tree on the visited vertices since a parent was visited strictly earlier. Its $s$-to-$t$ path $P$ reaches each $u$ no later than the original walk first reached $u$, by induction in first-visit order.
+
+Take a late step $(u,e,v)$ on $P$. Before the first visit to $u$ neither endpoint has been visited, since $v$ was first visited from $u$. Unless the policy has already checked $e$, the world with $e$ alone closed looks exactly like the clear world through the move entering $u$. Even perfect information at that arrival leaves insufficient distance to finish. Thus each such $e$ forces a distinct check on the clear execution. This also handles detours made expressly to learn more.
+
+Conversely check all late links on $P$ before leaving $s$, stopping at the first closure. If any closure is learned, use a shortest surviving continuation. At $s$ this is feasible by hypothesis. A closure on $P$ first disclosed by travel is learned at the tail of an unpaid step, where~\eqref{eq:late} permits recovery. A closure off $P$ leaves the suffix available and $C_e\ge C_0$. The maximum spent on checks is attained in the clear world. Both objectives follow.
+\end{proof}
+
+The lower bound uses a path extracted from the walk. Summing local charges over an arbitrary walk could overcount links observed on earlier visits. The proof also covers randomization with almost-sure travel limits and worst expected check cost. With finitely many worlds, almost every tape satisfies every limit simultaneously. Average the lower bound on the clear input. For a hard budget on every tape the same argument gives the clear-distance tradeoff.
+
+\newpage
+\section{Computing the distance and price tradeoff}\label{sec:algorithm}
+Clear rational denominators when necessary. With integral lengths we may floor each finite limit. For the analysis of price complexity let prices be integers, keeping the original lengths separate. A direct implementation can run a reverse shortest-path search with each successive link deleted, retaining only the distances from $s$ and the link endpoints. It uses $O(m(m+n)\log(2+m+n))$ arithmetic operations and linear working space. Section~\ref{sec:many} addresses reuse across many trips.
+
+\topic{A label at a vertex}
+At $u$ store cumulative check price $j$ and clear length $L$. Start with $(0,0)$ at $s$. A step of length $w(e)$ creates the label
+\[
+          \big(j+q_e\mathbf 1_{\{\text{step is late at } L\}},\,L+w(e)\big).
+\]
+Discard it if the price exceeds a chosen integer budget $H$, or if the new length plus the clear remaining distance exceeds $C_0$. Even a zero-price check on a late step must be performed.
+
+Process the priority queue in increasing order of price, then length. Keep a label when its length is strictly smaller than that of every previously kept label at its vertex. Store its predecessor label to recover the route. The first kept label at $t$ gives the minimum price and the shortest length at that price. Continuing through budget $H$ gives every efficient pair, meaning one with no simultaneous weak improvement strict in at least one coordinate.
+
+\begin{proof}
+Both coordinates are nondecreasing along each extension. A discarded arrival has a no-later, no-dearer representative, except when the discarded prefix is already infeasible. Taking the same suffix from such a representative can only reduce charges since~\eqref{eq:late} is monotone in elapsed length. This proves dominance by induction along the suffix. A repeated vertex would have an earlier label along that very walk that dominates the return, so every kept prefix is simple. Theorem~\ref{thm:path} applies.
+\end{proof}
+
+There is at most one kept label per vertex and price. A lazy heap of candidate extensions therefore gives time
+\[
+   O\big((H+1)(m+n)\log(2+(H+1)(m+n))\big)
+\]
+after distance preprocessing. The space bound is the same without the logarithm. With unit prices take $H\le n-1$ since only simple paths are needed. For general integer prices a sum of the largest $\min\{m,n-1\}$ prices suffices, giving pseudopolynomial time.
+
+\topic{Why one weighted sum can miss the answer}
+Take internally disjoint one-way paths of two, three and four links, with lengths $20,19,10$. At $g=2$ and $B=0$, each link after the first requires a check. A budget of two selects the middle path. No nonnegative penalty per check added to distance selects it. To beat the short path requires a penalty of at least $9$, and to beat the long one requires a penalty of at most $1$.
+
+\newpage
+\section{Choosing the travel limit}
+
+\begin{theorem}\label{thm:ratio}
+With unit check prices, a fixed query budget and rational $B\ge0$, the least achievable $g\ge1$ is computable exactly in strongly polynomial time. Impossibility for every finite factor can be detected within the same bound.
+\end{theorem}
+\begin{proof}
+Suppose $s\ne t$. First run the budget test of Section~\ref{sec:algorithm} at $g=1$. If that fails, test arrival alone by dropping finite distance limits. Every departure with $D_e<\infty$ but $d_e(u)=\infty$ still requires a check. A path passing this test admits a finite factor because it has only finitely many possible finite recovery costs. Otherwise no finite factor works.
+
+Write $g_*>1$ for the unknown optimum in the remaining case. It is attained. Each simple path and choice of checked steps has a closed interval of feasible factors, possibly empty. There are finitely many such paths and choices.
+
+Use a decision procedure whose queue order and tie rule on given labels are independent of $g$. Every comparison involving $g$ has the form $g\ge r$ for a rational $r$ determined by the current labels, lengths and replacement distances. Indeed the tests compare a possible total distance $A$ with $gD'+B$ for a fixed finite $D'>0$, so $r=(A-B)/D'$. Handle infinities first.
+
+Simulate the decision procedure at a point immediately below $g_*$. To resolve $g\ge r$ answer yes when $r\le1$. For $r>1$, call the ordinary decision procedure at $r$ and answer yes precisely when that procedure declares $r$ infeasible. This implements $r<g_*$. The simulated run is finite by the same label bound. All comparisons agree with ordinary decisions for a sufficiently small common move to the left of $g_*$. Its final answer is therefore infeasible.
+
+If no threshold queried equalled $g_*$, every simulated comparison would also hold with the same truth value at $g_*$. This contradicts feasibility at $g_*$. The least queried feasible threshold is thus the answer. One ordinary call at that value recovers a witness.
+\end{proof}
+
+The number of operations after preprocessing is at most quadratic in the decision bound. For any fixed run the accepted lengths are simple prefix sums. Trial extensions, replacement distances and thresholds use sums of polynomially many input quantities and one division. Their encodings stay polynomial in the input size. The same simulation can minimize the additive allowance at fixed $g$.
+
+\topic{When no finite travel limit is imposed}
+For each vertex $u$ reaching $t$, write $M(u)$ for the links used by every $u$-to-$t$ path. A step from $u$ along $e$ requires payment precisely for $e\in M(u)\setminus M(s)$. These are static arc prices. One ordinary shortest-path search after identifying the sets solves this endpoint, even with unequal prices.
+
+\newpage
+\section{Where unequal prices become hard}\label{sec:hard}
+
+\begin{theorem}
+Set $B=0$ and allow positive integer lengths and check prices. For each fixed rational $1<g<3$, deciding whether a given check budget suffices is weakly NP-complete on simple undirected two-terminal series-parallel networks. The same holds on acyclic directed networks for every fixed rational $g>1$. In both reductions every single deletion preserves the clear optimum.
+\end{theorem}
+
+Membership in NP follows from Theorem~\ref{thm:path}. Section~\ref{sec:algorithm} gives pseudopolynomial time. For hardness use positive integers $a_1,\ldots,a_N$ and target $0<T\le A=\sum_i a_i$. We ask if a subset sums to $T$, the equality form of \href{https://www.cs.umd.edu/~gasarch/BLOGPAPERS/Karp.pdf}{Karp's knapsack problem}. Define
+\[
+ M=\max\{4NT,T/(g-1)\},\quad r=gM-(2N+1)T,\quad
+ K=N+1,\quad H=K(A-T)+N.
+\]
+Here $H$ is the check budget. For $1<g<3$ put $c=(3-g)M/4$. Join $s$ to $t$ by three internally disjoint branches. Two are two-edge paths with successive lengths $M-c,c$ and last-link price $H+1$. The third starts with a stem of length $r$ to $p_0$ and then $N$ stages in series ending at $p_N=t$. All unspecified prices are one.
+
+\begin{center}
+\begin{tikzpicture}[thick,pt/.style={circle,draw=Night,fill=white,minimum size=6.5mm,inner sep=0pt}]
+\node[pt] (a) at (0,0) {$p_{i-1}$};
+\node[pt] (b) at (4.6,0) {$p_i$};
+\node[pt] (x) at (2.3,1.32) {$x_i$};
+\draw[Ocean] (a)--node[above left]{$T$}(x);
+\draw[Clay] (x)--node[above right]{$T$}(b);
+\draw[Slate] (a)--node[below]{$2T+a_i$}(b);
+\node[anchor=west,align=left,font=\sffamily\small,text=Night] at (5.4,.52)
+  {Stage $i$\\[3pt]Check price $K a_i$ on $x_i p_i$};
+\end{tikzpicture}
+\end{center}
+
+All lengths are positive and can be scaled together to integers of polynomial encoding length. The third branch has minimum length $gM-T\ge M$. Hence the optimum stays $M$ in every world. On either short branch the last link would cost $H+1$ to check. Failing there unprepared costs $2(M-c)+M=(3+g)M/2>gM$. Neither branch fits both budgets.
+
+On the third branch, a traveller using $x_i$ must check its exit. Discovering a blockage there forces a return to $p_{i-1}$. Going forward via the direct stage then costs at least $gM-T+2T+a_i$ in total. Returning to $s$ and using a short branch costs at least $2r+M>gM$ because $(g+1)M>2(2N+1)T$. These cover every simple continuation after the forced return.
+
+\newpage
+Let $X$ sum the $a_i$ for the direct stages. The clear length $gM-T+X$ forces $X\le T$. The required exits cost $K(A-X)$, so integrality and $K>N$ force $X\ge T$. Conversely if $X=T$, precheck the chosen stage links. Besides the required exits, at most $N$ unit charges are needed. The stem is seen at $s$. This gives the desired policy.
+
+For a directed acyclic network orient all links forward and take $c=M/2$. Unchecked failures on either high-price final link or any selected stage exit now strand the traveller. The same argument applies to every fixed $g>1$.\hfill$\square$
+
+\topic{The endpoints}
+At $g=1$, $B=0$, every permitted clear path is shortest. Its arrival length at $u$ is $D-d(u)$, so charges are static on the shortest-path directed acyclic graph. Minimize them there. At $g\ge3$ on an undirected graph, follow a shortest clear path with no remote checks. On a closure retrace the open prefix to $s$ and then follow a shortest surviving path. Travel is at most $2D+D_e\le3D_e$.
+
+The zero additive allowance at the left endpoint matters. With $g=1$ and $B=T$ use just the series of $N$ triangles from Section~\ref{sec:hard} with exit prices $a_i$ and other prices one. A failure of either short link increases the optimum by $a_i$. Discovery at $x_i$ additionally wastes $2T$, so its exit must be checked. Discovery at the stage entrance incurs at most the prior delay above the informed optimum, including when a direct link fails. Thus clear slack $T$ and budget $A-T$ again force $X=T$, which also suffices. Scaling lengths by $1/T$ gives hardness at fixed $B=1$ for rational lengths.
+
+\section{Approximating the price without losing the guarantee}
+\begin{theorem}
+For binary rational prices and rational $0<\eps\le1$, one can find a policy that satisfies every distance limit and costs at most $(1+\eps)\OPT$ in time polynomial in the input size and $1/\eps$.
+\end{theorem}
+
+First allow only zero-price checks. A single earliest-arrival label at each vertex suffices since any earlier arrival preserves all free options. If this succeeds we are done. Otherwise binary-search the distinct positive prices for the smallest $b$ permitting success using only checks priced at most $b$, treating them as free. A check forbidden by the trial is unavailable even if the budget is otherwise large. There is a feasible trial since one can check the entire route. For $p=n-1$ we have
+\[
+                    b\le\OPT\le pb .
+\]
+Indeed at least one paid check costs at least $b$, and a feasible path in the threshold test uses at most $p$ checks.
+
+\newpage
+Try $G=b,2b,4b,\ldots$ through the last term at most $pb$. Set
+\[
+        \kappa=\eps G/p,\qquad
+        q'_e=\lfloor q_e/\kappa\rfloor,\qquad
+        H=\lfloor 2p/\eps\rfloor .
+\]
+Find a minimum rounded-price path through budget $H$, skipping infeasible trials. Re-evaluate each returned path at the original prices, including every late step even if its rounded charge is zero, and take the cheapest.
+
+One trial has $G\le\OPT<2G$. The true optimum then meets the rounded budget. A minimum rounded-price path at this guess has true charge at most
+\[
+       \kappa \sum_{\text{its late steps}}q'_e +p\kappa
+           \ \le\ \OPT+\eps G\ \le\ (1+\eps)\OPT.
+\]
+This proves the theorem. After replacement preprocessing we use a sort, $O(\log(m+1))$ single-label tests and $O(\log(n+1))$ searches with $O(n/\eps)$ price layers. The scaling idea is familiar from \href{https://doi.org/10.1287/moor.17.1.36}{Hassin's work on restricted shortest paths}. Here the price of taking an arc can depend on when we reach it. Only prices are rounded.\hfill$\square$
+
+\topic{Efficient tradeoffs}
+Call a price and clear length pair efficient if no path improves one coordinate without worsening the other. Even with three branches as in Section~\ref{sec:hard}, a full list can be exponentially long. Set $a_i=2^{i-1}$ and $T=A$ there. Price the final link of each short branch at $KA+N+1$. For every integer $X$ from zero to $A$ there is a unique selection of direct stages of that total value. Its length is $gM-T+X$ and its required price lies in
+\[
+                [K(A-X),\, K(A-X)+N].
+\]
+The length increases strictly and these intervals decrease strictly because $K>N$. Neither short branch can match any of these prices. All $2^N$ resulting pairs are efficient, even though the informed distance is unchanged by every single failure.
+
+\begin{corollary}
+For fixed limits one polynomial-size list suffices to approximate the price simultaneously at every clear length bound. For each feasible pair $(Q,L)$ the list contains a policy of price at most $(1+\eps)Q$ and clear length at most $L$. All world-specific limits hold without relaxation.
+\end{corollary}
+\begin{proof}
+Include the shortest zero-price solution if one exists. Use each distinct positive input price $b$ in turn, and apply the same guesses $G=2^i b\le pb$. Keep every efficient rounded goal label up through $H$, recording a path with its true price. For a positive-price comparison path take $b$ to be its largest late price. Its charge $Q$ satisfies $b\le Q\le pb$. One guess has $G\le Q<2G$. The comparison path fits that rounded budget, and a kept label has no larger rounded charge or length. Repricing adds at most $p\kappa=\eps G$ to the scaled rounded charge. A general feasible policy reduces to such a comparison path by Theorem~\ref{thm:path}.
+\end{proof}
+This is a direct construction of a \href{https://doi.org/10.1007/s10898-020-00951-7}{one-exact approximate Pareto set in the sense of Herzel et al.} Arrival-dependent prices are handled before the final comparison of labels.
+
+\newpage
+\section{Computing many directed replacement distances}\label{sec:many}
+Keep vertices reaching $t$ and take a reverse shortest-path tree rooted at $t$. For $u\ne t$ write $e(u)$ for its parent link, $A_u$ for its subtree including $u$, and
+\[
+    c(u,v)=w(e)+d(v)-d(u)\ge0,\quad
+    z=L_u+d(u)-D,\quad
+    \delta(u)=d_{e(u)}(u)-d(u).
+\]
+The excess $z$ starts at zero and increases by $c(u,v)$ on a move. In this section use the limits $gD+B$ and $gD_e+B$. Put $S=(g-1)D+B$ and discard $z>S$.
+
+A nonparent departure from $u$ has $d_e(u)=d(u)$ since its tree suffix avoids $e$. This also holds for a link permitting both directions, by simplicity of the suffix. Similarly $D_e=D$ unless $e$ is on the tree path from $s$. For a parent departure set $\Delta=D_{e(u)}-D$. If $\Delta$ is infinite, exclude that failure. Otherwise the step is late precisely when
+\[
+                        z+\delta(u)>S+g\Delta .
+\]
+
+\topic{Local replacement}
+To get $\delta(u)$, search from $u$ inside $A_u$ with nonnegative costs $c$, skipping $e(u)$. Charge the last arc out of $A_u$ as well. The first exit on any avoiding walk permits the remaining journey along the clear tree, at zero further reduced cost. Conversely every such exit admits this continuation. Take the least exit cost or infinity if no exit exists. Stop as soon as the queue cannot improve a known exit.
+
+\newpage
+\topic{Replacement from the source}
+For $e=e(u)$ on the tree path from $s$ let $v$ be the parent of $u$. Every $s$-to-$t$ walk avoiding $e$ has a first exit from $A_u$. The prefix to $u$ followed by local recovery gives the initial upper bound $\Delta\le\delta(u)$.
+
+Independently compute a forward shortest tree from $s$ with labels $a(x)$. Disregard vertices unreachable from $s$. For each exit $(x,f,y)$ from $A_u$ with $f\ne e$ form
+\[
+                     r(x,f,y)=a(x)+w(f)+d(y)-D.
+\]
+This is a lower bound via that exit. The value is attainable by an avoiding walk if the chosen forward prefix to $x$ avoids $e$. Call such a prefix good. The other prefixes are precisely those in the forward subtree of $v$ if its chosen incoming link is $e$, and none otherwise. Indeed $a(v)=a(u)+w(e)$, so a forward shortest path cannot traverse $e$ in reverse.
+
+For bad prefixes an optimistic bound may use the very link being deleted. Correct it by a reverse shortest-path search within $A_u$.
+\begin{enumerate}
+\item Seed each exit tail $x$ with the minimum $r(x,f,y)$ for its exits. Whenever a good prefix is reached, update the upper bound and stop expanding there.
+\item From a bad $x$, relax a predecessor arc $(p,h,x)$ with $h\ne e$ at cost
+\[
+                         a(p)+w(h)-a(x)\ge0 .
+\]
+Ignore labels no better than the current upper bound.
+\end{enumerate}
+Each label is a clear prefix cost plus a specific avoiding suffix cost minus $D$. Hence every good label is attainable, even if that clear prefix temporarily leaves $A_u$. On an optimal avoiding route, follow the prefix backwards from the first exit until a good vertex is reached, at latest $s$. Replacing the earlier part by its tree prefix cannot hurt. This proves exactness of the final upper bound including the case of no alternative.
+
+\topic{Sharing the work}
+Mark the union of the site paths to $t$ in the reverse tree. Each vertex gets its nearest marked ancestor, possibly itself. For each nonparent arc from $x$ to $y$ climb from the nearest marked ancestor of $x$ until the first ancestor whose subtree contains $y$. Append the arc to each preceding boundary list. Every ancestor in this climb is marked. An Euler numbering permits constant-time containment tests. This builds the lists in time linear in the network size and the number of entries, which can itself be quadratic.
+
+The independent implementation instead starts from the exits of each relevant subtree, propagating distances backwards within it with the failed link excluded. After reaching all relevant sources and the local tail it has the necessary replacement labels. This variant needs no forward-tree test.
+
+\newpage
+\section{Road segments and chains}\label{sec:aggregation}
+
+One-way segments can occur partway through an otherwise two-way street. To retain the original observation model, keep terminals and junctions, prune nonterminal trees, and group maximal physical degree-two chains. Keep parallel chains separate. Drop loops at a junction. A simple path between retained vertices cannot use a dropped tree, a return loop or a proper part of a chain. A complete chain permits precisely its end-to-end directions, but its component segments may require separate checks.
+
+\begin{proposition}\label{prop:raw}
+Consider a permitted direction of chain $A$ from $a$ to $b$. Write $\ell_j$ for the length from $a$ to the tail of segment $j$ in this direction. Let $D_A$ and $d_A(a)$ be the distances from $s$ and $a$ after removing the chain. If $D_A=\infty$ none of these deletions is possible. Otherwise the segment is free to leave unchecked exactly when the preceding chain prefix permits reverse travel and
+\[
+                   L_a+2\ell_j+d_A(a)\le gD_A+B .
+\]
+\end{proposition}
+\begin{proof}
+For retained endpoints the deletion of one segment has the same distance effect as deletion of the whole chain by simplicity. At the tail of the blocked segment the only route out goes back to $a$. A return journey, if permitted, costs $\ell_j$. From there a shortest recovery avoids the broken chain. Apply~\eqref{eq:late}.
+\end{proof}
+
+Store only the offsets whose preceding prefixes are reversible, including the first one-way segment's own tail. The free positions form a prefix. One binary search yields the exact count in its complement. This applies even when the chain is a nonparent departure, whose first segment is always free on a feasible simple path. Replacing a chain by a single status instead changes the information problem.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick]
+\draw[<->,Ocean] (0,0)--node[above]{$2$}(2,0);
+\draw[->,Clay] (2.32,0)--node[above]{$2$}(4.32,0);
+\draw[<->,Ocean] (4.64,0)--node[above]{$2$}(6.64,0);
+\draw[<->,Ocean] (6.96,0)--node[above]{$4$}(10.96,0);
+\foreach \x/\l in {-.15/a,2.16/x,4.48/y,6.80/z,11.11/b}
+ \node[below=.07cm] at (\x,0) {$\l$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Take $a=s$, $b=t$ and a separate direct two-way link of length $16$. At $g=5/4$, $B=0$, discovering the second segment closed at $x$ costs $2+2+16=20$, exactly the limit in its world. Discovery at $y$ or $z$ would strand the traveller. The chain therefore needs two checks if used. A limit of $6/5$ requires three. The clear cap rules out the direct link at either factor.
+
+\newpage
+\section{What if one check covers an entire street?}\label{sec:group}
+
+The measurement unit matters. Consider a service reporting whether \emph{all} segments in a chosen interval of an uninterrupted chain are open. A negative answer need not indicate which segment failed. Split at all retained terminals, including those of degree two. Each interval belongs to one resulting chain. Intervals and their nonnegative prices are specified in advance. Assume they include individual segments. Keep the original free disclosures and the same at-most-one closure promise on original segments.
+
+\begin{theorem}\label{thm:interval}
+For each step on a simple path of chains, charge the minimum price of intervals covering its late suffix of segments from Proposition~\ref{prop:raw}. The minimum total charge under the clear travel limit is the exact worst-case query price, even with adaptive interval checks.
+\end{theorem}
+\begin{proof}
+Extract the first-visit path on the original graph. For each late segment there must be a prior check containing it, since every other check has the same answer in its single-deletion world. Hence the checks for that chain cover the required suffix. No interval is shared by two chains. Summing the lower bounds is valid.
+
+Buy a minimum cover for each chain used and check it before departure, stopping on any negative answer. Such an answer locates the broken chain. Deleting it gives an informed shortest route for every possible location of the single failure within it. If all answers are positive, every late segment is open. The proof of Theorem~\ref{thm:path} gives the travel bound.
+\end{proof}
+
+Number a chain's segments $1,\ldots,m_A$ in traversal order. For an interval $[i,j]$ with price $q_{ij}$ put
+\[
+     U(m_A+1)=0,\qquad
+     U(k)=\min_{i\le k\le j}\{q_{ij}+U(j+1)\},
+\]
+using only offered intervals. Any cover needs an interval containing $k$ and additional intervals covering the positions after its end. Conversely those purchases suffice. A later arrival can only expand the late suffix, so its minimum cover price is nondecreasing. Section~\ref{sec:algorithm} therefore applies to these chain charges, with up to one charge per chain.
+
+\topic{Why stop at a junction?}
+Suppose the only choices are two disjoint one-way routes, each with a possible failure on its last link. A negative answer on the union of the two last links cannot tell the traveller which route survives. The upper-bound proof needs the common recovery route for every location covered by the check.
+
+If every interval of at most $h$ consecutive segments costs one check and longer intervals are unavailable, a suffix of size $q$ costs $\lceil q/h\rceil$. A rule based on metric length can instead cap the total length of an interval, always retaining singletons. With unit prices take the longest allowed interval beginning at the first uncovered position and repeat. Every possible first purchase stops no farther and leaves at least as much to cover.
+
+\newpage
+\section{When a single report covers separated locations}
+A query can cover any specified set of positions within one chain and still have a common recovery after a negative answer. The proof of Theorem~\ref{thm:interval} then applies with the corresponding set cover price. Which such prices are easy to compute?
+
+\topic{Pairs}
+For a required suffix $L$ let $a_i$ be the cheapest report containing position $i$, even if it also covers a position outside $L$. Suppose each report covers at most two positions. Start with $\sum_{i\in L}a_i$. On vertex set $L$, give each available pair $\{i,j\}$ weight $a_i+a_j-q_{ij}$ using its cheapest offered price. Subtract the weight of a maximum-weight matching, allowing the empty matching. This is polynomial by \href{https://www.math.u-szeged.hu/~hajnal/courses/MSc_Optimalizalas/Edmonds.pdf}{Edmonds' algorithm}.
+
+To see exactness, assign every required position to one purchased report covering it. The reports assigned two positions form a matching, and each single assignment costs at least $a_i$. Conversely buy the matched reports and a cheapest containing report for every unmatched position, merging duplicates. For unit prices the answer is $|L|$ minus the maximum matching size. Thus unit-price optimization remains polynomial.
+
+\begin{theorem}
+For every fixed rational $1\le g<3$ and $B=0$, the check budget problem is strongly NP-complete on an undirected cycle with unit lengths and unit check prices when a report may cover three positions in at most two intervals of one chain. Singletons are available. Every deletion preserves the clear optimum.
+\end{theorem}
+\begin{proof}
+Use vertex cover with $M$ edges, maximum degree three and budget $k<M$. Order its edges with two incident edges consecutive at each degree-three vertex. Pair the odd-degree vertices by dummy edges, allowing parallel edges. In each resulting component cut an Euler circuit at a dummy edge if present, delete the dummy edges and concatenate the lists. At a degree-three vertex one of the two transitions uses two original edges and survives the cut.
+
+Put $\beta=(3-g)/2$ and $D=\lfloor M/\beta\rfloor+1$. Join $s$ to $t$ by two disjoint chains of $D$ unit links each. Failure at offset $j$ on either costs $D+2j$ including the prefix. Each chain has exactly
+\[
+       D-1-\lfloor(g-1)D/2\rfloor=\lceil\beta D\rceil-1=M
+\]
+late positions, since $M<\beta D\le M+1$. Label the first chain's late positions by the ordered edges. Offer one report per nonisolated vertex covering its incident edges. Each uses at most two intervals. A singleton on the suffix can be replaced at equal cost by either endpoint's report. The second chain costs $M$ checks. Thus the check budget $k$ suffices precisely for a vertex cover of size at most $k$. The instance size is linear for fixed $g$. A path and its cover certify membership in NP.
+\end{proof}
+
+\topic{Source problem}
+For completeness, from a 3-SAT instance with at least one clause, give each variable with $r>0$ occurrences an alternating cycle of $2r$ signed vertices, one pair per occurrence. Use a single edge for $r=1$. Make a triangle per clause and join each triangle vertex to the corresponding occurrence vertex of its literal's sign. The degree bound is three. Budget $\sum r$ plus twice the number of clauses is below the number of edges. It forces one whole parity in each variable gadget and exactly two vertices per triangle. The omitted triangle vertex requires its literal's sign selected. Interpreting the selected parity as true proves both directions.
+
+
+\newpage
+\section{Searching the road network efficiently}
+For a fixed target, give each permitted chain traversal $a$ a lower charge $b(a)$ equal to the number of raw positions from which a closure would make local recovery impossible. For single-link accounting it is just the indicator of $d_e(u)=\infty$. For interval accounting use the price of covering these positions. They form a suffix.
+
+\topic{A constant that helps the search}
+For a chain whose deletion violates the survival promise, temporarily charge the minimum price of covering all positions in its compulsory direction. Every simple path must use each such chain exactly once. Its direction is fixed. If two paths used opposite directions, concatenating the first prefix with the second suffix at a shared endpoint would avoid the chain. Its local replacement is also impossible by the same splicing argument. Thus each simple path receives the same artificial surcharge. Add it to every budget and incumbent price before pruning. Subtract it when reporting results. All traversal charges now dominate the source-independent $b$.
+
+Compute $X(u)$, the minimum sum of $b$ along a suffix from $u$ to $t$. Use a reverse shortest-path search. In the absence of a distance limit this minimum, after subtracting the constant at $s$, is the exact arrival-only price.
+
+\topic{Queue order}
+Process labels in increasing order of $(j+X(u),z)$, where $j$ includes any artificial charges and $z$ is the current excess. The first coordinate never decreases because $X(u)\le b(a)+X(v)$ for any step from $u$ to $v$. Neither does the second. At the same vertex this is the order of Section~\ref{sec:algorithm}. The same dominance test works, and at $t$ the first coordinate equals the full charge. To get more options, continue taking strictly shorter goal arrivals within the allowed price range.
+
+\topic{Pruning}
+For any $K>0$ also compute reverse distances $F_K$ with step lengths $c+K b$. Any suffix with additional charge $p'$ and additional excess $z'$ must have
+\[
+             z'+Kp'\ \ge\ F_K(u).
+\]
+For unit queries and cap $S$ this implies $p'\ge\lceil(F_K(u)+z-S)/K\rceil$. For a total price budget $H$ it implies $z+z'\ge z+F_K(u)-K(H-j)$. These are tests against an incumbent or a budget. We keep the priority queue order independent of these extra bounds. The study used $K=50{,}000$ and $250{,}000$ centimetres.
+
+\topic{A different implementation}
+A second program orders the heap by clear length already spent plus $d(u)$, then price. It keeps only strict decreases in price at a given vertex. Its two coordinates again never decrease on extension. It needs neither the artificial surcharge nor the extra lower bounds. Recording the shortest route and successive improvements gives all efficient pairs after removing a possible dominated tie at the initial distance.
+
+\newpage
+\section{Proof checking and independent small cases}
+
+\topic{History certificates}
+\code{formal/Deadline.lean} uses an inductive relation called \code{Trace}. It records a history in the clear world with paid checks interspersed among moves, including repeated visits. Right after a move, but \emph{before} the new disclosures, every possible failure still hidden at departure must admit a continuation avoiding the failed link and meeting its own limit.
+
+This condition is necessary for any successful policy. Otherwise a still indistinguishable failure produces an arrival from which even perfect information cannot suffice. It is also sufficient. Follow the history until the first disclosure of a closure, then take a surviving recovery. At a visited vertex the last arrival has certified that recovery for every failure still possible there. At the source use $C_e\ge D_e$. Repeated checks can be skipped. Once the sole failure is known, all remaining links are open.
+
+The theorem \code{Deadline.path_iff} gives equivalence at every price budget between such a history and a simple path charged at the late departures. \code{Trace.compress} provides a path using a subset of the checks and no greater distance. \code{Plan.success} realizes each path's charged set. This includes physical links permitting opposite directions. Lean 4.33.1 accepted all ten theorems. The certificate theorem uses natural numbers and a specified set of possible failures. The policy interpretation above, distance specialization, algorithms and implementation remain separate.
+
+\topic{Searching the information states}
+A separate small-network solver keeps the vertex, the statuses ruled out as the sole failure, travel and price. On a move it tests every remaining possible failure at the arrival vertex before removing incident links. Checks are allowed anywhere and detours are unrestricted. Independent Floyd-Warshall tables give recovery lengths. A second search minimizes the largest required factor along such a history at a fixed check budget.
+
+The first family has all six unordered pairs of four vertices. The second has the five slots $01,01,12,12,02$ on three vertices. A slot may be absent, directed either way or two-way. Lengths in order are $3,1,7,2,5,1$, truncating as needed. The two families give 5,120 networks and 41,920 reachable ordered terminal pairs. The exact price and clear-distance comparisons used $(g,B)$ equal to $(1,0),(5/4,1),(2,0),(3,0)$ with unit and nonuniform prices. The separate factor tests used the pairs (budget, additive allowance) $(0,0),(1,0),(0,1)$.
+
+All 335,360 price comparisons and 125,760 factor comparisons agreed, including 192 impossible factor tests. All 167,680 approximation checks at $\eps=1/3$ passed and all 3,002,304 simulated policy executions met their limits. No rounding loss occurred in those families. A separate regression in \code{tests/test_deadline.py} exhibits positive loss. These finite tests do not establish the general results.
+
+\newpage
+\section{A road study on Puerto Rico}\label{sec:pr}
+
+\topic{What the experiment measures}
+With a budget of five individual checks and $g=2$, can a traveller leave on a route that guarantees the distance limit even if one road is closed? The answer in the primary model is yes for 3,152 of 3,660 ordered trips. For the other 508 trips, no adaptive strategy with this budget can give that guarantee under the stated assumptions.
+
+\topic{Roads and destinations}
+The offline network comes from \href{https://download.geofabrik.de/north-america/us/puerto-rico/puerto-rico-180101.osm.pbf}{Geofabrik's 1 January 2018 Puerto Rico extract}. Road data \textcopyright{} \href{https://www.openstreetmap.org/copyright}{OpenStreetMap contributors}, \href{https://opendatacommons.org/licenses/odbl/1-0/}{ODbL 1.0}. Use selected motor-road classes with static access and direction flags, including one-way roads. The filter omits turn restrictions, barriers on nodes and conditional access. Segment lengths are WGS84 geodesic distances rounded to centimetres, with a minimum of one centimetre.
+
+Of the \href{https://www.hydroshare.org/resource/56cd16e529e14f7dbf26016374d8df9f/}{historical hospital inventory}, take general acute-care sites west of $65.6^\circ$ W with recorded open status, excluding unverified locations. The 62 included sites snap to 61 distinct road vertices. Exclude the site offsets. Test all $61\cdot60$ ordered pairs of distinct vertices with equal weight. The inventory supplies points of interest only. No historical closure reports enter the failure model.
+
+\topic{Primary observation model}
+The input has 984,579 vertices and 1,019,101 physical segments between consecutive map nodes. Directions share status. There is an all-clear world and at most one closed segment. Across all trips this gives
+\[
+   3660\,(1{,}019{,}101+1)-24{,}627=3{,}729{,}888{,}693
+\]
+feasible trip and world combinations, excluding precisely those that disconnect the source from its destination. This is a count implied by the model. The optimizer works with replacement distances and does not simulate billions of drives.
+
+Strip leaves outside the terminals and omit returning loops and irrelevant components. The remaining chain representation has 61,067 vertices and 94,259 chains, covering 572,680 original segments. The longest chain by count contains 421 segments. The timing and reversal test of Proposition~\ref{prop:raw} still applies at each segment.
+
+\topic{What counts as a saving}
+The baseline chooses one clear shortest route with fixed tie breaking and buys its necessary checks. The optimizer minimizes checks first and clear distance second. All prices are one, $B=0$. We sum separate worst-case check counts, without sharing answers among trips. A ratio in the tables is clear length divided by the informed clear distance for the same trip. We average these ratios directly. A 95th percentile is the observation of rank 3,477 in increasing order.
+
+\newpage
+\subsection{The distance paid for fewer checks}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Total checks} & \multicolumn{3}{c}{Minimum checks per trip} & Mean clear\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Limit & Shortest path & Optimal & Zero & 95th pct. & Max. & ratio\\
+\midrule
+$1$     & 5,268,777 & 5,268,777 & 2     & 3,274 & 4,266 & 1.000\\
+$1.05$  & 2,634,865 & 1,908,488 & 3     & 1,003 & 1,320 & 1.024\\
+$1.10$  & 2,084,726 & 902,317   & 7     & 531 & 893 & 1.054\\
+$1.25$  & 1,755,873 & 166,952   & 248   & 126 & 471 & 1.140\\
+$1.5$   & 1,713,765 & 33,425    & 1,351 & 38 & 184 & 1.236\\
+$\mathbf 2$ & \textbf{1,709,183} & \textbf{8,018} & \textbf{2,158} & \textbf{11} & \textbf{73} & \textbf{1.322}\\
+$3$     & 1,709,112 & 4,077 & 2,406 & 6 & 50 & 1.416\\
+Arrival & 1,709,110 & 3,377 & 2,467 & 6 & 15 & 1.471\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Zero counts trips requiring no remote check. Arrival means that travel has no finite distance limit. Even then, 1,193 trips require information before a commitment on a one-way road. Purely reversible networks would have zero in that last group.
+
+At $g=2$ the total number of checks falls by 99.53\%. The improvement costs distance. Every one of the 3,555 strictly improved trips takes a longer clear route. The mean increase across all trips is 19.95 km, the median ratio is 1.292, and the 95th percentile is 1.749. On 821 trips the increase exceeds 50\%.
+
+\begin{center}
+\begin{tikzpicture}[x=.108cm,y=.63cm,every node/.style={font=\sffamily\small}]
+\node[anchor=west,font=\sffamily\bfseries\small,text=Night] at (0,6.3) {Trips meeting the limit with at most five individual checks};
+\foreach \y/\lab/\a/\b in {5/1.25/410/3339,4/1.5/2077/3651,3/2/3152/3660,2/3/3440/3660,1/Arrival/3471/3660}{
+ \node[anchor=east,text=Slate] at (-1,\y) {\lab};
+ \fill[Mist] (0,\y-.30) rectangle (100,\y+.30);
+ \fill[Ocean] (0,\y+.015) rectangle ({\a/36.6},\y+.30);
+ \fill[Clay] (0,\y-.30) rectangle ({\b/36.6},\y-.015);
+ \node[anchor=west,font=\sffamily\scriptsize,text=Ocean] at (101,\y+.18) {\a};
+ \node[anchor=west,font=\sffamily\scriptsize,text=Clay] at (101,\y-.18) {\b};
+}
+\fill[Ocean] (0,0) rectangle (3,.33);
+\node[anchor=west,text=Night,font=\sffamily\footnotesize] at (4,.16) {One status per original segment};
+\fill[Clay] (57,0) rectangle (60,.33);
+\node[anchor=west,text=Night,font=\sffamily\footnotesize] at (61,.16) {One per compressed link};
+\end{tikzpicture}
+\end{center}
+
+\topic{A different observation model}
+On a separate compressed map with 62,064 vertices and 95,257 links, each link has a single status disclosed at its endpoints. Extra vertices near candidate historical reports are retained. This changes which failures are possible, when they are revealed and the unit being counted. Clear distances agree for all 3,660 pairs. At $g=2$ the totals are 98,706 and 551, with 3,208 zero-check trips and a maximum of four. The mean clear ratio is 1.205. Every trip now fits the five-check budget. The difference is material even when the baseline route lengths are unchanged.
+
+\newpage
+\subsection{A short trip with a limited number of checks}
+Here we keep the same original segments and the same factor of two. For trip $i$ write $q_i$ for the minimum number of checks. We change the objective to the shortest clear trip at a given budget. We break ties in favour of fewer checks. Prices are the actual checks needed by a returned plan.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & Trips & Mean & \multicolumn{2}{c}{Mean clear ratio} & Shorter & Mean km\\
+\cmidrule(lr){4-5}
+Budget & feasible & checks & At $q_i$ & At budget & trips & saved\\
+\midrule
+$q_i$    & 3,660 & 2.19 & 1.322 & 1.322 & 0 & 0.00\\
+$q_i+1$  & 3,660 & 2.90 & 1.322 & 1.298 & 2,581 & 1.02\\
+$q_i+2$  & 3,660 & 3.57 & 1.322 & 1.288 & 3,009 & 1.44\\
+$q_i+5$  & 3,660 & 6.20 & 1.322 & 1.264 & 3,391 & 2.60\\
+$q_i+10$ & 3,660 & 10.56 & 1.322 & 1.216 & 3,477 & 5.44\\
+$q_i+20$ & 3,660 & 19.54 & 1.322 & 1.156 & 3,523 & 9.14\\
+\midrule
+0  & 2,158 & 0.00 & 1.277 & 1.277 & 0 & 0.00\\
+1  & 2,487 & 0.73 & 1.287 & 1.271 & 1,495 & 0.98\\
+2  & 2,843 & 1.44 & 1.292 & 1.271 & 1,969 & 1.29\\
+5  & 3,152 & 4.09 & 1.305 & 1.261 & 2,765 & 2.47\\
+10 & 3,448 & 8.53 & 1.316 & 1.233 & 3,218 & 4.98\\
+20 & 3,622 & 17.65 & 1.320 & 1.169 & 3,475 & 8.84\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every comparison within a row uses the same feasible trips. The lower half changes that population between rows. In particular a fixed budget of five has a slightly smaller mean ratio than allowing five extra checks per trip, even though it permits fewer choices on every trip. This illustrates selection by feasibility.
+
+\topic{Verification}
+The primary implementation uses the price-first search. An independent C++ program used length-first labels, a separate replacement calculation and the same frozen chain data. Across the two observation models, all 58,560 optimal price and clear-length pairs matched. The program replayed all 117,120 baseline and selected paths, including the ordered identifiers of their queries. At factor two a separate comparison covered 46,166 efficient original points and 50,237 compressed points through $q_i+20$. All matched. A full compressed or original sweep still shares the underlying map and its assumptions.
+
+The direct check without contracting the original graph used 12 deliberately selected trips, including adverse examples chosen after inspecting results. It ran 12,229,212 explicit source and segment deletion checks, matched the 96 optimal scores and replayed 192 witnesses. All 3,144 efficient price and length pairs on those trips at factor two agreed. An additional check compared recovery distances across 65,457,453 directed departures over the 61 destinations. These checks use a static road graph. They cannot verify that a closure could be observed as modelled or that a site was operational.
+
+\topic{Reproduction}
+In the \code{experiments} folder see the protocols \code{DEADLINES.md} and \code{BUDGETS.md}. The \code{results} subfolder gives per-pair scores. The map preparation, archive tests, independent optimization, explicit deletion samples and query replays are supplied separately in the working package.
+
+\newpage
+\subsection{What changes when a report covers more road?}\label{sec:int-results}
+The compressed model changes several things at once. To isolate the reporting unit we kept the original segment failures, observation points, direction rules, 3,660 trips and factor two. We used Theorem~\ref{thm:interval} with a hypothetical report that covers one contiguous interval of one chain at price one. The interval's length is the sum of its constituent lengths. We always allow a single segment, even if longer than the stated range. The last row allows a whole chain. Chains stop at retained vertices, including all sites, and may join differently named ways.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Minimum reports} & \multicolumn{4}{c}{At most five reports per trip}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}
+ & & 95th & & Trips & Mean & Common & Mean km\\
+Reach & Total & pct. & Max. & feasible & ratio & ratio & saved\\
+\midrule
+Segment & 8,018 & 11 & 73 & 3,152 & 1.261 & 1.261 & 0.00\\
+100 m   & 5,586 & 8  & 47 & 3,319 & 1.246 & 1.235 & 1.96\\
+\textbf{250 m} & \textbf{3,828} & 4 & 25 & \textbf{3,560} & 1.210 & \textbf{1.189} & \textbf{5.13}\\
+500 m & 3,461 & 4 & 15 & 3,580 & 1.195 & 1.177 & 5.85\\
+Chain & 3,283 & 4 & 11 & 3,600 & 1.188 & 1.169 & 6.38\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first three columns of numbers refer to individual trip minima. The remaining columns minimize clear distance at a fixed budget. Mean ratio uses all feasible trips in the row. The last two columns use just the same 3,152 trips feasible with five individual checks. Savings are relative to that first row.
+
+With five checks per trip, the 250 m option adds 408 trips, leaving 100 outside the budget. In the common set of 3,152 trips, 2,842 admit strictly shorter clear routes. The mean reduction across the entire common set is 5.13 km. Under all ranges exactly 2,158 trips are feasible with no checks. Even unrestricted reach along one chain falls 60 trips short of complete coverage at five checks.
+
+\topic{Changing the budget changes the conclusion}
+At 250 m the sum of minimum prices falls by 52.3\%. If we take \emph{only} the minimum number on each trip, the new clear route is longer for 224 trips and shorter for 297. The mean clear ratio rises from 1.322 to 1.326. A wider report can reduce the number one must buy. Spending that smaller minimum can sacrifice distance even though at a fixed budget wider reports always weakly improve the optimum.
+
+\topic{Independent check}
+The primary implementation takes the longest legal interval from the first required position and repeats. This is optimal for unit prices, since it leaves a shortest possible remaining suffix. The independent implementation minimizes over all first endpoints and uses length-first search. Both obtained the same 14,640 frontiers through each minimum plus 20 reports. The second program replayed all 236,870 plans, including the ordered boundaries of 2,485,483 reports. A separate direct check on ten selected trips replayed 233 plans on the original uncontracted graph. The protocols and scores are in \code{experiments/INTERVALS.md} and \code{experiments/results/intervals.csv}. This follow-up was designed after inspecting the two observation models.
+
+\newpage
+\section{Scope and relation to earlier work}
+
+\topic{Online routing}
+\href{https://www.eurocg.org/tizian.cs.uni-bonn.de/Lehre/Vorlesungen/InfoIII-WS0102/ctp.pdf}{Bar-Noy and Schieber} studied absolute worst-case travel with a bound on the number of blocked links, including polynomial computation for a constant bound. In the \href{https://arxiv.org/pdf/1206.5959}{online replacement path problem of Adjiashvili and Senatore} a failure is learned on trying its edge. They optimize a nominal path with detours for worst-case arrival time. In particular, the use of a nominal path and recovery distances has precedents.
+
+\href{https://ijcai.org/proceedings/2009/0080.pdf}{Bnaya, Felner and Shimony} studied remote status checks in stochastic travel with an expected total cost including sensing. We separate the price objective from the distance constraints. A rare feasible failure is subject to its full travel limit. No probabilities of closures are required.
+
+\topic{The one-closure assumption}
+The upper bounds rely on complete information after one failure, or on knowing that an entire chain is unusable and every other chain remains available. For two closures, put two parallel exits at $v$ in the first example. Give the direct link length $16$ and take $g=2$. No single exit failure requires a remote check on the short route. If both exits fail the traveller is stranded at $v$ despite the open direct route. Recomputing the one-failure solution after each disclosure can fail before the first opportunity to recover.
+
+\topic{What a check means}
+The number of checks is a measure of information under explicit assumptions. Real observations may be delayed, stale, incomplete or correlated. One message need not report one segment, and a segment need not correspond to any single physical obstruction. The guarantee assumes a static graph, perfect answers and an initial route in each allowed world. No real-time sensor, dispatch decision, journey duration, passability assessment or clinical outcome is validated.
+
+\topic{Data}
+Roads \copyright{} \href{https://www.openstreetmap.org/copyright}{OpenStreetMap contributors}, \href{https://opendatacommons.org/licenses/odbl/1-0/}{ODbL 1.0}, via \href{https://download.geofabrik.de/north-america/us/puerto-rico/puerto-rico-180101.osm.pbf}{Geofabrik}. Sites from the U.S. Department of Homeland Security, \href{https://www.hydroshare.org/resource/56cd16e529e14f7dbf26016374d8df9f/}{\emph{Hospitals of Puerto Rico}}, HydroShare (2026). The road snapshot is from January 2018. No facility availability is inferred.
+
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) identified the questions, developed the proofs, wrote the programs and ran the experiments. Additional AI review and an isolated proof checker were used. This preprint awaits independent human review and makes no priority claim.
+\end{document}

@@ -1,0 +1,318 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{THE CANADIAN TRAVELLER PROBLEM\quad / \quad CYCLIC SEARCH}
+\usepackage{research}
+\hypersetup{pdftitle={Cyclic search with an unknown number of closures}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\bb}[1]{\textcolor{Ocean}{\textbf{[#1]}}}
+\begin{document}
+\front{Cyclic search with an unknown\\number of closures}{
+Consider a road map on which deleting the source leaves a tree. Suppose each simple route to the target contains at most one closed road. A traveller can use the map to order routes so that those sharing a failure occur consecutively, with a cheapest route first. We give a randomized way to start a sweep of this order without knowing the failure groups. With $M$ routes and at most $k$ closures the expected competitive ratio is at most $k+1+380M/(k+1)$. The algorithm needs no value of $k$. In particular the additive excess stays bounded when $M=O(k+1)$. An explicit family shows why this strategy needs its restriction on the failures.}
+
+\section{Small maps and large groups}\label{sec:main}
+Take a finite undirected multigraph with positive rational lengths and distinct terminals $s,t$. An adversary chooses a fixed set of closed edges before the private random bits are drawn. At every visited vertex incident edge statuses can be observed for free. An open route from $s$ to $t$ exists. Write $p$ for its minimum length and $C$ for total travel up to first arrival at $t$, including returns.
+
+Assume $G-s$ is a tree. The \emph{antichain promise} is that every simple $s,t$ route contains at most one closed edge. A single edge can still disable many routes. Let $M$ count the simple routes, including parallel choices of the first edge.
+
+\begin{theorem}\label{thm:bound}
+Under these assumptions a single randomized polynomial-time rule satisfies
+\[
+                 \frac{\E C}{p}\le K+380\,\frac{M}{K}
+\]
+simultaneously for every $K=k+1$ with at most $k$ closures. The rule takes no closure count and uses $O(K\log(2M))$ private fair bits in the worst case.
+\end{theorem}
+
+\noindent The classical lower bound $K$ holds already on $K$ internally disjoint routes \bb{1}, where $K$ is attainable \bb{2,3}. For the wider class here, the companion preprint \bb{4} gives examples of linear size with a strictly positive constant excess and larger examples with growing excess. Theorem~\ref{thm:bound} is most useful for the linear-size regime. No optimality is claimed for the numerical constant or at intermediate sizes.
+
+Bergé, Hemery, Rimmel and Tomasik \bb{5} rule out a guarantee of the actual closure count plus one on a three-route apex tree, using both one and two closures. Our simultaneous guarantee allows an additive term depending on the route count.
+
+\newpage
+\section{A sweep with a hidden starting distribution}\label{sec:sweep}
+Root the tree at $t$. Represent each edge from $s$ by a new leaf attached at its other endpoint. Ignore loops at $s$ and prune tree branches with no such leaf. A leaf $x$ specifies a full route of price $p_x$. Try it by walking to $t$ until the first closed edge, then return to $s$ by retracing. Ignore incidental observations and process a known failed first step at zero cost. A failure costs at most $2p_x$ and excludes all leaves of the failed subtree.
+
+For a closure $f$ on any route, let $T_f$ be its descendant leaves and let $r_f$ be their least price. The promise makes these subtrees disjoint, and $f$ is the first failure on every trial in $T_f$. Give the leaves a fixed depth-first order, visiting children by increasing minimum price below them, breaking ties by edge ID. Every $T_f$ is an interval and starts with a cheapest leaf, called its \emph{canonical} leaf. This order can be computed without knowing which edges fail.
+
+\topic{An ideal circle}
+Take any cyclic list of $n$ slots with positive prices $c_i$ and total $L$. Select pivot $i$ with probability $c_i/L$. Start a sweep there or at its successor with equal probability. For target $j$ let its inclusive cost be $c_j$ plus twice the prices of all slots preceding $j$ in the sweep.
+\begin{center}
+\begin{tikzpicture}[x=.91cm,y=.8cm,
+ spot/.style={circle,draw=Ocean,line width=1pt,fill=white,minimum width=8mm},
+ note/.style={font=\small\sffamily,text=Slate,align=left}]
+\draw[Ocean,thick,-{Stealth}] (0,0)--(5.55,0);
+\draw[Ocean,thick,rounded corners=9pt,-{Stealth}] (5.8,0)--(6.1,0)--(6.1,-.95)--(-.8,-.95)--(-.8,0)--(-.38,0);
+\foreach \i/\w in {0/1,1/2,2/3,3/4}{\node[spot] at (1.7*\i,0) {$\w$};}
+\node[note,right] at (6.5,0) {Start probabilities in order};
+\node[note,right] at (6.5,-.7) {$5/20,\ 3/20,\ 5/20,\ 7/20$};
+\end{tikzpicture}
+\end{center}
+
+\begin{lemma}\label{lem:cycle}
+Every target has expected inclusive cost $L$.
+\end{lemma}
+\begin{proof}
+The start probability at $j+1$ is $(c_j+c_{j+1})/(2L)$. The change in inclusive cost from $j$ to $j+1$ is $c_j+c_{j+1}$, less $2L$ precisely for that start. Hence the expectations are equal. For each start, averaging the costs over targets with weights $c_j/L$ gives
+\[
+                \frac{\sum_j c_j^2+2\sum_{i<j} c_i c_j}{L}=L ,
+\]
+since each unordered pair occurs once. This identifies the common expectation.
+\end{proof}
+In the application the slots are hidden. Picking a leaf uniformly can greatly favor a failed subtree with many leaves. The next step corrects that bias.
+
+\newpage
+\section{The actual algorithm}\label{sec:rule}
+
+\topic{Buckets}
+Scale all route prices by the same positive factor so the least is one. Let $U$ be the least power of two at least $1024M^2$. Define
+\[
+      P(z)=\sum_{j=0}^{\log_2 U+3}\frac{z^j}{j!},
+      \qquad B=P(1),\qquad A=8U .
+\]
+Draw $i$ uniformly in $\{0,\ldots,U-1\}$. Process the half-open buckets
+\[
+        [a,aB),\qquad a=P(i/U)B^\ell,\quad \ell\in\mathbb Z,
+\]
+in increasing order, skipping empty ones. Keep exclusions across buckets. Stop the whole search immediately on arrival. Continue to the next bucket when no leaf is left in the current one. The unique bucket of an optimal open witness $w$ of price $p$ is the \emph{target bucket}, so no later bucket is needed.
+
+\topic{Within a bucket}
+At entry freeze the ordered list of its $m$ unresolved leaves. Repeat these blocks until exhaustion or acceptance of a pivot.
+\begin{enumerate}
+\item Try the cheapest currently unresolved leaf of this bucket ten times in succession, updating after each failure. Break ties by the fixed order. Stop this block early on success or exhaustion.
+\item If still searching here, draw a ticket uniformly in $[0,D)$ on the integers, where $D$ is the least power of two at least $256m$. A ticket at least $m\lfloor D/m\rfloor$ gives no sample. Otherwise reduce it modulo $m$ and use that zero-based index in the frozen list.
+\item If the sampled leaf is unresolved, try it. Otherwise use its recorded failure without moving. For failure $f$, the leaf qualifies only if it is the canonical leaf of $T_f$. When it qualifies, accept it as pivot if a new uniform integer in $[0,A)$ is strictly below
+\[
+                              \left\lfloor\frac{A r_f}{aB}\right\rfloor .
+\]
+All exclusions persist even on rejection. The next block uses fresh tickets. In particular a previously rejected leaf can qualify later.
+\end{enumerate}
+
+\topic{Sweep}
+On acceptance sweep the remaining leaves of the bucket cyclically from the accepted leaf. Skip exclusions as they occur. The pivot interval is already gone, so starting immediately after the whole interval does the same thing. No extra coin is needed.
+
+\topic{What the traveller knows}
+A trial reveals its failed physical edge and therefore the whole group and its cheapest leaf. Its status need never be checked again. Unresolved leaves from a failure with $r_f$ in an earlier bucket cannot remain, since the canonical leaf had to be resolved there. Thus every new failure in a bucket has its $r_f$ in that bucket.
+
+\newpage
+\section{Why the actual sweep costs so little}\label{sec:coupling}
+For analysis fix the shift. In the target bucket form a list of $n$ slots in the induced cyclic order. Include one slot priced $r_f$ for each failed group here and one slot for $w$ priced $p$. Ignore any other open leaves. Every group still has its canonical leaf in the frozen list. In fact the list of unresolved leaves at bucket entry is fixed given the world and shift.
+
+Extend the tickets hypothetically, even after actual termination. Accept each failed canonical leaf with its specified probability, give $w$ the same rule at price $p$, and reject all other tickets. In this process one draw gives each slot a chance proportional to its rounded acceptance probability since every snapshot index has the same ticket mass. The pivot distribution at first acceptance is proportional to these same numbers.
+
+\begin{lemma}\label{lem:coupling}
+Conditional on the shift, the expected charge for failures in the actual target sweep is at most
+\[
+                     \sum_{\text{target failures }f}r_f+3kp/U .
+\]
+\end{lemma}
+\begin{proof}
+If the traveller starts a sweep, the first hypothetical acceptance coincides with the actual one. Any previous draw of an open leaf would already have ended the journey. Every remaining failed interval in the sweep starts at its canonical leaf. Intervals probed during sampling are already excluded in their entirety. Thus the actual sweep pays at most twice the prices of the slots preceding $w$ under \emph{either} ideal start at this pivot. Other open leaves can only stop it earlier. If no sweep is entered its cost is zero. This compares the walks before taking expectations, without conditioning the ideal law on reaching a sweep.
+
+Before rounding, every pivot probability is proportional to its slot price. By Lemma~\ref{lem:cycle} the ideal expected failure charge is $L-p=\sum r_f$ for this list. The exponential series gives
+\[
+                       8/3<B<e<68/25<11/4 .
+\]
+Every acceptance probability before rounding is greater than $1/3$, so its relative loss is at most $3/(8U)$. Each normalized pivot probability can increase by a factor at most $1+3/(8U-3)$. The ideal failure charge is bounded by $6kp$, giving the stated rounding error.
+\end{proof}
+
+\topic{A bound on waiting}
+The probability of drawing a given leaf is at least $255/(256m)$. The conditional acceptance probability at any slot is at least $25/68-1/512$, by $A\ge512$. Thus the hypothetical acceptance probability per draw is at least $4n/(11m)$, since
+\[
+             \frac{255}{256}\left(\frac{25}{68}-\frac1{512}\right)
+                         -\frac4{11}=\frac{907}{1441792}>0 .
+\]
+The number of actual sampling blocks, including a partial last one, is at most the hypothetical waiting time. The algorithm never has to generate unused tickets.
+
+\newpage
+\section{The saving obtained by separating prices}\label{sec:save}
+A bucket preceding the target contains no open leaf. Its baseline cost is twice the sum of its failure minima. Cheapest trials and the final sweep respect this price. The only extra cost comes from new failures at sampled leaves.
+
+Consider such a sample failing at $f$. Each of the preceding ten cheapest trials failed at a different $g$ with $r_g\le r_f$, since the canonical leaf of $f$ remained available. The extra cost is at most $2(p-r_f)$. Charge $(p-r_g)/5$ to each of these ten, using disjoint ten-trial groups. Thus the total premium in earlier buckets divided by $p$ is bounded by
+\[
+                       \frac15\sum_{g\text{ earlier}}(1-r_g/p).
+\]
+
+For analysis pad the closures on routes to $k$ by missing groups. For a present group write $v=r_f/p$, $s_f=\min(1,|\log v|)$ with natural logarithms. Set $s_f=1$ for missing groups and let $V=\sum_f s_f^2$.
+
+\begin{lemma}\label{lem:shift}
+For each present group the probability of a different bucket from $w$ differs from $s_f$ by at most $2/U$.
+\end{lemma}
+\begin{proof}
+On $0\le z\le1$ the exponential tail and the mean value theorem give
+\[
+        0\le z-\log P(z)\le 2/(\log_2 U+4)!\le1/(4U).
+\]
+The last bound holds at $U=1024$ and persists on doubling. In units of $\log B$ the shift $\log P(i/U)/\log B$ differs from $i/U$ by at most $1/(4U-1)$. The separation condition on the unit circle of shifts is an interval of length $\min(1,|\log v|/\log B)$, allowing a full or empty circle. This length differs from $s_f$ by at most $1-\log B\le1/(4U)$.
+ Uniform grid points give discrepancy at most $1/U$ on intervals. Enlarge and shrink the interval by the shift error at each end to bound the further change by $2/(4U-1)$. The sum is below $2/U$. This estimate does not depend on the absolute price of $w$.
+\end{proof}
+
+\topic{The baseline}
+Use the earlier baseline and its premium bound above, and charge $r_f$ in the target bucket as in Lemma~\ref{lem:coupling}, setting aside the $3kp/U$ rounding correction. Groups later than the target contribute zero.
+
+\newpage
+With ideal separation probability $s=s_f$, the expected charge divided by $p$ for a present group is bounded by
+\[
+             g(v)=
+             \begin{cases}
+                 v(1+s)+s(1-v)/5 & v<1,\\
+                 v(1-s) & v\ge1.
+             \end{cases}
+\]
+In the first case separation puts the group earlier, and in the second it puts the group later, except for the harmless equality at one. We claim
+\begin{equation}\label{eq:reserve}
+                        g(v)\le 1-\frac3{22}s^2 .
+\end{equation}
+For $v=e^s$, $0\le s\le1$, the difference from one is $\int_0^s t e^t\,dt\ge s^2/2$. For $v=e^{-s}$ and $0<s\le1$ use
+\[
+        \frac{1-g(v)}{s^2}=\int_0^1(t-1/5)e^{-st}\,dt .
+\]
+It decreases in $s$, since
+\[
+     \int_0^1 t(t-1/5)e^{-st}\,dt\ge1/(3e)-1/10>0.
+\]
+
+At one the integral is $4/5-9/(5e)>3/22$, using $e>198/73$ from the first six series terms. Outside $[1/e,e]$ either $g$ vanishes or $g(v)=1/5+9v/5$ decreases as $v$ decreases. Missing groups get zero charge, so the same estimate holds for them.
+
+The coefficient of the separation error has absolute value at most three for $v\le3$. For $v>3$ both charges vanish. By Lemma~\ref{lem:shift} the total contribution, adding back also the pivot rounding correction, is thus at most
+\begin{equation}\label{eq:base}
+                         k-\frac3{22}V+\frac{9k}{U}
+\end{equation}
+in units of $p$. We still owe all the failed target trials before the sweep, and one success.
+
+\topic{The two costs of a small target bucket}
+Conditional on the shift let $R$ denote the expected cost divided by $p$ of the failed target trials before the sweep. We will use
+\[
+           R\le\min\{\zeta n,\ c M/n\},\qquad
+                    \zeta=\frac{51}{22},\qquad c=\frac{561}{8}.
+\]
+Every cheapest failure costs at most $2p$ while $w$ survives. A sampled failure costs at most $2Bp$. Among $h$ such failures of either kind at most $h/11$ are sampled. Since $h\le n-1$, this gives the first bound. Each sampling block costs at most $2(10+B)$ in these units. Its expected count is at most $11m/(4n)$ by Section~\ref{sec:coupling}, where $m\le M$. This gives the second bound.
+
+\newpage
+\section{Using both bounds without knowing the count}\label{sec:finish}
+Always $1\le n\le K$. By Lemma~\ref{lem:shift} and Cauchy-Schwarz,
+\[
+            \E(K-n)\le\sum_f s_f+2k/U\le\sqrt{KV}+2k/U .
+\]
+The dependence of the target-bucket size on the shift matters. We split the charge itself,
+\[
+       R=\frac nK R+\frac{K-n}{K}R
+          \le cM/K+\frac{K-n}{K}\min(\zeta K,\sqrt{\zeta cM}).
+\]
+Apply the square root bound to the first summand in $\sqrt{KV}+2k/U$ and the linear bound to the second. With $\lambda=3/22$ we get
+\begin{align*}
+ \E R
+  &\le cM/K+\sqrt{\zeta cMV/K}+2\zeta k/U\\
+  &\le c\left(1+\frac{\zeta}{4\lambda}\right)\frac MK
+                                   +\lambda V+2\zeta k/U .
+\end{align*}
+This uses $2\sqrt{xy}\le x+y$ with $x=\lambda V$ and $y=\zeta cM/(4\lambda K)$.
+
+\topic{The final constant}
+Success costs at most $Bp$. Add \eqref{eq:base} to the last bound and include success. The terms in $V$ cancel, giving
+\[
+          \frac{\E C}p \le K+\frac{11781}{32}\frac MK+
+                             \frac74+\frac{14k}U .
+\]
+For $K\le 6M$ the coefficient of $M/K$ after absorbing the last two terms is at most
+\[
+             \frac{11781}{32}+6\left(\frac74+\frac{84}{1024}\right)
+                    =\frac{48531}{128}<380 .
+\]
+For $K>6M$, every trial uses a different leaf and costs at most $2Bp$. Thus $C/p<6M$ on every tape. This proves the estimate for all $K$.
+
+\topic{Complexity}
+All prices, grid points and thresholds are rational. After clearing denominators, the number of relevant bucket exponents is bounded by a constant times one plus the bit length of the largest route price. Powers and truncated series have polynomial bit length. Sorting and tree walks suffice. There is one initial shift draw. Each index draw and its possible acceptance draw use $O(\log(2M))$ bits and require ten distinct preceding failures, disjoint across draws. This proves Theorem~\ref{thm:bound}.
+
+\newpage
+\section{A counterexample with nested failures}\label{sec:nested}
+Consider running precisely the same rule without the antichain promise, still using the original subtree minima. On a sample already excluded, use its first recorded failure. This literal extension can have linear excess on linear-size maps.
+
+\topic{Construction}
+Take $m$ groups with $\delta=1/(100m)$. In each group introduce the five edges
+\[
+           tv_j,\quad v_j u_j,\quad u_j x_j,\quad u_j z_j,\quad v_j y_j
+\]
+of length $\delta$. Close $tv_j$ and $u_j x_j$. Give $t$ one more neighbor $w$ on an open edge of length $\delta$. Add open edges from $s$ to the leaves, of lengths making the full route prices
+\[
+             p_{x_j}=1-\delta,\qquad p_{z_j}=2,\qquad p_{y_j}=p_w=1 .
+\]
+All these edge lengths are positive. The map has $M=3m+1$ routes, $K=2m+1$ and $p=1$. The order lists each group consecutively as $x_j,z_j,y_j$ before $w$, since the minimum at the inner branch is smaller. Index the groups by this order.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.76cm,line width=1pt,
+ dot/.style={circle,draw=Night,fill=white,inner sep=2pt,minimum width=6mm}]
+\draw[Clay,densely dashed] (1.5,3.5)--(1.5,2.25) (0.5,1.1)--(-.45,0);
+\draw[Ocean] (1.5,2.25)--(.5,1.1)--(1.45,0) (1.5,2.25)--(3.25,0);
+\foreach \i/\x/\y in {t/1.5/3.5,v/1.5/2.25,u/.5/1.1,x/-.45/0,z/1.45/0,y/3.25/0}{
+ \node[dot] at (\x,\y) {$\i$};
+}
+\foreach \x/\p in {-.45/1-\delta,1.45/2,3.25/1}{
+ \node[below,Slate] at (\x,-.35) {$\p$};
+}
+\node[right,text width=6cm,align=left,font=\small\sffamily,text=Slate] at (4.6,1.6)
+ {One group, with the route prices shown below the leaves. After the inner failure at $x$, a sweep tries $z$ before the cheaper $y$. Both meet the same outer failure.};
+\end{tikzpicture}
+\end{center}
+
+\topic{Which sample can win}
+Let $A_1$ be the event that $x$ and $w$ share a bucket, and $A_2$ that $x,z,w$ all do. Fix a shift in $A_1$. Only $x_j$ can be an accepted failed pivot in group $j$, since it is the original minimum under both failures. Its acceptance probability $\alpha>1/3$ is the same in every group even after exclusion. In a frozen list of size $S\le3m+1$, the probability of each index is $q=\lfloor D/S\rfloor/D\ge255/(256 S)$.
+
+\newpage
+Extend tapes through the first accepted $x$ or the first raw draw of $w$. The number $G_0$ of draws has mean $1/[q(1+m\alpha)]$. The probability of an accepted $x$ at this stopping time is $m\alpha/(1+m\alpha)$, uniform among the groups given this outcome. On a win by group $j$, at least $m-j-11G_0$ later groups remain untouched to be swept before $w$. This inequality still allows early success at a cheapest trial, for then all $m$ groups have already been touched to eliminate their cheaper $x$ leaves. A raw draw of $w$ gives the lower bound zero.
+
+Consequently the expected number of untouched groups swept is at least
+\[
+ T_m=\frac{m(m-1)}{2(m+3)}
+                -\frac{11\cdot768(3m+1)}{255(m+3)}.
+\]
+An untouched group first costs $2(1-4\delta)$ at $x$. Next it costs $2(2-\delta)$ at $z$ on $A_2$, or $2(1-\delta)$ at $y$ otherwise. Therefore
+\[
+        \frac{\E C}p\ge T_m\big((4-10\delta)\Prb(A_1)+2\Prb(A_2)\big).
+\]
+By Lemma~\ref{lem:shift}, applied to the prices alone,
+$\Prb(A_1)=1-O(1/m)$ and $\Prb(A_2)=1-\log 2+O(1/m)$. As $T_m=m/2-O(1)$, the lower bound is $K+(1-\log 2)m-O(1)$.
+
+\topic{A finite violation}
+For $m=4096$, $U=2^{38}$. After rescaling the least price to one, ticket zero puts all prices together. At any positive ticket $i$ the upper endpoint of the cheapest bucket in original units is $(1-\delta)P(i/U)$. Hence the exact counts for $A_1,A_2$ come from testing whether this endpoint strictly exceeds one or two. Rational bisection gives
+\[
+  U\Prb(A_1)=274877235855,\qquad U\Prb(A_2)=84346389659.
+\]
+Using $T_m=678251776/348415$ yields
+\[
+    \frac{\E C}p\ge
+     \frac{5504995322328327881605}{612938150066520064}
+             >8981>8764>\frac{71795069}{8193}=K+380\,\frac MK .
+\]
+This disproves a bound for the literal extension only. A different strategy could change its order on learning inner failures.
+
+\newpage
+\section{Checks and scope}
+
+The physical implementation is \code{ctp/cyclic.py}. Run the following commands from the project root using Python 3.
+\begin{quote}\small\ttfamily
+python3 -B -m unittest discover -s tests -p 'test\_cyclic*.py'\\
+python3 -B -m checks.size.verify\_cyclic\\
+python3 -B -m checks.size.verify\_cyclic\_value\\
+python3 -B -m checks.size.verify\_cyclic\_nested
+\end{quote}
+
+\topic{Movements}
+On 8,922 fixed physical walks the verifier enumerated the simple routes from the map and reconstructed all 160,449 attempted steps, 102,437 trial and sampling records, and 14,743 random words. All agreed. These cases include an accepted pivot after its failure was known and a rejected probe whose exclusions survive. The nested verifier also checks 28 physical walks near the two price boundaries and the rational lower estimate in Section~\ref{sec:nested}.
+
+\topic{Exact probabilities}
+A separate calculation evaluated the sampling recursion in 4,116 synthetic buckets using 20,755 distinct states. Of these buckets, 24 use blocks of ten. The others shorten the blocks to one or two to test more branches. We checked 4,368 separation cases including 1,092 exact grid boundaries. These finite calculations complement the argument for arbitrary maps.
+
+Consider thirteen independent two-edge routes of unit edge lengths, in fixed order. Only the last route is open. Each earlier route fails at its last edge. The rule first tries ten routes. A sample of the winner saves two failures, and an accepted sample of the penultimate route saves one. No other ticket saves a failure. Each leaf has ticket mass $q=315/4096$. Across all $U=262144$ shifts the sum of the integer acceptance cutoffs is $S=347511158376$. Each failure costs the informed distance, so the expected ratio is exactly
+\[
+      13-2q-q\,S/(8U^2)=3602198175033793/281474976710656 .
+\]
+
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) developed the algorithm, proofs, example, software and checks. Separate AI passes checked the reasoning and implementation. This preprint awaits independent human review. No claim of priority is made.
+
+\small
+\topic{References}
+\bb{1} S. Westphal. \href{https://doi.org/10.1016/j.ipl.2007.10.004}{A note on the $k$-Canadian traveller problem}. \emph{Information Processing Letters} 106(3), 87-89, 2008.\par
+\noindent\bb{2} M. Bender and S. Westphal. \href{https://doi.org/10.1007/s10878-013-9634-8}{An optimal randomized online algorithm for the $k$-Canadian Traveller Problem on node-disjoint paths}. \emph{Journal of Combinatorial Optimization} 30(1), 87-96, 2015.\par
+\noindent\bb{3} D. Shiri and F. S. Salman. \href{https://doi.org/10.1007/s10878-019-00378-1}{On the randomized online strategies for the $k$-Canadian traveler problem}. \emph{Journal of Combinatorial Optimization} 38(1), 254-267, 2019.\par
+\noindent\bb{4} \emph{Route count and the cost of tree search}. Companion preprint. See \code{size.pdf} for the lower constructions and the related bucket calculation.\par
+\noindent\bb{5} P. Bergé, J. Hemery, A. Rimmel and J. Tomasik. \href{https://doi.org/10.1007/978-3-030-00840-6_11}{The Competitiveness of Randomized Strategies for Canadians via Systems of Linear Inequalities}. \emph{ISCIS 2018}, CCIS 935, 96-103. \href{https://lig-membres.imag.fr/bergep/article_iscis.pdf\#page=8}{Section~5}.\par
+\end{document}

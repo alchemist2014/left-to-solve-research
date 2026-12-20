@@ -1,0 +1,73 @@
+{
+  "combined_invariants": {
+    "activated": 5724,
+    "activation before chosen": 218,
+    "actual_distance": 456400,
+    "after": 844,
+    "below_coverage": 16,
+    "busy child exhausted": 88,
+    "changed marked child from input": 739,
+    "charged_failures": 16447,
+    "cheap witness": 869,
+    "critical_searches": 20022,
+    "delayed activation": 138,
+    "fractional gap draws": 996,
+    "high pass": 17,
+    "ignored below quota price": 2535,
+    "in-pass activation": 7,
+    "included": 11706,
+    "inherited comparison": 100,
+    "inner": 132,
+    "inner exhaustion": 38,
+    "inner success": 94,
+    "macro": 20045,
+    "marks": 3230,
+    "max actual nesting": 3,
+    "max critical link family": 5,
+    "max simultaneous potential weight rounded up": 1,
+    "max sum b / D percent": 66,
+    "nonhigh stops": 1,
+    "nonsaturated premium probabilities": 0,
+    "overflows": 17,
+    "paid_cheap": 869,
+    "pass cost exhaustion": 1,
+    "pass returns": 127,
+    "passes": 432,
+    "portions": 439,
+    "positive reset": 1,
+    "potential premiums": 1,
+    "premium inside inner": 0,
+    "stop_bits": 11991,
+    "sweeps": 19608,
+    "witness": 3011
+  },
+  "production": {
+    "attempts": 8120,
+    "cost": 5424,
+    "draws": 5417,
+    "failures": 2706,
+    "rounds": 2,
+    "worlds": 2
+  },
+  "random_controls": {
+    "attempts": 31702,
+    "cost": 438503,
+    "draws": 87033,
+    "failures": 11140,
+    "rounds": 13705,
+    "worlds": 10000
+  },
+  "recognition": {
+    "accepted": 266,
+    "maps": 1098
+  },
+  "small_controls": {
+    "assignments": 10788,
+    "attempts": 11288,
+    "cost": 12473,
+    "draws": 20255,
+    "failures": 2601,
+    "rounds": 5901,
+    "worlds": 5394
+  }
+}

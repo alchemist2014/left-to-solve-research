@@ -1,0 +1,441 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{RANDOMIZED TRAVEL\quad / \quad TWO CLOSURES}
+\usepackage{research}
+\hypersetup{pdftitle={Two hidden closures on a chain with a fork}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\bibl}[1]{\textcolor{Ocean}{\textbf{[#1]}}}
+\newcommand{\rh}{\rho}
+\begin{document}
+
+\front{Two hidden closures on a chain\\with a fork}{The main difficulty in a road network can be a sequence of small choices about how far along a shared route to enter. Consider a chain accessed at any of its vertices, alongside two routes of equal total length that merge near the target. With at most two unknown closures the optimal randomized competitive ratio for this family lies in $(3.00618644,3.006187]$. The lower bound uses a distribution of pairs of closures and permits arbitrary exploration. The upper bound uses an explicit policy, certified by rational inequalities over the full range of road lengths. The lower bound carries over to all graphs. The upper bound requires the specified topology and equality of the two route lengths.}
+
+\section{The gap above three}
+A traveller knows a finite undirected graph, positive rational lengths and distinct terminals $s,t$. An adversary fixes up to two closed roads before the traveller draws any private bits, leaving $t$ reachable. The traveller sees all incident statuses at $s$ and at each vertex visited. It pays the distance walked to $t$, or infinity if it never arrives. The competitive ratio compares its expected payment with the shortest open distance in the same fixed world.
+
+Write $R_2(\mathcal C)$ for the infimum over randomized strategies of their worst ratio on the following family $\mathcal C$.
+\begin{itemize}
+\item The left side consists of a chain ending at $t$. A road from $s$, called an arm, joins each chain vertex other than $t$.
+\item On the right are arms from $s$ to $d,e$, private roads $D=dy$, $E=ey$, and a shared road $Y=yt$. The two complete right paths have equal total length.
+\end{itemize}
+The sides share only $s,t$. There are no other roads.
+\begin{theorem}\label{thm:comb}
+\[
+                   3.00618644<R_2(\mathcal C)\le 3.006187 .
+\]
+\end{theorem}
+Westphal \bibl{1} gives the general lower bound $k+1$ with $k$ closures. On internally disjoint routes the factor $k+1$ is attainable \bibl{2,3}. Here, both routes on the right can fail on the same road, and the left offers partial alternatives at many prices. A small example with a different topology already exceeds three \bibl{4}.
+
+Bergé, Hemery, Rimmel and Tomasik \bibl{5} rule out a guarantee of the actual closure count plus one on a three-route apex tree, using both one and two closures. Here every world in the lower bound has two closures and the traveller knows the bound of two.
+
+\newpage
+\section{A distribution of pairs of closures}\label{sec:map}
+Give every road except the arms length $\varepsilon>0$. The left chain has ordinary vertices $v_0,\ldots,v_n$, then high-price vertices $u_1,\ldots,u_m$, then $t$. Name the incoming chain roads $e_i$ at $v_i$ for $i\ge1$, $f_j$ at $u_j$, and $X$ at $t$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+ v/.style={circle,draw=Night,thick,inner sep=1pt,minimum size=17pt,fill=white},
+ high/.style={v,draw=Clay},
+ term/.style={v,fill=Night,text=white},
+ arm/.style={draw=Ocean,thick},
+ link/.style={draw=Night,thick},tag/.style={font=\small,text=Clay,above},
+ price/.style={font=\small,text=Ocean,fill=white,inner sep=1pt}]
+\node[term] (s) at (4.4,0) {$s$};
+\node[term] (t) at (11.4,2.05) {$t$};
+\node[v] (l) at (.3,3.4) {$v_0$};
+\node[v] (a) at (2,3.4) {$v_1$};
+\node[v] (b) at (4.2,3.4) {$v_n$};
+\node[high] (c) at (6.05,3.4) {$u_1$};
+\node[high] (h) at (8.6,3.4) {$u_m$};
+\node[v] (d) at (7,.74) {$d$};
+\node[v] (e) at (7,-.72) {$e$};
+\node[v] (y) at (9.25,0) {$y$};
+\foreach \nodea/\labela in {l/1,a/d_1,b/q,c/z,h/w,d/r,e/r}{
+ \draw[arm] (s)--node[price,pos=.63]{$\labela$}(\nodea);}
+\draw[link] (l)--node[tag]{$e_1$}(a);
+\draw[link,dashed] (a)--(b);
+\draw[link] (b)--node[tag]{$f_1$}(c);
+\draw[link,dashed] (c)--(h);
+\draw[link] (h)--node[tag]{$X$}(t);
+\draw[link] (d)--node[tag]{$D$}(y);
+\draw[link] (e)--node[below,text=Clay,font=\small]{$E$}(y);
+\draw[link] (y)--node[below right,text=Clay,font=\small]{$Y$}(t);
+\end{tikzpicture}
+
+{\footnotesize\sffamily \textcolor{Ocean}{Prices on arms.}\quad
+\textcolor{Clay}{Letters on the short roads.}\quad Dashed portions may contain more attachments.}
+\end{center}
+Choose rational parameters $1<r<p<h<q<2r<z<w$. The arms to $d,e$ cost $r$. Use price partitions
+\[
+ 1=d_0<\cdots<d_k=p<\cdots<d_n=q,\qquad
+ z=y_1<\cdots<y_m=w
+\]
+for the arms to $v_i$ and $u_j$, respectively. Here $k$ indexes a knot in the partition. The number of closures is always two in this construction.
+
+Fix a positive $\beta_1$ and put
+\[
+ \beta_j=\frac{r(y_j-y_{j-1})}{y_j(1+y_j)}\ \ (j>1),\qquad
+ \alpha_j=\frac{y_j-2r}{r}\beta_j\ \ (j\ge1).
+\]
+Let $F=\sum_j\alpha_j$, $H=\sum_j\beta_j$ and $G=\sum_j(1+y_j)\alpha_j$. For $i=1,\ldots,n$ put
+\[
+ c_i=\frac{d_i-d_{i-1}}{1+d_i},\quad
+ A=\frac{F+\sum_{i\le k}c_i}{1-\sum_{i>k}c_i},\quad
+ a_i=\begin{cases} c_i&i\le k,\\ A c_i&i>k,\end{cases}\qquad
+ b_i=\begin{cases}0&d_i\le h,\\ r a_i/d_i&d_i>h.\end{cases}
+\]
+Finally let $B=\sum_i b_i$, $\nu=(1-A-B)/(2r+1)$ and $\mu=r\nu$. We will arrange that
+\begin{equation}\label{eq:signs}
+  0<A<\tfrac12,\qquad \mu>H,\qquad
+  A(z-q)>(1+z)\alpha_1,\qquad A>1-2r/w.
+\end{equation}
+In particular $\sum_i a_i=A-F$ and $0\le B\le A$. Choose the pair of closed roads by the law on the next page. No arm closes in this lower bound.
+
+\newpage
+\section{The best possible response to each observation}
+The table gives the weight of each world and the cost of its cheapest successful arm, ignoring the short roads.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Closed pair & Weight per pair & Cheapest successful arm\\
+\midrule
+$e_i,Y$ & $a_i$ & $d_i$\\
+$e_i,X$ & $b_i$ & $r$\\
+$f_j,Y$ & $\alpha_j$ & $y_j$\\
+$f_j,D$ or $f_j,E$ & $\beta_j$ & $r$\\
+$X,D$ or $X,E$ & $\mu-H$ & $r$\\
+$D,E$ & $\nu$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The weights sum to $A+B+2\mu+\nu=1$. Write
+\[
+ S=\sum_i(1+d_i)a_i=p-1+A(q-p),\qquad T=\sum_i(1+d_i)b_i.
+\]
+Then the informed mean arm cost is
+\begin{equation}\label{eq:I}
+ I=S-A+rB+(1-A-B)\frac{2r^2+1}{2r+1}+G .
+\end{equation}
+In particular the mean informed physical distance is at most $I+(n+m+1)\varepsilon$.
+
+\topic{Granting the traveller extra information}
+Delete $s$ and its arms. The remaining graph is a tree. On taking any arm, allow the traveller to inspect the entire open component it reaches for free, including the state of every incident road. If this component contains $t$, grant immediate success. If it does not, the only way out is to return to $s$ by an arm. The traveller may take the cheapest such return. Reentering this component cannot help. This relaxation permits everything a physical walk can do and reveals both cuts at once whenever a component has two closed boundary roads.
+
+For the rest of the lower bound, a cost in an observation class uses the original weights, without renormalizing. We compute exactly the least expected cost of this relaxed search, conditioning first on the starting arm.
+
+\subsection{Three observations on the left}
+\topic{A lone $e_i$}
+Starting below the cut reveals $e_i$ alone in worlds of weights $a_i,b_i$. The return costs 1. After returning, trying $v_i$ succeeds in the first world and fails in the second with cheapest return $d_i$. Trying a right arm has the opposite outcomes and returns for $r$ if it fails.
+Every other useful left choice yields the same information at no lower cost. The continuation after returning costs
+\[
+        a_i d_i+b_i r+2\min\{b_i d_i,a_i r\}=a_i d_i+b_i r+2b_i d_i .
+\]
+
+\topic{An upper cut $X$}
+Starting at or beyond $v_i$ in world $(e_i,X)$ reveals both closures. Return for $d_i$ and finish on the right. When $X$ is observed alone, the worlds are $(X,D)$ and $(X,E)$, equally likely. Return for 1, then pay $2r$ on average for the right trials.
+
+\topic{A high-price cut $f_j$}
+The possible partners are $Y,D,E$, with weights $\alpha_j,\beta_j,\beta_j$. Return for 1. Taking $u_j$ reaches the target in all three worlds. Any later arm costs more. Alternatively a right trial either works, fails at its private road leaving its sibling open, or finds $Y$ closed and forces $u_j$. The two costs agree since
+\[
+       (2\beta_j+\alpha_j)y_j=4r\beta_j+\alpha_j(2r+y_j).
+\]
+Thus including the return the charge here is
+$2\beta_j(1+2r)+(1+y_j+2r)\alpha_j$.
+
+\subsection{Starting on the left}
+For an ordinary starting arm at $v_l$ the preceding cases give exactly
+\[
+\begin{aligned}
+ L_l={}&d_l+2\mu(1+2r)+G+2rF\\
+ &+\sum_{i>l}\big((1+d_i)a_i+(1+r+2d_i)b_i\big)
+       +\sum_{i\le l}(d_i+r)b_i .
+\end{aligned}
+\]
+The successive differences are $d_l-d_{l-1}-(1+d_l)(a_l+b_l)$. They vanish through $k$ and are positive thereafter since $a_l+b_l\le2A c_l<c_l$. The best ordinary start thus costs
+\begin{equation}\label{eq:L}
+ L=1+2r+S-2rA+2T-(1+r)B+G+2rF .
+\end{equation}
+For an initial $u_j$ the charge is
+\[
+ y_j+T+(r-1)B+
+       2\left(\mu-\sum_{i\le j}\beta_i\right)(1+2r)
+             +\sum_{i>j}(1+y_i+2r)\alpha_i .
+\]
+Indeed every $(e_i,X)$ reveals both closures now, and just the cuts $f_i$ with $i>j$ can be encountered. For $j>1$ the cost change since $j-1$ is
+\[
+ y_j-y_{j-1}-2(1+2r)\beta_j-(1+y_j+2r)\alpha_j
+ = y_j-y_{j-1}-\beta_j y_j(1+y_j)/r=0.
+\]
+The cost of every high-price start is therefore the cost at $u_m$,
+\begin{equation}\label{eq:Z}
+ Z=w+T+(r-1)B+2(\mu-H)(1+2r).
+\end{equation}
+
+\subsection{Starting on the right}
+By symmetry take the arm to $d$. If $Y$ fails, return for $r$ in a class of weight $A$. Only the location of a left cut remains unknown. The cost of choosing $v_l$ next is
+\[
+        A d_l+\sum_{i>l}a_i(1+d_i)+G.
+\]
+Its successive differences are $A(d_l-d_{l-1})-(1+d_l)a_l$, nonpositive through $k$ and zero thereafter. The minimum is $Aq+G$. Choosing $u_j$ instead costs $Ay_j+\sum_{i>j}(1+y_i)\alpha_i$. The first such price exceeds $Aq+G$ by \eqref{eq:signs}. Subsequent differences are $(y_j-y_{j-1})(A-1+2r/y_j)>0$.
+
+If $D$ fails, return for $r$ in a class of weight $\mu+\nu$. In worlds of total weight $\mu$ only the other right arm works among the ordinary and right arms. In $(D,E)$ only the left works. Trying the other right arm and trying $v_0$ tie, each with weighted continuation cost $\mu r+\nu+2\min\{\mu,r\nu\}=\mu r+\nu+2\mu$. A high-price start would already cost more, since
+\[
+    z(\mu+\nu)>2r(\mu+\nu)=\mu r+\nu+2\mu+(r^2-1)\nu .
+\]
+These exhaust the failures. The best right cost is
+\begin{equation}\label{eq:R}
+\begin{aligned}
+ R&=r+A(r+q)+G+r(\mu+\nu)+\mu r+\nu+2\mu\\
+  &=1+2r+A(q-1)-(1+r)B+G .
+\end{aligned}
+\end{equation}
+\begin{lemma}
+Every randomized traveller faces a fixed world on this map with expected ratio at least $\min\{L,R,Z\}/(I+(n+m+1)\varepsilon)$.
+\end{lemma}
+\begin{proof}
+Fix its tape. Its weighted physical cost is at least the optimum of the relaxed search, namely $\min\{L,R,Z\}$. Average over tapes and divide by the informed mean physical distance. This quotient is an average of the individual ratios with weights proportional to probability times informed distance.
+\end{proof}
+
+\section{The lower endpoint}
+Use these terminating decimals as exact rationals.
+\[
+\begin{gathered}
+ p=1.1054721,\quad q=1.81565856,\quad r=1.03997262,\quad h=1.279537657,\\
+ z=2.11426404,\qquad w=2.14954437,\qquad \beta_1=0.145826137 .
+\end{gathered}
+\]
+First send $\varepsilon$ to zero through positive rationals at fixed partitions. Then take uniform refinements on $[1,p],[p,q],[z,w]$.
+The limits, denoted by a star, follow from right endpoint sums. For example the high-price sums for $H,F,G$ beyond their first terms have integrands $r/[y(1+y)]$, $(y-2r)/[y(1+y)]$, $1-2r/y$. They give
+\[
+\begin{aligned}
+ H_* &=\beta_1+r\log\frac{w(1+z)}{z(1+w)},&
+ F_* &=\alpha_1+\log\frac{1+w}{1+z}-2(H_*-\beta_1),\\
+ G_* &=(1+z)\alpha_1+w-z-2r\log(w/z),&
+ A_* &=\frac{F_*+\log((1+p)/2)}{1-\log((1+q)/(1+p))},\\
+ B_* &= A_* r\log\frac{q(1+h)}{h(1+q)},&
+ T_* &= A_* r\log(q/h).
+\end{aligned}
+\]
+The denominator for $A_*$ is positive. In these formulas the logarithm of any $a>1$ is enclosed by setting $b=(a-1)/(a+1)$ and using
+\[
+ 0\ \le\ \log a-2\sum_{i=0}^{11}\frac{b^{2i+1}}{2i+1}\
+       \le\ \frac{2b^{25}}{25(1-b^2)} .
+\]
+This follows by integrating the geometric series for $2/(1-b^2)$. Substitution with outward rational bounds gives
+\[
+\begin{gathered}
+ .079<A_*<.08,\quad
+ \mu_*>.3>.16>H_*,\quad
+ A_*(z-q)>(1+z)\alpha_1,\quad A_*>1-2r/w .
+\end{gathered}
+\]
+Consequently \eqref{eq:signs} holds for every sufficiently fine partition in the sequence. Applying the same bounds to \eqref{eq:I} and \eqref{eq:L} through \eqref{eq:R} gives
+\[
+\begin{aligned}
+ I_*&<1.043615037024,&
+ L_*&>3.137301376599,\\
+ R_*&>3.137301376585,&
+ Z_*&>3.137301379940 .
+\end{aligned}
+\]
+Hence
+\[
+ R_2(\mathcal C)\ \ge\ \frac{\min\{L_*,R_*,Z_*\}}{I_*}\
+           >\ \frac{3.137301376585}{1.043615037024}\ >\ 3.00618644 .
+\]
+Every approximating instance is finite. Clearing denominators even gives positive integer lengths. Zero-length roads served only as a relaxation.
+
+\newpage
+\section{From virtual prices to physical travel}\label{sec:price}
+We now allow every road length and every closure set permitted in the definition of $\mathcal C$. No distribution on the hidden world is assumed. Our upper bound starts with a geometric reduction, treats two ranges of the right price directly, and uses certified rational policy data on the intervening range.
+
+If any closure is visible at $s$, at most one remains unknown. Take a shortest route avoiding known closures. If it fails, reverse to $s$ and follow an informed shortest route. The total is at most three times optimum. We may therefore assume all arms open.
+
+\topic{Prices now include the complete suffix}
+Drop a left attachment whenever another one strictly closer to $t$ has no greater full route length. This preserves the informed optimum in every world because the later path needs a subset of the same chain roads. Normalize the cheapest remaining left price to 1. The retained prices increase strictly along the chain. Let $r$ denote the common full right price in this scale.
+
+A left closure has threshold $x$ equal to the first retained price joining the chain after the closure, or $\infty$ if no such attachment exists. Ignore closures before the first retained attachment. A virtual request $w\ge1$ takes the greatest retained price at most $w$. It bypasses precisely the effective closures with finite threshold at most $w$. All policies below may ignore incidental information, acting on it when a requested move would encounter the road in question.
+
+On a first left failure, walk back along the chain towards the attachment of the cheapest retained arm, even on previously untried roads. If this succeeds, return by that arm. The charge including the attempt is at most $w+1$. Two closures of the same threshold act as one since no retained attachment separates them and no chain excursion starts or ends between them.
+
+\begin{lemma}\label{lem:retreat}
+With two distinct effective thresholds $x<y$ let $P_0,P_1$ be the probabilities of a first left trial failing at the lower and the higher cut respectively. When it fails at the higher cut, the reversal will discover the lower cut. Return by the arm of price $x$. Charging $w+1$ on the lower failure and $w+x$ on the higher one bounds the mean distance before returning, provided we add $2(P_1-P_0)_+$ to this mean.
+\end{lemma}
+\begin{proof}
+Let $\delta$ be the chain distance from the endpoint of the lower cut nearer $t$ to the price-$x$ attachment. It is at most 1 since it lies on the original cheapest retained route. On reversal from the higher failure the extra retrace from this attachment to the lower cut and back costs $2\delta$. The rest costs at most $w+x$. Conversely the outward and return portions when encountering the lower cut first each omit at least $\delta$ from their full routes. That charge is at most $w+1-2\delta$. Combine the two.
+\end{proof}
+
+A right trial costs at most $r$ on success and $2r$ with a reversal. Second failures may always be retraced to $s$, then followed by the informed route. When a cheaper left return is specified after the other closure was already found, that return uses the cheapest accessible retained attachment. All roads used on the reversal in this case are known to be open.
+
+\section{Handling one remaining closure}
+\begin{lemma}\label{lem:one}
+With at most one unknown closure, the chain alone and the full chain with a fork admit expected cost at most twice the informed distance.
+\end{lemma}
+\begin{proof}
+Delete a previously cut prefix if necessary. If only the right side remains, try the two paths in random order. Feasibility guarantees their common last road is open. Otherwise rescale the cheapest available left price to 1. After a failure we return and take an informed shortest route.
+
+\topic{Chain only}
+Request a virtual price uniform on $[1,3]$. For a left threshold $x$ the expected cost is at most
+\[
+      2+(1+x)\min\{1,(x-1)/2\}\ \le\ 2x .
+\]
+For $1\le x\le3$ this follows from $(x-1)(x-3)\le0$. For larger $x$ use $3+x\le2x$. Without a closure the planned mean suffices.
+
+\topic{Both sides, right price $b\ge3$}
+Use the same left request. If a left cut has threshold at least $b$, charge $2+1+b\le2b$. All other cases follow from the chain calculation.
+
+\topic{Right price $1\le b\le3$}
+Put mass $\eta=(3-b)/(2(1+b))$ on each of the cheapest left arm and a right trial. Use the remaining mass for a uniform left request on $[1,b]$. At $b=1$ just use the two atoms. The mean planned price is $a=(1+b)/2$. For a right failure the estimate is $a+(1+b)\eta=2$. For a left threshold $x\ge b$ it is $a+(1+b)(1-\eta)=2b$. For $1<x<b$ the estimate is
+\[
+ a+(1+x)\left(\eta+(1-2\eta)\frac{x-1}{b-1}\right).
+\]
+It is convex in $x$ and at most $2x$ at the endpoints. At $x=1$ the slack is $(b-1)(3-b)/(2(1+b))$. Without a closure, $a\le2$.
+
+\topic{Right price $b<1$}
+Use a fair right trial with probability $\sigma=\min\{1,1/(2b)\}$ and otherwise the cheapest left trial.
+A failure on $Y$ gives cost at most $1+2b\sigma\le2$. A private failure costs at most $2b\sigma+(1-\sigma)\le2b$, since either $\sigma=1$ or $2b\ge1$. A left failure gives $2(1-\sigma)+b\le2b$, by $(1-b)^2\ge0$ when $\sigma<1$. The no-closure case is covered by the private failure estimate.
+\end{proof}
+
+\section{Direct policies for extreme right prices}
+For the original two-closure game we begin with ranges in which a factor of three suffices. Write $d$ for the informed distance.
+
+\topic{Cheap right side, $r\le1/2$}
+Choose a right path fairly. After a private failure try its sibling. If both private roads fail, or a private failure is followed by a failure at $Y$, finish by the cheapest left arm. This costs at most $4r+1\le3$ with $d=1$. A first failure at $Y$ leaves at most one unknown closure, so we may use the chain-only operation and pay at most $2r+2d\le3d$ in expectation. If a right path survives, the mean is at most $2r=2d$.
+
+\topic{Expensive right side, $r\ge5/2$}
+Start on the left with mass $1/2$ at 1 and mass $1/2$ uniform on $[1,5/2]$. Write $J$ for this right-continuous distribution function. The mean is $11/8\le3/2$. After observing a single closure use Lemma~\ref{lem:one} on the residual map. After observing both, finish by the informed route from $s$.
+
+If $d<5/2$ then $d$ is a left price, so the initial failure probability is at most $J(d)$. For $d\ge5/2$ this is automatic. If two distinct left cuts are present, the atom at 1 ensures $P_0\ge P_1$ in Lemma~\ref{lem:retreat}.
+When both are found on the first excursion, the lower threshold $x\le5/2$ satisfies $x\le d$. Return and finish therefore add at most $2d$ in the accounting of that lemma. Thus the cost is bounded by
+\[
+                 \tfrac32+(1+2d)J(d)\ \le\ 3d .
+\]
+Check the convex expression on $[1,5/2]$ at its endpoints, where equality holds. For larger $d$ this follows from $5/2\le d$.
+
+\section{The intermediate policy}\label{sec:middle}
+Now $1/2\le r\le5/2$. Put $\rho=3.006187$. We use two measures on $[1,4.8]$ of masses $u,v$ with $u+v=1$, first moments $M,N$, and cumulative masses strictly below $x$ denoted by $U(x),C(x)$. At 1 use the right limits, as every finite effective threshold exceeds 1. Only 1 can have an atom. Also use a number $0\le\tau\le v$ and a function $0\le Z(x)\le U(x)$, unrelated to the starting cost in \eqref{eq:Z}. For $x\ge4.8$ take $U=u$, $C=v$, $Z=u$. Section~\ref{sec:certificate} specifies the data and their verification.
+
+Start on the left with probability $u$, drawing a request from the first measure normalized by $u$. Otherwise take a fair right trial. Follow the return rules of Section~\ref{sec:price}. When both closures become known, return and finish by an informed route. With one failure in the analysis, choose the next trial as follows.
+\begin{enumerate}
+ \item After a left failure at finite threshold $x$, take a fair right trial with probability $Z(x)/U(x)$, otherwise try the left price $x$. At infinite threshold always take a fair right trial.
+ \item After $Y$ fails, choose a left request from the second measure normalized by $v$. After a further failure use the cheapest left return.
+ \item After $D$ or $E$ fails, try the cheapest left arm with probability $\tau/v$, otherwise try the right sibling.
+\end{enumerate}
+A ratio with zero denominator is never used. We count encounters along the planned moves, even when an observation arrived sooner. If both $Y$ and the other private road are seen closed on arrival at $y$, simply return and take the cheapest left arm.
+
+\subsection{Sufficient inequalities}
+Put $K=M+N+2rv$. The following global bounds are enough together with the local bounds below.
+\begin{equation}\tag{G}\label{eq:global}
+\begin{aligned}
+ M+(4r+1)v-2r\tau&\le\rho,\\
+ M+u+2r+\tau&\le\rho r,\\
+ K&\le\rho,\\
+ M+rv&\le\rho\min\{1,r\}.
+\end{aligned}
+\end{equation}
+For every finite $x>1$, abbreviate the three functions by $U,C,Z$ at $x$. Require
+\begin{align}
+ K+(1+x)(U+C)+2rZ &\le\rho x, \tag{A}\label{eq:A}\\
+ M+r+ux+(1+x)U-2xZ+2(u-2U)_+ &\le\rho r, \tag{B}\label{eq:B}\\
+ M+(1+x)U+\left(\frac{3r+d}{2}-x\right)Z+2rv+\frac{2+d-r}2\tau
+      &\le\rho d,\tag{C}\label{eq:C}\\
+ M+rv+(1+3x)U &\le\rho x .\tag{N}\label{eq:N}
+\end{align}
+Use \eqref{eq:C} at both $d=x$ and $d=r$.
+
+\begin{lemma}
+If the data satisfy \eqref{eq:global} through \eqref{eq:N}, this policy has expected cost at most $\rho$ times the informed distance in every feasible world.
+\end{lemma}
+\begin{proof}
+\topic{Worlds covered by \eqref{eq:global}}
+For two private failures the left cost is at most $M$. A right start pays up to $4r+1$ except for mass $\tau$ that saves $2r$ by trying the left immediately after the first failure. This gives the first line. A private failure paired with $Y$ costs no more, since seeing both allows immediate return for the cheapest left arm.
+
+For one private failure and total left failure, left starts pay at most $M+u+2ru$. Right starts pay at most $2rv+\tau$, since half the right starts hit the private failure and substituting a failed left trial for immediate success on the sibling adds at most 2. This gives the second line. The third line covers $Y$ alone, and the fourth covers no failures.
+
+\topic{The common road and a left threshold}
+With $Y$ and a left threshold $x$, the informed price is $x$. First left requests below $x$ add a return for 1 and a final cost $x$, plus $2r$ for the mass $Z$ taking an intervening right trial. First right trials pay $2r$ and draw a left request from the second measure. The mass $C$ below $x$ pays another $1+x$. This proves \eqref{eq:A} suffices.
+
+\topic{A private road and a finite left threshold}
+The informed price is $d=\min\{x,r\}$. After a failed left trial a fair right trial costs at most $(3r+d)/2$ including the possible return and informed finish. This replaces a successful price $x$ on mass $Z$. Of right starts, half hit the private failure. On this branch the cheapest left arm costs at most $2+d$ including failure and informed finish, in place of $r$ on the sibling. The sum is bounded by the left side of \eqref{eq:C}.
+
+\topic{Two distinct left thresholds}
+Write $x<y$, allowing $y=\infty$, $d=\min\{y,r\}$ and $U_y=U(y)$ with $U(\infty)=u$. Up to the correction of Lemma~\ref{lem:retreat} the cost is at most
+\[
+ M+rv+U+Zr+(U-Z)(2x+d)+(U_y-U)(x+d).
+\]
+Below $x$ return for 1. Then try the right side successfully or pay the round trip at $x$ and finish. Between $x$ and $y$ both closures are discovered during reversal. Return for nominal price $x$ and finish. The expected correction is at most $2(U_y-2U)_+$.
+
+When $d=r$, replace $U_y$ by $u$ and simplify to \eqref{eq:B}. When $d=y<r$, the coefficient of $Z$ is $r-2x-y<0$. Drop this term. The excess above $M+rv$ is at most
+\[
+   (1+x)U+(x+y)U_y+2(U_y-2U)_+
+                \ \le\ (1+3y)U_y.
+\]
+When the correction vanishes use $U\le U_y$ and $x\le y$. Otherwise the coefficient of $U$ is $x-3<0$ and $x+y+2\le1+3y$. Apply \eqref{eq:N} at $y$.
+
+\topic{Single effective cuts}
+A lone left cut is bounded by charging also for a private right failure. The informed price stays the same. After an initial left failure this only raises the right trial estimate. An initial right success costs at most $rv$, covered by $2rv+(2+d-r)\tau/2$ since $d\ge\min\{1,r\}$ and $r\le5/2$. For an infinite threshold use the second line of \eqref{eq:global}. A lone private failure costs at most $M+2rv+(1-r)\tau/2$. This is bounded by the left side of \eqref{eq:C} in the limit $x\downarrow1$, $d=\min\{1,r\}$, because $3r+d\ge2$ and $2+d-r\ge1-r$.
+\end{proof}
+
+\section{Finite rational certificate}\label{sec:certificate}
+The included file \code{checks/comb/upper.json} contains the policy data. Each row has the form
+\[
+ [\,a,b,\text{grid},\text{left endpoint policy},\text{right endpoint policy}\,].
+\]
+Divide $a,b$ and the grid knots by $10^6$. They specify an interval for $r$ and knots for $x$ from 1 through 4.8. Each endpoint policy is a number $\tau$ and a list of triples $[U,C,Z]$, all divided by $10^{12}$. Use linear interpolation in $x$ between knots, then linear interpolation between endpoint policies at the desired $r$. Either incident row works at a shared $r$ endpoint.
+
+The verifier checks the bounds, monotonicity of the two cumulative functions, $u+v=1$ and $Z(4.8)=u$. The first knot gives the mass at 1. Compute $M,N$ by assigning each further mass increase to the midpoint of its interval, valid since the density there is constant. On each fixed map the policy needs only finitely many rational probabilities. Integrate the measures between retained prices to combine all requests giving the same physical trial. Exact draws from these finite distributions can, for example, use rejection sampling with finite expected bit cost.
+
+\subsection{Why checking finitely many signs covers a continuum}
+Expand the last line of \eqref{eq:global} as two inequalities. In \eqref{eq:B} use both 0 and $2(u-2U)$ as the correction. Use both specified values of $d$ in \eqref{eq:C}. Each slack $H$ (right side minus left side) is affine separately in $r$, in $x$ and in the vector of policy entries $P$, including the first moments. On a grid rectangle write $r=(1-s)r_0+sr_1$, $x=(1-t)x_0+tx_1$. Put $s_0=1-s$, $s_1=s$, $t_0=1-t$, $t_1=t$. With $P_{jn}$ denoting corner data, the true slack is
+\[
+   \sum_{i,j,m,n\in\{0,1\}} s_i s_j t_m t_n H(r_i,x_m,P_{jn}).
+\]
+Group coefficients by $(i+j,m+n)$. Within each group the factor in $s,t$ is identical and nonnegative. Thus the nine coefficient sums being nonnegative suffices throughout the rectangle. The same argument for \eqref{eq:global} needs just the indices $i,j$. For $x\ge4.8$, substituting $U=Z=u,C=v$ gives the respective slopes in the six local slacks
+\[
+             \rho-1,\quad 0,\quad 0,\quad 0,\quad
+             \rho-(u+\tau)/2,\quad \rho-3u.
+\]
+All are nonnegative. Here the first of the two \eqref{eq:C} slopes uses $d=r$.
+
+The verifier uses rational arithmetic on 26 consecutive $r$ intervals and 5,116 rectangles. The number of coefficient sums is
+\[
+  26\cdot3\cdot5+5116\cdot9\cdot6=276654.
+\]
+The smallest is $37671900251/500000000000000000$. This proves the required signs, completing the upper bound in Theorem~\ref{thm:comb}. The search for the table used numerical linear programming. Verification uses only the table and exact arithmetic.
+
+\section{Reproduction and extra checks}
+From the project root use Python 3.11 or newer with assertions enabled.
+\begin{quote}\small\ttfamily
+python3 -B -m checks.comb.verify\_tail\\
+python3 -B -m checks.comb.verify\_upper\\
+python3 -B -m checks.comb.verify\_walk
+\end{quote}
+Outputs with the same stems and extension \code{.json} accompany the scripts. The first two check the logarithm bounds and the policy certificate needed for the theorem. The further experiments below are separate consistency checks.
+
+\topic{Finite lower examples}
+For $n=56,k=22,m=8$ use equal subdivisions within $[1,p],[p,q],[z,w]$. Multiply each arm price by $130900000000000$ and take the short roads to have length 1. The 70 vertices and 135 roads support 109 worlds. The test checks 67 first choices and 74,284 conditional second choices.
+The bound on this particular finite example exceeds $3.0050864$.
+
+For all $2\le n\le5$, $1\le k<n$, $2\le m\le4$ the first script also compares the formulas with a physical solver using incident observations. It checks zero and positive short lengths separately. There are 30 maps, 300 first choices, 7,483 conditional second choices and 14,336 posterior sets per length convention. At an informative vertex the solver splits the compatible worlds according to the incident statuses. Within a fixed posterior the traveller may take a shortest walk to its next information or to the target. Shortest-path relaxation on that posterior suffices, since each new observation class reached by a genuine split is smaller.
+
+\topic{Individual upper-policy walks}
+The third script implements the decisions on actual roads without evaluating the sufficient inequalities. Use one to three left arms of lengths in $\{1,2,4,9\}$, chain roads in $\{1,4\}$ and normalized right prices in
+\[
+  \{.4,.5,.7,.911,.99,1.04,1.08,1.3,1.8,2.2,2.5,2.8\}.
+\]
+As fractions of the full right price use arms $1/3,17/24$, private roads $5/12,1/24$ and common road $1/4$. The 7,008 exhaustive maps and 300 additional seeded maps with four through eleven left arms cover 7,308 zero-closure, 81,214 one-closure and 421,291 two-closure feasible worlds. Reversal exposed a second cut in 9,293 branches. Extra retracing over a segment with skipped attachments occurred in 724 branches. These count branches without probability weighting.
+
+\section*{References}
+\small
+\noindent\bibl{1} S. Westphal. \href{https://doi.org/10.1016/j.ipl.2007.10.004}{A note on the $k$-Canadian traveller problem}. \emph{Information Processing Letters} 106(3), 87-89, 2008.\par
+\smallskip
+\noindent\bibl{2} M. Bender and S. Westphal. \href{https://doi.org/10.1007/s10878-013-9634-8}{An optimal randomized online algorithm for the $k$-Canadian Traveller Problem on node-disjoint paths}. \emph{Journal of Combinatorial Optimization} 30(1), 87-96, 2015.\par
+\smallskip
+\noindent\bibl{3} D. Shiri and F. S. Salman. \href{https://doi.org/10.1007/s10878-019-00378-1}{On the randomized online strategies for the $k$-Canadian traveler problem}. \emph{Journal of Combinatorial Optimization} 38(1), 254-267, 2019.\par
+\smallskip
+\noindent\bibl{4} \emph{Two blocked roads already force more than three}. Companion preprint, included as \code{obstruction.pdf}.\par
+\smallskip
+\noindent\bibl{5} P. Bergé, J. Hemery, A. Rimmel and J. Tomasik. \href{https://doi.org/10.1007/978-3-030-00840-6_11}{The Competitiveness of Randomized Strategies for Canadians via Systems of Linear Inequalities}. \emph{ISCIS 2018}, CCIS 935, 96-103. \href{https://lig-membres.imag.fr/bergep/article_iscis.pdf\#page=8}{Section~5}.\par
+
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) developed the arguments, policy, table and checks. Additional AI reviews independently recalculated the limiting estimates and the polynomial coefficients. The preprint awaits independent human review. No priority claim is made.
+\end{document}

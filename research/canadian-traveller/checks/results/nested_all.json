@@ -1,0 +1,518 @@
+[
+  {
+    "assignments": 7,
+    "budget": "exact",
+    "feasible_pairs": 6,
+    "max_ratio": "1",
+    "n": 2,
+    "policy": "nested",
+    "restart_walks": 6,
+    "unreachable_pairs": 8,
+    "weights": [
+      1,
+      2,
+      8
+    ],
+    "witness": [
+      [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      [],
+      0,
+      1,
+      "1",
+      1
+    ],
+    "zero_k": 6
+  },
+  {
+    "assignments": 343,
+    "blocked_prefix": 822,
+    "budget": "exact",
+    "early_successes": 0,
+    "exhaustions": 4302,
+    "feasible_pairs": 1098,
+    "grid_indices": 15040512,
+    "max_ratio": "116701/65536",
+    "n": 3,
+    "phases": 8676,
+    "policy": "nested",
+    "profiles": 7602,
+    "restart_walks": 1098,
+    "unreachable_pairs": 960,
+    "walks": 8676,
+    "weights": [
+      1,
+      2,
+      8
+    ],
+    "with_history": 5544,
+    "witness": [
+      [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      [
+        1
+      ],
+      1,
+      2,
+      "116701/32768",
+      2
+    ],
+    "zero_k": 342
+  },
+  {
+    "assignments": 7,
+    "budget": "loose",
+    "early_successes": 0,
+    "exhaustions": 0,
+    "feasible_pairs": 6,
+    "grid_indices": 98304,
+    "max_ratio": "1",
+    "n": 2,
+    "phases": 30,
+    "policy": "nested",
+    "profiles": 30,
+    "restart_walks": 6,
+    "unreachable_pairs": 8,
+    "walks": 30,
+    "weights": [
+      1,
+      2,
+      8
+    ],
+    "with_history": 0,
+    "witness": [
+      [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      [],
+      0,
+      1,
+      "1",
+      1
+    ]
+  },
+  {
+    "assignments": 343,
+    "blocked_prefix": 822,
+    "budget": "loose",
+    "early_successes": 0,
+    "exhaustions": 4302,
+    "feasible_pairs": 1098,
+    "grid_indices": 35684352,
+    "max_ratio": "116701/65536",
+    "n": 3,
+    "only": 144,
+    "phases": 10422,
+    "policy": "nested",
+    "profiles": 9348,
+    "restart_walks": 1098,
+    "unreachable_pairs": 960,
+    "walks": 10422,
+    "weights": [
+      1,
+      2,
+      8
+    ],
+    "with_history": 5544,
+    "witness": [
+      [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      [
+        1
+      ],
+      1,
+      2,
+      "116701/32768",
+      2
+    ]
+  },
+  {
+    "assignments": 7,
+    "budget": "unknown",
+    "early_successes": 0,
+    "exhaustions": 0,
+    "feasible_pairs": 6,
+    "grid_indices": 98304,
+    "max_ratio": "1",
+    "n": 2,
+    "phases": 30,
+    "policy": "nested",
+    "profiles": 30,
+    "restart_walks": 6,
+    "unreachable_pairs": 8,
+    "walks": 30,
+    "weights": [
+      1,
+      2,
+      8
+    ],
+    "with_history": 0,
+    "witness": [
+      [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      [],
+      0,
+      1,
+      "1",
+      1
+    ]
+  },
+  {
+    "assignments": 343,
+    "blocked_prefix": 822,
+    "budget": "unknown",
+    "early_successes": 0,
+    "exhaustions": 4302,
+    "feasible_pairs": 1098,
+    "grid_indices": 62226432,
+    "max_ratio": "116701/65536",
+    "n": 3,
+    "only": 144,
+    "phases": 10422,
+    "policy": "nested",
+    "profiles": 9348,
+    "restart_walks": 1098,
+    "unreachable_pairs": 960,
+    "walks": 10422,
+    "weights": [
+      1,
+      2,
+      8
+    ],
+    "with_history": 5544,
+    "witness": [
+      [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      [
+        1
+      ],
+      1,
+      2,
+      "116701/32768",
+      2
+    ]
+  },
+  {
+    "assignments": 15625,
+    "blocked_forced": 264,
+    "blocked_prefix": 278124,
+    "blocked_prefix-2": 60,
+    "blocked_primary": 9492,
+    "budget": "loose",
+    "early_successes": 432,
+    "exhaustions": 947184,
+    "feasible_pairs": 113304,
+    "gate": 1728,
+    "grid_indices": 6594625536,
+    "max_ratio": "25/9",
+    "n": 4,
+    "only": 63000,
+    "phases": 1792860,
+    "policy": "nested",
+    "primary-bridge": 7560,
+    "profiles": 1559268,
+    "restart_walks": 113304,
+    "split": 6624,
+    "unreachable_pairs": 74196,
+    "walks": 1796172,
+    "weights": [
+      1,
+      8
+    ],
+    "with_history": 1213968,
+    "witness": [
+      [
+        [
+          0,
+          2,
+          8
+        ],
+        [
+          0,
+          3,
+          8
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ],
+      [
+        2,
+        4
+      ],
+      0,
+      1,
+      "25",
+      9
+    ]
+  },
+  {
+    "assignments": 15625,
+    "blocked_forced": 264,
+    "blocked_prefix": 278124,
+    "blocked_prefix-2": 60,
+    "blocked_primary": 9492,
+    "budget": "unknown",
+    "early_successes": 432,
+    "exhaustions": 947184,
+    "feasible_pairs": 113304,
+    "gate": 1728,
+    "grid_indices": 12916752384,
+    "max_ratio": "25/9",
+    "n": 4,
+    "only": 63000,
+    "phases": 1792860,
+    "policy": "nested",
+    "primary-bridge": 7560,
+    "profiles": 1559268,
+    "restart_walks": 113304,
+    "split": 6624,
+    "unreachable_pairs": 74196,
+    "walks": 1796172,
+    "weights": [
+      1,
+      8
+    ],
+    "with_history": 1213968,
+    "witness": [
+      [
+        [
+          0,
+          2,
+          8
+        ],
+        [
+          0,
+          3,
+          8
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ],
+      [
+        2,
+        4
+      ],
+      0,
+      1,
+      "25",
+      9
+    ]
+  },
+  {
+    "assignments": 117649,
+    "blocked_forced": 1072,
+    "blocked_prefix": 2250112,
+    "blocked_prefix-2": 368,
+    "blocked_primary": 54616,
+    "budget": "exact",
+    "early_successes": 2880,
+    "exhaustions": 6928524,
+    "feasible_pairs": 915660,
+    "gate": 1536,
+    "grid_indices": 36636917760,
+    "max_ratio": "25/9",
+    "n": 4,
+    "only": 200064,
+    "phases": 12259524,
+    "policy": "nested",
+    "primary-bridge": 42744,
+    "profiles": 10530192,
+    "restart_walks": 915660,
+    "split": 37440,
+    "unreachable_pairs": 496128,
+    "walks": 12278244,
+    "weights": [
+      1,
+      2,
+      8
+    ],
+    "with_history": 8993592,
+    "witness": [
+      [
+        [
+          0,
+          2,
+          8
+        ],
+        [
+          0,
+          3,
+          8
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ],
+      [
+        2,
+        4
+      ],
+      0,
+      1,
+      "25",
+      9
+    ],
+    "zero_k": 47448
+  },
+  {
+    "assignments": 59049,
+    "blocked_prefix": 884400,
+    "budget": "exact",
+    "early_successes": 0,
+    "exhaustions": 807180,
+    "feasible_pairs": 699060,
+    "grid_indices": 41284403200,
+    "max_ratio": "3",
+    "n": 5,
+    "phases": 2429020,
+    "policy": "nested",
+    "profiles": 2203480,
+    "restart_walks": 699060,
+    "unreachable_pairs": 481920,
+    "walks": 2429020,
+    "weights": [
+      1
+    ],
+    "with_history": 924840,
+    "witness": [
+      [
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          4,
+          1
+        ],
+        [
+          3,
+          4,
+          1
+        ]
+      ],
+      [
+        1,
+        5
+      ],
+      0,
+      3,
+      "9",
+      3
+    ],
+    "zero_k": 17480
+  }
+]

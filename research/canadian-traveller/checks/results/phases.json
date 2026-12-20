@@ -1,0 +1,106 @@
+[
+  {
+    "assignments": 5,
+    "branches": 24,
+    "caps": 8,
+    "feasible_pairs": 4,
+    "n": 2,
+    "proved_phase_inequalities": 8,
+    "unreachable_pairs": 6,
+    "weights": [
+      1,
+      2
+    ]
+  },
+  {
+    "assignments": 125,
+    "branches": 2358,
+    "caps": 786,
+    "exhaustions": 126,
+    "failures_recorded": 414,
+    "feasible_pairs": 372,
+    "n": 3,
+    "proved_phase_inequalities": 744,
+    "unreachable_pairs": 378,
+    "weights": [
+      1,
+      2
+    ]
+  },
+  {
+    "assignments": 15625,
+    "branches": 757260,
+    "caps": 252420,
+    "exhaustions": 77436,
+    "failures_recorded": 329724,
+    "feasible_pairs": 113304,
+    "n": 4,
+    "proved_phase_inequalities": 226608,
+    "unreachable_pairs": 74196,
+    "weights": [
+      1,
+      2
+    ]
+  },
+  {
+    "assignments": 7,
+    "branches": 36,
+    "caps": 12,
+    "feasible_pairs": 6,
+    "n": 2,
+    "proved_phase_inequalities": 12,
+    "unreachable_pairs": 8,
+    "weights": [
+      1,
+      8,
+      17
+    ]
+  },
+  {
+    "assignments": 343,
+    "branches": 7254,
+    "caps": 2418,
+    "exhaustions": 666,
+    "failures_recorded": 2016,
+    "feasible_pairs": 1098,
+    "n": 3,
+    "proved_phase_inequalities": 2196,
+    "unreachable_pairs": 960,
+    "weights": [
+      1,
+      8,
+      17
+    ]
+  },
+  {
+    "assignments": 117649,
+    "branches": 6513516,
+    "caps": 2171172,
+    "early_successes": 1008,
+    "exhaustions": 1018548,
+    "failures_recorded": 4011478,
+    "feasible_pairs": 915660,
+    "n": 4,
+    "proved_phase_inequalities": 1831320,
+    "unreachable_pairs": 496128,
+    "weights": [
+      1,
+      8,
+      17
+    ]
+  },
+  {
+    "assignments": 59049,
+    "branches": 4743540,
+    "caps": 1581180,
+    "exhaustions": 549180,
+    "failures_recorded": 2726820,
+    "feasible_pairs": 699060,
+    "n": 5,
+    "proved_phase_inequalities": 1398120,
+    "unreachable_pairs": 481920,
+    "weights": [
+      1
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "cases": 28,
+  "states": 48589,
+  "direct_worlds": 241,
+  "direct_states": 4139,
+  "beneficial_interleaving": 23,
+  "fixed_bound": "41780041427/1020098979900",
+  "limit": "1/24"
+}

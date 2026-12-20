@@ -1,0 +1,4202 @@
+{
+  "counts": {
+    "altered": 162,
+    "assignments": 71804,
+    "backup": 1,
+    "chain-test": 552,
+    "earlier": 91016,
+    "early": 3398,
+    "failed_alternative": 1349,
+    "failed_approach": 825,
+    "failed_prefix": 742325,
+    "failed_primary": 348739,
+    "failed_proposal": 8656,
+    "failed_retry": 30951,
+    "failed_reverse": 156,
+    "failed_validation": 9,
+    "feasible": 204999,
+    "followed": 14038,
+    "further": 78,
+    "later_reply": 55,
+    "leaves": 1419857,
+    "limit": 4120,
+    "no_split": 384,
+    "nodes": 492077,
+    "order_force": 5738,
+    "order_inner": 4426,
+    "order_outer": 3626,
+    "outside_range": 1,
+    "paired": 14144,
+    "phases": 462359,
+    "preknown": 6124,
+    "replays": 1419857,
+    "reply_chain": 571,
+    "reply_ordinary": 1133,
+    "retry": 49915,
+    "reverse_reply": 12,
+    "round_1": 12178,
+    "round_2": 1540,
+    "round_3": 72,
+    "shortcut": 288,
+    "spill": 6,
+    "split": 2292670,
+    "starts": 448321,
+    "steps": 4114260,
+    "terminal": 343161,
+    "unreachable": 116805,
+    "validation": 54
+  },
+  "group": "all",
+  "networks": {
+    "active": {
+      "counts": {
+        "assignments": 16,
+        "early": 0,
+        "failed_alternative": 24,
+        "failed_primary": 412,
+        "failed_proposal": 84,
+        "failed_retry": 48,
+        "failed_reverse": 1,
+        "feasible": 16,
+        "followed": 14,
+        "leaves": 448,
+        "limit": 92,
+        "no_split": 0,
+        "nodes": 204,
+        "order_force": 56,
+        "order_inner": 56,
+        "order_outer": 56,
+        "paired": 13,
+        "phases": 94,
+        "preknown": 32,
+        "replays": 448,
+        "retry": 96,
+        "round_1": 168,
+        "shortcut": 20,
+        "split": 804,
+        "starts": 80,
+        "steps": 3104,
+        "terminal": 67
+      },
+      "input": [
+        "sx805 xt25 xa190 aw175 wg1 gr40 rt4 gy217 yt10 sy980 sp740 pw5 sr930 st1060 sa750",
+        "st",
+        [
+          1,
+          5,
+          6,
+          8
+        ]
+      ],
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "168097410061874447571/184689657389252608000",
+          [
+            "active",
+            0,
+            1,
+            [
+              1,
+              5,
+              6,
+              8
+            ],
+            "1000",
+            [
+              5
+            ]
+          ]
+        ],
+        "predecessor_unknown": [
+          "336202303985088868557/369675172950724050944",
+          [
+            "active",
+            0,
+            1,
+            [
+              1,
+              5,
+              6,
+              8
+            ],
+            "1000",
+            [
+              5
+            ]
+          ]
+        ],
+        "terminal_public": [
+          "268355173857771555994951/295147905179352825856000",
+          [
+            "active",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "536710721676243118909913/590295810358705651712000",
+          [
+            "active",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "chain": {
+      "counts": {
+        "altered": 124,
+        "assignments": 128,
+        "chain-test": 320,
+        "early": 0,
+        "failed_alternative": 211,
+        "failed_approach": 153,
+        "failed_prefix": 4460,
+        "failed_primary": 5408,
+        "failed_proposal": 3084,
+        "feasible": 128,
+        "later_reply": 0,
+        "leaves": 5678,
+        "limit": 1800,
+        "no_split": 0,
+        "nodes": 3230,
+        "order_force": 1814,
+        "order_inner": 1510,
+        "order_outer": 1316,
+        "phases": 832,
+        "preknown": 448,
+        "replays": 5678,
+        "reply_chain": 320,
+        "reply_ordinary": 147,
+        "reverse_reply": 0,
+        "round_1": 3928,
+        "round_2": 712,
+        "split": 5920,
+        "starts": 832,
+        "steps": 52236,
+        "terminal": 832
+      },
+      "input": [
+        "sx820 sa750 sc635 st990 xt30 xa180 ab10 bt200 bc40 ct240 br60 rt240 sr740",
+        "st",
+        [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "414309548635172612570825/461533210251510799138816",
+          [
+            "chain",
+            0,
+            1,
+            [
+              4,
+              7,
+              9,
+              10
+            ],
+            "1000",
+            [
+              7
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "829162632727425765988375/922903784023983669641216",
+          [
+            "chain",
+            0,
+            1,
+            [
+              4,
+              7,
+              9,
+              10
+            ],
+            "1000",
+            [
+              7
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "chain_reverse": {
+      "counts": {
+        "assignments": 16,
+        "chain-test": 24,
+        "early": 0,
+        "failed_prefix": 24,
+        "failed_primary": 282,
+        "failed_proposal": 128,
+        "failed_reverse": 3,
+        "feasible": 16,
+        "later_reply": 0,
+        "leaves": 352,
+        "limit": 64,
+        "no_split": 0,
+        "nodes": 128,
+        "order_force": 64,
+        "order_inner": 128,
+        "order_outer": 64,
+        "phases": 80,
+        "preknown": 32,
+        "replays": 352,
+        "reply_chain": 27,
+        "reverse_reply": 3,
+        "round_1": 256,
+        "shortcut": 6,
+        "split": 152,
+        "starts": 80,
+        "steps": 1766,
+        "terminal": 80
+      },
+      "input": [
+        "sa610 at245 ar4 rt245 tl170 ly5 sl825 sy820 yu50 ur150 sx810 xt30 xl220",
+        "st",
+        [
+          2,
+          5,
+          11,
+          12
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "171/200",
+          [
+            "chain_reverse",
+            0,
+            1,
+            [
+              11
+            ],
+            "1000",
+            [
+              11
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "171/200",
+          [
+            "chain_reverse",
+            0,
+            1,
+            [
+              11
+            ],
+            "1000",
+            [
+              11
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "clipped": {
+      "counts": {
+        "assignments": 4,
+        "early": 0,
+        "failed_primary": 68,
+        "failed_proposal": 36,
+        "feasible": 4,
+        "leaves": 88,
+        "limit": 34,
+        "no_split": 0,
+        "nodes": 30,
+        "order_force": 38,
+        "order_inner": 38,
+        "order_outer": 26,
+        "phases": 16,
+        "preknown": 4,
+        "replays": 88,
+        "retry": 2,
+        "round_1": 66,
+        "round_2": 36,
+        "split": 18,
+        "starts": 16,
+        "steps": 472,
+        "terminal": 16
+      },
+      "input": [
+        "sx820 sa750 st990 xt30 xa170 ab10 ab20 bc20 ct190",
+        "st",
+        [
+          3,
+          5
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "688917136432069/703687441776640",
+          [
+            "clipped",
+            0,
+            1,
+            [
+              3
+            ],
+            "1000",
+            [
+              3
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "6889169709894151/7036874417766400",
+          [
+            "clipped",
+            0,
+            1,
+            [
+              3
+            ],
+            "1000",
+            [
+              3
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "closed_walk": {
+      "counts": {
+        "assignments": 256,
+        "early": 24,
+        "failed_prefix": 124,
+        "failed_primary": 4109,
+        "failed_retry": 1632,
+        "failed_reverse": 2,
+        "feasible": 256,
+        "followed": 946,
+        "leaves": 6628,
+        "nodes": 1152,
+        "paired": 743,
+        "phases": 2738,
+        "preknown": 1024,
+        "replays": 6628,
+        "retry": 2112,
+        "shortcut": 4,
+        "split": 8492,
+        "starts": 1792,
+        "steps": 26018,
+        "terminal": 1049
+      },
+      "input": [
+        "sP860 sX775 st1050 Pt15 Pg5 gt10 go5 ou200 ov70 uv20 Xu120",
+        "st",
+        [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      ],
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "29446111232/32466674223",
+          [
+            "closed_walk",
+            0,
+            1,
+            [
+              3,
+              4,
+              5
+            ],
+            "1000",
+            [
+              4
+            ]
+          ]
+        ],
+        "predecessor_unknown": [
+          "1472305561600/1624151205513",
+          [
+            "closed_walk",
+            0,
+            1,
+            [
+              3,
+              4,
+              5
+            ],
+            "1000",
+            [
+              4
+            ]
+          ]
+        ],
+        "terminal_public": [
+          "32787099115853/35184372088832",
+          [
+            "closed_walk",
+            0,
+            1,
+            [],
+            "1000",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "1048563943148039/1125899906842624",
+          [
+            "closed_walk",
+            0,
+            1,
+            [
+              3
+            ],
+            "1000",
+            [
+              3
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "damaged": {
+      "counts": {
+        "assignments": 64,
+        "early": 152,
+        "failed_primary": 1086,
+        "failed_proposal": 48,
+        "failed_retry": 444,
+        "feasible": 64,
+        "followed": 23,
+        "leaves": 1150,
+        "limit": 112,
+        "no_split": 0,
+        "nodes": 304,
+        "order_force": 32,
+        "order_inner": 32,
+        "order_outer": 32,
+        "paired": 60,
+        "phases": 407,
+        "preknown": 192,
+        "replays": 1150,
+        "retry": 788,
+        "round_1": 96,
+        "shortcut": 2,
+        "split": 2900,
+        "starts": 384,
+        "steps": 8868,
+        "terminal": 324
+      },
+      "input": [
+        "sw8335 wt1 wx1610 sx8890 so8000 gr850 go10 ov10 ou10 uv1600 vx10 rh10 ht10 ht1200 su7480",
+        "st",
+        [
+          1,
+          2,
+          7,
+          8,
+          9,
+          12
+        ]
+      ],
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "403506571651343919048022626938571665410014278163261030400/599530136710555447117176833029159417451960011743871649983",
+          [
+            "damaged",
+            0,
+            1,
+            [
+              1,
+              8,
+              12
+            ],
+            "396140812571321687967719751679995/39614081257132168796771975168",
+            []
+          ]
+        ],
+        "predecessor_unknown": [
+          "1614026286605375676192090507754286661640057112653044121600/2400563726026230938354367740762561921120833326540996007039",
+          [
+            "damaged",
+            0,
+            1,
+            [
+              1,
+              8,
+              12
+            ],
+            "396140812571321687967719751679995/39614081257132168796771975168",
+            []
+          ]
+        ],
+        "terminal_public": [
+          "288276321585853629936013156198299729920000/337287273996900319016020844511906054999647",
+          [
+            "damaged",
+            0,
+            1,
+            [
+              1,
+              12
+            ],
+            "396140812571321687967719751679995/39614081257132168796771975168",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "576552643171707259872026312396599459840000/674411781419046845834096499551609982645697",
+          [
+            "damaged",
+            0,
+            1,
+            [
+              1,
+              12
+            ],
+            "396140812571321687967719751679995/39614081257132168796771975168",
+            []
+          ]
+        ]
+      },
+      "unit": 10
+    },
+    "deep": {
+      "counts": {
+        "assignments": 128,
+        "early": 0,
+        "failed_primary": 768,
+        "feasible": 128,
+        "leaves": 3200,
+        "nodes": 1536,
+        "phases": 832,
+        "preknown": 448,
+        "replays": 3200,
+        "split": 5504,
+        "starts": 832,
+        "steps": 8704,
+        "terminal": 832
+      },
+      "input": [
+        "sa985 at1 ab239 bc240 bc240 ct1 cd239 de240 de240 et1 ef239 fg240 fg240 gt1 gh239 hi240 hi240 it1 ij239 jk240 jk240 kt1 kl239 lm240 mt1 sz990 zt5",
+        "st",
+        [
+          1,
+          5,
+          9,
+          13,
+          17,
+          21,
+          24
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "199/200",
+          [
+            "deep",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "199/200",
+          [
+            "deep",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "endpoint": {
+      "counts": {
+        "assignments": 8,
+        "early": 0,
+        "failed_primary": 106,
+        "feasible": 8,
+        "leaves": 228,
+        "nodes": 156,
+        "phases": 36,
+        "preknown": 12,
+        "replays": 228,
+        "split": 546,
+        "starts": 36,
+        "steps": 774,
+        "terminal": 36
+      },
+      "input": [
+        "sa844 at1 aw239 wc40 cx1 xg19 gh85 ht100 gb60 bd245 dt1 sc790 sg750 sh750 sz990 zt5",
+        "st",
+        [
+          1,
+          3,
+          7
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "12882032606968469/14073748835532800",
+          [
+            "endpoint",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "25764017235567307/28147497671065600",
+          [
+            "endpoint",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "expensive": {
+      "counts": {
+        "assignments": 32,
+        "early": 0,
+        "failed_primary": 242,
+        "failed_retry": 78,
+        "feasible": 20,
+        "leaves": 368,
+        "nodes": 168,
+        "phases": 100,
+        "preknown": 40,
+        "replays": 368,
+        "retry": 120,
+        "shortcut": 1,
+        "split": 726,
+        "starts": 100,
+        "steps": 1749,
+        "terminal": 100,
+        "unreachable": 12
+      },
+      "input": [
+        "sx870 sa750 sz880 xt30 xa208 ab10 bt210 zx10",
+        "st",
+        [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "76851317638836407465737631825920/79228162514264337593543950335999",
+          [
+            "expensive",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "76851317638836407465737631825920/79228162514264337593543950335999",
+          [
+            "expensive",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "forced": {
+      "counts": {
+        "assignments": 8192,
+        "earlier": 657,
+        "early": 0,
+        "failed_prefix": 14040,
+        "failed_primary": 9648,
+        "feasible": 3803,
+        "leaves": 45636,
+        "nodes": 22818,
+        "phases": 11409,
+        "preknown": 0,
+        "replays": 45636,
+        "split": 89514,
+        "starts": 11409,
+        "steps": 129000,
+        "terminal": 10752,
+        "unreachable": 4389
+      },
+      "input": [
+        "sa985 at1 ab239 bc240 ct1 cd239 de240 et1 eu239 uv240 vt1 sz990 zt5",
+        "st",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "78440203589490173412102637617152/79228162514264337593543950335999",
+          [
+            "forced",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "78440195207256085790810848624640/79228162514264337593543950335999",
+          [
+            "forced",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "fourth": {
+      "counts": {
+        "assignments": 1024,
+        "early": 0,
+        "failed_primary": 10752,
+        "feasible": 1024,
+        "leaves": 21504,
+        "nodes": 15360,
+        "phases": 3072,
+        "preknown": 0,
+        "replays": 21504,
+        "split": 53760,
+        "starts": 3072,
+        "steps": 79872,
+        "terminal": 3072
+      },
+      "input": [
+        "sa893 at1 aw239 wc200 cx1 xt40 sy750 yr1 rt149 rx208 yb95 bv240 vt1 vd239 de240 et1 eu239 uj240 jt1 sz990 zt5",
+        "syt",
+        [
+          1,
+          3,
+          4,
+          7,
+          10,
+          12,
+          13,
+          15,
+          16,
+          18
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "24190573530096136940442024411136/26409387504754779197847983445333",
+          [
+            "fourth",
+            0,
+            2,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "24190545105823847587935693045760/26409387504754779197847983445333",
+          [
+            "fourth",
+            0,
+            2,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "further": {
+      "counts": {
+        "assignments": 256,
+        "early": 0,
+        "failed_approach": 376,
+        "failed_prefix": 3945,
+        "failed_primary": 2677,
+        "failed_retry": 197,
+        "feasible": 206,
+        "followed": 96,
+        "further": 78,
+        "later_reply": 0,
+        "leaves": 6009,
+        "nodes": 3083,
+        "paired": 75,
+        "phases": 1463,
+        "preknown": 749,
+        "replays": 6009,
+        "reply_ordinary": 425,
+        "retry": 639,
+        "reverse_reply": 0,
+        "split": 11583,
+        "starts": 1367,
+        "steps": 39363,
+        "terminal": 1292,
+        "unreachable": 50
+      },
+      "input": [
+        "sa734 ad2 dt138 au119 uv213 vt28 vt29 su750 xt80 dx182 sx919",
+        "st",
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9
+        ]
+      ],
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "7437982856648851456/8315336393465825125",
+          [
+            "further",
+            0,
+            1,
+            [
+              1,
+              4,
+              8
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "predecessor_unknown": [
+          "29751931426595405824/33293152590074942629",
+          [
+            "further",
+            0,
+            1,
+            [
+              1,
+              4,
+              8
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_public": [
+          "2467/2468",
+          [
+            "further",
+            0,
+            1,
+            [
+              1,
+              4
+            ],
+            "1000",
+            [
+              4
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "2467/2468",
+          [
+            "further",
+            0,
+            1,
+            [
+              1,
+              4
+            ],
+            "1000",
+            [
+              4
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "goal": {
+      "counts": {
+        "assignments": 64,
+        "early": 0,
+        "failed_alternative": 216,
+        "failed_prefix": 282,
+        "failed_primary": 288,
+        "feasible": 64,
+        "leaves": 768,
+        "phases": 384,
+        "preknown": 192,
+        "replays": 768,
+        "split": 24,
+        "starts": 384,
+        "steps": 4194,
+        "terminal": 384
+      },
+      "input": [
+        "sw8335 wt1 wx1610 sx8800 xv100 vt1000 sa7200 av400 ab50 bv1300 bu1460 ux50 bt1250 bt1350",
+        "st",
+        [
+          1,
+          2,
+          4,
+          8,
+          9,
+          12
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "33/35",
+          [
+            "goal",
+            0,
+            1,
+            [
+              1,
+              12
+            ],
+            "10000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "33/35",
+          [
+            "goal",
+            0,
+            1,
+            [
+              1,
+              12
+            ],
+            "10000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 10
+    },
+    "inactive": {
+      "counts": {
+        "assignments": 16,
+        "early": 0,
+        "failed_alternative": 24,
+        "failed_primary": 412,
+        "failed_proposal": 84,
+        "failed_retry": 48,
+        "failed_reverse": 1,
+        "feasible": 16,
+        "followed": 14,
+        "leaves": 448,
+        "limit": 92,
+        "no_split": 0,
+        "nodes": 204,
+        "order_force": 56,
+        "order_inner": 56,
+        "order_outer": 56,
+        "paired": 13,
+        "phases": 94,
+        "preknown": 32,
+        "replays": 448,
+        "retry": 96,
+        "round_1": 168,
+        "shortcut": 18,
+        "split": 804,
+        "starts": 80,
+        "steps": 3098,
+        "terminal": 67
+      },
+      "input": [
+        "sx805 xt25 xa190 aw175 wg1 gr40 rt4 gy220 yt10 sy980 sp740 pw5 sr930 st1060 sa750",
+        "st",
+        [
+          1,
+          5,
+          6,
+          8
+        ]
+      ],
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "84106120509504305781/92377124492017664000",
+          [
+            "inactive",
+            0,
+            1,
+            [
+              1,
+              5,
+              6,
+              8
+            ],
+            "1000",
+            [
+              5
+            ]
+          ]
+        ],
+        "predecessor_unknown": [
+          "168215322608972130027/184900708575911870464",
+          [
+            "inactive",
+            0,
+            1,
+            [
+              1,
+              5,
+              6,
+              8
+            ],
+            "1000",
+            [
+              5
+            ]
+          ]
+        ],
+        "terminal_public": [
+          "268355173857771555994951/295147905179352825856000",
+          [
+            "inactive",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "536710721676243118909913/590295810358705651712000",
+          [
+            "inactive",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "inner": {
+      "counts": {
+        "assignments": 64,
+        "early": 0,
+        "failed_alternative": 110,
+        "failed_primary": 1928,
+        "failed_proposal": 992,
+        "failed_reverse": 1,
+        "feasible": 64,
+        "leaves": 2072,
+        "limit": 448,
+        "no_split": 0,
+        "nodes": 968,
+        "order_force": 652,
+        "order_inner": 432,
+        "order_outer": 368,
+        "phases": 384,
+        "preknown": 192,
+        "replays": 2072,
+        "round_1": 1284,
+        "round_2": 168,
+        "shortcut": 2,
+        "split": 1532,
+        "starts": 384,
+        "steps": 11295,
+        "terminal": 384
+      },
+      "input": [
+        "sx820 sa750 sc750 st990 xt30 xa180 ab10 bt200 bc40 ct240",
+        "st",
+        [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "6850504209686667/7036874417766400",
+          [
+            "inner",
+            0,
+            1,
+            [
+              4
+            ],
+            "1000",
+            [
+              4
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "13701003456093717/14073748835532800",
+          [
+            "inner",
+            0,
+            1,
+            [
+              4
+            ],
+            "1000",
+            [
+              4
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "intact": {
+      "counts": {
+        "assignments": 512,
+        "early": 96,
+        "failed_primary": 2616,
+        "failed_retry": 2544,
+        "feasible": 512,
+        "leaves": 3096,
+        "nodes": 24,
+        "paired": 48,
+        "phases": 1536,
+        "preknown": 0,
+        "replays": 3096,
+        "retry": 3672,
+        "split": 1584,
+        "starts": 1536,
+        "steps": 23952,
+        "terminal": 1488
+      },
+      "input": [
+        "sw8335 wt1 wx1610 sx8890 sd7480 dg10 dr840 dr2000 so8000 gr1050 go10 ov10 ou1610 uv1600 vx10 rh10 ht10 ht20 ht1100 vo2700",
+        "st",
+        [
+          1,
+          2,
+          5,
+          6,
+          11,
+          12,
+          16,
+          17,
+          19
+        ]
+      ],
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "87959248381385034173637480561770011860255789115674460160/309473997305544124330108714376859040382673972125215105541",
+          [
+            "intact",
+            0,
+            1,
+            [
+              1,
+              5,
+              6,
+              16,
+              17
+            ],
+            "396140812571321687967719751679995/39614081257132168796771975168",
+            []
+          ]
+        ],
+        "predecessor_unknown": [
+          "70367398705108027338909984449416009488204631292539568128/247794180258038477861492717052964989413671743079051976257",
+          [
+            "intact",
+            0,
+            1,
+            [
+              1,
+              5,
+              6,
+              16,
+              17
+            ],
+            "396140812571321687967719751679995/39614081257132168796771975168",
+            []
+          ]
+        ],
+        "terminal_public": [
+          "330222981359453759089891185000448/396140812571321687967719751679995",
+          [
+            "intact",
+            0,
+            1,
+            [],
+            "396140812571321687967719751679995/39614081257132168796771975168",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "330222981359453759089891185000448/396140812571321687967719751679995",
+          [
+            "intact",
+            0,
+            1,
+            [],
+            "396140812571321687967719751679995/39614081257132168796771975168",
+            []
+          ]
+        ]
+      },
+      "unit": 10
+    },
+    "k4": {
+      "counts": {
+        "assignments": 15625,
+        "earlier": 55968,
+        "early": 0,
+        "failed_prefix": 174504,
+        "failed_primary": 3504,
+        "feasible": 113304,
+        "followed": 9192,
+        "leaves": 494400,
+        "nodes": 13392,
+        "paired": 9192,
+        "phases": 240504,
+        "preknown": 0,
+        "replays": 494400,
+        "split": 47592,
+        "starts": 231312,
+        "steps": 726432,
+        "terminal": 166152,
+        "unreachable": 74196
+      },
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "55792631808/59794272497",
+          [
+            [
+              1,
+              4,
+              4,
+              0,
+              -1,
+              0
+            ],
+            2,
+            3,
+            [
+              3
+            ],
+            "6",
+            []
+          ]
+        ],
+        "predecessor_unknown": [
+          "111585263616/119705329903",
+          [
+            [
+              1,
+              4,
+              4,
+              0,
+              -1,
+              0
+            ],
+            2,
+            3,
+            [
+              3
+            ],
+            "6",
+            []
+          ]
+        ],
+        "terminal_public": [
+          "1",
+          [
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              4
+            ],
+            1,
+            2,
+            [],
+            "1",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "1",
+          [
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              4
+            ],
+            1,
+            2,
+            [],
+            "1",
+            []
+          ]
+        ]
+      },
+      "n": 4,
+      "slots": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "weights": [
+        1,
+        4
+      ]
+    },
+    "late": {
+      "counts": {
+        "assignments": 128,
+        "earlier": 16,
+        "early": 0,
+        "failed_prefix": 316,
+        "failed_primary": 202,
+        "feasible": 59,
+        "leaves": 1186,
+        "nodes": 522,
+        "phases": 332,
+        "preknown": 155,
+        "replays": 1186,
+        "split": 2176,
+        "starts": 332,
+        "steps": 3194,
+        "terminal": 316,
+        "unreachable": 69
+      },
+      "input": [
+        "sa985 at1 ab235 bc242 ct1 sz990 zt5",
+        "st",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "199/200",
+          [
+            "late",
+            0,
+            1,
+            [
+              0
+            ],
+            "1000",
+            [
+              0
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "199/200",
+          [
+            "late",
+            0,
+            1,
+            [
+              0
+            ],
+            "1000",
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "later": {
+      "counts": {
+        "assignments": 128,
+        "early": 0,
+        "failed_approach": 192,
+        "failed_prefix": 3394,
+        "failed_primary": 431,
+        "feasible": 119,
+        "followed": 8,
+        "later_reply": 55,
+        "leaves": 2779,
+        "nodes": 1253,
+        "paired": 8,
+        "phases": 763,
+        "preknown": 398,
+        "replays": 2779,
+        "reply_ordinary": 406,
+        "reverse_reply": 0,
+        "split": 3481,
+        "starts": 755,
+        "steps": 18953,
+        "terminal": 747,
+        "unreachable": 9
+      },
+      "input": [
+        "sa660 ad10 ad11 at220 at225 dt220 xt80 dx210 sx900",
+        "st",
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "537088340424392704/704982179258361825",
+          [
+            "later",
+            0,
+            1,
+            [
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            "1000",
+            [
+              6
+            ]
+          ]
+        ],
+        "predecessor_unknown": [
+          "2148353361697570816/2824306303061394465",
+          [
+            "later",
+            0,
+            1,
+            [
+              1,
+              2,
+              3,
+              4,
+              6
+            ],
+            "1000",
+            [
+              6
+            ]
+          ]
+        ],
+        "terminal_public": [
+          "20346568704/20918360965",
+          [
+            "later",
+            0,
+            1,
+            [
+              1,
+              3,
+              4,
+              6
+            ],
+            "1000",
+            [
+              6
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "40693137408/41831506907",
+          [
+            "later",
+            0,
+            1,
+            [
+              1,
+              3,
+              4,
+              6
+            ],
+            "1000",
+            [
+              6
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "latest": {
+      "counts": {
+        "assignments": 64,
+        "early": 0,
+        "failed_primary": 1264,
+        "failed_retry": 232,
+        "feasible": 64,
+        "leaves": 2592,
+        "nodes": 1824,
+        "phases": 384,
+        "preknown": 192,
+        "replays": 2592,
+        "retry": 792,
+        "split": 4704,
+        "starts": 384,
+        "steps": 10280,
+        "terminal": 384
+      },
+      "input": [
+        "sa893 at1 aw239 wc200 cx1 xt40 sy747 yr1 rt149 rx211 yb95 bv75 vt1 vd100 de149 et1 eu145 uj144 jt1 sz990 zt5 yt200",
+        "syt",
+        [
+          1,
+          4,
+          7,
+          12,
+          15,
+          18
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "33455072340749431/35184372088832000",
+          [
+            "latest",
+            0,
+            2,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "66910225748399273/70368744177664000",
+          [
+            "latest",
+            0,
+            2,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "local_after_clip": {
+      "counts": {
+        "assignments": 64,
+        "early": 0,
+        "failed_primary": 1488,
+        "feasible": 64,
+        "leaves": 2176,
+        "nodes": 1408,
+        "phases": 384,
+        "preknown": 192,
+        "replays": 2176,
+        "retry": 464,
+        "split": 6272,
+        "starts": 384,
+        "steps": 11008,
+        "terminal": 384
+      },
+      "input": [
+        "sa893 al1 aw239 wc200 cx1 xl40 sy747 yr1 rl149 rx209 yb95 bv240 vl1 vd199 de200 el1 eu145 uj144 jl1 lh1 ht1 hf1 ft2 sz990 zt5",
+        "syt",
+        [
+          1,
+          4,
+          7,
+          12,
+          15,
+          20
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "222527778263708297563787/236118324143482260684800",
+          [
+            "local_after_clip",
+            0,
+            2,
+            [
+              20
+            ],
+            "1000",
+            [
+              20
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "2225275081963246591668329/2361183241434822606848000",
+          [
+            "local_after_clip",
+            0,
+            2,
+            [
+              20
+            ],
+            "1000",
+            [
+              20
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "long_reverse": {
+      "counts": {
+        "assignments": 4,
+        "early": 0,
+        "failed_prefix": 6,
+        "failed_primary": 10,
+        "failed_reverse": 3,
+        "feasible": 4,
+        "later_reply": 0,
+        "leaves": 76,
+        "nodes": 44,
+        "phases": 16,
+        "preknown": 4,
+        "replays": 76,
+        "reply_ordinary": 9,
+        "reverse_reply": 3,
+        "shortcut": 6,
+        "split": 130,
+        "starts": 16,
+        "steps": 237,
+        "terminal": 16
+      },
+      "input": [
+        "sa631 at245 ar4 rt245 tl5 ly5 sl985 sy980 yu100 ur240",
+        "st",
+        [
+          2,
+          5
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "2040388463536677/2199023255552000",
+          [
+            "long_reverse",
+            0,
+            1,
+            [
+              5
+            ],
+            "1000",
+            [
+              5
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "4075587795714363/4398046511104000",
+          [
+            "long_reverse",
+            0,
+            1,
+            [
+              5
+            ],
+            "1000",
+            [
+              5
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "long_validation": {
+      "counts": {
+        "assignments": 8,
+        "early": 0,
+        "failed_prefix": 36,
+        "failed_primary": 65,
+        "failed_reverse": 18,
+        "failed_validation": 3,
+        "feasible": 8,
+        "leaves": 193,
+        "nodes": 121,
+        "phases": 36,
+        "preknown": 12,
+        "replays": 193,
+        "shortcut": 21,
+        "split": 620,
+        "starts": 36,
+        "steps": 1008,
+        "terminal": 36,
+        "validation": 18
+      },
+      "input": [
+        "gt5 xg5 zg2 xu175 uw505 wn140 ns138 sx980 sz990",
+        "st",
+        [
+          1,
+          5,
+          6
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "997/1000",
+          [
+            "long_validation",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "997/1000",
+          [
+            "long_validation",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "moving": {
+      "counts": {
+        "assignments": 2,
+        "early": 0,
+        "failed_primary": 6,
+        "feasible": 2,
+        "followed": 3,
+        "leaves": 18,
+        "outside_range": 1,
+        "paired": 3,
+        "phases": 9,
+        "preknown": 0,
+        "replays": 18,
+        "split": 12,
+        "starts": 6,
+        "steps": 48,
+        "terminal": 3
+      },
+      "input": [
+        "sx800 xt100 xy100 yt200",
+        "st",
+        [
+          1
+        ]
+      ],
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "663052154997410660301241556844342883123200/782786719085153413658731944098581221986063",
+          [
+            "moving",
+            0,
+            1,
+            [
+              1
+            ],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "predecessor_unknown": [
+          "1326104309994821320602483113688685766246400/1567423968920199941691025350042660383072017",
+          [
+            "moving",
+            0,
+            1,
+            [
+              1
+            ],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_public": [
+          "7922816251426433759354395033600/8803129168251593065949327815111",
+          [
+            "moving",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "7922816251426433759354395033600/8803129168251593065949327815111",
+          [
+            "moving",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "new_decision": {
+      "counts": {
+        "assignments": 4,
+        "early": 0,
+        "failed_primary": 14,
+        "feasible": 4,
+        "followed": 2,
+        "leaves": 56,
+        "nodes": 20,
+        "paired": 2,
+        "phases": 18,
+        "preknown": 4,
+        "replays": 56,
+        "split": 48,
+        "starts": 16,
+        "steps": 108,
+        "terminal": 14
+      },
+      "input": [
+        "sy985 st1000 yt1 ya246 ab1 bc246 ct1 be1 ed247 dt3",
+        "st",
+        [
+          2,
+          6
+        ]
+      ],
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "3220228665392274001489593861406720/3635692346487907936237072387640843",
+          [
+            "new_decision",
+            0,
+            1,
+            [
+              2
+            ],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "predecessor_unknown": [
+          "3220228665392274001489593861406720/3635692346487907936237072387640843",
+          [
+            "new_decision",
+            0,
+            1,
+            [
+              2
+            ],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_public": [
+          "1",
+          [
+            "new_decision",
+            0,
+            1,
+            [
+              2
+            ],
+            "1000",
+            [
+              2
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "1",
+          [
+            "new_decision",
+            0,
+            1,
+            [
+              2
+            ],
+            "1000",
+            [
+              2
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "new_gate": {
+      "counts": {
+        "assignments": 1024,
+        "earlier": 9,
+        "early": 0,
+        "failed_prefix": 1656,
+        "failed_primary": 1008,
+        "feasible": 463,
+        "followed": 36,
+        "leaves": 5628,
+        "nodes": 2778,
+        "paired": 36,
+        "phases": 1425,
+        "preknown": 0,
+        "replays": 5628,
+        "split": 10962,
+        "starts": 1389,
+        "steps": 15792,
+        "terminal": 1344,
+        "unreachable": 561
+      },
+      "input": [
+        "sa893 at1 aw239 wc200 cg1 gt1 gb20 bt5 sz990 zt5",
+        "st",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ],
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "1252431848328442358346789607372647668121600/1292848024828854744563095739203626597076751",
+          [
+            "new_gate",
+            0,
+            1,
+            [
+              1,
+              9
+            ],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "predecessor_unknown": [
+          "2504863696656884716693579214745295336243200/2586686083608902305316046860494594537266961",
+          [
+            "new_gate",
+            0,
+            1,
+            [
+              1,
+              9
+            ],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_public": [
+          "8270550197317901868016705994752/8803129168251593065949327815111",
+          [
+            "new_gate",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "8270539745396385204430648115200/8803129168251593065949327815111",
+          [
+            "new_gate",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "new_price": {
+      "counts": {
+        "assignments": 16,
+        "early": 0,
+        "failed_primary": 84,
+        "failed_retry": 14,
+        "feasible": 16,
+        "leaves": 280,
+        "nodes": 120,
+        "phases": 80,
+        "preknown": 32,
+        "replays": 280,
+        "retry": 16,
+        "split": 340,
+        "starts": 80,
+        "steps": 720,
+        "terminal": 80
+      },
+      "input": [
+        "sx985 su870 sv870 sw993 st996 xt1 xu130 uy124 yt1 yv130 vw124 wt1",
+        "st",
+        [
+          5,
+          8,
+          9,
+          11
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "26303749954735760081056591511552/26409387504754779197847983445333",
+          [
+            "new_price",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "26303749954735760081056591511552/26409387504754779197847983445333",
+          [
+            "new_price",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "no_bridge": {
+      "counts": {
+        "assignments": 32,
+        "early": 0,
+        "failed_primary": 596,
+        "failed_proposal": 412,
+        "feasible": 32,
+        "leaves": 792,
+        "limit": 152,
+        "no_split": 384,
+        "nodes": 248,
+        "order_force": 264,
+        "order_inner": 240,
+        "order_outer": 192,
+        "phases": 176,
+        "preknown": 80,
+        "replays": 792,
+        "round_1": 552,
+        "round_2": 144,
+        "split": 120,
+        "starts": 176,
+        "steps": 3564,
+        "terminal": 176
+      },
+      "input": [
+        "sx820 sa750 st990 xt30 xa180 at200 ab20 bt220",
+        "st",
+        [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "99/100",
+          [
+            "no_bridge",
+            0,
+            1,
+            [
+              3
+            ],
+            "1000",
+            [
+              3
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "99/100",
+          [
+            "no_bridge",
+            0,
+            1,
+            [
+              3
+            ],
+            "1000",
+            [
+              3
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "outer": {
+      "counts": {
+        "assignments": 8,
+        "early": 0,
+        "failed_primary": 296,
+        "failed_reverse": 20,
+        "feasible": 8,
+        "followed": 15,
+        "leaves": 330,
+        "nodes": 228,
+        "paired": 11,
+        "phases": 51,
+        "preknown": 12,
+        "replays": 330,
+        "shortcut": 43,
+        "split": 1176,
+        "starts": 36,
+        "steps": 1928,
+        "terminal": 25
+      },
+      "input": [
+        "sa844 at1 aw239 wx50 xy150 ym30 mt5 sx750 sm950 st1100 sb860 by1 bf200 fm100",
+        "st",
+        [
+          1,
+          6,
+          11
+        ]
+      ],
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "30282081212557165871/33580868960780288000",
+          [
+            "outer",
+            0,
+            1,
+            [
+              1,
+              6,
+              11
+            ],
+            "1000",
+            [
+              11
+            ]
+          ]
+        ],
+        "predecessor_unknown": [
+          "60566363560802559217/67217088870998867968",
+          [
+            "outer",
+            0,
+            1,
+            [
+              1,
+              6,
+              11
+            ],
+            "1000",
+            [
+              11
+            ]
+          ]
+        ],
+        "terminal_public": [
+          "1103092474505885088534197/1180591620717411303424000",
+          [
+            "outer",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "2206184501475578570394283/2361183241434822606848000",
+          [
+            "outer",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "parallel": {
+      "counts": {
+        "assignments": 2048,
+        "earlier": 126,
+        "early": 0,
+        "failed_prefix": 20448,
+        "failed_primary": 15984,
+        "failed_retry": 3888,
+        "feasible": 1448,
+        "followed": 18,
+        "leaves": 31716,
+        "nodes": 22992,
+        "paired": 18,
+        "phases": 4362,
+        "preknown": 0,
+        "replays": 31716,
+        "retry": 10944,
+        "split": 68424,
+        "starts": 4344,
+        "steps": 119376,
+        "terminal": 4200,
+        "unreachable": 600
+      },
+      "input": [
+        "sa893 at1 at2 at3 aw239 wc200 ct1 cc9 sc925 sz990 zt5",
+        "st",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      ],
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "1252186273456221095139270629018260874461184/2770962439096467949070441841644558041211877",
+          [
+            "parallel",
+            0,
+            1,
+            [
+              1,
+              2,
+              3,
+              8,
+              10
+            ],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "predecessor_unknown": [
+          "2504372546912442190278541258036521748922368/5520354788775942599943328955280665526144891",
+          [
+            "parallel",
+            0,
+            1,
+            [
+              1,
+              2,
+              3,
+              8,
+              10
+            ],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_public": [
+          "74204017298023932926545243406336/79228162514264337593543950335999",
+          [
+            "parallel",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "74204037751605490363053155287040/79228162514264337593543950335999",
+          [
+            "parallel",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "parallel3": {
+      "counts": {
+        "assignments": 15625,
+        "earlier": 33520,
+        "early": 0,
+        "failed_prefix": 109410,
+        "failed_primary": 1140,
+        "feasible": 65940,
+        "followed": 1980,
+        "leaves": 272540,
+        "nodes": 1340,
+        "paired": 1980,
+        "phases": 135600,
+        "preknown": 0,
+        "replays": 272540,
+        "retry": 580,
+        "split": 6580,
+        "starts": 133620,
+        "steps": 370470,
+        "terminal": 98120,
+        "unreachable": 27810
+      },
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "52002501947293696/68989044506077455",
+          [
+            [
+              1,
+              4,
+              -1,
+              4,
+              0,
+              0
+            ],
+            2,
+            0,
+            [
+              2
+            ],
+            "20/3",
+            []
+          ]
+        ],
+        "predecessor_unknown": [
+          "208010007789174784/276248017092839631",
+          [
+            [
+              1,
+              4,
+              -1,
+              4,
+              0,
+              0
+            ],
+            2,
+            0,
+            [
+              2
+            ],
+            "20/3",
+            []
+          ]
+        ],
+        "terminal_public": [
+          "1",
+          [
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              4
+            ],
+            0,
+            1,
+            [],
+            "5",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "1",
+          [
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              4
+            ],
+            0,
+            1,
+            [],
+            "5",
+            []
+          ]
+        ]
+      },
+      "n": 3,
+      "slots": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "weights": [
+        1,
+        4
+      ]
+    },
+    "potential": {
+      "counts": {
+        "assignments": 16384,
+        "earlier": 639,
+        "early": 0,
+        "failed_prefix": 340456,
+        "failed_primary": 198528,
+        "feasible": 10765,
+        "followed": 1512,
+        "leaves": 361944,
+        "nodes": 294330,
+        "paired": 1512,
+        "phases": 33807,
+        "preknown": 0,
+        "replays": 361944,
+        "split": 1545536,
+        "starts": 32295,
+        "steps": 1687880,
+        "terminal": 30144,
+        "unreachable": 5619
+      },
+      "input": [
+        "sa893 at1 aw239 wc200 cx1 xg35 gt5 sx960 gb239 bv95 vt150 sv750 sz990 zt5",
+        "st",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      ],
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "8523379659792776868793610173366004780650568089600/9334241053513320063839069150196272664531006324983",
+          [
+            "potential",
+            0,
+            1,
+            [
+              1,
+              5,
+              10,
+              13
+            ],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "predecessor_unknown": [
+          "170467593195855537375872203467320095613011361792000/186811235100383913171320453953102537642388426548627",
+          [
+            "potential",
+            0,
+            1,
+            [
+              1,
+              5,
+              10,
+              13
+            ],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_public": [
+          "18423404608023636858141941603967/19807040628566084398385987584000",
+          [
+            "potential",
+            0,
+            1,
+            [],
+            "1000",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "7369354976334568401926960839149/7922816251426433759354395033600",
+          [
+            "potential",
+            0,
+            1,
+            [],
+            "1000",
+            []
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "prefix_payment": {
+      "counts": {
+        "assignments": 2048,
+        "early": 0,
+        "failed_prefix": 2880,
+        "failed_primary": 28272,
+        "failed_retry": 15120,
+        "feasible": 2048,
+        "leaves": 43008,
+        "nodes": 30720,
+        "phases": 6144,
+        "preknown": 0,
+        "replays": 43008,
+        "retry": 17280,
+        "split": 102336,
+        "starts": 6144,
+        "steps": 228576,
+        "terminal": 6144
+      },
+      "input": [
+        "sa893 at1 aw239 wc200 cx1 xg35 gt5 sy750 yr1 rt149 rx208 sx960 yb40 bg120 sz990 zt5",
+        "syt",
+        [
+          1,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "8100818374845412758818308227072/8803129168251593065949327815111",
+          [
+            "prefix_payment",
+            0,
+            2,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "8100816776775097166712746803200/8803129168251593065949327815111",
+          [
+            "prefix_payment",
+            0,
+            2,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "retry": {
+      "counts": {
+        "assignments": 32,
+        "early": 0,
+        "failed_alternative": 110,
+        "failed_prefix": 112,
+        "failed_primary": 266,
+        "feasible": 32,
+        "leaves": 416,
+        "nodes": 64,
+        "phases": 176,
+        "preknown": 80,
+        "replays": 416,
+        "retry": 106,
+        "split": 392,
+        "starts": 176,
+        "steps": 2790,
+        "terminal": 176
+      },
+      "input": [
+        "sw8335 wt1 wx1610 sx8800 xv100 vo1000 sa7200 av400 ab50 bv1300 bu1460 ux50 bo1150 oh10 ht20 ht30",
+        "st",
+        [
+          1,
+          2,
+          4,
+          8,
+          14
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "2303/2440",
+          [
+            "retry",
+            0,
+            1,
+            [
+              1,
+              8
+            ],
+            "10000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "2303/2440",
+          [
+            "retry",
+            0,
+            1,
+            [
+              1,
+              8
+            ],
+            "10000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 10
+    },
+    "second": {
+      "counts": {
+        "assignments": 4,
+        "early": 0,
+        "failed_primary": 116,
+        "feasible": 4,
+        "followed": 5,
+        "leaves": 146,
+        "nodes": 104,
+        "paired": 5,
+        "phases": 21,
+        "preknown": 4,
+        "replays": 146,
+        "shortcut": 20,
+        "split": 480,
+        "starts": 16,
+        "steps": 672,
+        "terminal": 11
+      },
+      "input": [
+        "sa844 at1 aw239 wc100 cx1 xg35 gt5 sx900 sg950 st1100 sy940 yg3",
+        "st",
+        [
+          1,
+          6
+        ]
+      ],
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "572666781613905311288823375580847279177728/634833055487900810944072558624465523298063",
+          [
+            "second",
+            0,
+            1,
+            [
+              1,
+              6
+            ],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "predecessor_unknown": [
+          "519283353779266125311804685/575923093561628984266981376",
+          [
+            "second",
+            0,
+            1,
+            [
+              1,
+              6
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_public": [
+          "1115688298570823202756181/1180591620717411303424000",
+          [
+            "second",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "2231376200103899875692299/2361183241434822606848000",
+          [
+            "second",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "shared_gate": {
+      "counts": {
+        "assignments": 8,
+        "early": 0,
+        "failed_primary": 12,
+        "feasible": 3,
+        "leaves": 40,
+        "nodes": 18,
+        "phases": 11,
+        "preknown": 2,
+        "replays": 40,
+        "split": 110,
+        "starts": 11,
+        "steps": 156,
+        "terminal": 11,
+        "unreachable": 5
+      },
+      "input": [
+        "sx900 sy920 xg10 yg10 gt10",
+        "st",
+        [
+          2,
+          3,
+          4
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "47/50",
+          [
+            "shared_gate",
+            0,
+            1,
+            [
+              2
+            ],
+            "1000",
+            [
+              2
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "47/50",
+          [
+            "shared_gate",
+            0,
+            1,
+            [
+              2
+            ],
+            "1000",
+            [
+              2
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "short_reverse": {
+      "counts": {
+        "assignments": 4,
+        "early": 0,
+        "failed_prefix": 6,
+        "failed_primary": 10,
+        "failed_reverse": 3,
+        "feasible": 4,
+        "later_reply": 0,
+        "leaves": 76,
+        "nodes": 44,
+        "phases": 16,
+        "preknown": 4,
+        "replays": 76,
+        "reply_ordinary": 9,
+        "reverse_reply": 3,
+        "shortcut": 6,
+        "split": 130,
+        "starts": 16,
+        "steps": 281,
+        "terminal": 16
+      },
+      "input": [
+        "sa642 ag4 at232 gu225 ut5 xu4 bx4 sx950 sb983 ut6 bz100 zg231",
+        "st",
+        [
+          1,
+          6
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "8108491718323736488712132919296/8803129168251593065949327815111",
+          [
+            "short_reverse",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "8099060323016263420117990227968/8803129168251593065949327815111",
+          [
+            "short_reverse",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "shortcut": {
+      "counts": {
+        "assignments": 128,
+        "early": 0,
+        "failed_prefix": 364,
+        "failed_primary": 547,
+        "failed_reverse": 54,
+        "failed_validation": 3,
+        "feasible": 48,
+        "leaves": 1449,
+        "nodes": 905,
+        "phases": 272,
+        "preknown": 128,
+        "replays": 1449,
+        "shortcut": 57,
+        "split": 4836,
+        "starts": 272,
+        "steps": 7148,
+        "terminal": 272,
+        "unreachable": 80,
+        "validation": 18
+      },
+      "input": [
+        "gt5 xg5 zg2 xu175 uw703 wn40 ns40 sx980 sz990",
+        "st",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "997/1000",
+          [
+            "shortcut",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "997/1000",
+          [
+            "shortcut",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "skip": {
+      "counts": {
+        "assignments": 8,
+        "early": 0,
+        "failed_primary": 106,
+        "feasible": 8,
+        "leaves": 228,
+        "nodes": 156,
+        "phases": 36,
+        "preknown": 12,
+        "replays": 228,
+        "split": 638,
+        "starts": 36,
+        "steps": 912,
+        "terminal": 36
+      },
+      "input": [
+        "sa844 at1 aw239 wc100 cx1 xg35 gh100 ht1 gb125 bd245 dt1 sc850 sg750 sz990 zt5",
+        "st",
+        [
+          1,
+          3,
+          7
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "4028051886842273/4398046511104000",
+          [
+            "skip",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "1611217776769139/1759218604441600",
+          [
+            "skip",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "spill": {
+      "counts": {
+        "assignments": 16,
+        "early": 0,
+        "failed_alternative": 6,
+        "failed_primary": 404,
+        "failed_proposal": 300,
+        "feasible": 16,
+        "leaves": 536,
+        "limit": 138,
+        "no_split": 0,
+        "nodes": 268,
+        "order_force": 216,
+        "order_inner": 192,
+        "order_outer": 108,
+        "phases": 80,
+        "preknown": 32,
+        "replays": 536,
+        "round_1": 288,
+        "round_2": 156,
+        "round_3": 72,
+        "spill": 6,
+        "split": 392,
+        "starts": 80,
+        "steps": 3588,
+        "terminal": 80
+      },
+      "input": [
+        "sx820 sa750 sy750 sd720 su740 st990 xt30 xa200 ab10 bd20 by72 yd68 df30 df31 fe8 et110 eu140 ut160",
+        "st",
+        [
+          6,
+          7,
+          9,
+          15
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "32473831935268277/35184372088832000",
+          [
+            "spill",
+            0,
+            1,
+            [
+              6
+            ],
+            "1000",
+            [
+              6
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "2597902518020707/2814749767106560",
+          [
+            "spill",
+            0,
+            1,
+            [
+              6
+            ],
+            "1000",
+            [
+              6
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "strict": {
+      "counts": {
+        "assignments": 64,
+        "early": 0,
+        "failed_primary": 1184,
+        "feasible": 64,
+        "leaves": 2496,
+        "nodes": 1728,
+        "phases": 384,
+        "preknown": 192,
+        "replays": 2496,
+        "split": 6048,
+        "starts": 384,
+        "steps": 9056,
+        "terminal": 384
+      },
+      "input": [
+        "sa893 at1 aw239 wc200 cx1 xt40 sy747 yr1 rt149 rx211 yb95 bv240 vt1 vd199 de200 et1 eu145 uj144 jt1 sz990 zt5",
+        "syt",
+        [
+          1,
+          4,
+          7,
+          12,
+          15,
+          18
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "33113759651320713/35184372088832000",
+          [
+            "strict",
+            0,
+            2,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "13245487647148203/14073748835532800",
+          [
+            "strict",
+            0,
+            2,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "threshold": {
+      "counts": {
+        "assignments": 8,
+        "early": 0,
+        "failed_primary": 296,
+        "failed_reverse": 20,
+        "feasible": 8,
+        "followed": 15,
+        "leaves": 330,
+        "nodes": 228,
+        "paired": 11,
+        "phases": 51,
+        "preknown": 12,
+        "replays": 330,
+        "shortcut": 43,
+        "split": 1176,
+        "starts": 36,
+        "steps": 1928,
+        "terminal": 25
+      },
+      "input": [
+        "sa844 at1 aw239 wx50 xy150 ym30 mt5 sx751 sm950 st1100 sb860 by1 bf200 fm100",
+        "st",
+        [
+          1,
+          6,
+          11
+        ]
+      ],
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "121166601835940051481/134345006374715392000",
+          [
+            "threshold",
+            0,
+            1,
+            [
+              1,
+              6,
+              11
+            ],
+            "1000",
+            [
+              11
+            ]
+          ]
+        ],
+        "predecessor_unknown": [
+          "242341567987495367367/268910436884362035200",
+          [
+            "threshold",
+            0,
+            1,
+            [
+              1,
+              6,
+              11
+            ],
+            "1000",
+            [
+              11
+            ]
+          ]
+        ],
+        "terminal_public": [
+          "137931118229387498817231/147573952589676412928000",
+          [
+            "threshold",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "55172436866239581827037/59029581035870565171200",
+          [
+            "threshold",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "through": {
+      "counts": {
+        "assignments": 4,
+        "early": 0,
+        "failed_prefix": 6,
+        "failed_primary": 10,
+        "failed_reverse": 3,
+        "feasible": 4,
+        "later_reply": 0,
+        "leaves": 76,
+        "nodes": 44,
+        "phases": 16,
+        "preknown": 4,
+        "replays": 76,
+        "reply_ordinary": 9,
+        "reverse_reply": 3,
+        "shortcut": 6,
+        "split": 130,
+        "starts": 16,
+        "steps": 273,
+        "terminal": 16
+      },
+      "input": [
+        "sa642 ag4 at232 gu225 ut5 xu4 bx4 sx950 sb983 ut6 bz100 zg232",
+        "st",
+        [
+          1,
+          6
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "72987304062592298948952238833664/79228162514264337593543950335999",
+          [
+            "through",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "72902174010757053858396695830528/79228162514264337593543950335999",
+          [
+            "through",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "tie": {
+      "counts": {
+        "assignments": 128,
+        "early": 0,
+        "failed_primary": 2592,
+        "feasible": 128,
+        "leaves": 5440,
+        "nodes": 3776,
+        "phases": 832,
+        "preknown": 448,
+        "replays": 5440,
+        "split": 13216,
+        "starts": 832,
+        "steps": 19776,
+        "terminal": 832
+      },
+      "input": [
+        "sa893 at1 aw239 wc200 cx1 xt40 sy747 yr1 rt149 rx211 yb95 bv240 vt1 vd139 de200 et1 eu145 uj144 jt1 sz990 zt5 yk100 kf239 ft1",
+        "syt",
+        [
+          1,
+          4,
+          7,
+          12,
+          15,
+          18,
+          23
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "33113759651320713/35184372088832000",
+          [
+            "tie",
+            0,
+            2,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "13245487647148203/14073748835532800",
+          [
+            "tie",
+            0,
+            2,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "turn": {
+      "counts": {
+        "assignments": 16,
+        "early": 0,
+        "failed_alternative": 42,
+        "failed_primary": 72,
+        "feasible": 16,
+        "leaves": 192,
+        "nodes": 32,
+        "phases": 80,
+        "preknown": 32,
+        "replays": 192,
+        "split": 170,
+        "starts": 80,
+        "steps": 776,
+        "terminal": 80
+      },
+      "input": [
+        "sw8335 wt1 wx1610 sx8800 xv100 vt1000 sa7200 av400 ab50 bv380 bu1460 ux50",
+        "st",
+        [
+          1,
+          2,
+          4,
+          8
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "43/50",
+          [
+            "turn",
+            0,
+            1,
+            [
+              1
+            ],
+            "10000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "43/50",
+          [
+            "turn",
+            0,
+            1,
+            [
+              1
+            ],
+            "10000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 10
+    },
+    "twice": {
+      "counts": {
+        "assignments": 1024,
+        "earlier": 81,
+        "early": 0,
+        "failed_prefix": 1752,
+        "failed_primary": 1200,
+        "feasible": 475,
+        "leaves": 5700,
+        "nodes": 2850,
+        "phases": 1425,
+        "preknown": 0,
+        "replays": 5700,
+        "split": 11178,
+        "starts": 1425,
+        "steps": 16104,
+        "terminal": 1344,
+        "unreachable": 549
+      },
+      "input": [
+        "sa985 at1 ab239 bc240 ct1 cd239 de240 et1 sz990 zt5",
+        "st",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "78440203589490173412102637617152/79228162514264337593543950335999",
+          [
+            "twice",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "78440195207256085790810848624640/79228162514264337593543950335999",
+          [
+            "twice",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "two_boundaries": {
+      "counts": {
+        "assignments": 2048,
+        "early": 2862,
+        "failed_alternative": 600,
+        "failed_prefix": 39366,
+        "failed_primary": 28710,
+        "failed_proposal": 942,
+        "failed_retry": 1758,
+        "feasible": 1088,
+        "followed": 81,
+        "leaves": 43638,
+        "no_split": 0,
+        "nodes": 36270,
+        "order_force": 936,
+        "order_inner": 678,
+        "order_outer": 678,
+        "paired": 270,
+        "phases": 3345,
+        "preknown": 0,
+        "replays": 43638,
+        "retry": 4848,
+        "round_1": 2292,
+        "split": 179484,
+        "starts": 3264,
+        "steps": 245319,
+        "terminal": 2994,
+        "unreachable": 960
+      },
+      "input": [
+        "sb800 sy800 sx800 sc800 bv10 xw10 yv10 vt120 ct10 wt20 wv220",
+        "st",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      ],
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "286381123624723837958403812751400773877760/534064845179276712109332826917833314914063",
+          [
+            "two_boundaries",
+            0,
+            1,
+            [
+              4,
+              6,
+              8,
+              9
+            ],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "predecessor_unknown": [
+          "574629583970410135088884398855167986892800/1069957089474072874662557597408095843229457",
+          [
+            "two_boundaries",
+            0,
+            1,
+            [
+              4,
+              6,
+              8,
+              9
+            ],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_public": [
+          "7872400524524636214369498919200/8803129168251593065949327815111",
+          [
+            "two_boundaries",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "7872409107258597706556542170480/8803129168251593065949327815111",
+          [
+            "two_boundaries",
+            0,
+            1,
+            [],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "two_marks": {
+      "counts": {
+        "assignments": 64,
+        "early": 0,
+        "failed_primary": 1184,
+        "feasible": 64,
+        "leaves": 2496,
+        "nodes": 1728,
+        "phases": 384,
+        "preknown": 192,
+        "replays": 2496,
+        "split": 6048,
+        "starts": 384,
+        "steps": 9056,
+        "terminal": 384
+      },
+      "input": [
+        "sa893 at1 aw239 wc200 cx1 xt40 sy747 yr1 rt149 rx211 yb95 bv240 vt1 vd100 de66 et1 eu130 uj119 jt1 sz990 zt5",
+        "syt",
+        [
+          1,
+          4,
+          7,
+          12,
+          15,
+          18
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "33113759651320713/35184372088832000",
+          [
+            "two_marks",
+            0,
+            2,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "13245487647148203/14073748835532800",
+          [
+            "two_marks",
+            0,
+            2,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "two_shortcuts": {
+      "counts": {
+        "assignments": 4096,
+        "early": 264,
+        "failed_prefix": 19880,
+        "failed_primary": 13738,
+        "failed_retry": 4896,
+        "feasible": 2200,
+        "followed": 78,
+        "leaves": 33308,
+        "nodes": 19952,
+        "paired": 144,
+        "phases": 6678,
+        "preknown": 0,
+        "replays": 33308,
+        "retry": 7210,
+        "split": 75136,
+        "starts": 6600,
+        "steps": 151986,
+        "terminal": 6456,
+        "unreachable": 1896
+      },
+      "input": [
+        "sa893 at1 aw239 wc20 cx1 xg20 gt160 gb120 bt50 sx750 sz990 zt5",
+        "st",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "max_cost_to_bound": {
+        "predecessor_public": [
+          "1252186273456221095139270629018260874461184/1832179876216269226472067310924630989751751",
+          [
+            "two_shortcuts",
+            0,
+            1,
+            [
+              1,
+              9,
+              11
+            ],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "predecessor_unknown": [
+          "2504372546912442190278541258036521748922368/3640809595113159522366869129666128736997721",
+          [
+            "two_shortcuts",
+            0,
+            1,
+            [
+              1,
+              9,
+              11
+            ],
+            "79228162514264337593543950335999/79228162514264337593543950336",
+            []
+          ]
+        ],
+        "terminal_public": [
+          "13591259427287803/14073748835532800",
+          [
+            "two_shortcuts",
+            0,
+            1,
+            [],
+            "1000",
+            []
+          ]
+        ],
+        "terminal_unknown": [
+          "27182540362120613/28147497671065600",
+          [
+            "two_shortcuts",
+            0,
+            1,
+            [],
+            "1000",
+            []
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "two_stage": {
+      "counts": {
+        "altered": 38,
+        "assignments": 128,
+        "chain-test": 160,
+        "early": 0,
+        "failed_approach": 104,
+        "failed_prefix": 4616,
+        "failed_primary": 4224,
+        "failed_proposal": 2416,
+        "failed_retry": 52,
+        "feasible": 128,
+        "later_reply": 0,
+        "leaves": 5104,
+        "limit": 1112,
+        "no_split": 0,
+        "nodes": 2768,
+        "order_force": 1552,
+        "order_inner": 956,
+        "order_outer": 672,
+        "phases": 832,
+        "preknown": 448,
+        "replays": 5104,
+        "reply_chain": 176,
+        "reply_ordinary": 128,
+        "retry": 104,
+        "reverse_reply": 0,
+        "round_1": 2856,
+        "round_2": 324,
+        "split": 6920,
+        "starts": 832,
+        "steps": 45713,
+        "terminal": 832
+      },
+      "input": [
+        "sx1640 sa1500 sc1270 st1980 xt60 xa360 ab20 bo31 bc80 co112 ot369",
+        "st",
+        [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "1861/1866",
+          [
+            "two_stage",
+            0,
+            1,
+            [
+              4,
+              7,
+              10
+            ],
+            "2000",
+            [
+              4
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "1861/1866",
+          [
+            "two_stage",
+            0,
+            1,
+            [
+              4,
+              7,
+              10
+            ],
+            "2000",
+            [
+              4
+            ]
+          ]
+        ]
+      },
+      "unit": 2
+    },
+    "unrelated": {
+      "counts": {
+        "assignments": 8,
+        "early": 0,
+        "failed_prefix": 96,
+        "failed_primary": 70,
+        "failed_reverse": 9,
+        "feasible": 8,
+        "leaves": 276,
+        "nodes": 204,
+        "phases": 36,
+        "preknown": 12,
+        "replays": 276,
+        "shortcut": 12,
+        "split": 930,
+        "starts": 36,
+        "steps": 1272,
+        "terminal": 36
+      },
+      "input": [
+        "gt5 xg5 zg2 rt5 wr238 wb3 bu260 ux175 sx980 sz990 sw520",
+        "st",
+        [
+          1,
+          5,
+          10
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "69886967862692847/70368744177664000",
+          [
+            "unrelated",
+            0,
+            1,
+            [
+              10
+            ],
+            "1000",
+            [
+              10
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "139773924144399921/140737488355328000",
+          [
+            "unrelated",
+            0,
+            1,
+            [
+              10
+            ],
+            "1000",
+            [
+              10
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "validation": {
+      "counts": {
+        "assignments": 8,
+        "early": 0,
+        "failed_prefix": 36,
+        "failed_primary": 65,
+        "failed_reverse": 18,
+        "failed_validation": 3,
+        "feasible": 8,
+        "leaves": 193,
+        "nodes": 121,
+        "phases": 36,
+        "preknown": 12,
+        "replays": 193,
+        "shortcut": 21,
+        "split": 620,
+        "starts": 36,
+        "steps": 1008,
+        "terminal": 36,
+        "validation": 18
+      },
+      "input": [
+        "gt5 xg5 zg2 xu175 uw703 wn40 ns40 sx980 sz990",
+        "st",
+        [
+          1,
+          5,
+          6
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "997/1000",
+          [
+            "validation",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "997/1000",
+          [
+            "validation",
+            0,
+            1,
+            [
+              1
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    },
+    "witness": {
+      "counts": {
+        "assignments": 16,
+        "backup": 1,
+        "chain-test": 48,
+        "early": 0,
+        "failed_alternative": 6,
+        "failed_prefix": 110,
+        "failed_primary": 239,
+        "failed_proposal": 130,
+        "feasible": 16,
+        "later_reply": 0,
+        "leaves": 330,
+        "limit": 76,
+        "no_split": 0,
+        "nodes": 112,
+        "order_force": 58,
+        "order_inner": 108,
+        "order_outer": 58,
+        "phases": 80,
+        "preknown": 32,
+        "replays": 330,
+        "reply_chain": 48,
+        "retry": 46,
+        "reverse_reply": 0,
+        "round_1": 224,
+        "split": 264,
+        "starts": 80,
+        "steps": 2407,
+        "terminal": 80
+      },
+      "input": [
+        "sP779 Pt30 Pb200 sb780 bx100 bx101 xG4 GY6 Yu3 Gu10 ut73 sY734 xr1 rz171 zv1 vx174 zy1 sz742 sy740",
+        "st",
+        [
+          1,
+          2,
+          8,
+          12
+        ]
+      ],
+      "max_cost_to_bound": {
+        "terminal_public": [
+          "2291/2468",
+          [
+            "witness",
+            0,
+            1,
+            [
+              1,
+              8
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ],
+        "terminal_unknown": [
+          "2291/2468",
+          [
+            "witness",
+            0,
+            1,
+            [
+              1,
+              8
+            ],
+            "1000",
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "unit": 1
+    }
+  }
+}

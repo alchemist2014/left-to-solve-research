@@ -1,0 +1,535 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{THE CANADIAN TRAVELLER PROBLEM\quad / \quad A GROWING GAP}
+\usepackage{research}
+\hypersetup{pdftitle={A logarithmic additive lower bound for randomized travel}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\bibl}[1]{\textcolor{Ocean}{\textbf{[#1]}}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\Gap}{\mathcal V}
+\begin{document}
+
+\front{A logarithmic additive lower bound\\for randomized travel}{A traveller knows the map but learns road closures only on reaching their endpoints. For $k$ fixed hidden closures the optimal randomized competitive ratio on general undirected networks is at least $k+1+(1/24-o(1))\ln k$. This rules out an additive constant above $k$, even with unlimited computation. The maps become trees after deleting the source. Their simple routes can all have nearly the same length. We prove the lower bound by putting a new search inside a randomly selected open subtree. A coupling of searches with and without an open route pays for the other branches of that subtree. The one-stage calculation allows adaptive interleaving among groups and yields a separate lower bound on graphs of linear size.}
+
+\section{The model and the results}
+On a known finite undirected graph with positive rational lengths, start at $s$ and travel to $t\ne s$. The adversary fixes at most $k$ closed edges before the traveller draws its private bits. An open route must remain. At each visited vertex including $s$ the traveller sees the status of every incident edge. All reversals on open edges are permitted. Known in advance are the graph, lengths, terminals and $k$. Write $R_k$ for the best worst-case ratio of expected distance walked to shortest open distance. Nonarrival costs infinity. No time bound is imposed.
+
+Put $K=k+1$. Let $R_k(\epsilon)$ be the same quantity with the additional promise that the longest and shortest \emph{simple} original $s,t$ paths have length ratio at most $1+\epsilon$. The original map is the graph before closures. Use natural logarithms throughout.
+
+\begin{theorem}\label{thm:log}
+For every sequence $0<\epsilon_k\le1$ with $K\epsilon_k\to\infty$,
+\[
+ \liminf_{k\to\infty}\frac{R_k(\epsilon_k)-K}{\ln(K\epsilon_k)}
+                  \ \ge\ \frac1{24}.
+\]
+In particular $\liminf_{k\to\infty}(R_k-k-1)/\ln k\ge 1/24$.
+\end{theorem}
+\begin{theorem}\label{thm:small}
+For every fixed $c>0$,
+\[
+ \liminf_{k\to\infty}\big[R_k(c/K)-K\big]
+       \ \ge\ \Gap(c):=\frac{1-(1-c)_+^3}{24}.
+\]
+Any fixed smaller constant holds on maps with $O(k)$ edges and vertices and bounded tree depth. If $\epsilon_k>0$ and $K\epsilon_k\to0$, then
+$\liminf [R_k(\epsilon_k)-K]/(K\epsilon_k)\ge1/8$.
+\end{theorem}
+
+The two theorems hold on maps that become trees when $s$ is removed. Every supporting world has exactly $k$ closures. Section~\ref{sec:size} also gives an unbounded gap on maps of size $k^{1+\delta}$ for every fixed $\delta>0$.
+
+\section{Outline and the search model}\label{sec:physical}
+Westphal's lower bound is $K$ \bibl{1}. It is attainable for internally disjoint paths \bibl{2,3} and for equal-length paths in an apex tree \bibl{4}. Bergé et al.\ \bibl{6} rule out a guarantee of the actual count plus one on a three-route apex tree using different closure counts. For a fixed public bound, a companion paper \bibl{5} separates $R_k$ from $K$ already at $k=2$. Here the issue is how the excess grows. Theorem~\ref{thm:log} leaves open a competitive ratio of $k+o(k)$.
+
+\topic{The difficulty}
+A single expensive choice may be worthwhile because it bypasses several possible failures. It may also lead to exactly the same failure as the cheapest choice. An unsuccessful attempt can come back cheaply either way. One group of possible attempts can exploit this uncertainty only once in our calculation. We construct many groups, give them prices slightly above one, and make the traveller decide how much to spend before learning which groups offer distinct chances of success.
+
+The one-stage excess is bounded, even for a large number of groups. To repeat the effect we need a new search inside the part of the map that would have allowed success. A winning branch can have many leaves, and putting a search under just one leaf would leave easy ways around it. Sections~\ref{sec:marked} and~\ref{sec:compose} account for those alternatives with additional closures and an exactly coupled distribution. Section~\ref{sec:rate} quantifies how errors accumulate. Sections~\ref{sec:groups} through~\ref{sec:mesh} supply the one-stage bounds.
+
+\subsection{The search map}
+Take a tree rooted at $t$ and one always open edge called an \emph{arm} from $s$ to each leaf. Its price is the length of that arm. All prices are at least one. Only tree edges can fail. In every distribution used here, a root path contains at most one failure. Equivalently, the failed edges form an antichain. A \emph{slot} is the entire subtree below a specified edge, including that edge as its entrance from the root side. A test of a slot chooses an arm in it.
+
+\begin{lemma}\label{lem:arms}
+Suppose we charge only arm lengths. Testing a leaf costs its price. If its tree path is open the search ends. Otherwise the traveller learns the failed edge and pays the cheapest arm price in its slot to return. Let $L$ lower-bound the expected cost of every deterministic search for a given prior of feasible antichains. Let $p$ be the mean cheapest open arm price. On giving every tree edge length $\eta>0$ and writing $h_*$ for the tree height, every randomized traveller has some fixed world with expected ratio at least $L/(p+h_*\eta)$.
+\end{lemma}
+\begin{proof}
+Give away free movement and inspection throughout the open tree component reached by an arm. In a failed test this component is exactly the subtree below the failed edge. The antichain condition determines all incident observations there from that edge alone. Reaching another component requires returning to $s$, at a cost at least the minimum arm price in this subtree. These observations also simulate a traveller that turns around early or uses an untried arm to return. In the successful component allow immediate completion.
+
+Fix the random tape. The physical cost averaged under the prior is at least $L$. Average over tapes. The informed mean is at most $p+h_*\eta$. Dividing these two means gives a weighted mean of the expected per-world ratios, with weights proportional to probability times informed distance. One fixed world attains at least the displayed bound.
+\end{proof}
+
+We may first take $\eta$ arbitrarily small for each fixed finite graph. Every simple original path uses exactly one arm. Thus any strict slack in an arm price bound can absorb small positive tree lengths. We use only finite distributions. If two descriptions give the same closures, their probabilities add.
+
+\section{Opening one marked edge}\label{sec:marked}
+A search of \emph{rank} $h$ uses $h-1$ closures in each feasible world. We will maintain an auxiliary law on pairs $(F,A)$. The set $F$ is an antichain of $h$ edges that cuts every path. A hidden subset $A\subseteq F$ has size $q\ge1$. To sample a feasible world, first draw $(F,A)$, then open one uniformly selected member of $A$, keeping the other edges of $F$ closed. We use the fully closed configuration only to compare search histories.
+
+\topic{Initial search}
+Take $h$ paths with arm price one, one tree edge apiece, and mark all $h$ tree edges. Uniformly one path is open. Before success, a deterministic strategy can do no better than try distinct arms in some order. The average of the possible costs $1,3,\ldots,2h-1$ is $h$. Thus $L=h$, $p=1$ and $q=h$.
+
+\begin{lemma}[Additional options]\label{lem:extra}
+Adjoin $d$ disjoint options with cheapest arm prices in $[1,1+\delta]$. Each option is a full subtree, with all descendant edges open. Add its top edge to both $F$ and $A$. For the resulting search with parameters $h+d,q+d$ we can use
+\[
+ L_{\rm add}=\frac{qL+2qd+d^2}{q+d},\qquad
+ p_{\rm add}\le\frac{qp+d(1+\delta)}{q+d}.
+\]
+\end{lemma}
+\begin{proof}
+The formula for the informed mean follows by conditioning on whether the opened edge is old or new. For the cost, fix a deterministic policy that succeeds in every feasible world. In branches where an old mark opens, simulate every visit to a new option as a failure. The remaining old tests must solve the original search, so their contribution summed over the $q$ choices of old mark and averaged over $(F,A)$ is at least $qL$.
+
+Now fix $(F,A)$ and simulate the policy with all marks closed. Until the opened mark is tested, its history in the corresponding feasible world is identical. The simulation must test every mark in finite time, since otherwise opening an untested one would give a feasible world in which the policy never finishes. List the marks by their first tests.
+
+For each pair consisting of one old and one new mark, the branch opening the later mark incurs a failed test at the earlier mark, costing at least two. If the new mark is earlier, this is a new test in an old winning branch. If the old mark is earlier, it is an old test in a new winning branch. Neither charge was included in $qL$. This gives $2qd$. Pairs of new marks supply $d(d-1)$, and successes on new marks cost at least $d$ in total. The charges are distinct because the later mark specifies the winning branch and the earlier mark specifies the failed test. Divide by $q+d$.
+\end{proof}
+
+\section{Putting one search inside another}\label{sec:compose}
+An \emph{outer search} of rank $H$ is a distribution on partitions of the leaves into $H$ slots with one designated winner. The other $H-1$ slots are closed at their top edges. The partition can vary between worlds on the same tree. Each price lies in $[1,1+\delta]$. Write $p_o$ for the mean cheapest price in the winning slot. Assume
+\[
+ L_o\ge (H+g_o)p_o .
+\]
+We require one bounded branching property. In each possible winning slot we can pick a cheapest leaf $x$ such that the remaining leaves of that slot are a disjoint union of at most $d-1$ whole subtrees. The choice of $x$ and the decomposition can depend on the winner. The integer $d\ge1$ is fixed.
+
+\begin{lemma}[Composition]\label{lem:compose}
+Given an inner search with marked representation $(h,q)$ and data $(L,p)$, there is a fixed tree supporting a new marked search with
+\[
+ h'=h+H-1+d,\qquad q'=q+d.
+\]
+Its mean and cost bound satisfy
+\begin{align}
+ p' &\le p_o\, \frac{qp+d(1+\delta)}{q+d},\label{eq:mean}\\
+ L' &\ge p_o\left[H-1+g_o-\delta+
+                   \frac{qL+2qd+d^2}{q+d}\right]. \label{eq:cost}
+\end{align}
+The new maximum price is at most $1+\delta$ times the previous maximum.
+\end{lemma}
+\begin{proof}
+At \emph{every} old leaf $v$ remove its arm, identify $v$ with the root of a new copy of the inner tree and give $v$ an additional child holding a binary tree with $d$ leaves. Multiply the inner arm prices by the old price $a_v$. Give each new binary-tree leaf price $a_v$. This is one graph, chosen before sampling any world. The cheapest arm below each old leaf still costs its old price.
+
+Draw the outer partition and winner. Keep all outer failures, with no marks on them. Only in the winning slot add failures. At its chosen $x$ of price $a$ place the inner pair $(F,A)$, sampled independently. The other subtrees in the winner's decomposition supply at most $d-1$ additional options. Get exactly $d$ altogether by cutting the extra branch at $x$ into the needed number of whole subtrees. Every count from one to $d$ is possible by repeatedly splitting a nonleaf into two children. Use Lemma~\ref{lem:extra} on these $d$ options. Relative to the scale $a$, their cheapest prices lie in $[1,1+\delta]$. Leave all unmentioned edges open.
+
+The fully closed configuration is an antichain meeting every path exactly once. Its size and number of marked edges are as claimed. Opening one mark makes the map feasible. Conditional on this outer world, the informed arm price is that of the augmented search at scale $a$. Since $\E a=p_o$, \eqref{eq:mean} follows.
+
+Split the cost immediately before the first test in the winning slot. Up to that point each chosen leaf projects to an old leaf. Each failure gives precisely the old failed edge. Its outward charge is at least the old price and its return is no cheaper than the old minimum return. Finish this projected search on the first choice in the winning slot. The projected successful arm costs at most $1+\delta$. Hence the expected cost strictly before this choice is at least
+\[
+ L_o-(1+\delta)\ \ge\ p_o\,(H-1+g_o-\delta).
+\]
+
+Condition on the outer world. The prefix and the choice of first test in its winning slot were independent of the inner draw. Now reveal the entire outer world for free. Any subsequent outside tests give fixed failures that can be simulated internally. Starting \emph{with} the first test in the winning slot, the traveller must solve the augmented inner search at scale $a$. Lemma~\ref{lem:extra} applies conditionally. Its cost bound times $\E a$ added to the prefix estimate gives \eqref{eq:cost}. No first test was counted twice.
+\end{proof}
+
+\section{How much gain survives the composition}\label{sec:rate}
+We state the rate calculation separately because it specifies the exact goal of the one-stage construction. In particular the mean increase of the \emph{informed} cost matters.
+
+\begin{proposition}\label{prop:rate}
+Suppose that for every sufficiently large integer $H$ there is an outer search of rank $H$ satisfying the bounded branching property with a common $d$. For fixed $C,u\ge0$ assume
+\[
+ \delta_H\le C/H,\qquad p_o\le1+\frac{u+o(1)}{H},
+       \qquad L_o\ge(H+g-o(1))\,p_o .
+\]
+Fix $B>1$ with $v:=g-u/(B-1)>0$. If $0<\epsilon_k\le1$ and $K\epsilon_k\to\infty$, then
+\[
+ \liminf_{k\to\infty}
+  \frac{R_k(\epsilon_k)-K}{\ln(K\epsilon_k)}\ge\frac{v}{\ln B}.
+\]
+\end{proposition}
+\begin{proof}
+Write $T=\ln(K\epsilon_k)$. Starting at $j=1$, take the consecutive integers
+\[
+ H_j=\left\lfloor\frac{K}{TB^{j-1}}\right\rfloor
+                    \quad\text{while }H_j\ge T/\epsilon_k .
+\]
+They form a geometrically decreasing list up to rounding. Its length is
+$J=(T-2\ln T)/\ln B+O(1)$ and its sum is $O_B(K/T)$. Start with the uniform search of rank
+\[
+ h_0=K-\sum_{j=1}^J(H_j-1+d)
+\]
+and wrap the successive outer searches around it using Lemma~\ref{lem:compose}. The final rank is exactly $K$. Throughout, $q\sim h\sim K$ uniformly and the smallest $H_j$ tends to infinity. The maximum arm price is at most
+\[
+ \prod_j(1+C/H_j)\le \exp\big(O_{B,C}(\epsilon_k/T)\big)
+                          \le 1+\epsilon_k/2
+\]
+for large $K$, by the geometric sum of reciprocals.
+
+At the start of stage $j$ put $H=H_j$. Since $p\ge1$, iterating \eqref{eq:mean} gives
+\[
+ p\le \prod_{i<j}\left(1+\frac{u+o(1)}{H_i}\right)
+       \left(1+\frac{d\delta_{H_i}}{q_{i-1}}\right),
+\]
+where $q_{i-1}$ is the mark count before stage $i$. The errors are uniform since every $H_i$ tends to infinity. Rounding changes each reciprocal by a relative $o(1)$ uniformly. Also
+\[
+ H\sum_{i<j}\frac1{H_i}\le\frac{1+o(1)}{B-1},\qquad
+ H\sum_{i<j}\frac1{q_{i-1}}
+      \le(1+o(1))\frac{j-1}{TB^{j-1}}=o(1).
+\]
+Taking logarithms and then exponentiating the product yields
+\begin{equation}\label{eq:p}
+                    H(p-1)\le \frac{u}{B-1}+o(1).
+\end{equation}
+
+Suppose $L\ge(h+a)p$ for an accumulated gain $0\le a=O(\ln K)$. Put $\delta=\delta_H$, $g_o=g-o(1)$ and $\beta=H-1+g_o-\delta$. Divide the bound \eqref{eq:cost} by the upper estimate \eqref{eq:mean}. After subtracting $h+a+\beta+d$ the remaining quotient has numerator
+\[
+ -q(\beta+d)(p-1)+d\big[q-h-a-\delta(h+a+\beta+d)\big]
+\]
+and denominator $qp+d(1+\delta)$. The second bracket divided by $q$ tends uniformly to zero. As $\beta+d=H+O(1)$, \eqref{eq:p} shows
+\[
+                  L'/p'\ \ge\ h'+a+v-o(1).
+\]
+For every fixed $0<v'<v$ induct with gain $v'$ at each step. The final ratio in the arm calculation is at least $K+Jv'$. Lemma~\ref{lem:arms} permits a sufficiently small positive rational tree length for each graph, keeping every original simple route at most $1+\epsilon_k$ and losing arbitrarily little in the ratio. Take the limit inferior and then $v'\uparrow v$.
+\end{proof}
+
+\section{One stage with many possible failure patterns}\label{sec:groups}
+We now build outer searches for Proposition~\ref{prop:rate}. We use $n$ identical groups joined at $t$. A group with a closed trunk has a single failure common to all of its arms. In a small number of special groups, the failure can instead lie much farther down. Only there can a higher price buy a different outcome.
+
+Fix integers $m\ge1$, $b\ge m+1$ and positive rational parameters
+\[
+ 0=c_0<c_1<\cdots<c_m,\qquad y_1,\ldots,y_m .
+\]
+Write $Y_\ell=\sum_{i\le\ell}y_i$, $Y_0=0$, $Y=Y_m$. An arm of tier $\ell$ costs $1+c_\ell/n$.
+
+\subsection{The graph and its slots}
+In one group a trunk joins $t$ to $v_m$. A chain continues through $v_{m-1},\ldots,v_0$. Give $v_0$ an arm of tier zero. For $1\le j\le m$, add a child $u_j$ at $v_j$ and give $u_j$ precisely $b-1-(m-j)$ leaf children. Each of those leaves gets an arm of tier $j$.
+
+An ordinary group has just one slot, its trunk. A distinguished group has one of $m$ shapes. For shape $i$ the $b$ slots consist of
+\begin{enumerate}
+\item the chain edge $v_iv_{i-1}$, containing every arm of tier strictly below $i$,
+\item the $b-1-(m-i)$ individual leaf edges at $u_i$, and
+\item the $m-i$ edges $v_ju_j$ for $j>i$.
+\end{enumerate}
+These subtrees partition all arms in the group. A first choice of tier $\ell$ uses a nonchain slot precisely when $i\le\ell$. For slot $a$ in shape $i$, denote its cheapest price by $1+c_{ia}/n$. The coefficients are one zero, $b-1-(m-i)$ copies of $c_i$ and one each of $c_{i+1},\ldots,c_m$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.07cm,y=.81cm,
+ dot/.style={circle,inner sep=1.8pt,fill=Night},
+ arm/.style={circle,inner sep=2.3pt,fill=Ocean},
+ cut/.style={draw=Clay,line width=1.8pt},base/.style={draw=Night,thick},
+ every label/.style={font=\small}]
+\node[dot,label=above:$t$] (t) at (-.5,0) {};
+\foreach \i/\x in {3/1.55,2/4.45,1/6.75}{
+ \node[dot,label=above:$v_\i$] (v\i) at (\x,0) {};
+ \node[dot,label=right:$u_\i$] (u\i) at (\x,-1.13) {};}
+\node[arm,label=above:$v_0$] (v0) at (8.36,0) {};
+\draw[base] (t)--(v3)--(v2)--(u2);
+\draw[base] (u1)--(v1)--(v0);
+\draw[cut] (v2)--(v1);
+\draw[cut] (v3)--(u3);
+\foreach \x in {.7,1.55,2.4}{\draw[base] (u3)--(\x,-2.25) node[arm]{};}
+\foreach \x in {4,4.9}{\draw[cut] (u2)--(\x,-2.25) node[arm]{};}
+\draw[base] (u1)--(6.75,-2.25) node[arm]{};
+\foreach \j/\x in {3/1.55,2/4.45,1/6.75,0/8.36}{
+ \node[text=Ocean,font=\sffamily\small] at (\x,-2.72) {Tier \j};}
+\end{tikzpicture}
+
+{\footnotesize\sffamily One group for $m=3,b=4$, shape $i=2$.\quad
+\textcolor{Clay}{Four slot entrances.}\quad \textcolor{Ocean}{Seven arm endpoints.}}
+\end{center}
+
+The bounded branching condition holds with fixed $d$ since each possible winner lies inside one group of fixed size. More explicitly, for a cheapest leaf in the winning slot take all sibling subtrees along its path to the top of that slot. Their number is bounded by the number of edges in a single group.
+
+\subsection{The prior}
+Let $r$ groups be distinguished. For the pattern measure $\mu$, choose these $r$ labels uniformly without replacement. Independently in each distinguished group choose a shape with probabilities $\nu_i=1/m$. The pattern has
+\[
+                          H=n+r(b-1)
+\]
+slots. Choose a winner and close all other slots at their entrances. For now take an integer $M\ge2$. The unnormalized weight of a world is the probability of the pattern under $\mu$ times its winner's weight below.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Winning slot & Weight\\
+\midrule
+Ordinary group & $1$\\
+Chain slot in a distinguished group & $M$\\
+Any other slot of a distinguished group of shape $i$
+        & $M+\dfrac{n y_i}{r\nu_i(b-1)}$\\[3pt]
+\bottomrule
+\end{tabular}
+\end{center}
+Normalization is global. In particular we keep the weights \emph{inside} our averages under $\mu$. Put
+\[
+ U_b=\sum_i\frac{y_i}{b-1}\sum_a c_{ia}.
+\]
+The total weight $W$, weighted informed cost $D$ and normalized informed mean are
+\begin{align}
+ W&=H+rb(M-1)+nY,\nonumber\\
+ D&=W+U_b+\frac{rM}{n}\sum_i\nu_i\sum_a c_{ia},
+               \qquad p_o=\frac{D}{W}.\label{eq:weights}
+\end{align}
+Indeed each distinguished group of shape $i$ has $b$ base weights $M$ and total excess weight $ny_i/(r\nu_i)$. Its chain coefficient is zero. Thus the excess contributes $nY$ to $W$ in expectation and $U_b$ to the price increase $D-W$.
+
+\section{Allowing adaptive interleaving}\label{sec:mix}
+Make search easier. After the first failed test in a distinguished group disclose its entire shape. Charge one for every return and for every outward test after the first within a group. The first outward test in each group still pays its posted price. The policy can test any untested slot of a visited group or start any fresh group.
+
+Fix a deterministic policy of finite cost. For a pattern, follow its choices pretending that every test fails. Discard repeated tests of known failed slots, which cannot add information. This gives a permutation $\pi$ of all $H$ slots. Every prefix before the last test remains feasible, since each untested slot has positive weight as winner. In the actual world the same choices are made through the winning test. Suppressing for now the first-test surcharges, the weighted cost for this pattern is
+\[
+ C(\pi)=\sum_s w_s\big(2\pos_\pi(s)-1\big),
+\]
+where positions start at one and $w_s$ is the given weight of slot $s$.
+
+The sequence of first visits to groups can depend on all previous observations. Under $\mu$ only visited groups have affected this transcript. If $q$ fresh groups remain, $j$ distinguished, the next group is distinguished with probability $j/q$ and its shape then has law $\nu$. The sequence of types therefore has the law of sampling without replacement. This is a statement about the fictitious sequence under the pattern measure. Using a normalized winner posterior at this step would change that law.
+
+\begin{lemma}[Exchange loss]\label{lem:exchange}
+Group $\pi$ into consecutive blocks in order of first group visit, preserving the internal orders, to get $\pi_0$. Then
+\[
+ \E_\mu C(\pi)\ge \E_\mu C(\pi_0)-E_G,\qquad
+ E_G=2rbY\min\{n,\lceil r+nY/(M-1)\rceil\}.
+\]
+\end{lemma}
+\begin{proof}
+At the first visit to group $g$ consider a slot $s$ of an earlier group that is still untested. Every such $s$ has weight at least $M$, since an earlier ordinary group was exhausted at its first visit. For each slot $t$ of $g$ preceding $s$ in the actual order, the difference $C(\pi)-C(\pi_0)$ contains $2(w_s-w_t)$. This counts every crossed pair exactly once.
+
+If $g$ is ordinary, its sole slot passes $s$, contributing at least $2(M-1)$. If it has shape $i$ the contribution is at least $-2ny_i/(r\nu_i)$, using the whole excess even if only part of the group passes $s$. This bound permits the choice of that part to depend on future observations. Conditional on the transcript, the expected difference for this pending $s$ is at least
+\[
+ 2(M-1)(1-j/q)-\frac{2nY}{r}\,\frac{j}{q}.
+\]
+For $q\ge r+nY/(M-1)$ this is nonnegative. On other steps bound the number of pending slots by $rb$ and discard the positive term. Now use $\E_\mu(j/q)=r/n$ to bound the loss by $2rbY$ per step. Summation proves the claim.
+\end{proof}
+
+\section{The price paid before a group's type is known}\label{sec:groupprice}
+At a first visit with $q$ fresh groups let
+\[
+ z=q/n,\quad X_q=\frac{j}{rz},\quad
+ f_z(X)=\min_{0\le\ell\le m}\{c_\ell z(1+YX)-2Y_\ell X\},\quad
+ I=\int_0^1 f_z(1)\,dz .
+\]
+Here $q$ is a local count and has no relation to the number of marks in Section~\ref{sec:marked}.
+
+\begin{lemma}\label{lem:one}
+For the normalized outer law every search has mean arm cost at least
+\begin{equation}\label{eq:stage}
+ L_o=\frac{HW+nY+nI-2nY/\sqrt r-E_G}{W}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In $\pi_0$, preserve each group's first test and sort its remaining slots by decreasing weight. By exchanging inverted pairs this only lowers the cost. Consider a distinguished group after $P$ slots of earlier groups. Its $b$ slots have average unit cost $2P+b$. Its $b-1$ nonchain slots have average $2P+b+1$ if the chain slot came first, and $2P+b-1$ otherwise. The chain slot is last in the second case.
+
+In the order of first visits the expected sum of $P$ over all distinguished groups is $r(H-b)/2$. Indeed each pair of one ordinary and one distinguished group contributes one if the ordinary group comes first, with probability one half. Each pair of two distinguished groups contributes $b$ in either order. The next distinguished group's shape is independent of its position and the tier chosen on that first visit, given the previous history and the type.
+
+Unit weight on all slots gives $H^2$. The additional $M-1$ on each distinguished slot therefore contributes $rb(M-1)H$ in expectation. The remaining excess weights would contribute $nY(H+1)$ if their average cost were always $2P+b+1$. For a first choice of tier $\ell$, subtract twice the excess weight when the next group has shape $i\le\ell$. The conditional correction at that step is
+\[
+ 2\,\frac jq\sum_{i\le\ell}\nu_i\frac{ny_i}{r\nu_i}
+                      =2Y_\ell X_q .
+\]
+Before these corrections the three contributions sum to $HW+nY$.
+
+Return to the actual interleaved order to price the first outward attempt at each group. Every possible winner still untested at that moment pays the surcharge $c_\ell/n$. The fresh groups alone have conditional expected weight
+\[
+             (q-j)+jbM+njY/r\ \ge\ q+njY/r .
+\]
+Their surcharge is thus at least $c_\ell z(1+YX_q)$ in conditional expectation. Combining with Lemma~\ref{lem:exchange} and minimizing over the chosen tier gives the unnormalized lower bound
+\begin{equation}\label{eq:raw}
+               HW+nY+\sum_{q=1}^n\E_\mu f_{q/n}(X_q)-E_G.
+\end{equation}
+
+The count $j$ is the number of $r$ uniformly placed labels in $q$ positions. Its indicators have pairwise nonpositive covariance, so $\E X_q=1$ and $\Var X_q\le 1/(rz)$. The zero tier contributes zero to the minimum. All intercepts are nonnegative and each negative slope has magnitude at most $2Y$. Thus $f_z$ is nonincreasing on $X\ge0$ with Lipschitz constant at most $2Y$. Consequently
+\[
+ \E f_z(X_q)\ge f_z(1)-2Y\E(X_q-1)_+
+      = f_z(1)-Y\E |X_q-1|\ge f_z(1)-\frac{Y}{\sqrt{rz}} .
+\]
+The sum of the errors is at most $2nY/\sqrt r$. Since $f_z(1)$ is nondecreasing in $z$, its right sum is at least $nI$. Divide \eqref{eq:raw} by $W$.
+\end{proof}
+
+\begin{corollary}\label{cor:parameters}
+Keeping the finite data $m,b,c_i,y_i$ fixed, take
+\[
+ r=\lfloor H^{1/3}\rfloor,\qquad
+ n=H-r(b-1),\qquad M=\lfloor\sqrt n\rfloor.
+\]
+Then the hypotheses on outer searches in Proposition~\ref{prop:rate} hold with
+\begin{equation}\label{eq:gu}
+ u=\frac{U_b}{1+Y},\qquad g=\frac{Y-U_b+I}{1+Y}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+For all sufficiently large ranks the counts are valid. We have $H/n=1+O(n^{-2/3})$, $W=n(1+Y)+O(n^{5/6})$ and $D-W=U_b+O(n^{-1/6})$. In \eqref{eq:stage} both loss terms are $O(n^{5/6})$. The identity $p_o=D/W$ gives $H(p_o-1)=u+O(n^{-1/6})$. Subtract $HD$ from the numerator in \eqref{eq:stage} and divide by $D$ to get $L_o/p_o-H=g+O(n^{-1/6})$. Finally $\delta_H=c_m/n\le 2c_m/H$ for large $H$.
+\end{proof}
+For a bounded number $r$ independent of $H$, all of these estimates still give the same limiting lower bound for the gap except for the retained error $2Y/((1+Y)\sqrt r)$ in $g$. This version will permit an arbitrarily slowly growing allowance for the number of distinguished groups.
+
+\section{Deriving the coefficient}\label{sec:mesh}
+For $0<\rho\le1$ set $\lambda=1/\rho-1$. We optimize the combination $g-\lambda u$. For the recursive result we will take $\rho=(B-1)/B$, so $\lambda=1/(B-1)$. For a single stage we will take $\rho=1$.
+
+\begin{lemma}\label{lem:mesh}
+Fix $0<c\le\rho\le1$. Under the price restriction $c_m<c$, finite data in Corollary~\ref{cor:parameters} can attain values of $g-\lambda u$ arbitrarily close to
+\[
+         \frac{\rho}{24}\big[1-(1-c/\rho)^3\big].
+\]
+\end{lemma}
+\begin{proof}
+It suffices to work with rational parameters and then approach any real endpoints by continuity. Put $\tau=1/2$, $s=(1-c/\rho)/2$ and choose $Y>0$ by
+\[
+   Y=\rho(1+Y)(\tau^2-s^2)/2.
+\]
+The multiplier of $1+Y$ is at most $1/8$. Write $f(z)=(1+Y)z$ and $F(z)=(1+Y)z^2/2$. Take a uniform descending partition $\tau=t_1>t_2>\cdots>t_{m+1}=s$. Set
+\[
+ y_i=\rho\,[F(t_i)-F(t_{i+1})],\qquad
+ \Delta_i=c_i-c_{i-1}=\frac{2y_i}{f(t_i)} .
+\]
+Then $\sum y_i=Y$ and
+\[
+ \Delta_i=2\rho(t_i-t_{i+1})-
+             \rho\frac{(t_i-t_{i+1})^2}{t_i}.
+\]
+Consequently $c_m<c$ and $c_m\to c$ as the mesh is refined. Even for $s=0$ the sum of the discarded terms is $O((1+\ln m)/m)$.
+
+The successive differences among the expressions defining $f_z(1)$ are
+$\Delta_i f(z)-2y_i$. These are negative precisely for $z<t_i$, so the minimizing prefix sums exactly the negative differences. Thus
+\[
+ I=\sum_i\big[\Delta_i F(t_i)-2t_i y_i\big].
+\]
+At fixed $m$ let $b$ tend to infinity. By the slot counts,
+\[
+ U_b\longrightarrow\sum_i c_i y_i
+ =\sum_i\Delta_i\sum_{j\ge i} y_j
+ =\rho\sum_i\Delta_i[F(t_i)-F(s)] .
+\]
+In the numerator of $g-\lambda u$ the term $-U_b/\rho$ therefore cancels the first sum in $I$ except for $c_mF(s)$. Refining the mesh gives
+\[
+ \lim_{m\to\infty}\lim_{b\to\infty}(g-\lambda u)
+   =\rho\int_s^{1/2}(1-2z)z\,dz+\frac{c s^2}{2}
+   =\frac{\rho}{24}\,[1-(1-c/\rho)^3].
+\]
+This uses only finite groups for each desired tolerance.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:log}]
+Fix rational $B>1$, put $\rho=(B-1)/B$ and $c=\rho$. Lemma~\ref{lem:mesh} makes $v=g-u/(B-1)$ arbitrarily close to $\rho/24$. Apply Proposition~\ref{prop:rate} with fixed finite parameters before improving them. The limit inferior is at least $\rho/(24\ln B)$ for each such $B$. Let $B\downarrow1$. The resulting constant is $1/24$. Taking $\epsilon_k=1$ proves the unrestricted assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}, fixed positive $c$]
+For $0<c\le1$ use Lemma~\ref{lem:mesh} with $\rho=1$ and one outer search at $H=K$. The strict inequality $c_m<c$ ensures $c_m/n<c/K$ for all sufficiently large $K$, leaving slack for positive tree lengths. Take $r$ fixed but sufficiently large for the remaining count error in Corollary~\ref{cor:parameters} to be as small as desired. For each fixed approximation, the number of vertices and edges per group and the depth are bounded independently of $K$. The number of groups is $K-r(b-1)$. Apply Lemma~\ref{lem:arms}. For $c>1$ use the same instances as at $c=1$.
+\end{proof}
+
+\section{The first-order gap at zero}\label{sec:small}
+Absolute errors in a limiting calculation need care when the allowed spread shrinks arbitrarily fast. Here two arms per group suffice.
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}, $K\epsilon_k\to0$]
+Take $m=1$, $b=2$, $r$ a fixed positive integer, $n=K-r$, $M=\lfloor\sqrt n\rfloor$ and $\gamma=n\epsilon_k$. Use prices $1,1+\gamma/n$. We can suppress the unary vertex $u_1$ and use the corresponding single leaf edge as entrance, making the tree paths equally deep. Put $Y/(1+Y)=\gamma/4$. In this case
+\[
+ W=n(1+Y)+r(2M-1),\qquad D=W+\gamma Y+rM\gamma/n .
+\]
+The integral in Lemma~\ref{lem:one} is
+\[
+ I=(1+Y)\int_0^1\min(0,\gamma z-\gamma/2)\,dz
+       =-(1+Y)\gamma/8 .
+\]
+Consequently
+\begin{align*}
+ W L_o-KD
+ &\ge n(1+Y)\left(\frac{\gamma}{8}-\frac{\gamma^2}{4}
+                         -\frac{\gamma}{2\sqrt r}\right)\\
+ &\hspace{1.4em}{}-r\gamma Y-rM\gamma(1+r/n)-E_G.
+\end{align*}
+Here $E_G\le4rY\lceil r+nY/(M-1)\rceil$. Since $Y=O(\gamma)$, every subtracted term on the second line is $o(n\gamma)$ for fixed $r$. This remains true for arbitrarily fast decay of $\gamma>0$. Positive tree lengths add the same amount to every simple path, decreasing their ratio. Apply Lemma~\ref{lem:arms}, taking arbitrarily small positive lengths separately at each $K$. Since $D\sim n$ and $\gamma\sim K\epsilon_k$, divide by $D K\epsilon_k$, take the limit inferior and then let $r\to\infty$.
+
+If $\epsilon_k$ is irrational, perform the construction with positive rational $\epsilon'_k\le\epsilon_k$ satisfying $\epsilon'_k/\epsilon_k\to1$. The promise still holds.
+\end{proof}
+
+\section{Size, precision and special graphs}\label{sec:size}
+For a fixed set of group data the outer tree at rank $H$ has $O(H)$ vertices. One composition replaces each old arm by a copy of the inner tree and a branch of bounded size. Thus the sizes $S_j$ including all edges satisfy $S_j\le C_* H_j S_{j-1}$ for a constant $C_*$ depending on the data. The rank-$h_0$ starting tree has linear size. With the full sequence in Proposition~\ref{prop:rate} this gives $\exp(O((\ln K)^2))$ size. The size matters in interpreting the logarithmic lower bound.
+
+\subsection{Fewer vertices by varying the geometric ratio}
+Let $R_k^{[N]}$ denote the same competitive ratio restricted to graphs on which the number of vertices plus the number of edges is at most $N$. With rational lengths the construction has the following size tradeoff.
+\begin{theorem}\label{thm:size}
+Let $f=f(K)\to\infty$ with $\ln f\le(\ln K)^2/4$. Then
+\[
+ \liminf_{k\to\infty}
+       \frac{R_k^{[\lfloor K f\rfloor]}-K}{\sqrt{\ln f}}
+                   \ \ge\ \frac1{24}.
+\]
+The examples can have original simple path spread tending to one. In particular $O(k\ln k)$ size still allows an unbounded gap, and $O(k^{1+\delta})$ size for fixed $\delta>0$ gives a lower bound $(1/24-o(1))\sqrt{\delta\ln k}$ on the gap.
+\end{theorem}
+\begin{proof}
+Fix an integer $a\ge2$, a tolerance $\xi>0$ and $0<\sigma<1$. For block $s=1,\ldots,a-1$ choose
+\[
+ B_s=a/s,\qquad \rho_s=1-s/a.
+\]
+Use fixed finite data in Lemma~\ref{lem:mesh} for each block with $\rho=c=\rho_s$, obtaining
+\[
+              g_s-u_s/(B_s-1)\ge\rho_s/24-\xi .
+\]
+There are only finitely many sets of data. Use a single common $d$ large enough for all of them.
+
+Put $Z=\ln f$ and $J=\lfloor 2(1-\sigma)\sqrt{Z}\rfloor$. Use indices
+$1\le i\le J_*=\lfloor J(a-1)/a\rfloor$.
+Write $s(i)=\lceil ai/J\rceil$ and
+\[
+ H_i=\left\lceil Z^2\prod_{\ell=i}^{J_*} B_{s(\ell)}\right\rceil .
+\]
+The final block ends at $J_*$ so every ratio exceeds one.
+
+First check the resource bound. Since $B_{s(i)}\le J/i$ and $\sum_{i=1}^J\ln(J/i)\le J$, the largest $H_i$ is at most $\exp(J+O(\ln Z))$. As $J\le(1-\sigma)\ln K$, this is at most $K^{1-\sigma/2}$ eventually. The sum of the $H_i$ is $o(K)$, so we can start at rank $K-\sum_i(H_i-1+d)$ with $q\sim h\sim K$ throughout. With $a$ fixed, constants from the group sizes contribute $O(J)$ to the logarithm of the total graph size. Its logarithm is at most
+\begin{align*}
+ \ln K+O(J\ln Z)+\sum_{i=1}^{J_*} i\ln B_{s(i)}
+ &\le \ln K+o(Z)+J^2\left[\int_0^1 x\ln(1/x)\,dx+o(1)\right]\\
+ &=\ln K+(1-\sigma)^2 Z+o(Z).
+\end{align*}
+The inequality uses the Riemann sum for the continuous extension at zero. Thus the graph fits the stated bound. Since all $H_i\ge Z^2$ and decrease at least geometrically up to rounding, $\sum_i 1/H_i=O_a(Z^{-2})$. The maximum arm price tends to one.
+
+To track the cost, abbreviate $u_{s(i)},g_{s(i)}$ by $u_i^*,g_i^*$. Write $p_{j-1}$ for the incoming informed mean. The product bound from Proposition~\ref{prop:rate} now gives, uniformly in $j$,
+\[
+ H_j(p_{j-1}-1)\le\sum_{i<j}u_i^*\frac{H_j}{H_i}+o(1).
+\]
+Indeed $H_j/H_i\le(1+O(Z^{-2}))B_{a-1}^{-(j-i)}$, and $JH_1/K=o(1)$. Using the same numerator calculation as in Proposition~\ref{prop:rate}, the total gain above $K$ is at least
+\[
+ \sum_{j=1}^{J_*}g_j^*-\sum_{i<j}u_i^*\frac{H_j}{H_i}-o(J).
+\]
+For clarity, one may induct with the successive partial sums of this lower estimate, subtracting a uniform $o(1)$ per step. Each increment is bounded in absolute value, so the possibly signed incoming gain is $O(J)$ as required in that calculation.
+
+For pairs in one block $s$, the sum over $j>i$ of $H_j/H_i$ is at most $(1+o(1))/(B_s-1)$. Across a given block boundary the total sum of all crossing ratios is at most $(1+o(1))\sum_{\ell\ge1}\ell B_{a-1}^{-\ell}$. The finitely many boundaries therefore lose only $O_a(1)$ times the largest $u_s$. Each block has $J/a+O(1)$ stages. The gain is at least
+\[
+ \frac{J}{a}\sum_{s=1}^{a-1}\left(\frac{1-s/a}{24}-\xi\right)-o(J)
+   \ \ge\ J\left(\frac{a-1}{48a}-\xi\right)-o(J).
+\]
+Apply Lemma~\ref{lem:arms}, then let $\xi,\sigma$ tend to zero and $a$ tend to infinity after taking the limit inferior.
+\end{proof}
+
+\subsection{Bit length and unit edges}
+For fixed finite tier data, each arm price in the two recursive proofs is a product of $O(\ln K)$ rational numbers of bit length $O(\ln K)$ each. Tree height is $O(\ln K)$ because each stage adds a bounded number of edges on a root path. Taking $\eta=K^{-3}$ in Lemma~\ref{lem:arms} changes the resulting ratio bound by $o(1)$ and fits the slack in Theorem~\ref{thm:log}. Thus $O((\ln K)^2)$ bits per length suffice. This concerns the description of the graph given to the traveller. The prior is only a proof device.
+
+The unrestricted logarithmic bound also holds with all lengths one. Multiply arm prices by $K^3$, rounding up to integral path lengths, and use unit tree edges. Intermediate arm vertices have no new information. The test cost can only increase relative to the scaled lower estimate. A winning route adds at most $1+O(\ln K)$ to the scaled informed price. This loses $o(1)$ in the ratio.
+
+One can further require a planar bipartite two-terminal series-parallel graph of maximum degree three, without retaining the previous size bound. Refine high-degree tree vertices into balanced binary trees with always open edges. Every original edge still has exactly its old descendant leaves. Reflect the refined tree to make an always open source tree. Join corresponding leaves by private paths, rounding each scaled arm up to the next even length. Free motion in the source tree only helps search, and free motion on the target side still gives just the test model. Height after refinement is $O((\ln K)^2)$, so the extra informed distance again costs $o(1)$ in ratio. Parity of depth extends across the even paths. Between a vertex and its copy the network is a parallel composition of the networks at its children, each in series with its two parent edges. This gives planarity and the series-parallel property by induction. This version need not retain the original simple-path spread promise.
+
+\section{Finite checks and limitations}\label{sec:checks}
+These are written proofs supplemented by exact checks. No finite computation proves the limiting statements on its own. The Lean certificates accompanying \bibl{5} concern two finite games only.
+
+\topic{Composition}
+The command \code{python3 -B -m checks.lower.verify_compose} constructs twelve searches with up to two nested stages. The base has rank one, two or three. One-stage tests use each base and one, two or three outer groups. Two-stage tests use base one with group counts $(1,1),(2,1),(1,2)$. The outer law is the two-arm family of \bibl{5}, with prices $1,31/30$ and relative weights $64/59,1,1$. There are two added options at every stage. The checker keeps the slightly stronger prefix estimate $L_o-(1+\delta)$ from Lemma~\ref{lem:compose} and the full $2qd+d^2$ from Lemma~\ref{lem:extra}.
+
+The computation enumerates all available tests at every reachable set of recorded failures after eliminating repetitions. Across these cases it uses 380 feasible and 88 fully closed descriptions after merging duplicates within each law, and visits 12,405 states. It also allows voluntary stopping and verifies that $q$ times the feasible probability of success before stopping never exceeds the expected number of distinct failures found in the fully closed search. Indeed for fixed marks every successful choice of the opened edge must be among the marks tested in the fully closed simulation. This last check is independent of the cost comparison.
+
+\topic{Interleaving}
+Run \code{python3 -B -m checks.lower.verify_multiple}. A dynamic program for the discounted game retains the fresh count, distinguished count and multiset of pending weights. It minimizes over every pending slot and every tier of a fresh group. A second program forces all pending slots to be searched before starting a group. Conditional values retain their unnormalized winner weights in both calculations.
+
+With $m=1,2$, $b=m+1,m+2$, $M=\lfloor\sqrt n\rfloor$, and
+\[
+ (n,r)=(2,2),(3,2),(3,3),(6,2),(16,3),(30,2),(75,3),
+\]
+the checker visits 48,589 states over 28 cases, including both order rules. It checks the grouped cost with its full surcharge and the conditional pairwise exchange estimate. In the smallest cases $M=1$, for which the conditional estimate still holds without using the cutoff in Lemma~\ref{lem:exchange}. Interleaving gives a strict improvement in 23 cases. Thus simply requiring a grouped order would need additional justification. A separate direct enumeration for $n\le3,b\le3$ covers 241 labelled worlds and 4,139 states. It agrees with the unrestricted calculation. The tier construction uses $\rho=c=1/2$ in this panel.
+
+\topic{Price mesh}
+The command \code{python3 -B -m checks.lower.verify_caps} checks the $\rho=1$ telescoping identity at $c=1/100,1/3,1/2,9/10,1$ with $m=1,2,5,20,100$. The multiple-group program also checks the full mesh at $B=101/100$ and twelve pairs $(m,b)$, with $m=1,2,5,20$ and $b=m+1,10m,10^6$. All inputs use exact rational arithmetic.
+
+\topic{Shorter special case}
+For an alternative route to a growing gap choose $m=1,b=2$, set $c_1=\rho/3$ and $Y/(1+Y)=\rho/18$. Then $u=\rho^2/54$ and
+\[
+ g=\frac{Y}{1+Y}(1-c_1)
+                 -\frac{2}{c_1}\left(\frac Y{1+Y}\right)^2,
+ \qquad
+ g-\left(\frac1\rho-1\right)u=\frac{\rho}{54}.
+\]
+The integral uses the negative part of a line up to $z=1/3$. Proposition~\ref{prop:rate} followed by $B\downarrow1$ gives coefficient $1/54$ without any mesh. This calculation is also checked by the price-cap program.
+
+\section*{References}
+\small
+\noindent\bibl{1} S. Westphal. \href{https://doi.org/10.1016/j.ipl.2007.10.004}{A note on the $k$-Canadian traveller problem}. \emph{Information Processing Letters} 106(3), 87-89, 2008.\par
+\smallskip
+\noindent\bibl{2} M. Bender and S. Westphal. \href{https://doi.org/10.1007/s10878-013-9634-8}{An optimal randomized online algorithm for the $k$-Canadian Traveller Problem on node-disjoint paths}. \emph{Journal of Combinatorial Optimization} 30(1), 87-96, 2015.\par
+\smallskip
+\noindent\bibl{3} D. Shiri and F. S. Salman. \href{https://doi.org/10.1007/s10878-019-00378-1}{On the randomized online strategies for the $k$-Canadian traveler problem}. \emph{Journal of Combinatorial Optimization} 38(1), 254-267, 2019.\par
+\smallskip
+\noindent\bibl{4} E. D. Demaine, Y. Huang, C.-S. Liao and K. Sadakane. \href{https://erikdemaine.org/papers/CanadianTraveler_ICALP2014/paper.pdf\#page=7}{Canadians Should Travel Randomly}. \emph{ICALP 2014}, LNCS 8572, 380-391, Lemma~1.\par
+\smallskip
+\noindent\bibl{5} \emph{Two blocked roads already force more than three}. Companion preprint, included as \code{obstruction.pdf}.\par
+\smallskip
+\noindent\bibl{6} P. Bergé, J. Hemery, A. Rimmel and J. Tomasik. \href{https://doi.org/10.1007/978-3-030-00840-6_11}{The Competitiveness of Randomized Strategies for Canadians via Systems of Linear Inequalities}. \emph{ISCIS 2018}, CCIS 935, 96-103. \href{https://lig-membres.imag.fr/bergep/article_iscis.pdf\#page=8}{Section~5}.\par
+
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) identified the research direction, developed the constructions and proofs, and produced the code and mathematical checks. Separate AI reviews tested the composition and adaptive-order arguments. This preprint awaits independent human verification. It makes no claim of priority.
+\end{document}

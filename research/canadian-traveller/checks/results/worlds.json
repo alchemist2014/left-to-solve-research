@@ -1,0 +1,135 @@
+{
+  "families": {
+    "distinct5": {
+      "completion_checks": 155996,
+      "disclosures": 2187,
+      "evaluations": 93087,
+      "feasible_disclosure_pairs": 14086,
+      "feasible_world_pairs": 603,
+      "graphs": 1,
+      "journeys": 3618,
+      "longer_than_optimum": 0,
+      "moves": 4626,
+      "online_world_checks": 53094,
+      "physical_worlds": 128,
+      "positive_finite_excess": 1230,
+      "prefixes": 31029,
+      "queries": 462,
+      "queries_after_moving": 18,
+      "stranded_completions": 29437,
+      "two_or_more_closed": 3216,
+      "unsafe": 7954,
+      "witnesses": 70012
+    },
+    "parallel3": {
+      "completion_checks": 2355500,
+      "disclosures": 100000,
+      "evaluations": 2496192,
+      "feasible_disclosure_pairs": 422016,
+      "feasible_world_pairs": 53092,
+      "graphs": 1024,
+      "journeys": 318552,
+      "longer_than_optimum": 0,
+      "moves": 381912,
+      "online_world_checks": 914904,
+      "physical_worlds": 16807,
+      "positive_finite_excess": 124596,
+      "prefixes": 832064,
+      "queries": 0,
+      "queries_after_moving": 0,
+      "stranded_completions": 75752,
+      "two_or_more_closed": 188568,
+      "unsafe": 45260,
+      "witnesses": 1709388
+    },
+    "rational5": {
+      "completion_checks": 1458660,
+      "disclosures": 6561,
+      "evaluations": 695427,
+      "feasible_disclosure_pairs": 95206,
+      "feasible_world_pairs": 2579,
+      "graphs": 1,
+      "journeys": 15474,
+      "longer_than_optimum": 182,
+      "moves": 25454,
+      "online_world_checks": 367532,
+      "physical_worlds": 256,
+      "positive_finite_excess": 47811,
+      "prefixes": 231809,
+      "queries": 2812,
+      "queries_after_moving": 470,
+      "stranded_completions": 98418,
+      "two_or_more_closed": 14418,
+      "unsafe": 30092,
+      "witnesses": 493710
+    },
+    "simple4": {
+      "completion_checks": 52609512,
+      "disclosures": 1000000,
+      "evaluations": 46658304,
+      "feasible_disclosure_pairs": 7251456,
+      "feasible_world_pairs": 585288,
+      "graphs": 4096,
+      "journeys": 3511728,
+      "longer_than_optimum": 7120,
+      "moves": 4761648,
+      "online_world_checks": 21425232,
+      "physical_worlds": 117649,
+      "positive_finite_excess": 2401392,
+      "prefixes": 15552768,
+      "queries": 95760,
+      "queries_after_moving": 0,
+      "stranded_completions": 3095136,
+      "two_or_more_closed": 2440368,
+      "unsafe": 1469328,
+      "witnesses": 32574864
+    }
+  },
+  "runs": [
+    [
+      "arrival",
+      null
+    ],
+    [
+      "excess",
+      "0"
+    ],
+    [
+      "excess",
+      "2"
+    ],
+    [
+      "ratio",
+      "1"
+    ],
+    [
+      "ratio",
+      "5/4"
+    ],
+    [
+      "ratio",
+      "2"
+    ]
+  ],
+  "total": {
+    "completion_checks": 56579668,
+    "disclosures": 1108748,
+    "evaluations": 49943010,
+    "feasible_disclosure_pairs": 7782764,
+    "feasible_world_pairs": 641562,
+    "graphs": 5122,
+    "journeys": 3849372,
+    "longer_than_optimum": 7302,
+    "moves": 5173640,
+    "online_world_checks": 22760762,
+    "physical_worlds": 134840,
+    "positive_finite_excess": 2575029,
+    "prefixes": 16647670,
+    "queries": 99034,
+    "queries_after_moving": 488,
+    "stranded_completions": 3298743,
+    "two_or_more_closed": 2646570,
+    "unsafe": 1552634,
+    "witnesses": 34847974
+  }
+}

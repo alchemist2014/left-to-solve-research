@@ -1,0 +1,1802 @@
+{
+  "additive": {
+    "counts": [
+      191,
+      158,
+      134,
+      115,
+      95,
+      76,
+      64,
+      53,
+      43,
+      36,
+      30,
+      26,
+      22,
+      18,
+      14,
+      12,
+      10,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "factor": [
+      18,
+      17
+    ],
+    "maximum_extra": 3,
+    "schedule": {
+      "maximum": 25,
+      "overrides": 3828,
+      "plans": [
+        [
+          0,
+          191,
+          1502,
+          0
+        ],
+        [
+          1,
+          158,
+          798,
+          791
+        ],
+        [
+          2,
+          134,
+          594,
+          1169
+        ],
+        [
+          3,
+          115,
+          400,
+          1170
+        ],
+        [
+          4,
+          95,
+          174,
+          680
+        ],
+        [
+          5,
+          76,
+          100,
+          497
+        ],
+        [
+          6,
+          64,
+          68,
+          404
+        ],
+        [
+          7,
+          53,
+          50,
+          348
+        ],
+        [
+          8,
+          43,
+          25,
+          198
+        ],
+        [
+          9,
+          36,
+          19,
+          170
+        ],
+        [
+          10,
+          30,
+          14,
+          139
+        ],
+        [
+          11,
+          26,
+          14,
+          153
+        ],
+        [
+          12,
+          22,
+          13,
+          155
+        ],
+        [
+          13,
+          18,
+          11,
+          142
+        ],
+        [
+          14,
+          14,
+          7,
+          97
+        ],
+        [
+          15,
+          12,
+          7,
+          104
+        ],
+        [
+          16,
+          10,
+          7,
+          111
+        ],
+        [
+          17,
+          8,
+          5,
+          83
+        ],
+        [
+          18,
+          7,
+          5,
+          86
+        ],
+        [
+          19,
+          6,
+          5,
+          91
+        ],
+        [
+          20,
+          5,
+          3,
+          60
+        ],
+        [
+          21,
+          4,
+          3,
+          63
+        ],
+        [
+          22,
+          3,
+          2,
+          44
+        ],
+        [
+          23,
+          2,
+          1,
+          23
+        ],
+        [
+          24,
+          1,
+          1,
+          24
+        ]
+      ],
+      "trips": 3660
+    }
+  },
+  "common": "5eef29250c4da2fdb1ae305f07fe8b1c723e1d2ad4011efcc125feb24d01feea",
+  "digests": {
+    "additive.proof.gz": "8b4c1015239a038c83549c23de9efe1bdbfd5d6dd41a877c66eab4072e3b1f7b",
+    "additive/upper0.json.gz": "1a85479d2aa60264c7e40a1bc63f8109b0735d4a4807f0188bdd886f351eb0f8",
+    "additive/upper1.json.gz": "a47cf6a4149c8a3eccec544c439f3e02d70cc1a725e73e40b93d609f2c8c18c6",
+    "additive/upper10.json.gz": "97ac8ae298f75d118000f29234bfa37c403ba7f878856653297c0d30c51980d0",
+    "additive/upper11.json.gz": "7015373b97f87364fe990a66a090b9004b27c315dbcb270d836e1da9221c341e",
+    "additive/upper12.json.gz": "dd4c20a1d1b7f3e4907dede9bd94359596fbfba90536230f0f419a0a4eb8b3f0",
+    "additive/upper13.json.gz": "648660b2ad95691e036dfd9615d89e9a4cb44bc4c5f32d0bc03e80ae076b3404",
+    "additive/upper14.json.gz": "6df40c69554da2bf979d3fd2b0ab48af95caf1dc5fa343983a435c4ae3ea3bb5",
+    "additive/upper15.json.gz": "bab29dc318952af696208f8c8121957cc6e49cc88ab7e006dffe4ef499bcf79d",
+    "additive/upper16.json.gz": "fa575e716115dc6252f7087796387e55a635169c9c388bf418ba60ad5668f249",
+    "additive/upper17.json.gz": "bb5273f3c297567dd9a81d7dc3e2a3abfd723fc3288dc1c80be00dac78d28c70",
+    "additive/upper18.json.gz": "3730ad4ab9f47cf385b1a2a70e3f6f7983527c5e86b145b23834c052b4071801",
+    "additive/upper19.json.gz": "a7013ebcc0b2357eedbbb10da37b60ef2d447f4d59b1fc4f4103f53bbef2b94e",
+    "additive/upper2.json.gz": "8b5d008d88a1506591f24d011ecd2f1040d996564ef5be870c5974d73b689990",
+    "additive/upper20.json.gz": "bf5276a8f969d6cdbd34b99cb387635989cd65c0b082062dd979c737d22b41fd",
+    "additive/upper21.json.gz": "bf02f9eb4ea79f48bb5fdffc764656917345d38cd07294e37c55908a0eff70ae",
+    "additive/upper22.json.gz": "8ac7562e596170aa6377b214542e8f90ded1f095a8022ca1eb2811063dc7866b",
+    "additive/upper23.json.gz": "a86b28b0b7edda236a508f6aff5b1ef17b5848c7d0c64d5a166736e19319d2eb",
+    "additive/upper24.json.gz": "7feebdf53be23d9ea3a8adc60d5f9ef4edda1c26945304dd1fe626cd86fabda6",
+    "additive/upper3.json.gz": "dbbca282039917dd252f482cf523f6a0343ec1a36d0d2f6687b7b9c4ec8117e4",
+    "additive/upper4.json.gz": "1f241299889250caa84b6db64cd0b474f52a7b69e9b399fdb012f011be9bc79b",
+    "additive/upper5.json.gz": "2d408757568e0d93cb99c913b783e696f1c3dada74019543b4733c5b3603fab2",
+    "additive/upper6.json.gz": "cec4be7156c4091ed5b8d5c82be66ff5df1aaca41a306cd3381d68c8d4f3d568",
+    "additive/upper7.json.gz": "4e911580a7b9c45ab2148b368c528eef6fecd4e64559f51f294259fe036c498f",
+    "additive/upper8.json.gz": "7f02ff65258f50c1ecc8caa50a6b45d4d4d46e921c39009980d740591da65e1c",
+    "additive/upper9.json.gz": "f348fa37feb536f63ec733b4ee8f0d3f0bbe99cf93d5b094dc64788a2feecbd1",
+    "frontier.proof.gz": "ddc67b3746f7f64f4050103d58c1e1d20750bd49d068d6799e12e736c5617536",
+    "ratio/upper0.json.gz": "80e9f86a1f76489ce77031ba58e28111794e9fe18da780877b5a3d545459907f",
+    "ratio/upper1.json.gz": "8e1cb003d383a058f475876a08be200bc76486b85bc0ae6af00d7ca69d74cf67",
+    "ratio/upper10.json.gz": "9981e747da8841f13b0d172ec261a1adf8c795631da448d2a713779b8511a79c",
+    "ratio/upper11.json.gz": "028686524b239630b08890182da0025e5d2af0ad5c0d4c2947b96216e5867662",
+    "ratio/upper12.json.gz": "906e1bd5a563fd0bc9f19223b9dcaded4a9c3922ea3e230139f7ec86a9a2cba1",
+    "ratio/upper13.json.gz": "aabb59a98e9e11d66dbe21ed5d25ed481cbff3d41bc2c6647c9ac658abfd26e4",
+    "ratio/upper14.json.gz": "8d13c4bae3ffbc374e40f8fd48f16fa4c27f5b71aae42ceda82d792945e55b9f",
+    "ratio/upper15.json.gz": "4f07528c0db277b7572ba10544bc3fe53a300521c86420b3710f2b7a83c0a3ff",
+    "ratio/upper16.json.gz": "a68be518ea2174a7b87722c2e2afccf89c67f3059e35b07b2391ba6b8fc7df3f",
+    "ratio/upper17.json.gz": "a04158d59bf47be286590792f980c7eca57ad523e97265e91eee3bc7738fb0d8",
+    "ratio/upper18.json.gz": "b99b7fbbf32f3d989ca7f9d179194408f63d1cc2002e762b591cadecc54a9f2d",
+    "ratio/upper19.json.gz": "edaab72366b7307e5df34983303fa9bae4e0c69f9838a4803c52458dc05fc06b",
+    "ratio/upper2.json.gz": "5ebe60bbd1daef21ace28e0e5d70513f14684d65334dd9bcc66428f42786065b",
+    "ratio/upper20.json.gz": "a98b7a0de18b2f52e78709339819aee48685ab21d1e8dd5adb74de755cc9ec50",
+    "ratio/upper21.json.gz": "e0a4eb1c44878b14a3857fa48af021fbe11a01f6b77bcec5616c20258672566c",
+    "ratio/upper22.json.gz": "d5b683df7d699b4012e3f6d54681c90f2491f1682e9d82f93d8157673c6ce8eb",
+    "ratio/upper23.json.gz": "a86b28b0b7edda236a508f6aff5b1ef17b5848c7d0c64d5a166736e19319d2eb",
+    "ratio/upper24.json.gz": "7feebdf53be23d9ea3a8adc60d5f9ef4edda1c26945304dd1fe626cd86fabda6",
+    "ratio/upper3.json.gz": "2940b217c3fd649d78d808c28302a9e30f0f3e61fe2ba52eb329a467570baab5",
+    "ratio/upper4.json.gz": "399c4898b709567e1955dcd9b3d3e0f903ea142bd5cf25ef485e43139ad714b6",
+    "ratio/upper5.json.gz": "48e15670f2f5f890d21b579f9340ef21213d6d6462b9efce301346729294fb38",
+    "ratio/upper6.json.gz": "4dd77125273ca9c0561c107534bb8d1ac0ac57006034398e693bc742ca4bee1a",
+    "ratio/upper7.json.gz": "69b8ca89bf2f4550002789246679b2a721e530a1876ca4883e4de33515d312b7",
+    "ratio/upper8.json.gz": "b08375a2ec5b8240f007b3d4dce968c29a8f3671f35b31ea42150ce5d0b784f0",
+    "ratio/upper9.json.gz": "f6ccd03007cb6ab0be5e8c42af13090580fdee38a64e9634fecab721e17694f0"
+  },
+  "frontier": [
+    {
+      "factor": [
+        18,
+        17
+      ],
+      "maximum_extra": 3
+    },
+    {
+      "factor": [
+        197,
+        188
+      ],
+      "maximum_extra": 9
+    }
+  ],
+  "independent": [
+    188,
+    156,
+    132,
+    112,
+    92,
+    76,
+    64,
+    53,
+    42,
+    35,
+    29,
+    25,
+    21,
+    17,
+    14,
+    12,
+    10,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+  ],
+  "index": "1fc808e284b741ae62dfc202b0e0cf71ff253d568758be806d3d4716bf4be8f9",
+  "lower": {
+    "additive": {
+      "claims": 3266,
+      "contradictions": 49,
+      "entries": 818974,
+      "labels": 548766512,
+      "leaves": 49,
+      "limits": [
+        190,
+        158,
+        134,
+        114,
+        94,
+        78,
+        66,
+        55,
+        44,
+        37,
+        31,
+        27,
+        23,
+        19,
+        16,
+        14,
+        12,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        0
+      ],
+      "records": [
+        {
+          "cap": 1900000000,
+          "claims": 83,
+          "excess": 46273361,
+          "margin": 2952479,
+          "revenue": 1949225840,
+          "weights": [
+            [
+              0,
+              10000000
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 84,
+          "excess": 47738285,
+          "margin": 67863,
+          "revenue": 1947806148,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 683333382,
+          "claims": 91,
+          "excess": 128757551,
+          "margin": 2878548,
+          "revenue": 814969481,
+          "weights": [
+            [
+              0,
+              1666667
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              8,
+              8333333
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 83,
+          "excess": 46273361,
+          "margin": 2952479,
+          "revenue": 1949225840,
+          "weights": [
+            [
+              0,
+              10000000
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 83,
+          "excess": 46238058,
+          "margin": 1563874,
+          "revenue": 1947801932,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1854909136,
+          "claims": 93,
+          "excess": 35097212,
+          "margin": 877332,
+          "revenue": 1890883680,
+          "weights": [
+            [
+              0,
+              9636364
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              363636
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 84,
+          "excess": 35252729,
+          "margin": 1647129,
+          "revenue": 1936899858,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 84,
+          "excess": 35649928,
+          "margin": 912227,
+          "revenue": 1936562155,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 83,
+          "excess": 37651695,
+          "margin": 620528,
+          "revenue": 1938272223,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 83,
+          "excess": 46273361,
+          "margin": 2952479,
+          "revenue": 1949225840,
+          "weights": [
+            [
+              0,
+              10000000
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 81,
+          "excess": 52818451,
+          "margin": 730574,
+          "revenue": 1953549025,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 83,
+          "excess": 35557017,
+          "margin": 2473877,
+          "revenue": 1938030894,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 83,
+          "excess": 41700655,
+          "margin": 1824157,
+          "revenue": 1943524812,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1514720000,
+          "claims": 90,
+          "excess": 76697805,
+          "margin": 58136,
+          "revenue": 1591475941,
+          "weights": [
+            [
+              0,
+              6560000
+            ],
+            [
+              5,
+              3440000
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 986648576,
+          "claims": 97,
+          "excess": 129029815,
+          "margin": 335075,
+          "revenue": 1116013466,
+          "weights": [
+            [
+              0,
+              2168675
+            ],
+            [
+              5,
+              4811073
+            ],
+            [
+              6,
+              3020252
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 74,
+          "excess": 32896190,
+          "margin": 906804,
+          "revenue": 1933802994,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 74,
+          "excess": 31967241,
+          "margin": 44128,
+          "revenue": 1932011369,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 75,
+          "excess": 28991324,
+          "margin": 13159637,
+          "revenue": 1942150961,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1497837868,
+          "claims": 93,
+          "excess": 85126036,
+          "margin": 1063385,
+          "revenue": 1584027289,
+          "weights": [
+            [
+              0,
+              6756757
+            ],
+            [
+              6,
+              3243243
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 83,
+          "excess": 46273361,
+          "margin": 2952479,
+          "revenue": 1949225840,
+          "weights": [
+            [
+              0,
+              10000000
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 89,
+          "excess": 52806428,
+          "margin": 1059526,
+          "revenue": 1953865954,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 81,
+          "excess": 34982539,
+          "margin": 276990,
+          "revenue": 1935259529,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 660000000,
+          "claims": 9,
+          "excess": 2442975,
+          "margin": 26000000,
+          "revenue": 688442975,
+          "weights": [
+            [
+              6,
+              10000000
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 84,
+          "excess": 58520272,
+          "margin": 2730081,
+          "revenue": 1961250353,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1543287712,
+          "claims": 84,
+          "excess": 83323967,
+          "margin": 1700813,
+          "revenue": 1628312492,
+          "weights": [
+            [
+              0,
+              7123288
+            ],
+            [
+              6,
+              2876712
+            ]
+          ]
+        },
+        {
+          "cap": 1410679616,
+          "claims": 92,
+          "excess": 112260681,
+          "margin": 4903713,
+          "revenue": 1527844010,
+          "weights": [
+            [
+              0,
+              5631068
+            ],
+            [
+              5,
+              4368932
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 770769228,
+          "claims": 19,
+          "excess": 2,
+          "margin": 1379862,
+          "revenue": 772149092,
+          "weights": [
+            [
+              5,
+              9230769
+            ],
+            [
+              6,
+              769231
+            ]
+          ]
+        },
+        {
+          "cap": 1201057368,
+          "claims": 100,
+          "excess": 135024111,
+          "margin": 1375462,
+          "revenue": 1337456941,
+          "weights": [
+            [
+              0,
+              4128234
+            ],
+            [
+              5,
+              2429696
+            ],
+            [
+              6,
+              3442070
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 89,
+          "excess": 40860650,
+          "margin": 2481944,
+          "revenue": 1943342594,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 88,
+          "excess": 43410253,
+          "margin": 2015632,
+          "revenue": 1945425885,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 83,
+          "excess": 39225532,
+          "margin": 714273,
+          "revenue": 1939939805,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 88,
+          "excess": 40215906,
+          "margin": 801191,
+          "revenue": 1941017097,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 780000000,
+          "claims": 10,
+          "excess": 0,
+          "margin": 6250000,
+          "revenue": 786250000,
+          "weights": [
+            [
+              5,
+              10000000
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 882978756,
+          "claims": 98,
+          "excess": 172765064,
+          "margin": 2914318,
+          "revenue": 1058658138,
+          "weights": [
+            [
+              0,
+              1489362
+            ],
+            [
+              5,
+              3191489
+            ],
+            [
+              6,
+              5319149
+            ]
+          ]
+        },
+        {
+          "cap": 780000000,
+          "claims": 10,
+          "excess": 2742145,
+          "margin": 8150000,
+          "revenue": 790892145,
+          "weights": [
+            [
+              5,
+              10000000
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 780000000,
+          "claims": 11,
+          "excess": 2718972,
+          "margin": 6250000,
+          "revenue": 788968972,
+          "weights": [
+            [
+              5,
+              10000000
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 86,
+          "excess": 46776919,
+          "margin": 179902,
+          "revenue": 1946956821,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 908000000,
+          "claims": 95,
+          "excess": 151647233,
+          "margin": 2545951,
+          "revenue": 1062193184,
+          "weights": [
+            [
+              0,
+              2000000
+            ],
+            [
+              6,
+              8000000
+            ]
+          ]
+        },
+        {
+          "cap": 780000000,
+          "claims": 10,
+          "excess": 0,
+          "margin": 6250000,
+          "revenue": 786250000,
+          "weights": [
+            [
+              5,
+              10000000
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 780000000,
+          "claims": 10,
+          "excess": 2742145,
+          "margin": 8150000,
+          "revenue": 790892145,
+          "weights": [
+            [
+              5,
+              10000000
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 780000000,
+          "claims": 11,
+          "excess": 2718972,
+          "margin": 6250000,
+          "revenue": 788968972,
+          "weights": [
+            [
+              5,
+              10000000
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 86,
+          "excess": 42713519,
+          "margin": 182710,
+          "revenue": 1942896229,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 780000000,
+          "claims": 10,
+          "excess": 0,
+          "margin": 6250000,
+          "revenue": 786250000,
+          "weights": [
+            [
+              5,
+              10000000
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 822816844,
+          "claims": 97,
+          "excess": 167609776,
+          "margin": 46013,
+          "revenue": 990472633,
+          "weights": [
+            [
+              0,
+              985915
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              5,
+              3380282
+            ],
+            [
+              6,
+              5633803
+            ]
+          ]
+        },
+        {
+          "cap": 780000000,
+          "claims": 10,
+          "excess": 2742145,
+          "margin": 8150000,
+          "revenue": 790892145,
+          "weights": [
+            [
+              5,
+              10000000
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1140000000,
+          "claims": 21,
+          "excess": 0,
+          "margin": 2499998,
+          "revenue": 1142499998,
+          "weights": [
+            [
+              3,
+              10000000
+            ]
+          ]
+        },
+        {
+          "cap": 1900000000,
+          "claims": 92,
+          "excess": 44692307,
+          "margin": 2272823,
+          "revenue": 1946965130,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 780000000,
+          "claims": 10,
+          "excess": 436798,
+          "margin": 3999985,
+          "revenue": 784436783,
+          "weights": [
+            [
+              5,
+              10000000
+            ]
+          ]
+        },
+        {
+          "cap": 660000000,
+          "claims": 9,
+          "excess": 918695,
+          "margin": 9071039,
+          "revenue": 669989734,
+          "weights": [
+            [
+              6,
+              10000000
+            ]
+          ]
+        }
+      ],
+      "support_tests": 0
+    },
+    "frontier": {
+      "claims": 1058,
+      "contradictions": 24,
+      "entries": 251024,
+      "labels": 109344861,
+      "leaves": 25,
+      "limits": [
+        196,
+        165,
+        139,
+        118,
+        97,
+        80,
+        67,
+        56,
+        44,
+        37,
+        30,
+        26,
+        22,
+        17,
+        14,
+        12,
+        10,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "records": [
+        {
+          "cap": 170000000,
+          "claims": 3,
+          "excess": 0,
+          "margin": 10000000,
+          "revenue": 180000000,
+          "weights": [
+            [
+              13,
+              10000000
+            ]
+          ]
+        },
+        {
+          "cap": 220000000,
+          "claims": 6,
+          "excess": 0,
+          "margin": 687961,
+          "revenue": 220687961,
+          "weights": [
+            [
+              12,
+              10000000
+            ],
+            [
+              13,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 260000000,
+          "claims": 6,
+          "excess": 0,
+          "margin": 10621134,
+          "revenue": 270621134,
+          "weights": [
+            [
+              11,
+              10000000
+            ],
+            [
+              12,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 300000000,
+          "claims": 6,
+          "excess": 0,
+          "margin": 20087788,
+          "revenue": 320087788,
+          "weights": [
+            [
+              10,
+              10000000
+            ],
+            [
+              11,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 370000000,
+          "claims": 9,
+          "excess": 0,
+          "margin": 24084346,
+          "revenue": 394084346,
+          "weights": [
+            [
+              9,
+              10000000
+            ],
+            [
+              10,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 440000000,
+          "claims": 11,
+          "excess": 0,
+          "margin": 35226038,
+          "revenue": 475226038,
+          "weights": [
+            [
+              8,
+              10000000
+            ],
+            [
+              9,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 560000000,
+          "claims": 23,
+          "excess": 15,
+          "margin": 19343518,
+          "revenue": 579343533,
+          "weights": [
+            [
+              7,
+              10000000
+            ],
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 670000000,
+          "claims": 24,
+          "excess": 0,
+          "margin": 13277329,
+          "revenue": 683277329,
+          "weights": [
+            [
+              6,
+              10000000
+            ],
+            [
+              7,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 800000000,
+          "claims": 31,
+          "excess": 0,
+          "margin": 4579661,
+          "revenue": 804579661,
+          "weights": [
+            [
+              5,
+              10000000
+            ],
+            [
+              6,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1960000000,
+          "claims": 91,
+          "excess": 43399008,
+          "margin": 3047748,
+          "revenue": 2006446756,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1960000000,
+          "claims": 97,
+          "excess": 48167013,
+          "margin": 10483333,
+          "revenue": 2018650346,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1960000000,
+          "claims": 97,
+          "excess": 48167013,
+          "margin": 20483333,
+          "revenue": 2028650346,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1960000000,
+          "claims": 97,
+          "excess": 48167013,
+          "margin": 30483333,
+          "revenue": 2038650346,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1960000000,
+          "claims": 97,
+          "excess": 48167013,
+          "margin": 40483333,
+          "revenue": 2048650346,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1960000000,
+          "claims": 81,
+          "excess": 40636608,
+          "margin": 6673893,
+          "revenue": 2007310501,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 1960000000,
+          "claims": 64,
+          "excess": 10000002,
+          "margin": 3371193,
+          "revenue": 1973371195,
+          "weights": [
+            [
+              0,
+              10000000
+            ]
+          ]
+        },
+        {
+          "cap": 1960000000,
+          "claims": 80,
+          "excess": 27392413,
+          "margin": 1004398,
+          "revenue": 1988396811,
+          "weights": [
+            [
+              0,
+              10000000
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "cap": 19600000000,
+          "claims": 91,
+          "eligible": 258,
+          "excess": 1400282710,
+          "margin": -599424,
+          "revenue": 20999683286,
+          "threshold": 99400576,
+          "weights": [
+            [
+              0,
+              100000000
+            ]
+          ]
+        },
+        {
+          "cap": 1180000000,
+          "claims": 21,
+          "excess": 0,
+          "free": 3,
+          "margin": 5000000,
+          "revenue": 1185000000,
+          "weights": [
+            [
+              3,
+              10000000
+            ]
+          ]
+        },
+        {
+          "cap": 1180000000,
+          "claims": 20,
+          "excess": 0,
+          "free": 3,
+          "margin": 5000000,
+          "revenue": 1185000000,
+          "weights": [
+            [
+              3,
+              10000000
+            ]
+          ]
+        },
+        {
+          "cap": 1180000000,
+          "claims": 20,
+          "excess": 0,
+          "free": 3,
+          "margin": 3750000,
+          "revenue": 1183750000,
+          "weights": [
+            [
+              3,
+              10000000
+            ]
+          ]
+        },
+        {
+          "cap": 1180000000,
+          "claims": 19,
+          "excess": 0,
+          "free": 3,
+          "margin": 3750000,
+          "revenue": 1183750000,
+          "weights": [
+            [
+              3,
+              10000000
+            ]
+          ]
+        },
+        {
+          "cap": 1180000000,
+          "claims": 22,
+          "excess": 0,
+          "free": 3,
+          "margin": 3750000,
+          "revenue": 1183750000,
+          "weights": [
+            [
+              3,
+              10000000
+            ]
+          ]
+        },
+        {
+          "cap": 1180000000,
+          "claims": 21,
+          "excess": 0,
+          "margin": 12499999,
+          "revenue": 1192499999,
+          "weights": [
+            [
+              3,
+              10000000
+            ]
+          ]
+        },
+        {
+          "cap": 1180000000,
+          "claims": 21,
+          "excess": 0,
+          "margin": 12500000,
+          "revenue": 1192500000,
+          "weights": [
+            [
+              3,
+              10000000
+            ]
+          ]
+        }
+      ],
+      "support_tests": 1
+    }
+  },
+  "prior": "4e2b67af39bdd0ea1870dc917a51c0ff8b1c97b8e01a7263a2839956ba90dccf",
+  "ratio": {
+    "counts": [
+      197,
+      162,
+      138,
+      117,
+      95,
+      77,
+      65,
+      54,
+      42,
+      35,
+      29,
+      25,
+      21,
+      17,
+      14,
+      12,
+      10,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "factor": [
+      197,
+      188
+    ],
+    "maximum_extra": 9,
+    "schedule": {
+      "maximum": 25,
+      "overrides": 3828,
+      "plans": [
+        [
+          0,
+          197,
+          1502,
+          0
+        ],
+        [
+          1,
+          162,
+          798,
+          791
+        ],
+        [
+          2,
+          138,
+          594,
+          1172
+        ],
+        [
+          3,
+          117,
+          400,
+          1184
+        ],
+        [
+          4,
+          95,
+          174,
+          688
+        ],
+        [
+          5,
+          77,
+          100,
+          497
+        ],
+        [
+          6,
+          65,
+          68,
+          402
+        ],
+        [
+          7,
+          54,
+          50,
+          345
+        ],
+        [
+          8,
+          42,
+          25,
+          195
+        ],
+        [
+          9,
+          35,
+          19,
+          167
+        ],
+        [
+          10,
+          29,
+          14,
+          136
+        ],
+        [
+          11,
+          25,
+          14,
+          150
+        ],
+        [
+          12,
+          21,
+          13,
+          152
+        ],
+        [
+          13,
+          17,
+          11,
+          139
+        ],
+        [
+          14,
+          14,
+          7,
+          94
+        ],
+        [
+          15,
+          12,
+          7,
+          101
+        ],
+        [
+          16,
+          10,
+          7,
+          108
+        ],
+        [
+          17,
+          8,
+          5,
+          81
+        ],
+        [
+          18,
+          7,
+          5,
+          86
+        ],
+        [
+          19,
+          6,
+          5,
+          91
+        ],
+        [
+          20,
+          5,
+          3,
+          60
+        ],
+        [
+          21,
+          4,
+          3,
+          63
+        ],
+        [
+          22,
+          3,
+          2,
+          44
+        ],
+        [
+          23,
+          2,
+          1,
+          23
+        ],
+        [
+          24,
+          1,
+          1,
+          24
+        ]
+      ],
+      "trips": 3660
+    }
+  }
+}

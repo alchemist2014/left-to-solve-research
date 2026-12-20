@@ -1,0 +1,511 @@
+{
+  "chains": null,
+  "maps": {
+    "mixed.txt": "60b5a728ae8ef4e18952b215e45fc8597bf5ba1e10b8b1426169f30032500573",
+    "raw.json": "c270df901f81aae772e54479aa95b29988be76adb099adefcc1bf29004a7c1e9"
+  },
+  "protocol": "9cfd82ee7f8fe7ccc74f82dc9f5c6261cee8739fd9021e0e00dd91860186cdce",
+  "ratios": [
+    "1",
+    "1.05",
+    "1.10",
+    "1.25",
+    "1.5",
+    "2",
+    "3",
+    "arrival"
+  ],
+  "sites": [
+    1306,
+    3594,
+    3837,
+    4399,
+    5256,
+    5627,
+    7644,
+    9047,
+    12983,
+    14166,
+    16657,
+    17512,
+    20935,
+    20949,
+    24009,
+    24136,
+    25728,
+    26343,
+    26624,
+    27209,
+    29208,
+    30103,
+    32527,
+    34216,
+    34443,
+    34536,
+    37060,
+    38294,
+    38500,
+    39581,
+    45517,
+    49441,
+    49528,
+    49781,
+    50861,
+    50955,
+    51048,
+    51482,
+    51487,
+    51489,
+    51490,
+    51492,
+    51501,
+    51505,
+    51506,
+    51851,
+    53179,
+    53643,
+    54385,
+    55649,
+    58375,
+    59023,
+    59516,
+    59568,
+    59625,
+    59869,
+    59870,
+    60114,
+    60892,
+    60986,
+    61363
+  ],
+  "targets": {
+    "12983": {
+      "cuts": 3101,
+      "digest": "36e8570f0babff948a5e5ae7308a2f32b145aa6d97b56584d82838c26e6dd669",
+      "fallbacks": 23,
+      "labels": 3554108,
+      "states": 330909
+    },
+    "1306": {
+      "cuts": 2767,
+      "digest": "2aae5b44d6c95a40c59fe27e16f8d5c94af48339e1a01bc4cc8f1bc4e9187f78",
+      "fallbacks": 44,
+      "labels": 2438425,
+      "states": 330510
+    },
+    "14166": {
+      "cuts": 2700,
+      "digest": "3b86a3379f5817ab1e9f1aca605f3fd8c248949ad00f21a4297711efe1baa49b",
+      "fallbacks": 47,
+      "labels": 1957725,
+      "states": 206915
+    },
+    "16657": {
+      "cuts": 3094,
+      "digest": "694013b4a6dceba332738971ca176e6697878ea8382ff64cb046df6d0acb48a4",
+      "fallbacks": 36,
+      "labels": 13910649,
+      "states": 209170
+    },
+    "17512": {
+      "cuts": 2843,
+      "digest": "d57690e67b6a42cae25a29e700b9a3c807c1e2483ea1d9b2ad493e854101937d",
+      "fallbacks": 25,
+      "labels": 5602054,
+      "states": 268394
+    },
+    "20935": {
+      "cuts": 2859,
+      "digest": "161b4f8bd82e11e75e2464cf6b751bad61b8b83dda40317ca07e4018cbb1e2d1",
+      "fallbacks": 19,
+      "labels": 7487366,
+      "states": 204970
+    },
+    "20949": {
+      "cuts": 2828,
+      "digest": "14e39258a9500172feb108e759601c131012fdc506734ea78d65724743aad288",
+      "fallbacks": 19,
+      "labels": 7653812,
+      "states": 205104
+    },
+    "24009": {
+      "cuts": 2655,
+      "digest": "463ed7c17c397b9eea9a3912bc67a4c7909b9cef57bccce627d9a12c1a7aab56",
+      "fallbacks": 20,
+      "labels": 8610028,
+      "states": 273987
+    },
+    "24136": {
+      "cuts": 2901,
+      "digest": "c7c13f558a2074986a06b607b982620cae45b28fc19dbb7f388eb0ede2d26ded",
+      "fallbacks": 51,
+      "labels": 5341856,
+      "states": 212016
+    },
+    "25728": {
+      "cuts": 2947,
+      "digest": "f0b688b30699a067e9af533e30507eefd4faf3a5058064ceaf33c6c595d9354a",
+      "fallbacks": 62,
+      "labels": 10784384,
+      "states": 210599
+    },
+    "26343": {
+      "cuts": 2928,
+      "digest": "08d72ad54cde5ee31ef9bdae9713c6ae120d6d5bca64059e7ebc5fd940e2bd89",
+      "fallbacks": 21,
+      "labels": 10343274,
+      "states": 210375
+    },
+    "26624": {
+      "cuts": 2929,
+      "digest": "bfc26649f2d1b5eab58c3df2031320bb49055f11603b98519eff33e9c3ad340e",
+      "fallbacks": 21,
+      "labels": 10037179,
+      "states": 210323
+    },
+    "27209": {
+      "cuts": 2947,
+      "digest": "80357d1c6abd8633c6127af4586617d7c331ca23605aa66766cf10f0859a0af7",
+      "fallbacks": 40,
+      "labels": 10092695,
+      "states": 272950
+    },
+    "29208": {
+      "cuts": 3040,
+      "digest": "a5a46e34db9e14da0358a4b5613358562a7139736ba480b822e1713d19c7ae31",
+      "fallbacks": 38,
+      "labels": 5558756,
+      "states": 269969
+    },
+    "30103": {
+      "cuts": 3019,
+      "digest": "75dbbda0d24783d90d4f4bae42789fa7867185a19fd30a5318336f142697615e",
+      "fallbacks": 38,
+      "labels": 5619024,
+      "states": 269871
+    },
+    "32527": {
+      "cuts": 3090,
+      "digest": "ec2fd8a4488f3f8a3c8aaa5c2f324d60b7c33e3f9d52b607b34eb24b6ea1571f",
+      "fallbacks": 70,
+      "labels": 12107576,
+      "states": 272000
+    },
+    "34216": {
+      "cuts": 2713,
+      "digest": "8df62b6c5dcf854a1d62bc3e06e2d87a53c0748936db6086147ba68ba3060926",
+      "fallbacks": 30,
+      "labels": 2468497,
+      "states": 270441
+    },
+    "34443": {
+      "cuts": 2678,
+      "digest": "25d4213603b268bb8cb43540ac76a89c38eb7a02eb4d4caf02b006015b1a7651",
+      "fallbacks": 18,
+      "labels": 2389509,
+      "states": 208541
+    },
+    "34536": {
+      "cuts": 2731,
+      "digest": "3ffff1a41e01b89df90e40ffdde08724bde25cf645cab968109cd4d0e52b3160",
+      "fallbacks": 29,
+      "labels": 2867170,
+      "states": 270679
+    },
+    "3594": {
+      "cuts": 2826,
+      "digest": "6b5aa76d9cb253b7a62f5a515c08249998738841f019fb9c21d41f3835a4b07f",
+      "fallbacks": 27,
+      "labels": 9069423,
+      "states": 271869
+    },
+    "37060": {
+      "cuts": 2828,
+      "digest": "603a0c6895a39842a1eefaa0a7d3f178210d9d6530d8b17897bf1815ffd6ca31",
+      "fallbacks": 23,
+      "labels": 2770145,
+      "states": 209035
+    },
+    "38294": {
+      "cuts": 2803,
+      "digest": "bf076ef00dfccf407aabeaf9133bb1d6399e01c4eb092611836ec9caf3ff2b84",
+      "fallbacks": 33,
+      "labels": 2625171,
+      "states": 208424
+    },
+    "3837": {
+      "cuts": 2796,
+      "digest": "17f02ac9aa6da203fe0d81705e530657483c4615dab3052689f1a79b34388659",
+      "fallbacks": 28,
+      "labels": 9070930,
+      "states": 271834
+    },
+    "38500": {
+      "cuts": 2805,
+      "digest": "8ec1b2559fd366c32c92dc5f680ef7866a3463e75a563c1d383c689610e94149",
+      "fallbacks": 42,
+      "labels": 3845662,
+      "states": 271593
+    },
+    "39581": {
+      "cuts": 2835,
+      "digest": "46ea4fb1a77ecc4cda98e092651f9428326a93003f859244f736dbbbdb9bce71",
+      "fallbacks": 41,
+      "labels": 4435889,
+      "states": 271523
+    },
+    "4399": {
+      "cuts": 3039,
+      "digest": "fcd8c499d675d081a97b3e92a861baa5cf1adeb67a212ab925e6508e2f37d9dd",
+      "fallbacks": 16,
+      "labels": 2028778,
+      "states": 270825
+    },
+    "45517": {
+      "cuts": 2673,
+      "digest": "25d2c910935b026fdcf96cba4beaadf9ecb1997ece70eb1ab7384ca283c94421",
+      "fallbacks": 67,
+      "labels": 14812153,
+      "states": 209828
+    },
+    "49441": {
+      "cuts": 2828,
+      "digest": "f977717b20d9edb2d85efbcbb5c0abd36fcb69f2de7bef960a2fcd24e29e010a",
+      "fallbacks": 19,
+      "labels": 7766031,
+      "states": 267152
+    },
+    "49528": {
+      "cuts": 2792,
+      "digest": "e0929450f32e80678b8f24bf449b3e2d2dee15a18fd53219be2bd65e3351abe4",
+      "fallbacks": 19,
+      "labels": 6160177,
+      "states": 269629
+    },
+    "49781": {
+      "cuts": 2908,
+      "digest": "e50235bccb744b6d032114c18e5d308ddb3753f1807e77eca2d148088a1e0ada",
+      "fallbacks": 23,
+      "labels": 12340889,
+      "states": 212338
+    },
+    "50861": {
+      "cuts": 2629,
+      "digest": "3b6fce7ae3f267baf269be66660d71501edef11408fdb7e49f8fd0495baaf02a",
+      "fallbacks": 20,
+      "labels": 3882410,
+      "states": 206537
+    },
+    "50955": {
+      "cuts": 2760,
+      "digest": "b740860c89790ca2c0640b7a8eff384ea7bea52f19aa5ae4a994ef9b2342805e",
+      "fallbacks": 32,
+      "labels": 3078952,
+      "states": 270640
+    },
+    "51048": {
+      "cuts": 2727,
+      "digest": "246b8752d6216cff9163d08b688dd497351e8b482349c7ce143b6539a66817a2",
+      "fallbacks": 18,
+      "labels": 2379987,
+      "states": 270441
+    },
+    "51482": {
+      "cuts": 2692,
+      "digest": "3f91b58a43db37284de311e5637fc464796e1f59b6b276629962a8bde708090a",
+      "fallbacks": 18,
+      "labels": 2501128,
+      "states": 270505
+    },
+    "51487": {
+      "cuts": 2692,
+      "digest": "6f511c9d4dbc58e5315a502a296220b8dcb273c75f19645509d5d4db81ba30f2",
+      "fallbacks": 18,
+      "labels": 2541031,
+      "states": 332528
+    },
+    "51489": {
+      "cuts": 2692,
+      "digest": "2e88ebcc5d7736a954ea0b52ec0f90351df02e4791adc5b49383c4edcd283d90",
+      "fallbacks": 18,
+      "labels": 2541144,
+      "states": 332528
+    },
+    "51490": {
+      "cuts": 2708,
+      "digest": "505f2f03fe767c5d73ce23aae126ad6f1facb65bec30a835846f22f31dd2f4ec",
+      "fallbacks": 27,
+      "labels": 2486086,
+      "states": 394549
+    },
+    "51492": {
+      "cuts": 2708,
+      "digest": "4f3486534b64b9bdb77c434d87fc0844fea2f664581f08414b730d2f648be33f",
+      "fallbacks": 27,
+      "labels": 2482934,
+      "states": 332521
+    },
+    "51501": {
+      "cuts": 2704,
+      "digest": "e4e3c2d12de0a871d73458f2f2806b98d3a27d51408d8a24223539d7348a50c0",
+      "fallbacks": 28,
+      "labels": 2476707,
+      "states": 332512
+    },
+    "51505": {
+      "cuts": 2692,
+      "digest": "36e6eae301c4efabb39ccc44a46690ec5e043b998e6a39c1ef8db326a1fa6b0e",
+      "fallbacks": 18,
+      "labels": 2542576,
+      "states": 332531
+    },
+    "51506": {
+      "cuts": 2689,
+      "digest": "2f8939008062b5d68eef7f490e1d82024a9e462e937f365c5870d96952915f45",
+      "fallbacks": 18,
+      "labels": 2547312,
+      "states": 332534
+    },
+    "51851": {
+      "cuts": 2749,
+      "digest": "ba73c3ba871d59c7a0fe02472cbcf22dfad4d6c2acdde0fc43df8d56782e1ca8",
+      "fallbacks": 15,
+      "labels": 2714732,
+      "states": 269948
+    },
+    "5256": {
+      "cuts": 2982,
+      "digest": "1ba68b4eb453fbcb95819ec7610f548b62ae061875d0736ba67d687310847083",
+      "fallbacks": 32,
+      "labels": 1933808,
+      "states": 208060
+    },
+    "53179": {
+      "cuts": 2680,
+      "digest": "e4ec68e1576fd437631efbc0c6813993c0c10a3f3788647f8fcf858d92b78cab",
+      "fallbacks": 20,
+      "labels": 2493715,
+      "states": 270538
+    },
+    "53643": {
+      "cuts": 2561,
+      "digest": "5c0a80eb73eb6af74f98fa674d15eb591aa0d7206ff65ae80a6d0aaab17c64d3",
+      "fallbacks": 20,
+      "labels": 3828722,
+      "states": 331102
+    },
+    "54385": {
+      "cuts": 2913,
+      "digest": "3715b4eb136210cfaac57acd7499b1fa12cb1b37d9e6e28b578faa6c79223a19",
+      "fallbacks": 39,
+      "labels": 5417319,
+      "states": 273398
+    },
+    "55649": {
+      "cuts": 2776,
+      "digest": "27e5c5a4ce88894ed8912050ca9fc4d8bec9044961d4c410db66e0065b004c7e",
+      "fallbacks": 32,
+      "labels": 2468664,
+      "states": 208047
+    },
+    "5627": {
+      "cuts": 2866,
+      "digest": "8e5937d2a98b8a2ba3801498eb49cf2b30a6967415d97b4cc84ce75ae1a72ba1",
+      "fallbacks": 13,
+      "labels": 3768485,
+      "states": 395453
+    },
+    "58375": {
+      "cuts": 2911,
+      "digest": "af777d411808216286576b0d2ae349ec8f9e5f60872b546f39cd6bc53edab063",
+      "fallbacks": 28,
+      "labels": 5356357,
+      "states": 273494
+    },
+    "59023": {
+      "cuts": 3094,
+      "digest": "06a4aead0155bb300a23d8103e6d0be305b914aed11800655c63bcf5510f9a6a",
+      "fallbacks": 78,
+      "labels": 14141412,
+      "states": 271457
+    },
+    "59516": {
+      "cuts": 2827,
+      "digest": "254d49405a2460f02fd5fdbdbd1287740808703d5ba04e56ffa6fab83ae4c96c",
+      "fallbacks": 26,
+      "labels": 5769494,
+      "states": 207011
+    },
+    "59568": {
+      "cuts": 3105,
+      "digest": "63fdf5cb40371e8a5b11c95e05da60b50b66c5cf8dcc1d03046c88b710c5a361",
+      "fallbacks": 53,
+      "labels": 5690198,
+      "states": 270536
+    },
+    "59625": {
+      "cuts": 2877,
+      "digest": "a819c11ccae8f44133d2977faa4673a638ee9cdefa797d8cedf3ff3e1c84fa6f",
+      "fallbacks": 40,
+      "labels": 12647269,
+      "states": 274340
+    },
+    "59869": {
+      "cuts": 2925,
+      "digest": "eb58abe30bd539d5878507a1b3711df82ad06c9dfe3730919688a9d2f1149c7d",
+      "fallbacks": 16,
+      "labels": 1931724,
+      "states": 208575
+    },
+    "59870": {
+      "cuts": 2867,
+      "digest": "9573095833bdac814554f4936e1df2caf8ff7049b771588dcdc4ae7a08fb32aa",
+      "fallbacks": 42,
+      "labels": 4881182,
+      "states": 333511
+    },
+    "60114": {
+      "cuts": 3130,
+      "digest": "814521c42b6696a9566fc40517777525efdb99f51cef32806b4b6875881a2831",
+      "fallbacks": 48,
+      "labels": 5471325,
+      "states": 208743
+    },
+    "60892": {
+      "cuts": 3073,
+      "digest": "e51506e84ed4acf14f29a1cca6cd3f350fbce3778a382e400bf8d806f4ce115e",
+      "fallbacks": 57,
+      "labels": 4099393,
+      "states": 211149
+    },
+    "60986": {
+      "cuts": 2936,
+      "digest": "c2293b33374e30b9a79ab3909583faa07abb0910c7fce6b2c4985e78a36777cd",
+      "fallbacks": 41,
+      "labels": 4537437,
+      "states": 275120
+    },
+    "61363": {
+      "cuts": 3082,
+      "digest": "58f68166f9a3a86c0ea1bd56b14af0d62e849f20eea3a5f314a0f2b5ead33846",
+      "fallbacks": 39,
+      "labels": 8076343,
+      "states": 333564
+    },
+    "7644": {
+      "cuts": 2990,
+      "digest": "ea81ff7a2757f6df8adde7a5e160aff7cef30fd1519dc18a6d7fb4062e4351ce",
+      "fallbacks": 15,
+      "labels": 1916237,
+      "states": 208130
+    },
+    "9047": {
+      "cuts": 3044,
+      "digest": "c39c668fab72f46209ad633c0c12a59f4bd7daaf4e0ece385244ed9a312736ba",
+      "fallbacks": 30,
+      "labels": 5033227,
+      "states": 272920
+    }
+  },
+  "view": "compressed"
+}

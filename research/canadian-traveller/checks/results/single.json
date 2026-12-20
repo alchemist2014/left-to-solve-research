@@ -1,0 +1,292 @@
+{
+  "simple": [
+    {
+      "n": 4,
+      "totals": {
+        "equality": 3912,
+        "graphs": 46656,
+        "infeasible": 86760,
+        "merged": 192,
+        "multiple_detours": 0,
+        "plans": 554160,
+        "positive_root": 9600,
+        "shared": 0,
+        "unreachable": 5712,
+        "walks": 3323412,
+        "with_groups": 30384,
+        "worlds": 3252660
+      },
+      "weights": [
+        1,
+        2,
+        3,
+        5,
+        9
+      ]
+    },
+    {
+      "n": 5,
+      "totals": {
+        "equality": 169840,
+        "graphs": 1048576,
+        "infeasible": 2274000,
+        "merged": 29520,
+        "multiple_detours": 2520,
+        "plans": 20788440,
+        "positive_root": 578280,
+        "shared": 720,
+        "unreachable": 183080,
+        "walks": 181727300,
+        "with_groups": 1181300,
+        "worlds": 174996240
+      },
+      "weights": [
+        1,
+        7,
+        10
+      ]
+    }
+  ],
+  "special": [
+    {
+      "bits": 5,
+      "counts": {
+        "equality": 0,
+        "merged": 0,
+        "multiple_detours": 0,
+        "plans": 1,
+        "positive_root": 1,
+        "shared": 0,
+        "walks": 10,
+        "with_groups": 1,
+        "worlds": 5
+      },
+      "example": "coins",
+      "k": 3
+    },
+    {
+      "bits": 6,
+      "counts": {
+        "equality": 0,
+        "merged": 0,
+        "multiple_detours": 0,
+        "plans": 1,
+        "positive_root": 1,
+        "shared": 0,
+        "walks": 10,
+        "with_groups": 1,
+        "worlds": 5
+      },
+      "example": "coins",
+      "k": 4
+    },
+    {
+      "bits": 7,
+      "counts": {
+        "equality": 0,
+        "merged": 0,
+        "multiple_detours": 0,
+        "plans": 1,
+        "positive_root": 1,
+        "shared": 0,
+        "walks": 10,
+        "with_groups": 1,
+        "worlds": 5
+      },
+      "example": "coins",
+      "k": 5
+    },
+    {
+      "bits": 8,
+      "counts": {
+        "equality": 0,
+        "merged": 0,
+        "multiple_detours": 0,
+        "plans": 1,
+        "positive_root": 1,
+        "shared": 0,
+        "walks": 10,
+        "with_groups": 1,
+        "worlds": 5
+      },
+      "example": "coins",
+      "k": 6
+    },
+    {
+      "bits": 18,
+      "counts": {
+        "equality": 0,
+        "merged": 0,
+        "multiple_detours": 0,
+        "plans": 1,
+        "positive_root": 1,
+        "shared": 0,
+        "walks": 10,
+        "with_groups": 1,
+        "worlds": 5
+      },
+      "example": "coins",
+      "k": 16
+    },
+    {
+      "bits": 66,
+      "counts": {
+        "equality": 0,
+        "merged": 0,
+        "multiple_detours": 0,
+        "plans": 1,
+        "positive_root": 1,
+        "shared": 0,
+        "walks": 10,
+        "with_groups": 1,
+        "worlds": 5
+      },
+      "example": "coins",
+      "k": 64
+    },
+    {
+      "bits": 259,
+      "counts": {
+        "equality": 0,
+        "merged": 0,
+        "multiple_detours": 0,
+        "plans": 1,
+        "positive_root": 1,
+        "shared": 0,
+        "walks": 10,
+        "with_groups": 1,
+        "worlds": 5
+      },
+      "example": "coins",
+      "k": 257
+    },
+    {
+      "bits": 1026,
+      "counts": {
+        "equality": 0,
+        "merged": 0,
+        "multiple_detours": 0,
+        "plans": 1,
+        "positive_root": 1,
+        "shared": 0,
+        "walks": 10,
+        "with_groups": 1,
+        "worlds": 5
+      },
+      "example": "coins",
+      "k": 1024
+    },
+    {
+      "bits": 4098,
+      "counts": {
+        "equality": 0,
+        "merged": 0,
+        "multiple_detours": 0,
+        "plans": 1,
+        "positive_root": 1,
+        "shared": 0,
+        "walks": 10,
+        "with_groups": 1,
+        "worlds": 5
+      },
+      "example": "coins",
+      "k": 4096
+    },
+    {
+      "bits": 7,
+      "counts": {
+        "equality": 0,
+        "merged": 0,
+        "multiple_detours": 1,
+        "plans": 1,
+        "positive_root": 1,
+        "shared": 1,
+        "walks": 60,
+        "with_groups": 1,
+        "worlds": 15
+      },
+      "example": "stems",
+      "m": 3
+    },
+    {
+      "bits": 7,
+      "counts": {
+        "equality": 0,
+        "merged": 0,
+        "multiple_detours": 1,
+        "plans": 1,
+        "positive_root": 1,
+        "shared": 1,
+        "walks": 95,
+        "with_groups": 1,
+        "worlds": 19
+      },
+      "example": "stems",
+      "m": 4
+    },
+    {
+      "bits": 8,
+      "counts": {
+        "equality": 0,
+        "merged": 0,
+        "multiple_detours": 1,
+        "plans": 1,
+        "positive_root": 1,
+        "shared": 1,
+        "walks": 138,
+        "with_groups": 1,
+        "worlds": 23
+      },
+      "example": "stems",
+      "m": 5
+    },
+    {
+      "bits": 9,
+      "counts": {
+        "equality": 0,
+        "merged": 0,
+        "multiple_detours": 1,
+        "plans": 1,
+        "positive_root": 1,
+        "shared": 1,
+        "walks": 315,
+        "with_groups": 1,
+        "worlds": 35
+      },
+      "example": "stems",
+      "m": 8
+    },
+    {
+      "bits": 10,
+      "counts": {
+        "equality": 0,
+        "merged": 0,
+        "multiple_detours": 1,
+        "plans": 1,
+        "positive_root": 1,
+        "shared": 1,
+        "walks": 1139,
+        "with_groups": 1,
+        "worlds": 67
+      },
+      "example": "stems",
+      "m": 16
+    },
+    {
+      "bits": 11,
+      "counts": {
+        "equality": 0,
+        "merged": 0,
+        "multiple_detours": 1,
+        "plans": 1,
+        "positive_root": 1,
+        "shared": 1,
+        "walks": 4323,
+        "with_groups": 1,
+        "worlds": 131
+      },
+      "example": "stems",
+      "m": 32
+    }
+  ]
+}

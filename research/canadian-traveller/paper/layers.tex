@@ -1,0 +1,406 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{ONLINE ROUTING\quad / \quad A SURVIVING FAMILY OF ROUTES}
+\usepackage{research}
+\hypersetup{pdftitle={A random threshold for a surviving family of routes}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\price}{B}
+\newcommand{\occ}{\mathcal F}
+\begin{document}
+
+\front{A random threshold for a\\surviving family of routes}{Suppose at least one originally shortest route remains open. We give a randomized polynomial-time strategy with expected distance at most $(1.213062k+1)$ times the original optimum when $k$ roads are closed. Routes may split and rejoin arbitrarily. More generally, a directed acyclic graph can specify the permitted forward choices, provided it contains an open route and one can reverse any step already made. The benchmark then becomes the longest permitted path. A finite distribution of thresholds gives a sharper computable bound on each graph. With up to ten unit-length layers the coefficient of the number of closures drops to one.}
+
+\section{What the traveller knows}
+On a finite undirected multigraph with positive rational edge lengths, a traveller must get from $s$ to $t$. Arriving at either endpoint reveals whether that physical edge is open. A fixed hidden set $F$ of edges is closed before the traveller draws private random bits. Assume $s\ne t$ since otherwise no travel is needed.
+
+In addition to the map, suppose we have a directed acyclic graph $H$ using each physical edge at most once and in just one direction. A directed $s$-$t$ path in $H$ is guaranteed to be open, but we are not told which one. Discard arcs and vertices of $H$ on no such directed path in the original map. Put $L$ equal to the length of the longest directed $s$-$t$ path in this pruned graph, and $\occ=F\cap E(H)$, identifying arcs with their physical edges. The orientations govern forward planning. Every step can be retraced on an open edge. The main algorithm uses no bound on $|\occ|$.
+
+\begin{theorem}\label{thm:main}
+There is an online strategy with
+\[
+  \E[\text{distance walked}]\le L\big(1+2\exp(-1/2)|\occ|\big).
+\]
+It uses polynomial time and polynomially many independent fair bits in the worst case for binary rational input.
+\end{theorem}
+
+\begin{corollary}\label{cor:shortest}
+If any shortest route in the unblocked original map stays open, an expected competitive ratio of $1.213062|F|+1$ suffices.
+\end{corollary}
+\begin{proof}
+Write $d_s,d_t$ for original distances from the endpoints $s,t$ and $D=d_s(t)$. Use the arcs $uv$ satisfying $d_s(u)+w(uv)+d_t(v)=D$. Along each such arc $d_s$ strictly increases by its length, so this graph is acyclic and $L=D$. Apply Theorem~\ref{thm:main} and $2\exp(-1/2)<1.213062$.
+\end{proof}
+
+\newpage
+\section{Splitting a graph of possible suffixes}\label{sec:split}
+Write $a(v)$ for the longest directed length from $s$ to $v$, divided by $L$. Thus $a(s)=0$, $a(t)=1$, and traversing an arc $uv$ costs at most $a(v)-a(u)$ in these units. We charge retracing in units of \emph{level decrease}. On ending at $t$, total physical distance is at most $L(1+2C)$, where $C$ is the sum of these decreases. This follows by telescoping all level changes.
+
+Fix $0<p\le1$. An arc with tail level $x<p$ is \emph{low}, and one with $x\ge p$ is \emph{high}. A \emph{portal} is the head of a low arc crossing to level at least $p$, reached by an available low prefix from $s$. A prefix or directed suffix is available when none of its edges has been recorded closed. To simplify accounting, act on a disclosure only when a trial would take that step. Recording a closure costs no distance and removes the arc everywhere. Portals can disappear but never appear.
+
+A search uses some portals and a target vertex $o$, called its port. Consider only the union of available directed high paths from these portals to $o$, including a path of length zero when applicable. Each nonempty such union is connected as an undirected graph. An arc compulsory for a portal lies on every one of its directed paths to $o$.
+
+\begin{lemma}\label{lem:gate}
+If there is a portal but none equals $o$ or has two edge-disjoint directed paths to $o$, there is an arc $e=yg$ whose deletion disconnects the underlying undirected graph. The side of $y$ contains a portal. The vertex $g$ is either $o$ or has two edge-disjoint directed paths to $o$.
+\end{lemma}
+\begin{proof}
+By the directed edge version of Menger's theorem each portal has a compulsory arc. For each take its last compulsory arc in order of level. Choose $e=yg$ with earliest tail level among these last arcs. There can be no compulsory arc beyond $e$ from $g$, since any $g$-$o$ path can be appended. So $g$ has the required property.
+
+Let $S$ be the vertices reaching $y$, including $y$. Every vertex of $S$ must use $e$ to reach $o$. Otherwise choose a portal reaching such a vertex. It can continue through $y,e$ or avoid $e$. Its last compulsory arc on the former route must precede $e$, since an arc after $e$ would be compulsory from $g$. This contradicts our choice. All concatenations here are paths by acyclicity.
+
+No arc enters $S$ from outside. Any arc leaving $S$ other than $e$ could be followed by a route to $o$ avoiding $e$. Thus $e$ is the unique exit. The two sides are connected through $y$ and $o$ respectively, and the portal used to choose $e$ belongs to $S$.
+\end{proof}
+
+The lemma can be implemented using reachability with individual arcs omitted. Parallel physical edges are tested separately. The test for two disjoint paths concerns available routes, with no assumption that either is actually open.
+
+\newpage
+\section{The search}\label{sec:algo}
+A call starts at $s$. Its input specifies a set of portals, a high graph and a port $o$. Initially these are all portals, all high arcs and $t$. Keep the current union described in Section~\ref{sec:split}. Pruning is local to this call. Always allow every available low approach to a retained portal. An empty union ends the call at $s$ with failure. A successful call leaves the traveller at $o$ with a directed approach on the stack of steps still available for retracing.
+
+\topic{Local finish at a vertex $g$}
+From $g$, try any available high path to $o$. On each closure, record it, retrace to $g$ and repeat. End at $o$ on success. If none remains, retrace also the approach to $g$ back to $s$. When $g=o$ this succeeds immediately.
+
+\topic{Direct trial}
+If a portal equals $o$ or has two edge-disjoint directed paths to $o$, choose one such portal $g$ and approach it on a low prefix. A failed prefix is recorded and retraced. If $g$ is reached, finish locally. On unsuccessful return repeat the search with the new information. Break every unspecified tie by a fixed rule.
+
+\topic{Split}
+Otherwise use Lemma~\ref{lem:gate} and toss a fresh fair coin to order the following two options.
+\begin{itemize}
+\item Inside $S$, search recursively with its portals and port $y$. Omit this option if no $g$-$o$ suffix remains available. If $y$ is reached, try $e$. On closure record it and retrace to $s$. On crossing it, finish locally from $g$ in the outside high graph.
+\item Outside $S$, search recursively with the outside portals and port $o$.
+\end{itemize}
+Stop on success. Otherwise try the remaining option, if any. The low paths may be shared. A low failure on either option is retained for both.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.93, every node/.style={font=\small},
+ pt/.style={circle,fill=white,draw=Night,inner sep=2pt,minimum size=6mm},
+ hi/.style={->,draw=Ocean,line width=.9pt}, lo/.style={->,draw=Slate,line width=.8pt},
+ cut/.style={->,draw=Clay,line width=1.15pt}]
+ \fill[Mist,rounded corners] (2.4,-.08) rectangle (5.05,2.35);
+ \draw[dashed,Slate] (2.1,-1.7)--(2.1,2.55);
+ \node[above,Slate] at (2.1,2.55) {$p$};
+ \node[above,Ocean] at (3.73,2.35) {side $S$};
+ \node[pt] (s) at (0,.4) {$s$};
+ \node[pt] (i) at (3,1.85) {$i$};
+ \node[pt] (j) at (3,.39) {$j$};
+ \node[pt] (k) at (3,-1.12) {$k$};
+ \node[pt] (y) at (4.6,1.1) {$y$};
+ \node[pt] (g) at (6.45,1.1) {$g$};
+ \node[pt] (u) at (8.55,1.9) {$u$};
+ \node[pt] (v) at (8.35,.3) {$v$};
+ \node[pt] (o) at (10.5,.4) {$o$};
+ \draw[lo] (s)--(i); \draw[lo] (s)--(j); \draw[lo] (s)--(k);
+ \draw[hi] (i)--(y); \draw[hi] (j)--(y);
+ \draw[cut] (y)--node[above,Clay] {$e$}(g);
+ \draw[hi] (g)--(u); \draw[hi] (g)--(v);
+ \draw[hi] (u)--(o); \draw[hi] (v)--(o);
+ \draw[hi] (k) to[bend right=18](v);
+\end{tikzpicture}
+
+\parbox{.88\linewidth}{\small\textcolor{Slate}{Portals $i,j$ share a compulsory exit $e$. The outside portal $k$ has one way forward. Arriving at $g$ before any outside trial leaves two available suffixes, even if both are physically closed.}}
+\end{center}
+
+\newpage
+\section{The accounting}
+A failed call certifies that no available directed approach of the specified form remains. For direct trials this follows from removing failures and repeating. In a split, all approaches from $S$ must cross $e$, all outside ones stay outside after their low prefixes, and a failed local finish from $g$ rules out every approach through $e$. This proves the claim inductively. Each direct retry removes a new blocker. Recursive splits have disjoint smaller high vertex sets. No extra search of $S$ is needed after a failed finish from $g$. Every failed trial uses a new blocker, and every successful call can pass its stack back to the caller. The number of calls, trials and order coins is polynomial.
+
+If a low prefix fails at level $x$, its charge in level units is exactly $x$. Subtract all low charges from the cost for now. Give a remaining high blocker with tail level $x$ three possible bounds
+\[
+        \price^+(x)=x,\qquad
+        \price(x)=x-p/2,\qquad
+        \price^-(x)=x-p.
+\]
+The first is valid on every history, with or without an open path. A retreat to $s$ costs at most $x$ and a retreat to a high vertex costs at most $x-p$. An approach still on the stack after a successful call has not yet been charged for any future retreat.
+
+\begin{lemma}\label{lem:high}
+Conditional on any history starting a call with an open path of the specified form, expected high charge is at most the sum of $\price(x)$ over its remaining high blockers.
+\end{lemma}
+\begin{proof}
+A successful local finish from $g$ pays at most $\price^-$ for each failure. If an unsuccessful one started with two edge-disjoint paths, at least two distinct high blockers were discovered. With $d\ge2$ such failures their total including the return to $s$ is
+\[
+           \sum_{i=1}^d x_i-(d-1)a(g)
+             \le \sum_{i=1}^d (x_i-p/2).
+\]
+Use induction first on the number of unrecorded failures, then on the size of the high graph. The direct case follows by the last calculation and the induction hypothesis on return. In the split case fix one open approach to $o$ before the coin. Assign $e$ to the inside.
+
+\smallskip
+\noindent\textit{The open approach starts outside.}
+When outside goes first, induction pays $\price$ in expectation outside and zero inside. When inside goes first, debit inside at $\price^+$. On reaching $g$, the original two paths out of $g$ are still available if $g\ne o$, since all failures so far in this call were low or inside. Local finishing costs at most $\price$ per newly recorded outside blocker. Any later outside search retains the open approach and by induction uses at most the remaining outside $\price$ sum in expectation. Thus outside is covered, and $x/2\le\price(x)$ covers the average inside.
+
+\smallskip
+\noindent\textit{The open approach starts inside.}
+The inside call always succeeds when needed, with expected cost bounded by its $\price$ sum. The arc $e$ is open and finishing from $g$ succeeds. On inside first, outside charges are at most $\price^-$. On outside first use $\price^+$ for every outside charge including later local finishing. Each blocker is recorded once. Averaging gives $\price$ outside too.
+\end{proof}
+
+The fixed-threshold estimate is therefore
+\[
+       \E C\le\sum_{f\in\occ}\left(x_f-\frac p2{\bf1}_{\{p\le x_f\}}\right),
+       \qquad x_f=a(\text{tail of }f).
+\]
+
+\newpage
+\section{A finite law adapted to the map}\label{sec:finite}
+List the distinct positive arc tail levels of $H$ as $0<x_1<\dots<x_m=X<1$ and put $x_0=0$. If $m=0$, every failure occurs at $s$ and costs zero. Otherwise, for $b\in[0,X]$ define
+\[
+                w_i(b)=\frac{2(x_i-\max(x_{i-1},b))_+}{x_i}.
+\]
+The sum of these weights is continuous and strictly decreasing from at least two to zero. Find the unique $b$ for which the sum is one. The calculation is rational. Scan the successive level intervals, solving a linear equation on the active one. Bit lengths are polynomial by clearing the product of denominators.
+
+\topic{Exact masses}
+Take $p=x_i$ with probability $w_i(b)$. For any tail level $x_j$ the expected credit is the telescoping sum
+\[
+           \frac12\sum_{i\le j} x_i w_i(b)=(x_j-b)_+.
+\]
+Thus the expected distance is at most $L(1+2\sum_{f\in\occ}\min(x_f,b))$. Exact sampling with uniform integers and rejection takes finite expected polynomial time. Below we give the bounded-bit version.
+
+Write $y_0=b<y_1<\dots<y_r=X$ for $b$ and the larger levels. The mass equation gives $\sum_{i=1}^r(1-y_{i-1}/y_i)=1/2$. By the arithmetic-geometric mean inequality, padding with $m-r$ copies of one,
+\[
+             b/X=\prod_{i=1}^r\frac{y_{i-1}}{y_i}
+                \le(1-1/(2m))^m<\exp(-1/2).
+\]
+For example, with all positive tail levels at most $4/5$, even the bound $2\exp(-1/2)X$ is below one.
+
+\topic{Bounded bits}
+Take the least power of two $M\ge16m$. Round each cumulative mass down to a multiple of $1/M$, then take differences to sample from the resulting law. For cumulative rounding errors $e_i\in[0,1/M)$, $e_0=e_m=0$, the loss in twice the credit at $x_j$ is
+\[
+             \sum_{i=1}^j x_i(e_i-e_{i-1})
+             =x_j e_j-\sum_{i<j}(x_{i+1}-x_i)e_i\le X/M .
+\]
+Writing $A=\exp(-1/2)$ and using $\log(1-u)\le-u-u^2/2$ gives
+\[
+          b/X\le A\exp(-1/(8m))\le A-A/(8m+1).
+\]
+Since $A>1/2$, the gap exceeds $1/(32m)\ge1/(2M)$. Thus even the rounded charge is below $AX$ per blocker and is always at most $x_f$. The first draw uses $O(\log(m+1))$ bits. Together with Lemma~\ref{lem:high} this proves Theorem~\ref{thm:main}.
+
+\topic{What the threshold can do}
+The exact distribution minimizes the largest per-level charge in the fixed-threshold estimate. Any other threshold can be moved upward to the next level without losing credit, or to $X$ if it exceeds $X$. For weights $u_i$ on the levels a ceiling $b'$ requires $C_i=\sum_{j\le i}x_j u_j\ge2(x_i-b')_+$. Total mass is
+\[
+             C_m/X+\sum_{i<m} C_i(1/x_i-1/x_{i+1}).
+\]
+Every coefficient is positive. Taking equality at every level therefore minimizes required mass. Equal successive ratios $1-1/(2m)$ attain the product bound. This limits the estimate alone. It is no lower bound on all travel strategies.
+
+\section{When crossing arcs get the same discount}\label{sec:promotion}
+A stronger rule keeps some arcs with tail below the threshold in the high graph. This leads to a finite test for the bound $(|\occ|+1)L$ and a corollary for ten layers.
+
+\begin{proposition}\label{prop:promotion}
+At the head of arc $e$, follow the unique outgoing arc while one exists and there is no other choice. Let $d_e$ be the level of the first vertex with at least two outgoing arcs or of $t$, whichever comes first. All these numbers are frozen in the pruned public plan before any closures. For any fixed $0<p\le1$ a modified search satisfies
+\[
+              \E C\le\sum_{e\in\occ} r_e(p),
+       \qquad r_e(p)=x_e-\tfrac12\min(x_e,p)\mathbf 1_{\{p\le d_e\}} .
+\]
+\end{proposition}
+\begin{proof}
+Classify an arc as high if $p\le d_e$. Every successor of a high arc is high. At a head of level below $p$ this follows from its forced next step. At a higher head it follows from increasing levels. All incoming arcs of the same vertex have the same classification. The final arc of every path is high.
+
+For every high arc with no preceding high arc at its tail, make a separate copy of the tail, used only for this arc. Give each such copy the original level. Use these copies as portals, offering all available low approaches to the original vertex. A copy at $s$ has the empty approach. The original vertex might also occur along low approaches to other portals. A copy in the high graph has indegree zero and outdegree one. There is no extra physical edge. Even parallel high edges are kept separate.
+
+Run the search of Section~\ref{sec:algo} on this high graph. A port which is itself a copy is reached by its low approach. Every vertex of level below $p$ in this graph has at most one outgoing edge, also after restrictions. Thus whenever we need two edge-disjoint paths out of a vertex for a nontrivial local finish, its level is at least $p$.
+
+Use prices $B^+=x$, $B=x-\min(x,p)/2$ and $B^-=x-\min(x,p)$ for high failures. The strong local bounds on success and on exhaustion with two paths apply verbatim, since all failures of such a finish have tails at level at least $p$. A local finish at the port costs zero. For the other order use $B^+$ pathwise. The split induction of Lemma~\ref{lem:high} uses just $x/2\le B$ and $(B^++B^-)/2=B$ in addition to these bounds. Low failures again pay $x$.
+\end{proof}
+
+\subsection{Testing a proposed maximum charge}
+Given $b\ge0$, can a single distribution of $p$ guarantee $\E r_e(p)\le b$ for every arc? Ignore $x_e=0$. In increasing order of distinct values $d=d_e$ put mass
+\[
+ w_d=\max_{e\,:\,d_e=d}
+ \frac{\bigl(2(x_e-b)-\sum_{c<d}w_c\min(x_e,c)\bigr)_+}{x_e}
+\]
+at $d$. If the total is at most one, put any unused mass at the last value. With no remaining constraints choose $p=1$. For a fixed mesh of $M$ equiprobable outcomes, round each new mass up to a multiple of $1/M$ before continuing.
+
+\begin{proposition}\label{prop:greedy}
+The test succeeds exactly when a distribution satisfying all the inequalities exists, in either the unrestricted or the fixed mesh version.
+\end{proposition}
+\begin{proof}
+The constructed mass up to $d$ satisfies all constraints with that deadline. Later mass does not hurt. Conversely, move any competing distribution upwards to the next deadline, moving its tail above the last deadline back to that last value. These moves do not decrease any credit.
+
+Induct on the deadlines. By induction, through each earlier deadline the greedy cumulative mass is no more than the competing mass. Replace the competitor's earlier masses by those of the greedy construction, putting the difference at the current deadline $d$. Up to $d$ this moves mass only to the right. For each current constraint its credit cannot fall since $\min(x_e,p)$ increases weakly with $p$. Thus the competitor's cumulative total at $d$ is sufficient even with the earlier greedy masses. Our rule uses the smallest permitted additional mass. This proves the induction and necessity.
+\end{proof}
+
+For rational $b$ the test takes polynomial time. After scaling all lengths to integer units, one new denominator factor, a tail height, suffices per deadline after clearing the denominator of $2Lb$. On the mesh all actual prices have denominator dividing $2ML$. Binary search for the least feasible integer value of $2MLb$ gives the exact minimum in polynomial time. At the default mesh of Section~\ref{sec:finite} the minimized maximum is at most the earlier rounded maximum, by pointwise domination. Different laws can favor different arcs. Use the law actually sampled to compute a budget certificate.
+
+\subsection{A ten-layer consequence}
+\begin{corollary}\label{cor:ten}
+If all levels are multiples of $1/N$ for an integer $1\le N\le10$, one can guarantee $\E[\text{distance walked}]\le (1+|\occ|)L$ with at most three initial fair bits followed by the independent split coins. This applies in particular to unit-length plans with longest directed path at most ten, and to unweighted graphs of initial distance at most ten with a surviving shortest path.
+\end{corollary}
+\begin{proof}
+Choose a uniformly random element of the indicated multiset $Q$ and divide by $N$.
+\begin{center}
+\begin{tabular}{lrl}
+\toprule
+$N$ & Initial bits & $Q$\\
+\midrule
+$1$ to $8$ & $0$ & $\{\min(N,\lfloor N/2\rfloor+2)\}$\\
+$9$ & $1$ & $\{6,8\}$\\
+$10$ & $3$ & $\{7,7,7,8,8,9,9,9\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Only tails $i/N>1/2$ need checking. Since $d_e\ge(i+1)/N$, it suffices that
+\[
+                 \sum_{q\in Q\,:\,q\le i+1}\min(i,q)
+                        \ \ge\ |Q|(2i-N).
+\]
+For $N\le8$ the singleton is eligible and at least $N-2$, which suffices since $i\le N-1$. For $N=9$ the successive left sides are $5,6,13,14$ against $2,6,10,14$. For $N=10$ they are $18,35,61,64$ against $16,32,48,64$. The assertion follows from Proposition~\ref{prop:promotion}.
+\end{proof}
+For $N=11$ the unrestricted greedy test at $b=1/2$ on the full list $(x_e,d_e)=(i/11,(i+1)/11)$ requires mass $1147/1120$. The list occurs for a chain with two parallel arcs at each step. Its failure of this test implies no impossibility for actual travel strategies. The next section gives an example of a different reason the coefficient one can hold.
+
+\section{Two useful refinements}
+\subsection{A computable certificate}
+For each physical high or low arc $f$ compute its actual averaged charge $r_f$ from the rounded threshold table. The proof yields
+\[
+               \E[\text{distance walked}]
+                       \le L\left(1+2\sum_{f\in\occ}r_f\right).
+\]
+For a public budget $k$, sum the largest $\min(k,|E(H)|)$ of these charges. A worst-case guarantee for the chosen map is available without knowing the closed roads. When the maximum $r_f$ is at most $1/2$, the expected length bound is at most $(|\occ|+1)L$.
+
+For instance, in the estimate of Section~\ref{sec:finite}, before promoting any arcs, suppose the positive tail levels are $3/5$ and $9/10$. The exact threshold law has $b=1/2$ and masses $1/3$ and $2/3$, respectively. Rounding the first mass down to $10/32$ makes the corresponding charges $81/160$ and $159/320$. With promotion an arc from $3/5$ qualifies at both thresholds, giving a charge of $3/10$ under either law. A single promoted threshold $9/10$ would give a charge of at most $9/20$ at both levels. A certificate should use the rule and probabilities actually sampled.
+
+\topic{Using the promise in the budget calculation}
+The sum of the largest charges can overstate even the worst permitted sum. For instance, on two internally disjoint two-edge paths, the two positive charges cannot be realized together. The following calculation is exact for the worst \emph{sum of charges} under the promise. The sum itself can still overstate the travel cost.
+
+Sort the $m'$ arcs in order of decreasing $r_f$, with ties broken arbitrarily. Let $E_j$ be the first $j$ arcs, $S_j$ their total charge, and
+\[
+  d(j,h)=\min_{W:\,|W\cap E_j|=h}\ \sum_{f\in W\cap E_j}r_f
+\]
+over directed $s$-$t$ paths in the plan. Set an empty minimum to $+\infty$. Compute each row by topological relaxation carrying the count $h$, adding nothing for arcs outside $E_j$. With $0\le k\le m'$ the worst sum is
+\[
+  \max\left\{\max_{k\le j\le m'}\big(S_j-d(j,j-k)\big),\
+        \max_{m'-k\le h\le m'}\big(S_{m'}-d(m',h)\big)\right\}.
+\]
+For a fixed open path $W$, take the $k$ highest charges outside $W$, or take all remaining arcs if fewer are available. The former choice stops at some $j$ after exactly $j-k$ omissions, taking $j=0$ for $k=0$. The latter uses the full list. Conversely each finite candidate closes at most $k$ arcs outside its minimizing path. This proves the formula in $O((m')^3)$ arithmetic operations on the pruned graph. It also recovers an attaining failure set by keeping predecessor information.
+
+One can minimize this guarantee over all threshold laws supported on the deadlines of Section~\ref{sec:promotion} by a polynomial size linear program. Use nonnegative mass variables summing to one, so each $r_f$ is linear. To avoid sorting variable prices, scan all arcs grouped by their tails in topological order. A state stores the scan position, the next vertex due on a distinguished open path, and a closure count from $0$ through $k$. Initially $s$ is due. On an arc $uv$ choose one of three transitions.
+\begin{itemize}
+\item Leave it open and unused.
+\item Close it, adding $r_{uv}$ and incrementing the count, if still within budget.
+\item If $u$ is due, designate the arc as an open path step and make $v$ due.
+\end{itemize}
+Reject a scan that leaves the group of a vertex still due. Accept at the end precisely when $t$ is due. Topological order makes the designated arcs a path. Conversely every permitted failure set admits such a scan. The resulting state graph is acyclic with $O(m'|V(H)|(k+1))$ states and transitions. Introduce a potential per reachable state, zero initially, with every next potential at least the old one plus the transition charge (zero unless closing an arc). Minimize a common upper bound on accepting potentials. For fixed masses the least potentials are the longest-path values, proving the claim. A rounded law for bounded-bit use needs a new evaluation of its guarantee.
+
+\subsection{Series and parallel composition}
+Another certificate concerns the shape of the planned subgraph. Consider an expression built from single directed arcs by series and parallel composition, with no identifications except the corresponding terminal vertices. Give each subexpression its own longest directed length $L_i$. No extra edges of the original physical graph need be used.
+
+\begin{proposition}
+Given such a decomposition of $H$, a randomized polynomial-time strategy has expected distance at most $(|\occ|+1)L$. The same holds with any number of terminal pairs in series having such decompositions, with their own lengths and closure counts.
+\end{proposition}
+\begin{proof}
+Try an arc when asked to solve a leaf. In series solve the children in order, retracing the stack back to the start on failure. In a binary parallel composition solve the two children in uniformly random order, stopping at the first success. Each unsuccessful child ends back at its own starting point. A component succeeds exactly when a directed path through it survives.
+
+Fix a component of length $L_i$ with $k_i$ blockers. All retracing charges together cost at most $k_iL_i$ in physical length. Indeed every retreat is initiated by one distinct blockage and may extend through several parent calls until a new trial starts. Its length is bounded by a directed prefix in the component. In a failed component there is no residual path on the stack, so total cost is at most $2k_iL_i$ pathwise.
+
+For an open component argue by induction. Series costs sum, and the lengths sum to the parent length. In parallel, use fresh internal coins in each child. Given its selection as the first surviving child, child $j$ costs at most $(1+k_j)L_j$ in expectation. Each dead child $j$ is tried with probability at most one half by comparison with a fixed live child. Its unconditional expected cost is at most $k_jL_j$. Exactly one live child is selected and $L_i=\max_j L_j$, giving a total of at most $L_i(1+\sum_j k_j)$.
+\end{proof}
+
+The coefficient one is sharp over this class even with equal route lengths. Use $k+1$ internally disjoint paths with two edges of lengths $1-\varepsilon$ and $\varepsilon$ each, and leave only one uniformly random final link open. Before success, any deterministic traveller must on average reach at least $k/2$ distinct unsuccessful penultimate vertices. Each such excursion costs at least $2(1-\varepsilon)$ and the final route costs one. Average over the private bits and then choose a fixed world attaining at least the mean. Let $\varepsilon$ tend to zero.
+
+\section{A second certificate from incoming arcs}\label{sec:incoming}
+
+There is another way to exploit the geometry of a particular $H$. Combine parallel arcs with the same ordered endpoints into one option. At its tail take any open constituent if possible. An option fails only if every constituent is closed. Charge the option once, to one constituent, using disjoint bundles for different failures. Keep the original level function since every constituent fits the same level increase.
+
+Give the incoming options at each vertex an independent uniform ordering. Order all directed routes lexicographically, reading each route \emph{backwards} from $t$. Repeatedly try the first route still available, returning to $s$ on failure. This takes polynomially many graph operations. After computing forward reachability, construct the route backwards by always taking the earliest incoming option whose tail is reachable. Exact uniform permutations can be sampled in expected polynomial time.
+
+For an option $e=uh$, mark $e$ and every option whose tail is reachable from $h$, including $h$ itself. Write $c_e(f)$ for the number of marked options, other than $f$, entering the head of $f$. Set
+\[
+       P_e=\max_{\substack{W\text{ directed }s\text{-}t\text{ path}\\e\notin W}}
+                    \ \prod_{f\in W}(1+c_e(f)).
+\]
+Omit options for which the maximum is empty, since they cannot fail under the promise. Compute the maximum by a longest-product dynamic program on $H-e$, using marks from the original graph. The integers have polynomial bit length.
+
+\begin{proposition}
+A failed option $e=uh$ contributes at most $2a(u)(1-1/P_e)$ to the expected distance in units of $L$, beyond the initial one. In particular, if every possible contribution is at most one, the guarantee is $(|\occ|+1)L$.
+\end{proposition}
+\begin{proof}
+Fix an open directed witness $W$. For each $f$ on $W$ require that $f$ be earlier than every other marked option entering its head. Since the heads are distinct these events are independent and have joint probability at least $1/P_e$. On that event every path containing $e$ comes after $W$. At the first disagreement read backwards, the competing option is $e$ or comes after $e$ in forward order, since the common suffix cannot contain $e$. So it is marked. No such path will be attempted while $W$ remains available. A failure on $e$ costs at most $a(u)$ in level decrease and occurs at most once.
+\end{proof}
+
+\topic{A sharper product by splicing}
+In fact one need not order $W$ before \emph{every} route using $e$. It suffices to exhibit some earlier available route for each such route. Let $D_h$ consist of all vertices on every directed path from $h$ to $t$, including $h,t$. Test membership by individual vertex deletions. When processing $f=zv$ along $W$ in forward order, keep a marked competitor $g\ne f$ entering $v$ only when both tests pass.
+\begin{enumerate}
+\item The prefix of $W$ through $z$ has missed $D_h$.
+\item Either $g=e$ or the tail of $g$ is reachable from $h$ with $z$ deleted. A path of length zero is allowed if $h$ remains.
+\end{enumerate}
+Use the counts of retained competitors in place of $c_e(f)$. To compute the new maximum product, add a bit to the dynamic program saying whether $D_h$ has been visited before the present step, updating it on reaching each new head.
+
+For the proof again require $f$ to precede the retained competitors at every step. Suppose an available route $P$ using $e$ is selected. From $h$ inclusive, follow $P$ to its first common vertex $v$ with $W$. Such a vertex exists at latest at $t$. Let $g$ enter $v$ on $P$ and $f=zv$ enter it on $W$. If $v=h$ then $g=e\ne f$. Otherwise $g\ne f$ since $z$ is on $W$, and the segment from $h$ through the tail of $g$ misses $z$. Every vertex in $D_h$ occurs on the suffix of $P$ from $h$. A vertex of $D_h$ on $W$ through $z$ would have to occur strictly before $v$ on this suffix, by acyclicity. This contradicts first contact. Thus $g$ was retained.
+
+Replace the prefix of $P$ through $v$ by that of $W$. This is an available directed path, earlier than $P$ by the comparison of $f$ and $g$, a contradiction. The probability proof is unchanged. The product never increases, and on every $W$ through $h$ it is exactly two. Before reaching $h$ no marked competitor can enter by acyclicity, at $h$ the only competitor is $e$, and later the first test fails. In particular, for a mandatory vertex $h$, any incoming option with a bypass now has product two, however many alternatives occur downstream.
+
+\topic{Few late arcs}
+Suppose no path has more than two arcs with tail levels above $1/2$. For a late $e$, either $h=t$ or the only possible continuation from $h$ is the single option $ht$. A witness avoiding $e$ can then have at most one backward disagreement with a marked alternative. Indeed if it visits $h$ it must itself use $ht$, and if it misses $h$ it has no comparison there. Thus $P_e\le2$. Early arcs already cost at most one even without this estimate. For this subclass it suffices to use one fair bit per vertex to choose a fixed incoming order or its reverse, since the only comparison needed for any late failure is a single pairwise comparison.
+
+\subsection{One bit when the upper part admits a consistent order}
+Subdivide the plan for analysis at $1/2$ and all distinct vertex levels above it. Insert a formal vertex wherever an arc strictly crosses one of these levels. This is solely a way of ordering complete paths. No travel is interrupted in the middle of a road. Suppose each layer from $1/2$ upwards has an order in which every two arcs between consecutive layers with strictly ordered tails have weakly ordered heads in the same direction. Given the orders, these conditions are polynomial to check. There is no restriction on the plan below $1/2$.
+
+\begin{proposition}
+Under these conditions a single fair bit suffices for expected distance at most $(|\occ|+1)L$.
+\end{proposition}
+\begin{proof}
+Flip once. On one outcome repeatedly choose the leftmost available complete path, on the other repeatedly choose the rightmost. Choose the extreme feasible vertex on the first layer, then at each step the extreme successor permitting completion. Use opposite fixed tie orders on parallel choices. Fill in any compatible lower prefix. Return to $s$ on failure and remove the failed physical arc in its entirety.
+
+Fix an open path $W$. On the first outcome the chosen vertices lie weakly to the left of those of $W$ at every layer. This holds by choice on the first layer. At equal current vertices it follows by the greedy choice since the continuation of $W$ remains available. At distinct vertices it follows by the order condition. The reverse assertion holds on the other outcome, regardless of whether the two histories agree.
+
+If the same failed edge with tail level above $1/2$ were attempted on both outcomes, its first refined segment would have the same endpoints as the segment of $W$. Opposite tie orders then force it to be that very segment, since the segment of $W$ remains feasible. This is impossible. Each such failure therefore costs at most $x_e/2$ in expected level decrease. Each earlier failure costs at most $1/2$ even pathwise.
+\end{proof}
+
+\section{One bit and an unknown set of accessible portals}\label{sec:order}
+This alternative uses the ordinary portals of Section~\ref{sec:split} without promotion. Arbitrarily many low failures may eliminate choices of portal. We use the low-high order and independent spanning tree idea of Georgiadis and Tarjan, giving the acyclic construction here.
+
+\begin{proposition}\label{prop:pair}
+For any fixed $p$ there is a polynomial-time strategy using one fair bit such that, if at most one high arc is closed,
+\[
+             \E C\le\sum_{\substack{f\in\occ\\ x_f<p}} x_f
+                       +\frac12\sum_{\substack{f\in\occ\\ x_f\ge p}}x_f.
+\]
+In particular $(|\occ|+1)L$ suffices with arbitrarily many closures at levels at most $1/2$ and one at a higher level.
+\end{proposition}
+
+Call a public portal \emph{active} if it has a physically open low approach. The nonempty set $A$ of active portals is fixed, though unknown. Before any observations construct an order on the portals and two directed suffixes $U_i,V_i$ per portal $i$. We want a property simultaneous over all nonempty subsets $A$. The arcs common to $U_{\min A}$ and $V_{\max A}$ should be exactly those compulsory on public high paths to $t$ from every portal in $A$.
+
+\topic{Construction}
+Reverse the high graph and subdivide each arc by its own formal vertex. These operations are for planning only. All vertices are now reachable from root $t$. A vertex dominates $v$ if it is on every path from the root to $v$. Process the graph in topological order. Construct a rooted tree in which the ancestors of each vertex, including itself, are its dominators. For each new nonroot vertex $v$, make its parent $d$ the lowest common ancestor of its in-neighbors. Indeed, the dominators other than $v$ are precisely those common to its in-neighbors. This proves the ancestor property by induction.
+
+Keep an order on each child list. If $d$ is an in-neighbor, append $v$ to the list and choose $d$ as both its left and right predecessor in the graph. Otherwise the in-neighbors lie in at least two different child subtrees of $d$. Insert $v$ between two such subtrees. Choose an in-neighbor in the earlier subtree as its left predecessor and one in the later subtree as its right predecessor. Subsequent insertions preserve strict comparisons. Use the preorder of the tree restricted to portals. Following left predecessors back to $t$ gives $U_i$, and right predecessors give $V_i$, on undoing the subdivision.
+
+\topic{Why the extreme paths suffice}
+Consider a child $c$ of $d$. Between $d$ and $c$ the left predecessor path uses only strictly earlier child subtrees, apart from its endpoints. Indeed when tracing predecessors backwards, the predecessor of any proper descendant of a child is still in that child's subtree, by the construction at its own parent. From the child itself we move to $d$ or into an earlier subtree. Topological order forces termination. Right predecessor paths obey the reverse inequalities.
+
+For $u$ at or before $v$ in preorder, let $z$ be their lowest common ancestor. From the root through $z$ the left path to $u$ and right path to $v$ meet at every ancestor of $z$. Between consecutive such ancestors the two interiors lie on opposite sides of the next child. After $z$ the paths lie in separated ranges of child subtrees, or one path ends. Segments separated by a common ancestor cannot intersect by acyclicity. Thus these two paths meet precisely at the common dominators. Since every subtree is an interval of preorder, the common dominators of the extremes are exactly the common dominators of all of $A$. Apply this to the formal subdivision vertices to obtain the desired arc property.
+
+\begin{proof}[Proof of Proposition~\ref{prop:pair}]
+Randomize the order in which to try $U_{\min A}$ and $V_{\max A}$, stopping on success. To find the first active portal in the required order, try available low approaches to the first candidate until reaching it or excluding it. On any failure return to $s$ and remove the closed edge everywhere. Continue with the same choice of extreme until that portal is reached. Then use its specified suffix. A suffix failure switches to the other choice. This takes polynomial time. Should both choices fail, revert to ordinary trials of available paths until success.
+
+Any arc shared by both specified suffixes must be open because an open path exists in $H$. Hence with at most one high closure at least one of the two suffixes is open. Each low failure costs at most its own level once, and the bad suffix, if any, is tried first with probability $1/2$. This proves the bound. For the final assertion take $p$ to be the smallest tail level strictly above $1/2$, or one if there is none.
+\end{proof}
+
+The estimate even holds when the closed high arcs correspond to a single chain of ancestors in the dominator tree. If both suffixes met closed arcs, the shallower of the two corresponding vertices would occur on both paths, which we have ruled out. Only closures reachable from an active portal in the public high graph need satisfy this condition.
+
+\section{Implementation and finite checks}
+The reference code in \code{ctp/layered.py} computes longest approaches by topological relaxation. For each vertex it finds the compulsory arcs by intersecting, over possible first steps, the union of that first edge and the compulsory arcs of its head. The port has the empty set. The implementation keeps a single stack of physical moves and a separate stack of suspended calls. It can release a side after a child runs. Every available path between vertices of the same side stays in it, since a directed path crossing the unique exit cannot return. Consequently all available $g$-$o$ paths survive in the outside graph when it is needed by the parent.
+
+The independent interpreter in \code{checks/layered.py} lists all paths and deletes the chosen arc in the undirected graph to find the two sides. For the original threshold method it tested every positive tail level and $p=1$, including levels given zero probability by the optimized law. It branched over all order bits, compared the complete physical action logs, checked each retreat, and verified the fixed-threshold and averaged inequalities by rational arithmetic. It also checked each initial dyadic word and the endpoints of nonempty buckets of the exact sampler.
+
+\begin{itemize}
+\item On two through four labelled vertices, each pair was absent or was open or closed at length one or two. The forward plans used the natural vertex order and extreme terminals. The undirected shortest-path plans used every ordered pair of distinct terminals.
+\item On five vertices every forward unit-length assignment was tested. Three further small plans used all closure sets in both conventions. A seeded panel added 3,000 ordered multigraphs with four to eight vertices.
+\end{itemize}
+
+Of 266,896 inputs, 6,202 had no public plan, 132,853 had a survivor, and 127,841 exhausted a nonempty plan. In total there were 458,860 fixed-threshold cases, 609,907 leaves and 1,762,503 attempted steps including reversals. The counts are recorded in \code{checks/results/layered.json}. The same panel was rerun with the modified search of Section~\ref{sec:promotion}. The checker constructs the copies independently by following each full path to its first crossing, then walking backwards while the continuation is forced. The comparison covered 5,236,316 leaves and 31,595,181 attempted steps. The checker verified the minimum maximum charge on the default mesh for 259,392 inputs. On 134,826 every tail had level zero. On the other 124,566 it enumerated all multisets of deadline choices, caching results for repeated constraints. For the remaining 1,302 plans with larger multiset spaces it compared the optimizer at two bits and separately checked the actual default law and its resulting travel bound. See \code{ctp/corridor.py}, \code{checks/corridor.py} and \code{checks/results/corridor.json}. These counts cover the threshold methods. The structural alternatives in Sections~7 through~9 are paper arguments. Finite comparisons cannot establish the general inequalities by themselves.
+
+\section{Scope and relation to earlier work}
+A directed plan is useful here because it orders every permitted route by a public level function. The physical roads must permit retracing. The promise of an open route in the plan is essential. If the promise fails, an unsuccessful search can certify exhaustion of this particular plan. It does not certify that the full map is disconnected.
+
+In unrestricted navigation one can rebuild the shortest-path plan after each exhaustion. Its length strictly increases, since every route of the former length now has a recorded blocker. Assuming an open route exists, no such length exceeds $D$, the shortest open distance. There are at most $|F|$ exhausted plans. Each recorded failure causes at most its current plan length in level decrease expressed in physical units. Thus the whole trip costs at most $(2|F|+1)D$ pathwise. The improved expectation for a surviving plan alone does not pay for earlier exhausted plans.
+
+Westphal gives general lower bounds and the disjoint-route obstruction. Demaine and coauthors use randomized tree searches and study representations of near-shortest routes. Our argument keeps shared arcs as individual physical roads. Its hypothesis differs from the general problem in which even the original shortest distance may be lost.
+
+\topic{References}
+\small
+\noindent S. Westphal. \href{https://doi.org/10.1016/j.ipl.2007.10.004}{A note on the $k$-Canadian traveller problem}. \emph{Information Processing Letters} 106(3), 87-89, 2008.\par
+\smallskip
+\noindent E. D. Demaine, Y. Huang, C.-S. Liao and K. Sadakane. \href{https://erikdemaine.org/papers/CanadianTraveler_ICALP2014/paper.pdf}{Canadians should travel randomly}. ICALP 2014, in particular Sections 4 and 5. See also \href{https://doi.org/10.1007/s00453-020-00792-6}{the journal article}, \emph{Algorithmica} 83, 1524-1543, 2021.\par
+\smallskip
+\noindent L. Georgiadis and R. E. Tarjan. \href{https://arxiv.org/abs/1210.8303}{Dominator tree certification and independent spanning trees}. 2012 preprint. See the low-high ordering and the paths to an ordered pair of vertices.\par
+\smallskip
+\noindent EPFL. \href{https://www.epfl.ch/labs/disopt/wp-content/uploads/2019/11/GT19_notes_to_date.pdf\#page=30}{Graph theory lecture notes}, Lecture 9, directed edge form of Menger's theorem.\par
+
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) proposed the mathematical argument and prepared this preprint. Separate AI reviews led to the finite threshold law and the refinements for crossing arcs, public budgets, incoming orders and unknown active portals. Independent human review is pending. No claim of priority is made.
+\end{document}

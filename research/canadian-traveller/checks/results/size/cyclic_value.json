@@ -1,0 +1,32 @@
+{
+  "buckets": {
+    "new_canonical": 17663,
+    "new_other": 12186,
+    "old_canonical": 30504,
+    "old_other": 21222,
+    "padding": 9819,
+    "real_earlier": 6,
+    "real_target": 18,
+    "sampled_open": 4598,
+    "small_earlier": 1364,
+    "small_target": 2728,
+    "states": 20755
+  },
+  "constants": {
+    "count": "51/22",
+    "pay": "11781/32",
+    "saving": "3/22",
+    "total": "48531/128",
+    "waiting": "561/8"
+  },
+  "law": {
+    "approval_sum": 347511158376,
+    "index_draw_mass": "315/4096",
+    "mean_ratio": "3602198175033793/281474976710656",
+    "shifts": 262144
+  },
+  "separation": {
+    "cases": 4368,
+    "equality": 1092
+  }
+}

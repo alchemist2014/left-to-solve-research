@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{ONLINE ROUTING\quad / \quad ONE-WAY LINKS}
+\usepackage{research}
+\hypersetup{pdftitle={How many links must a traveller check ahead?}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\crit}{b}
+\newcommand{\dist}{\operatorname{len}}
+\begin{document}
+
+\front{How many links must a traveller\\ check ahead?}{A road closure learned at the next junction can strand a traveller who had a safe alternative at the previous junction. We give an exact formula for the least number of remote status checks guaranteeing arrival with at most one closure, when a route from the source is known to survive. A shortest-path computation finds the optimum on mixed networks. The lower bound allows adaptive walks, including detours for gathering information. A second formula trades the distance travelled when all links are clear against the cost of verification and the risk of failing to arrive.}
+
+\section{A decision before the turn}
+Suppose the short route from $s$ to $t$ uses a one-way approach to $v$. The only exit at $v$ could be closed. The traveller can take the longer direct route, or check the exit before committing. A check at $v$ itself is free but may come too late.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,
+ pt/.style={circle,draw=Night,fill=white,minimum size=7mm,inner sep=0pt},
+ link/.style={->,draw=Ocean,line width=1.1pt}]
+\node[pt] (s) at (0,0) {$s$};
+\node[pt] (v) at (2.45,0) {$v$};
+\node[pt] (t) at (4.9,0) {$t$};
+\draw[link] (s) -- node[above] {$1$} (v);
+\draw[link,draw=Clay] (v) -- node[above] {$1$} (t);
+\draw[link,draw=Slate] (s) to[bend right=27] node[below] {$5$} (t);
+\node[align=left,text=Night,anchor=west,font=\sffamily\small] at (6,-.34)
+ {No checks\quad clear distance 5\\[4pt]One check\quad clear distance 2};
+\end{tikzpicture}
+\end{center}
+\noindent The check is about the link $v\to t$. The first step $s\to v$ can itself be checked at $s$. In a larger network, it is the change in which links become unavoidable after a move that determines what must be checked.
+
+\topic{Model}
+There are finitely many vertices and physical links, each joining two endpoints and permitting one direction or both. Parallel links have distinct identities. Lengths are positive. A physical link has a single status for all permitted directions. The map is known. At most one link is blocked, fixed before travel. Some directed $s$-to-$t$ path survives. At a vertex all incident statuses are free. Elsewhere each query reports the exact status of one link. We first require arrival in every allowed world.
+
+For every $u$ reaching $t$ on the clear map, let $\M(u)$ be the physical links used by every directed $u$-to-$t$ path. A step $(u,e,v)$ is \emph{critical} if $e\in\M(u)$. Let $\crit(u,e)$ be its indicator. Write $B(P)$ for the number of critical steps on a path $P$.
+
+\begin{theorem}\label{thm:query}
+The least possible worst-case number of remote queries is
+\[
+       \min_{P:s\leadsto t} B(P)-|\M(s)|.
+\]
+For any $\mu\ge 0$, the minimum of clear distance plus $\mu$ times worst-case query count is the shortest distance with step costs $w(e)+\mu\crit(u,e)$, less $\mu|\M(s)|$.
+\end{theorem}
+\newpage
+\section{Why visiting extra junctions cannot lower the minimum}
+
+\topic{A lower bound for all walks}
+Follow a policy in the world with all links open. For each vertex other than $s$ that the traveller visits, retain its incoming step on its first visit. These steps form a directed tree on the visited vertices, ordered by first-visit time. Extract its simple $s$-to-$t$ path $P$. The clear walk has length at least $\dist(P)$.
+
+Every link in $\M(s)$ occurs on $P$ and is critical at its tail. Otherwise one could concatenate the preceding part of $P$ with a continuation avoiding the link, giving an avoiding walk from $s$.
+
+Now take a critical step $(u,e,v)$ of $P$ with $e\notin\M(s)$. If $e$ alone were blocked, there would still be a route from $s$ but none from $u$. Before the first visit to $u$, neither endpoint of $e$ has been visited, because the first visit to $v$ occurs later, from $u$. Unless the traveller has already queried $e$, all observations up to the move entering $u$ are identical in these two worlds. The traveller would strand itself in the second one. Hence a distinct prior query is necessary for each of the $B(P)-|\M(s)|$ links, even if the clear walk includes detours.
+
+\topic{Making the checks at the last possible step}
+Let $(u,e,v)$ be a permitted step with both endpoints able to reach $t$. Each member of $\M(u)$ other than $e$ also belongs to $\M(v)$, by concatenation. If $e\in\M(u)$, a simple continuation from $u$ uses $e$ first, leaving a path from $v$ that avoids it. Consequently
+\begin{equation}\label{eq:shift}
+ |\M(v)\setminus\M(u)|=|\M(v)|-|\M(u)|+\crit(u,e).
+\end{equation}
+Fix a simple clear path. While no closure is known, follow it, checking each as yet unknown link in $\M(v)\setminus\M(u)$ immediately before the corresponding move. If a closure is found, take a shortest surviving continuation.
+
+This rule preserves reachability. Initially some path survives by hypothesis. If $t$ would become unreachable for the first time after the move to $v$, the sole blocked link would be mandatory at $v$ and optional at $u$. It would therefore be checked before moving. A blocked move itself is detected at its departure endpoint. After discovering one closure all remaining statuses are determined.
+
+Every query sequence up to discovery is a prefix of the sequence on the clear input. Summing \eqref{eq:shift} telescopes because $\M(t)$ is empty. The rule uses at most $B(P)-|\M(s)|$ queries. Together with the lower bound this proves Theorem~\ref{thm:query}.
+
+\topic{Randomization}
+The lower bound also holds if arrival is required with probability one for each fixed allowed instance. Finiteness lets us fix a random tape successful in all the worlds at once, outside a null set. The pathwise lower bound applies to its clear execution. Averaging proves the same weighted optimum with expected clear distance and worst-case expected query count, since that count dominates its clear-world expectation.
+
+\newpage
+\section{Choosing which risks to accept}
+
+Consider a distribution on the same allowed worlds, with probability $p_e$ that link $e$ alone is closed and residual mass on the clear world. In particular $p_e=0$ for $e\in\M(s)$. Require arrival on the clear input and permit failure in the other worlds. Let $q_e\ge0$ be the price of an individual check, possibly infinite if unavailable. Let $L\ge0$ be the loss assigned to non-arrival, in the same units as distance and query cost. Our objective is
+\[
+ \text{clear distance}+\text{worst-case query cost}+L\Pr(\text{non-arrival}).
+\]
+The first term is specifically the length in the clear world. The objective leaves the length of a recovery trip out of the score.
+
+\begin{theorem}\label{thm:risk}
+The minimum objective equals the shortest $s$-to-$t$ distance with step costs
+\[
+      w(e)+\crit(u,e)\min\{q_e,Lp_e\}.
+\]
+On a minimizing simple path, query the critical links with $q_e<Lp_e$ before leaving the source. On discovery of any closure, stop making queries and use a surviving continuation if one exists.
+\end{theorem}
+
+\begin{proof}
+Extract $P$ from a policy's clear walk as in Section~2. Every critical link of this path outside $\M(s)$ either was queried before first arrival at its tail, or causes non-arrival if it alone is closed. Pay for the former from the clear-world query cost and the latter from disjoint loss events. This yields the stated minimum as a lower bound.
+
+For the upper bound fix a minimizing simple path. Its critical links outside $\M(s)$ cannot be incident to $s$. If a query detects a closure before departure, a surviving route from $s$ exists. An unqueried closure off the path leaves the path available. An unqueried noncritical closure on the path allows recovery at its tail. Failure can therefore occur only for an unqueried critical link, giving the matching upper bound. The argument again applies tape by tape if costs and loss probabilities are averaged over randomization.
+\end{proof}
+
+When all remote checks are unavailable, the risk on a fixed simple path with recovery at discovery is precisely the sum of $p_e$ on its critical links. For example, place one hypothetical closure at a point chosen uniformly by length on the links whose individual failure preserves reachability from $s$. Then $p_e$ is proportional to $w(e)$ on these links. The unavoidable links have zero probability and contribute the same total length on every simple path. Thus minimizing
+\[
+       \dist(P)+\lambda\sum_{(u,e,v)\in P}\crit(u,e)\,w(e)
+\]
+implements this objective for $\lambda=L/\sum_{e\notin\M(s)} w(e)$ when the sum is positive. Subtract the path-independent constant $\lambda\sum_{e\in\M(s)}w(e)$ to recover the objective value. This hypothetical example makes no assumption about actual storm probabilities.
+
+\topic{Splitting a road can change a decision}
+Length weighting still depends on where observations occur. Compare a one-way route with link lengths $100,1$ against a direct link of length $110$. At $\lambda=1$, only the last step on the first route is critical, so its score is $102$. Splitting the first link into lengths $50,50$ makes the second half critical too. The score rises to $152$ and the direct route wins.
+
+\newpage
+\section{Computing the solution}
+
+\topic{One dominator tree}
+Use the graph with every permitted arc reversed, rooted at $t$, on the vertices reachable from that root. Vertex $x$ dominates $u$ if every reverse path from $t$ to $u$ passes through $x$. In the dominator tree these are exactly the ancestors of $u$, including $u$ itself~\href{https://doi.org/10.1145/357062.357071}{(Lengauer and Tarjan, 1979)}. All arc descriptions below refer to the original travel direction.
+
+For $x\ne t$, a step from $x$ is critical exactly when it is the unique outgoing arc to a reachable vertex outside the dominator subtree of $x$. Indeed a simple continuation cannot go first to a dominated vertex. Every permitted step out of the subtree admits a continuation avoiding $x$. Distinct parallel links count separately.
+
+The set $\M(u)$ consists exactly of the critical links at dominator ancestors of $u$. Sufficiency follows because every continuation passes each such ancestor. For necessity pick a simple continuation from $u$ containing a mandatory link in direction $x\to y$. Its tail must be critical by splicing. If another continuation used that physical link in reverse, splicing the first prefix to $x$ with the other suffix from $x$ would avoid the link. Hence every continuation passes $x$.
+
+Compute immediate dominators by the simple link and path compression algorithm of Lengauer and Tarjan~\href{https://doi.org/10.1145/357062.357071}{(Lengauer and Tarjan, 1979)}. A depth-first numbering gives constant-time subtree tests. One arc scan identifies the critical steps. One pass down the tree gives $|\M(u)|$ for all $u$. Enumerate the queries before $u\to v$ by climbing from $v$ until the first ancestor of $u$, reporting the critical links encountered before that ancestor.
+
+\topic{Time and space}
+Let $n$ be the vertex count and $m$ the physical link count. Dominators and one binary-heap shortest-path computation use $O((m+n)\log(m+n))$ operations and linear working space. Along a simple chosen path, the strict dominators of $u$ also dominate $v$, by prepending $u\to v$ to a continuation. Vertex $u$ cannot dominate $v$, since the chosen suffix avoids $u$. Thus the climb for a step has length $1+\mathrm{depth}(v)-\mathrm{depth}(u)$. These lengths telescope, so all climbs together take $O(n)$ time. Rational weights can be cleared to integers with polynomial bit length.
+
+\topic{A hard query budget}
+For budget $h$, take copies $(u,j)$ with $0\le j\le\min(h,n-1)$. A move increments $j$ by the nonnegative right side of~\eqref{eq:shift}. Use the original length as the edge weight. A shortest path from $(s,0)$ to any copy of $t$ gives the minimum attainable clear distance. Removing any cycle can only lower distance without increasing the counter. The first-visit lower bound proves optimality even among policies that revisit vertices.
+
+This constrained computation matters. Three disjoint one-way paths of one, two and three links with total lengths $10,9,3$ need respectively zero, one and two checks. With one check the optimum is $9$. No fixed nonnegative surcharge per check selects that middle path. It would require simultaneously $9+\mu\le10$ and $9+\mu\le3+2\mu$.
+
+\newpage
+\section{Verification and limits}
+
+\topic{An independent check of the optimum}
+The verification solver uses single-link deletions and reachability. It does not use dominators or the path formula. Before the first closure discovery, the state records the current vertex, the still possible single-failure worlds and the number of queries made. The clear branch may revisit any vertex. A query removes the world with that failed link from the clear branch. A move must preserve reachability in every still possible world, including the ones that will be disclosed upon arrival. On clear arrival remove failures of all incident links from consideration. A detected failure is recoverable by the preceding safety test. A shortest-path search on these states computes the minimum clear length at each query budget.
+
+For the loss objective, the second solver permits moves that destroy reachability. It charges the sum of the loss weights of newly unrecoverable worlds, then removes those worlds. All remaining worlds are recoverable, so an actual discovery ends the need for queries. Prices for unperformed checks never enter the objective.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Family & Graphs & Feasible ordered pairs & Budget comparisons\\
+\midrule
+Four vertices, six pairs    & 4,096 & 36,864 & 258,048\\
+Three vertices, five links  & 1,024 & 5,056 & 30,336\\
+\midrule
+Total                       & 5,120 & 41,920 & 288,384\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each physical link slot is absent, one-way in either direction or two-way. The four-vertex family uses the six unordered pairs in lexicographic order. The other uses $01,01,12,12,02$, allowing parallel links. Slot $i$ has length $1+(i\bmod 3)$ from index zero. The comparison covers all ordered distinct terminals with a clear route and budgets from zero through the number of slots. The independent and predicted optima agreed throughout. All 600,672 policy walks with checks passed. A separate 199,696 runs checked the zero-query cases without remote access. Only 96 feasible pairs in these two families require any query for the least-query policy. The tests include additional hand-built instances requiring two queries.
+
+The weighted solver matched 125,760 objectives under three cost assignments, with 474,912 single-failure outcomes checked. Exact assignments appear in \code{checks/risk.py}. This is finite testing of an implementation. The general results rely on the proofs.
+
+\topic{The first counterexample with two failures}
+Give $v$ in the opening example two parallel exits to $t$. If both are closed, either exit considered alone is optional. A policy taking the shortest route and querying newly mandatory links enters $v$ without warning. It cannot get back. Even exact answers to all the queries made by that policy do not extend Theorem~\ref{thm:query} to two failures. With many closures, recomputing the rule after each discovery is a heuristic.
+
+\newpage
+\section{An offline Puerto Rico stress test}
+
+A retrospective exercise motivated the one-failure question. We filtered the September 21 to 25, 2017 (UTC) reports for points west of $65.6^\circ$ W marked \emph{Route Blocked}. We matched 80 of 88 reports to their nearest road segment within 50 metres and pooled the 79 distinct matches as simultaneous closures. For the same longitude range we selected general acute care hospitals listed as open, excluding unverified records. The 62 sites mapped to 61 distinct road vertices. Each of the 3,660 ordered pairs had a surviving directed path. The January 2018 map and report matches cannot establish actual access.
+
+We compare the original 1,019,101 segments with a compressed network of 95,257 links. Both use simplified direction flags. Every arm learns incident statuses at each stop. Only the checks arm also asks about newly mandatory links before moving. The 1 km rule adds one kilometre per critical step for planning only. The fewest rule minimizes the count first. The last three rules add a fraction or a multiple of critical distance.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Compressed}&\multicolumn{2}{c}{Original segments}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Route choice & Stranded & Mean ratio & Stranded & Mean ratio\\
+\midrule
+\input directed-table.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Mean ratios compare each \emph{completed} walk with its fully informed shortest distance. Omitting stranded walks changes the population. A smaller conditional ratio can accompany many more failures. The shortest-route checks arm averaged 25.8 queries on the compressed graph and 452.0 on original segments. These are hypothetical checks, without delay or error.
+
+The comparisons are exploratory. The compressed map retains extra vertices near candidate closures. The original map was frozen before assigning reports. The 1 km rule completed every pooled trip on both maps but its average extra distance rose from 12.4\% to 31.5\% on the original segments. No route recommendation follows from these measurements. The simulations omit traffic, turn restrictions, closure duration and clinical outcomes.
+
+{\footnotesize
+\topic{Data and prior work}
+Roads \copyright{} \href{https://www.openstreetmap.org/copyright}{OpenStreetMap contributors}, \href{https://opendatacommons.org/licenses/odbl/1-0/}{ODbL 1.0}, via \href{https://download.geofabrik.de/north-america/us/puerto-rico/puerto-rico-180101.osm.pbf}{Geofabrik}. Remote sensing for stochastic routing was studied by \href{https://ijcai.org/proceedings/2009/0080.pdf}{Bnaya, Felner and Shimony, IJCAI 2009}. For dominators see \href{https://doi.org/10.1145/357062.357071}{Lengauer and Tarjan, ACM TOPLAS 1 (1979), 121-141}.\par
+Federal Emergency Management Agency (2026), \emph{\href{https://www.hydroshare.org/resource/76502ab28c5744f98e2bbad5155e39c7/}{Blocked roads in Puerto Rico and US Virgin Islands after Hurricane Maria}}, HydroShare, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. U.S. Department of Homeland Security (2026), \emph{\href{https://www.hydroshare.org/resource/56cd16e529e14f7dbf26016374d8df9f/}{Hospitals of Puerto Rico}}, HydroShare.\par
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) identified the question from the benchmark and produced the proofs, software and checks. This preprint awaits independent human review and makes no priority claim.\par}
+\end{document}

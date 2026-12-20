@@ -1,0 +1,1578 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{THE CANADIAN TRAVELLER PROBLEM\quad / \quad CYCLE RANK}
+\usepackage{research}
+\hypersetup{pdftitle={Routing when closures split a network}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cc}{\operatorname{cc}}
+\newcommand{\bibl}[1]{\textcolor{Ocean}{\textbf{[#1]}}}
+\newcommand{\core}{\mathcal Q}
+\newcommand{\tree}{\mathcal T}
+\newcommand{\Bad}{\mathcal B}
+\newcommand{\Hi}{\mathsf H}
+\newcommand{\PiRule}{\mathsf P}
+\newcommand{\Add}{\mathsf A}
+\newcommand{\Lg}{\log_2}
+\begin{document}
+\front{Routing when closures\\split a network}{
+In the Canadian Traveller Problem we delete the source from the map and examine the target component. Suppose it contains $m$ closed edges and its cycle rank drops by $r$ when the closures are removed. We give a polynomial-time randomized strategy with expected competitive ratio
+$m+1+O((m+1)^{1/3}\log^{2}(2m+2)+r)$.
+A simpler strategy gives $m+1+O(\sqrt{m+1}\log(2m+2)+r)$. Neither takes a closure bound. The graph can have arbitrarily many independent cycles, and all closed edges may initially lie on cycles. The strategy uses a fixed depth-first order with local random reversals. The analysis partitions the graph using the hidden world and shows why only $O(r+1)$ parts cause exceptional travel.}
+
+\section{An instance parameter for online travel}
+The map is a finite undirected multigraph with positive rational edge lengths given in binary. The source $s$ and target $t$ are distinct. An adversary fixes the closed edges, leaving a finite open distance $D$ from $s$ to $t$, before the traveller draws private bits. At each visited vertex, including $s$, the traveller sees all incident statuses. The cost $C_{\rm walk}$ is the total distance walked up to first arrival, infinite if the traveller fails to arrive.
+
+Ignore loops. Let $H$ be the component of $t$ in the map with $s$ deleted, before any other links are removed. Write $B$ for the set of closed edges in $H$. With $\cc$ counting connected components including isolated vertices, put
+\[
+ m=|B|,\qquad K=m+1,\qquad r=m+1-\cc(H-B).
+\]
+For a graph $G$ with cycle rank $|E(G)|-|V(G)|+\cc(G)$, the decrease from $H$ to $H-B$ equals $r$. An \emph{arm} is a visibly open source edge into $H$, including any such direct edge to $t$. Write $v_x$ for the end of arm $x$ in $H$. Some shortest open route uses one arm followed by a simple path within $H$.
+
+
+\topic{Guide to the argument}
+Sections~\ref{common} through~\ref{stretch} give the shared construction. For a first reading the history proof in Sections~\ref{history} through~\ref{hfinish} is self-contained after those sections. For the cube-root result retain the segment construction at the start of Section~\ref{a-right}, then skip the additive estimates and resume at Section~\ref{tworules}. Section~\ref{stronger} reduces the fourth logarithmic power of the explicit rule to $10/3$. Theorem~\ref{square} in Section~\ref{enhanced} gives $8/3$ and then $2$ by changing the rule. The public input, finite arithmetic and independent checks of the explicit rules are detailed at the end.
+
+\newpage
+\begin{theorem}\label{main}
+There are randomized online strategies using polynomial time and polynomially many independent fair bits in the worst case, with
+\[
+ \frac{\E C_{\rm walk}}{D}\ \le\ K+O(r+g(K)),
+ \qquad
+ \begin{array}{ll}
+  g(K)=\sqrt{K}\log(2K)& \text{for the history rule }\Hi,\\
+  g(K)=K^{2/5}\log^{12}(2K)& \text{for the additive rule }\Add,\\
+  g(K)=K^{1/3}\log^{4}(2K)& \text{for the prefix rule }\PiRule.
+ \end{array}
+\]
+The constants are absolute. The input includes none of $B,m,r,K,D$, or any upper bound on the number of closures.
+\end{theorem}
+
+\topic{Implications}
+For worlds with at most $k$ closures and $r=o(k)$ uniformly, these give an upper bound $k+1+o(k)$. The case $r=0$ includes internally disjoint routes, with the classical lower bound $k+1$ and a matching strategy on that class \bibl{1,2,3}. When deleting $s$ leaves a tree, a separate preprint \bibl{4} obtains $k+1+\Theta(k^{1/3})$ for arbitrary lengths given $k$. Its lower bound applies here. The difference between an initial bound on the cycle rank and a bound on its \emph{loss} is substantial.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.9pt,
+ spot/.style={circle,draw=Night,line width=.8pt,inner sep=2pt,fill=white,minimum size=4mm}]
+\foreach \v/\p in {a/0,b/1,c/2,d/3,e/4,f/5,g/6,h/7}{
+ \coordinate (\v) at ({3.7*cos(45*\p)},{1.2*sin(45*\p)});
+}
+\draw[Ocean] (a)--(b) (d)--(e) (f)--(g);
+\draw[Clay,densely dashed] (b)--(c)--(d) (e)--(f) (g)--(h)--(a);
+\foreach \v in {a,b,c,d,e,f,g,h}{\node[spot] at (\v){};}
+\node[right=3pt] at (a){$t$};
+\node[below,Slate,font=\small] at (0,-1.49){Five closed edges on a single cycle. Four new components.};
+\end{tikzpicture}
+\end{center}
+For example take the cycle shown, with arms omitted from the drawing. All five closures are initial nonbridges. The loss is $r=1$. Replacing the vertices by connected open graphs of arbitrarily large cycle rank gives the same loss. The construction scales to arbitrarily many closures on the cycle.
+
+\topic{A limit of these strategies}
+Suppose a single unit arm reaches $v$ and $m+1$ internally disjoint paths of two equal edges join $v$ to $t$. Give path $i$ total length $i/m^3$, for $1\le i\le m+1$. Close the second edges of the first $m$ paths. Then $r=m$. All three explicit rules return to $s$ after each failure, retry the same arm and take a shortest remaining continuation. Their ratio is $2m+1-O(1/m)$. This limits an extension relying only on the restart rule. A traveller who stays near $v$ can do much better on this example.
+
+\newpage
+\section{The common online procedure}\label{common}
+Only $H$ and the arms are needed after the initial observation. Ignore incidental reports in $H$ until a closed edge is about to be used. Let $d$ denote the original distances in $H$ to $t$. For each arm set its \emph{original price}
+\[
+                         l_x=\ell(x)+d(v_x),
+\]
+where $\ell(x)$ is the arm length. Once and for all fix deterministic ties. Write $d'$ for optimistic distances after removing only the closures recorded thus far. A trial chooses an available arm and takes it followed by a current shortest path to $t$ in $H$. On encountering a closure, record it and retrace exactly the successful prefix. Each failed trial deletes one new edge of $B$. On success stop.
+
+\topic{A single grid}
+Put $P$ equal to the least power of two at least $\max(2,|E(H)|+1)$, $M=1+1/P$ and $R=M^P$. For a uniform integer $i$ in $[0,P)$, use the successive budgets
+\[
+        T=(\min_x l_x)\,M^i R^j,\qquad j=0,1,\ldots.
+\]
+A round ends on success or when no arm is available. Empty rounds can be skipped. Carry the deletions forward. Generate a new order and initialize all records used for choice anew in each nonempty round. The first scheduled covering budget $T_*$ at least $D$ satisfies
+\[
+ \tfrac94\le R<e,\qquad T_*<R D,\qquad
+                 \sum_{T\le T_*}T<2eD.
+\]
+Fix a witness arm $w$ on a true shortest open route. It stays available throughout the covering round, if reached. Thus no later budget is used. The comparison with $T_*$ uses only the analysis.
+
+\topic{Availability and nominal cost}
+For $\Hi$ use the condition $\ell(x)+d'(v_x)\le T$. The other rules fix a deterministic shortest-path tree $S$ in the original $H$ rooted at $t$. Remove from $S$ all recorded closures in it. Write $C_x$ for the present component of $v_x$ in this forest. Require
+\begin{equation}\label{available}
+               l_x\le T,\qquad \min_{v\in C_x}d'(v)\le T .
+\end{equation}
+Both rules have the asserted witness property and availability only shrinks in one round. Under \eqref{available} the nominal length $\ell(x)+d'(v_x)$ is at most $3T$. Indeed take a minimizing $v$ and travel in the surviving tree from $v_x$ to $v$ at cost at most $d(v_x)+d(v)$. Finish at cost $d'(v)$, with $d(v)\le d'(v)$. Shortest optimistic travel costs no more.
+
+\newpage
+\section{A depth-first order with independent reversals}\label{order}
+A second tree $\tree$, separate from $S$, determines all groupings. Use a fixed depth-first search of $H$ from $t$. Every nontree edge joins comparable vertices in the ancestor order. A parallel edge to a parent is a nontree edge if it was not used for discovery.
+
+\begin{enumerate}
+\item For each vertex $v$, let $\operatorname{low}(v)$ be the smaller of its depth and the least depth of an upper endpoint of a nontree edge whose lower endpoint is in the subtree at $v$. Ignore an empty minimum.
+\item List at each vertex its attached arm labels and its children, deterministically. If it has children, move one of least $\operatorname{low}$ to the last position. Substituting each child's list recursively would give a depth-first order of the arm labels.
+\item Remove all \emph{initial bridges} of $H$ to obtain blocks. In each new round give every such block an independent fair bit. A one reverses every local list in that block. Recursively substitute the resulting lists to obtain the order for the round. Keep positions even for unavailable arms.
+\end{enumerate}
+These choices of tree, child moved to last and blocks are permanent. A later deletion may make a new bridge, but it never produces a new ordering bit. For each realization, changing all bits to their complements reverses the entire order.
+
+\topic{Why a shared bit}
+The diagram shows a descending spine through vertices $a,b,c$ of one block. The last child leads along the spine. Write $L_i$ for the items off that path.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=1pt,
+ vtx/.style={circle,draw=Ocean,fill=Mist,minimum size=6mm,inner sep=1pt},
+ lab/.style={draw=Slate,rounded corners=2pt,minimum width=1.1cm,minimum height=6mm}]
+\draw[Ocean] (-.9,0)--(6.55,0);
+\foreach \i/\x/\v in {1/0/a,2/2/b,3/4/c}{
+ \draw[Slate] (\x,0)--(\x,-1);
+ \node[vtx] at (\x,0) {$\v$};
+ \node[lab] at (\x,-1) {$L_{\i}$};
+}
+\node[lab,draw=Clay,text=Clay,fill=white] at (6.55,0) {$U$};
+\draw[Slate,densely dotted] (6.55,.35) to[bend right=17] (-.9,.15);
+\node[right=10pt,align=left] at (7,-.45)
+  {$L_1\,L_2\,L_3\,U$\\[4pt]$U\,L_3'\,L_2'\,L_1'$};
+\end{tikzpicture}
+\end{center}
+A prime denotes the other local order. The whole lower subtree $U$ is at one end in either case. Independent reversals at $a,b,c$ could put $U$ between two of the other groups. We will use precisely this difference of nested subtrees to account for deletions that were originally on cycles.
+
+\newpage
+\section{A partition for the analysis}\label{struct}
+Here and throughout, no step of the strategy has access to the following partition. Remove $B$ from $\tree$ and contract each remaining tree component, called a \emph{cell}, in $\tree$. This gives a rooted tree $\core$ on $n$ cells joined by the $n-1$ closed tree edges. Write $c=\cc(H-B)$, so $c\le n\le m+1$.
+
+\topic{The small exceptional set}
+Mark the root cell, every cell sharing its component of $H-B$ with another cell, and both endpoint cells of each closed nontree edge.
+ A true component containing $j\ge2$ cells contributes at most $2(j-1)$ marks of the second kind. There are at most
+\[
+              1+2(n-c)+2(m-n+1)=2r+1
+\]
+marked cells. Every nontree edge between different cells has both ends in marked cells, whether open or closed. Every edge internal to an unmarked cell is open. All edges leaving an unmarked cell are closed tree edges.
+
+Let the \emph{core} be the minimal subtree of $\core$ connecting the marked cells, including the root. Its corners are marked cells and vertices with at least two children in the core. There are $O(r+1)$ corners and $O(r+1)$ chains of the core between consecutive corners. We use the following types for a noncorner cell $A$. Its upper edge is its parent edge in $\core$.
+\begin{itemize}
+\item $A$ is \emph{ordinary} if its upper edge is an initial bridge of $H$.
+\item Otherwise $A$ is a \emph{chain cell}.
+\end{itemize}
+
+\begin{lemma}\label{exits}
+Every cell off the core is ordinary. An ordinary cell has just its upper edge as a possible exit on a simple path from it to $t$ in $H$. Each chain cell is internal to a core chain and has just two possible exits, its upper edge and the next core edge below it. Both of the latter edges are initial nonbridges. All internal cells along one core chain have the same type.
+\end{lemma}
+\begin{proof}
+An edge of $\tree$ which is a nonbridge of $H$ is spanned by a nontree edge, whose endpoints here must be in marked cells on opposite sides if the tree edge is closed. Hence its lower subtree contains a mark. Branches off the core attach by initial bridges and cannot be used as excursions on a simple path to $t$. At an internal cell of a core chain, a nontree edge spanning the upper edge has its lower endpoint below the lower core edge. Neither this cell nor any side branch can contain that marked endpoint. Conversely an edge spanning the lower core edge has a comparable upper endpoint which must lie above the upper edge. Thus either both core edges are initial bridges or neither is. This gives the assertions.
+\end{proof}
+
+\newpage
+\section{Intervals, comparisons and two trees}\label{intervals}
+For ordinary $A$ take $I_A$ to contain all arm labels in the subtree of $\tree$ just below the upper edge. For chain $A$ take those labels \emph{minus} the subtree below the lower core edge. When discussing containment we use the corresponding sets of vertices, even if some contain no arms. An arm \emph{in} $A$ itself has its site in that cell.
+
+\begin{lemma}\label{interval}
+Every $I_A$ is an interval of the order in Section~\ref{order}. These intervals are laminar. Chain intervals are mutually disjoint and contain only ordinary cells in addition to their own cell. No $I_A$ contains the witness $w$.
+\end{lemma}
+\begin{proof}
+Ordinary intervals are whole subtrees. At a chain cell let $v$ be the top vertex just below its upper edge. By Lemma~\ref{exits} a nontree edge spans the entire spine to the subtree below its lower edge. The spine including the two edges is in a single initial block. At each vertex from $v$ to the upper endpoint of the lower edge, the child on this spine has low value strictly less than the depth of $v$. Any other child with this property would put a marked endpoint either in $A$ or in a branch off the core. Thus the spine child is last at each such vertex, or first at all of them under reversal. The subtracted subtree is at an end. The laminarity and disjointness follow from the construction. An ordinary interval lies behind a closed initial bridge. The cells in a chain interval are all unmarked, each a true component by itself, separate from the root. These facts exclude $w$.
+\end{proof}
+
+\topic{Strict ordinary ancestors}
+For a fixed cell $g$ list in descending order the ordinary cells $A$ with $g$ strictly below $A$ in $\core$. In each listed cell choose a fixed arm $y_A$ in the cell itself, dropping any cells without a designated arm. Compare $y_A$ with the positions of arms in $g$. The result is common to all those arms and depends on one fair block bit. Indeed $y_A$ is outside the child subtree of $A$ leading to $g$ in $\core$. 
+For two listed cells the respective comparison vertices are separated by the deeper one's initial bridge. Thus all these bits are independent, also on any fixed sublist. The probability the first $i$ representatives all follow $g$ is at most $2^{-i}$. The same reasoning applies with any fixed initial bridge block in place of $g$ and only strict ordinary ancestors whose entire subtrees contain the block.
+
+\newpage
+\begin{lemma}\label{availability}
+Call a chain cell split when $S$ uses both its exits on paths from the cell to $t$. There is at most one split cell per core chain. For any ordinary or nonsplit chain cell $A$, if an arm in $I_A$ is available under \eqref{available}, all arms in $A$ itself with $l_x\le T$ are available.
+\end{lemma}
+\begin{proof}
+If $S$ exits downwards from a cell on a chain of nonbridges it traverses all the remaining lower chain edges to the next corner downwards. There is nowhere else to leave and a simple path cannot return along the same edge. This prevents any lower cell from using its upper edge towards $t$ in $S$. In particular two split cells are impossible.
+
+All $S$ paths from an ordinary or nonsplit cell use the same exit. Until that exit they are internal to the cell. None of those internal edges can fail, so the cell remains in one component of the surviving $S$. If an available arm in $I_A$ belongs to that component we are done. Otherwise its surviving $S$ component is separated from $A$ along the tree and is wholly in the region behind a compulsory attachment to $A$. Indeed for ordinary $A$ all paths to $t$ from its lower region must cross $A$ to get to its initial upper bridge. For a chain cell, the added regions are off-core branches attached by initial bridges. A connected set in that region avoiding $A$ cannot leave it. From a vertex of current distance at most $T$ in the arm's component a shortest path visits $A$, giving such a vertex in $A$ too.
+\end{proof}
+
+\topic{Bridge payments}
+Classify each recorded edge by its status in $H$ just before deletion, ignoring already recorded closures. Exactly $r$ deletions of current nonbridges occur in \emph{any complete} deletion order of $B$. Each other deletion increases the component count by one.
+ Extend the actual order arbitrarily to apply this count. A current bridge failure disconnects from $t$ the entire true component of the chosen arm's site. Thus each true component pays at most one such failure during the journey. A current bridge payment from an arm in $A$ itself disconnects all remaining sites in $I_A$, by the compulsory attachment property in the preceding proof, valid also for split cells.
+
+Call a noncorner cell with at least one arm \emph{good}, excluding split cells for the two rules using \eqref{available}. For all three rules, failures other than current bridge payments by good cells cost $O((r+1)D)$ altogether. This includes all current nonbridge failures and all payments from exceptional cells. There are at most $m$ good cells.
+
+\newpage
+\section{How much a chain can cost}\label{stretch}
+For ordinary $A$ put $\Delta_A=0$. For a chain cell put $\Delta_A$ equal to the shortest internal distance between its two exit vertices. This is finite. Consider a bridge payment from an arm $x$ in good cell $A$ with forward cost $a$ before reaching the closed edge. Its nominal path is simple and cannot leave the cell before the failure, since all exits are closed. Its in-cell access to that exit is shortest within $A$.
+
+\begin{lemma}\label{stretchlemma}
+Over actual good payments,
+\[
+                   \sum_A \min(3T,\Delta_A)=O((r+1)D).
+\]
+Moreover $a\le l_x+\min(3T,\Delta_A)$.
+\end{lemma}
+\begin{proof}
+The cheapest initial continuation from $x$ might use the other exit, saving at most $\Delta_A$ on the access. The bound $a\le 3T$ supplies the truncation. For a core chain of nonbridges collect those payment paths whose nominal continuation heads to its upper corner. Pick the one starting farthest down. Its nominal path to the corner must cross every intervening cell by both exits and travel at least the corresponding internal distance there. Their sum is at most $3eD$. The starting cell itself costs at most $3eD$ after truncation. Repeat from the other end. There are $O(r+1)$ chains.
+\end{proof}
+
+\topic{One account per good cell}
+Choose a positive absolute price $u_A$ for each good cell before any randomness. We will use two different choices, each satisfying $u_A\le T$ whenever the cell pays. Give the cell a budget of $2u_A$ in either of the following events, with no double payment.
+\begin{enumerate}
+\item $u_A\le T_*/R$.
+\item $u_A\le T_*$ and the whole interval $I_A$ is before $w$ in the covering order.
+\end{enumerate}
+Sample the covering order hypothetically if it is never needed. This budget is available for all payments before coverage and for those before $w$ at coverage. We call payments after $w$ at coverage \emph{right payments}.
+
+\begin{lemma}\label{shift}
+Write $\mathcal S=\sum_A D\min\{(u_A/D-1)^2,1\}$. The expected sum of all these budgets is at most
+\[
+                       mD-\mathcal S/128+O(D).
+\]
+\end{lemma}
+\begin{proof}
+The order comparison is fair by the complement symmetry and Lemma~\ref{interval}, conditional on the shift. Hence the expected budget for price $u$ is
+\[
+             u\big[\Prob(u\le T_*/R)+\Prob(u\le T_*)\big].
+\]
+The logarithm of $T_*/D$ is a translated uniform $P$-point grid on $[0,\log R)$, with wrap. This follows by reducing $i\log M-\log(D/\min l_x)$ modulo $\log R$. The sum of probabilities therefore differs by at most $2/P$ from $1-\log(u/D)/\log R$ clipped to $[0,2]$. We may use one for $\log R=1+O(1/P)$ at the same order of error. Indeed the clipped values agree outside $|\log(u/D)|\le1$.
+
+For $z=u/D\in[1/e,e]$ the normalized saving $1-z+z\log z$ vanishes to first order at one and has second derivative $1/z\ge1/e$. Below this range the saving is $1-2z\ge1-2/e$. Above it the budget is zero. The error is $O(D/P)$ per cell, and $m<P$. This proves the claim.
+\end{proof}
+
+\newpage
+\section{The history rule}\label{history}
+We first give a strategy needing only the depth-first order and ordinary shortest paths. Its markers store a \emph{price threshold} and its trial index counts every failure. In this section $q,H_j,J$ and the observation $Y$ are all in original distance units.
+
+At the $t'$-th trial within a round let $j$ be the largest power of two at most $t'$. A block of trial indices runs from $j$ through $2j-1$. Set
+\[
+ n_j=\max\{4,\lfloor\sqrt j\rfloor\},\quad
+ B_j=2^{17}n_j/j,\quad \lambda=2^{-20}.
+\]
+Use $H_1=T$ and for $j>1$ take $H_j$ to be the mean of observations from indices $j/2$ through $j-1$.
+
+\begin{enumerate}
+\item Start scanning at the first available arm. Test each marker strictly after that position in order, before including the position it marks. At a marker stop if the minimum original price among available arms scanned so far is at most the stored threshold. This test applies even at a disconnected position. A skipped marker remains in force.
+\item With $q$ the final minimum in this window, choose the first available arm therein of original price at most $q+J$, where
+\[
+             J=T/n_j+\lambda(H_j-q)_+^2/T .
+\]
+The window excludes the position at any stopping marker.
+\item After any failure at arm $x$ with forward cost $a$, store the observation $Y=\min(l_x,a)$. Draw an independent uniform $U$ in $\{1/P,\ldots,P/P\}$. Mark the chosen position with threshold
+\[
+                              q+B_jT/U .
+\]
+Keep the maximum at repeated positions. Keep all markers until the round ends.
+\end{enumerate}
+
+\topic{Access price}
+For a good cell $A$ use $u_A$ in Lemma~\ref{shift} equal to the least arm length plus access within $A$ to an exit identified by Lemma~\ref{exits}, over its own arms and such exits. Let $y_A$ be an arm attaining it. We shall separately need the fixed minimum $s_A=\min_{x\ {\rm in}\ A}l_x$, which includes travel beyond the exit. For ordinary $A$ it equals $l_{y_A}$.
+
+Let $t_A$ be the least original toll beyond one of the exits, including the exit edge and the original distance from its far endpoint. Then for a payment from $x$,
+\[
+             l_x\ge a-\Delta_A+t_A,\qquad
+             l_{y_A}\le u_A+\Delta_A+t_A .
+\]
+Indeed there is at most $\Delta_A$ difference between the two internal access distances. An upper bound can concatenate walks even with repetition. If $a>u_A+\Delta_A$, the arm $y_A$ stays available at the payment since it can use the very same current exit and continuation more cheaply.
+
+\newpage
+\section{Crossing a hidden price in the history rule}\label{cross}
+Let $G=\sum(a-u_A)$ over all good payments, including right payments. On any such payment $u_A\le Y\le a\le T$. By the previous inequalities the amount $a-u_A$ is bounded by $J+2\min(T,\Delta_A)$ and the length of
+\begin{equation}\label{crossing}
+             l_{y_A}\le z<q
+       \quad\text{when }y_A\text{ is available at the payment}.
+\end{equation}
+Indeed $l_x\le q+J$, and if the representative is unavailable the stretch alone suffices. The truncated stretches cost $O((r+1)D)$ by Lemma~\ref{stretchlemma}.
+
+Fix a round, its prior history and its budget before drawing the order. At a price $z$ in \eqref{crossing}, the chosen $x$ precedes $y_A$ and the window stopped before including $y_A$. Take the \emph{earliest} trial in this round with chosen position in $I_A$ strictly before $y_A$ and window minimum greater than $z$. At this trial $y_A$ is still available. A stopping marker $g$ must lie strictly after that choice and at or before $y_A$. Write $q_g,j_g,U_g$ for the values at its creation. Necessarily
+\[
+                  q_g\le z<q_g+B_{j_g}T/U_g .
+\]
+A larger $q_g$ would contradict the choice of earliest trial if the marker was made strictly before $y_A$. At $y_A$ itself $q_g\le l_{y_A}$. The upper inequality holds by the stopping test.
+
+\topic{What an ancestor forces}
+If $A$ is ordinary, the physical failed edge $e$ at marker creation is strictly internal to the subtree below the upper bridge $f$ of $A$. The trial could not cross $f$, nor could it have recorded $f$ before the actual payment from $A$. List from the root down all ordinary good cells whose interval contains both endpoints of $e$ and whose representative price is at most $z$. This list includes $A$.
+
+Any listed strict ancestor $I$ of $A$ has $y_I$ available at the payment by $A$, hence also at the first crossing. To see this, compare the increases from original to current price for $y_I$ and $x$. A path from $x$ uses the upper bridge of $I$ both initially and now. The cost of reaching its near endpoint cannot have decreased. The access for $y_I$ is open and fixed, and both share the remaining toll from that endpoint. Thus $y_I$ has no greater increase, and $l_{y_I}\le z<q\le l_x$. Its original price at most $z$ rules out its preceding the chosen position at the first crossing. Since it is outside $I_A$, it must follow that entire interval.
+
+\newpage
+\section{Summing the crossings}\label{history-sum}
+For a list $A_1,\ldots,A_h$ as above, set $R_e(z)=0$ for an empty list. Otherwise take one plus the initial run of successes in the comparisons
+\[
+        y_{A_j}\text{ follows } I_{A_{j+1}},\qquad j=1,\ldots,h-1.
+\]
+A charge to $A_i$ requires $R_e(z)\ge i$, since otherwise some higher representative precedes the nested interval leading to $A_i$. By the independent comparisons of Section~\ref{intervals},
+\begin{equation}\label{rank-h}
+             \Prob(R_e(z)\ge i)\le 2^{1-i},\qquad i\ge1.
+\end{equation}
+At fixed $z$, a marker pays at most one ordinary assignment at each index and at most one chain assignment by disjointness.
+
+\topic{Chain assignments}
+The price length served by any marker made in block $j$ is at most $T\min(1,B_j/U)$. Its expectation before the draw is at most
+\[
+          T\int_0^1 \min(1,B_j/u)\,\dd u
+          \ \le\ T B_j(1+\log_+(1/B_j)).
+\]
+The integral dominates the right-endpoint average of this decreasing function, without a $\log P$ loss. Summing over at most $j$ trials for dyadic $j\le K$ costs $O(T\sqrt K\log(2K))$.
+
+\topic{Ordinary assignments to exceptional markers}
+Every current nonbridge deletion was inside an initial bridge block. All its possible edges there have the same list. The number of such deletions in that block is at most its own fixed cycle rank loss on removing $B$. These losses sum to $r$ because initial bridges cannot lie on a cycle, even after deletions. For each block integrate its rank bound \eqref{rank-h} over $[0,T]$ and multiply by this predetermined capacity. This costs $O(rT)$ even if the actual choice of edge is adaptive.
+
+For a current bridge deletion from a corner cell, assign its marker to the true component of its arm. An ordinary upper bridge $f$ contains the failed edge strictly below it precisely if it contains this component below it and the failed edge is different from $f$. Indeed the entire successful prefix after the arm is truly open. The possibility of equality removes at most the last member of the list for that component. Deleting this suffix cannot increase the rank. There is at most one such payment per component, and $O(r+1)$ possible corner components. The integrated expected cost is $O((r+1)T)$.
+
+\newpage
+\topic{Ordinary assignments to good markers}
+For a marker $g$ from a good payment let $A(g)$ denote its own cell. This cell has at most two possible failed edges. Thus there are at most $2m$ fixed pairs consisting of the cell and an exit edge $e$. Write $s=s_{A(g)}$ and $u=u_{A(g)}$. The minimum $s$ is at least $u+t_{A(g)}$, while $l_x\le a+\Delta_{A(g)}+t_{A(g)}$. Using $q_g\le l_x\le q_g+J_g$, we obtain
+\begin{equation}\label{centre}
+        |q_g-s|\le J_g+(a-u)+2\min(T,\Delta_{A(g)}).
+\end{equation}
+For $\Delta_{A(g)}>T$ both prices on the left are at most $T$.
+
+At index $i$ put $C_i=1024(i+1)^2$. Group $z$ by $d/2<z-q_g\le d$ for $d=T,T/2,\ldots$, ignoring equality $z=q_g$ of measure zero. If $|s-z|>C_i d$, then $d<|q_g-s|/(C_i-1)$. All such $z$ at this index together have length at most $|q_g-s|/(C_i-1)$. Since $\sum_{i\ge1}1/(C_i-1)<1/1024$, the corresponding charges over all rounds total at most
+\[
+               (G+\sum J)/1024+O((r+1)D).
+\]
+
+For the remaining prices and a fixed pair $(A,e)$ define the following variable from the order alone.
+\[
+   Z_{A,e,i,d}=\frac1d\int_{[0,T]\cap\{|s_A-z|\le C_i d\}}
+                      \one\{R_e(z)\ge i\}\,\dd z .
+\]
+It is bounded by $2C_i$ and $\E Z_{A,e,i,d}^4\le (2C_i)^4 2^{1-i}$ by \eqref{rank-h}. A charge to a selected pair requires $U_g\le\min(1,2B_jT/d)$. Condition just before that label is drawn. The pair and variable are fixed. The expected cost for these $i,d,j$ is at most $\min(d,2B_jT)$ times the expected sum of $Z$ for the pairs selected in block $j$.
+
+There are at most $j$ such pairs, all distinct. Apply H\"older pathwise, then Jensen, to bound this last expectation by
+\[
+       j^{3/4}\Big(\sum_{A,e}\E Z_{A,e,i,d}^4\Big)^{1/4}
+               \le 2 C_i 2^{(1-i)/4} j^{3/4}(2m)^{1/4}.
+\]
+Selection can depend on the order. Sum in $i$, using $\sum_d\min(d,2B_jT)=O(T B_j(1+\log_+(1/B_j)))$. As $B_j=O(j^{-1/2})$, summation over dyadic $j\le K$ costs $O(T\sqrt K\log(2K))$. Thus for $F_0=\sqrt K\log(2K)+r$,
+\begin{equation}\label{hh}
+       \tfrac{1023}{1024}\E G \ \le\
+             \tfrac{1025}{1024}\E\sum J + O(F_0 D).
+\end{equation}
+
+\newpage
+\section{Completing the history estimate}\label{hfinish}
+Let $V=\sum(Y-D)^2/D$ over all failures. Since $u_A\le Y\le a\le T<eD$ on a good payment, and since all remaining failures number $O(r+1)$,
+\begin{equation}\label{hvar}
+              V\le4\mathcal S+4G+O((r+1)D).
+\end{equation}
+Indeed the squared deviation divided by $D$ at $u_A$ is at most four times its clipped value and the absolute derivative on $[0,eD]$ is at most four.
+
+At every failure we have $Y\le q+J$. When $T\ge D/2$ this gives
+\begin{equation}\label{htol}
+         J \le 2T/n_j+10\lambda
+                  \big((H_j-D)^2+(Y-D)^2\big)/D .
+\end{equation}
+Use $(H_j-q)_+\le |H_j-D|+|Y-D|+J$, square by Cauchy and absorb $3\lambda J^2/T\le3\lambda(1/n_j+\lambda)J$. For smaller budgets $Y\le T<D/2$ and $J\le(1/n_j+\lambda)T$ give the same bound without the $H_j$ term. In each of the at most two larger rounds the first block costs $O(D)$.
+ For $j>1$ use
+\[
+             j(H_j-D)^2\le2\sum_{\rm preceding\ block}(Y-D)^2 .
+\]
+These preceding blocks are disjoint. Since $\sum_{j\le K}j/n_j=O(\sqrt K)$ on the dyadic indices, $\sum J\le O(\sqrt K D)+30\lambda V$. Combining \eqref{hh} and \eqref{hvar},
+\begin{equation}\label{hcharges}
+       \E G\le\mathcal S/4096+O(F_0 D),
+       \qquad \E V\le5\mathcal S+O(F_0 D).
+\end{equation}
+Here $120\lambda\,(1025/1023)<1/8192$, before moving the term in $\E G$ to the left.
+
+\topic{Right failures}
+Consider \emph{all} failures after $w$ in the covering round. Each has $q\le D$ because the scan includes $w$ on reaching that position. Put $d=(D-q)/T$. Call its marker strong if $dU\le B_j$. Any later scan stops no farther than this cut because it still has $w$ before it, so the running minimum is at most $D$ on reaching the cut. Thus every later window minimum strictly exceeds the previous $q+J$, by first affordability and decreasing availability.
+
+Conditional just before $U$, the probability of strength is at least $\frac12\min(1,B_j/d)$, interpreted as at least $1/2$ at zero. This follows from $P B_j\ge2$. For the total number $A_{\rm r}$ of such right failures,
+\[
+             \E A_{\rm r}\le 2\E\sum_{\rm strong}(1+d/B_j).
+\]
+
+\newpage
+For each block $j$ in this round put $e_j=(D-H_j)_+/T$. The strong markers in chronological order have decreasing $d$ with successive drops greater than
+\[
+                        1/n_j+\lambda(d-e_j)_+^2 .
+\]
+There are at most $1+n_j$ such markers in the block. In the part $d\le2e_j$ there are at most $1+2n_j e_j$ and their $d$ sum is at most $2+4n_j e_j^2$. In the other part it is $O_\lambda(1+\log n_j)$. Indeed below $1/\sqrt{n_j}$ use the increment $1/n_j$, and on dyadic ranges $[u,2u)$ above it use the increment $\lambda u^2/4$. Each range contributes $O_\lambda(1)$.
+
+Summing over the dyadic indices and using $e_1=0$ gives
+\begin{align*}
+ \E A_{\rm r}
+ &\le O(\sqrt K\log(2K))+(8/2^{17})\E\sum_j j e_j^2\\
+ &\le O(\sqrt K\log(2K))+(16/2^{17})\E V/D.
+\end{align*}
+For the second inequality $T\ge D$ and the preceding-block estimate were used. Pay these failures in full at $2eD$ each and pay the other good trials from Lemma~\ref{shift} and $2G$. By \eqref{hcharges} the coefficient on $\mathcal S$ is at most
+\[
+          -1/128+2/4096+2e\cdot80/2^{17}<0.
+\]
+The successful route and all exceptional charges fit $O(F_0D)$. This proves the first assertion of Theorem~\ref{main}.
+
+\section{Two rules using current bridge failures}\label{tworules}
+We now give the sharper rules. Both use \eqref{available}. We give the prefix rule first because it has the smaller asymptotic cost. The additive rule illustrates another way to protect cheaper options. Both determine a reference price $q$. This price can exceed the cheapest available price because an earlier payment protects a prefix of the order. Both then take the first available arm below a cutoff computed from $q$ and the records, using the whole order.
+
+\topic{Units and representatives}
+In Lemma~\ref{shift} take $u_A=\min_{x\ {\rm in}\ A}l_x$ and designate a fixed minimizer $y_A$. Use units of the current budget except where indicated, writing
+\[
+       p_x=l_x/T,\quad s_A=u_A/T,\quad p=D/T,\quad p_0=\min(1,p).
+\]
+Order comparisons of arms always refer to positions. The tested position and the arm it designates are often denoted by the same symbol. Reaching a vertex of the original map alone does not amount to trial of an arm attached there.
+
+\newpage
+\topic{What a record contains}
+At every current bridge failure $g$, save the chosen position and a number $m_g$ computed as follows. Consider the maximal consecutive run of positions containing that arm that are now disconnected from $t$ in the current $H$. Of the arms in this run that are \emph{newly} disconnected and have $p_x\le1$, record the smallest $p_x$. The chosen arm qualifies. Old disconnections count in determining the run but contribute no price. Availability is not tested in taking the minimum. After recording, draw an independent uniform label
+\[
+                    U_g\in\{1/P^8,2/P^8,\ldots,1\}.
+\]
+Current nonbridge failures produce no record or label. They still lead to deletion and recomputation of distances.
+
+\topic{Two time intervals}
+Set $t'$ equal to one plus the current round's bridge record count. In particular several attempts can share the same index. Use a dyadic block $N\le t'<2N$ starting at a power of two $N$. On first entering the block with a choice to make, clear the ordinary markers. The preceding block mean $h$ of the $m_g$ is retained, using $h=1$ at $N=1$. The other interval begins with an occasional random reset, called a \emph{pilot installation}. Its records can persist across blocks. Both intervals restart from scratch in a new round.
+
+Put
+\begin{equation}\label{block-params}
+ \begin{gathered}
+ L=1+\Lg N,\quad \lambda=1+(L-1)/256,\quad
+ \rho=1+\lfloor\Lg L\rfloor/256,\quad
+ a^2=C/N,\\
+ X(u)=1+\frac1C\sum_{g\ \mathrm{in\ current\ block}}(u-m_g)_+^2 .
+ \end{gathered}
+\end{equation}
+Here $X$ uses only earlier records in the block. In marker arguments it is recomputed at the current trial. $C$ is a parameter given below. The symbol $a$ now denotes the positive square root in \eqref{block-params}, replacing the earlier notation for forward travel.
+
+\topic{The prefix rule $\PiRule$}
+Use
+\begin{equation}\label{prefix-param}
+ Q=\lceil N^{1/3}\rceil,\qquad C=Q\lambda^4,\qquad
+ b=1/(2\lambda^4\rho),\qquad \mu=1/(16\rho).
+\end{equation}
+At a marker $g$ in the block compute $r_g$, the minimum original price in local units among all \emph{currently} available arms strictly before $g$. Ignore this marker in the absence of such arms. An available arm $y$ passes this earlier marker exactly when
+\begin{equation}\label{pref-test}
+             U_g>b\min\left\{\frac1{X(r_g)},
+                \frac a{\sqrt{X(r_g)}\,(r_g-p_y)_+}\right\},
+\end{equation}
+taking a positive number divided by zero to be infinite.
+
+\newpage
+Select the first cheapest available $y$ passing all markers of this block strictly before it, set $q=p_y$ and take the preliminary cutoff $q+\tau$ where
+\begin{equation}\label{pref-tau}
+               \tau=\mu\big(a^2 X(q)+(q-h)^2\big).
+\end{equation}
+A passing candidate exists since the first available position passes. Even an arm failing some test takes part in subsequent minima $r_g$. In particular these minima can decrease along the order during a scan, and can increase at a given marker from one attempt to the next.
+
+\topic{The additive rule $\Add$}
+Use instead
+\begin{equation}\label{add-param}
+ \begin{gathered}
+  Q=\lceil N^{2/5}\rceil,\qquad C=Q\lambda^{12},\qquad
+  \eps=1/(8Q\lambda^5),\qquad \mu=1/(16\lambda^2),\\
+ \Phi(u)=u+\frac1{3C}\sum_{g\ \mathrm{in\ current\ block}}(u-m_g)_+^3 .
+ \end{gathered}
+\end{equation}
+The derivative of $\Phi$ is $X$. At each choice select the first available $y$ minimizing
+\[
+             \Phi(p_y)+\sum_{g<y}\omega_g,\qquad
+             \omega_g=\eps/U_g .
+\]
+The sum uses markers in this block strictly before $y$ in spatial order. With $q=p_y$ set
+\begin{equation}\label{add-tau}
+ \begin{gathered}
+ b_0=\mu\big(a^2 X(q)+(q-h)^2\big),\qquad
+ n_0=\max(1,\#\{g:m_g\le q+b_0\}),\\
+       \tau=\min\{b_0,\sqrt{C X(q)/n_0}\}.
+ \end{gathered}
+\end{equation}
+Use records from this block in $n_0$. This cap on the tolerance ensures
+\begin{equation}\label{tau-x}
+         X(q+\tau)\le4X(q),\qquad
+         \tau\ge c_1\mu a^2 X(q)\quad(C\le N).
+\end{equation}
+For the first assertion expand the squares with $(u+v)^2\le2u^2+2v^2$ over the at most $n_0$ affected records, using $n_0\tau^2\le C X(q)$. For the second, $n_0\le N$ and $a^2 X(q)\le a^2+1\le2$, so the square root is at least $a^2 X(q)/\sqrt2$. We use $c_1$ and subsequent numbered constants for positive absolute constants.
+
+\newpage
+\section{The pilot and the final choice}\label{pilot}
+A pilot occasionally tries a higher cutoff to reach an early arm that would otherwise be passed over. A separate test limits the number of costly choices. Let $\delta=2^{-20}$. The installation probabilities use
+\[
+    \gamma=2^{-80}\quad(\PiRule),\qquad
+    \gamma=2^{-30}\quad(\Add),\qquad
+    \gamma_N=\gamma\,2^{-2\lceil\Lg L\rceil}.
+\]
+On entering a block, with probability $\gamma_N$ replace any existing pilot by a new one. Otherwise retain exactly the current pilot, or its absence. An installation draws independently
+\begin{itemize}
+\item $Z$ uniformly in $[0,4]$, with finite rounding given in Section~\ref{finite},
+\item $W=2^{-j}$ with mass $2^{-j-1}$ for $1\le j\le10L$, with remaining mass at $W=1$.
+\end{itemize}
+It stores its own $C$ at installation, denoted $C_{\rm p}$, and starts with an empty list. Append every bridge record until the next installation or end of the round, regardless of whether the pilot affected the choice.
+
+\topic{Veto}
+Start with cutoff $q+\tau$. Only if a pilot is present and $Z>q+\tau$, let $u$ be the first available position with price at most $Z$. Using the pilot list put
+\begin{align*}
+       F(v)&=\#\{g:g<u,\ m_g\le Z-v\},\\
+       I(v)&=\#\{g:Z-v<m_g\le Z\}.
+\end{align*}
+Here $I$ counts records on both sides of $u$. Raise the cutoff to $Z$ unless some $v>0$ has
+\begin{equation}\label{veto}
+                 F(v)>2C_{\rm p}/(Wv^2)
+                    \quad\text{and}\quad F(v)>I(v).
+\end{equation}
+It suffices to test $v=Z-m_g>0$. At any witness with $F>0$, increase $v$ until the next such endpoint, preserving both inequalities.
+
+\topic{Final choice}
+Choose the \emph{first available} arm $x$ at or below the final cutoff, over the entire order. A choice without an increase is called regular. For both rules,
+\begin{equation}\label{priority}
+    x\le y\quad\text{in position},\qquad
+    q\le p_x,\qquad
+    \text{no earlier available arm than }y\text{ has price at most }q .
+\end{equation}
+Indeed an earlier such arm would pass all its relevant tests in \eqref{pref-test}, since a cheaper candidate has a weakly easier test. In the additive rule its score could not be larger. In either case the tie rule excludes it. Since $y$ itself is affordable, the first two assertions follow.
+
+\newpage
+\section{What the bridge records certify}\label{records}
+On a bridge failure $g$ let its origin be the cell of the tested arm, and its owner the cell of an arm supplying the minimum $m_g$, with a fixed tie rule. Distinct records have distinct owners. Indeed all arms of each cell lose connection together since the cell has an open spanning tree. A good origin $A$ has its entire interval disconnected after payment and all its own arms newly disconnected. A good owner $B'$ has its representative price at most the recorded value. In particular
+\[
+            s_{B'}\le m_g\le s_A
+\]
+whenever both are good. The respective one-sided inequalities hold separately. Records with an exceptional origin or owner number $O(r+1)$, counting all rounds.
+
+\topic{A fixed bound on squared errors}
+For a scheduled budget $T$ put
+\[
+         V=V(T)=c_2(r+1)+
+                       \sum_{\text{good }A:\ s_A\le1}(s_A-p_0)^2,
+\]
+with $c_2$ a sufficiently large absolute constant. This is fixed given the shift. The origin bounds the upper deviation of $m_g$ and the owner bounds the lower deviation. Therefore
+\begin{equation}\label{record-var}
+     \sum_{g\ {\rm this\ round}}(m_g-p_0)^2\le2V,\qquad
+     \sum_{T\le T_*}T V(T)=O(\mathcal S+(r+1)D).
+\end{equation}
+For the second inequality, call $T$ near if $p\le2$. At most two budgets are near. Indeed $T_*/R^2<D/2$. For $s_A\le1$ at a near budget,
+\begin{equation}\label{near-s}
+ T(s_A-p_0)^2\le T(s_A-p)^2
+     \le 2D\min\{(u_A/D-1)^2,1\}.
+\end{equation}
+The second bound follows directly when the square is unclipped. In the clipped range use $p\ge1/e$ and $(1-p)^2/p\le e-2+1/e<2$. For cheaper budgets $T<D/2$ each cell counted has $u_A\le T$ and contributes at least $D/4$ to $\mathcal S$. The sum of these budgets is less than $D$ since $R\ge9/4$.
+
+\topic{A reason to retain all disconnected positions}
+Filtering a run by affordability could split the interval of its own origin and lose the upper deviation bound. Taking a minimum over \emph{all} newly unreachable arms could move the owner across a still connected label. In Section~\ref{explain-pilot} we need the latter label to separate the earlier record from the opposite side of a spatial cut.
+
+\newpage
+\section{An account for omitted cells}\label{omit}
+Call a good cell \emph{admitted} if at round entry it is still connected to $t$ in the current $H$, has $s_A\le1$ and, only in the covering round, has $I_A$ before $w$. At a skipped round take the admitted set empty. Every good payment other than a right payment is by an admitted cell. Write
+\begin{align*}
+ A_T&=\#\{\text{admitted cells not paying a bridge failure this round}\},\\
+ O_*&=\E\sum_T T A_T,\qquad
+ R_*=\#\{\text{good right payments at coverage}\},\\
+ H_*&=\text{sum of budgets of Lemma~\ref{shift} on cells never paying},\\
+ G&=\E\sum_{\rm admitted\ payments} T(p_x-s_A).
+\end{align*}
+In $H_*$ a good cell counts only if none of its own arms ever pays a bridge failure. Lemmas~\ref{stretchlemma} and~\ref{shift} give
+\begin{equation}\label{account}
+ \E C_{\rm walk}\le mD-\mathcal S/128-\E H_*+
+                 2G+6eD\,\E R_*+O((r+1)D).
+\end{equation}
+This allows full cost for right payments even if their cells had a budget. Success may occur before coverage. It costs at most $3eD$.
+
+\begin{lemma}\label{omission}
+In absolute units,
+\[
+             O_*\le24\big(\mathcal S+\E H_*+D\,\E R_*\big).
+\]
+\end{lemma}
+\begin{proof}
+For $u_A<D/2$ sum $T\le T_*$ at cost at most $2eD$ per cell, covered by $8e$ times its contribution to $\mathcal S$. Other cells can be admitted only in the last two scheduled rounds. An omission at coverage saves a budget of at least $D$ because this cell was still connected at its start. A preceding omission then under consideration has $u_A\le T_*/R$ and already has a budget of at least $D$. If it loses connection, or if no later trip occurs, this budget is saved. Otherwise the fresh covering order puts its interval after $w$ with probability $1/2$. On that event it either saves its budget or pays on the right. Thus the expected preceding omission count for such a cell costs a factor at most two in these units. The preceding budget is at most $D$ and the covering one at most $eD$. Adding the bounds proves the lemma.
+\end{proof}
+
+\topic{Which errors can be paid directly}
+Write $F_1=K^{1/3}\log^4(2K)$ for $\PiRule$ and $F_1=K^{2/5}\log^{12}(2K)$ for $\Add$. In either case put $\mathcal E=(F_1+r)D$.
+
+\newpage
+Blocks with $N<K^{1/4}$ contain at most $2K^{1/4}$ bridge payments per round in total. In direct counts their cost is $O(\mathcal E)$, even at full nominal charge. Their records and installations are retained in every subsequent decision according to the actual rules. Call the other blocks late. Throughout late blocks $L=\Theta(\log(2K))$ and $\lambda=\Theta(L)$, $\rho=\Theta(\log(2L))$. For sufficiently large $K$ we have $a\le1$, $C\le N$, $\tau\le3\mu$ and in particular $\tau<\delta/2$. 
+The case of a bounded initial range of $K$ is paid using $C_{\rm walk}\le6e K D$ pathwise. The constants in the asymptotic estimates can consequently be very large. The analysis gives no numerical crossover for practical graph sizes.
+
+\section{A comparison arm for a whole block}\label{proxy}
+The order might have very many cheap representatives. We need a bound at a cut in terms of the number of attempts already made. We prove a stronger estimate for a cut before a representative which remains available into a later block.
+
+For this round let $c_N$ be the $N$-th largest $(s_A-p_0)_+$ over good cells with $s_A\le1$, padding by zeros. Then
+\[
+                      \sum_{N\ {\rm dyadic}} N c_N^2\le 2V.
+\]
+Use the entries at ranks $N/2+1,\ldots,N$ for $N>1$, and the first entry for $N=1$.
+
+Use the following two comparisons, both for analysis.
+\begin{enumerate}
+\item At coverage use $w$ with ceiling $P_0=p_0=p$.
+\item In any late block use $P_0=p_0+c_N$. Look at good cells that will pay in a \emph{later block of this round} with $s_A\le P_0$. Use the first of their representatives in the round order as a proxy arm. If none exists there is no proxy.
+\end{enumerate}
+The ceiling $P_0\le1$ is fixed before the round. Whenever the specified arm exists, its price is at most $P_0$ and it stays available through this block. For the second case this follows from Lemma~\ref{availability} at its payment and monotonicity. Put $R'_N$ equal to the number of good payments strictly after the proxy within this block, zero if absent.
+
+\begin{lemma}\label{right}
+With a separate count in every round, both rules satisfy
+\begin{equation}\label{right-display}
+ D\,\E R_*+\E\sum_T T \sum_{N\ {\rm late}} R'_N
+          \ \le\ O(\mathcal E)+o(1)\mathcal S .
+\end{equation}
+\end{lemma}
+The small coefficients in this proof tend to zero uniformly as $K\longrightarrow\infty$ with all policy constants held fixed. The next three sections prove the lemma.
+
+\newpage
+\section{Fresh labels for a comparison selected later}\label{labels}
+Within a budget and a late block let $D_N$ be the sum of $(m_g-p_0)^2$ over records in this and the immediately preceding block. For analysis only let
+\[
+         V_N=D_N+N c_N^2,\qquad
+         Y=\text{least power of two at least }1+8 V_N/C .
+\]
+By \eqref{record-var}, $\sum_N V_N\le6V$ along every history. The possible choices of $Y$ number $O(L)$ since $V_N\le3N$. At every attempt in the block,
+\begin{equation}\label{comparison}
+               X(P_0)\le Y,\qquad |h-P_0|\le c_3 a\sqrt Y .
+\end{equation}
+Indeed $\sum(m_g-P_0)^2\le 2D_N+4Nc_N^2$ over these two blocks. For $h$ use Jensen on the preceding $N/2$ samples. Every payment after the comparison arm has final cutoff strictly below $P_0$.
+
+\topic{Counting rare labels}
+Temporarily fix one possible comparison position, one candidate value of $Y$ and one of the groups below. Count all good payments after that position meeting the group tests with final cutoff below $P_0$. Membership is tested before revealing the new $U_g$. Include no condition about the future. An additional left or right position bound determined before the block may also be used.
+
+Call the count $n$ and the number among them with a small label $n_s$. The small-label test in each group has a conditional success probability at least $\theta$ given everything before the draw. We have
+\[
+             \E\exp\big((1-e^{-1})\theta n-n_s\big)\le1.
+\]
+Multiply the conditional expectations one draw at a time, padding unused trials with zeros. On a counted trial the expectation factor is at most $\exp((1-e^{-1})\theta)(1-(1-e^{-1})\theta)\le1$. Thus outside probability $O(K^{-6})$, simultaneously,
+\begin{equation}\label{tail}
+             n\le O((L+n_s)/\theta).
+\end{equation}
+The bound follows by Markov's inequality with a sufficiently large multiple of $L$ and a union bound. We use at most $K$ possible proxies and the true witness, $O(L)$ values of $Y$, polynomially many groups, and $O(K)$ position bounds below. They are fixed given the order and the history at block entry. The display therefore applies at the actual $Y$, comparison and terminal group member selected afterwards. The error event costs at most $K$ payments.
+
+\topic{Finite grids}
+A test $U_g\le\beta$ with $\beta\ge2/P^8$ has probability at least $\beta/2$ for $0<\beta\le1$. The same bound works with strict inequality. In the applications to \eqref{tail} all thresholds, truncated at one, are at least $c_4 K^{-2}$ for sufficiently large $K$ by the parameters, $Y=O(K)$ and $a\ge K^{-1/3}$. This reasoning does not impose any lower bound on the lengths or gaps between distinct rational prices.
+
+\newpage
+\section{Payments past a surviving arm in the prefix rule}\label{p-right}
+Use dyadic groups $d\le P_0-q<2d$. Since $\tau\ge\mu a^2$ there are $O(L)$ of them. In each group call a payment strong when
+\[
+              U_g\le\beta=b\min\{1/Y,a/(2d\sqrt Y)\}.
+\]
+At any later member of the group, the surviving arm before $g$ gives $r_g\le P_0$. Hence $X(r_g)\le Y$ and $(r_g-q)_+\le2d$ there. The selected passing minimizer must be strictly before $g$ by \eqref{pref-test}. The marker's own position is disconnected. All currently available positions before $g$ were available when $g$ was created and had price strictly above the final cutoff there. Thus successive strong payments have
+\[
+                q_{\rm next}>q+\mu\big(a^2+(q-h)^2\big).
+\]
+
+There are $O(1/(\mu a))$ strong payments in the group. Partition each side of $h$ into intervals of length $a$. The interval starting at distance $ja$ has at most $1+1/(\mu a(1+j^2))$ terms. Sum over $O(1/a)$ possible intervals. For $d>2c_3 a\sqrt Y$ we have $|q-h|\ge d/2$ by \eqref{comparison}. Then the group's interval of length $d$ contains at most $1+4/(\mu d)$ strong payments.
+
+For $d\le2c_3 a\sqrt Y$, \eqref{tail} with $\theta=\beta/2$ costs $O(Y/(\mu ab))$ per group since $La\le1$ eventually. For the remaining groups the cost summed is
+\[
+            O\left(\frac{\sqrt Y}{ab}
+                       \sum_d (Ld+1/\mu)\right)
+                     =O\left(\frac{L\sqrt Y}{\mu ab}\right).
+\]
+Combining, the count outside the tail exception is at most
+\begin{equation}\label{prate}
+ O\left(\frac{L Y}{\mu ab}\right)
+      \le O(N^{1/3} L^3 \rho^2)+O(\rho^2/L)\,V_N .
+\end{equation}
+We used $C a b=\Theta(L^2/\rho)$ and $\mu=1/(16\rho)$. The constant $c_3$ in \eqref{comparison} may be taken at least one. Thus the two ranges used in summing the minimum incur only absolute factors.
+
+The first term sums geometrically over dyadic $N\le K$ to $O(F_1)$ in a round. The second is $o(1)V$ since $\sum_N V_N\le6V$ and $\rho^2/L\to0$. This bound is pathwise outside the exceptions of \eqref{tail}, which themselves cost $o(1)$ in expectation per round. Apply \eqref{record-var} after multiplying by $T$. At coverage $D\le T_*$. Adding the early payments proves Lemma~\ref{right} for the prefix rule.
+
+\newpage
+\section{Payments past a surviving arm in the additive rule}\label{a-right}
+The price added by a marker now matters only through the difference it must overcome. Group the relevant good payments by
+\begin{equation}\label{dj}
+            d\le P_0-q<2d,\qquad J\le X(p_x)<2J
+\end{equation}
+with dyadic $d,J$ and $J\ge1$. There are $O(L^2)$ groups since $P_0-q>\tau\ge c_1\mu a^2$ and $X(p_x)\le Y$.
+At the last member of a group denote the chosen position by $x_*$. To handle this random endpoint cut the order into segments at every good interval boundary. There are $O(K)$ segments even if the graph has many more arms. A segment can contain own positions of just one good cell, since the innermost good interval is the same at every position there. The cell pays at most once. Hence the other members have positions in segments strictly before or strictly after the one containing $x_*$. Use these two sides as position restrictions in Section~\ref{labels} for every possible terminal segment.
+
+\topic{Previous premiums to the left}
+At the last trial compare the minimizing score with the score of the surviving arm. For a previous group member $g$ strictly before $x_*$, its marker is between that arm and the minimizer. Thus
+\[
+                \omega_g\le \Phi(P_0)-\Phi(q)\le 2Yd .
+\]
+In particular no such label has $\omega_g>4Yd$.
+
+\topic{A large premium to the right}
+Call a previous group member $g$ after $x_*$ strong when $\omega_g>4Jd$. Every later member of that group has its minimizer strictly before this marker. Indeed $x_*$ is still available since it will be chosen. Its price satisfies $X(p_{x_*})<2J$ at the last trial and hence at each earlier one in this block, by monotonicity in time. If the minimizer were beyond $g$, the difference in $\Phi$ in its favor against $x_*$ would be at most $4Jd$, smaller than the separating penalty. Equality of positions with the marker is impossible.
+
+Successive strong members on that side have $q$ increasing by more than the preceding final cutoff increment $f$, since all earlier available positions were passed over. Always $f\ge\max(\tau,p_x-q)$. Expanding squares gives
+\[
+                J\le X(p_x)\le 2X(q)+2(p_x-q)^2/a^2 .
+\]
+If $X(q)\ge J/4$ use \eqref{tau-x}. Otherwise $f\ge a\sqrt J/2$. As $a^2J\le a^2+1$, either way $f\ge c_5\mu a^2 J$.
+
+\newpage
+\topic{The range far from the preceding mean}
+For $d>c_6 a\sqrt Y$ with $c_6$ large we can say more. Then $|q-h|\ge d/2$ by \eqref{comparison}, and
+\[
+              \mu d^2/4\le b_0\le c_7\mu d^2\le d/2 .
+\]
+For the upper bound use $\sum(m_g-P_0)^2\le C Y$ over the current block to obtain $a^2 X(q)\le a^2+2a^2Y+8d^2$ and use $|q-h|\le 2d+c_3a\sqrt Y$. The last inequality follows for large $K$ since $\mu\to0$. Consequently $n_0\le 1+4CY/d^2$, because the counted records have $m_g\le P_0-d/2$.
+If $X(q)\ge J/4$ the square-root term in \eqref{add-tau} is at least $c_8d\sqrt{J/Y}$. Otherwise if $f\le d/2$ only records with $m_g\le p_x\le P_0-d/2$ enter the expansion at $p_x$, so
+\[
+            J\le2X(q)+8Yf^2/d^2
+            \quad\Longrightarrow\quad f\ge d\sqrt{J/Y}/4 .
+\]
+The latter conclusion is immediate for $f>d/2$. Thus in this far range $f\ge c_9\mu\min(d^2,d\sqrt{J/Y})$ even with a pilot increase.
+
+\topic{Summation for $\Add$}
+There are at most $1+O(d/(\mu a^2J))$ strong members to the right in the near range $d\le c_6 a\sqrt Y$, and $1+O((1/d+\sqrt{Y/J})/\mu)$ in the far range. For the left and right apply \eqref{tail} with thresholds $\omega_g>4Yd$ and $\omega_g>4Jd$ respectively. We obtain a cost per group of order
+\[
+      L(1+Yd/\eps)+(1+Jd/\eps)
+           \begin{cases}
+            1+d/(\mu a^2J), &\text{near},\\
+            1+(1/d+\sqrt{Y/J})/\mu, &\text{far}.
+           \end{cases}
+\]
+This is $O((L+1/\mu)Y/\eps)$. Use $1/a\le1/\eps$ for large $N$ and $J\le Y$. In the near range $d^2/a^2=O(Y)$, and in the far range $1/d=O(1/a)$. After summation the cost is $O(L^4Y/\eps)$ per block. Since $\eps C=\Theta(L^7)$ this is
+\[
+                       O(N^{2/5}L^9)+O(L^{-3})V_N .
+\]
+The same aggregation as for \eqref{prate} proves Lemma~\ref{right} for the additive rule.
+
+\newpage
+\section{Paying for the cutoff increments}\label{premiums}
+For each regular admitted payment the gap $g_x=p_x-s_A$ satisfies
+\[
+                   0\le g_x\le\tau+(q-s_A)_+.
+\]
+Here regular means that the pilot did not raise the cutoff. We handle the tolerances and the price paid for a pilot increase before turning to the second term.
+
+\topic{Regular tolerance}
+For a payment in a late block, using $D_N$ of Section~\ref{labels},
+\begin{align*}
+ a^2 X(q)&\le a^2+2(q-p_0)^2+2D_N/N,\\
+ (q-h)^2&\le 2(q-p_0)^2+4D_N/N .
+\end{align*}
+For a regular payment we have $0\le p_x-q\le\min(\tau,1)$, so
+\[
+             (q-p_0)^2\le 4(s_A-p_0)^2+4g_x+2\tau .
+\]
+Thus for either rule
+\begin{equation}\label{tolbound}
+    (1-8\mu)\tau\le
+       \mu\big[a^2+16(s_A-p_0)^2+16g_x+6D_N/N\big].
+\end{equation}
+The coefficient on the left is at least $1/2$. Within a block at most $N$ payments use the first and last terms. Over the round $\sum_N D_N\le4V$, $\sum_N C=O(F_1)$ by geometric growth, and each origin pays at most once. Using \eqref{record-var} and the fact that the largest $\mu$ on late blocks tends to zero, we get
+\begin{equation}\label{tolsum}
+ \E\sum_{\rm late,\ regular,\ admitted}T\tau
+           \le O(\mathcal E)+o(1)(\mathcal S+G).
+\end{equation}
+This argument uses squared errors from the actual neighboring blocks. Charging the entire round variance independently at every block would be too expensive for a slowly decreasing $\mu$.
+
+\topic{The contribution from a higher cutoff}
+For increased cutoffs charge the entire $g_x$ on that choice, even if the same choice would otherwise have been made. The following bound includes pilots surviving multiple blocks.
+\begin{lemma}\label{premium}
+For either rule,
+\[
+     \E\sum_{\rm raised,\ admitted}Tg_x
+           \ \le\ 32\gamma\,\mathcal S+O(\mathcal E).
+\]
+\end{lemma}
+
+\newpage
+\begin{proof}
+Condition on the state just before installation and on its $W$. Count only that pilot's raised payments up to replacement or round termination. The following envelopes hold for every subsequent history even if the point of replacement depends on earlier choices.
+
+First take a near round $p\le2$. Integrate over $Z\in[0,4]$ before applying its density $1/4$. For $Z\le p$ the bound $(Z-s_A)_+$ for the gap integrates to at most $(p-s_A)_+^2/2$ per good cell with $s_A\le1$. For $Z=p+d>p$ and $s_A\le p-d$ it integrates to at most $3(p-s_A)_+^2/2$, by integrating $p+d-s_A$ up to $d=p-s_A$.
+
+For the remaining choices charge at most $2d$ each. Write $n(d)$ for the number of good cells with $p+d/2<s_A\le1$. At most $n(d)$ charges come from them. At all times during this pilot, $I(d/2)\le n(d)+O(r+1)$ by $m_g\le s_A$ at good payments. Among the remaining charges, with $s_A\le p+d/2$, positions chosen at cutoff $Z$ are strictly increasing. All earlier positions were too expensive or unavailable, availability decreases and the chosen position disappears. Thus at the last such increase every earlier one in this group counts towards $F(d/2)$. The absence of a veto bounds the total cost for these two groups by
+\[
+        2d\left[1+2n(d)+O(r+1)
+                  +\min\{K,8C_{\rm p}/(W d^2)\}\right].
+\]
+The $n(d)$ term integrates to at most $8\sum(s_A-p)_+^2$ over good cells with $s_A\le1$. The last term integrates to $O(C_{\rm p}\log(2K)/W)$, splitting at $d=K^{-1/2}$. After applying the density and $\E(1/W)=O(L)$, the local bound per installation is
+\[
+    2\sum_{s_A\le1}(s_A-p)^2+
+                 O(r+1+C_{\rm p}L\log(2K)).
+\]
+Here $L$ is evaluated at installation. The two squared positive parts were on opposite sides of $p$.
+
+Since $\sum_N\gamma_N\le2\gamma$, the first term on at most two near rounds costs at most $16\gamma\,\mathcal S$ in original units by \eqref{near-s}. In the cheaper rounds charge one per cell with $s_A\le1$ if there is any installation at all, at expected cost at most $8\gamma\,\mathcal S$ by the cheap-budget estimate of Section~\ref{records}. Finally $\sum_{N\le K}\gamma_N C_N L\log(2K)=O(F_1)$ over dyadic $N$, writing $C_N$ for that block's parameter. Indeed $\gamma_N=O(L^{-2})$ and $C_N$ grows at least geometrically up to fixed factors. Sum the resulting additive term over budgets. This proves the stated bound with room to spare.
+\end{proof}
+
+\newpage
+\section{How many hidden prices can use one marker?}\label{hidden}
+It remains to pay for $(q-s_A)_+$ on regular admitted payments in late blocks. Discard payments counted by $R'_N$ at the cost in \eqref{right-display}. For every remaining positive contribution we have, in spatial order,
+\begin{equation}\label{inside}
+                         x\le y<y_A .
+\end{equation}
+Indeed the chosen $x$ is in $A$ and $y_A$ is available by Lemma~\ref{availability}. By \eqref{priority}, $s_A<q$ places $y_A$ after $y$. The whole region between $x$ and $y_A$ belongs to $I_A$. Any earlier bridge marker strictly between them originates outside $A$ itself since the cell has only one bridge payment. If good, its origin has interval strictly inside $I_A$.
+
+\begin{lemma}\label{rank-local}
+At fixed $z\in[0,1]$, count contributing $A$ with $s_A\le z<q$ for which some marker of a specified origin cell lies strictly between $x$ and $y_A$. The expected count given the shift and pre-round state is at most two. With probability at least $1-O(K^{-6})$, it is $O(\log(2K))$ simultaneously for every origin and $z$ in that round.
+\end{lemma}
+\begin{proof}
+For the fixed origin form the list from the root down of its strict ordinary good ancestors $A$ with $s_A\le z$. For an ordinary contributor on the list, every higher listed representative is available at the actual payment by Lemma~\ref{availability}. It cannot precede $x$ since its price is at most $z$. Being outside $I_A$ it follows that entire interval. Also $y_A$ itself follows the marker. Thus every representative down to and including $A$ follows the origin, a condition common to all arms of that origin. By Section~\ref{intervals} the required initial run has tail at most $2^{-i}$ at length $i$. Its expected length is at most one. At most one chain interval contributes for that origin. Take the simultaneous event that all such initial runs have length at most $16\Lg(2K)$. A union bound over at most $K$ cells and $K+1$ lists per cell as $z$ varies proves the second assertion. This event concerns the order alone and includes lists with no actual payment.
+\end{proof}
+
+For either rule we can discard the entire positive contribution whenever an exceptional origin has such a marker between the two positions. Integrate the first estimate over $z$, once per exceptional cell over the whole round. This costs $O(r+1)$ in local units. On failure of the simultaneous bound we can always charge $K$ locally, without first conditioning the order on arrival at a given block.
+
+\newpage
+\section{Prefix markers and their current references}\label{reference}
+For $\PiRule$ integrate one unit over $s_A\le z<q$ at the payment. Write $y_z$ for the first available arm of price at most $z$. Then $y<y_z\le y_A$. It must fail some earlier marker $g$ or the selected minimizer would be cheaper. 
+Fix one such marker deterministically. It comes strictly after $y$, since any test passed by $y$ is passed by a cheaper candidate. Let $x'$ be a currently available arm attaining its raw minimum $r_g$. There is a positional and a price constraint,
+\begin{equation}\label{association}
+         x\le y\le x'<g<y_z\le y_A,\qquad z<r_g\le q .
+\end{equation}
+The price constraint follows from the definition of $y_z$ and the fact that $y$ precedes $g$. The position of $x'$ then follows from \eqref{priority}. The failed test implies
+\begin{equation}\label{Small}
+ U_g\le b\min\left\{\frac1{X(r_g)},
+               \frac{a}{\sqrt{X(r_g)}(r_g-z)}\right\}.
+\end{equation}
+
+The next step deals with references $x'$ outside $A$. The high and low estimates hold even for $x'$ in $A$.
+
+\topic{Central prices, $|z-p_0|\le\delta$}
+Suppose some such assignment has $x'$ in another cell. At the payment of $A$ that arm loses connection. If its cell is exceptional, that cell cannot witness another such payment, since all its arms lose connection together. This costs $O(r+1)$ over a round. Otherwise its cell is good and admitted. Indeed its interval is strictly inside $I_A$, it is still connected, and its price is at most one.
+
+In the inclusion forest of admitted intervals choose the immediate child of $A$ leading to this other cell. The child has not paid before, since that would have disconnected $x'$. It cannot pay later because the current deletion disconnects the whole interval. It is therefore omitted. Each such $A$ uses only one child for the argument, and different $A$ use different children by the unique parent property. Thus the contribution from central prices with references outside $A$ is at most
+\[
+                          2\delta A_T+O(r+1)
+\]
+over the entire round. In fact this reasoning discards the central price contribution for any $A$ having an available arm in a proper descendant at its payment.
+
+\newpage
+\topic{High prices, $z>p_0+\delta$}
+With $j$ earlier bridge records in this block,
+\[
+ C(X(r_g)-1)\ge j\delta^2/2-
+         \sum_{\rm earlier\ records}(m_i-p_0)^2
+                \ge j\delta^2/2-2V ,
+\]
+since $\delta<(r_g-m_i)_++|m_i-p_0|$. For $j\le8V/\delta^2$, \eqref{Small} needs a label at most $b$ among the first $\lfloor8V/\delta^2\rfloor$ records. Otherwise for dyadic $H\le j<2H$ it needs a label at most $4bC/(H\delta^2)$ among the first $2H$. By freshness their expected total over these groups is $O(b(V+LC)/\delta^2)$ even with unused labels preassigned. Use Lemma~\ref{rank-local} to multiply by $O(L)$ on the simultaneous event and integrate over length at most one. This gives
+\[
+                  O\big(bL(V+LC)/\delta^2\big)+O(K^{-5})
+\]
+in local units per late block. Use the rank event under its original order law and upper bound the label counts unconditionally. The coefficients of $V$ sum to $o(1)$ over the late blocks. The $C$ terms sum to $O(F_1)$.
+
+\topic{Low prices, $z<p_0-\delta$}
+First allow a unit cost per cell with $s_A<p_0-\delta$ on the event of any pilot installation in the round. This event has probability at most $2\gamma$, allowing unused coins. At a near budget each such cell contributes at least $D\delta^2/4$ to $\mathcal S$ since $D-u_A>\delta T\ge\delta D/2$. At cheaper budgets it contributes at least $D/4$. Hence the total over all budgets is at most $64\gamma\mathcal S/\delta^2$ in expected absolute units.
+
+Without any installation consider the earliest bridge payment in this block whose chosen position is in $[x,y_A)$ and whose reference price exceeds $z$. The actual payment qualifies. At this earlier payment the arm $y_A$ remains available and is cheaper than that reference. It must fail a marker $g'$ between the passing minimizer there and $y_A$. Thus $x<g'<y_A$. When $g'$ was created its reference was at most $z$, by earliest choice. The label satisfies $U_{g'}\le b$, and
+\[
+                 m_{g'}\le p_{g'}\le z+\tau_{g'}<p_0-\delta/2 ,
+\]
+where $p_{g'}$ is the original price at the marker, and $\tau_{g'}<\delta/2$ since the block is late.
+
+\newpage
+These low records number $O(V/\delta^2)$ by \eqref{record-var}. Whether a record is low is known before drawing its label. Dropping the condition of no installation when counting low records with $U_{g'}\le b$ gives expected count $O(bV/\delta^2)$. The same rank bound applies to $g'$ because it lies strictly between the original $x$ and $y_A$. Thus this part costs $O(bLV/\delta^2)+O(K^{-5})$ per late block. We conclude that all prefix assignments other than those retained with reference $x'$ in $A$ itself cost in expectation at most
+\begin{equation}\label{other}
+        2\delta O_*+64\gamma\mathcal S/\delta^2
+                       +o(1)\mathcal S+O(\mathcal E).
+\end{equation}
+
+\section{What a cheaper arm behind markers implies}\label{assoc}
+This section associates a positive error to a whole interval of hypothetical pilot prices. For $\PiRule$ retain only assignments of Section~\ref{reference} with $x'$ in $A$ itself. For $\Add$ we will associate the full gap $q-s_A$ to a collection of markers.
+
+\topic{Prefix association}
+Use $x'$ of \eqref{association}, $\sigma=p_{x'}=r_g$ and a dyadic $J$ with $J\le X(\sigma)<2J$. Set $w_J=a\sqrt J$. Associate the charge at $z$ to every price
+\begin{equation}\label{assoc-price}
+                           \sigma\le\beta\le\sigma+w_J.
+\end{equation}
+All these prices lie in $[0,4]$ since $w_J^2\le a^2+1\le2$. Group together $0<\sigma-z\le w_J$ using $d=w_J$, and use groups $d<\sigma-z\le2d$ for $d=2^i w_J$, $i\ge0$, for the rest. Thus the near group and the first outer group have the same bound parameter. For fixed $J,d$ the necessary label bound and range of $z$ are
+\begin{equation}\label{theta}
+       U_g\le\theta=\frac bJ\min(1,w_J/d),\qquad
+              z\in[\beta-w_J-2d,\beta].
+\end{equation}
+Indeed this follows from \eqref{Small} and $a/\sqrt J=w_J/J$. There are $O(L^2)$ groups since $J\le1+N/C$ and $w_J\ge a\ge N^{-1/3}$. We will integrate over $\beta$ and divide by $w_J$.
+
+\newpage
+\topic{Additive association}
+For $\Add$ the cheaper available representative $y_A$ and the score minimum at $y$ give
+\begin{equation}\label{pressure}
+            \Phi(q)-\Phi(s_A)\le\sum_{x<g<y_A}\omega_g .
+\end{equation}
+In particular there is a marker. Drop gaps $q-s_A\le10\tau$ at cost at most ten times \eqref{tolsum}. Group the others by dyadic
+\[
+                d\le q-s_A<2d,\qquad J\le X(q)<2J .
+\]
+Then $p_x-q\le\tau<d/5$. In \eqref{assoc-price} take $x'=x$, $\sigma=p_x$ and again $w_J=a\sqrt J$. Since $X(\sigma)\le4X(q)$ by \eqref{tau-x},
+\begin{equation}\label{x-again}
+             X(\sigma)\le8J .
+\end{equation}
+This also holds in the prefix case. From \eqref{tau-x} we may take $w_J^2\le L^3 d$ for all sufficiently large $K$, as otherwise $d<w_J^2/L^3\le\tau/(c_1\mu L^3)$ would contradict the size of the remaining gap. Again there are $O(L^2)$ groups.
+
+We need two more facts for this association. First put
+\[
+             B_0=\max\{1,J\min(1,w_J/d)\}.
+\]
+Then
+\begin{equation}\label{dx}
+             \Phi(q)-\Phi(s_A)\ge c_{10} d B_0 .
+\end{equation}
+The derivative is at least one. If $J\ge2$, the function $\sqrt{X(u)-1}$ is $1/a$-Lipschitz, by the reverse triangle inequality on the vector of positive parts divided by $\sqrt C$. Therefore on a final segment of length $c_{11}\min(w_J,d)$ ending at $q$ the derivative is at least $c_{12}J$. Integrate. For $J=1$ the first bound suffices.
+
+Second, fix $\beta$ and a group. At any marker the number of these associations using this marker in \eqref{pressure} is at most
+\begin{equation}\label{overlap}
+                         O\big(L(1+w_J/d)\big)
+\end{equation}
+on the simultaneous event of Lemma~\ref{rank-local}. Indeed each such payment contributes a full interval $[s_A,q)$ of width at least $d$ inside $[\beta-w_J-3d,\beta]$. Integrating the multiplicity bound over the encompassing interval proves the claim.
+
+\newpage
+\section{A count at a cut}\label{cuts}
+Fix a late block, the history at entry, and the order, before drawing the installation coin. Restrict the admitted set to cells still connected at this point. No such cell has yet paid this round, so one of them never paying subsequently is omitted for this round. Fix a value of $\beta$ and $J$. We first define counts independent of all further random choices. Take cuts between successive positions including both end cuts.
+\begin{itemize}
+\item $M_u(v)$ counts restricted admitted cells $h$ with $y_h$ before cut $u$ and $s_h\le\beta-v$.
+\item $L_u$ counts distinct restricted admitted cells $l$ with the following property. Some restricted admitted $A$ has $I_A$ wholly before $u$ and $I_l$ properly inside $I_A$. An arm of $A$ itself with price at most $\min(\beta,1)$ precedes the whole of $I_l$. Call $l$ a candidate.
+\end{itemize}
+These counts are nondecreasing as $u$ moves right. They are unaffected by whether an active pilot happens to be retained. At a cut just after $I_A$ used by an association, every marker used for that association has a good origin counted by $L_u$. Indeed an exceptional marker was already paid separately. For a prefix assignment $x'$ is an arm of $A$ before the marker, and lies outside the strict subinterval of its origin, thus before the entire subinterval. For an additive association the same holds with $x'=x$.
+
+\begin{lemma}\label{cut}
+At a cut $u$ just after an actual associated $I_A$,
+\begin{equation}\label{mc}
+               v^2\big(M_u(v)-A_T-1\big)\le64CJ
+                             \qquad(v>0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First consider $v\le2 w_J$. At most $N$ cells pay in the present block, and at most $N$ paying later have $s_h>P_0$ by the definition of $c_N$. The others paying later cannot have representatives before $x$ since all payments after the proxy have been discarded, and none can be inside $I_A$ since it is disconnected at this payment. This includes the case of no proxy. All remaining cells in the count are omitted. Now $v^2(2N)\le 8CJ$.
+
+For $v>2w_J$, the representatives counted have
+\[
+             s_h\le\beta-v\le\sigma-v/2 .
+\]
+Those strictly before $x$ are unavailable, since $\sigma\le p_x$ for both rules and the final choice was the first affordable one.
+\newpage
+Those in $I_A$ lose connection if still connected. The representative of a strictly enclosing cell is outside $I_A$, so if counted it precedes $x$. Apart from $A$ itself and omissions, every such cell must have paid earlier in the present block. Indeed its later payment would make its representative available then and hence now by Lemma~\ref{availability} and monotonicity. Its earlier record has $m_h\le s_h\le\sigma-v/2$. Their count times $v^2/4$ is at most $C X(\sigma)\le8CJ$ by \eqref{x-again}. This proves the lemma.
+\end{proof}
+
+\topic{How far the possible marker set extends}
+Take $c=1/100$, $W_J=1/(512J)$, and define $u_*$ as the last cut at which, simultaneously for every $v>0$,
+\begin{equation}\label{safe}
+          M_u(v)\ge c L_u\quad\Longrightarrow\quad
+                        v^2 M_u(v)\le C/W_J .
+\end{equation}
+The first cut qualifies. Write $n=n_{N,J}(\beta)=L_{u_*}$, setting $n=0$ for an unreached block. If a used cut violates \eqref{safe}, then $L_u\le2(A_T+1)/c$, since otherwise $M_u(v)>2(A_T+1)$ at a violating $v$ and \eqref{mc} would give $v^2 M_u(v)\le128CJ$. Consequently the number of candidates at the furthest used cut is at most
+\begin{equation}\label{furthest}
+                   N_*=n_{N,J}(\beta)+2(A_T+1)/c.
+\end{equation}
+This covers all actual associations at this $\beta$ and $J$ by monotonicity of the candidate sets. The second term may depend on the future. The first is fixed at block entry. In particular it does not depend on the dyadic scale $d$ of the association. These distinctions will allow us to sum charges without fixing a favorable future for the algorithm.
+
+\topic{Why the proxy was needed}
+The original number of representatives can be much greater than $N$. For small $v$ it would be incorrect to use the block length alone in \eqref{mc}. The proxy separates the representatives which can actually pay later from those already lost or ultimately omitted. An earlier closed edge discovered in this round cannot give rise to an available position in the later block.
+
+\newpage
+\section{Omissions forced by the pilot}\label{explain-pilot}
+Continue with the order and entry state just fixed. Consider the possible continuation with a fresh pilot at this block, $Z=\beta$, $W=W_J$, and no replacement to the end of this round. The following is a pathwise assertion for this continuation.
+\begin{lemma}\label{pilot-count}
+For either rule, every such continuation satisfies
+\[
+                     n_{N,J}(\beta)\le c_{13}(A_T+r+1).
+\]
+\end{lemma}
+\begin{proof}
+For each of the $n=L_{u_*}$ candidates $l$, fix an associated $A$ and an arm $x'$ of $A$ witnessing candidacy. If $l$ pays any time in the continuation, the arm $x'$ is earlier and still available by Lemma~\ref{availability}.
+ Hence the final cutoff is strictly below $p_{x'}\le\beta$ and a veto was necessary. The new record satisfies $m_l\le s_l\le p_{x_l}<\beta$.
+
+\smallskip
+\noindent\emph{Owners of earlier veto records.}
+For any witness $v$ to this veto, the positions in $F(v)$ precede the first available arm at price at most $\beta$, which is at or before $x'$. The arm $x'$ is connected, so it was connected at all those earlier records. The runs in which their minima were taken could not have crossed $x'$.
+
+For a good owner of such a record the entire owner interval lies before $x'$. Indeed the arm supplying the minimum is before $x'$. If the interval also contained $x'$, the owner's loss of connection would have disconnected $x'$ too, by the compulsory attachments of Section~\ref{intervals}. Thus this owner belongs to the restricted admitted set. It was connected at installation, has price at most one, and at coverage its interval precedes $w$ since $x'$ does. Its representative precedes $u_*$ and has price at most $\beta-v$. Allow $e_0=O(r+1)$ exceptional owners or records. By distinctness of owners,
+\[
+                        I(v)<F(v)\le M_{u_*}(v)+e_0 .
+\]
+
+If $e_0\ge cn$ the claim already holds. Otherwise $M_{u_*}(v)<cn$ is necessary, since a count at least $cn$ implies
+\[
+               F(v)\le2M_{u_*}(v)\le 2C/(W_J v^2)
+\]
+by \eqref{safe}, contradicting the veto. In particular $I(v)<cn+e_0$.
+
+\newpage
+\noindent\emph{Owners at candidate payments.}
+Suppose any candidates pay. Take the smallest $v_0$ among one chosen veto witness per such payment. If $m_l\le\beta-v_0$, the owner of this payment is inside the associated $I_A$. For ordinary $A$ the deleted edge is internal to the subtree below its initial upper bridge. A simple path starting outside cannot need any edge in that subtree to reach $t$. 
+For chain $A$ the strict descendant $l$ is ordinary, so its upper bridge deletion can affect only its own subtree.
+
+Good owners are restricted admitted, with representatives before $u_*$ of price at most $\beta-v_0$. There are at most $cn+e_0$ such payments including the exceptions. At the last candidate payment with $m_l>\beta-v_0$, its selected witness $v'\ge v_0$ counts all earlier payments of this latter kind in $I(v')$. Indeed $\beta-v'\le\beta-v_0<m_l<\beta$. Hence there are at most $cn+e_0+1$ of the latter kind. Every other candidate is omitted. Thus $n\le A_T+2cn+2e_0+1$, proving the lemma.
+\end{proof}
+
+\topic{Joint comparison over all blocks}
+Preassign the possible installation coins for each round, including the unused ones. For a late $N$ and a dyadic value $J$ occurring in the estimates let $E_{N,J}$ denote reaching $N$, installing there at $W=W_J$, and having no later installation coin fire in that round. These events are pairwise disjoint across both $N$ and $J$. Given entry just before the current coin, their remaining probability is at least $\gamma_N/(2048J)$. Indeed $J\le 1+N/C\le2N$ implies $9+\Lg J\le10L$ and the probability of $W_J$ is $1/(1024J)$. The sum of any remaining installation probabilities is at most $2\gamma<1/2$.
+
+The fresh $Z$ is uniform on $[0,4]$. Conditional integration at entry and Lemma~\ref{pilot-count} give
+\begin{align*}
+ \frac{\gamma_N}{8192J}\int_0^4 \E n_{N,J}(\beta)\,\dd\beta
+  &\le \E[\one_{E_{N,J}}n_{N,J}(Z)]\\
+  &\le c_{13}\E[\one_{E_{N,J}}(A_T+r+1)] .
+\end{align*}
+These expectations are within the round, allowing a possible entry state to depend on all its earlier bits.
+ Summing disjoint events yields
+\begin{equation}\label{joint}
+ \sum_{N,J}\frac{\gamma_N}{J}
+               \int_0^4\E n_{N,J}(\beta)\,\dd\beta
+                      \le c_{14}(\E A_T+r+1).
+\end{equation}
+
+\newpage
+\section{Summing prefix associations}\label{psum}
+For each late block $N$ and possible good origin cell, give the origin a preassigned independent $U$ for its unique payment in the block. Generate any exceptional labels independently. This produces exactly the law of drawing labels after payments, since the next chosen origin is known before that draw and cannot have used its present label earlier.
+
+Fix $\beta,J,d$ as in \eqref{theta}, with the order and entry state fixed. For any candidate set of size $L_u$, the sum $X_u$ of indicators of preassigned labels at most $\theta$ has exponential moment at one bounded by
+\[
+                  \E \exp(X_u)\le\exp((e-1)\theta L_u).
+\]
+This uses that the right grid puts mass at most $\theta$ at or below the threshold. The nested candidate sets over all cuts have at most $K+1$ distinct values. Thus outside conditional probability $O(K^{-6})$, simultaneously for all cuts,
+\[
+                        X_u\le O(\theta L_u+L).
+\]
+Apply this at the furthest used cut. Its identity need not have been fixed.
+
+The $z$ interval in \eqref{theta} has length $w_J+2d$. For each of the possible markers, Lemma~\ref{rank-local} bounds the multiplicity at any $z$ by $O(L)$ on its simultaneous event. Thus the total length, integrated in $z$ at this fixed $\beta$, is
+\[
+                      O\big(L(w_J+d)(\theta N_*+L)\big).
+\]
+On failure of either event use at most $K$ as the total length. In particular the rank event is always used under the original round law, without conditioning it on any particular block-entry history.
+
+Integrate in $\beta$ and divide by $w_J$, using $\theta(1+d/w_J)\le2b/J$. By \eqref{furthest} the expected local charge per group is at most
+\begin{equation}\label{group}
+ O\left(\frac{bL}{J}
+      \left[\int_0^4 \E n_{N,J}(\beta)\,\dd\beta+\E A_T+1\right]\right)
+       +O\big(L^2(1+1/a)+K^{-5}/a\big).
+\end{equation}
+Only a fixed-$\beta$ label tail was needed. These integrations may be interchanged by nonnegativity, or by partitioning the continuous price domains at their finitely many changes for fixed discrete data.
+
+\newpage
+\topic{The disjoint pilot gain}
+Summing over the $O(L)$ scales $d$, the integral term of \eqref{group} has coefficient $O(bL^2/J)$. By \eqref{joint} the total contribution from these terms is bounded by
+\[
+              O\left(\max_{N\ {\rm late}}\frac{bL^2}{\gamma_N}\right)
+                                    (\E A_T+r+1)
+                      =o(1)(\E A_T+r+1),
+\]
+since $\gamma_N\ge\gamma/(4L^2)$ and $bL^4=O(1/\rho)$. It matters here that the reference origin, the candidate set at $u_*$, and the event used for a pilot comparison are different objects. The pilot count depends on the candidate set before ordinary draws. The actual marker may have been chosen adaptively even after a different pilot was installed.
+
+The terms with $\E A_T+1$ also have a vanishing coefficient since $\sum_J 1/J\le2$ and $\sum_{N\ {\rm late}} bL^2=o(1)$ on dyadic $N$. The remaining terms sum per block to $O(L^4/a)$, using $a\le1$. This is $O(N^{1/3}L^2)$, which sums geometrically within $O(F_1)$.
+
+\topic{Conclusion for $\PiRule$}
+Return to absolute units with $\sum T\le2eD$. Combining Lemmas~\ref{right}, \ref{premium}, \ref{rank-local}, the tolerance sum \eqref{tolsum}, the outside-reference bound \eqref{other} and the last estimates gives
+\begin{equation}\label{G-final}
+ \begin{split}
+       G\le{}&(32\gamma+64\gamma/\delta^2)\mathcal S+2\delta O_*\\
+              &+o(1)(\mathcal S+O_*+G)+O(\mathcal E).
+ \end{split}
+\end{equation}
+By Lemmas~\ref{omission} and~\ref{right},
+\[
+                O_*\le(24+o(1))\mathcal S
+                         +24\,\E H_*+O(\mathcal E).
+\]
+Move the vanishing coefficient on $G$ to the left. In \eqref{account} the resulting fixed costs are absorbed because
+\[
+      4(32\gamma+64\gamma/\delta^2+48\delta)<1/128,\qquad
+                         192\delta<1
+\]
+for $\delta=2^{-20}$ and $\gamma=2^{-80}$. This proves the prefix estimate up to the finite rounding of Section~\ref{finite}.
+
+\newpage
+\section{Summing the additive associations}\label{asum}
+For fixed $\beta$ and a group of the additive rule let $w=w_J$ in this section only. The letters $w$ and $d$ here denote widths. The number of associated actual payments is at most $N_*$ in \eqref{furthest}. To see this, each associated $A$ has a marker by \eqref{pressure}. In the forest of restricted admitted intervals take the immediate child of $A$ leading to the marker's good origin. Its interval is after $x$, since $x$ is in $A$ itself and the marker follows $x$. This child is counted as a candidate, using $x$ and $A$, and different $A$ give different children.
+
+We will only need the individual consequence of \eqref{joint},
+\begin{equation}\label{single-j}
+                 \int_0^4\E N_*\,\dd\beta
+                           \le O_\gamma(L^2 J)(\E A_T+r+1).
+\end{equation}
+Here $\gamma=2^{-30}$. Recall that $a^2=C/N$, $w=a\sqrt J$, $w^2\le L^3 d$ and $\Phi(q)-\Phi(s_A)\ge c_{10}dB_0$ by \eqref{dx}.
+
+\topic{Small gaps}
+For $d\le\eps L^8$, charge at most $2d$ per association. Integrate in $\beta$ and divide by $w$. The coefficient multiplying $\E A_T+r+1$ in \eqref{single-j} is then at most $O_\gamma(L^2 dJ/w)$. But
+\begin{equation}\label{small-w}
+    \frac{dJ}{w}=\frac{dw}{a^2}
+          \le \frac{L^{3/2}d^{3/2} N}{C}
+          =O(L^{-6}).
+\end{equation}
+Indeed $d=O(N^{-2/5}L^3)$ and $C=\Theta(N^{2/5}L^{12})$. Even after summing over $O(L^2)$ groups in each of $O(\log(2K))$ late blocks this has vanishing coefficient.
+
+\topic{Larger gaps}
+For $d>\eps L^8$, \eqref{pressure} and \eqref{dx} allow a charge $O(d)$ to be paid by a constant times
+\[
+                    \sum_{x<g<y_A}\min(d,\omega_g/B_0).
+\]
+Indeed if a summand reaches the cap $d$ it suffices, and otherwise the lower bound follows from the full marker sum. Preassign the labels as in Section~\ref{psum}. Each possible summand is bounded by $d$ and has mean at most $O(\eps L/B_0)$.
+
+\newpage
+For this mean estimate use
+\[
+ \int_0^1 \min\left(d,\frac{\eps}{u B_0}\right)\dd u
+         \le\frac{\eps}{B_0}\big(1+\log_+(dB_0/\eps)\big)
+\]
+and $d B_0/\eps\le\operatorname{poly}(N)$. The right-endpoint grid only decreases the integral bound.
+
+Apply the exponential estimate to the sum over the candidate set at a given cut, replacing each summand $X$ by $X/d$ and using $e^{X/d}\le 1+(e-1)X/d$. Outside conditional probability $O(K^{-6})$ the sum at every cut is at most
+\[
+                          O\big((\eps L/B_0)L_u+dL\big).
+\]
+Use the furthest cut. The overlap bound \eqref{overlap} applies on the rank event. Thus after integration over $\beta$ and division by $w$, \eqref{single-j} bounds the expected cost in a group by
+\begin{equation}\label{add-large}
+  O_\gamma\left(\frac{\eps L^4 J(1+w/d)}{wB_0}\right)
+                  (\E A_T+r+1)+O\left(L^2(1+d/w)+K^{-5}/w\right).
+\end{equation}
+As in \eqref{group} the rank and label exceptions can be paid for separately at their respective probabilities.
+
+If $d\le w$, $B_0=J$, giving coefficient $O_\gamma(\eps L^4/d)=O_\gamma(L^{-4})$. Otherwise $B_0\ge\max(1,Jw)$ since $d\le1$, so
+\[
+        \frac{J}{wB_0}\le\min(w/a^2,1/w^2)\le a^{-4/3}.
+\]
+Therefore $\eps L^4 a^{-4/3}=O(L^{-9})$. Both contributions in \eqref{add-large} multiplying $\E A_T+r+1$ sum to $o(1)$ times this quantity. The remaining error is $O(L^4/a)$ per block, within $O(F_1)$ after geometric summation.
+
+\topic{Conclusion for $\Add$}
+Using \eqref{tolsum} also for the discarded small multiples of $\tau$, the same accounting gives $G\le32\gamma\mathcal S+o(1)(\mathcal S+G+O_*)+O(\mathcal E)$. Substitute the omission and right bounds in \eqref{account}. Since $4\cdot32\gamma<1/128$ for $\gamma=2^{-30}$, this proves the remaining estimate up to rounding.
+
+\newpage
+\section{A smaller logarithmic power}\label{stronger}
+We record a consequence with asymptotic constants instead of explicit parameters. Keep the prefix rule, including both observation intervals, all probabilities for the pilot, and its veto.
+\begin{corollary}\label{sharper}
+A choice of the prefix parameters achieves
+\[
+                    \frac{\E C_{\rm walk}}D
+                  \le K+O(K^{1/3}\log^{10/3}(2K)+r).
+\]
+\end{corollary}
+\begin{proof}
+In place of \eqref{prefix-param} fix small positive dyadics $\mu,\kappa$ and a large integer $R_0$, in that order, and use
+\[
+ C=R_0\lceil N^{1/3}\rceil\lceil L^{10/3}\rceil,\qquad
+                    b=\kappa/L^4.
+\]
+The definition $a^2=C/N$ is unchanged. Write $F_1=K^{1/3}\log^{10/3}(2K)$ here. We check dependence of all coefficients that must be absorbed. Implicit constants in additive errors of order $O((F_1+r)D)$ may depend freely on these fixed parameters.
+
+Choose $\mu\le1/16$ with $3\mu<\delta/2$. Thus the low-price and high-price estimates still apply and their $V$ coefficients per block are $O_\delta(\kappa/L^3)$. The $C$ terms sum within $O(F_1)$. The premium argument is unchanged since $\sum \gamma_N C_N L=O(K^{1/3}\log^{7/3}(2K))$. 
+The disjoint record estimate \eqref{tolbound} gives a coefficient $O(\mu)$ on $\mathcal S+G$ with an absolute constant since $\sum D_N\le4V$. Make it as small as needed.
+
+In \eqref{group}, $L^4/a=O(N^{1/3}L^{7/3})$. The terms outside the integral that multiply $\E A_T+1$ have vanishing total coefficient. For the integral terms use \eqref{joint} as before. Now $bL^2/\gamma_N\le4\kappa/\gamma$ and their coefficient on $O_*$ is $O(\kappa/\gamma)$ with an absolute constant. Choose $\kappa$ sufficiently small. Finally the count before substitution in \eqref{prate} is $O(LY/(\mu ab))$. As $C a b\ge\kappa R_0^{3/2} L$, this is
+\[
+        O_{\mu,\kappa,R_0}(N^{1/3}L^{10/3})
+                     +O\left(\frac{V_N}{\mu\kappa R_0^{3/2}}\right).
+\]
+Since $\sum V_N\le6V$ this makes the coefficients on $\mathcal S$ from both comparison arms arbitrarily small by taking $R_0$ sufficiently large. The fixed terms in \eqref{G-final} have strict slack. The same absorption gives the result.
+\end{proof}
+
+\newpage
+\section{Shorter pilot lifetimes and a stronger marker test}\label{enhanced}
+
+Two further refinements retain the cube root while reducing the logarithm. The first uses a new way of counting omissions within a block. The second estimates the probability that markers can hide an entire interval of prices. Neither refinement requires extra knowledge of the hidden world.
+
+\begin{theorem}\label{square}
+Under the assumptions of Theorem~\ref{main}, there is a polynomial-time randomized strategy using only polynomially many private fair bits, with
+\[
+                  \frac{\E C_{\rm walk}}D
+              \le K+O\big(K^{1/3}\log^2(2K)+r\big).
+\]
+Without the interval covering argument one obtains the same statement with logarithmic power $8/3$.
+\end{theorem}
+
+\topic{Two parameter choices}
+Use the prefix procedure of Sections~\ref{tworules} and~\ref{pilot}, with the four changes below. In this part fix $\delta=2^{-20}$, $\gamma=2^{-80}$. Choose small positive dyadics $\mu,\kappa$ and a large integer $R_0$, in that order, with $\mu\le1/16$ and $3\mu<\delta/2$. For $\nu$ given in the table set
+\[
+  C=C_N=R_0\lceil N^{1/3}\rceil\lceil L^\nu\rceil,\qquad
+  a^2=C/N,\qquad F_1=K^{1/3}\log^\nu(2K).
+\]
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Argument & $\nu$ & $b$\\
+\midrule
+Counting price ranges & $8/3$ & $\kappa/L^3$\\
+Covering a price interval & $2$ & $\kappa/L^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}
+\item Find the same disconnected run as before. In taking $m_g$, require availability immediately before the failure, as well as new disconnection in that run. The tested position qualifies.
+\item Install with probability $\gamma_N=\gamma\,2^{-\lceil\Lg L\rceil}$ at block entry. A pilot installed at $N_0$ expires on reaching a block $N>N_0^4$, whether or not the new coin succeeds. A new pilot always replaces the previous one.
+\item Give $W=2^{-j}$ mass $2^{-1-\lceil5j/4\rceil}$ for $1\le j\le10L$. Put the rest at one. Keep $C_{\rm p}$, the record list since installation, the draw of $Z$ and veto~\eqref{veto}.
+\item In place of \eqref{pref-test} require, writing $X_g=X(r_g)$,
+\begin{equation}\label{fourth}
+       U_g>b\min\left\{X_g^{-5/4},
+                        \frac{a X_g^{-3/4}}{(r_g-p_y)_+}\right\}.
+\end{equation}
+\end{enumerate}
+
+\newpage
+\topic{What remains valid}
+The threshold in \eqref{fourth} is nondecreasing in candidate price, so \eqref{priority} and \eqref{association} hold. A good origin's representative is available immediately before its failure by Lemma~\ref{availability} and included in the run. A good owner's representative is also available then by the same lemma. We retain \eqref{record-var}, the structural travel bounds, \eqref{account} and Lemma~\ref{omission}. In particular, admission still uses connection at round entry.
+
+\topic{Lifetime and premium}
+As before only blocks $N\ge K^{1/4}$ need a refined analysis. An installation at such an $N$ lasts to the end of the round unless replaced, since $N^4\ge K$. Earlier installations with $N<K^{1/16}$ expire before any late block. Their early bridge payments are covered by the direct bound of Section~\ref{omit}. Nonbridge failures and the possible success are already charged separately.
+
+The total installation probability over potentially relevant dyadic blocks satisfies
+\[
+       \sum_{K^{1/16}\le N\le K}\gamma_N
+                         \le (1+\log 16)\gamma <4\gamma ,
+\]
+using the harmonic sum over $L$. Also $\E(1/W)=O(1)$ by summation of $2^{-j/4}$. Repeat Lemma~\ref{premium} only for pilots installed at these potentially relevant indices, ending their charges also upon expiration. The additive term uses
+\[
+       \log(2K)\sum_{N\le K}\gamma_N C_N
+             =O\big(C_{\,2^{\lfloor\Lg K\rfloor}}\big)=O(F_1).
+\]
+Indeed $C_N/L$ grows geometrically up to constant factors, and here the sum includes even unreached dyadic blocks. Doubling the fixed coefficient in that lemma suffices. The regular tolerance estimate~\eqref{tolbound} and $\sum D_N\le4V$ apply unchanged. Together these observations pay for the late increased gaps and regular tolerances at expected cost
+\begin{equation}\label{sharpgaps}
+        64\gamma\mathcal S+O(\mu)(\mathcal S+G)
+                          +O((F_1+r)D).
+\end{equation}
+The constant multiplying $\mu$ is absolute. Throughout the refinement any coefficient on $(F_1+r)D$ may depend on the fixed parameters.
+
+\topic{A proxy at block end}
+Retain the two ceilings of Section~\ref{proxy}, including the quantile restricted to $s_h\le1$. Still use $w$ at coverage. For the other comparison, among good cells with $s_h\le P_0=p_0+c_N$ whose representatives are \emph{available at the end of this block}, take the first such representative. Evaluate availability just after the last failure, or at the last choice in case of success. As before, if there is no such arm there is no proxy. Every selected comparison arm stays available through the block.
+
+\newpage
+\section{A bound using both sides of the final position}\label{refinedright}
+
+We show that the contribution of the two comparisons to the left side of \eqref{right-display} is at most
+\begin{equation}\label{rsharp}
+             O((F_1+r)D)+O_\mu\!\left(
+                       \frac{\mathcal S}{\kappa R_0^{3/2}}\right).
+\end{equation}
+Retain $D_N,V_N,Y$ from Section~\ref{labels} and use \eqref{comparison}. Group good payments strictly after the comparison arm by \eqref{dj}. Take the last position $x_*$ in each group and the segments of Section~\ref{a-right}. The two thresholds for earlier group members are
+\begin{align*}
+ \beta_{\rm left}&=b\min\{Y^{-5/4},aY^{-3/4}/(2d)\},\\
+ \beta_{\rm right}&=b\min\{(2J)^{-5/4},a(2J)^{-3/4}/(2d)\}.
+\end{align*}
+Both are at least a constant times $ba^{5/2}$ since $J\le Y=O(1/a^2)$ and $d\le1$. In particular both exceed $2/P^8$ eventually.
+
+If a previous group member $g$ is before $x_*$, the last minimizer is beyond $g$ and passes it. The comparison arm before $g$ bounds $r_g$ by $P_0$ on this last trial. Hence $X_g\le Y$ and $U_g>\beta_{\rm left}$. For $g$ after $x_*$, call its label strong if $U_g\le\beta_{\rm right}$. At each subsequent member through the last one, $x_*$ is still available, giving $r_g\le p_{x_*}$. Monotonicity in both time and price gives $X_g\le X_{\rm last}(p_{x_*})<2J$. Also $r_g\le P_0$. Thus by \eqref{fourth} every such later minimizer lies strictly before this strong $g$.
+
+In chronological order the strong members on the right have $q$ increasing by more than the preceding cutoff increment, which is at least
+\[
+        c_{15}\mu\big(a^2J+(q-h)^2\big).
+\]
+Indeed use first affordability, decreasing availability and \eqref{pref-tau}. For the term $a^2J$, either $X(q)\ge J/4$ or expansion as in Section~\ref{a-right} gives $p_x-q\ge a\sqrt J/2$, sufficient since $a^2J\le2$.
+
+Partition prices on both sides of $h$ into bands of width $a\sqrt J$. As in Section~\ref{p-right} this gives $O_\mu(1/(a\sqrt J))$ strong members. If $d>2c_3 a\sqrt Y$, the stronger $O_\mu(1/d)$ follows from $|q-h|\ge d/2$.
+
+\newpage
+\topic{Using fresh labels}
+Apply \eqref{tail} simultaneously for both sides, both comparisons, the at most $K+1$ possible comparison arms, all possible terminal segments, $Y$ and the groups. Use the segments from Section~\ref{a-right}, without a union over individual terminal arms. For this application test the group, position and cutoff conditions alone before drawing the label. A segment contains at most one good payment. Thus no future membership, survival, or choice of endpoint is imposed in the conditional estimate.
+
+Divide the strong counts by $\beta_{\rm right}$. In the near range this gives
+\[
+            O_\mu\left(\frac{J^{3/4}+\sqrt Y\,J^{1/4}}{ab}\right)
+\]
+per group. In the far range $J^{5/4}/d=O(J^{3/4}/a)$ so just the first term suffices. The sum over dyadic $J\le Y$ and $O(L)$ distance scales is $O_\mu(LY^{3/4}/(ab))$. For the terminal payments and the additive terms in \eqref{tail}, summing the two inverse thresholds with $\sum_d d\le2$ gives
+\[
+      O\left(\frac{L(1+\log Y)}b
+               \left(LY^{5/4}+\frac{Y^{3/4}}a\right)\right)
+                                =O\left(\frac{LY}{ab}\right).
+\]
+Indeed $aL(1+\log Y)Y^{1/4}=O(\sqrt a L^2)$ is bounded eventually, and $(1+\log Y)Y^{-1/4}$ is bounded.
+
+Both rows have $Cab\ge\kappa R_0^{3/2} L$. Consequently the total count outside the tail event is
+\[
+       O_\mu\left(\frac{LY}{ab}\right)
+       \le O_{\mu,\kappa,R_0}(C_N)
+                + O_\mu\left(\frac{V_N}{\kappa R_0^{3/2}}\right).
+\]
+Use $\sum_N V_N\le6V$, pay at most $K$ on each tail exception, use the early-block bound and sum as for \eqref{prate}. This proves \eqref{rsharp}.
+
+\topic{Why the two sides matter}
+The stronger marker test makes a small label less likely at a large value of $X$. Using only $Y$ as in Section~\ref{p-right} loses a power of the variance in the spacing cost. For markers on the right, $x_*$ instead supplies the local scale $J$ in the label probability. The increase in successive prices pays for this power of $J$.
+
+\newpage
+\section{Omissions local to a block}\label{blockomit}
+
+Keep the rounding, order and physical conventions of the prefix procedure. In the analysis of a regular gap, discard comparisons on the wrong side of the proxy as just proved. Apply Lemma~\ref{rank-local}, discarding the whole hidden price contribution when an exceptional marker occurs between $x$ and $y_A$. We may also pay separately for all such gaps of cells $A$ having \emph{any} available arm in $I_A$ outside $A$ itself at payment. Indeed use that arm in the omission injection for central prices in Section~\ref{reference}. The high and low estimates there never required the reference to be external. For every cell left after this charge keep its full price interval, including its high and low parts.
+
+For these high and low estimates \eqref{fourth} still implies \eqref{Small} at a failed test. In the low-price estimate it suffices to exclude installations at $N\ge K^{1/16}$, at probability cost at most $4\gamma$. Otherwise no late-block choice has a pilot increase. The first-crossing proof within a late block is unaffected by any expired installation. Over late blocks both rows have $\sum_N bL=O(\kappa)$ by the harmonic sum in $L$ and $bL^2\le\kappa$. Thus the preceding charges, apart from \eqref{rsharp}, cost at most
+\begin{equation}\label{other2}
+    2\delta O_*+\left(128\gamma/\delta^2+
+                   O(\kappa/\delta^2)\right)\mathcal S+O((F_1+r)D).
+\end{equation}
+In particular each retained $A$ has exclusively own available positions inside $I_A$ at payment.
+
+\topic{What counts at the cut}
+In Section~\ref{cuts} now restrict to round-admitted cells with representatives \emph{available at block entry}. Let $A_{T,N}$ count those whose representatives are unavailable at block end and which do not pay in this block. They could not have paid earlier and cannot pay later, by Lemma~\ref{availability}. Monotonicity gives
+\begin{equation}\label{localomit}
+                           \sum_N A_{T,N}\le A_T .
+\end{equation}
+Every good marker in a retained association is still a candidate at the cut $u$ just after $I_A$, since both representatives were available at their own payments. With $\beta,J$ as in the prefix association we have
+\begin{equation}\label{blockcut}
+       v^2\big(M_u(v)-A_{T,N}-1\big)\le64CJ
+                                    \qquad(v>0).
+\end{equation}
+
+\newpage
+For $v\le2w_J$, at most $N$ of the cells pay in this block and at most $N$ representatives available at its end have price above $P_0$. A cheaper or equal survivor before $x$ would contradict the proxy exclusion, and none survives in $I_A$. Thus $M_u(v)\le2N+A_{T,N}$. For $v>2w_J$, apart from $A$ and the newly lost unpaid representatives, every counted cell paid earlier in the block. Indeed the same argument as for \eqref{mc} excludes survival or later payment since $s_h\le\sigma-v/2$. Their minima are at most $\sigma-v/2$. Use $X(\sigma)<2J$ to conclude \eqref{blockcut}.
+
+Retain \eqref{safe} with the restricted counts. Write
+\[
+          H_0=\lceil 2(A_{T,N}+1)/c\rceil,\qquad
+          n_{N,J}(\beta)=L_{u_*(\beta,J)}(\beta),
+\]
+where the dependence on price is made explicit. At every actual associated cut $u$ we have
+\begin{equation}\label{either}
+         u\le u_*(\beta,J)
+                  \quad\text{or}\quad L_u(\beta)\le H_0 .
+\end{equation}
+Indeed if $u>u_*$ then \eqref{safe} fails, and the deduction of \eqref{furthest} uses \eqref{blockcut} in place of \eqref{mc}.
+
+\topic{The comparison still counts whole-round omissions}
+In Lemma~\ref{pilot-count}, each good owner used to lower-bound $M_{u_*}$ has its representative available at that record, by the new requirement on $m_g$. It was therefore available at installation. This works for earlier veto records and for candidate payments. Hence the proof gives the same $n\le c_{13}(A_T+r+1)$ with the restricted counts. The continuation can extend across many blocks.
+
+Use the disjoint events of Section~\ref{explain-pilot} with no later coin succeeding through $K$. Conditional on entry at late $N$, no expiry can intervene and the later-coin condition has probability at least $1-4\gamma$. The mass at $W_J=1/(512J)$ is at least a fixed positive constant times $J^{-5/4}$. As in \eqref{joint} this gives
+\begin{equation}\label{joint2}
+       \sum_{N,J}\frac{\gamma_N}{J^{5/4}}
+             \int_0^4 \E n_{N,J}(\beta)\,\dd\beta
+                            \le O(\E A_T+r+1)
+\end{equation}
+over late blocks and dyadic $1\le J\le1+N/C$. Unreached blocks have zero counts.
+
+\newpage
+\topic{The argument by price ranges}
+Use $\nu=8/3$. Set $\alpha_J=b/J^{5/4}$. In \eqref{theta} the new necessary bound is $U_g\le\alpha_J\min(1,w_J/d)$ by \eqref{fourth}. The proof of \eqref{group} now uses \eqref{either} to bound the largest candidate count by $n_{N,J}(\beta)+H_0$. Summing the resulting bound over $O(L)$ ranges of $d$ gives for each $J$
+\[
+       O\left(\alpha_J L^2
+           \left[\int_0^4 \E n_{N,J}(\beta)\,\dd\beta+
+                              \E A_{T,N}+1\right]\right)
+                      +O(L^3/a).
+\]
+
+For the integral term use $bL^2/\gamma_N\le 2\kappa/\gamma$ and \eqref{joint2}. For the other terms use \eqref{localomit} and $\sum_J J^{-5/4}=O(1)$. The additive cost per block is $O(L^4/a)=O(N^{1/3}L^{8/3})$. Thus the retained contributions cost, in local units each round,
+\begin{equation}\label{remain2}
+                  O(\kappa/\gamma)\E A_T + O(F_1+r).
+\end{equation}
+The same bound for $\nu=2$ is proved below by a different estimate. We give the common last step here.
+
+\topic{Absorption for both refinements}
+Multiply \eqref{remain2} by $T$ and sum. Combining with \eqref{sharpgaps}, \eqref{rsharp} and \eqref{other2}, for any prescribed small constant $\eta>0$ the choices of $\mu$, then $\kappa$, then $R_0$ ensure
+\[
+ \begin{split}
+    G\ \le\ &(64\gamma+128\gamma/\delta^2)\mathcal S+
+                                           2\delta O_*\\
+             &+\eta(\mathcal S+O_*+G)+O((F_1+r)D),\\
+    D\,\E R_* \ \le\ &\eta\mathcal S+O((F_1+r)D).
+ \end{split}
+\]
+The fixed coefficients still satisfy
+\[
+       4(64\gamma+128\gamma/\delta^2+48\delta)<1/128,
+                       \qquad 192\delta<1 .
+\]
+Apply Lemma~\ref{omission} and \eqref{account} as in Section~\ref{psum}. The strict slack permits $\eta$ small enough. This gives the asserted bound subject to rounding, and completes the argument with power $8/3$.
+
+\newpage
+\section{Covering prices when a threshold is chosen later}\label{cover}
+For $\nu=2$, summing the integral term separately for each price range would lose a logarithm. We exploit a stronger requirement. To choose an expensive arm, the markers must jointly block every cheaper price between that arm and its representative. The following elementary second moment estimate will allow for an adaptive threshold in \eqref{either}.
+
+\begin{lemma}\label{mixed}
+Let $I$ be an interval of length $D_0>0$. Fix finitely many centers $t_i$, each within $4D_0$ of every point of $I$. At each $i$ an independent label determines a possibly empty interval $R_i$ extending left from $t_i$, with
+\[
+       \Prob\{|R_i|\ge v\}\le\lambda_i/v
+           \quad(0<v\le4D_0),\qquad \xi=\sum_i\lambda_i/D_0 .
+\]
+Also allow intervals $E_i(h)$ for nonnegative integers $h$, determined by that same label. Before a deterministic activation index each $E_i$ is empty. From activation it contains $R_i$ and is nondecreasing by inclusion. Activation may never occur. All these maps are fixed in advance and stabilize after finitely many steps. Then
+\[
+   \Prob\left\{\exists h:\ 
+        I\subseteq\bigcup_i (R_i\cup E_i(h)),\quad
+        \left|I\cap\bigcup_i E_i(h)\right|\le D_0/4\right\}
+                  = O(\xi).
+\]
+Here $|\cdot|$ is length. Coverage may ignore a null set and the constant is absolute.
+\end{lemma}
+
+\begin{proof}
+First fix a measurable $T_0\subseteq I$ of length at least $D_0/2$ and consider coverage of $T_0$ by the $R_i$ alone. It suffices to take $0<\xi$ sufficiently small. If $\xi=0$ all lengths $|R_i|$ vanish almost surely.
+
+Delete the finitely many centers and points $z$ where for some $v>0$ the total $\lambda_i$ within distance $v$ of $z$ exceeds $A\xi v$, with $A=24$. The deleted length is at most $6D_0/A$. Indeed take open witnessing intervals, increasing radii slightly if necessary. For any compact subset of the exceptional set take a finite subcover and greedily retain a largest interval, discarding all intersecting ones, until none remain. Tripling each retained interval covers the subset. The retained intervals are disjoint and their radii sum to at most $\sum_i\lambda_i/(A\xi)$. Use inner regularity. Denote the part of $T_0$ left by $G_0$, of length at least $D_0/4$.
+
+\newpage
+At $z\in G_0$, $p_i(z)=\Prob\{z\in R_i\}\le A\xi\le1/2$ by the tail and the weight bound at radius $|t_i-z|$. Thus $P(z)=\Prob\{z\text{ uncovered}\}>0$. Define
+\[
+      Z_0=\int_{G_0}\frac{\one_{\{z\ \mathrm{uncovered}\}}}{P(z)}\,\dd z,
+                  \qquad \E Z_0=|G_0|.
+\]
+For $z<z'$ in $G_0$ a center at or beyond $z'$ covers $z'$ whenever it covers $z$. A center short of $z'$ cannot cover $z'$.
+ Hence by independence
+\[
+  \frac{\Prob\{z,z'\text{ both uncovered}\}}{P(z)P(z')}
+      =\prod_{t_i\ge z'}\frac1{1-p_i(z)}
+      \le\exp\left(c_{16}\xi\left(1+\log\frac{D_0}{z'-z}\right)\right).
+\]
+Indeed sum $2p_i(z)$ over dyadic shells of distance from $z$, ranging from $z'-z$ to $4D_0$. In each shell $[v,2v]$ the sum of $p_i(z)$ is at most $2A\xi$. Integrating over $G_0^2$ gives
+\[
+     \operatorname{Var}(Z_0)
+       \le 2D_0^2\left(\frac{\exp(c_{16}\xi)}{1-c_{16}\xi}-1\right)
+       =O(\xi D_0^2).
+\]
+Chebyshev's inequality gives the fixed-set claim.
+
+\smallskip\noindent
+\emph{Adaptive threshold.}
+Starting with all exceptional intervals empty, process all updates in increasing $h$, in a fixed order within each $h$. Reveal a label at first activation, even if its realized interval is empty. Stop just before accepting the first update that would make the exceptional union inside $I$ longer than $D_0/4$. If all pass, use the final union. Any $h$ in the event of the lemma has its exceptional union contained in this accepted union. The regular intervals of all previously exposed labels are also contained in it.
+
+If the rejected update exposed a fresh label, allow also the strip of length $D_0/8$ just left of its center. The unconditional probability that \emph{any} regular interval exceeds this length is at most $8\xi$. Remove the accepted union and the allowed strip from $I$. What remains has length at least $5D_0/8$. Conditional on the stopped exposure history alone this set is fixed and the unexposed labels retain their independent laws. Indeed the history up to this stop can be tested without those labels. On the event in the lemma outside the long-interval exception the unexposed regular intervals must cover the remaining set. Apply the fixed-set bound conditionally, then add $8\xi$ unconditionally. This avoids conditioning either on the selected $h$ or on absence of long intervals.
+\end{proof}
+
+\newpage
+\section{One charge for an entire hidden gap}\label{coverapply}
+Use the second row $\nu=2$. It remains to prove \eqref{remain2}. Fix the order and the entry history of a late block, before drawing its installation coin. Use the fresh independent labels $U_B$ for possible good origins as in Section~\ref{psum}.
+
+\topic{Static price intervals}
+Consider pairs of restricted admitted cells $A,B$ with $I_B$ properly inside $I_A$. Use the following restrictions, which do not use the fresh labels.
+\begin{enumerate}
+\item $y_A$ follows $I_B$, and at least one own arm of $A$ of price at most one precedes $I_B$. Write $t_{AB}$ for the least price of such an arm.
+\item Every strict ordinary good ancestor of $A$ with price at most $t_{AB}$ has its representative after $I_A$.
+\end{enumerate}
+
+If $B$ supplies a blocking marker for a retained $A$ in \eqref{association}, the reference is exactly $\sigma=t_{AB}$. Indeed $x'$ is an own arm of $A$, all such arms of price at most one are currently available and none lies inside $I_B$. Thus the raw minimum is already attained by the least such price before $I_B$. The second restriction follows from availability and priority since $t_{AB}\le q$. On the simultaneous order event of Lemma~\ref{rank-local}, for every $B$ and every $z$ the static intervals
+\[
+                           [s_A,t_{AB}]
+\]
+contain $z$ with multiplicity $O(L)$. In fact for ordinary $A$ the two restrictions force the very same initial run of representatives for $s_h\le z$, including $A$ itself. At most one chain adds to the count. This uses the order event of the proof of that lemma, including at the right endpoint.
+
+\topic{A strip of prices that must be covered}
+For a retained payment in $A$ with positive gap $\Delta=q-s_A$ take a dyadic $d\le\Delta<2d$. On the interval
+\[
+             I=[s_A+d/2,s_A+d],\qquad D_0=d/2,
+\]
+every price, apart from a possible endpoint, admits an association~\eqref{association}. For this $A,d$ keep only pairs with $d/2\le t_{AB}-s_A\le2d$. They include all needed markers. Each pair permits at most three choices of $d$ and the center $t_{AB}$ is within $4D_0$ of every point of $I$. Thus the list is finite even when rational gaps are very small.
+
+\newpage
+\topic{Two thresholds from a single cut}
+For one such pair write $t=t_{AB}$ and $u_A$ for the cut just after $I_A$. For each dyadic $1\le J\le1+N/C$ use the interval $t\le\beta\le t+w_J$. Throughout it $B$ is a candidate at $u_A$. Define the following deterministic indices, using infinity for a missing minimum.
+\begin{itemize}
+\item $J_R$ is the least $J$ such that $u_A\le u_*(\beta,J)$ on length at least $w_J/2$ in this interval.
+\item $J_E(h)$ is the least $J$ such that $L_{u_A}(\beta)\le h$ on length at least $w_J/2$ there.
+\end{itemize}
+Here $J_E(h)$ is nonincreasing in $h$. For an actual assignment using this pair, take the level $J$ given by $J\le X(t)<2J$. By \eqref{either} one of the two tests holds on at least half of $[t,t+w_J]$ for $h=H_0$. Thus
+\[
+                         \min(J_R,J_E(H_0))\le J .
+\]
+No monotonicity of the safety test in the spatial position is needed.
+
+With $\alpha_J=b/J^{5/4}$ let
+\[
+  D_B(J)=
+  \begin{cases}
+     [t-\alpha_J w_J/U_B,t] & J<\infty,\ U_B\le\alpha_J,\\
+     \varnothing & \text{otherwise}.
+  \end{cases}
+\]
+These sets increase as $J$ decreases. Let $R_B=D_B(J_R)$ and use $E_B(h)=D_B(J_E(h))$ when $J_E(h)$ is finite and at most $J_R$, using the empty set beforehand. The activation index is deterministic.
+ At a blocked price $z$ equation~\eqref{fourth} implies $z\in D_B(J)$, hence $z\in R_B\cup E_B(H_0)$. For $R_B$ the tail hypothesis of Lemma~\ref{mixed} holds with
+\[
+      \lambda_B=\alpha_{J_R}\min(w_{J_R},4D_0)
+\]
+at finite $J_R$ and zero otherwise, by $\Prob\{U_B\le v\}\le v$.
+
+For fixed $A,d$ multiply the gap by the indicator of this scale and exceptional coverage of length at most $D_0/4$. Its expectation is $O(\sum_B\lambda_B)$, since $\Delta<4D_0$. Otherwise pay at most $16$ times the length covered in $I$ by exceptional intervals. We can sum these bounds over $A,d$ without independence across pairs of lists.
+
+\newpage
+\topic{Regular intervals}
+Charge $\lambda_B$ for $J_R=J<\infty$ by integrating $O(\alpha_J\min(1,d/w_J))$ on the qualifying part of $[t,t+w_J]$. This suffices since that part has length at least $w_J/2$.
+
+Fix $\beta,J,B$, writing $w'=w_J$. On the simultaneous order event the sum of $\min(1,d/w')$ here over $A,d$ is $O(L)$. Indeed for $d\le2w'$ the interval $[s_A,t_{AB}]$ has length at least $d/2$ and lies in $[\beta-5w',\beta]$. Integrate the multiplicity bound there and allow the three choices of scale. For $d>2w'$ the common point $\beta-w'$ belongs to every such interval, giving the bound directly.
+
+Since $B$ is counted at $u_*$ on the qualifying part, this gives per block and $J$ at most
+\[
+                   O(\alpha_J L)\int_0^4 \E n_{N,J}(\beta)\,\dd\beta .
+\]
+Use the original round law to pay $K$ on failure of the order event. By \eqref{joint2} and $bL/\gamma_N\le2\kappa/\gamma$, the sum of regular charges is bounded by \eqref{remain2}. This is where covering the strip removed a sum over distances.
+
+\topic{Exceptional intervals}
+For each active exceptional interval with $J_E(H_0)=J$, integrate over the part of $[t,t+w']$ with $L_{u_A}(\beta)\le H_0$. Its length is at least $w'/2$. The charge divided by $w'$ apart from an absolute constant is at most
+\[
+       \min\left(\frac{D_0}{w'},\frac{\alpha_J}{U_B}\right)
+                                     \one_{\{U_B\le\alpha_J\}}.
+\]
+Summing over $A,d$ for fixed $\beta,J,B$ costs $O(L)$ times
+\[
+           f_B=\min\left(\frac2{w'},\frac{\alpha_J}{U_B}\right)
+                                     \one_{\{U_B\le\alpha_J\}}.
+\]
+Indeed use the preceding rank integral for $d\le2w'$, since $f_B\ge1$ on the label event as $w'\le\sqrt2$. For larger $d$ use the common point again. All these $B$ lie in the candidate set of the last cut with $L_u(\beta)\le H_0$.
+
+\newpage
+\topic{Choosing that last cut after seeing the labels}
+Conditional on order and entry history, take fixed $\beta,J$. The $f_B$ are independent, bounded by $2/w'$ and satisfy
+\[
+          \E f_B\le \alpha_J(1+\log(2/w'))=O(\alpha_J L).
+\]
+Indeed the continuous integral is an upper bound for the right-endpoint grid. Apply $e^x\le1+(e-1)x$ at $x=w'f_B/2\in[0,1]$ and use Markov's inequality as in Section~\ref{psum}. Outside probability $O(K^{-6})$, simultaneously for all at most $K+1$ distinct candidate sets,
+\[
+       \sum_{B\ \mathrm{candidate\ at}\ u}f_B
+                  \le O(\alpha_J L L_u(\beta)+L/w').
+\]
+Only now choose the last cut with count at most $H_0$. On the exception the sum is at most $2K/w'$. The resulting estimates are integrated over $\beta$, without requiring the label event to hold uniformly over a continuum.
+
+Multiplying by the rank bound and integrating gives per block and $J$
+\[
+             O\left(\alpha_J L^2(\E A_{T,N}+1)+L^2/w_J\right).
+\]
+Here again a failure of the rank event is paid under the original round law, before conditioning on any block. Sum over dyadic $J$ using $\sum 1/w_J=O(1/a)$. For $\nu=2$ we have $bL^2=\kappa$ and $L^2/a=O(C_N)$. Thus \eqref{localomit} gives
+\[
+                   O\big(\kappa(\E A_T+\log(2K))+F_1\big)
+\]
+per round. This completes \eqref{remain2}. By the common absorption step of Section~\ref{blockomit}, Theorem~\ref{square} follows up to the same finite rounding.
+
+\newpage
+\section{Finite private bits and implementation}\label{finite}
+\topic{Rounding the pilot}
+All the estimates using the pilot were for continuous $Z$. Write $E$ for the graph's full number of edges including source links and let $b_P=\Lg P$ here. Use the left endpoints of a grid with $2^h$ equal cells in $[0,4]$, where
+\[
+               h=2+5b_P+2\lceil\Lg(E+1)\rceil .
+\]
+Use a fresh $h$-bit word on each installation. Couple with a continuous draw by rounding down.
+
+Condition just before drawing $Z$, including the installed $C_{\rm p}$ and $W$. While the two histories have the same physical choices, a change of choice before the next replacement requires crossing a number from the following list, including endpoints.
+\[
+       p_x\quad\text{or}\quad
+           p_x+\sqrt{2C_{\rm p}/(W f)},\qquad
+           x\text{ an arm},\quad 1\le f\le P .
+\]
+To see this, all possible record prices are original arm prices. At $v=Z-m_g$ the two counts in the veto are fixed between such prices when the earlier movements are fixed. The strict size test on $F(v)$ can only change at the displayed square-root values. The comparison with the preliminary cutoff by itself can have no effect on the physical choice without adding an affordable arm. Neither the records nor future choice rules depend on whether a pilot comparison changed the cutoff but left the arm unchanged. This argument is uniform in the subsequent history.
+
+The list has size at most $E(P+1)$. There are at most $K\le P$ actual installations, since a block is entered only when an attempt will be made and there are at most $m+1$ attempts. A conditional union bound over installations, allowing two grid cells per breakpoint, gives probability at most
+\[
+                      2PE(P+1)2^{-h}=O(P^{-2})
+\]
+of any physical difference. On every history $C_{\rm walk}\le6e K D$, so rounding costs $O(D)$ in expectation. In Theorem~\ref{square} expiry only shortens the interval on which a discrepancy could arise. This completes the rounding proofs of Theorems~\ref{main} and~\ref{square} and Corollary~\ref{sharper}.
+
+\topic{Computing availability}
+One shortest-path computation from $t$ after each failed trial supplies all current nominal routes. In \eqref{available}, label components of the original shortest-path tree with the known closures cut out. Aggregate the smallest current distance within each component. These calculations supply a trigger value for each arm, equal to the smallest budget at which it is available. Skip successive empty budgets by comparing their powers with the least trigger. No knowledge of the hidden partition enters the program.
+
+\newpage
+\topic{Scanning the order}
+For either bridge rule the powers of the positive parts needed at all currently available prices can be computed in sorted order. Maintain counts and the first three sums of powers of the recorded minima less than the current price. Expand the squares and cubes. For the additive rule scan the order with a running sum of penalties. The veto sorts pilot records, moving all equal values at once from $I$ to the eligible price range of $F$ and counting for $F$ only those spatially before the first affordable arm.
+
+For $\PiRule$, keep a sorted array of distinct active prices. The intersection of the prices allowed by the markers so far is an initial segment. At a marker with earlier raw minimum $r_g$, ignore the marker when $U_g X(r_g)>b$. Otherwise keep a price $v$ only if
+\[
+         v<r_g,\qquad U_g^2 X(r_g)(r_g-v)^2>b^2 C/N .
+\]
+Shorten the segment from its high end. The total number of price removals in the scan is at most the initial array length. Update the raw minimum at every available arm even when it cannot set $q$. Update $q$ only at a price still in the segment. A second scan finds the first arm within the final cutoff.
+
+For \eqref{fourth} instead ignore the marker when $U_g^4 X_g^5>b^4$. Otherwise keep $v$ only when $v<r_g$ and $U_g^4 X_g^3(r_g-v)^4>b^4(C/N)^2$. The new law of $W$ needs at most $1+\lceil 50L/4\rceil$ bits. Compute $\lceil L^{8/3}\rceil$ by integer cube comparisons with $L^8$.
+
+\topic{Running time}
+The algorithm can use $O((E+|V(G)|)\log(2+E))$ arithmetic operations per attempt for graph and record processing, in addition to the grid calculations. For this deterministic bound sort price and arm-index pairs, assign equal adjacent prices a common rank and store ranks, moments and scores in arrays indexed by arm or rank. The Python implementation uses dictionaries and sets for price lookups. Hash collisions can increase its worst-case comparison count, which remains polynomial.
+
+Use positive integer lengths after scaling by the least common multiple of denominators, with bit length polynomial in the input. The number of scheduled budgets is bounded by a constant times one plus the logarithm of the sum of these lengths. $P$ is linear in the number of links in $H$ up to an additive constant. Hence all powers of $M$ have polynomial bit length.
+
+Marker weights and sums involve products of at most polynomially many polynomial-bit denominators. The means and squared and cubic expressions can be rebuilt directly from the raw observations. They never take powers of recursively transformed scores. Root ceilings for the block sizes need only integer comparisons. The installation, level, label, shift and reversal probabilities use dyadic grids of polynomial bit width. The $\Hi$ thresholds and all pilot tests are rational comparisons. For \eqref{add-tau} test positive differences from $q$ against $b_0$ and their squares against $C X(q)/n_0$. This proves worst-case polynomial bit complexity. Exact powers on large maps may still be expensive.
+
+\newpage
+\section{Reproducibility and limits}\label{checks}
+The program in \code{ctp/cells.py} provides the three explicit rules of Theorem~\ref{main}. Set \code{mode} to \code{history}, \code{additive} (default) or \code{prefix}. The last uses the explicit \eqref{prefix-param}. Corollary~\ref{sharper} and Theorem~\ref{square} use asymptotic choices of sufficiently small and large fixed constants. The program and the tests below cover the three explicit rules only. \code{ctp/cell_graph.py} builds both fixed trees, computes current eligibility and moves on actual physical links. Supply exactly the visible closed incident IDs in \code{source_closed} at departure. Subsequent movement returns an observation on each attempted step. A closed edge costs zero to observe. Deleting a subsequent failed edge does not change the graph data seen by another run.
+
+\topic{Independent finite evaluation}
+Run the following from the project directory using Python 3.
+\begin{quote}\small\ttfamily
+python3 -B -m unittest discover -s tests -p 'test\_cells*.py'\\
+python3 -B -m checks.cells\_audit
+\end{quote}
+The tests include thresholds separated by rational differences as small as $2^{-200}$, changes to the available prefix, repeated nonbridge failures, a freshly formed bridge, clocks across blocks, installed and retained pilots, and replay of movements. Large-index arithmetic fixtures are synthetic states. We do not claim that those exact states are reachable on the sample graphs.
+
+The second command runs a separate specification using edge erasure for bridge tests, Bellman relaxation for distances, component searches and direct price formulas. It compares all word widths, order and pricing notes, attempted physical steps and terminal outcomes. Its worlds include all $3^6$ assignments of absent, open or closed to the possible edges of a fixed four-vertex instance, 2,600 generated rational multigraphs and 130 star fixtures. Each world runs once per rule, with random tapes biased on purpose towards unusual branches.
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{\hspace{1cm}}lr@{}}
+\toprule
+\textbf{Execution check}&\textbf{Count}&\textbf{Event}&\textbf{Count}\\
+\midrule
+Runs &10,377&Reached target&7,053\\
+Attempted steps &70,370&No surviving route&3,324\\
+Private words &74,992&Current bridge failures&11,386\\
+Trace notes &87,729&Current nonbridge failures&7,649\\
+\bottomrule
+\end{tabular}
+\end{center}
+All comparisons agreed. The tapes exercised 4,135 pilot increases that changed an arm and 1,545 vetoes preventing a change. The outcome counts describe test coverage. They cannot be used to estimate the expected ratio. Worlds without a surviving route test error handling outside the theorem's assumptions.
+
+\newpage
+\section*{References and scope}
+\small
+\noindent\bibl{1} S. Westphal. \href{https://doi.org/10.1016/j.ipl.2007.10.004}{A note on the $k$-Canadian traveller problem}. \emph{Information Processing Letters} 106(3), 87-89, 2008.\par
+\smallskip
+\noindent\bibl{2} M. Bender and S. Westphal. \href{https://doi.org/10.1007/s10878-013-9634-8}{An optimal randomized online algorithm for the $k$-Canadian Traveller Problem on node-disjoint paths}. \emph{Journal of Combinatorial Optimization} 30(1), 87-96, 2015.\par
+\smallskip
+\noindent\bibl{3} D. Shiri and F. S. Salman. \href{https://doi.org/10.1007/s10878-019-00378-1}{On the randomized online strategies for the $k$-Canadian traveler problem}. \emph{Journal of Combinatorial Optimization} 38(1), 254-267, 2019.\par
+\smallskip
+\noindent\bibl{4} \emph{The cost of unequal routes in tree search}. Companion preprint, Theorem~1. Included as \code{trees.pdf}.\par
+\smallskip
+\noindent\bibl{5} \emph{Using failure histories in series-parallel travel}. Companion preprint. Included as \code{history.pdf}.\par
+\normalsize
+
+\topic{Scope}
+This is an offline mathematical model. The open route promise, fixed physical statuses, known lengths, undirected travel and unrestricted retracing are important assumptions. A low value of $r$ need not be known in advance, and the traveller does not infer it beforehand. In a setting with total budget $k$, the only general bound on $r$ from that datum alone is $r\le k$. The example on page two shows a reason to seek a different algorithm for that setting.
+
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) developed the strategies and arguments and produced the implementation and checks. Separate AI passes contributed the history estimate, shortest-path tree availability, prefix marker rule, logarithmic refinements and adversarial checks. The prior tree and series-parallel arguments \bibl{4,5} motivated the pilot and history methods. These are preprints awaiting independent human review. No priority claim is made.
+\end{document}

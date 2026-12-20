@@ -1,0 +1,490 @@
+{
+  "1306": {
+    "calls": 1542,
+    "labels_built": 11,
+    "python_crosschecks": 1,
+    "replayed": 9018,
+    "rows": 660,
+    "seconds": 5.19
+  },
+  "3594": {
+    "calls": 1493,
+    "labels_built": 27,
+    "python_crosschecks": 1,
+    "replayed": 9067,
+    "rows": 660,
+    "seconds": 6.78
+  },
+  "3837": {
+    "calls": 1504,
+    "labels_built": 27,
+    "python_crosschecks": 1,
+    "replayed": 9056,
+    "rows": 660,
+    "seconds": 6.85
+  },
+  "4399": {
+    "calls": 2112,
+    "labels_built": 53,
+    "python_crosschecks": 1,
+    "replayed": 8448,
+    "rows": 660,
+    "seconds": 12.95
+  },
+  "5256": {
+    "calls": 1767,
+    "labels_built": 28,
+    "python_crosschecks": 1,
+    "replayed": 8793,
+    "rows": 660,
+    "seconds": 8.63
+  },
+  "5627": {
+    "calls": 1598,
+    "labels_built": 28,
+    "python_crosschecks": 1,
+    "replayed": 8962,
+    "rows": 660,
+    "seconds": 9.1
+  },
+  "7644": {
+    "calls": 1793,
+    "labels_built": 23,
+    "python_crosschecks": 1,
+    "replayed": 8767,
+    "rows": 660,
+    "seconds": 8.4
+  },
+  "9047": {
+    "calls": 1521,
+    "labels_built": 43,
+    "python_crosschecks": 1,
+    "replayed": 9039,
+    "rows": 660,
+    "seconds": 10.75
+  },
+  "12983": {
+    "calls": 1738,
+    "labels_built": 40,
+    "python_crosschecks": 1,
+    "replayed": 8822,
+    "rows": 660,
+    "seconds": 8.65
+  },
+  "14166": {
+    "calls": 1523,
+    "labels_built": 16,
+    "python_crosschecks": 1,
+    "replayed": 9037,
+    "rows": 660,
+    "seconds": 6.35
+  },
+  "16657": {
+    "calls": 1520,
+    "labels_built": 59,
+    "python_crosschecks": 1,
+    "replayed": 9040,
+    "rows": 660,
+    "seconds": 11.2
+  },
+  "17512": {
+    "calls": 2415,
+    "labels_built": 86,
+    "python_crosschecks": 1,
+    "replayed": 8145,
+    "rows": 660,
+    "seconds": 13.43
+  },
+  "20935": {
+    "calls": 1772,
+    "labels_built": 24,
+    "python_crosschecks": 1,
+    "replayed": 8788,
+    "rows": 660,
+    "seconds": 8.68
+  },
+  "20949": {
+    "calls": 1770,
+    "labels_built": 24,
+    "python_crosschecks": 1,
+    "replayed": 8790,
+    "rows": 660,
+    "seconds": 9.05
+  },
+  "24009": {
+    "calls": 1438,
+    "labels_built": 16,
+    "python_crosschecks": 1,
+    "replayed": 9122,
+    "rows": 660,
+    "seconds": 6.21
+  },
+  "24136": {
+    "calls": 1418,
+    "labels_built": 25,
+    "python_crosschecks": 1,
+    "replayed": 9142,
+    "rows": 660,
+    "seconds": 6.06
+  },
+  "25728": {
+    "calls": 2009,
+    "labels_built": 55,
+    "python_crosschecks": 1,
+    "replayed": 8551,
+    "rows": 660,
+    "seconds": 14.6
+  },
+  "26343": {
+    "calls": 2019,
+    "labels_built": 55,
+    "python_crosschecks": 1,
+    "replayed": 8541,
+    "rows": 660,
+    "seconds": 14.78
+  },
+  "26624": {
+    "calls": 2026,
+    "labels_built": 55,
+    "python_crosschecks": 1,
+    "replayed": 8534,
+    "rows": 660,
+    "seconds": 15.16
+  },
+  "27209": {
+    "calls": 1984,
+    "labels_built": 55,
+    "python_crosschecks": 1,
+    "replayed": 8576,
+    "rows": 660,
+    "seconds": 14.51
+  },
+  "29208": {
+    "calls": 1692,
+    "labels_built": 40,
+    "python_crosschecks": 1,
+    "replayed": 8868,
+    "rows": 660,
+    "seconds": 9.06
+  },
+  "30103": {
+    "calls": 1692,
+    "labels_built": 40,
+    "python_crosschecks": 1,
+    "replayed": 8868,
+    "rows": 660,
+    "seconds": 10.26
+  },
+  "32527": {
+    "calls": 2100,
+    "labels_built": 94,
+    "python_crosschecks": 1,
+    "replayed": 8460,
+    "rows": 660,
+    "seconds": 17.23
+  },
+  "34216": {
+    "calls": 1566,
+    "labels_built": 36,
+    "python_crosschecks": 1,
+    "replayed": 8994,
+    "rows": 660,
+    "seconds": 11.01
+  },
+  "34443": {
+    "calls": 1501,
+    "labels_built": 65,
+    "python_crosschecks": 1,
+    "replayed": 9059,
+    "rows": 660,
+    "seconds": 12.73
+  },
+  "34536": {
+    "calls": 1511,
+    "labels_built": 33,
+    "python_crosschecks": 1,
+    "replayed": 9049,
+    "rows": 660,
+    "seconds": 10.24
+  },
+  "37060": {
+    "calls": 1476,
+    "labels_built": 33,
+    "python_crosschecks": 1,
+    "replayed": 9084,
+    "rows": 660,
+    "seconds": 9.46
+  },
+  "38294": {
+    "calls": 1484,
+    "labels_built": 53,
+    "python_crosschecks": 1,
+    "replayed": 9076,
+    "rows": 660,
+    "seconds": 11.34
+  },
+  "38500": {
+    "calls": 1510,
+    "labels_built": 33,
+    "python_crosschecks": 1,
+    "replayed": 9050,
+    "rows": 660,
+    "seconds": 9.63
+  },
+  "39581": {
+    "calls": 1471,
+    "labels_built": 27,
+    "python_crosschecks": 1,
+    "replayed": 9089,
+    "rows": 660,
+    "seconds": 8.85
+  },
+  "45517": {
+    "calls": 1592,
+    "labels_built": 25,
+    "python_crosschecks": 1,
+    "replayed": 8968,
+    "rows": 660,
+    "seconds": 8.58
+  },
+  "49441": {
+    "calls": 1744,
+    "labels_built": 24,
+    "python_crosschecks": 1,
+    "replayed": 8816,
+    "rows": 660,
+    "seconds": 9.42
+  },
+  "49528": {
+    "calls": 2384,
+    "labels_built": 47,
+    "python_crosschecks": 1,
+    "replayed": 8176,
+    "rows": 660,
+    "seconds": 10.91
+  },
+  "49781": {
+    "calls": 1611,
+    "labels_built": 26,
+    "python_crosschecks": 1,
+    "replayed": 8949,
+    "rows": 660,
+    "seconds": 9.55
+  },
+  "50861": {
+    "calls": 2081,
+    "labels_built": 78,
+    "python_crosschecks": 1,
+    "replayed": 8479,
+    "rows": 660,
+    "seconds": 17.3
+  },
+  "50955": {
+    "calls": 1425,
+    "labels_built": 24,
+    "python_crosschecks": 1,
+    "replayed": 9135,
+    "rows": 660,
+    "seconds": 9.01
+  },
+  "51048": {
+    "calls": 1531,
+    "labels_built": 65,
+    "python_crosschecks": 1,
+    "replayed": 9029,
+    "rows": 660,
+    "seconds": 13.51
+  },
+  "51482": {
+    "calls": 1767,
+    "labels_built": 36,
+    "python_crosschecks": 1,
+    "replayed": 8793,
+    "rows": 660,
+    "seconds": 11.22
+  },
+  "51487": {
+    "calls": 1733,
+    "labels_built": 36,
+    "python_crosschecks": 1,
+    "replayed": 8827,
+    "rows": 660,
+    "seconds": 11.32
+  },
+  "51489": {
+    "calls": 1684,
+    "labels_built": 36,
+    "python_crosschecks": 1,
+    "replayed": 8876,
+    "rows": 660,
+    "seconds": 10.88
+  },
+  "51490": {
+    "calls": 1641,
+    "labels_built": 36,
+    "python_crosschecks": 1,
+    "replayed": 8919,
+    "rows": 660,
+    "seconds": 10.53
+  },
+  "51492": {
+    "calls": 1643,
+    "labels_built": 36,
+    "python_crosschecks": 1,
+    "replayed": 8917,
+    "rows": 660,
+    "seconds": 10.32
+  },
+  "51501": {
+    "calls": 1683,
+    "labels_built": 36,
+    "python_crosschecks": 1,
+    "replayed": 8877,
+    "rows": 660,
+    "seconds": 10.17
+  },
+  "51505": {
+    "calls": 1680,
+    "labels_built": 36,
+    "python_crosschecks": 1,
+    "replayed": 8880,
+    "rows": 660,
+    "seconds": 10.05
+  },
+  "51506": {
+    "calls": 1644,
+    "labels_built": 36,
+    "python_crosschecks": 1,
+    "replayed": 8916,
+    "rows": 660,
+    "seconds": 9.93
+  },
+  "51851": {
+    "calls": 1566,
+    "labels_built": 28,
+    "python_crosschecks": 1,
+    "replayed": 8994,
+    "rows": 660,
+    "seconds": 8.57
+  },
+  "53179": {
+    "calls": 1515,
+    "labels_built": 65,
+    "python_crosschecks": 1,
+    "replayed": 9045,
+    "rows": 660,
+    "seconds": 13.28
+  },
+  "53643": {
+    "calls": 2110,
+    "labels_built": 85,
+    "python_crosschecks": 1,
+    "replayed": 8450,
+    "rows": 660,
+    "seconds": 17.27
+  },
+  "54385": {
+    "calls": 1470,
+    "labels_built": 25,
+    "python_crosschecks": 1,
+    "replayed": 9090,
+    "rows": 660,
+    "seconds": 6.43
+  },
+  "55649": {
+    "calls": 1793,
+    "labels_built": 27,
+    "python_crosschecks": 1,
+    "replayed": 8767,
+    "rows": 660,
+    "seconds": 10.9
+  },
+  "58375": {
+    "calls": 1435,
+    "labels_built": 25,
+    "python_crosschecks": 1,
+    "replayed": 9125,
+    "rows": 660,
+    "seconds": 7.1
+  },
+  "59023": {
+    "calls": 1545,
+    "labels_built": 59,
+    "python_crosschecks": 1,
+    "replayed": 9015,
+    "rows": 660,
+    "seconds": 11.73
+  },
+  "59516": {
+    "calls": 2459,
+    "labels_built": 86,
+    "python_crosschecks": 1,
+    "replayed": 8101,
+    "rows": 660,
+    "seconds": 12.83
+  },
+  "59568": {
+    "calls": 1697,
+    "labels_built": 30,
+    "python_crosschecks": 1,
+    "replayed": 8863,
+    "rows": 660,
+    "seconds": 7.65
+  },
+  "59625": {
+    "calls": 1999,
+    "labels_built": 55,
+    "python_crosschecks": 1,
+    "replayed": 8561,
+    "rows": 660,
+    "seconds": 12.86
+  },
+  "59869": {
+    "calls": 1785,
+    "labels_built": 37,
+    "python_crosschecks": 1,
+    "replayed": 8775,
+    "rows": 660,
+    "seconds": 8.35
+  },
+  "59870": {
+    "calls": 1548,
+    "labels_built": 41,
+    "python_crosschecks": 1,
+    "replayed": 9012,
+    "rows": 660,
+    "seconds": 8.43
+  },
+  "60114": {
+    "calls": 1685,
+    "labels_built": 30,
+    "python_crosschecks": 1,
+    "replayed": 8875,
+    "rows": 660,
+    "seconds": 6.61
+  },
+  "60892": {
+    "calls": 1682,
+    "labels_built": 38,
+    "python_crosschecks": 1,
+    "replayed": 8878,
+    "rows": 660,
+    "seconds": 5.91
+  },
+  "60986": {
+    "calls": 2171,
+    "labels_built": 25,
+    "python_crosschecks": 1,
+    "replayed": 8389,
+    "rows": 660,
+    "seconds": 5.38
+  },
+  "61363": {
+    "calls": 2797,
+    "labels_built": 260,
+    "python_crosschecks": 1,
+    "replayed": 7763,
+    "rows": 660,
+    "seconds": 24.78
+  }
+}

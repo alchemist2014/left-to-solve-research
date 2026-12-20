@@ -1,0 +1,48 @@
+\ProvidesPackage{research}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage[sc]{mathpazo}
+\RequirePackage[scale=.91]{tgheros}
+\RequirePackage{microtype}
+\RequirePackage[letterpaper,top=0.97in,bottom=0.96in,left=1.06in,right=1.06in,headheight=16pt,headsep=18pt]{geometry}
+\RequirePackage{booktabs,graphicx,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\RequirePackage{titlesec,enumitem,fancyhdr}
+\RequirePackage[hyphens]{url}
+\RequirePackage[colorlinks=true,allcolors=Ocean,pdfauthor={alchemist2014}]{hyperref}
+\RequirePackage{bookmark}
+\definecolor{Ocean}{HTML}{006458}
+\definecolor{Night}{HTML}{162D40}
+\definecolor{Clay}{HTML}{983A21}
+\definecolor{Slate}{HTML}{426071}
+\definecolor{Mist}{HTML}{EAF4F1}
+\setlist{itemsep=3pt,topsep=4pt,parsep=0pt,leftmargin=1.8em}
+\setlength\parindent{1em}
+\setlength\parskip{2pt}
+\setlength\emergencystretch{2em}
+\linespread{1.035}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\textcolor{Ocean}{\shorttitle}}
+\fancyhead[R]{\sffamily\footnotesize\textcolor{Slate}{RESEARCH PREPRINT\quad /\quad 20 DEC 2026}}
+\fancyfoot[L]{\sffamily\footnotesize\textcolor{Slate}{alchemist2014\enspace $\cdot$\enspace Independent human review unconfirmed}}
+\fancyfoot[R]{\sffamily\small\bfseries\textcolor{Night}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\titleformat{\section}{\sffamily\large\bfseries\color{Night}}{\color{Ocean}\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{Ocean}}{\thesubsection}{0.75em}{}
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\newcommand{\front}[2]{{\par\noindent\color{Night}\sffamily\bfseries\fontsize{25pt}{28pt}\selectfont #1\par}\medskip
+\noindent\textcolor{Ocean}{\rule{.09\linewidth}{2pt}}\par\smallskip
+{\noindent\textbf{Abstract.} #2\par}\medskip}
+\newtheoremstyle{core}{7pt}{7pt}{\normalfont}{}{\color{Ocean}\bfseries}{.}{.5em}{}
+\theoremstyle{core}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\topic}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\raggedbottom

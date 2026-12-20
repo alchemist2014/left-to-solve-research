@@ -1,0 +1,53 @@
+{
+  "dependencies": {
+    "Deadline.Plan.follow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Deadline.Plan.success": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Deadline.Reached.grow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Deadline.Recovery.earlier": [],
+    "Deadline.Trace.compress": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Deadline.Trace.prepay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Deadline.Trace.tree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Deadline.charge_subset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Deadline.hidden": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Deadline.path_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "sha256": "700e928e26de7985988172cd706491b087ca5304d11f2d60b69de9bdef3e7196",
+  "source": "Deadline.lean",
+  "toolchain": "leanprover/lean4:v4.33.1"
+}

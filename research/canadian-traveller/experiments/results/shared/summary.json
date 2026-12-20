@@ -1,0 +1,811 @@
+{
+  "index": {
+    "chains": {
+      "chains_sha256": "324b8957449ca396178ef0c5448b3c1c3d09320c274bca064f774e6f8750dbe0",
+      "edges": 94259,
+      "macro_sha256": "402de5b6364abcd966883f05d79d48c9afda2624f80b9c0a826887ada0022811",
+      "max_chain_segments": 421,
+      "neither_direction": 3,
+      "one_way": 14448,
+      "raw_edges": 1019101,
+      "raw_sha256": "1e662844c85f1a592d7b4c20fb31bfa671217f1cc1de7399623a1f310cd34f78",
+      "raw_vertices": 984579,
+      "retained_segments": 572680,
+      "sites": 61,
+      "sites_sha256": "c42dcb932e2f4f6edbe30be398d81e4e7f13cfbf1d92fd8caf53b403bb366e53",
+      "two_way": 79808,
+      "vertices": 61067,
+      "vertices_sha256": "86993de71812d521934f8dd4dc9618bf1057ac1d90edf99669cdd4b86073de3c"
+    },
+    "changed_edges": 770331,
+    "directions": 174064,
+    "exported": "608c73da237f60bab08482f8e69c07e4f71d3d26f9422b0060abfc6968806c20",
+    "index": "1fc808e284b741ae62dfc202b0e0cf71ff253d568758be806d3d4716bf4be8f9",
+    "inputs": {
+      "exported": "608c73da237f60bab08482f8e69c07e4f71d3d26f9422b0060abfc6968806c20",
+      "protocol": "0dbb60f8d26a9448ad8ab4d7c25233bb7495983d1ff32d0b13cb341976652db7",
+      "raw.json": "c270df901f81aae772e54479aa95b29988be76adb099adefcc1bf29004a7c1e9",
+      "raw.txt": "1e662844c85f1a592d7b4c20fb31bfa671217f1cc1de7399623a1f310cd34f78",
+      "sources": {
+        "ctp/fast_deadline.py": "92ca0f564fda82441981e591231b642c0c716a007501f8ace3c44d9c312b9a1c",
+        "ctp/graph.py": "50f353fe5a81264a26415e08603d31ea8df65283b7b2503bbd02d3193d667e33",
+        "ctp/mandatory.py": "4b9f73f435bee78b87f3854d3df56c80739670826fca75e1b02bfd814ec6ea3e",
+        "experiments/deadline_roads.py": "613e6d0a25e368ee7e1fba565e7ba24dfc3d62aa12b30ad0e266923b7cd0c2eb",
+        "experiments/raw.py": "f9fe3aa2838e8f78428784698e249c74c7c02b95d306ed582c72698857f25354",
+        "experiments/shared_audit/reference.py": "c58055218fde1da9bf152b7f7158d0fe5022452401bf46a351720de46aa1b7a5"
+      }
+    },
+    "mandatory_steps": 24627,
+    "pairs": 3660,
+    "sites": [
+      1306,
+      3594,
+      3837,
+      4399,
+      5256,
+      5627,
+      7644,
+      9047,
+      12983,
+      14166,
+      16657,
+      17512,
+      20935,
+      20949,
+      24009,
+      24136,
+      25728,
+      26343,
+      26624,
+      27209,
+      29208,
+      30103,
+      32527,
+      34216,
+      34443,
+      34536,
+      37060,
+      38294,
+      38500,
+      39581,
+      45517,
+      49441,
+      49528,
+      49781,
+      50861,
+      50955,
+      51048,
+      51482,
+      51487,
+      51489,
+      51490,
+      51492,
+      51501,
+      51505,
+      51506,
+      51851,
+      53179,
+      53643,
+      54385,
+      55649,
+      58375,
+      59023,
+      59516,
+      59568,
+      59625,
+      59869,
+      59870,
+      60114,
+      60892,
+      60986,
+      61363
+    ]
+  },
+  "inputs": {
+    "archives": {
+      "budgets-original": "3d36e4f244884db13f5172acf5f42b5c270e1570440ddc6f20118eb994ce2cd3",
+      "intervals": "4e468b707e7a90ec26429c5a1f1fffe5232dce4cb5d0e92e99e380427053e256"
+    },
+    "baseline": "e6028400ac39d15d59ff8038d94e037ff462e8c4e30e6f673319ac986a06a3c9"
+  },
+  "optima": {
+    "100m": 304,
+    "250m": 188,
+    "500m": 156,
+    "full": 133,
+    "individual": 533
+  },
+  "panels": {
+    "100m-dedup": {
+      "counts": {
+        "clauses": 0,
+        "failed": 0,
+        "labels": 21138874,
+        "literals": 0,
+        "plans": 1,
+        "positions": 7983730,
+        "reports": 469,
+        "required": 77129,
+        "steps": 1087550,
+        "trips": 3660
+      },
+      "digest": "af5c33d97a3043982326ba9eb69130d3baccc596c05be8de52c3ffc27e35bbe2",
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 69.23105,
+        "max_ratio": 1.9455461768711446,
+        "mean_extra_km": 12.25449494535519,
+        "mean_ratio": 1.1980189924980935,
+        "p95_extra_km": 33.04595,
+        "p95_ratio": 1.5040809445759322,
+        "shortest": 120,
+        "sum_clear_cm": 29545853097,
+        "sum_direct_cm": 25060707947
+      },
+      "rule": "100m"
+    },
+    "100m-plan": {
+      "counts": {
+        "clauses": 0,
+        "failed": 0,
+        "labels": 21914023,
+        "literals": 0,
+        "plans": 1,
+        "positions": 8215552,
+        "reports": 304,
+        "required": 73043,
+        "steps": 1076817,
+        "trips": 3660
+      },
+      "digest": "ae1fbf9b45d45f3ad64085b3a4dae0aa1dc66ffc19b3cd076aa3ef6bf2acd687",
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 72.91683,
+        "max_ratio": 1.970804305320906,
+        "mean_extra_km": 13.219556483606558,
+        "mean_ratio": 1.2230913015346196,
+        "p95_extra_km": 34.96749,
+        "p95_ratio": 1.5420377158564507,
+        "shortest": 119,
+        "sum_clear_cm": 29899065620,
+        "sum_direct_cm": 25060707947
+      },
+      "rule": "100m"
+    },
+    "100m-regroup": {
+      "counts": {
+        "clauses": 0,
+        "failed": 0,
+        "labels": 21138874,
+        "literals": 0,
+        "plans": 1,
+        "positions": 7983730,
+        "reports": 449,
+        "required": 77129,
+        "steps": 1087550,
+        "trips": 3660
+      },
+      "digest": "30e438637f8264abcb2d27bb4bb9980775483ab838fbb2f5bbe6d8c10a7c5be6",
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 69.23105,
+        "max_ratio": 1.9455461768711446,
+        "mean_extra_km": 12.25449494535519,
+        "mean_ratio": 1.1980189924980935,
+        "p95_extra_km": 33.04595,
+        "p95_ratio": 1.5040809445759322,
+        "shortest": 120,
+        "sum_clear_cm": 29545853097,
+        "sum_direct_cm": 25060707947
+      },
+      "rule": "100m"
+    },
+    "250m-dedup": {
+      "counts": {
+        "clauses": 0,
+        "failed": 0,
+        "labels": 21292600,
+        "literals": 0,
+        "plans": 1,
+        "positions": 7988692,
+        "reports": 349,
+        "required": 96415,
+        "steps": 1094709,
+        "trips": 3660
+      },
+      "digest": "d05d597987278faddcd2a97bacf437a906dfb517127860c3e21bac65f9c7ebc8",
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 71.80362,
+        "max_ratio": 1.8488866216889392,
+        "mean_extra_km": 12.392795450819673,
+        "mean_ratio": 1.1939709832999272,
+        "p95_extra_km": 33.61926,
+        "p95_ratio": 1.479354900363139,
+        "shortest": 153,
+        "sum_clear_cm": 29596471082,
+        "sum_direct_cm": 25060707947
+      },
+      "rule": "250m"
+    },
+    "250m-plan": {
+      "counts": {
+        "clauses": 0,
+        "failed": 0,
+        "labels": 22056609,
+        "literals": 0,
+        "plans": 1,
+        "positions": 8232748,
+        "reports": 188,
+        "required": 70659,
+        "steps": 1074266,
+        "trips": 3660
+      },
+      "digest": "d04071da1ed0f97fb02d2c636b79f318aa09bd1d79763cd6e627facbc563b0df",
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 72.91683,
+        "max_ratio": 1.9648655997513984,
+        "mean_extra_km": 13.290970262295081,
+        "mean_ratio": 1.2219093203943323,
+        "p95_extra_km": 35.05804,
+        "p95_ratio": 1.5507717454854733,
+        "shortest": 122,
+        "sum_clear_cm": 29925203063,
+        "sum_direct_cm": 25060707947
+      },
+      "rule": "250m"
+    },
+    "250m-regroup": {
+      "counts": {
+        "clauses": 0,
+        "failed": 0,
+        "labels": 21292600,
+        "literals": 0,
+        "plans": 1,
+        "positions": 7988692,
+        "reports": 324,
+        "required": 96415,
+        "steps": 1094709,
+        "trips": 3660
+      },
+      "digest": "ac551248b7c042e83a00e86509b4061b4bf875836e39a80313c582dfccee5623",
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 71.80362,
+        "max_ratio": 1.8488866216889392,
+        "mean_extra_km": 12.392795450819673,
+        "mean_ratio": 1.1939709832999272,
+        "p95_extra_km": 33.61926,
+        "p95_ratio": 1.479354900363139,
+        "shortest": 153,
+        "sum_clear_cm": 29596471082,
+        "sum_direct_cm": 25060707947
+      },
+      "rule": "250m"
+    },
+    "500m-dedup": {
+      "counts": {
+        "clauses": 0,
+        "failed": 0,
+        "labels": 21107932,
+        "literals": 0,
+        "plans": 1,
+        "positions": 8449064,
+        "reports": 287,
+        "required": 83208,
+        "steps": 1010790,
+        "trips": 3660
+      },
+      "digest": "562a11a6bb0fce168ce09fe493a2246c49754aeced659b4d251fb3bfdab9d1f3",
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 74.37978,
+        "max_ratio": 1.8216854401258173,
+        "mean_extra_km": 12.662605352459016,
+        "mean_ratio": 1.1961537098186292,
+        "p95_extra_km": 33.30748,
+        "p95_ratio": 1.4829154128620927,
+        "shortest": 153,
+        "sum_clear_cm": 29695221506,
+        "sum_direct_cm": 25060707947
+      },
+      "rule": "500m"
+    },
+    "500m-plan": {
+      "counts": {
+        "clauses": 0,
+        "failed": 0,
+        "labels": 21837072,
+        "literals": 0,
+        "plans": 1,
+        "positions": 8356514,
+        "reports": 156,
+        "required": 98173,
+        "steps": 1053894,
+        "trips": 3660
+      },
+      "digest": "abefabe4ba7a5ff8ca42637d895d85d7528b6c52f64a3d9683eea61da328ccad",
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 72.91683,
+        "max_ratio": 1.9648655997513984,
+        "mean_extra_km": 13.387076699453551,
+        "mean_ratio": 1.2244521286095236,
+        "p95_extra_km": 35.29582,
+        "p95_ratio": 1.553594229046067,
+        "shortest": 111,
+        "sum_clear_cm": 29960378019,
+        "sum_direct_cm": 25060707947
+      },
+      "rule": "500m"
+    },
+    "500m-regroup": {
+      "counts": {
+        "clauses": 0,
+        "failed": 0,
+        "labels": 21107932,
+        "literals": 0,
+        "plans": 1,
+        "positions": 8449064,
+        "reports": 255,
+        "required": 83208,
+        "steps": 1010790,
+        "trips": 3660
+      },
+      "digest": "b3c649d05bd5d7961de60e96734c39d7c7f2262a013b4015108ec983d3da6ad0",
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 74.37978,
+        "max_ratio": 1.8216854401258173,
+        "mean_extra_km": 12.662605352459016,
+        "mean_ratio": 1.1961537098186292,
+        "p95_extra_km": 33.30748,
+        "p95_ratio": 1.4829154128620927,
+        "shortest": 153,
+        "sum_clear_cm": 29695221506,
+        "sum_direct_cm": 25060707947
+      },
+      "rule": "500m"
+    },
+    "full-dedup": {
+      "counts": {
+        "clauses": 0,
+        "failed": 0,
+        "labels": 20644724,
+        "literals": 0,
+        "plans": 1,
+        "positions": 8131569,
+        "reports": 290,
+        "required": 127829,
+        "steps": 1035355,
+        "trips": 3660
+      },
+      "digest": "a0c77b418546cc5c1396cca48fe567ffc03457e492c4f36e61a615d2fbe731e9",
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 72.17622,
+        "max_ratio": 1.7498027130581957,
+        "mean_extra_km": 12.054265393442623,
+        "mean_ratio": 1.1889765968275803,
+        "p95_extra_km": 31.88564,
+        "p95_ratio": 1.4752565020055686,
+        "shortest": 151,
+        "sum_clear_cm": 29472569081,
+        "sum_direct_cm": 25060707947
+      },
+      "rule": "full"
+    },
+    "full-plan": {
+      "counts": {
+        "clauses": 0,
+        "failed": 0,
+        "labels": 22050665,
+        "literals": 0,
+        "plans": 1,
+        "positions": 8378777,
+        "reports": 133,
+        "required": 116385,
+        "steps": 1035301,
+        "trips": 3660
+      },
+      "digest": "1569829c7b112b2fefebb991e5b9345c4f6f1f347f20f78b183cc55d8438f0ca",
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 73.80779,
+        "max_ratio": 1.9262288296466303,
+        "mean_extra_km": 13.600083677595629,
+        "mean_ratio": 1.2318778993885877,
+        "p95_extra_km": 35.92741,
+        "p95_ratio": 1.5670311497220304,
+        "shortest": 113,
+        "sum_clear_cm": 30038338573,
+        "sum_direct_cm": 25060707947
+      },
+      "rule": "full"
+    },
+    "full-regroup": {
+      "counts": {
+        "clauses": 0,
+        "failed": 0,
+        "labels": 20644724,
+        "literals": 0,
+        "plans": 1,
+        "positions": 8131569,
+        "reports": 244,
+        "required": 127829,
+        "steps": 1035355,
+        "trips": 3660
+      },
+      "digest": "667e7f911ff831e3e788f57742a26de96f4c836f25f21321c4080fe23802d37a",
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 72.17622,
+        "max_ratio": 1.7498027130581957,
+        "mean_extra_km": 12.054265393442623,
+        "mean_ratio": 1.1889765968275803,
+        "p95_extra_km": 31.88564,
+        "p95_ratio": 1.4752565020055686,
+        "shortest": 151,
+        "sum_clear_cm": 29472569081,
+        "sum_direct_cm": 25060707947
+      },
+      "rule": "full"
+    },
+    "individual-dedup": {
+      "counts": {
+        "clauses": 0,
+        "failed": 0,
+        "labels": 22204839,
+        "literals": 0,
+        "plans": 1,
+        "positions": 7975779,
+        "reports": 747,
+        "required": 67443,
+        "steps": 1093444,
+        "trips": 3660
+      },
+      "digest": "d818b6365e2641f03ca6a38cb228a1d98fd713aa7ae3ecab3bb2fd82196c149b",
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 71.80362,
+        "max_ratio": 1.9559363141897148,
+        "mean_extra_km": 12.759453385245902,
+        "mean_ratio": 1.2029919293994549,
+        "p95_extra_km": 32.69295,
+        "p95_ratio": 1.4962938818613167,
+        "shortest": 147,
+        "sum_clear_cm": 29730667886,
+        "sum_direct_cm": 25060707947
+      },
+      "rule": "individual"
+    },
+    "individual-plan": {
+      "counts": {
+        "clauses": 0,
+        "failed": 0,
+        "labels": 22797973,
+        "literals": 0,
+        "plans": 1,
+        "positions": 8202697,
+        "reports": 533,
+        "required": 58694,
+        "steps": 1088221,
+        "trips": 3660
+      },
+      "digest": "788184ac33cf815bddd111cefe4afdc6ccd155d4da8ceb32747eca13c40755a1",
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 72.91683,
+        "max_ratio": 1.9803011772107617,
+        "mean_extra_km": 13.517281418032788,
+        "mean_ratio": 1.2254175263397014,
+        "p95_extra_km": 33.85699,
+        "p95_ratio": 1.533499585891791,
+        "shortest": 102,
+        "sum_clear_cm": 30008032946,
+        "sum_direct_cm": 25060707947
+      },
+      "rule": "individual"
+    },
+    "individual-regroup": {
+      "counts": {
+        "clauses": 0,
+        "failed": 0,
+        "labels": 22204839,
+        "literals": 0,
+        "plans": 1,
+        "positions": 7975779,
+        "reports": 747,
+        "required": 67443,
+        "steps": 1093444,
+        "trips": 3660
+      },
+      "digest": "d818b6365e2641f03ca6a38cb228a1d98fd713aa7ae3ecab3bb2fd82196c149b",
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 71.80362,
+        "max_ratio": 1.9559363141897148,
+        "mean_extra_km": 12.759453385245902,
+        "mean_ratio": 1.2029919293994549,
+        "p95_extra_km": 32.69295,
+        "p95_ratio": 1.4962938818613167,
+        "shortest": 147,
+        "sum_clear_cm": 29730667886,
+        "sum_direct_cm": 25060707947
+      },
+      "rule": "individual"
+    },
+    "none": {
+      "counts": {
+        "clauses": 0,
+        "failed": 1502,
+        "labels": 28851223,
+        "literals": 0,
+        "plans": 1,
+        "positions": 6294275,
+        "reports": 0,
+        "required": 0,
+        "steps": 562802,
+        "trips": 3660
+      },
+      "digest": "86e125818beefb3091bb7649b3833767e3f8c4fec16ad196e5942ccf12df9e98",
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 2158,
+        "max_extra_km": 75.43419,
+        "max_ratio": 1.8697318579841735,
+        "mean_extra_km": 21.50057753012048,
+        "mean_ratio": 1.2773123128025734,
+        "p95_extra_km": 49.34698,
+        "p95_ratio": 1.6380141600900868,
+        "shortest": 89,
+        "sum_clear_cm": 21741135670,
+        "sum_direct_cm": 17101311039
+      },
+      "rule": "none"
+    }
+  },
+  "previous": {
+    "100m": {
+      "dedup": 469,
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 75.43419,
+        "max_ratio": 1.9799975922004969,
+        "mean_extra_km": 20.012131702185794,
+        "mean_ratio": 1.3235898149208551,
+        "p95_extra_km": 48.94926,
+        "p95_ratio": 1.7496807749334655,
+        "shortest": 107,
+        "sum_clear_cm": 32385148150,
+        "sum_direct_cm": 25060707947
+      },
+      "positions": 885,
+      "regroup": 449,
+      "total": 5586
+    },
+    "250m": {
+      "dedup": 349,
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 75.43419,
+        "max_ratio": 1.9755020206739409,
+        "mean_extra_km": 20.00871068032787,
+        "mean_ratio": 1.3260278197079176,
+        "p95_extra_km": 48.94926,
+        "p95_ratio": 1.7314531034048772,
+        "shortest": 110,
+        "sum_clear_cm": 32383896056,
+        "sum_direct_cm": 25060707947
+      },
+      "positions": 1066,
+      "regroup": 324,
+      "total": 3828
+    },
+    "500m": {
+      "dedup": 287,
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 75.43419,
+        "max_ratio": 1.9755020206739409,
+        "mean_extra_km": 19.99284918306011,
+        "mean_ratio": 1.3248036356915442,
+        "p95_extra_km": 48.94926,
+        "p95_ratio": 1.7273258247588268,
+        "shortest": 110,
+        "sum_clear_cm": 32378090748,
+        "sum_direct_cm": 25060707947
+      },
+      "positions": 1115,
+      "regroup": 255,
+      "total": 3461
+    },
+    "full": {
+      "dedup": 290,
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 75.43419,
+        "max_ratio": 1.9755020206739409,
+        "mean_extra_km": 20.076103355191258,
+        "mean_ratio": 1.3261053245648107,
+        "p95_extra_km": 48.94926,
+        "p95_ratio": 1.7303954380246531,
+        "shortest": 110,
+        "sum_clear_cm": 32408561775,
+        "sum_direct_cm": 25060707947
+      },
+      "positions": 2123,
+      "regroup": 244,
+      "total": 3283
+    },
+    "individual": {
+      "dedup": 747,
+      "metrics": {
+        "connected": 3660,
+        "guaranteed": 3660,
+        "max_extra_km": 75.43419,
+        "max_ratio": 1.9877368292460211,
+        "mean_extra_km": 19.95209494262295,
+        "mean_ratio": 1.3216973676021344,
+        "p95_extra_km": 48.94926,
+        "p95_ratio": 1.7486075917211246,
+        "shortest": 105,
+        "sum_clear_cm": 32363174696,
+        "sum_direct_cm": 25060707947
+      },
+      "positions": 747,
+      "regroup": 747,
+      "total": 8018
+    }
+  },
+  "proofs": {
+    "100m": {
+      "claims": 182,
+      "depth": 1,
+      "details": [
+        {
+          "den": 10000000,
+          "leaf": 1,
+          "lower": 304,
+          "numerator": 3034963167,
+          "penalty": 0,
+          "proof": 0
+        },
+        {
+          "den": 10000000,
+          "leaf": 2,
+          "lower": 304,
+          "numerator": 3034715999,
+          "penalty": -9500000,
+          "proof": 1
+        }
+      ],
+      "digest": "0f50cc106231ed72ecd679df472563ef1b0d1482b6f08cd7e020e0f75a8971bb",
+      "entries": 107159,
+      "impossible": 0,
+      "labels": 3947702,
+      "leaves": 2,
+      "lower": 304,
+      "profiles": 2,
+      "splits": 1
+    },
+    "250m": {
+      "claims": 99,
+      "depth": 0,
+      "details": [
+        {
+          "den": 10000000,
+          "leaf": 1,
+          "lower": 188,
+          "numerator": 1873745515,
+          "penalty": 0,
+          "proof": 0
+        }
+      ],
+      "digest": "32b19d567c9c4c707834a76512c4955dac7cd67c5bec5520cfd2de39425b09c2",
+      "entries": 57811,
+      "impossible": 0,
+      "labels": 1884251,
+      "leaves": 1,
+      "lower": 188,
+      "profiles": 1,
+      "splits": 0
+    },
+    "500m": {
+      "claims": 101,
+      "depth": 0,
+      "details": [
+        {
+          "den": 10000000,
+          "leaf": 1,
+          "lower": 156,
+          "numerator": 1550388870,
+          "penalty": 0,
+          "proof": 0
+        }
+      ],
+      "digest": "e91077b0471e0e27852556e9049c89756586f59ab3b5c6daf4feed3cd1533f45",
+      "entries": 45449,
+      "impossible": 0,
+      "labels": 1536185,
+      "leaves": 1,
+      "lower": 156,
+      "profiles": 1,
+      "splits": 0
+    },
+    "full": {
+      "claims": 105,
+      "depth": 0,
+      "details": [
+        {
+          "den": 10000000,
+          "leaf": 1,
+          "lower": 133,
+          "numerator": 1321444896,
+          "penalty": 0,
+          "proof": 0
+        }
+      ],
+      "digest": "959eb0f145c42aa5b6d0d6638609914b385c8ea5211ed8495bf985a999fd2113",
+      "entries": 50502,
+      "impossible": 0,
+      "labels": 2234642,
+      "leaves": 1,
+      "lower": 133,
+      "profiles": 1,
+      "splits": 0
+    },
+    "individual": {
+      "claims": 91,
+      "depth": 0,
+      "details": [
+        {
+          "den": 10000000,
+          "leaf": 1,
+          "lower": 533,
+          "numerator": 5320786760,
+          "penalty": 4817766,
+          "proof": 0
+        }
+      ],
+      "digest": "35fed60a597125b333feb6d28a712159d6aa466b9a4cdc2774cceb45a892a0dc",
+      "entries": 45306,
+      "impossible": 0,
+      "labels": 1358850,
+      "leaves": 1,
+      "lower": 533,
+      "profiles": 1,
+      "splits": 0
+    }
+  },
+  "sources": {
+    "bounds.py": "aa488c2fc94730a50717a651bccddb68b242af2ac9a72a326718b2f5d443edc4",
+    "index.hpp": "03004a85f7fc6d1ea3919a2fe5b35fbcc537db1ae8fc15961b22500756e91d97",
+    "prices.cpp": "bfe88280a72ebbb75c778b9d2427e13f6f08aba34caca3884fe8191bbd87a1f4",
+    "prices.py": "92c77c34b417bc5453055d4ee0b476387ad13404a720a05b9cb0150b658ee3b9",
+    "recount.py": "1f34e3e83426cd4300a926bd48c1b9df3fa2730677693cfbb55d28e47cdf57f1",
+    "replay.cpp": "7698d1a7ce74df6e3f580d71f558cead51bd22da8a10f9f5e69fb1f0946a947a",
+    "thresholds.py": "696f4b9dd8603d581bb0e3351c725279b456cf5b3e15fb6107a4a2fe5ed258ae",
+    "verify.py": "a3ae3a7483ea1dd3e1b87655522f06dcddf2c1222bf00dc4fef238c6c70996d7"
+  }
+}

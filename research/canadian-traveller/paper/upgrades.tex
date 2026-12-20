@@ -1,0 +1,294 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{ONLINE ROUTING\quad / \quad TWO MORE ROAD REPORTS}
+\usepackage{research}
+\hypersetup{pdftitle={When two road reports matter together}}
+\begin{document}
+
+\front{When two road reports matter together}{
+Start with enough road checks to guarantee a journey within a distance limit, even if a single road closes. Which additional checks shorten the all-clear journeys most? We give exact algorithms for one and two further checks, including every physical tie for the best initial single and pair at each range in a historical experiment. On a Puerto Rico network one pair reduces the total by 1,364.37 kilometres across 399 trips. Each member on its own saves zero. Even with undirected unit links and all terminal distances unchanged by any single deletion, the rule of adding the best individual check can lose an arbitrarily large fraction of the possible saving.}
+
+\section{An example from the network}
+
+Suppose the service already knows the answers to 188 questions shared by all 3,660 possible trips. Each question concerns a consecutive interval on a chain, up to 250 metres or a single segment of any length. We ask which additions save the greatest total distance across these requests, weighted equally. The requirement of at most twice the informed distance is never relaxed.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Choice & Trips shortened & Sum saved & Mean over all trips\\
+\midrule
+Best single &367 &908.17 km &248.14 m\\
+Best two on one chain &399 &1,364.37 km &372.78 m\\
+Best two overall &724 &1,659.04 km &453.29 m\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The strongest two checks on one chain individually produce no gain. In contrast the two overall winners improve disjoint trip sets when taken separately, with no further joint gain. The two examples come from the same map and baseline.
+
+These are differences in simulated clear distance. No frequency, severity or distribution of road closures has been assumed. Neither the journeys nor the reporting system are operating recommendations.
+
+\newpage
+\section{Which checks can matter?}
+
+Consider a finite graph with positive rational lengths and fixed permission to use each link in one or both directions. Each request joins distinct designated terminals at finite clear distance. At most one physical link is closed. The traveller observes incident statuses on arrival. We require distance at most twice the shortest distance given the true closure, separately in the clear world and in every world where the requested trip is possible.
+
+The physical links are partitioned into simple chains with distinct retained ends. Every internal vertex is a nonterminal incident only to its two path links. A unit-cost report says whether all links in an interval of a chain are clear. The range limit is a nonnegative rational number or infinity. A singleton is always allowed. All reports are accurate and received before departure. A closure inside a chain rules out through travel on that chain, so any negative answer suffices to take an informed shortest path for the trip.
+
+For a fixed common list $S$ serving every request $i$, let $T_i$ be the least length on clear roads among strategies meeting the guarantee. Define the gain of an additional set $A$ by
+\[
+                  G(A)=\sum_i (T_i-T_i(A)),
+\]
+where $T_i(A)$ uses $S\cup A$. The value is nonnegative and monotone under adding reports. We shall show that it need not have diminishing returns.
+
+\topic{Path characterization}
+For a clear path that reaches $u$ after distance $L$, a step from $u$ along link $e$ is late if
+\[
+           D_{ie}<\infty,\qquad L+d_{ie}(u)>2D_{ie}.
+\]
+Here $d_{ie}$ is distance to the target without $e$, and $D_{ie}$ is its value at the source. Then $T_i(A)$ is the shortest clear length of a simple path whose late links are all covered.
+
+Indeed the path given by the first-entry tree of a valid clear execution has prefixes no longer than the first arrival times. Each parent is first reached before its child. Until that arrival an unreported failure of the connecting link is indistinguishable from the clear world. So even an informed completion at that point must be short enough. Conversely follow a path with the stated property and recover optimally if the next step is closed. An off-path closure cannot shorten the informed distance. The existing list serves every trip, so any shorter path only improves the clear case.
+
+\topic{Chain deadlines}
+Use one arc for each permitted through direction. If a failed step is $z$ units down the chain from its entry, the only way out is to undo this prefix. At entry time $L$ the best resulting distance is $L+2z$ plus the remaining distance from the entry without the chain, or infinity when return is forbidden. Thus late positions form a suffix in traversal order and can only grow at later entries. When deletion disconnects the request none are compulsory on this chain.
+
+\newpage
+\section{Reducing millions of intervals to a few per chain}
+
+Call a traversal ordinary when the existing reports suffice at its entry time. The possible ordinary departure times on an arc form an initial interval, possibly empty. For extra reports, the positions that matter are the unpaid ones in the late suffix. A new report is useful in a direction only insofar as it covers a consecutive run of unpaid positions counted back from the exit, ignoring paid positions. Physical lengths between consecutive unpaid positions still count toward the range.
+
+\begin{theorem}\label{canon}
+For a best single addition one need test at most two intervals per chain. For two purchases on distinct chains take one such representative on each. For two on the same chain at most three pairs per chain suffice, in addition to the single choices.
+\end{theorem}
+\begin{proof}
+From one exit take the longest run of unpaid positions whose outermost positions fit in one report. Use precisely the span between their outer boundaries, including any paid gaps. Do this for every permitted exit. An arbitrary new interval useful at just one exit can be replaced by its representative. If useful at both, it already spans all the unpaid positions. A useless interval can be dropped. These replacements work simultaneously for all trips.
+
+For two new intervals on one chain, first consider useful coverage at both ends with at least one unpaid gap remaining. Each interval must address a different end. Replace them by the two representatives just described. Otherwise only one end matters or the entire chain is covered. Extend as far as possible from the relevant end, twice in succession. This is optimal by the usual first-uncovered-position exchange. From either end, the first chosen interval reaches at least as far as the interval it replaces, leaving the other interval to cover at most the remaining positions of the original run. This gives the three pairs.
+\end{proof}
+
+With $m$ directed arcs, the number of candidate purchases falls to $O(m)$ for one and $O(m^2)$ for two. Each candidate can be tested in polynomial time. Compute deletion distances, and keep one earliest arrival per vertex, relaxing each arc only up to its deadline. Earlier arrival only helps, and all lengths are positive. A simple shortest path suffices because removing a cycle shortens all later prefixes. The reduced enumeration also remains polynomial for any fixed number of purchases by direct enumeration of physical intervals.
+
+In practice a separate search per candidate and trip would be very expensive. We next give two ways to extract the gains together. In both, a traveller may still prefer the old path, so every gain is nonnegative.
+
+\newpage
+\section{Finding all positive gains together}
+Fix one trip and abbreviate its current price in distance by $T$. Call the earliest ordinary arrival at $v$ the value $f(v)$, taking infinity if necessary. A path shorter than $T$ must use an arc where the ordinary deadline would be exceeded. Call it an exceptional traversal.
+
+\begin{lemma}\label{prefix}
+Choose a shortest improved path, breaking ties in favour of fewer exceptional traversals. At its first such arc $a=(u,v)$ of length $w$, departure is at $f(u)$ and
+\[
+                              f(u)+w<f(v).
+\]
+For one extra report on a fixed chain, at most one direction can give positive gain for this trip. All intervals that give positive gain on that chain have the same gain.
+\end{lemma}
+\begin{proof}
+An earlier ordinary prefix to $u$ could replace the prefix without endangering any later deadline. It would improve the optimum. An ordinary prefix to $v$ arriving at or before the displayed left side would improve it or remove the exceptional traversal. If such a replacement creates a loop, erasing it shortens the walk with no loss of feasibility. The two strict inequalities for opposite orientations of one chain would contradict each other.
+
+With one report a simple path can have only one exceptional traversal. At $f(u)$ it requires a fixed nonempty set of unpaid positions, from the first such position to the last, with paid gaps ignored. A physical interval must contain both extreme positions and that suffices for the traversal. The best remaining ordinary completion from $v$ is independent of the choice of this interval.
+\end{proof}
+
+\topic{Forward search}
+Generate all improving first exceptions while computing ordinary distances. When a single interval can cover the missing part, launch an ordinary continuation from the head at the corresponding arrival time. During this continuation record possible second exceptions on a different chain. From their heads run ordinary completions in turn. If two checks address a single chain, the simple route has just one exceptional traversal and both checks apply to it.
+
+An arrival matched by an earlier layer cannot be needed for a strict improvement beyond that layer. There is a subtlety when both checks are involved. Replacing the first exception by an ordinary prefix might leave the second necessary, but that gives at most the second report's gain alone. Such gains are already accounted for separately. In particular a reported strict improvement over both singles needs both exceptions on its best simple path when they lie on different chains.
+
+\newpage
+\section{An independent reverse calculation}
+
+Store the length $\ell$ and latest feasible start $z$ of a suffix. Begin at the target with length zero and latest start $T-1$, using integer centimetres. Prepending an arc of length $w$ with deadline $d$ produces the pair
+\[
+                         (\ell+w,\ \min(z-w,d)).
+\]
+The deadline is determined by the farthest unpaid position down the arc. With no such position the deadline is infinite. Keep a tag indicating which later arc, if any, uses a representative report. A suffix with no tag may acquire one when the new deadline is more permissive than the ordinary one.
+
+\topic{Joining the prefix}
+Test an exceptional traversal at the earliest ordinary arrival at its tail and join to the suffix at its head. With no later tag, test all useful one-chain purchases. With a tag, the new exception is on a different chain. Prepending earlier ordinary arcs to a tagged suffix retains the tag. A simple path needs no other use of the tagged chain. This enumerates a best path or one at least as good for each claimed improvement. Any joined walk using a cycle can be shortened without violating the deadlines.
+
+\topic{Dominance}
+A no-longer suffix permitting at least as late a departure dominates a suffix with the same tag. An ordinary suffix may also dominate a tagged one, since we need only improvements beyond the singles. Process labels by increasing length plus unrestricted source distance to the current vertex, breaking ties by decreasing latest start. This key is monotone on extension, strictly so with both fields included. At each vertex and tag, retaining the best latest start among processed labels suffices for discarding dominated arrivals. The check compares the resulting sparse positive gains with the forward search.
+
+\begin{proposition}
+For ordinary suffixes, at most $m+1$ undominated pairs of length and latest start per vertex are needed, regardless of the sizes of the lengths.
+\end{proposition}
+\begin{proof}
+Fix a vertex and start there at time $h$. Temporarily ignore the target cutoff. Let $A_h(u)$ denote earliest arrival at $u$. As $h$ increases by $x$, every finite arrival increases by at least $x$ by shifting the later path earlier.
+ The arcs whose tails can be reached by their deadline therefore form a decreasing family of at most $m+1$ live sets. The best duration equals ordinary shortest distance in that live set. A feasible path uses only live arcs, and $A_h(v)\le A_h(u)+w$ along each live arc gives the converse by telescoping. Every undominated suffix realizes the minimum duration at its own latest start, even with the cutoff restored. For any one duration only the latest departure matters.
+\end{proof}
+
+\newpage
+\section{Combining trips and recovering physical ties}
+
+For representative reports $a,b$ on distinct chains write $g_i(a)$ for the gain on trip $i$ using only $a$, and $g_i(a,b)$ for the joint gain. Put
+\[
+    e_i(a,b)=g_i(a,b)-\max(g_i(a),g_i(b))\ge0.
+\]
+Then
+\[
+\begin{split}
+  G(\{a,b\})={}&G(\{a\})+G(\{b\})\\
+       &-\sum_i\min(g_i(a),g_i(b))+\sum_i e_i(a,b).
+\end{split}
+\]
+The subtraction prevents double counting. The last term captures strictly joint gains. We need only positive single events, combinations of two positive singles, and pairs for which some $e_i$ is positive. Every other pair on different chains is at best a tie with a single. Pairs on one chain have a separate direct score.
+
+\topic{A concrete calculation}
+For the 100 m baseline the leading pair has both an overlap and a joint gain. In integer centimetres its total is
+\[
+90{,}658{,}804+51{,}305{,}016-49{,}717{,}775+55{,}121{,}141
+   =147{,}367{,}186.
+\]
+Simply adding the two individual savings would miss the optimum value.
+
+\topic{Single ties}
+For each legal physical interval we sum its trip gains by the endpoint test of Lemma~\ref{prefix}. We can skip chains with no positive event. For repeated choices our convention is to maximize gain among representatives, breaking ties there by chain, start and count, in that order. A narrower physical interval can tie at one step and change the opportunities later.
+
+\topic{Pair ties}
+For every initial rule in our experiment the leading representative pair is unique, lies on distinct chains and beats all singles. Let it be $(a,b)$. A winning physical pair must extend in the sense of Theorem~\ref{canon} to this same representative pair. In particular its two chains are determined. Hold $b$ fixed and find every winning replacement for $a$ by the single-interval test. Then hold each such replacement fixed and find every winning interval on the second chain. No optimum is missed, since replacing just the second interval of an optimum by its representative cannot hurt and is forced to yield $b$ by uniqueness after both replacements. A final fresh path search verifies the chosen representative pair.
+
+\newpage
+\section{What goes wrong with looking only one step ahead}
+
+The exact one-step procedure does not give a constant approximation to the total saving available after several purchases. This remains true when starting from a minimum common list.
+
+\begin{theorem}\label{coverage}
+Consider nonempty sets $U_j$ covering $r\ge1$ elements, with positive integer purchase costs $p_j$, and positive even rewards $\Delta_i$ on the elements. There is a simple undirected bipartite graph with unit lengths and all terminal distances unchanged by any one closure, with every ordered terminal pair required and individual reports only, having the following property.
+
+Starting with a specified minimum common list of size one, the best gain for any further budget equals the largest total reward of the union of sets affordable within that budget. The graph size is polynomial in the listed incidences and the largest cost and reward.
+\end{theorem}
+
+\begin{proof}
+Put
+\[
+ P=\max_j p_j,\qquad D=\max(3P+1,\ 4+\max_i\Delta_i,\ 8),
+ \qquad A=D-P.
+\]
+In particular $3A>2D$. A safe arm of any length $n\ge2$ consists of a series of blocks of lengths two or three totalling $n$, each block having two internally disjoint paths of its length. A failure anywhere in a block costs at most four extra steps by returning to its entrance. An informed route incurs no extra cost.
+
+Use a source $s_i$ for each element, one additional source $s_*$ and a destination $t$. These are the terminals. Join each source to a common vertex $w$ by its own safe arm of length $A$. Each $s_i$ has its own safe fallback arm to $t$ of length $D+\Delta_i$, but $s_*$ has no fallback.
+
+Give set $j$ two copies. For each copy, join every $s_i$ with $i\in U_j$ to its hub by a separate safe arm of length $D-p_j$. From that hub a single path of length $p_j$ leads to $t$. Call its links the tail of the copy. Give $s_*$ a separate duplicated set of cost one, containing only that source. Use distinct interiors throughout the construction.
+
+Distances to $t$ are $D$, and source pairs have distance $2A$ via $w$. The parities agree since the fallback increments are even. The arms and duplicate sets preserve every terminal distance under every deletion. Source pairs have a shortest clear strategy via $w$, and reverse trips from $t$ can start down any incident copy for their destination. A failure on the tail costs at most $2P$ extra by returning to $t$, and a failure on an arm costs at most four. All these trips therefore have zero possible gain.
+
+\newpage
+From a source to $t$ any simple path through a different source needs at least three arms and exceeds $2D$. Thus one must use the fallback or a single incident copy. Every unreported tail edge on such a copy is late. At discovery an entire arm has been traversed, and another arm is needed to reach some source before proceeding to $t$. Hence the length is at least $2A+D>2D$. All other steps on that route are covered by the arm guarantee. A fallback, where present, also works since $D+\Delta_i+4\le 2D$.
+
+It follows that one of the two one-link tails for $s_*$ must be bought and either suffices to serve every pair. Fix one. For each element the saving is exactly $\Delta_i$ when some incident tail has been fully purchased and zero otherwise. The completed copies give affordable sets because all tails are disjoint. Conversely, purchasing a single whole tail of each selected set realizes its union reward.
+\end{proof}
+
+\begin{corollary}\label{bad}
+With a variable allowance, no polynomial-time algorithm can guarantee a $1-1/\mathrm e+\epsilon$ fraction of optimal saving, for any fixed $\epsilon>0$, unless $\mathrm{P}=\mathrm{NP}$. For every allowance $k\ge2$, a procedure repeatedly spending the remaining budget in optimal batches, each of size strictly below $k$, can obtain a fraction tending to zero even when its batch computations are exact.
+\end{corollary}
+\begin{proof}
+Take unit costs and rewards two, giving Max $k$-Cover, and use \href{https://courses.cs.duke.edu/cps296.2/spring07/papers/p634-feige.pdf\#page=15}{Feige's Theorem 5.3}. Elements in no set can be discarded. The graph in this restriction has polynomial size.
+
+Separately give one element reward $V$ with its sole set costing $k$, and $k$ other elements reward two with unit-cost singleton sets. A batch of $h<k$ reports, while at least $h$ such elements remain and the costly tails are untouched, saves at most $2h$ and must complete $h$ more singleton sets to attain it.
+ Thus no batch starts a costly tail. Total saving is $2k$ compared with the attainable $V$, which can be arbitrarily large.
+\end{proof}
+
+For example two reports can be complements, since the two links of one tail of length two give zero separately and a positive gain together. The gain function need not be submodular. The example also explains why a bound for ordinary maximum coverage cannot simply be applied to an arbitrary road network.
+
+\topic{Tests on small graphs}
+The script \code{checks/upgrades.py} computes all nondominated distances and sets of late links using raw deletion distances. The predicted route options match for 432 ordered requests on 36 graphs with 31,136 destination and deletion combinations. Additional tests compare all short batch sizes in small examples.
+
+\newpage
+\section{Exact gains across five range rules}
+
+The January 2018 Puerto Rico road graph has 1,019,101 physical segments before pruning. All 61 site vertices are retained. The core calculation uses 94,259 chains containing 572,680 positions. The selected minimum shared lists for individual, 100 m, 250 m, 500 m and unrestricted interval checks have sizes 533, 304, 188, 156 and 133. Each rule therefore starts with its own baseline. Baseline clear lengths can differ across minimum lists of a given size.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Range & Legal intervals & Positive & Winners & Best saving (cm) & Trips\\
+\midrule
+Individual &572,680&80&1&91,329,475&367\\
+100 m &1,650,533&206&1&90,658,804&367\\
+250 m &3,285,351&347&2&90,817,434&367\\
+500 m &5,091,332&449&2&136,972,842&402\\
+Unrestricted &10,785,867&628&2&142,390,649&412\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The positive and winner columns count physical intervals, including ties. The trip count concerns the selected winner. The best pair figures below use physical ties in the winner count and the reduced search for the scored column. The latter counts distinct candidate pairs retained by the aggregation formula for each rule.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Range & Pairs scored & Winners & Best saving (cm) & Trips\\
+\midrule
+Individual &3,302&1&139,670,746&757\\
+100 m &8,316&1&147,367,186&401\\
+250 m &17,263&2&165,904,384&724\\
+500 m &26,603&4&205,883,273&602\\
+Unrestricted &28,468&4&209,986,470&613\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Inspecting the 250 m winners}
+Write $(e,i,n)$ for the retained chain ID, zero-based first position in stored order and number of physical positions. The single winners are $(9308,0,2)$ and $(9308,1,1)$. The former spans 219.19 m. Of 367 trips it improves, 143 have another single report with strictly greater individual saving. The next distinct aggregate single value is 90,388,411 cm.
+
+Both single winners paired with $(9320,0,4)$ attain the pair optimum. Its two parts save 90,817,434 cm and 75,086,950 cm with no overlap or bonus. The strongest pair on one chain consists of $(75359,0,6)$ and $(75359,6,4)$ and saves 136,437,054 cm. Both singles save zero. The identifiers refer only to this frozen chain map.
+
+
+\newpage
+\section{Spending the same 25 reports in two ways}
+
+Repeatedly choose the single report that saves the most, or take the best pair at each stage and spend the final odd slot on a single. In each case retain everything already bought. Prefer a single if it ties the best pair and break remaining ties lexicographically among representatives. Recompute the distances and offers after each decision, including a direct check of the last purchase. These are local choices. We do not certify an optimum over sets of 25 additions.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Added & Singles & Pairs first & Difference & Pairs first\\
+reports & saved km & saved km & in km & trips shortened\\
+\midrule
+0 & 0.00 & 0.00 & 0.00 & 0\\
+2 & 1659.04 & 1659.04 & 0.00 & 724\\
+4 & 2751.79 & 2972.01 & 220.21 & 1051\\
+6 & 3471.92 & 4058.36 & 586.44 & 1100\\
+8 & 3994.01 & 4948.13 & 954.12 & 1112\\
+10 & 4390.94 & 5785.72 & 1394.77 & 1160\\
+12 & 4751.53 & 6420.51 & 1668.98 & 1366\\
+14 & 5011.00 & 6934.11 & 1923.12 & 1514\\
+16 & 5229.50 & 7405.51 & 2176.01 & 1514\\
+18 & 5400.14 & 7836.64 & 2436.50 & 1515\\
+20 & 5554.84 & 8367.39 & 2812.55 & 1535\\
+22 & 5667.65 & 8734.15 & 3066.50 & 1625\\
+24 & 5768.30 & 9030.94 & 3262.64 & 1772\\
+25 & 5808.37 & 9146.96 & 3338.60 & 1793\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The common 250 m baseline totals 29,925,203,063 cm. The table gives cumulative gains against it. Columns are rounded separately. Four additional purchases illustrate where the policies diverge. After the first two checks, reports $(58100,0,3)$ and $(90781,0,9)$ are individually useless but together save 131,296,561 cm across 331 trips. The next two single choices in succession save 109,275,081 cm.
+
+At 25 reports the pair policy saves 57.48\% more distance. Mean clear detour above direct distance falls from 13.291 km to 10.792 km, compared with 11.704 km for singles. Yet the single policy shortens 2,059 trips from baseline, versus 1,793 for pairs. Comparing the final policies directly, 1,164 trips are shorter with pairs, 728 longer and 1,768 unchanged. The mean difference of 912.19 m in favour of pairs masks that spread.
+
+\newpage
+\section{Reproduction and scope}
+
+\topic{Instructions}
+Run the commands in \nolinkurl{experiments/staged/README.md}. The compressed ledgers and integer results are under \nolinkurl{experiments/results/staged}. The common plans used as starting points are those in \nolinkurl{experiments/results/shared}. Their paths give the baseline costs. The separate shared-report verification establishes feasibility and certifies the starting list sizes.
+
+\topic{What is checked}
+The procedure compares the sparse single and pair events from the forward and reverse computations. For each request on the initial panels it also checks that the best distance using one or two additional reports agrees with the corresponding entry of the individually optimized distance curve. An extra report chosen for a single known request must have the same effect as the best common report for just that request. The global purchase, of course, must be chosen once for the entire panel.
+
+The two algorithms search from opposite ends and use different constructions of deadlines and candidate intervals. They share the archived replacement distances and frozen map. Tests on small mixed graphs compare both with direct enumeration of physical paths, single failures, interval choices and aggregate savings. Integer comparisons determine all ties.
+
+\topic{Related work}
+\href{https://arxiv.org/pdf/1206.5959}{Adjiashvili and Senatore} study online replacement paths. \href{https://ijcai.org/proceedings/2009/0080.pdf}{Bnaya, Felner and Shimony} study sensing in stochastic travel. Here the objective measures the shortening of clear paths by extra common checks while retaining an individual distance guarantee under every feasible single closure. The companion studies cover minimum list sizes, private questions and allocating a pooled budget.
+
+\topic{Limitations}
+Reports are assumed immediate, free of errors and equal in cost. The rules governing turns and reversals are simplified. Multiple closures, evolving hazards, loss of connectivity or bad information can invalidate conclusions about actual travel. The sites and the map are historical. Equal weighting gives no estimate of real demand, and no incident response or health outcome is being predicted.
+
+\topic{Data}
+Roads \copyright{} \href{https://www.openstreetmap.org/copyright}{OpenStreetMap contributors}, \href{https://opendatacommons.org/licenses/odbl/1-0/}{ODbL 1.0}, via the \href{https://download.geofabrik.de/north-america/us/puerto-rico/puerto-rico-180101.osm.pbf}{Geofabrik snapshot}. Sites from the U.S. Department of Homeland Security, \href{https://www.hydroshare.org/resource/56cd16e529e14f7dbf26016374d8df9f/}{\emph{Hospitals of Puerto Rico}}, HydroShare (2026).
+
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) developed the arguments, software and computations, with additional AI review and independent implementations. This is a preprint awaiting independent human review. No priority claim is made.
+\end{document}

@@ -1,0 +1,16 @@
+{
+  "K_powers": [
+    128,
+    499
+  ],
+  "coefficients": {
+    "direct": "2533274790395907/37778931862957161709568",
+    "omission": "1006633035/8796093022208",
+    "pilot": "33/536870912",
+    "risk": "1855425871899/295147905179352825856"
+  },
+  "lower_capped": 7752,
+  "lower_uncapped": 867,
+  "uniform_capped": 1960,
+  "uniform_uncapped": 140
+}

@@ -1,0 +1,330 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{THE CANADIAN TRAVELLER PROBLEM\quad / \quad TWO OFFSETS}
+\usepackage{research}
+\hypersetup{pdftitle={A short randomized algorithm for the Canadian Traveller Problem}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\lk}[1]{\textcolor{Ocean}{\textbf{[#1]}}}
+\begin{document}
+\front{A short randomized algorithm for\\the Canadian Traveller Problem}{
+The traveller knows the map but only learns whether a road is closed on reaching an endpoint. We give a polynomial-time strategy on general undirected graphs with expected competitive ratio at most $(65/33)k+2145/2048$ against $k$ fixed closures. One bit sets the distance scale. Two further bits per phase order the approaches to the destination. At most one of two reversed orders pays for a branch that lies to the side of an open route. A third order makes some long returns pay for two newly discovered closures. For integer lengths, the graph theorem and a worst-case bound on road attempts and coin flips are verified in Lean. We give the bit complexity of computing the choices separately.
+}
+
+\section{Result}
+Let $G=(V,E)$ be a finite undirected multigraph with positive rational lengths in binary. Before the private random bits are drawn, an adversary fixes a set $F\subseteq E$ of closed roads. Open roads can be traversed in either direction, paying their lengths. Incident statuses are visible for free. Let $D$ be the shortest open distance from $s$ to $t$. Assume $D<\infty$. The cost $C$ is the total distance to first arrival.
+
+\begin{theorem}\label{main}
+There is a randomized online strategy, independent of $F$, its size, and $D$, with polynomial worst-case running time and
+\[
+                   \E C \ \le\
+             \left(\frac{65}{33}|F|+\frac{2145}{2048}\right)D .
+\]
+\end{theorem}
+
+Westphal \lk{1} gives the deterministic barrier $2k+1$ and a randomized lower bound $k+1$ when $|F|\le k$. Demaine, Huang, Liao and Sadakane \lk{2} give a polynomial-time improvement over the deterministic benchmark and report $(1+1/\sqrt2)k+\sqrt2$ in pseudo-polynomial time. Bergé and Salaün \lk{3}, p.~239, ask whether polynomial time suffices for $\rho k+O(1)$ with $\rho<2$. Theorem~\ref{main} answers that question in the fixed-closure model. For $|F|\le k$ the displayed bound is smaller than $2k+1$ for every integer $k\ge2$. It does not improve that benchmark at $k=0,1$.
+
+For a strategy that receives no count, Bergé, Hemery, Rimmel and Tomasik \lk{4} rule out a simultaneous ratio of $|F|+1$ even on a three-route apex tree. Their example combines worlds with one and two closures.
+
+\topic{The central decision}
+After walking most of the way to a destination, turning back after a single failure is costly. Yet trying every alternative nearby can also cost too much. We put aside the final quarter of a distance budget for a short route to the destination. We then use the overlap among such routes to decide \emph{where to try first} and how far to go before returning.
+
+\newpage
+\section{The search at a fixed distance budget}
+Start a phase at $s$ with cap $L>0$ and put $r=L/4$. We keep a set $B$ of closures that stopped an attempted traversal, carrying it across phases. Thus $B\subseteq F$. All route calculations use the current graph $G-B$. Other observations may be ignored. Upon first reaching $t$ the traveller always stops.
+
+Let $B_0$ be $B$ on starting the phase. Freeze a shortest-path tree $T$ rooted at $t$ in $G-B_0$ on the vertices at distance at most $r$ from $t$. For $x\in T$ let $P_x$ be the set of physical roads on its tree path to $t$. The label visible to the rule is $P_x\cap B$, even if the tree path has since become unusable.
+
+\topic{Eligible entries}
+At each restart, call $x$ eligible if there is a walk in $G-B$ consisting of an approach from $s$ to $x$ and a suffix from $x$ to $t$ such that
+\[
+ \begin{array}{rl}
+  \text{approach length before its last edge}&\le 3r,\\
+  \text{suffix length}&\le r,\\
+  \text{total length}&\le 4r.
+ \end{array}
+\]
+An empty approach has pre-final length zero. We may use a shortest suffix. All eligible vertices are in $T$ and eligibility only shrinks. If no entry is eligible, end the phase at $s$.
+
+\topic{Draw one rule and keep it for the entire phase}
+Fix a preorder of $T$, so every descendant subtree is an interval. Break all remaining ties using fixed public rules.
+\begin{enumerate}[label=\textcolor{Ocean}{\bfseries\arabic*.}]
+\item With probability $1/4$ always take the first eligible vertex.
+\item With probability $1/4$ always take the last eligible vertex.
+\item With probability $1/2$ use the \emph{exit rule}. Choose a visible label $A$ of greatest cardinality among eligible entries. Among \emph{all} tree vertices with label $A$, take $w$ minimizing current distance to $t$. Among eligible $x$ with label $A$, maximize $|P_x\cap P_w|$. Recompute the choices on every restart.
+\end{enumerate}
+
+\topic{One trip}
+Try the certified approach to the selected $x$. On a closure, record it, retrace and restart at $s$. Otherwise try the short suffix. If it fails, record the closure and retrace to $x$. Now keep trying a current shortest $x,t$ route while its length is at most $3r$, recording each closure and retracing to $x$ after failure. When none remains, retrace the approach and restart at $s$. Call this last kind of return a \emph{late trip}. Every return discovers at least one new closure. Open steps can always be retraced.
+
+\newpage
+\section{Which trips can be late?}
+Suppose $L\ge D$. Fix a shortest open path. Let $z$ be the vertex just after its first edge crossing cumulative length $3r$, or $t$ if the path has length at most $3r$. This gives an eligible entry for the entire phase with a true open suffix of length at most $r$. The same argument in $G-B$ shows that any current route of length at most $L$ implies eligibility somewhere.
+
+For the proof only, define the true label $U_x=P_x\cap F$. The tree walk between two vertices has length at most $2r$ and uses just the edges in the symmetric difference of their two paths. In particular vertices with the same true label can reach each other by open tree edges.
+
+\begin{lemma}\label{distinct}
+No late trip has empty true label. Two late trips cannot have the same true label. A late trip cannot have label $U_z$.
+\end{lemma}
+\begin{proof}
+An empty label gives a surviving tree route. At the end of a late trip from $x$, any still-eligible $y$ of the same true label would yield a route of length at most $3r$ via the tree walk to $y$ and a current suffix. Such a route contradicts exhaustion. Apply this to $z$ and use shrinking eligibility for later trips.
+\end{proof}
+
+Index a late trip by the edge $e\in U_x$ farthest from the root along the tree path. If two labels have the same index then they coincide, since all their failures lie on the common suffix beginning with $e$. Thus each rule uses distinct indices in $F\setminus B_0$. Moreover, $e\in P_z$ implies $U_x\subseteq U_z$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.88cm,
+ edge/.style={draw=Slate,line width=1.15pt},
+ path/.style={draw=Ocean,line width=1.7pt},
+ pt/.style={circle,fill=Night,inner sep=2pt},
+ lab/.style={font=\small\sffamily,text=Slate}]
+ \fill[Mist,rounded corners] (.15,.05) rectangle (3.15,1.93);
+ \coordinate (t) at (4.1,3.05);
+ \coordinate (v) at (1.65,1.48);
+ \coordinate (a) at (4.9,1.64);
+ \coordinate (z) at (6,.57);
+ \coordinate (x) at (4.02,.57);
+ \coordinate (b) at (7.25,1.6);
+ \draw[edge] (t)--(v)--(.68,.43) (v)--(1.65,.43) (v)--(2.64,.43)
+              (t)--(b)--(7.2,.43) (a)--(x);
+ \draw[path] (t)--(a)--(z);
+ \foreach \p in {t,v,a,b,z,x}{\node[pt] at (\p) {};}
+ \foreach \p in {.68,1.65,2.64,7.2}{\node[pt] at (\p,.43) {};}
+ \node[above] at (t) {$t$};
+ \node[below] at (z) {$z$};
+ \node[below] at (x) {$x$};
+ \node[right=1pt,Ocean] at (5.2,1.53) {$P_z$};
+ \node[Clay,fill=white,inner sep=1pt] at (2.83,2.23) {$e$};
+ \node[lab,align=left,text width=4.6cm] at (10.45,1.5)
+ {All entries below $e$ are on one side of $z$ in preorder. Reversing the order puts the whole branch on the other side.};
+\end{tikzpicture}
+\end{center}
+
+\topic{First and last}
+If $e\notin P_z$, all vertices whose path uses $e$ lie in a subtree missing $z$. At most one of the two extreme orders can index a late trip by $e$, regardless of the different observation histories they produce. The permanent entry $z$ blocks the other order.
+
+\newpage
+\section{The exit rule}
+The two extremes can both charge the same edge on $P_z$. For those charges the third rule gives a different saving.
+
+\begin{lemma}\label{two}
+If an exit-rule trip from $x$ is late and $U_x\subseteq U_z$, it has recorded at least two new closures.
+\end{lemma}
+\begin{proof}
+Let $B$ be the knowledge just before this trip. The visible label at $x$ is contained in that at $z$. Since $z$ is eligible and the rule maximizes cardinality, the two labels must be equal. Call this label $A$. Vertices with label $A$ form a component of $T$ after deleting known closed tree edges. In fact, equality of labels is equivalent to having no known closed edge on the tree walk between the vertices.
+
+Suppose the trip records just one new closure $f$. If $f$ does not separate $x$ and $z$ in $T$, the tree walk to $z$ followed by the true suffix is still available, of length at most $3r$. This contradicts late return. Since $U_x\subseteq U_z$, we must have
+\[
+                         f\in P_z\setminus P_x.
+\]
+In particular, both endpoints of $f$ have visible label $A$ before the trip, since $f$ lies on the tree walk from $x$ to $z$.
+
+Recall the exit $w$ selected before this trip. Its shortest current suffix has length at most $r$, as $x$ is in the same label class. This suffix avoids $f$. Otherwise, immediately after crossing $f$, it would have a strictly shorter suffix at another vertex with label $A$, contrary to minimality over the entire class.
+
+If $f\notin P_w$, the tree walk from $x$ to $w$ is still possible after recording $f$. Its continuation by that short suffix is again a route of length at most $3r$. Thus $f\in P_w$. But then
+\[
+                             P_x\cap P_w \ \subsetneq\ P_z\cap P_w .
+\]
+Indeed the paths from $z$ and $w$ coincide from $f$ to the root. The path from $x$ can only join that common path above $f$. This contradicts maximizing the intersection, because $z$ was eligible with the same visible label.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[x=.95cm,y=.78cm,
+   edge/.style={draw=Slate,line width=1.15pt},
+   point/.style={circle,fill=Night,inner sep=2.1pt}]
+  \coordinate (t) at (2.65,3.7);
+  \coordinate (a) at (2.65,2.7);
+  \coordinate (b) at (4.3,1.25);
+  \coordinate (x) at (.8,.2);
+  \coordinate (z) at (3.5,.2);
+  \coordinate (w) at (5.55,.2);
+  \draw[edge] (a)--(x) (b)--(w) (b)--(z);
+  \draw[Ocean,line width=2pt] (t)--(a);
+  \draw[Clay,line width=2pt] (a)--(b);
+  \node[right=4pt,Clay] at (3.45,2.1) {$f$};
+  \foreach \p in {t,a,b,x,z,w}{\node[point] at (\p){};}
+  \node[right=3pt] at (t) {$t$};
+  \foreach \p in {x,z,w}{\node[below] at (\p){$\p$};}
+  \node[font=\sffamily\small,text=Slate,text width=6cm] at (10.4,1.8)
+     {If $w$ and $z$ both use the separating edge $f$ in the frozen tree, their common path is longer in edge count than that of $w$ and $x$. The green edge is shared by all three paths.};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\section{Accounting for travel}
+Let $m$ be the total number of new closures discovered in one phase, $N$ the number of late trips, and $\sigma$ the indicator of arrival in the phase.
+\begin{lemma}\label{trip}
+The distance travelled in this phase is at most
+\[
+                       6rm+2rN+4r\sigma .
+\]
+\end{lemma}
+\begin{proof}
+A failed approach and return cost at most $6r$. On a late trip the approach, first suffix attempt and their returns cost at most $8r$ in total. Each further failed local trial, including its return, costs at most $6r$.
+
+Arrival along the initial plan costs at most $4r$. If the successful trip uses a retry, let $i$ and $j$ be its initial approach and suffix lengths and let $a\ge1$ be the number of failures on this trip. Its cost is at most
+\[
+        i+2j + 6r(a-1) + 3r \ \le\ 4r+6ra ,
+\]
+by $i+j\le4r$ and $j\le r$. Earlier arrival during an approach can only reduce cost. Adding these inequalities proves the claim.
+\end{proof}
+
+In particular, $N\le m$ gives a bound $2Lm+L\sigma$ at every cap.
+
+\begin{proposition}\label{cover}
+Conditional on any phase-start history at which $L\ge D$, the phase succeeds. Writing $K=|F\setminus B_0|$, its expected cost is at most
+\[
+                           L\left(1+\frac{15}{8}K\right).
+\]
+\end{proposition}
+\begin{proof}
+Eligibility of $z$ prevents exhaustion. Each unsuccessful trip reveals a fresh failure. Thus arrival is certain. Let $a$ of the $K$ failures lie on $P_z$ and put $b=K-a$. For each rule write $N_1,N_2,N_3$ for the respective late counts, starting from the same history.
+
+By Lemma~\ref{distinct} and the interval property, $N_1+N_2\le 2a+b$. In the exit rule at most $b$ late trips can be indexed by a failure outside $P_z$. The other late trips require two new closures each by Lemma~\ref{two}, so $2N_3\le K+b$. Consequently
+\[
+               \E N \le \frac{2a+b+K+b}{4}=\frac{3K}{4}.
+\]
+Lemma~\ref{trip} and $m\le K$ give the asserted $4r+(15/2)rK$.
+\end{proof}
+
+\topic{Why use three rules?}
+The reversed orders save a charge on one side branch but can both visit a long chain. The exit rule makes such visits account for extra information. Each rule compensates exactly where the other calculation gives no saving. The proof needs no independence between failures or between the three hypothetical observation histories.
+
+\newpage
+\section{One bit for the unknown distance}
+If $s=t$, stop immediately. Otherwise let $d$ be the shortest distance with no roads removed. Set
+\[
+                h=\frac{33}{32},\qquad R=h^2=\frac{1089}{1024}.
+\]
+Draw a fair bit $J$. Starting with $B=\varnothing$, run phases with caps $dh^J R^i$ for $i=0,1,\ldots$ until arrival. Use fresh order bits in each phase. Keep closures across phases and rebuild the frozen tree at a new cap. Empty phases can be skipped.
+
+\begin{proof}[Proof of Theorem~\ref{main}, distance bound]
+For either offset let $L_*$ be its first cap at least $D$, whether or not that cap is reached. Every earlier phase charges at most $2L_*/R$ per new failure, plus at most $L_*$ once in case of arrival. If the walk reaches $L_*$, Proposition~\ref{cover} applies conditionally on its history. Since $(15/8)R\le2$, each remaining failure requires at most the same allowance in expectation. Thus
+\[
+                   \E[C\mid J]\le L_*\left(1+\frac{2}{R}|F|\right).
+\]
+The two grids interlace. For the smallest $n\ge0$ with $dh^n\ge D$, the two covering caps are $dh^n$ and $dh^{n+1}$, in either order. The first is at most $hD$, including the case $n=0$, and the second is at most $RD$. Averaging gives
+\[
+     \frac{\E C}D
+     \ \le\ \frac{R+h}{2}+\left(1+\frac1h\right)|F|
+     \ =\ \frac{2145}{2048}+\frac{65}{33}|F|.\qedhere
+\]
+\end{proof}
+
+\subsection{An exact four-vertex example}
+The following illustration uses the tie rules in the executable. There are two approaches from $s$, and one final road is closed. The traveller can discover this closure only after walking 31 units.
+\begin{center}
+\begin{tikzpicture}[x=.87cm,y=.68cm,
+ site/.style={circle,draw=Night,fill=white,thick,inner sep=1pt,minimum size=6mm},
+ link/.style={draw=Ocean,line width=1.2pt},
+ note/.style={font=\sffamily\footnotesize,text=Slate,fill=white}]
+\draw[link] (0,0) -- node[note]{31} (2.5,1.1)
+ (0,0) -- node[note]{32} (2.5,-1.1) -- node[note]{1} (5,0);
+\draw[Clay,dashed,thick] (2.5,1.1)-- node[above=3pt,note,text=Clay]{1 closed} (5,0);
+\draw[Clay,line width=1.2pt] (3.61,.29)--(3.89,.81);
+\foreach \a/\b/\v in {0/0/s,2.5/1.1/a,2.5/-1.1/b,5/0/t}{
+  \node[site] at (\a,\b) {$\v$};}
+\node[anchor=west] at (6.6,0) {\small\begin{tabular}{@{}lrrr@{}}
+\toprule
+First cap & First & Last & Exit\\
+\midrule
+32 &95&95&95\\
+33 &95&33&95\\
+\bottomrule
+\end{tabular}};
+\end{tikzpicture}
+\end{center}
+At 32 only $a$ is eligible, and the route through $b$ becomes eligible at the next cap. At 33 the order can start with either vertex. With $a$ first in the preorder and ties for the exit rule broken in favor of $a$, the table gives total distances to arrival. The mean is $349/4$. The bound is on the mean over private bits for each fixed world.
+
+\newpage
+\section{Polynomial implementation}
+Write $m_E=|E|$. Multiply lengths by a common denominator. The product of input denominators suffices and its bit length is at most the sum of theirs. Denote the resulting integer lengths by $w_e$ and their sum by $S$. If $s\ne t$ and a path survives then $1\le d\le D\le S$ in these units. Since $R^{16}>2$, the public horizon
+\[
+                         H=16\big(\lfloor\log_2 S\rfloor+1\big)
+\]
+suffices on either grid, through index $H$. Every cap and threshold is a rational of $O(1+\log S)$ bits. There are at most $1+2(H+1)$ bit draws. Draws for skipped phases may be omitted without changing the distribution of travel.
+
+\topic{Choosing the next trip}
+A shortest path calculation from $t$ truncated at $r$ gives suffix distances $d_t$ and the initial tree. Recompute the distances, keeping the tree fixed. Also compute $d_s$ from $s$ up to $3r$. Scan both orientations of all unrecorded roads $ux$. An approach ending with this road is possible for a vertex in the suffix ball exactly when
+\[
+             d_s(u)\le3r,\qquad d_s(u)+w_{ux}+d_t(x)\le4r .
+\]
+Include $s$ itself if it has a suffix of length at most $r$. Use separate floors for $3r,r,4r$ in the integer implementation. A retry requires just one shortest path computation with cutoff $3r$.
+
+One tree traversal gives the two extreme positions, the number of known cuts above each vertex and the component after deleting these cuts. Components coincide with visible labels. In the chosen component, a minimum current suffix length is at most $r$ as the component contains an eligible entry. After choosing $w$, the score $|P_x\cap P_w|$ is the depth in edges of the lowest common ancestor of $x,w$. It can be computed for every vertex by marking the path from $w$ to $t$ and propagating the most recent marked depth from parent to child.
+
+\topic{Total work}
+Every unsuccessful trip and every unsuccessful local trial records a new closure, with at most $|F|$ of each over the entire run. There are $O(H+|F|+1)$ shortest path calls and tree scans, each implementable in $O((|V|+m_E)\log(2+|V|+m_E))$ elementary comparisons and operations using arrays and a binary heap. Their operands have polynomial bit length. A direct simulation follows only the observed branch. This proves the time bound of Theorem~\ref{main}.
+
+\topic{Zero lengths, written extension}
+One may first explore the open zero-length component of $s$ at zero cost. If $t$ is absent, return to $s$. Initialize $B$ with the closed zero-length boundary just found and take $d$ in $G-B$ before the offset draw. Then $0<d\le D$. Use minimum hop count among shortest routes, including at the exit minimum. This makes parent chains acyclic. A route crossing a varying edge in Lemma~\ref{two} would leave a shorter suffix in lexicographic order of length and hop count. Thus the same distance argument applies. This extension is outside the executable and formal theorem.
+
+\newpage
+\section{What the proof assistant certifies}
+The single-file development \code{formal/Short.lean} uses positive integer lengths. The common-denominator reduction is in the preceding section. The file defines a physical map by its two endpoints and positive length for each edge ID. A finite decision tree at a vertex can stop, try an incident edge, or draw a fair bit. A failed traversal leaves the position unchanged. An open traversal moves to the opposite endpoint. At $t$ all remaining actions are ignored.
+
+\topic{The statement}
+Theorem \code{Short.competitive} gives, for every map and pair of terminals, \emph{one} decision tree before quantifying over $F$. For every $F$ admitting an open walk, the theorem proves arrival on all branches, the expected distance of Theorem~\ref{main} as an upper bound, and the following upper bound on the worst total number of attempts plus flips
+\[
+                  1+2(H+1)+(4|F|+2)(m_E+1).
+\]
+Here $H$ is the horizon in the preceding section, with the natural-number logarithm equal to zero at zero. The function \code{price} averages the two branches of a coin. The function \code{effort} takes their maximum and adds one. The terminal predicate \code{Reaches} prevents a zero-cost unsuccessful stop from satisfying the theorem.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.36\linewidth}p{.57\linewidth}@{}}
+\toprule
+Formal statement & Role\\
+\midrule
+\code{Probe.tree}, \code{retry}, \code{trip} & Legal walks, return continuations and cost bounds\\
+\code{tree_exists}, \code{Tree.connect} & Construction and reachability in the frozen tree\\
+\code{Tree.no_repeat}, \code{Exit.two} & One index per late trip and the two-closure lemma\\
+\code{Ahead.interval}, \code{choice} & Existence and ordering of the choices\\
+\code{purse.total}, \code{charge.late} & Upper bounds on future late-trip charges\\
+\code{phase}, \code{cover} & Termination and the conditional estimate\\
+\code{schedule}, \code{offsets} & Composition of phases and the two scale grids\\
+\code{Access.bounded} & A public finite horizon from road lengths\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal extreme orders use first differing edge incidence, sorting edges by increasing distance of the child from the root and then by ID. The executable uses preorder. Both have the interval property proved for the formal order in \code{Ahead.interval}. The proof carries separate allowances for future late trips and releases an allowance when the corresponding index ceases to be eligible.
+
+\topic{Scope and verification}
+The theorem is an existence theorem for a finite decision tree. Constructing the full tree could require exponential space. The preceding section gives a uniform polynomial-time algorithm for choosing actions on demand. There is no formal extraction of the Python source. Lean 4.33.1 with Mathlib checked all 119 theorems. The dependency report in \code{formal/Short.json} records only propositional extensionality, classical choice and quotient soundness.
+
+\newpage
+\section{Independent checks of the executable}
+The online entry point \code{ctp.short.run} receives a public graph, start and destination, a callback testing an incident road, and fair bits. The hidden set belongs to the simulator. The solver keeps exact scaled integers and rational caps.
+
+We enumerated simple labelled maps by making each possible road absent, open with one of the listed lengths, or closed with one of those lengths. We tried both directions of every feasible pair. A separate Floyd-Warshall calculation supplied the comparison distances. The checker followed both offsets and all three orders with exact masses. Histories with equal knowledge at a common phase and offset can be merged after their accumulated costs are charged.
+\begin{center}\small
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+Vertices & Lengths & Map and closures & Feasible ordered cases & Phase walks\\
+\midrule
+2 & 1, 2, 8  & 7 & 6 & 36\\
+3 & 1, 2, 8  & 343 & 1,098 & 7,812\\
+4 & 1, 2, 8  & 117,649 & 915,660 & 8,068,392\\
+4 & 1, 31, 32 & 117,649 & 915,660 & 7,557,192\\
+5 & 1 & 59,049 & 699,060 & 5,508,000\\
+\midrule
+4 & Subtract overlap & 729 & 4,332 & 31,104\\
+\multicolumn{2}{@{}l}{After subtraction} & 293,968 & 2,527,152 & 21,110,328\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two four-vertex lists overlap on absent and unit roads. The union has 9,220 public maps. The phase walks count evaluated state and order combinations, including repeats of a physical route. All feasibility, movement and expectation checks passed. We also expanded 2,744 completed random tapes on 160 seeded rational multigraphs. Weighting tapes by their individual probabilities gave exact agreement on each graph.
+
+\topic{Reproduction}
+From the project root run \code{python3 -m checks.short --full} and compare the five rows with \code{checks/results/short.json}. Then run \code{python3 -m checks.short_audit} for the overlap, counts and tape comparison. The finite runs test the implementation. They have no role as hypotheses of Theorem~\ref{main}.
+
+\section*{References}
+\small
+\noindent\lk{1} S. Westphal. \href{https://doi.org/10.1016/j.ipl.2007.10.004}{A note on the $k$-Canadian Traveller Problem}. \emph{Information Processing Letters} 106(3), 87-89, 2008.\par
+\smallskip
+\noindent\lk{2} E. D. Demaine, Y. Huang, C.-S. Liao and K. Sadakane. \href{https://doi.org/10.1007/s00453-020-00792-6}{Approximating the Canadian Traveller Problem with Online Randomization}. \emph{Algorithmica} 83, 1524-1543, 2021.\par
+\smallskip
+\noindent\lk{3} P. Bergé and L. Salaün. \href{https://lig-membres.imag.fr/bergep/tcs_2023.pdf\#page=19}{The influence of maximum $(s,t)$-cuts on the competitiveness of deterministic strategies for the Canadian Traveller Problem}. \emph{Theoretical Computer Science} 941, 221-240, 2023. See p.~239.\par
+\smallskip
+\noindent\lk{4} P. Bergé, J. Hemery, A. Rimmel and J. Tomasik. \href{https://doi.org/10.1007/978-3-030-00840-6_11}{The Competitiveness of Randomized Strategies for Canadians via Systems of Linear Inequalities}. \emph{ISCIS 2018}, CCIS 935, 96-103. \href{https://lig-membres.imag.fr/bergep/article_iscis.pdf\#page=8}{Section~5}.\par
+
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) identified the research question, developed the proposed algorithm and proof, and produced the formalization, executable, tests and review passes. Independent human review and priority remain unconfirmed.
+\end{document}

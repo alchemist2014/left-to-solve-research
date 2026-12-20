@@ -1,0 +1,19 @@
+# The least number of checks for a promised travel distance
+
+This is a separate offline test on the historical Puerto Rico road map. At most one physical link is unavailable. The 2017 closure reports play no part in choosing possible failures. Each ordered trip is evaluated on the clear input and every single deletion for which that trip remains possible. No frequency or likelihood is assigned to those cases.
+
+## Design
+
+Use the 3,660 ordered pairs of distinct vertices among the 61 hospital-site vertices defined in PROTOCOL.md. The primary map uses one observation per original road segment and preserves the original direction flags. A reversible segment has one physical status. A fresh degree-two compression keeps only terminals and junctions as required, with the original status opportunities preserved mathematically. Repeat with the earlier 95,257 physical links as a distinct map and information model. That second map retains extra vertices near candidate reports. The earlier compressed-map pilot supplied preliminary counts at factors 1, 2 and 3 and upper bounds along fixed paths. This is exploratory.
+
+Travel must be at most g times the fully informed shortest distance in **each** feasible world. Use g in {1, 1.05, 1.10, 1.25, 1.5, 2, 3}. Also compute the least checks for arrival alone. The main comparison is g = 2. Minimize the worst number of individual remote checks, breaking ties by clear distance. Compare with the checks that the chosen clear shortest path would require. Include ties, label improvements, zero-check trips, distance paid on the clear input and the largest charges. Aggregate ratios by ordered pair. Use nearest-rank 95th percentiles. The sum of worst-case counts is over separate trip problems. No sharing of observations across trips is modeled.
+
+## Computation
+
+Use exact integer centimetres. A link needs a prior check if learning at its tail that it is blocked would violate the current world's travel limit, or would make further travel to the destination impossible. Give the traveller status of incident edges at the source for free. Assume perfect, instantaneous individual checks elsewhere. Exclude a failure only when it makes the trip impossible from its source. On a path all required checks may be made at the source, stopping immediately if a blockage is found.
+
+For a chain of segments between retained vertices, deletion of a segment equals deletion of the chain for distances between retained vertices. At the tail of a failed segment, the open chain prefix has to be traversed in reverse to recover via the earlier retained vertex. If that direction is impossible, the segment has to be checked. Otherwise charge twice the prefix length in addition to arrival at the chain and optimal recovery from the earlier vertex. This applies even when the whole chain is not on a shortest path. Use the direction-specific list of reversible prefix lengths and binary search. Per-chain counts are exact only under this one-closure promise.
+
+Check accelerated replacement distances against explicit deletions on small networks, including mixed permissions, tied paths, globally mandatory links, parallel links, directed exclusions and reversals that become impossible partway through a chain. Compare exact optimal prices and tie-breaking distances with a separate reference. Run an independent adaptive-information search on small networks. Retain per-trip witnesses on the two road maps, check their path lengths, prices, arrival-only lower bounds and monotonicity with g. Independently recompute a sample on original segments. Identify the scope of each check.
+
+These are planning distances under static directions and an explicit survival promise. They cannot establish passability, safety, sensor availability, response times or clinical outcomes. The multiple-closure scenarios in the other experiments are outside this guarantee.

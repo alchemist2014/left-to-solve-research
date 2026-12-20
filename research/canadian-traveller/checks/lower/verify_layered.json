@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "blocked-fresh-reversal": 96872,
+    "inside-private-switch": 1639,
+    "maps": 38489,
+    "open-fresh-reversal": 383452,
+    "outside-common-switch": 1120,
+    "plans-common": 483,
+    "plans-disjoint": 528,
+    "plans-low-only": 31831,
+    "plans-reduce": 12218,
+    "plans-single": 7201,
+    "policy-low-mass-2": 2681,
+    "policy-low-mass-4": 29833,
+    "policy-low-mass-6": 534,
+    "policy-low-mass-8": 70991,
+    "tight-worlds-1": 59284,
+    "tight-worlds-2": 59854,
+    "worlds-0": 52261,
+    "worlds-1": 440511,
+    "worlds-2": 2257056
+  },
+  "parameters": {
+    "n": 6,
+    "random": 35000,
+    "seed": 18933
+  }
+}

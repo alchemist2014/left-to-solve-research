@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{ONLINE ROUTING\quad / \quad ARBITRARY CLOSURES}
+\usepackage{research}
+\hypersetup{pdftitle={What must be known before a one-way move?}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\dO}{d_O}
+\newcommand{\dK}{d_K}
+\begin{document}
+
+\front{What must be known before\\ a one-way move?}{A traveller arrives at a junction with some roads confirmed open, some closed and others unobserved. A route from the original source is known to survive. For any number of fixed closures, we characterize exactly when the next move preserves the possibility of arrival, or of a prescribed excess distance or competitive ratio. Worst excess is computable by two shortest-path searches, one with deadlines. The ratio takes at most a linear number of searches. A worst case can be given by a single path. Deciding whether a given budget of checks can certify a move is NP-complete even on acyclic unit-length networks. We give online strategies, a formal proof of the central equivalence and a retrospective map experiment.}
+
+\section{The decision}
+Two roads leave the source. A short one-way link leads to a junction with two possible exits. The other road goes directly to the destination.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,
+ pt/.style={circle,draw=Night,fill=white,minimum size=7mm,inner sep=0pt},
+ clear/.style={->,draw=Ocean,line width=1.15pt},
+ unk/.style={->,draw=Clay,line width=1.15pt,dashed}]
+\node[pt] (s) at (0,0) {$s$};
+\node[pt] (v) at (2.6,0) {$v$};
+\node[pt] (t) at (5.25,0) {$t$};
+\draw[clear] (s) -- node[above] {$1$} (v);
+\draw[unk] (v) to[bend left=29] node[above] {$1$} (t);
+\draw[unk] (v) to[bend right=29] node[below] {$2$} (t);
+\draw[clear] (s) to[bend right=36] node[below] {$6$} (t);
+\node[anchor=west,align=left,font=\sffamily\small,text=Night] at (6.1,-.25)
+ {Solid links are open.\\Dashed links are unknown.\\Both exits could be blocked.};
+\end{tikzpicture}
+\end{center}
+
+\noindent One closure cannot strand a traveller entering $v$. Two can. At $s$, one successful check on either exit guarantees arrival through $v$. A closure on the first exit leaves a choice between checking the other and taking the longer road. Learning both statuses at $v$ is too late.
+
+\topic{Model}
+A known finite network has positive rational lengths and physical links allowing one or both directions. Parallel links have distinct identities. Every allowed direction of a link shares its status and length. The set of closed links is fixed. A path from $s$ to $t$ survives, with $s\ne t$. Every visit discloses all incident statuses, including incoming links. A remote query provides the true status of one other link. We count queries separately from distance and allow as many as necessary. Such answers are a modeling assumption.
+
+\newpage
+\section{An exact test for the proposed position}\label{sec:condition}
+Let $O$ be the observed open subgraph and $H$ the optimistic graph obtained by removing confirmed closures. A \emph{completion} is any physical graph $O\subseteq K\subseteq H$ with $D_K=d_K(s,t)<\infty$, where $d_K$ is shortest directed distance. Assume at least one completion. No further constraints are placed on how many links may be closed.
+
+Suppose a verified walk from $s$ to $v$ costs $C$. This can include a proposed open step whose arrival disclosures have not yet been obtained. Put $a(x)=C+\dO(v,x)$, possibly infinite. For each simple $s$-to-$t$ path $P$ in $H$, define
+\[
+  b(P)=\min_{x\in P}\{a(x)-\len(P[s,x])\}.
+\]
+This is the least extra cost of reaching some point of $P$ by verified links via $v$, relative to following $P$ from the source.
+
+\begin{theorem}\label{thm:exact}
+With perfect subsequent information the worst excess and worst ratio satisfy
+\begin{align*}
+  \max_K\big(C+\dK(v,t)-D_K\big)&=\max_P b(P),\\
+  \max_K\frac{C+\dK(v,t)}{D_K}&=1+\max_P\frac{b(P)}{\len(P)}.
+\end{align*}
+Each maximum on the left is attained by keeping only $O$ and the physical links of a corresponding maximizing path open. Both values may be infinite.
+\end{theorem}
+\begin{proof}
+Fix $K$. Choose a shortest $s$-to-$t$ path $P$ in it. Go from $v$ by verified links to a vertex of $P$ and use the rest of $P$. Minimizing over the contact vertex gives both upper bounds.
+
+Conversely fix $P$ and take $K=O\cup P$ with all permitted directions of each included physical link. Any continuation from $v$ first meets $P$ at some $x$. Its prefix to $x$ uses only verified links, since every added link has both endpoints on $P$. If the remainder has length $r$, then
+\[
+  C+\len(\text{continuation})\ \ge\ a(x)+r
+     \ \ge\ b(P)+\len(P[s,x])+r\ \ge\ b(P)+D_K .
+\]
+This argument allows shortcuts in $K$. For the ratio use $D_K\le\len(P)$ and maximize over paths with $b(P)\ge0$. A shortest path in $H$ has this property since its prefixes are shortest. If there is no reachable contact the same completion strands the traveller.
+\end{proof}
+
+\begin{corollary}
+Arrival remains possible in every completion if and only if the vertices reachable from $v$ in $O$ intersect every $s$-to-$t$ path in $H$.
+\end{corollary}
+\noindent Mark the verified reach set, then search for an optimistic route avoiding it. This takes two reachability searches. A small public failure bound can exclude the adverse completion, making this test sufficient but possibly conservative.
+
+\newpage
+\section{How to find the worst completion}\label{sec:algorithm}
+
+\topic{Excess distance}
+First compute $a$ by a shortest-path search from $v$ in $O$. Consider a trip on $P$ that departs at time $z$ and must reach each successive $x$ no later than $a(x)$. The largest permitted $z$ is $b(P)$. Compute the latest feasible departure from every vertex by setting $L(t)=a(t)$ and all other labels to $-\infty$. Extract vertices in order of decreasing tentative label. On finalizing $y$, relax each incoming arc $x\to y$ of length $w$ by
+\[
+                    L(x)\gets\max\{L(x),\min(a(x),L(y)-w)\}.
+\]
+Subtracting a finite length from positive infinity preserves infinity.
+
+Every tentative label other than $-\infty$ is achieved by a suffix using finalized successors. Extension to a predecessor preserves label order and cannot increase a label. If the largest unfinalized label were too small, consider a route attaining a larger value. Follow it backward from $t$ to the first unfinalized vertex. Its relaxation from the preceding finalized vertex would already have given it at least that larger value. This proves correctness, including ties at infinity. Record a successor on strict improvement. Pointers always go to previously finalized vertices and produce a simple maximizing path from $s$.
+
+\topic{Ratio}
+Keep the original $a$ fixed throughout. Start in $H$ and repeat while $s$ can reach $t$.
+\begin{enumerate}
+\item Find a shortest remaining path $P$. Retain its score $b(P)/\len(P)$ and a minimizing contact $x$ in the definition of $b(P)$. An infinite score ends the search.
+\item Delete $x$ from the graph of candidate paths.
+\end{enumerate}
+Among paths still present that use $x$, none has a shorter prefix to $x$ or shorter total length than $P$. Each has numerator at most $b(P)$. If $b(P)\ge0$ their scores are at most the score just retained. If $b(P)<0$ they cannot beat the first, nonnegative score. Thus the largest retained score is optimal. In particular the deletion never changes the original verified routes used to compute $a$.
+
+For $n$ vertices and $m$ links, the excess computation takes $O((m+n)\log(m+n))$ operations with a binary heap. The ratio needs at most $n$ further shortest-path searches. Rational lengths can be scaled by a common denominator with polynomial bit length.
+
+\topic{The two worst completions can differ}
+Suppose $sv,sa,sb,va,vb$ are open directed links of lengths $1,1,1,3,6$, and $at,bt$ are unknown with lengths $1,19$. Commit to $sv$. If $at$ is open the total is $5$ against $2$. If only $bt$ is open the total is $26$ against $20$. Thus the worst ratio is $5/2$ and the worst excess is $6$, on different inputs.
+
+\newpage
+\section{Using the test and buying information}
+Fix a goal of arrival, excess at most $B\ge0$, or ratio at most $\rho\ge1$. Initially, with $C=0$ and position $s$, the corresponding condition holds. At each step disclose incident statuses and consider taking the first link of a shortest optimistic continuation.
+\begin{enumerate}
+\item If the proposed position meets the goal by Theorem~\ref{thm:exact} or its corollary, take the step.
+\item Otherwise query the first unknown link of that continuation. Recompute on any closure, or repeat the test after a positive answer.
+\end{enumerate}
+Every answer narrows the possible completions. If the continuation is entirely verified, it attains the best continuation length from the current vertex in every remaining completion, so the step must pass. Each query reveals a new status. Between discoveries of closures, moves strictly decrease optimistic distance. If $f$ links are closed the strategy takes at most $m$ remote queries and $(f+1)(n-1)$ moves. It arrives with the requested guarantee. Each exact test either prompts a query or authorizes movement.
+
+This policy chooses a link to check by proximity. Finding a cheapest collection of checks can be much harder, even when considering just one proposed move.
+
+\begin{theorem}\label{thm:hard}
+At the source let all incident links be open. Ask whether at most $h$ additional link checks, all returning open, can certify a specific first step. This decision problem is NP-complete for arrival, any fixed finite nonnegative excess bound, and any fixed finite rational ratio bound at least one, even on unit directed acyclic networks.
+\end{theorem}
+\begin{proof}
+Given a list of links, Section~\ref{sec:algorithm} tests the certificate in polynomial time. Reduce from \href{https://www2.seas.gwu.edu/~simhaweb/champalg/tsp/papers/KarpOriginal.pdf}{Set Cover (Karp, 1972)}. Take $r\ge1$ elements, $m'$ sets covering the universe and cover budget $k\le m'$. Put $h=r+k$. Add the proposed arc $s\to v$, an arc $v\to b_j$ per set, and $b_j\to a_i$ for each membership. For each element add a private four-edge path from $s$ to $a_i$ and a private tail of $r+m'+1$ edges from $a_i$ to $t$. There are no other arcs.
+
+Check an arc from $v$ for each chosen set and a membership arc for each element. Every path through $v$ has a tight contact there. A private approach to $a_i$ takes four steps, and the verified route via $v$ takes three. Even zero excess is certified.
+
+Conversely, within budget no verified route from $v$ can reach $t$ through a full tail. The verified reach set must meet each private path to $t$. It cannot enter that path before $a_i$, and cannot enter the private tail without reaching $a_i$. Each element therefore needs a distinct membership check plus access to its set. At most $k$ verified set choices remain and they cover every element.
+\end{proof}
+\noindent The question concerns certificates after open answers. It leaves optimal adaptive query planning under arbitrary answers open.
+
+\newpage
+\section{Faster sufficient tests}\label{sec:fast}
+A vertex $y$ is a postdominator of $u$ when $u$ reaches $t$ and every $u$-to-$t$ path in the optimistic graph uses $y$. The nearest strict one is found from the dominator tree of the reversed graph rooted at $t$, computed using \href{https://doi.org/10.1145/357062.357071}{Lengauer and Tarjan (1979)}. These tests use local route certificates and avoid repeated exact optimization.
+
+\topic{Verifying only a segment}
+At $u\ne t$, take a shortest optimistic path and its segment to the nearest strict postdominator $y$. Before moving, verify all unknown links of the segment in order. If a closure is found, stay and replan immediately. Otherwise travel that segment.
+
+For any completion $K$ in which $u$ can reach $t$, every $u$-to-$t$ path passes $y$. The verified segment realizes the optimistic distance to $y$, hence the true one. The segment length plus $\dK(y,t)$ equals $\dK(u,t)$. This equality holds even if further off-segment closures become known during travel. The procedure always attains the informed optimum.
+
+\topic{Trading distance for a shorter check}
+Set an allowance $(\rho-1)d$, where $d$ is the initial optimistic source distance after incident observations. Round down in integral units. Before verifying a segment of more than one step, one may check a return route $Q$ from the proposed successor $v$ to $u$. Write $w$ for the length of $uv$. When the return is verified and $w+\len(Q)$ fits the allowance, debit this amount and take just the first step. Indeed
+\[
+                w+\dK(v,t)-\dK(u,t)\le w+\len(Q).
+\]
+A closure on the witness prompts replanning without movement or debit. Verifying the segment as above uses zero allowance. The distance differences telescope, so total travel is at most $D_K+(\rho-1)d\le\rho D_K$.
+
+\topic{Arrival with a choice of planning lengths}
+Mark $s$ and $t$. Repeatedly mark immediate postdominators of marked vertices and predecessors by verified open arcs of marked vertices. Each marked vertex can reach $t$ in every remaining completion. This property persists after truthful observations.
+
+Propose a step $uv$ on a current shortest tree with positive planning lengths. If $v$ is marked, move. Otherwise verify a path from $v$ to any mark, replanning on failure. A witness always exists in the optimistic graph along the planned path to $t$. When all checks succeed, the move preserves arrival. Recompute planning lengths and the tree only on new closures. Strict progress between such discoveries proves termination.
+
+In the experiment a search for a witness from $v$ minimizes the number of unknown links first, then physical length. It settles at most 128 vertices. Failure to find a witness triggers verification along the planned path. The cutoff affects query count without weakening the guarantee.
+
+\newpage
+\section{Formal and finite verification}
+
+\topic{A checked equivalence}
+In \code{formal/Continuation.lean}, the relation \code{Walk} uses directed arcs with a shared physical link ID. The hypothesis \code{Physical} ensures that a traversal of the same link can start only at an endpoint of the other traversal. A status predicate on IDs can select both orientations together. Lengths are nonnegative integers after scaling.
+
+The main checked statement is \code{Continuation.continuation_iff}. For nonnegative integers $C,D,F,B$, it proves the equivalence of the following conditions.
+\begin{enumerate}
+\item For every completion $K$ and every walk $P$ from $s$ to $t$ in $K$, there is a continuation $R$ from $v$ to $t$ in $K$ with
+\[
+       D(C+\len(R))\le (D+F)\len(P)+B .
+\]
+\item For every optimistic walk $P$ from $s$ to $t$ there is a contact $x$ on it and a verified walk $Q$ from $v$ to $x$ with
+\[
+       D(C+\len(Q))\le D\len(P[s,x])+F\len(P)+B .
+\]
+\end{enumerate}
+For $D>0$, take $F=0$ to test additive excess $B/D$, or $B=0$ to test ratio $1+F/D$. With all three parameters zero we obtain \code{Continuation.survival_iff}. Removing a cycle can only decrease prefix and total length, so a violating walk also yields a violating simple path. Lean 4.33.1 accepted all twelve theorems using only the standard foundations listed in \code{formal/Continuation.json}. This verification covers the path criterion. The algorithms, complexity arguments, experiments and separate undirected result require their own checks.
+
+\topic{Independent enumeration}
+In \code{checks/worlds.py}, one family has the six pairs of four vertices. Another has the five slots $01,01,12,12,02$. Each slot independently is absent, directed either way or two-way. Slot $i$ has length $1+(i\bmod3)$ from index zero. Two fixed five-vertex examples include fractional lengths and the distinct worst inputs of Section~\ref{sec:algorithm}.
+
+For all 5,122 networks we assigned every present link one of three statuses, open, closed or unknown. We tested all feasible ordered terminal pairs and each position with a verified approach, charging its shortest verified length. This includes abstract information states. A separate suite covers longer approaches. Floyd-Warshall over physical closure subsets supplied independent answers. All 49,943,010 evaluations on 16,647,670 states agreed, including 34,847,974 checked path witnesses.
+
+For every feasible closure pattern we also checked the exact strategy with six objectives or thresholds, totalling 3,849,372 trips. Two networks were added for the faster strategies. All 3,862,122 guaranteed trips passed. Before each move the checker tested every still possible completion before revealing statuses at the new position.
+
+\newpage
+\section{How much information was needed?}
+
+We applied Section~\ref{sec:fast} to a retrospective Puerto Rico stress test. We filtered the September 21 to 25, 2017 (UTC) reports for points west of $65.6^\circ$ W marked \emph{Route Blocked}. We matched 80 of 88 reports to their nearest road segment within 50 metres and pooled the 79 distinct matches as simultaneous closures. For the same longitude range we selected general acute care hospitals listed as open, excluding unverified records. The 62 sites mapped to 61 distinct road vertices. All 3,660 ordered pairs have a surviving path. The compressed map has 95,257 links. The original map has 1,019,101 segments. The two versions use different units of observation.
+
+Full route verifies the entire shortest route before departure. Next unavoidable verifies one segment at a time up to a postdominator. Quarter and Double permit returns with $\rho=1.25$ and $2$. The final three methods use shortest physical distance or add one kilometre when planning a step without a direct reverse on that link whose head is not the immediate postdominator. Only the last row omits remote checks. The two preceding rows use marks.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Compressed}&\multicolumn{3}{c}{Original segments}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Strategy & Checks & Ratio & Checks & 95th & Ratio\\
+\midrule
+\input continuation-table.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Checks are means per trip. The 95th percentile refers to checks. For each completed trip we divide distance by its informed optimum, then average by pair. The final row stranded 164 and 163 trips respectively, omitted from its ratios. Every other row completed all trips. The surcharge with checks used more checks than full verification on 1,123 original-map trips despite its lower mean. Shortest with checks did so on 386.
+
+Across eleven scenarios, two independent implementations agreed on all 281,820 compressed walks and timed query sequences. On the original network 44,528 executions covered 281,820 outcomes by reusing traces only when all visited incident and queried statuses agreed. A separate shortest-path calculation confirmed all 40,260 original-map optima and 982 stranded endpoints.
+
+{\footnotesize
+\topic{Scope and sources}
+The January 2018 map postdates the reports. Matching, instantaneous answers, simplified directions, fixed closures and omitted turn restrictions preclude operational conclusions. No real-time status service was tested. Roads \copyright{} \href{https://www.openstreetmap.org/copyright}{OpenStreetMap contributors}, \href{https://opendatacommons.org/licenses/odbl/1-0/}{ODbL 1.0}, via \href{https://download.geofabrik.de/north-america/us/puerto-rico/puerto-rico-180101.osm.pbf}{Geofabrik}. For stochastic remote sensing see \href{https://ijcai.org/proceedings/2009/0080.pdf}{Bnaya, Felner and Shimony, IJCAI 2009}.\par
+Federal Emergency Management Agency (2026), \emph{\href{https://www.hydroshare.org/resource/76502ab28c5744f98e2bbad5155e39c7/}{Blocked roads in Puerto Rico and US Virgin Islands after Hurricane Maria}}, HydroShare, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. U.S. Department of Homeland Security (2026), \emph{\href{https://www.hydroshare.org/resource/56cd16e529e14f7dbf26016374d8df9f/}{Hospitals of Puerto Rico}}, HydroShare.\par
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) identified the questions, developed the proofs and software, conducted the experiments and made the formalization. Additional AI checks were used. This preprint awaits human review and makes no claim of priority.\par}
+\end{document}

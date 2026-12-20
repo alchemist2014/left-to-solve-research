@@ -1,0 +1,1264 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{THE CANADIAN TRAVELLER PROBLEM\quad / \quad SELECTIVE RETURNS}
+\usepackage{research}
+\hypersetup{pdftitle={Selective returns in the Canadian Traveller Problem}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ds}{d_s}
+\newcommand{\dt}{d_t}
+\newcommand{\cov}{L_*}
+\newcommand{\AL}{\mathcal A}
+\newcommand{\Cs}{\mathcal C}
+\newcommand{\unit}{\mathbf 1}
+\newcommand{\bibl}[1]{\textcolor{Ocean}{\textbf{[#1]}}}
+\begin{document}
+
+\front{Selective returns in the\\Canadian Traveller Problem}{How should a traveller explore when every road may be closed and its status is learned only on reaching an endpoint? On finite undirected graphs we give a randomized polynomial-time strategy with expected ratio at most $1.634395\,|F|+1.147993$ against a fixed unknown set $F$ of closures. Given a public bound $k\ge2$ on the count, a second strategy gives $1.632943k+1.154825$. Neither strategy needs a failure distribution. We choose entry points that admit short detours around the most costly obstructions. A declined detour can put restrictions on subsequent shortcuts home. Two short routes from a common vertex limit what those restrictions can cost. The constants use rational certificates.}
+
+\section{The question}
+A traveller knows an undirected map and all distances. A fixed set of roads is closed. The traveller learns which incident roads are closed on arrival at a vertex. There is no cost for an inspection and every open road permits travel in both directions. The benchmark is the shortest open distance $D$. The question is how well one can compete with a traveller who knows all the closures at departure.
+
+An optimistic shortest path followed by a return to the start on every failure costs at most $(2k+1)D$ with at most $k$ closures. Westphal \bibl{1} gives a matching deterministic lower bound and a randomized lower bound of $k+1$. For internally disjoint routes see Bender and Westphal \bibl{2} and the correction of Shiri and Salman \bibl{5}. Demaine, Huang, Liao and Sadakane \bibl{3} give a polynomial improvement over the deterministic bound and report $(1+1/\sqrt2)k+\sqrt2$ in pseudo-polynomial time. Bergé and Salaün \bibl{4}, p.~239, ask for a polynomial-time randomized strategy with leading coefficient strictly below two on general graphs.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a finite undirected multigraph with positive binary-encoded rational lengths. Fix a source $s$, a target $t$ and a set $F$ of closed physical edges before any private random bits are drawn. Assume $D=\operatorname{dist}_{G-F}(s,t)<\infty$. Two online strategies with polynomial worst-case time and random bit complexity respectively satisfy
+\begin{align*}
+ \E[\text{distance walked}]&\le(1.634395\,|F|+1.147993)D
+                      &&\text{without a count},\\
+ \E[\text{distance walked}]&\le(1.632943\,k+1.154825)D
+                      &&\text{given an integer } k\ge\max(2,|F|).
+\end{align*}
+\end{theorem}
+At $k=2,3,4$ the first displayed expression with $|F|$ replaced by $k$ is smaller. This paper pursues the leading coefficient. It does not give the optimal dependence on $k$. Bergé et al.\ \bibl{7} rule out a simultaneous ratio of $|F|+1$ on a three-route apex tree by varying the number of closures. For a fixed public bound, separate constructions in this series obtain a larger lower bound than $k+1$, even on graphs which become trees on removing the source \bibl{6}.
+
+\newpage
+\subsection{How the saving arises}
+Near the destination a failed road can do two different kinds of damage. The traveller can pay for a long approach and return, or can try to repair that route locally and still have to go back. The algorithm looks for a point of entry that gives good alternatives around all particularly expensive failures at once. The existence proof uses two walks that branch at a crossing of a shortest-path subtree. A walk too long for a deterministic repair can still be useful as a proposed excursion. The traveller can toss a coin to decide which side of the resulting cut to explore first.
+
+A second opportunity arises on the way home. A shorter way back may itself meet a closure. Worse, it may meet precisely the closure we saved by declining an excursion. Our rule keeps a distance limit on certain traversals only while the corresponding choice of region is in effect. The analysis bounds the loss from these restrictions by following both possible approaches to a fixed closed road. If they meet early enough there is a closed walk through the road exactly once. The road then cannot have become the bridge whose failure called for a shortcut.
+
+\topic{Reading guide}
+Section~\ref{sec:grid} separates the unknown distance from the search near the destination. Sections~\ref{sec:geo}-\ref{sec:response} specify the complete phase policy and its invariants. Sections~\ref{sec:cov}-\ref{sec:success} account for the first cap covering an open route. Sections~\ref{sec:pred}-\ref{sec:prices} bound the preceding cap, including any closures left to pay at coverage. Sections~\ref{sec:int}-\ref{sec:public} integrate those bounds and give the public-count modification. The last section describes the numerical checks and their limits.
+
+\topic{Conventions}
+If $s=t$ stop. Use fixed, public tie rules and ignore loops. Parallel edges have distinct physical IDs. Let $G'$ be the optimistic graph obtained by removing recorded failures. The traveller can ignore incident information until the corresponding step is attempted. Attempting a blocked edge costs nothing and records the failure permanently in both directions. Stop at the first visit to $t$, even during a detour. If a plan revisits $s$ it need not restart there unless the rules call for a restart.
+
+Let $\ds,\dt$ denote current distances from $s$ and to $t$ in $G'$. Write $\delta_e\le\delta_e^+$ for the two distances in $G-F$ from $s$ to the endpoints of a physical blocker $e$, possibly infinite. Following a shortest path from $s$ in $G'$ up to a failure on $e$ costs exactly $\delta_e$. The prefix is open and shortest, and the far endpoint has strictly greater optimistic distance. The quantities $D,F,\delta_e,\delta_e^+$ are for analysis only.
+
+\section{A distance schedule and two prices}\label{sec:grid}
+All terminating decimals in the strategy are exact. Put
+\[
+ p=.739,\quad q=1-p=.261,\quad Z=.98,\quad r_s=.172,\quad N=2^{24}.
+\]
+For the first strategy use
+\[
+             \eta=1971728/N,\qquad \beta=13576438/N.
+\]
+With probability $\eta$ choose \emph{restart} for the whole walk. Repeatedly follow a shortest optimistic route to $t$ from $s$ and retrace it on failure. Otherwise choose the \emph{phase strategy}. In that strategy the setting $i$ for each executed phase is drawn afresh with probability $\beta$ of $i=1$ (shorter returns enabled), otherwise $i=0$ (disabled). Keep all recorded failures but clear regional choices between phases. The second strategy changes the initial mixture and $\beta$, as specified in Section~\ref{sec:public}.
+
+\topic{Scheduling}
+A phase has a distance cap $L$. It begins at $s$ and ends at $t$ or back at $s$ with optimistic distance greater than $L$. A trip begins at $s$ inside one phase and ends on arrival or when the algorithm returns to restart. Write $D_{\rm init}$ for the initial optimistic distance. Set $R_*=1/p$, $\ell=\log R_*$, $M_*=2^{29}$ and $N_*=M_*^2$. Draw $j_*$ uniformly from $\{0,\ldots,M_*-1\}$. Starting at $w=N_*$ process the 29 bits $a$ of $j_*$ from least significant to most significant, including zeros, by
+\[
+                 w\gets\left\lceil\sqrt{N_* w R_*^a}\right\rceil.
+\]
+The first scheduled cap is $D_{\rm init}w/N_*$. Multiply successive caps by $R_*$. Skip any cap strictly below the current optimistic distance. Without rounding the first multiplier is $R_*^{j_*/M_*}$. Each rounding adds logarithmic error at most $1/N_*$ and the update halves previous errors. The final error is in $[0,2/N_*)$ with $2/N_*<\ell/M_*$. The first multiplier is strictly below $R_*$. Thus at every executed phase the optimistic distance is strictly greater than $pL$, even if an intervening cap was skipped.
+
+\topic{Two relevant caps}
+Fix the shift. Let $\cov$ be the first scheduled cap at least $D$, even if the journey ends earlier. Write $v=p\cov/D\in[p,1)$. Call $\cov$ the covering cap and $vD$ its predecessor, allowing a fictitious predecessor if the schedule starts with $\cov$. All earlier caps are at most $pvD$.
+
+\subsection{Conventions inside a phase}
+Divide lengths by $L$. Call a route \emph{short} when its length is at most $q$ in these units. A charge of one pays for two units of actual walking. Hence a failed forward attempt of length $a$ and its retrace cost $a$. We can instead pay $a/2$ for an approach that is never retraced, and a successful final walk of length $b$ costs $b/2$. The algorithm keeps a stack of open steps. Deliberate retracing pops steps. All other steps push, even when they follow part of a previous route backwards. Each forward step pays for at most one retrace.
+
+The numerical parameters for a fixed setting are as follows. The subscript $i$ can be suppressed when the setting is understood.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Setting & $c$ & $H$ & $Nm$ & $\alpha$ & $Nj$ & $A$\\
+\midrule
+$0$ (disabled)&.6538&.8906&9227637&.3705&9009365&.3552\\
+$1$ (enabled)&.6655&.87&9217168&.39105&8740930&.3579\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $c$ is a baseline charge for a closure, $H$ a threshold for choosing a start, $m,j$ determine relative order probabilities and $\alpha,A$ are allowances used in the proof. Set
+\begin{align*}
+ u&=1-c,& T&=2c-1,& \lambda&=2c-2q,& r&=i(Z-p),& r'&=i r_s,\\
+ M_H&=\frac{c-r'}{H-r'}-\frac1N,&
+ d_*&=\frac{1-H}{1+M_H},&
+ L^\dagger&=2q-d_*,&
+ B&=q+1-H .
+\end{align*}
+We will use $p<\lambda<H<1$, $q<T<c$, $m>j>1/2$ and $M_H>m$. All parameter inequalities are rational. Section~\ref{sec:check} gives reproduction details.
+
+\topic{The covering estimate to prove}
+For a blocker put $x=\delta_e/D$, $y=\delta_e^+/D$ in original units. Call it \emph{small} if
+\[
+                x\le X=(Z-c_1)/p .
+\]
+Write $\bar c=\beta c_1+(1-\beta)c_0$, $a_\beta=3\beta/2-1$. For $w\ge0$ define
+\[
+                C_i(w)=\begin{cases}\max(c_i,w)&w\le p,\\ c_i&w>p.\end{cases}
+\]
+\begin{proposition}\label{prop:cov}
+Conditional on a history reaching $\cov$ before its setting draw, this phase succeeds. Its expected length is at most
+\[
+ \cov+2\cov\sum_{e\text{ still unrecorded in }F}
+ \begin{cases}
+ \beta Z-a_\beta\,t_e,& x\le X,\\
+ \beta C_1(t_e)+(1-\beta)C_0(t_e),&x>X,
+ \end{cases}
+ \qquad t_e=\delta_e/\cov .
+\]
+At any cap $L$ the pathwise length is at most $2L$ per newly recorded failure plus $L$ once on arrival.
+\end{proposition}
+The predecessor must finance both its own travel and the conditional estimate for what remains. For example, the larger-edge price when $x>v$ in units of $vD$ is $\bar c/p$ at coverage. A primary approach at the predecessor can be as long as one. We will use the relative positions of both endpoints to pay the difference.
+
+\section{Local geometry}\label{sec:geo}
+\subsection{A graph with a port}
+Local graphs have a specified vertex $o$, called their port toward $t$. Use $d$ for distances to $o$ in the graph under consideration. For $0\le R\le q$ the \emph{radius graph} retains $o$ and the vertices with $d\le R$ and keeps exactly the edges $ab$ satisfying
+\begin{equation}\label{eq:radius}
+                w(ab)+\min(d(a),d(b))\le R .
+\end{equation}
+Here $w(e)$ is the length of edge $e$. Every walk to $o$ of length at most $R$ is retained. In particular the graph is connected and distances of retained vertices to $o$ are unchanged. Tests on physical edge IDs handle parallel edges without identifying them. Deleting edges or decreasing $R$ can only shrink the radius graph. In particular, writing $\mathcal R_R$ for this operation and $D_1,D_2$ for deletion sets,
+\[
+  \mathcal R_R(\mathcal R_R(C-D_1)-D_2)=\mathcal R_R(C-(D_1\cup D_2)).
+\]
+Every edge on a final witnessing walk was retained by the first test. This identity concerns only radius tests. The restart filter below has a separate justification.
+
+Deleting the bridges of a connected graph gives its \emph{blocks}, including singletons. The block tree is rooted at the block containing $o$. On deleting one bridge the side away from $o$ is called upstream, and the endpoint toward $o$ its gate. Each simple route to $o$ crosses bridges toward the root. Every simple path between two vertices of a block stays in it. In particular deletions internal to an upstream side cannot change a shortest path or a cycle in the exterior. A surviving bridge cannot acquire an alternative under deletion.
+
+\begin{lemma}[Two radii]\label{lem:two}
+Suppose $J$ satisfies \eqref{eq:radius} on every edge. For a nonbridge $h$ and an endpoint $y$, a shortest route $Q$ from $y$ to $o$ in $J-h$ has length at most $2R-d(y)$. In the radius graph $J'$ of $J-h$ the supported part of $Q$ is a terminal segment, possibly just $o$.
+\end{lemma}
+\begin{proof}
+Take a shortest-path tree rooted at $o$. If the tree path from $y$ uses $h$, then $h$ is the parent edge of $y$. Another edge $ab$ leaves the subtree of $y$, with $a$ inside and $b$ outside. Descend the tree to $a$, cross $ab$ and ascend to $o$. This costs
+\[
+ d(a)+w(ab)+d(b)-d(y)\le 2R-d(y)
+\]
+by \eqref{eq:radius} and $\max(d(a),d(b))\le R$. If the tree path avoids $h$ it suffices. The remaining length at each vertex of $Q$ equals its new distance, so the supported segment begins where the remaining length first becomes at most $R$.
+\end{proof}
+In a block with local port $o'$ toward $o$, subtract $d(o')$ from $R$ and from local depths. This gives the same radius property in that block. In particular Lemma~\ref{lem:two} also applies with this residual radius.
+
+\subsection{One starting point for all dangerous edges}
+Let $C$ be a bridgeless block with port $o$ and radius $R$. At least one of a finite list of objects is available. Each object has a vertex in $C$. Several objects can occupy one vertex. Suppose every edge of $C$ occurs either on a walk from some object to $o$ of length at most $R$ or on a closed walk from $o$ of length at most $T$.
+
+For a physical edge $h$ and one of its endpoints $y$ let $L_h(y)$ be the shortest distance to $o$ avoiding $h$ in $C$. Call $h$ \emph{dangerous at $y$} when
+\begin{equation}\label{eq:danger}
+      L_h(y)>\max\left(T+d(y),\,2q-\frac{1-H-d(y)}{M_H}\right).
+\end{equation}
+Then the shortest route from $y$ must take $h$ first. Also $d(y)<d_*$ by Lemma~\ref{lem:two} and the second threshold. The direction of a dangerous edge is thus fixed.
+
+\begin{lemma}[Witness]\label{lem:witness}
+Some object $g$ has for each dangerous physical edge a walk to $o$ of length at most $R$ avoiding that edge.
+\end{lemma}
+\begin{proof}
+In the absence of danger take any object. Otherwise choose a dangerous $h$ of least tail depth $d(y)$ in a shortest tree. Take a crossing edge $ab$ as in Lemma~\ref{lem:two}. It is outside the tree. The sum $d(a)+w(ab)+d(b)$ exceeds $T$ since the alternative through $ab$ has length that sum minus $d(y)$. A closed walk from $o$ of length at most $T$ could not witness $ab$. Take an object walk witnessing this crossing.
+
+At the first endpoint of the chosen crossing one can either take the tree immediately or cross and then take the tree. Both walks fit $R$. Their common initial part cannot traverse $h$. Indeed to reach a crossing endpoint $z$ after traversing $h$ requires at least $d(z)-d(y)$, by the distance inequality and the depths of the endpoints of $h$. The walk using $ab$ would then have length at least $d(a)+w(ab)+d(b)-d(y)>T>R$. Consequently one of the two walks uses $h$ exactly once and one avoids it.
+
+If another dangerous edge appears on their common initial part, let $v$ be the vertex immediately after that occurrence. Then $d(v)<d_*$. If the tree route from $v$ uses $h$, reverse the segment $v$ to $y$ and take the avoiding walk from $v$. Otherwise reverse the using walk from $y$ to $v$ and take the tree. Either construction avoids $h$ at cost at most $q+d(v)-d(y)$. This contradicts \eqref{eq:danger} because
+\[
+                 \max(T-q,\,q-(1-H)/M_H)\ge d_* .
+\]
+The two tree tails share only a suffix at depths strictly below $d(y)$, with no dangerous edge by minimality. Thus no dangerous edge occurs on both walks. Their common starting object suffices.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.97,every node/.style={font=\small},
+ vert/.style={circle,draw=Night,fill=white,minimum size=6.6mm,inner sep=.6pt},
+ tr/.style={draw=Night,line width=.95pt},road/.style={draw=Ocean,line width=1.4pt}]
+\node[vert] (g) at (0,0) {$g$};
+\node[vert] (a) at (2.7,1.05) {$a$};
+\node[vert] (b) at (2.7,-1.05) {$b$};
+\node[vert] (y) at (5.3,1.05) {$y$};
+\node[vert] (m) at (8,0) {$u$};
+\node[vert] (o) at (10.5,0) {$o$};
+\draw[road,->] (g) -- node[above,sloped]{object walk} (a);
+\draw[road,->] (a) -- node[left]{crossing} (b);
+\draw[tr,->] (a) -- (y);
+\draw[Clay,line width=1.4pt,->] (y) -- node[above]{danger $h$} (m);
+\draw[tr,->] (b) -- (m);
+\draw[tr,->] (m) -- (o);
+\end{tikzpicture}
+\caption{Two short walks from one object. The crossing can be traversed in either orientation. Taking its two possible tree tails separates the dangerous edge from its alternative. The drawing suppresses intermediate vertices.}
+\end{figure}
+
+An edge compulsory on every $R$-short route from this $g$ cannot be dangerous. If $y$ is its tail on a shortest route, Lemma~\ref{lem:two} and \eqref{eq:danger} give
+\begin{equation}\label{eq:compulsory}
+ L_h(y)\le\min\{2R-d(y),L^\dagger\}.
+\end{equation}
+Indeed the decreasing bound $2q-d$ meets the two increasing bounds at $d=q-T/2$ and $d=d_*$ respectively. The larger intersection height is $\max(q+T/2,2q-d_*)=L^\dagger$. The algorithm can find a witness by testing objects and edges individually.
+
+\section{Choosing an approach}\label{sec:frames}
+\subsection{Entries, domains and exteriors}
+Maintain a stack of \emph{frames}. Each stores a connected domain graph and its port $o$ toward $t$. The initial frame is the radius graph at $t$ with $R=q$. Deleting an internal bridge splits a frame into an upstream side and a complement. A push saves the parent and makes the chosen part the new domain.
+\begin{itemize}
+\item A complement inherits the same port. Its simple paths to that port do not need the excluded side.
+\item An upstream push uses the upstream endpoint as its new port. To continue from it, cross the bridge and follow a shortest path from its gate $g$ to the old port $o$, then the old exterior. The bridge is an \emph{explicit boundary} while its upstream push is active.
+\end{itemize}
+Each upstream push below uses a bridge to an immediate child of the root block in the current parent. The part from $g$ to $o$ is thus inside a single block $C$, called the \emph{attachment} of that push. Save its physical vertices and edges. Freeze this block during the push, updating it only by actual failures. Its radius at creation is $R=q-D_0$, for a stored lower bound $D_0$ on the distance beyond $o$. We specify $D_0$ at the two kinds of push below. A sequence of pushes, including intermediate parents of a chain, has pairwise vertex-disjoint attachment blocks. Each later attachment belongs to the upstream side omitted from every earlier attachment.
+
+The prescribed route from a domain vertex is shortest to its port, followed by the exterior just described. Compute distances afresh with physical failures removed. The exterior length can only increase while the frame survives. If a required link disappears set the length to infinity. Use the component of a domain's port. On normalizing the stack, pop the deepest frame while it has no eligible entry. Retain parent filters but discard child-only filters on a pop. If no frame remains the phase ends. Keep the routing data of a trip available until all responses on that trip have ended.
+
+Write $S(x)$ for the length of the prescribed route from $x$. A domain vertex $x$ is an eligible \emph{entry} if $S(x)\le q$ and some current physical edge $ax$ has
+\[
+             \ds(a)\le p,\qquad \ds(a)+w(ax)+S(x)\le1 .
+\]
+Use a certificate minimizing the prefix length $P(x)=\ds(a)+w(ax)$ and write $W(x)=P(x)+S(x)$. Use the empty prefix for $s$ if applicable. The prefix search uses all of $G'$. Call a vertex affordable if $\ds(x)\le p$. An affordable vertex with $S(x)\le q$ has $P(x)=\ds(x)$, hence is eligible. Entry prices can rise and eligibility can be lost under deletion. The conditions never become easier.
+
+\subsection{Pruning at a restart}\label{sec:filter}
+For the current top frame let $D'$ be its exterior length. Compute the radius graph with $R=q-D'$ in the domain. Among its edges retain the union of
+\begin{enumerate}
+\item all walks to $o$ of length at most $R$ from any eligible entry, and
+\item all closed walks from $o$ to $o$ of length at most $T$ in the radius graph.
+\end{enumerate}
+Retain the port as well. A nonempty entry set gives $R\ge0$. For the first test take distance from a nearest eligible entry to one endpoint plus the edge length and the opposite endpoint's distance to $o$, using either orientation. For the second test use $d(a)+w(ab)+d(b)\le T$ in the radius graph. Both tests concern walks and use shortest paths. Every retained edge still has a shortest continuation toward $o$. For example replacing the remaining part of a witnessing walk by such a continuation gives another witness. In the closed-walk test use both orientations. The graph remains connected, and every eligible entry retains every short route. No deleted edge is inserted by a later filter in the same frame.
+
+In the root block $C$, take as objects all direct eligible entries there and the gates of all immediate child bridges with an eligible entry on their upstream side. Any retained root-block edge has the required witness of Section~\ref{sec:geo}. From a witnessing entry walk take its portion following first arrival at $C$. Erase excursions from $C$ into child sides and back. This leaves a witness from an actual object. For a closed walk perform the same erasures, starting at the port. Thus the extra closed walks keep edges available without requiring the algorithm to start at the port itself.
+
+\subsection{A choice at the root}\label{sec:select}
+After normalization and pruning, put $P=\min W(x)$ over direct entries in the root block, with minimum $+\infty$ if none. Use the following steps.
+\begin{enumerate}
+\item If $P\le H$, take a minimizer and start a trip.
+\item Otherwise choose a witness object from Lemma~\ref{lem:witness}. A direct witness starts a trip. For a child witness split at its immediate bridge. If both sides have entries use a fresh inner probability $m$ to push the upstream side, otherwise push the complement. If only the upstream side has entries always push it. Normalize, prune and choose again in the resulting domain.
+\end{enumerate}
+The random split in step 2 is called an \emph{ordinary order}. For any upstream push here store $D_0=D'$ and $W=H$ on the attachment. The letter $W$ without a vertex denotes a stored price, with $W\in[\lambda,H]$. For a direct start with $P\ge\lambda$ use $W=\min(P,H)$ for its root block and take $D_0=D'$. The case $P<\lambda$ needs no stored price in the direct block. These conventions concern the block where the trip starts. Every attachment further along the planned suffix keeps its own stored data.
+
+\begin{lemma}[Persistence]\label{lem:persist}
+A pop cannot restore a previously lost eligible entry of that side. A frame containing a vertex with a surviving certificate and short simple suffix through its prescribed exterior cannot be popped. If the current optimistic source-target distance is at most one at a restart, the phase cannot end there for lack of entries. In a covering phase there is a fixed entry $z$ such that every frame containing it stays viable, and every port and gate on its prescribed way to $t$ admits a short open continuation.
+\end{lemma}
+\begin{proof}
+At a split, a simple path from the upstream side must leave through its boundary, and one from the complement cannot enter this side and return. While the child survives only actual deletions affect the frozen exterior. Each restart filter preserves all short entry walks. The local radius filters in Section~\ref{sec:decision} preserve every short suffix as well, since the subtracted exterior is a lower bound. Thus no future simple short suffix of an eligible entry in this frame can be lost by a convenience edit. A path still feasible on restoring its parent would already have made that entry eligible in the child, by induction over the filters and intervening pushes. This proves the pop assertion, including after disconnecting a component. A parent may restore edges useful in other walks.
+
+On a current optimistic route of length at most one, take the first vertex at cumulative length at least $p$. The strict start condition ensures it exists. It has a certificate using the preceding edge and a suffix of length at most $q$. The same path was feasible before all earlier physical deletions. Applying the preceding argument retrospectively shows the initial frame could not have been exhausted. At coverage do the same on one fixed shortest open path, calling the cut $z$. Its short suffix survives whenever $z$ is present. Each boundary that separates $z$ from $t$ on this path is open, and the part beyond any of its gates or ports supplies the stated continuation. The traveller need never identify $z$.
+\end{proof}
+
+\section{The trip}\label{sec:trip}
+The selected certificate and prescribed shortest route form the original plan. Its \emph{nominal suffix} goes from the entry through the current root block and then through zero or more explicit boundaries and their attachments. All planning at a departure uses the recorded graph at that departure. In particular it does not depend on other closures learned en route. A first failed step ends the planned walk, and the specified responses use the newly recorded graph. Every route, including an auxiliary trial, stops on arrival at $t$.
+
+\subsection{Shortening and return points}
+Call an attachment altered if one of its internal edges has been recorded failed since its creation. In each altered attachment form a temporary radius graph at its port with its stored $R$, using the surviving frozen block. Count the bridges of this test graph on the nominal suffix as well as all explicit boundaries. This temporary test does not edit the frozen block. Every still feasible short route from its gate uses only this test graph in the block.
+
+Find the last affordable endpoint on the suffix among all the counted bridges it traverses. If one exists replace the approach up to it by a shortest path from $s$ in $G'$. Otherwise keep the original certificate prefix. Call the resulting initial part the \emph{prefix} and its joining point the suffix start. The total length can only decrease. A failure on the prefix, including its last edge, is a prefix failure. One on the planned part after it is a \emph{primary} failure.
+
+\topic{Anchors and local continuation}
+Use the suffix start as the initial anchor after completing the prefix. Mark its occurrence on the stack. On crossing a counted bridge toward $t$, replace the anchor by its gate. On arriving at a block's onward port replace it by that port. After failure on this walk, if the anchor still has a short route to $t$, retrace to it and try a shortest such route. Repeat this local continuation until arrival or loss of a short route. If at least one local trial was made, end the trip. If none was possible, forget the anchor without moving and proceed to the next applicable rule. Every unsuccessful trip ends by unwinding the stack to $s$, except when a shorter return has already reached $s$.
+
+After each additional ordinary forward trial failure apply local continuation first. A trial within a block which reaches its port continues along the prescribed shortest exterior to $t$. Local searches use the retained graph of the trip with actual deletions and prescribed exteriors. No restored parent makes a new road available to an old anchor. For a longer alternative outside a temporary test graph, suppress its internal test gates unless mandatory for all short continuations of the current anchor. It suffices to keep the old anchor until the port in that block. Track new ordered gates on the proposals of Section~\ref{sec:decision}. A prefix failure starts with no anchor. Exact anchor rules on prefix responses and on shorter returns are in Section~\ref{sec:response}.
+
+\begin{lemma}\label{lem:prefix}
+A prefix failure costs exactly $\delta_e$ forward, at most $p$. A primary on a counted bridge with an affordable endpoint is reached at $\delta_e\le p$, if it was not skipped.
+\end{lemma}
+\begin{proof}
+For a certificate edge $ax$, if $\ds(x)\le\ds(a)$ a shortest approach to $x$ would give a cheaper certificate, using its last step or an empty prefix. The shortest-prefix argument therefore also applies to this last edge. For a counted bridge, an affordable downstream endpoint skips the bridge. Otherwise the affordable upstream endpoint is approached by a shortest prefix, and the opposite endpoint has optimistic price above $p$.
+\end{proof}
+
+\subsection{Primary failures}\label{sec:primary}
+After a primary on an explicit boundary use Section~\ref{sec:reverse}. Otherwise the primary is in a block $C$ with port $o$, stored radius $R$, and current exterior length $D'\ge D_0=q-R$. Write $y$ for the reached endpoint, $a$ for the approach walked and $d$ for its pre-deletion local depth. Then
+\begin{equation}\label{eq:approach}
+                         a+d+D'\le1 .
+\end{equation}
+After giving local continuation priority, apply the first applicable rule below. A forced single alternative ends the trip after the indicated continuations, subject to the spill rule. An endpoint alternative always starts at $y$ and avoids the failed edge.
+
+\begin{enumerate}
+\item \textbf{Altered attachment.} If either endpoint was affordable, end on a bridge of the temporary radius graph. On a nonbridge take a shortest endpoint alternative to the port in that test graph. If neither endpoint was affordable, end in a chain attachment. In an ordinary attachment try a shortest endpoint alternative of length at most $2R$ in the frozen block if available. If unavailable, take a shortest alternative of length at most $R$ from the original gate, retracing to it first. If shortening joined later in this block, use that joining point instead. End if neither alternative is available. There is no new order inside an altered attachment.
+\item \textbf{Low starting price or affordable endpoint.} In a direct starting block with $P<\lambda$, or when either endpoint was affordable, take the shortest endpoint alternative in $C$.
+\item \textbf{A short pair.} For the remaining cases let $L$ be the shortest endpoint alternative length in $C$. If $L\le T+d$, take this alternative.
+
+\item \textbf{Witness backup.} In a direct starting block with $P>H$, or in an ordinary attachment, if the edge is dangerous at $y$, retrace to its chosen witness and take a shortest witness-to-port path avoiding the failure. This has length at most $R$ by Lemma~\ref{lem:witness}. The witness was visited. In these unchanged blocks there was no shortening at an internal test bridge.
+\item \textbf{Decision.} Use the rule of Section~\ref{sec:decision} with the stored $W$ of $C$. Both endpoint source distances exceed $p$. The initial alternative satisfies $L>T+d$. In a direct block with $P>H$ or in an ordinary attachment the failure is not dangerous at $y$.
+\end{enumerate}
+
+\topic{Spill}
+When a forced endpoint alternative for an affordable endpoint in a chain attachment first fails beyond the local port, allow one more trial. If the failure is internal to a later block and a nonbridge of its current local radius graph, force a shortest endpoint alternative in that graph. Otherwise stop. This is after the usual local continuation test. Do not spill again.
+
+\subsection{Deciding whether to take a proposal}\label{sec:decision}
+Use the same working price $W$ and the same original $C,o,R,D_0$ throughout all decisions of this trip. Initially $J=C$. At the current nonbridge failure $h$ take a shortest alternative $Q$ to $o$ in $J-h$, of length $L$. Here and below $L$ inside a normalized decision refers to this local length. Form $J'$ by the radius test with $R$ on $J-h$.
+
+Define
+\begin{equation}\label{eq:coins}
+ M=\frac{\lfloor N(c-r')/(W-r')\rfloor}{N},\qquad
+ I=2^{-32}\left\lfloor2^{32}\frac{j(1-M)}{1-j}\right\rfloor .
+\end{equation}
+Draw 32 independent fair bits for the three outcomes, with fresh bits on repeats.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Outcome & Probability & Action\\
+\midrule
+Force & $M-I$ & No split, take $Q$\\
+Ordered inner & $I$ & Push upstream parts, take $Q$\\
+Ordered outer & $1-M$ & Push complements, restrict some returns, end trip\\
+\bottomrule
+\end{tabular}
+\end{center}
+On either ordered outcome use the following same candidate list, fixed before the draw. The outcome order applies even with an empty list. Conditional on ordering, the inner probability is $j'=I/(1-M+I)$, with
+\begin{equation}\label{eq:bias}
+               \tfrac12<j-2^{-27}\le j'\le j<m.
+\end{equation}
+Indeed $M_H\le M<.84$ and $M>j$, so the bins are nonnegative. Rounding $I$ costs at most $2^{-32}/(1-M)$ in the conditional probability. One can regard the draw as first deciding whether to order and then choosing the order. No additional random bits are required by that interpretation.
+
+\topic{Where edits are allowed}
+Mark as base the frame of the selected direct block if the primary is there, otherwise the parent that created the relevant attachment. Use frame identity, so a later frame at the same stack depth is distinct. Normalize by physical deletions and eligibility, without the restart pruning. Work only if this base survives. Never commit an edit of the working block to a restored ancestor of a popped base.
+
+On ordering, intersect the current top frame with $J'$ inside the original $C$. That is, keep its edges outside $C$ and just those of its edges in $C$ which belong to $J'$, then take the component of its own port. Commit this radius restriction even if the bridge list is empty. Keep all attached branches meeting the retained graph. No route previously short through this block is lost. Its length from any of its vertices to $o$ was at most $R$ since the exterior is at least $D_0$. An exterior piece already frozen in a different frame is left alone. If the base is gone or the active domain is disjoint from the working block, use an empty list with no edit.
+
+\topic{Chain order}
+In that frame, of domain $A_0$, take the bridges of $J'$ on $Q$ internal to the frame. These are on the supported terminal segment of the proposal. In traversal order their upstream sides in $A_0$ are nested,
+\[
+                       U_1\subset\cdots\subset U_b\subset A_0 .
+\]
+Include entire attached branches in these sides. On inner push $U_b,\ldots,U_1$. On outer push $A_0\setminus U_1,\ldots,A_0\setminus U_b$. Use all intermediate frames before removing empty ones. The order is made for the whole list. It does not depend on which layers have eligible entries.
+
+The rootward part of $Q$ visits every bridge on its way through $J'$ toward the port. Within a surviving upstream choice it stops contributing splits at the port of that choice. Thus under the inner order each upstream push is at an immediate child, and has a single attachment. Save $W$ unchanged on that \emph{chain attachment}. If its port $o'$ is at distance $b'$ from the original $o$ in $J'$, use $D_0+b'$ as its exterior lower bound and $R-b'$ as its radius. Distances to $o$ include any frozen intervening segments of the original working block. The only edits to frozen pieces are actual deletions. This subtraction works for every intermediate parent.
+
+\topic{Taking and repeating}
+On taking the proposal, track the gates of $J'$ crossed toward $o$, also on force. Use the prescribed exterior if $o$ is reached. On failure give local continuation priority. If none was taken and the failure is internal to $J'$ on a nonbridge of $J'$, repeat with $J'$ in place of $J$. In every other case end the trip. A failure on the unsupported beginning cannot start a repeat. Only a physical failure shortens the list of unrecorded blockers, so the rule uses at most one proposal per recorded failure. A forced outcome creates no comparison. In particular a bridge created on force can still appear in a later ordered list.
+
+\topic{Limits on a subsequent return}\label{sec:limits}
+These are used only on ordered outer in the enabled setting. Put $E'=L+D_0$ at the first decision of the trip, $E'=2q$ on every repeat. For a proposed edge $f$ at distance $b_f$ from the start of $Q$ just before traversing it, put
+\[
+                \Delta_f=E'-b_f .
+\]
+Store a return threshold $r_s+\Delta_f$ on each of the following edges of $Q$.
+\begin{itemize}
+\item On a splitting bridge attach this record to its individual complement push. It expires on popping that push, independently of the other pushes in the same order.
+\item On an edge removed by the committed local radius restriction in the actual ordering frame attach the record to that frame, for its remaining lifetime.
+\end{itemize}
+Use only edges actually excluded. No record carries over into a restored parent unless previously made in that parent. On other outcomes no threshold is stored. Thresholds do not restrict ordinary travel or distance computations for eligibility.
+
+\begin{lemma}[Stored prices]\label{lem:activation}
+In any block with stored price $W$ and exterior bound $D_0$, for an affordable vertex $v$ at any time during its use, its local depth $d(v)$ satisfies
+\begin{equation}\label{eq:activation}
+                        \ds(v)+d(v)+D_0\ge W .
+\end{equation}
+In particular, if its true source distance is at most $p$, that distance also satisfies this inequality. Every chain attachment has the asserted radius property and lower bound on its exterior.
+\end{lemma}
+\begin{proof}
+In a direct block or at the creation of an ordinary attachment the exterior has length $D_0$. Every vertex was within the local radius, so all affordable vertices there were directly eligible. Their minimum total price was at least $W$. Deletions cannot lower a local or source distance. A later affordable vertex was affordable then. In a chain split the new lower bound adds exactly the distance from the new port to the old one. The sum of new local depth and this bound is at least the previous local depth plus the previous bound. Apply the block subtraction following Lemma~\ref{lem:two}. Successive applications telescope even on repeated proposals. A future exterior must still traverse all intervening boundaries towards the old port and cannot improve these distances.
+\end{proof}
+
+\begin{lemma}[Persistence of an anchor]\label{lem:gates}
+On a failed trip an ordinary forward crossing of a tracked bridge toward the destination leaves its gate with no short continuation by the end. A primary failure on a boundary or after its gate, including a bypassed gate after completed shortening, exhausts its upstream choice on a failed trip. Ordinary suffix travel and the immediately taken inner proposals cannot change the exterior of a surviving upstream choice.
+\end{lemma}
+\begin{proof}
+For the nominal suffix a later tracked gate is mandatory for all still short continuations of an earlier anchor. This follows from the cut of a boundary or the cut in the temporary radius graph. All such continuations were in that graph when the cut was made. The next port is mandatory as well. A viable anchor therefore cannot be lost by updating it. Local continuation never abandons a viable anchor. The same observation applies to local retries. One may implement the rule by retaining the most recent mandatory point on the stack.
+
+At a new proposal no earlier viable anchor remains. The proposal has a terminal supported segment by Lemma~\ref{lem:two}. Every gate of a new chain is on this segment. A failure preceding it cannot edit the exterior of a newly pushed side. Later proposals on this trip lie in the preceding supported graph. After crossing a gate the same mandatory-point argument applies. A shortcut in an altered attachment outside the test graph advances no optional internal gate. Entry into the prescribed exterior is always through the port and the next boundary.
+
+A bypassed boundary has either been replaced by a later mandatory starting point or is entered at its upstream endpoint and immediately attempted. Thus after successful shortening its gate, too, is either exhausted on failure or has no remaining upstream choice. Before shortening has reached its joining point no bypass is counted. A suffix trial changing an exterior must have failed on its boundary or passed its gate. These arguments include intermediate parents of an inner chain. In particular a gate with a surviving open short continuation forces eventual success once reached during tracked travel.
+\end{proof}
+
+\section{Returning and responding to changes}\label{sec:response}
+\subsection{A primary on an explicit boundary}\label{sec:reverse}
+Take the stack of active return thresholds as of departure. After recording a boundary failure at $y$, retrace unless returns are enabled and both endpoints were unaffordable before this trip. Otherwise recompute unrestricted optimistic source distances. Seek a shortest permitted path from $y$ to $s$ in $G'$. On a step over $f$ leading to $w$, if the fresh $\ds(w)>p$, the distance walked from $y$ before that step must be at most every active threshold on $f$. The test uses distance before the step and source price at the \emph{next} vertex. Earlier arrival permits every step available at a later arrival. Thus ordinary shortest-path label setting with this test is correct, and erasing cycles preserves admissibility.
+
+Use the path if its length $l$ satisfies $l<a$ and $l\le Z$. Otherwise retrace. Ignore anchors and suspend gate tracking during the shortcut. Reaching $s$ completes the return. If the shortcut meets a failure at reverse distance $b$, record it, keeping the original stack and the reverse steps available for retracing.
+\begin{itemize}
+\item If $b>c_1$, toss a fair bit. On tails retrace and end the trip. On heads retrace to $s$ and validate the unwalked part of the shortcut from $s$ up to the vertex immediately before the failed edge in this orientation. Stop on a fresh failure and retrace. Never test the same failed edge again.
+\item If $b\le c_1$, apply the attachment rules below. In the absence of a response retrace.
+\end{itemize}
+A bridge inside a temporary test is handled by Section~\ref{sec:primary}. Only explicit boundaries call for shortcut searches.
+
+\subsection{A prefix or a short reverse failure inside an attachment}
+The distinction between a first deletion and a later deletion below is for the frozen physical block since its activation. Keep a settled flag, initially false, on each attachment. After a prefix failure or a reverse failure at $b\le c_1$, consider only a still active upstream choice whose own attachment $C$ contains the failed edge internally. There is at most one. The choice must still be viable after this failure and its gate $g$ must have a short continuation. Omit the response if these tests fail or the flag is already set. A deletion made on an earlier part of the primary trip cannot be counted as a response initiating change in this surviving attachment, by Lemma~\ref{lem:gates}.
+
+Throughout, use $o$ for the block's port, $D'$ for its current exterior length, and
+\[
+ B(W)=q+1-W,\quad
+ \rho=\frac{\lfloor N\min(1,(A-q)/(1-W))\rfloor}{N},\quad
+ \sigma=\frac{\lceil .4N\rceil}{N}.
+\]
+For an ordinary attachment $W=H$ and $B(H)=B$. Each random test uses a fresh 24-bit draw. A target trial uses shortest paths in the frozen physical $C$ minus actual failures. On reaching a designated target make it the anchor, take a shortest prescribed continuation to $t$ and use local continuation on failure. This ends the response. Gates inside a temporary test are not used on the way to a target. If no further test is specified, failure before the target ends the trip by retracing.
+
+\topic{Chain attachment}
+Settle at the first change. A reverse failure needs no trial. For a prefix failure, if $D'\le W-c$ then with probability $\rho$ try a shortest route to $o$ as the designated target. Otherwise end the trip. The local length is at most $B(W)$.
+
+\topic{Ordinary attachment, reverse change}
+Settle immediately. At a first change with reverse distance $b>T$ take a shortest route from the reached endpoint to $o$ as target. Otherwise no response is needed.
+
+\topic{Ordinary attachment, prefix change}
+Store at activation the targets $g,o$ and the upstream endpoint on a shortest $g$-$o$ route of every edge compulsory for all $R$-short routes from $g$ to $o$. Test compulsion by deleting the edge. All short simple routes use such an edge in the same direction. Otherwise splice the prefix of one to the suffix of another at the same endpoint to avoid it. Of the two possible splicings at least one fits $R$ because their combined length omits both crossings. Thus whenever $g$ is viable, each target is on every feasible local $g$-$o$ path, with a short continuation.
+\begin{enumerate}
+\item At the first change take a shortest approach to any target of length at most $B$. Such an approach exists. If it fails before its target after distance $b_2>T$ and the choice is still viable, check the further test below.
+\item For this further test allow any target within $L^\dagger$ of the reached endpoint with current prescribed continuation to $t$ of length at most $B-T$. Also allow $g$ itself within $q$ regardless of this last distance test. If such a target exists, settle, and with probability $\sigma$ take a shortest such approach. On omission end the trip. If no such target exists or the test was not triggered, leave the flag unset.
+\item After a first response with no further-test draw, on each subsequent prefix change check for an approach of length at most $B$ to any target. On the first such occasion take a shortest one and settle. There is no further-test draw on these later changes.
+\end{enumerate}
+Reaching a designated target exhausts the upstream choice in the event of a failed trip. This follows from compulsion and local continuation at the target. In particular if $g$ has a true short continuation then reaching such a target forces success.
+
+\begin{lemma}[Length of a response]\label{lem:response}
+The limits in the preceding rules suffice. When returns are enabled, a failure at reverse distance $b$ on an attachment edge satisfies $b\le Z-W+q<c_1$. At an ordinary first reverse change with $b>T$ the response to $o$ has length at most $2q-H+Z-T<\alpha$.
+\end{lemma}
+\begin{proof}
+At a first prefix change the reached endpoint was affordable at activation. Its original depth was at least $W-p-D_0$ by Lemma~\ref{lem:activation}. Lemma~\ref{lem:two} gives an alternative to $o$ of length at most
+\[
+                    2R-(W-p-D_0)= B(W)-D_0 .
+\]
+This proves existence. A chain response including the first onward route costs at most $B(W)+W-c=1+q-c<c$. An ordinary first or later test of length up to $B$ with its first onward route costs at most $B+q\le c$. A further test costs at most $\max(2q,L^\dagger+B-T)<c$ with that continuation.
+
+For a reverse failure, let $y$ be the reached endpoint, $y'$ the next endpoint and $w$ the weight. At activation either endpoint had optimistic source distance at least $W-q$, by \eqref{eq:activation} when affordable and $W-q\le p$ otherwise. The unwalked shortcut gives $\ds(y')\le Z-b-w$ then. Thus $b\le Z-W+q$. When $b>T$ the latter upper bound on $\ds(y')$ is below $p$. In an ordinary attachment the original depth of $y'$ is therefore at least $H-D_0-Z+b+w$, and that of $y$ at least $H-D_0-Z+b$. At a first change Lemma~\ref{lem:two} bounds the alternative from $y$ by $2q-H+Z-b-D_0$, as required. With the first onward route its length is at most $3q-H+Z-T<c_1$.
+\end{proof}
+
+\topic{Pathwise bound and implementation}
+A primary or prefix costs at most one forward. Every additional failed forward trial costs at most $3q$ including any onward extension, by the preceding bounds and Lemma~\ref{lem:two}. A shorter return that succeeds replaces a longer retrace, and a failed reverse and validation together have forward length at most $Z$. A final open trial costs at most one in actual normalized length. This proves the pathwise assertion of Proposition~\ref{prop:cov}. A failed trip records at least one new physical edge. Lemma~\ref{lem:persist} gives arrival by coverage and the stated condition for ending a phase earlier.
+
+Strict descents between departures reduce the number of available vertices. A chain has at most as many bridges as there are vertices in its current frame and each repeat has a new failure. The number of scheduled caps is polynomial in the input bits since the ratio of the length of a simple path to a positive edge weight has polynomial bit length. All local and global tests use shortest paths, bridges, arithmetic and finite lists. One can copy graphs at pushes. Clear rational input denominators once. Products of the step ratio, the fixed grid multipliers, the inherited distances and the operations in \eqref{eq:coins} require only polynomial bit lengths. The square root rounding is an integer comparison. These facts give a polynomial worst-case bound including the random bits.
+
+\section{Accounts at coverage}\label{sec:cov}
+We prove Proposition~\ref{prop:cov}. Fix the history, the setting and one persistent entry $z$ of Lemma~\ref{lem:persist}. Use normalized distances and charges throughout this part. For each still unrecorded blocker initially allow
+\[
+         \AL_e=C_i(\delta_e).
+\]
+Here $\delta_e$ is in cap units. Call a blocker cheap when $\delta_e\le p$, expensive otherwise. An expensive blocker starts with allowance $c$. Prefix failures and affordable primary bridge failures fit their allowances by Lemma~\ref{lem:prefix}. We will replace the small-edge allowance and sometimes redistribute allowances on expensive edges before they are spent. An adjustment used only in the proof can depend on the fixed hidden instance. Its conditional mean is taken before the corresponding random choice.
+
+\subsection{Small edges and validation}
+For a small edge $\delta_e\le X<p-q$. The nearer endpoint was outside the initial radius graph by the strict start condition. Such an edge can never be in a support, attachment or regional comparison. Apart from a shortcut and its validation it can cost only $\delta_e$ on a prefix. In the disabled setting allow it just $\delta_e$.
+
+On enabled histories its ceiling is $Z-\delta_e/2$, which dominates both $\delta_e$ and $c_1$. A reverse failure at distance $b>c_1$ has an optimistic approach to its source-side endpoint of length at most $l-b<Z-c_1<p-q$. This reverse edge too was outside the initial radius graph. Any new failure in validation is small, since its true source distance is at most $Z-c_1$ in cap units and $\cov\le D/p$ in original units. Before the fair bit one of the following holds.
+\begin{itemize}
+\item Validation would discover another failure. On heads charge $c_1$ to that fresh blocker, and at most $Z-c_1$ to the reverse failure because the two forward parts total at most $Z$. On tails charge only $b$ to the reverse failure. Its mean is at most $Z-c_1/2<c_1$.
+\item Validation would reach its endpoint. The reverse failure itself is small and satisfies $\delta_e\le l-b$. The extra forward validation is at most $l-b$ on heads only. The conditional charge to the reverse failure is at most $(l+b)/2\le Z-\delta_e/2$.
+\end{itemize}
+These estimates can be summed at the nodes where an edge is first charged. On tails a potential validation failure is still unspent, and can be paid when subsequently found. The two settings give the claimed mean price $\beta Z-a_\beta\delta_e$ for a small edge. A larger edge undergoing validation can use the first case only. Every short reverse failure with no comparison fits the ordinary $c_1$.
+
+\subsection{One comparison per expensive edge}\label{sec:compare}
+At a random order in a domain containing $z$ compare layers, in inner-first order. The two layers on an ordinary split are its upstream side and complement. For a chain the layers are
+\[
+ U_1,\quad U_2\setminus U_1,\quad\ldots,\quad U_b\setminus U_{b-1},
+       \quad A_0\setminus U_b .
+\]
+An empty list gives no comparison. Assign a splitting bridge to its upstream layer. An edge internal to the domain means a retained physical edge there, with both endpoints in it. Every internal edge lies within a layer or is a splitting bridge.
+
+Before the orientation choice consider the unrecorded expensive blockers internal to the domain in a different layer from $z$, excluding those previously compared or set aside. The special set-aside at this very order, if any, also precedes the comparison (Section~\ref{sec:omit}). The set is determined independently of the orientation. On force there is no comparison. On ordering, if an edge's layer is chosen earlier than $z$'s call it \emph{exposed}, otherwise \emph{protected}. No edge is compared twice.
+
+Let $D_e$ be the larger optimistic target distance of the two endpoints at the \emph{start of the phase}, before any prunings, so $D_e\le q$. Replace the allowance of a compared edge by the following price.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Layer relative to $z$ & Exposed & Ordinary protection & Chain protection\\
+\midrule
+Upstream & $1-D_e$ & $r+D_e$ & $r+D_e$\\
+Downstream & $1-D_e$ & $\alpha+D_e/2$ & $A+3D_e/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the conditional inner probability $a$ and the indicated downstream protection $B_e$, the inequalities needed are
+\begin{align}
+ a(1-D_e)+(1-a)(r+D_e)&\le c,\notag\\
+ (1-a)(1-D_e)+a B_e&\le c.\label{eq:compare}
+\end{align}
+They hold at $D_e=0,q$ for $a=m$ with ordinary protection, and for $a=j,j-2^{-27}$ with chain protection. Affinity in each variable and \eqref{eq:bias} suffice. Consequently the conditional mean change from all such reassignments is nonpositive. One draw can compare many edges.
+
+\topic{What the exposed price buys}
+A planned approach to an exposed primary costs at most $1-D_e$ since both endpoints occur on the remaining nominal route including the crossing. If an alternative of local length $L$ reaches an edge after $b'$ within that block, then
+\begin{equation}\label{eq:D}
+                         b'+D_e\le L+D_0 .
+\end{equation}
+The remainder, including the crossing, followed by a historical exterior of length $D_0$ bounds both initial target distances. The historical exterior is formed by concatenating saved port segments. They were all present at the start of the phase even when saved at different times. The same statement holds on a repeat, with $L+D_0\le2q$. The exposed price is at least $p$.
+
+\begin{lemma}[Protection]\label{lem:protect}
+An upstream-protected blocker can be recorded only on a reverse. A downstream-protected edge cannot be a primary on a failed trip or a primary explicit boundary on any trip. Apart from reversals, a failed trip meeting a downstream-protected blocker must do so in a response before its designated target in the protecting exterior. The response and reverse costs fit the displayed protections, allowing a one-time conditional adjustment for a randomized test.
+\end{lemma}
+\begin{proof}
+The frame containing $z$ survives. On outer a protected upstream edge lies in an omitted side or is its boundary. An ordinary suffix cannot enter this side. The immediate proposal was declined. An expensive edge cannot be a prefix failure. Responses use only attachments on the selected route and their prescribed continuations. Older attachments lie outside the ordering domain and newer ones are within the retained side. A long reverse and validation are already outside the support.
+
+For downstream protection take the split placing $z$ in a lasting upstream side. On inner this is an upstream push. Its gate has a short open continuation, and it remains on the route out of every later selected entry. Ordinary forward travel from inside the side, including the immediate inner proposal, cannot encounter a protected exterior failure without first crossing or bypassing this gate. By Lemma~\ref{lem:gates} this forces success. A later boundary on the route would be mandatory for the open short continuation and so cannot be closed.
+
+An exterior response hitting that blocker on a failed trip must start in the protecting attachment or another exterior layer of the same chain. Any older attachment was outside that comparison, and every later reservation after that chain is in its surviving upstream part. In particular a protected blocker reached before a target on a failed trip has the protection corresponding to the type of the responding attachment. Reaching a designated target there forces success since all intervening gates and ports toward $t$ have short open routes. After a true gate has been reached there can be at most one failure before ordinary local retries, which each cost at most $q$.
+
+On a reverse failure the optimistic source distance of the opposite endpoint at phase start exceeded $p-D_e$, by the strict start condition. The eventual unwalked source portion was available then. Thus the reverse costs at most $Z-p+D_e=r+D_e$, covered in either direction since $r+q/2\le\alpha$ and $r+q/4\le A$. An ordinary deterministic prefix response before its target costs at most $B\le\alpha$. An ordinary reverse response before its target costs less than $\alpha$ by Lemma~\ref{lem:response}.
+
+For a randomized response, before its coin fix the first physical failure if it is before the target and downstream-protected. On trying, use the full local bound for this edge. On omission leave it $\max(q,r+D_e)$. Indeed the test settles the attachment. Its true gate prevents other losses on failed trips, and this reserve suffices on reversals and for the successful-trip estimate below. The protecting upstream choice survives since it contains $z$. Therefore this adjustment cannot repeat on this edge. Its two conditional tests are
+\begin{align}
+ \rho B(W)+(1-\rho)\max(q,r+D_e)&\le A+3D_e/4,\notag\\
+ \sigma L^\dagger+(1-\sigma)\max(q,r+D_e)&\le \alpha+D_e/2.\label{eq:responseprotect}
+\end{align}
+For the first use $r\le q$, $\rho\ge1/4$ and $\rho(1-W)\le A-q$. The second holds at $D_e=0,q$ and follows throughout by convexity. If the trial would reach its target there is no adjustment. These are conditional comparisons before learning the outcome of a fresh bit.
+\end{proof}
+
+\section{A displaced start and its eventual crossing}\label{sec:transfer}
+\subsection{The first choice away from the persistent entry}
+Normalize at each trip boundary and before every decision. When an active frame excludes $z$, call the first such frame along the stack the \emph{divergence}, and write $S$ for its domain. Its parent contains $z$. The push was made on a random order, since an ordinary one-sided choice must retain $z$. In a chain, the push consists of the layers before $z$ in the chosen order. For example if $z$ is in layer $i>1$ of an inner order, the parent is $U_i$ and the pushed side $U_{i-1}$, with $U_{b+1}=A_0$.
+
+Every expensive blocker in that side, or on its splitting bridge for an upstream choice, was exposed unless already accounted for. Earlier protection or omission cannot place an expensive failure on ordinary failed travel inside such a side, by Lemma~\ref{lem:protect} and the exclusion in Section~\ref{sec:omit}. A complement divergence has no compulsory crossing into the excluded side. In an upstream divergence there is one attachment $C$ between its gate $g$ and its parent's rootward port $o$. That port has a true short continuation because the parent contains $z$. Any later unexposed primary on a failed trip from this divergence can therefore only be in $C$. In the absence of a divergence it can only be in the active root block. This statement concerns expensive blockers. A cheap primary in a side is treated separately in Section~\ref{sec:det}.
+
+\topic{Why a changed exterior matters}
+An unchanged $C$ has the two-radius estimate and a witness or stored chain price. A changed $C$ can have a new compulsory bridge. To pay for the loss we save part of an earlier response in that same attachment, over just the lifetime of the divergence. Passing $g$ on a failed suffix trip exhausts the side. Reaching $o$ forces success. Thus in that lifetime at most one such later failed crossing is in question.
+
+While the side survives, the first physical change inside $C$ must be on a prefix or a short reverse. An ordinary suffix or immediate inner proposal could change it only by crossing or bypassing the boundary. An exterior response in another attachment cannot enter this one before passing a compulsory gate. If it starts farther toward $t$, a simple continuation cannot travel back into the side. The same reasoning leaves only these possible later changes in $C$ and the tests they initiate.
+
+Every failure used for a transfer below has allowance at least $c$, except for a first prefix charged at its actual source price. Indeed the entire parent is on the $z$ side of any earlier surviving protection. A simultaneous comparison can expose a blocker in $C$ or leave it unmarked, and cannot protect it against the crossing at issue. To see this directly in a chain, $C$ is in the layer of $z$ for that first divergent push. A set-aside left unrecorded is in an excluded side or removed from the relevant permanent frame. Neither can be internal to this $C$. Later comparisons while the side survives are inside it. Attachments cannot contain small edges. In particular transfers and the randomized adjustments of Lemma~\ref{lem:protect} use disjoint allowances.
+
+\subsection{Potential}
+Use a potential at normalized trip boundaries. It is zero unless the first divergence is an upstream push made on a chain decision. In that case it is
+\begin{equation}\label{eq:potential}
+ V=1-W,\qquad
+             U(W)=\max\{V,\,u-\rho(c-B(W))\}.
+\end{equation}
+Here $V$ is auxiliary and the potential is $U(W)$. It uses only the stored $W$ of that push and the current phase parameters. It never increases by ordinary selection or popping. In particular popping a first divergence removes all its descendants. On a failed crossing through $C$ the potential is released. For any new chain created on the same decision trip, the value used is the same throughout its repeated trials.
+
+\subsection{A chain attachment}
+If a first prefix change occurred when $D'>W-c$, a later primary costs at most $1-D'\le c+V$, so potential alone covers its excess. Otherwise there is a $\rho$ draw. A test failing before $o$ leaves at least $c-B(W)$ from its first additional failure. Reaching $o$ instead supplies the requisite saving on success, by Section~\ref{sec:success}. Thus, conditional just before this draw, the expected saving covers
+\[
+               u-U(W)\le\rho(c-B(W)).
+\]
+This amount suffices to prepay a subsequent primary at cost one when combined with the released potential. The saving claimed on an omitted trial is zero. The same prospective deficit is reserved on both arms and paid for in conditional expectation.
+
+If the first change was a reverse failure, its distance $b\le Z-W+q$ by Lemma~\ref{lem:response}. Then
+\[
+             c-b+U(W)\ge c+1-Z-q\ge u .
+\]
+No response is needed. This also pays the possible smaller excess on a spill into this attachment.
+
+\subsection{An ordinary attachment}
+Here $W=H$. On a first reverse change, $b\le T$ leaves $c-b\ge u$. Otherwise the response either reaches the true port or fails inside $C$ at cost at most $2q-H+Z-T$. The latter leaves at least $u$ by direct substitution. The transfer is needed only if the reservation survives.
+
+Suppose the first change was a prefix failure. The first response either reaches a target or leaves at least $c-B$. If the further-test draw occurs and the trial would fail before reaching its target, its conditional savings together with the first surplus cover
+\[
+                  c-B+\sigma(c-L^\dagger)\ge u .
+\]
+
+If instead the further test can reach its target, only omission can leave a later crossing to pay. Then $c-B\ge(1-\sigma)u$ suffices. The accepted trial and first onward route fit an ordinary allowance if they fail, since $\max(2q,L^\dagger+B-T)<c$. All subsequent local trials fit their own prices.
+
+If there is no further-test draw, the first surplus $c-B$ pays any of the following.
+\begin{enumerate}
+\item A primary with its available alternative, since the two charges total at most $1+2q$ on a failed crossing and $c-B\ge 2q-T$. The port cannot be passed on a failed trip.
+\item A single primary with total remaining length $d_1$ from its attempted endpoint at least $B-T$, since $c-B\ge u-d_1$.
+\item A carry of at most $\lambda$ on a spill, since $c-B\ge\lambda-c$.
+\end{enumerate}
+If a second prefix response fails before its target the two surpluses total at least $2(c-B)\ge u$. A subsequent reverse change likewise suffices since $c-B+c-(Z-H+q)\ge u$ when enabled. If a later prefix change makes no test possible, it still matters whether that change broke an alternative. The following argument handles this last issue.
+
+\begin{lemma}[The lost alternative]\label{lem:lost}
+In the remaining case, an expensive primary $h$ in the altered ordinary attachment, with no available alternative and $d_1<B-T$, has enough earlier surplus to pay $u-d_1$.
+\end{lemma}
+\begin{proof}
+Let $y$ be the later attempted endpoint and $d_0$ the depth at activation. Fix a route at activation as follows.
+\begin{itemize}
+\item If $h$ was not compulsory, fix an $R$-short path from $g$ to $o$ avoiding $h$. If it survives, it is still available as a gate alternative. When shortening joined at an internal test bridge, the surviving path must use that bridge. Use the part from the joining point. This is possible since the primary is later on the nominal path and the path avoids $h$.
+\item If $h$ was compulsory, its direction is unchanged. Fix a shortest path from $y$ to $o$ avoiding $h$ at activation. By \eqref{eq:compulsory} its length is at most $L^\dagger$ and at most $2R-d_0(y)$. If it survives, the physical alternative rule still admits it even if it has left a temporary radius graph.
+\end{itemize}
+Consider the first physical deletion on the fixed route. Cases involving a reverse or a later response are covered above. If a prefix step first breaks the route at $y_1$, an unbroken piece runs from $y_1$ to an endpoint of that route, a target. On a gate route this costs at most $q<T$. On the compulsory case the part backwards to $y$ costs at most $L^\dagger-d_0(y_1)$, or the part forward to $o$ at most $L^\dagger-d_0(y_1)+d_0(y)$ by the triangle inequality. The appropriate unbroken part is therefore bounded by
+
+\[
+ L^\dagger-H+p+D_0+d_0(y)
+       \le T+D_0+d_0(y)\le T+d_1<B .
+\]
+Here \eqref{eq:activation} uses affordability of $y_1$ at activation, and $L^\dagger\le T+H-p$. Whether this is the first prefix change or a later one before settlement, there is a response. If the reservation survives, failure before the target leaves at least $c-(T+d_1)=u-d_1$.
+
+It remains that the first response on the first change broke the route at $y_2$. If that response cost at most $T+d_1$ it suffices already. Otherwise $b_2>T$, and an unbroken piece from $y_2$ to a target has length at most $L^\dagger$. For the target $o$ or $y$ its then onward distance is at most the future $d_1<B-T$. For $g$ the piece is within $q$, so the exception for $g$ applies. The further-test draw was therefore required, a case already paid. This proves the lemma.
+\end{proof}
+
+The transfers just proved can be summed over first-divergence lifetimes. At a randomized test charge the possible later excess immediately, on both arms or only on omission as specified above. Credit the unused part on expiry. A saving on a later failure is used only after it is realized, except where its conditional comparison is made at the test itself. Two first divergences cannot coexist, and a response changes at most one surviving attachment before a target. Hence the same surplus cannot fund a second crossing.
+
+\section{Deterministic pairs and spill}\label{sec:det}
+This section accounts for failed trips using no decision. Additional local trials after the first fit their own prices. If local continuation is immediately available after a primary, the pair costs at most $1+q\le2c$ on a failed trip. Prefix and reverse responses have already been treated. A primary on a counted bridge at an affordable endpoint pays its exact price. An expensive primary on an explicit boundary of a failed trip is exposed. Indeed its reserved upstream side cannot contain $z$, since the boundary is closed. It lies on or within an earlier side chosen before $z$, as explained in Section~\ref{sec:transfer}. It costs at most $1-D_e$. A reverse failure there has its own charge including any required validation.
+
+For the other deterministic pairs the following bounds include, where necessary, the extension after the port. On a failed trip a protected failure in ordinary suffix travel is impossible. Thus each failure here has allowance at least $c$.
+\begin{itemize}
+\item A direct block with $P<\lambda$ costs at most $\lambda+2q=2c$ for a primary and one endpoint alternative. A witness alternative costs at most $1+R\le2c$ together with the approach, since $1+q\le2c$.
+\item When the endpoint alternative length satisfies $L\le T+d$, the pair costs at most $1-d+L\le2c$. For an exposed primary and any allowed alternative use $D_e\le d+D_0$ and $L\le 2(q-D_0)$. Even with extension, $a+L+D'\le 1-D_e+2q$. For a gate or shortening-point backup the same inequality follows from $L\le R$. This explains the use of $2R$ in an altered block.
+
+\item If either endpoint is affordable, the reached endpoint has depth at least $W-p-D_0$ by \eqref{eq:activation} and shortestness of the nominal suffix. This also holds in the temporary radius test, where the nominal suffix is retained. For a nonbridge there the estimate is
+\[
+           a+L+D'\le 1+2R-2d\le1+2q-2(W-p).
+\]
+For $W=H$ this is at most $2c$. At a direct price $\lambda\le P\le H$ replace the initial one by $W=P$, giving $2-W\le2c$. In the attachment of a first divergent chain this costs at most $2c+V$ since $W\ge\lambda$ and $2-\lambda\le2c$. The released potential pays $V$ and the true port prevents an unsuccessful spill out of this attachment. Inside another surviving chain we give the more precise calculation below.
+\item In altered attachments the other unexposed primary payments use the first-change analysis of Section~\ref{sec:transfer}. In particular an expensive single payment uses the earlier transfer and any chain release. No transferred saving need be used also to fund another pair.
+\end{itemize}
+
+\subsection{A chain inside the first divergent side}
+It remains to handle an affordable endpoint forcing a pair in an attachment strictly inside the first divergent side. If the primary is expensive it is exposed. Otherwise let $\delta\le p$ be its smaller true distance. Its local depth satisfies $d\ge W-\delta-D_0$. If the next failure occurs within the block after distance $b'$ and is expensive it too is exposed. Then \eqref{eq:D} and $a\le1$ give $a+b'-(1-D_e)\le2q<c$, using $e$ here for this second blocker.
+
+If the next internal failure is cheap with smaller true price $\delta'$, the remaining alternative length to the port at that failure, including the crossing, is at least $(W-\delta'-D_0)_+$. This follows by applying \eqref{eq:activation} to the cheaper endpoint, whichever it is. For two cheap failures we get
+\begin{align*}
+ a+b'-\delta-\delta'
+ &\le 1+2q-2W+\delta-D'-\delta'-(W-\delta'-D_0)_+\\
+ &\le 1+2q-3W+\delta\le0 ,
+\end{align*}
+using $1+2q-3\lambda+p<0$.
+
+Suppose the forced trial exits $C$ before failing. After paying the primary at its true price the outstanding charge on reaching $o$ is at most
+\[
+                 1+2q-2\lambda+p-D'\le\lambda-D' .
+\]
+For an exposed primary use $2q-D'\le\lambda-D'$ by the exposed estimate. If the failure beyond $o$ has remaining nominal length $r_f$ including its crossing, the carry is therefore at most $\lambda-r_f$.
+
+If a spill alternative is taken, write $r_f=d_f+D_f$ with local depth $d_f$ and current outside length $D_f$ in that later block. Its forward cost with extension is at most $2q-d_f+D_f$. Along with the carry this is at most $\lambda+2q=2c$, and subsequent local retries fit. An immediate local retry instead costs at most $q$, also sufficient.
+
+If neither is taken, a cheap failure has $\delta_f\ge\lambda-r_f$ by \eqref{eq:activation}. For a boundary apply that inequality on either side, in the blocks immediately before and after it. An exposed failure fits since $\lambda-r_f\le1-D_e$. The only remaining expensive case is a temporary bridge in a changed attachment of a first divergent side. Its earlier transfer suffices as proved in Section~\ref{sec:transfer}. These cases exhaust spill, including when the failure is on the first link after $o$.
+
+\section{The value of a decision}\label{sec:value}
+\subsection{The working domain}
+A first primary reaching a decision is expensive. It cannot be protected, since a viable true gate would have forced local continuation, and it cannot be an unrecorded set-aside, by the exclusion below. If exposed it needs only the coarse calculation of this section. Otherwise call the decision \emph{unmarked}. In the latter case the failed block is the root of a frame containing $z$, or it is the attachment of a first divergent upstream push. In that second case the push has just lost its gate, since no local continuation was possible. Thus its parent is the working frame and contains $z$. In both cases the base of Section~\ref{sec:decision} survives, its root block at activation is the original working $C$, and its port $o$ has a true short continuation. Failure beyond that port on any decision trial must lead to success.
+
+We record the analogous assertion for unmarked repeats. Normalization and commitment on an order do not erase the true suffix from $z$. In particular, if a trial encounters an expensive nonbridge in $J'$ after ordering inner, then any surviving first divergent side created by this order would contain the failure, exposing it, or its boundary was crossed and its gate still allows a local trial. Thus when the failure is unmarked and no local trial is possible no such divergence remains.
+
+More explicitly, on a repeated unmarked failure the relevant part of the working graph is in the active frame containing $z$. It began there, with any surviving older restrictions already imposed. Each intervening decision used a radius graph inside the preceding one. An unsupported failure cannot produce a repeat. On force the frame is unchanged except for physical losses, so a new bridge not ordered remains internal if still relevant. On inner, an active side containing $z$ can cut off a downstream part of the working graph. Its gate has a true continuation. The trial cannot have passed it without success or a local trial. A side that no longer survives restores the committed parent. Hence at the next unmarked proposal, up to the first compulsory true boundary every supported step lies in the active domain before the new radius restriction. The attached child branches are included, and the only links to the earlier exterior are bridges. In particular any possible first blocked bridge of $J'$ there is internal and belongs to the new chain list. Any unsupported edge of the proposal there is excluded by committing the new filter. An unsupported part cannot extend beyond a still obligatory true gate, whose short continuation puts it in the support. This reasoning also explains why the algorithm does not commit restrictions in unrelated restored ancestors.
+
+\subsection{Induction target}
+A saving on an additional failure means its assigned allowance less its charge. Savings can also include the part of a set-aside permanently released. Deduct any increase in potential at the end of the trip. When testing an unmarked decision start with no prior divergent side, after releasing any old potential from the initial crossing. Define $E'$ as in Section~\ref{sec:limits}. We claim the net expected saving, including this decision and all repeats, is at least
+\begin{equation}\label{eq:value}
+                         M(W-E')-I U(W).
+\end{equation}
+On a successful trip allow also the unused part of the initial primary and the single success payment as specified in Section~\ref{sec:success}. Two arithmetic inequalities for $W\in[\lambda,H]$ are
+\begin{equation}\label{eq:twoind}
+       M(W-2q)-IU\ge u-V,\qquad M(c-2q)\ge I U .
+\end{equation}
+Here $V=1-W$, $U=U(W)$. For the first decision $L\le2R$ gives $E'=L+D_0\le2q$. In a direct start with $P\le H$ the primary approach satisfies $a\le W$. In an old chain attachment it satisfies $a\le1$ but releases $U\ge V$. In either case the extra amount needed above $c$ is at most $u-V$. The first inequality suffices. For a high direct start or an ordinary attachment $W=H$ and the extra is at most $u-d-D'$. The remaining edge was not dangerous and $L>T+d$, so
+\[
+                M(2q-L)\ge 1-H-d,\qquad MD_0\le D'.
+\]
+The first follows from $M\ge M_H$ for a nonnegative right side, and from $L\le2q$ otherwise. Adding these improvements to the first inequality in \eqref{eq:twoind} gives exactly the required stronger estimate.
+
+\topic{A coarse estimate}
+For a decision that is already covered it is sufficient to save zero after any increase in potential. On a failed trip a taken proposal to its local port costs at most $2q$ and has a first failure priced at least $c$. Extra local trials cost at most $q$ each. For an exposed primary reserve a possible extension beyond $o$ from its own allowance. Indeed $a\le1-d-D'$ and $D_e\le d+D_0$ leave at least $D'-D_0$ of that allowance. When $D_0>0$ one must account for the remaining $D_0$ as well. A taken proposal costs at most $2R=2q-2D_0$ up to $o$, so its saving after extension and use of the reserved amount still exceeds or equals $c-2q$.
+
+Only an inner order can immediately create a new positive potential, at most $U$. On that arm allow this full value, after which all later failed trials are paid and the final value cannot exceed it if a new one is present. A forced outcome may repeat. Use backward induction on the remaining unrecorded blockers after force. On outer there is no increase. If an old divergence persists there is no increase either. If it disappears, the first inner decision that could leave a new one has the same $U$ as any later inner decision of this trip. This gives at least $M(c-2q)-IU\ge0$ from the first relevant draw. Success uses the estimates below with zero final potential. No extra future passage beyond $o$ can occur on a later repeat after $o$ has already been reached.
+
+\subsection{The first failure on an omitted proposal}\label{sec:omit}
+Before choosing an outcome of an unmarked decision, fix the true first failure $f$ of $Q$, if any. Suppose it is expensive and unmarked and lies on a splitting bridge or outside $J'$. It has not previously been compared or set aside. On ordering, exclude it from all other comparisons before orienting the order. On force leave its price unchanged. Either taken outcome pays for it at forward distance $b_f\le L$ using its price $c$. This failure cannot itself start a repeat. On a failed trip additional local attempts fit their own allowances.
+
+On outer, ordinary travel cannot subsequently pay $f$. A splitting bridge that is actually blocked has $z$ on its complement side. The complement pushed there contains $z$ and survives, even if some other complementary frames pop. An unsupported edge is deleted in the working frame containing $z$, which also survives. An expensive failure cannot be on a prefix. A later attachment is either inside the retained side or an older disjoint exterior. Thus no prefix response or other supported travel can pay this blocker. The only remaining possibility is a reversal. The exclusion and the matching return record last for exactly the requisite frame lifetime.
+
+On enabled histories let $w$ be the vertex after a prospective reverse step on $f$. If its fresh optimistic source distance exceeds $p$, the threshold bounds the reverse failure distance by $r_s+\Delta_f$. Otherwise $w$ was affordable at activation. At that time it had a route toward $o$ on the proposal of length at most $L-b_f$. Lemma~\ref{lem:activation} and monotonicity give
+\[
+           \ds(w)\ge W-(L-b_f)-D_0\ge W-\Delta_f .
+\]
+Hence the reverse distance is at most $Z-W+\Delta_f\le r_s+\Delta_f$ since $Z-\lambda\le r_s$ when enabled. The use of affordability in this argument is essential. A vertex with price above $p$ need not have been a direct entry. Since $f$ belonged to the initial support it cannot be a long reverse failure. On disabled histories no reverse is possible.
+
+Thus on outer one may release all but $\min(c,r'+\Delta_f)$ from the price of $f$. Conditional on the history before the decision, including both taken outcomes, this saves at least
+\begin{align*}
+ c-M b_f-(1-M)(r'+E'-b_f)
+ &\ge c-ME'-(1-M)r'\\
+ &\ge M(W-E').
+\end{align*}
+The first inequality uses $M\ge1/2$ and $b_f\le E'$, the second uses downward rounding in \eqref{eq:coins}. With the possible potential $I U$ this proves \eqref{eq:value} in the set-aside case. The reserved amount is used at most once. It has no role in the transfers above.
+
+\subsection{Other outcomes and repeats}
+Prove \eqref{eq:value} by induction on the number of as yet unrecorded failures. Off the set-aside case it is enough on each taken arm to save $W-E'$ before the possible $U$ on inner. On outer the proposal is omitted, with no required saving or new positive potential. Any ordinary comparison charges on these arms are handled by \eqref{eq:compare} at the order itself. Do not condition those charges on the direction subsequently taken.
+\begin{enumerate}
+\item If the first internal failure $f$ is cheap, apply \eqref{eq:activation} at its cheaper endpoint. Both endpoints have routes to $o$ of length at most $L-b_f$ in the original $C$. Therefore
+\[
+                     \delta_f-b_f\ge W-L-D_0\ge W-E'.
+\]
+An exposed $f$ instead leaves at least $1-E'$ by \eqref{eq:D}. This includes an exposure at the current order. A forced repeat in either case uses the coarse estimate. On inner the single potential bound covers the rest of that trip.
+\item If a local continuation follows the failure and the trip fails, the first two trials save at least $c-L+c-q\ge W-E'$, since $2c-q\ge H$. Further retries fit. A protected failure requires success.
+\item Otherwise an unmarked expensive nonbridge failure of $J'$ with no live anchor repeats. No first divergence survives in this case. Induction and \eqref{eq:twoind} give at least $u-V$ from the new decision, inclusive of its potential. The present trial leaves at least $c-L$. The sum is at least $W-L\ge W-E'$. This works also after force. Deducting a possible inner potential at the present draw only weakens this last estimate.
+\item Direct arrival or a failure followed by local success uses Section~\ref{sec:success}. On uncovered decisions passing $o$ forces success.
+\end{enumerate}
+This proves the induction once we justify the arrival estimates.
+
+\section{Arrival and summation}\label{sec:success}
+There is one allowance $1/2$ for arrival in forward charges. A direct open route fits it. After a true gate, unsuccessful local retries cost at most $q$ each, and the last open retry costs at most $q/2$. Every ordinary forward failure there has allowance at least $q$, even after the adjustments in \eqref{eq:responseprotect}. Smaller upstream and set-aside reserves apply only on reverse travel. In the following calculations a failed ordinary trial can be charged for a full retrace even if part was retained. A successful approach is charged only half its length when no retracing went behind its endpoint.
+
+\topic{Responses to a prefix or reverse change}
+Earlier responses that failed before a target have their own charges. When a prefix response reaches a designated target on success, the anchor is there. No retracing on that successful trip goes behind it. For response length $b$ the net cost of this part through success is at most $(b+q)/2$, since each failed onward route is short. Here $b\le B,L^\dagger$ or $B(W)$ as applicable, and this bound is below $1/2$. Direct arrival on the way costs less.
+
+For the chain response used to prepay a transfer, reaching the true port also leaves the first prefix unreturned. That prefix cost $\delta_e\ge\lambda-q$ by activation, because the failure was in the attachment. Hence the unused amount before charging any transfer is at least
+\[
+   (\lambda-q)/2+1/2-(2q+1-\lambda)/2>u .
+\]
+For an ordinary further test known to reach its target the prospective transfer was counted only on omission. Thus it requires no additional saving from the success allowance.
+
+If a shorter return itself reaches $t$, it fits the cost of the retrace it replaced. The short reverse failure before a successful response is paid separately. By Lemma~\ref{lem:response} the response and first onward route have length at most $3q-H+Z-T$. Even charging that whole amount through a protected failure, subtracting $q$ and adding $q/2$ for the last open trial gives less than $1/2$. A reverse response need not prepay a transfer on success. Validation cannot require such a response.
+
+\topic{Suffix success without a decision}
+A primary after a true gate forces immediate local continuation. Allow at most $1/2+q/2$ for the approach and retracing to its suffix start, plus $q/2$ for the last short success. This fits the primary's $q$ and the success allowance. In the other cases the primary has at least $c$. An open alternative succeeds directly at cost at most $3q/2$ after that first approach. If a first additional failure is followed by local success instead, a safe net bound is
+\[
+ (1-D')/2+q/2+2q+D'-q+q/2
+       \le 1/2+5q/2<1/2+c .
+\]
+This allows the first additional failure to have only $q$ of its own. In a spill, the two failures before the spill have unreduced allowances since otherwise a true gate would already require continuation. The approach to the primary is never retraced behind that endpoint on success. Before the spill use at most $1/2+2q+q/2$, including the later port segment even if partially retraced. The spill needs at most $3q/2$ on direct success or $3q-q+q/2$ with a protected failure and final local success. The sum is below $1/2+2c$.
+
+\topic{Success at a decision}
+On success in a sequence of decisions, all earlier anchors have been exhausted before the next decision. Thus the primary approach $a$ is not retraced, and $a>p$. Use the extra $a/2+1/2$ once, at the terminal proposal. Any prior failed proposals have already been charged at full forward cost. In particular, one can reserve the full approach $a$ in the calculation of the primary deficit and then release the half not retraced here.
+\begin{itemize}
+\item On direct success the saving after the final route is at least
+\[
+               a/2+1/2-(L+D')/2\ge p-L/2
+\]
+since $D'\le1-a$.
+\item If failure inside the block leads to local success, the saving is at least $a/2+1/2-q/2+q-L\ge1-L$.
+\item On a failure beyond $o$ followed by local success, the portion to $o$ has cost $L/2$ because there is no retracing behind $o$. The saving is at least
+\[
+               a/2+1/2-q/2+q-L/2-D'\ge p-L/2 .
+\]
+\end{itemize}
+At a first decision $L>T$ and $p+T/2>H$, so these bounds cover $W-L$. On a repeat $p-q>H-2q$ suffices. They cover in particular the coarse zero target. The final potential is zero on success.
+
+\topic{Summation}
+One can sum over the finite tree of random histories. Start each unrecorded edge with its allowance, and replace this by its final assigned price at any first regional comparison. Equation~\eqref{eq:compare} bounds the mean change conditional on ordering. Use \eqref{eq:responseprotect} separately for a randomized protected test, and the validation estimates just before each validation bit. If the first failure of a declined proposal was set aside, include only the retained amount for its possible later reversal and release the rest in \eqref{eq:value}. It cannot undergo an ordinary comparison as well. These are assignments to fixed physical edges, including on histories where no ultimate payment occurs.
+
+Charge transfers to their response lifetimes as in Section~\ref{sec:transfer}. The conditional savings used for them are disjoint from the decision argument. Apply the decision induction at the first relevant decision of each trip and telescope changes of potential. The potential is zero initially and on arrival and ordinary selection never increases it. With the single success payment these estimates prove Proposition~\ref{prop:cov} after averaging the independent setting bit.
+
+\section{Before coverage}\label{sec:pred}
+\subsection{A common list of outstanding charges}
+For this section and the next two use units of the predecessor cap $vD$. Write $\xi=x/v$, $\zeta=y/v$ for the true endpoint prices in these units. Set
+\begin{equation}\label{eq:predcoins}
+ g_i=c_i/p,\ \ \gamma=\bar c/p,\ \ E=1-\gamma,\ 
+ s_0=p+r_s=.911,\quad m=m_1,\quad n=\max(1-m,1-j_1+2^{-27}).
+\end{equation}
+In particular $0<n<1/2<m$, $\gamma<s_0<Z$ and $g_1<s_0$. For enabled orders the probability of inner, conditional on ordering, is at most $m$, and that of outer at most $n$. We first set up the payments and possible savings. The bound on all caps will follow in Section~\ref{sec:prices}.
+
+An unrecorded larger edge needs at coverage the following price in predecessor units, averaged over the next independent setting.
+\begin{equation}\label{eq:reserve}
+        b'(\xi)=
+       \begin{cases}
+       \beta\max(g_1,\xi)+(1-\beta)\max(g_0,\xi),& \xi\le1,\\
+       \gamma,&\xi>1 .
+       \end{cases}
+\end{equation}
+For an unrecorded small edge use
+\[
+                 b_s(\xi)=\beta Z/p-a_\beta\xi .
+\]
+Both dominate $\gamma$, since $\beta Z-a_\beta X>c_1$. At all caps before the predecessor each recorded failure costs at most $p<\gamma$ in these units by the pathwise estimate. The single arrival term at any earlier cap is no larger than the covering one. A blocker that has been recorded no longer needs the coverage reserve.
+
+\topic{Payments apart from explicit boundaries}
+Allow the floor $\gamma$ on a recorded failure unless specified otherwise. A prefix costs at most $p$ and all ordinary additional trials cost at most $3q<\gamma$. A primary followed by a forced trial costs at most $1+2q\le2\gamma$ through the next failure, since any extension after a port comes from \eqref{eq:approach}. This includes local continuation and all ordinary pairs in altered attachments. Subsequent trials and any direct success use their own payments, including at most the one terminal $1/2$ for an open last trial in these units.
+
+An altered attachment can incur a single unpaired primary requiring up to $E$ extra. Use the first physical change while the push survived. A prefix has $\gamma-p>E$ left over. A reverse in an attachment has cost at most $Z-p+q$ by the initial support and the strict start condition. It leaves $\gamma-(Z-p+q)>2E$ on enabled histories, covering the possible shortfall for its own boundary as well. Earlier changes initiating a response are the only ones possible before such a surviving crossing, by Lemma~\ref{lem:gates}. A later unpaired payment exhausts the push on failure. On success there are no later payments. Distinct overruns cannot reuse one earlier change. Simultaneous frozen blocks are disjoint and a later attachment cannot contain a previously deleted edge.
+
+If the forced trial itself succeeds, even charging the whole primary plus half of that open trial uses at most $1+q\le\gamma+1/2$ by the same extension inequality. In particular no second blocker need be invented to pay for a successful pair.
+
+\topic{Credits from a decision}
+On enabled histories fund two credits of $E$ for each ordered outer decision, including repeats. They will be used only in the two specific exceptional cases of Section~\ref{sec:exceptions}. They are additional to the ordinary payment for that decision. The first decision needs up to $E$ for the primary itself. A taken proposal failing within the block leaves at least $\gamma-2q$. On a first decision a possible extension after $o$ is paid by the same reduction in the initial cost $a\le1-D'$. On a repeat accept the smaller saving $\gamma-3q$. A direct successful proposal has the benefit of the primary's unreturned approach, plus a single $1/2$ for arrival. Indeed its saving relative to charging that approach fully, before paying any primary deficit, is at least
+\[
+                         a/2+1/2-(L+D')/2
+                        \ge p-L/2 .
+\]
+This suffices for the same lower savings on first decisions or repeats. Only the last such proposal can use this success adjustment. On a failure followed by local success the failure has its usual allowance and the last short route uses the success term. The conditional inequalities before the decision are
+\begin{align}
+               M_H(\gamma-2q)&>E+2(1-M_H)E,\notag\\
+               M_H(\gamma-3q)&>2(1-M_H)E .\label{eq:twoCredits}
+\end{align}
+Use $M\ge M_H$ in the enabled setting. On disabled histories there are no such credits or restrictions, and $M_H(\gamma-2q)>E$ suffices. Each inequality is used before its draw, without conditioning on an eventual failure.
+
+\subsection{Price of an explicit boundary}\label{sec:discount}
+A payment of interest here is a primary on a closed explicit boundary $h$ with both endpoints unaffordable before the trip. The other cases fit $\gamma$ by shortening. Use the terms \emph{high} when the actual approach $a\ge\zeta$ and \emph{low} when $a<\zeta$. In the latter case only the nearer endpoint can be reached. For the occurrence of this payment define
+\begin{align*}
+ T_1(w)&=\begin{cases}\max(\gamma,(1+w)/2)& w\le Z,\\1&w>Z,\end{cases}\\
+ H_1(\xi,\zeta)&=\begin{cases}
+       \max(\gamma,(\xi+\zeta)/2)&\xi\le Z,\\
+       \zeta&\xi>Z .
+                \end{cases}
+\end{align*}
+These are price functions, distinct from the local constants $T,H$ in Section~\ref{sec:grid}. The proposed enabled prices are
+\begin{itemize}
+\item $T_1(\xi)$ for $\xi\le1<\zeta$,
+\item $T_1(\zeta)$ for high and $H_1(\xi,\zeta)$ for low when $\zeta\le1$.
+\end{itemize}
+On disabled histories replace $T_1$ by one and $H_1$ by $\max(\gamma,\zeta)$. For $\xi>1$ a payment is impossible.
+
+To justify the enabled prices, fix an open shortest approach to each endpoint before any order bits. Let $w$ be the price of the reached endpoint. If its fixed approach is permitted in reverse, a shortest permitted return has length $l\le w$. When $w\le Z$ successful return or retracing after the length test costs in total at most $(a+w)/2$ in our units. If $w>Z$ use $a$ instead. These imply the stated prices when the return goes through. The same conclusion holds if it reaches $t$ early.
+
+\topic{If the shorter return fails}
+There can be at most $E$ shortfall relative to these prices. A short reverse spends at most $c_1$ and $c_1+E<\gamma$. A long reverse whose validation would encounter a fresh failure costs at most $Z-c_1/2<c_1$ conditionally by the same division as at coverage. Its new validation failure uses its own allowance on heads. In each case the reverse failure can pay the shortfall. The additional reserve for a change in a surviving attachment was checked separately above.
+
+If the validation would reach its endpoint, let $\xi'$ be the smaller true distance to the endpoints of the \emph{reverse} failure in predecessor units. That edge is small, and $b\le l-\xi'$. The validation rule gives conditional mean charge at most $l-\xi'/2$. When the fixed approach was permitted, any positive shortfall from one of the proposed prices is at most $(1-l)/2$. Indeed in a $T_1$ case needing a discount the price is at least $(1+w)/2$ with $w\ge l$. In a low $H_1$ case needing a discount the approach is below $\zeta$ and the price is at least $(w+\zeta)/2$. The total fits
+\[
+                (1+Z)/2-\xi'/2\le \beta Z/p-a_\beta\xi'
+\]
+by $\beta Z/p\ge(1+Z)/2$ and $a_\beta<1/2$. This price is available regardless of the predecessor setting. If the fixed approach was forbidden, allow the full $a$ temporarily for the primary, and the very same small-edge ceiling suffices for the reverse itself. We next determine when that loss of discount can occur.
+
+\section{Comparing two approaches to the same boundary}\label{sec:proxy}
+\subsection{Cuts and witnesses}
+Fix an explicit boundary payment as above. Both true endpoint approaches of interest have price above $p$, since otherwise the relevant affordable endpoint would force shortening. For each fixed approach cut at the first vertex whose cumulative length is at least $p$. Call this vertex its \emph{proxy}. We use the reached endpoint's proxy on every payment, and also the opposite one on a high payment. Each proxy is fixed by the instance before any order. At a low payment the other approach need not have a feasible suffix.
+
+Freeze the selected entry $X_h$ of the paying trip and its simple nominal suffix $\Sigma$ before shortening. The part of $\Sigma$ from the attempted endpoint, including $h$, has length at most $1-a$. Append this part to the fixed open approach to that endpoint. On a high payment append the part after $h$ to the opposite open approach. Each combined walk has length at most one and the portion from its proxy has length at most $q$. From the reached proxy this portion has the form
+\[
+                           R_1\,h\,S,
+\]
+with two simple pieces, the open approach and nominal continuation, and exactly one occurrence of $h$. The opposite walk $R_2 S$ joins at the other endpoint of $h$ and avoids $h$. These walks are available before the payment since their initial pieces are open and their terminal pieces have not been recorded closed.
+
+\begin{lemma}[Persistence up to separation]\label{lem:proxyhist}
+In a history leading to the payment each proxy in use remains eligible in a frame containing it. The opposite proxy retains a short avoiding continuation. Until a proxy is separated from the internal edge $h$, its full two-piece witness to the current port is retained, with the prescribed exterior available. Statements about retained walks concern the frame itself and its ancestors, without carrying an edit out of a popped child.
+\end{lemma}
+\begin{proof}
+First erase cycles \emph{after} the fixed cut only. The edge entering the cut is an eligible certificate, since its approach up to the preceding vertex is open and at most $p$. The reduced suffix is simple, short and available before the payment. It still avoids $h$ for the opposite proxy. Lemma~\ref{lem:persist} applies retrospectively. On an upstream push stop at the new port and shorten the exterior if needed. In a complement a simple suffix cannot enter a removed upstream side and return through its only bridge. Thus a comparison frame containing the proxy cannot disappear by exhaustion on the way to this payment. If that frame contains $h$ as an internal edge, its eventual creation as an explicit boundary must be in this frame or a descendant. An older explicit boundary is exterior to the frame and cannot be internal. In particular the eventual selected $X_h$ and its $\Sigma$ are available there.
+
+For the stronger walk assertion start at the initial frame, keeping the full walk as long as the cut and $h$ remain together. In a complement any excursion through a discarded side and back would cross the same bridge twice. The crossings have to be on different simple pieces. This would place $h$, or the meeting endpoint of $h$ on the opposite walk, in the discarded side. On an upstream push retaining both the cut and $h$, one final departure is necessary. An earlier excursion across that same bridge would require three crossings. Thus truncation at the port is valid.
+
+Each restart pruning keeps the full local walk by eligibility and the residual length bound. A local radius filter inside a working block keeps each edge of that walk by its own remaining length to the port. Excursions into other blocks may be erased for the distance test, and the stored exterior lower bound does not exceed the length of the available exterior. If a child later pops we use its saved parent with the physical deletions. The open and nominal pieces under discussion remain available there. These statements apply also at intermediate chain parents.
+\end{proof}
+
+\subsection{A first order}
+Compare a proxy to $h$ when both are present, the proxy as a domain vertex and $h$ as an internal edge, in different layers of an actual order. As before assign a splitting bridge to its upstream layer. Use the first such order for a given proxy. A force does not count. A deterministic one-sided descent cannot exclude a relevant eligible proxy in favor of the other part, or send it away while leaving a new payment possible on the omitted side. If $h$ went into an exterior while the proxy stayed inside, that exterior could not make a fresh explicit boundary during this permanent choice. A deterministic upstream push can create $h$ itself, but a relevant opposite proxy cannot be present there when it does.
+
+\begin{lemma}[First order constraints]\label{lem:firstorder}
+The following conditions are necessary in a paying history.
+\begin{enumerate}
+\item On a high payment there is a comparison with the opposite proxy no later than the creation of $h$ as the active boundary.
+\item A proxy compared downstream of $h$ requires inner for payment of the kind needing that proxy. In fact the \emph{reached} proxy cannot first be compared downstream of $h$.
+\item A proxy compared upstream of $h$ requires outer, except possibly if $h$ itself is a splitting bridge on that same order. An opposite proxy cannot use this exception. In a split at $h$ the opposite proxy, if still present and in use, must lie downstream of $h$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+At creation of $h$ a present opposite proxy must be downstream since its short continuation avoids $h$. It is therefore compared to $h$, or was already separated. Before creation a relevant proxy cannot have been lost by an ordinary filter. A first separating split retaining the opportunity for payment must compare the two, by Lemma~\ref{lem:proxyhist}. In particular, a push that freezes $h$ strictly inside an attachment containing neither proxy cannot later split that attachment while a relevant proxy keeps this push active. This proves the first assertion.
+
+If a proxy is downstream at the first comparison, outer leaves a lasting complement containing the proxy and excluding the upstream edge or its boundary. If upstream, inner leaves a lasting choice excluding $h$ from the region that can create the explicit boundary. The only exception is if that very chain also creates $h$. If $h$ splits and the proxy is upstream, its short path cannot avoid $h$. This proves the orientation assertions except for the impossibility concerning the reached proxy.
+
+Take the reached proxy downstream and order inner. Consider the upstream push retaining $h$ but excluding this proxy. If $h$ is the separating bridge itself then the open approach cannot have entered its upstream side before the attempted endpoint. Otherwise the reached witness enters that side before $h$ and leaves after it. The eventual selected entry $X_h$ has to belong to the side since $\Sigma$ is simple and passes through $h$. It keeps the side viable. The intervening walk from the new port back to itself contains $h$ exactly once, has length at most $q$ minus the new exterior length, and stays present by the closed-walk test.
+
+At any further split retaining $h$ and the port the same two-piece argument retains this walk. At an upstream split separating them take the shorter enclosed port walk. The end of the walk follows $\Sigma$, so the new residual length always fits by using its still available exit and continuation. Local radius tests preserve the walk edge by edge for the same reason. These claims use the ancestor frames of the eventual payment and restore earlier witnesses on a pop. An edge used exactly once by a closed walk cannot be a bridge. Thus $h$ cannot subsequently be made the explicit boundary. This rules out the remaining case.
+\end{proof}
+
+\subsection{When the fixed return is forbidden}\label{sec:exceptions}
+Suppose the reverse of the true reached approach is forbidden. Some live record on a step to $w$ has fresh $\ds(w)>p$ and the reverse length already walked to this step exceeds $r_s+\Delta_f\ge r_s$. The corresponding forward step is on the fixed approach after its proxy, possibly its first edge from that cut. The reached price exceeds $s_0=p+r_s$. The record could not have been created strictly before separation and before the creation of the explicit boundary while the reached proxy and $h$ stayed together. The step was retained on their witness by Lemma~\ref{lem:proxyhist}. A live record requires its exclusion in the very frame to which it was attached. An exclusion in a temporary child that has popped is immaterial.
+
+There are two exceptions which we pay by credits of $E$ from \eqref{eq:twoCredits}. Each credit raises any of the proposed prices to at least one if needed.
+\begin{enumerate}
+\item An offending order was made with $h$ already the active boundary of an upstream push. The order's frame is inside the push. Recording $h$ destroys its whole upstream side, including all still applicable records of that order. Any earlier active upstream choices containing that order are nested. Choose one offending order for this case. Its first credit can therefore be used at most once.
+\item At the reached proxy's first comparison it was upstream, and $h$ was itself a splitting bridge there. On inner the reached walk was retained until creation and a subsequent offending order is covered by the first case. On outer use the second credit of that order. To prove uniqueness, take two qualifying closed splitting bridges $h_1$ upstream of $h_2$ from that chain. The comparison frame persists because the corresponding proxy remains eligible. Paying $h_2$ first disconnects all later entries that could pay $h_1$. Conversely if $h_2$ could be paid after $h_1$, the later entry $X_{h_2}$ and its surviving simple nominal suffix would be in the complement of $h_1$ since they cannot cross the recorded $h_1$. This keeps the individual complement push at $h_1$ viable from the order, preventing payment of $h_1$. The argument does not require other complementary pushes to persist.
+\end{enumerate}
+Consequently every \emph{uncredited} loss of discount requires the reached proxy to be first compared upstream of a nonsplitting $h$, with outer chosen. A separating record made on that same outer draw is allowed. Which of the two endpoints is actually reached may depend on subsequent bits. We will bound probabilities before these orders, with no conditioning on the attempted direction.
+
+\subsection{Two walks from one gate}\label{sec:common}
+\begin{lemma}[Common gate]\label{lem:gatepair}
+Assume returns are enabled and $p<\xi\le\zeta\le1$. On a high payment, if the first comparison with either proxy puts both upstream of a nonsplitting $h$, then
+\[
+                 a\le A_*(\xi,\zeta)
+                  :=1-\tfrac12(2p+T-\xi-\zeta)_+ .
+\]
+\end{lemma}
+\begin{proof}
+There is a splitting bridge upstream of $h$ separating both proxies from $h$. Take its downstream gate $g$. By Lemma~\ref{lem:proxyhist}, the two full walks from the cuts are present. Both true approaches cross this bridge toward $g$ after their cuts. Trim both at $g$. One walk from $g$ to the current port uses $h$ exactly once, and the other avoids $h$. Each fits $q$ less the current exterior distance. Their total is at most
+\begin{equation}\label{eq:totalgate}
+                         \xi+\zeta-2p+2(1-a)
+\end{equation}
+since each approach spent at least $p$ up to $g$ and the remaining nominal part costs at most $1-a$. Concatenating one with the reverse of the other gives a closed walk from the port through $h$ exactly once.
+
+Suppose \eqref{eq:totalgate} is at most $T$. The closed-walk filter keeps both walks even if their common start is no longer eligible. Each edge also passes the radius test via the walk on which it lies, using the still available nominal exterior. Consider the successive cuts on the way to creation of $h$.
+
+\begin{itemize}
+\item If $g$ and $h$ remain on the same side, keep the pair, truncating at each new upstream port. A discarded excursion could not contain $h$ or the other endpoint at which the opposite walk joins.
+\item If a complement keeps $h$ downstream but removes $g$, both first simple pieces cross its bridge to a new common gate. Trim both walks at this gate.
+\item If an upstream push retains $h$ but removes $g$, the reached walk enters across that bridge before $h$ and exits after it. Take the single enclosed closed walk of Lemma~\ref{lem:firstorder}.
+\end{itemize}
+The total retained length never increases, and every edge continues to have a residual route meeting the local radius bound. In particular on an upstream push the outgoing part through the new boundary sits on the terminal nominal continuation, so subtracting the new exterior is valid. The same reasoning applies to intermediate parents of a chain. On a pop use the saved parent with physical failures deleted. These claims concern only the comparison frame and the ancestry of the putative payment. Both open pieces and the nominal continuation are present along that ancestry. A retained walk through $h$ exactly once prevents $h$ from becoming a bridge. Since $h$ was nonsplitting at the original comparison this is a contradiction. Thus the total upper bound had to exceed $T$, proving the assertion together with $a\le1$.
+\end{proof}
+
+\section{Conditional prices and the full schedule}\label{sec:prices}
+\subsection{Price table}
+For $\xi\le1$ first take a floor $b=\max(\gamma,\xi)$ to cover a history on which there is no explicit payment, including the case when $h$ remains unrecorded. We account for the difference $b'(\xi)-b$ in \eqref{eq:reserve} below. In the cases $\zeta\le1$ abbreviate
+\[
+ t=T_1(\zeta),\qquad h_0=H_1(\xi,\zeta),\qquad F_1=m t+(1-m)h_0 .
+\]
+Use the following prices in predecessor units for a larger blocker. First read each column conditional on the predecessor setting, before averaging it.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range & Enabled & Disabled\\
+\midrule
+$1<\xi$ & $\gamma$ & $\gamma$\\
+$\xi\le1<\zeta$ & $T_1(\xi)$ & $1$\\
+$\zeta\le s_0$ & $F_1$ & $m_0+(1-m_0)\max(\gamma,\zeta)$\\
+$s_0<\zeta\le1$ & $\max(F_1,b+n(A_*-b))$ & $m_0+(1-m_0)\max(\gamma,\zeta)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $A_*=A_*(\xi,\zeta)$ uses the enabled $T=2c_1-1$. All entries are after the two credits and any separate payment of discount shortfalls by the reverse failure. An edge spent on another type of failure uses the floor $\gamma$ with the transfers described earlier. Thus the table has to bound the explicit payment or the required reserve, on different histories.
+
+\begin{lemma}[The price of either direction]\label{lem:table}
+The table bounds the conditional price with the stated temporary floor. Where $b'(\xi)\le h_0$ in the last row and $\xi\in[g_0,g_1]$, the proof also holds there with $b'$ in place of $b$, provided $b'\le\zeta$.
+\end{lemma}
+\begin{proof}
+For $\xi>1$ no payment is possible. For $\xi\le1<\zeta$ only the nearer endpoint can be reached. Its enabled price is $T_1(\xi)$ unless there is an uncredited forbidden return. The latter requires $\xi>s_0$ and a first comparison upstream of a nonsplitting boundary, with outer chosen. Before the orientation coin that alternative costs at most $b+n(1-b)\le(1+\xi)/2$, since $b=\xi$ there. If no such comparison occurs the discount holds. The disabled bound is immediate.
+
+For $\zeta\le1$ a high payment requires the first comparison against either proxy. At this order there is at most one possible orientation for high payment. Indeed if a proxy is downstream, inner is necessary. If every separated proxy is upstream, outer is necessary unless $h$ is splitting there, when the opposite proxy would have to be downstream. A still absent proxy that could not have been separated earlier makes high payment impossible by Lemma~\ref{lem:proxyhist}. This proves the disabled column with $m_0$ bounding either order probability. It proves the enabled row for $\zeta\le s_0$ as well, since neither approach can then lose its discount.
+
+For the last row put
+\[
+             C=b+n(1-b),\qquad C_+=b+m(1-b).
+\]
+We have $b\le h_0\le T_1(\xi)\le t$, $\zeta\ge b$ and $t\ge C$. On a branch excluding a high payment, as long as the first $\xi$ comparison is still ahead, the conditional price is at most $h_0$. For $\xi\le s_0$ the reached approach is permitted. Otherwise $b=\xi$ and the sole uncredited case can be bounded before the requisite order by
+\[
+                   b+n(\zeta-b)\le(\xi+\zeta)/2\le h_0.
+\]
+
+Stop at the first actual comparison against either proxy. In the following cases an impossible explicit payment retains at most $b$. For a proxy not separated at this order, a later first comparison is estimated with its own fresh conditional probabilities.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{The nearer proxy is upstream and $h$ does not split.}
+Inner excludes every payment since even the low case needs the nearer proxy. On outer a low payment costs at most $R_1=h_0$ when $\xi\le s_0$ and $R_1=\zeta$ otherwise. If both proxies were upstream, a high payment costs at most $A_*$ by Lemma~\ref{lem:gatepair}. If the farther one was downstream there is no high payment on outer.
+
+If instead the farther proxy was in $h$'s layer, consider its first later comparison. With no such comparison the only possible high payment reaches the farther endpoint with its discount, since that proxy cannot be opposite. If it is later upstream at a split at $h$, again it cannot be opposite and retains its discount after credits. Otherwise high payment requires a specified orientation, outer if upstream and inner if downstream. Thus, conditional on the original outer outcome, the last case costs at most
+\[
+                      \max\{t,\,m+(1-m)R_1\}.
+\]
+Average each of these alternatives against the original inner floor $b$. The term $t$ fits $F_1$ since $n\le m$ and $b\le h_0$. For $\xi\le s_0$ the other term gives at most $h_0+nm(1-h_0)\le F_1$ because $t\ge(1+h_0)/2$ and $n\le1/2$. For $\xi>s_0$ it gives at most
+\[
+ \xi+n\bigl(m+(1-m)\zeta-\xi\bigr)
+ \le(\xi+\zeta)/2+m(1-\zeta)/2\le F_1.
+\]
+The term $R_1$ alone is also covered. This leaves just the possible increase to $b+n(A_*-b)$ when both were upstream. If $A_*<b$, simply use $b\le F_1$.
+
+\item \textbf{The nearer proxy is upstream and $h$ splits.}
+That proxy cannot be opposite. A high payment needs the other proxy downstream and requires inner. The reached nearer proxy retains its discount after credits on either orientation. This gives at most $F_1$.
+
+\item \textbf{The nearer proxy is downstream.}
+It cannot be reached, so the only possible payment is high with this proxy opposite and inner required. If the farther proxy is in the same layer as $h$, a later first comparison against it with an uncredited loss can cost at most $C$, since then only outer permits payment. Otherwise its discount holds. A simultaneous farther proxy downstream cannot be reached, and an upstream one either precludes payment on inner or splits at $h$ and keeps the discount after credits. The bound is $b+m(\max(t,C)-b)\le F_1$.
+
+\item \textbf{Only the farther proxy is compared, downstream.}
+It cannot be reached. A high payment needs inner. On that branch the possible later first comparison with the nearer proxy gives at most $\max(T_1(\xi),C)$. An uncredited loss there needs a nonsplitting upstream comparison where inner excludes payment. On outer high payment is impossible, so $h_0$ suffices. The average fits $F_1$.
+
+\item \textbf{Only the farther proxy is compared, upstream.}
+If $h$ splits there is no high payment since neither the upstream proxy nor the nearer proxy in $h$'s own layer can be opposite. Otherwise high payment requires outer. On outer allow a later first comparison with the nearer proxy to cost at most $\max(T_1(\xi),C_+)$. Indeed a nonsplitting upstream comparison permits only outer, and a downstream comparison permits only inner. A nearer proxy upstream of a splitting $h$ can only be reached, with its discount after credits. With no comparison it cannot be opposite and its discount holds. The total is bounded by
+\[
+                   h_0+n\bigl(\max(T_1(\xi),C_+)-h_0\bigr)
+                         \le F_1 .
+\]
+
+For $T_1(\xi)$ use $n\le m$. For $C_+$ and $\xi\le Z$, $h_0\le(b+\zeta)/2$ since $\zeta>s_0>\gamma$, so $t-h_0\ge(1-b)/2$. Hence
+\[
+             n(C_+-h_0)\le nm(1-b)\le m(t-h_0).
+\]
+For $\xi>Z$ use $t=1$ and $n(C_+-h_0)\le m(1-h_0)$.
+\end{enumerate}
+Throughout, a tie of endpoint prices is resolved by a fixed labeling. Coincident proxies use the simultaneous cases. If no comparison occurs, a high payment is impossible and any discount on the nearer approach holds after credits. Every use of a first comparison above can be written as backward induction on the finite history tree, taking the greater of the available terminal bound and the bound just before an orientation draw. Histories never reaching such a draw use the former. A separate decision to force skips an order. In particular we do not apply an unconditional orientation probability after learning the eventual payment, which endpoint is attempted or which proxies survive.
+\end{proof}
+
+\subsection{Carrying the mixed price}
+For larger edges clip $x,y$ separately into $[p,1]$ for the purpose of forming two classes. Call an edge close if the resulting difference is at most $\Delta=.067$. Use the original prices for the table before any further upper bounds. Define
+\[
+ \mathcal M(w)=\beta\max(g_1,w)+(1-\beta)\max(g_0,w)-\max(\gamma,w).
+\]
+This is zero outside $[g_0,g_1]$. On the close class add $\mathcal M(\xi)$ to both columns after applying Lemma~\ref{lem:table}. This pays for the full conditional reserve on any history without an explicit payment. The correction uses the original $\xi$.
+
+On the remaining class the original gap is at least $\Delta$, so $\zeta-\xi\ge\Delta$. Only $\xi\in[g_0,g_1]$ requires attention. Here $T_1(\xi)\ge(1+g_0)/2\ge g_1$. When $\zeta\le1$ also $h_0\ge(\xi+\zeta)/2\ge g_1$ since $\Delta>2(g_1-g_0)$. In the last row use $b'(\xi)=\beta g_1+(1-\beta)\xi$ in the proof. At $w=g_0,g_1$, and therefore in between by affinity, direct substitution gives
+\[
+ 2\big(b'(w)+n(1-b'(w))\big)-m-(2-m)w\le\Delta .
+\]
+It follows that $b'(\xi)+n(1-b'(\xi))\le F_1$ using $t\ge(1+\zeta)/2$. Thus even before the common-gate saving, the increase from the mixed floor is covered. The disabled entries also suffice. The displayed table with the original $b$ can be used unchanged in this class.
+
+\begin{proposition}\label{prop:full}
+For fixed shift set $\mathcal B_v(x,y)$ equal to $v$ times the $\beta,1-\beta$ mixture of the two table columns, including the close-class addition, for $x>X$. For $x\le X$ set $\mathcal B_v(x,y)=\beta Zv/p-a_\beta x$. The expected distance on the phase branch divided by $D$ is at most
+\[
+                       v/p+2\sum_{e\in F}\mathcal B_v(x_e,y_e).
+\]
+\end{proposition}
+
+\begin{proof}
+For earlier failures charge their pathwise prices. On entry to the predecessor use the accounting of Section~\ref{sec:pred}. Credits are funded at each decision before knowing whether they will be used. A short reverse surcharge uses its own failure's surplus, and a long one uses the conditional validation bound. At most one unpaired charge per altered attachment draws on its first change. For the remaining explicit payments apply Lemma~\ref{lem:table} separately to each fixed blocker. If a blocker is still unrecorded its conditional covering price is in the same list in place of a realized predecessor payment. No small edge can require a high explicit price since $X/p<p$. The same prices cover a dormant or skipped predecessor. Thus each blocker has just one entry in the list. Average the predecessor setting and use Proposition~\ref{prop:cov} with the fresh covering setting. The single terminal payment in units of $D$ is at most $\cov/D=v/p$.
+\end{proof}
+
+\section{Averaging the charges}\label{sec:int}
+Use units of $D$ again. A continuous uniform logarithmic shift would make $\log(v/p)/\ell$ uniform modulo one, since it rotates the initial shift. Thus $v$ would have density $1/(\ell v)$ on $[p,1)$, with mean terminal charge $q/(p\ell)$. First bound the continuous mean. The discrete correction is proved below.
+
+For larger edges clip $x,y$ to $[p,1]$, retaining the letters. Affordability relative to $v$ is unchanged for $p\le v<1$, including for infinite endpoints. The uncorrected table is nondecreasing in the two endpoint prices within the applicable row. The increase at $s_0$ only adds a possible term. At the $Z$ cutoff in $H_1$ we have $\zeta\ge\xi>Z>\gamma$. The common-gate expression is also nondecreasing. Clipping thus gives an upper bound. Keep the close-class correction separate, using the original $x$ there. For restart each failure costs exactly the smaller true distance and at most one unit, so the clipped $x$ suffices.
+
+\subsection{Ordinary part of the integral}
+Temporarily omit the last row's increase over $F_1$, remove the $Z$ cutoffs from $T_1,H_1$ by always using the first expression, and leave out the close-class correction. We put back every term separately. The enabled $Z$ correction in units of $D$ is bounded by $U(v,x)+m U(v,y)$ where
+\[
+ U(v,w)=\tfrac12(v-w)\unit_{\{w\le v<w/Z\}} .
+\]
+The correction to the $H_1$ term is at most $(y-x)/2$ when $x>Zv$, which is covered by $U(v,x)$ when $y\le v$. With $b_w=\min(1,w/Z)$ one obtains
+\[
+ \int_p^1 U(v,w)\,\frac{dv}{v}
+  =\tfrac12 (b_w-w-w\log(b_w/w))\le C_Z w,\qquad
+ C_Z=\tfrac12(1/Z-1-\log(1/Z)).
+\]
+The function $\mathcal M$ is a triangle supported on $[g_0,g_1]$ of height $\beta(1-\beta)(g_1-g_0)$ at $\gamma$. With $w=x/v$ and $v\le1$ the close-class correction has logarithmic integral at most
+\[
+       D_m=\frac{\beta(1-\beta)(g_1-g_0)^2}{2g_0}
+              =\frac{\beta(1-\beta)(c_1-c_0)^2}{2pc_0}.
+\]
+This holds even if only part of that interval is covered.
+
+Put $d_c=2\gamma-1$, $h=(x+y)/2$. Define
+\begin{align*}
+ A(x,y)&=\tfrac12\int_x^y(x/v-d_c)_+\,dv,&
+ B_1(y)&=\tfrac12\int_y^1(y/v-d_c)_+\,dv,\\
+ K(x,y)&=\int_y^1(h/v-\gamma)_+\,dv,&
+ L_0(y)&=\int_y^1(y/v-\gamma)_+\,dv .
+\end{align*}
+Subtracting the common floor $\gamma v$ and integrating each row with $dv/v$ gives for the ordinary excesses
+\[
+ J=A+m B_1+(1-m)K,\quad J_0=E(y-x)+m_0E(1-y)+(1-m_0)L_0 .
+\]
+With $\chi=1$ on the close class and zero otherwise, our bound so far is
+\begin{equation}\label{eq:regular}
+ \mathcal P(x,y)=\frac{\gamma q+\beta[J+C_Z(x+m y)]+(1-\beta)J_0+\chi D_m}{\ell}.
+\end{equation}
+
+\begin{lemma}[Supporting planes]\label{lem:planes}
+Fix $p\le x_0\le y_0\le1$ with $z_0=x_0/y_0\ge d_c$ and $y_0\ge d_c$. Choose $y'_0\in[\gamma,1]$ separately. Write
+\[
+ h_0=(x_0+y_0)/2,\quad b_0=\min(1,h_0/\gamma),\ 
+ U_0=\log(y_0/x_0),\quad V_0=\log(1/y_0),\quad W_0=\log(b_0/y_0).
+\]
+
+Throughout the triangle $p\le x\le y\le1$ one has
+\begin{align*}
+ A_t&=x(U_0/2-E)+y(z_0-d_c)/2,\\
+ B_t&=(y_0-d_c)/2+y(V_0/2-E),\\
+ K_t&=(h_0-\gamma)_+ + ((x+y)W_0+y(d_c-z_0))/2,\\
+ J&\le A_t+m B_t+(1-m)K_t,\\
+ J_0&\le m_0 E+(1-m_0)(y'_0-\gamma)-Ex+(1-m_0)y\log(1/y'_0).
+\end{align*}
+\end{lemma}
+\begin{proof}
+For $0<u\le v$, $0<\theta\le r\le1$ and $w=\min(v,u/\theta)$,
+\[
+ \int_u^v(u/s-\theta)_+\,ds
+     =u\log(w/u)-\theta(w-u)
+     \le u\big(\log(1/r)-1+\theta\big)+v(r-\theta).
+\]
+This follows from $\log(rw/u)\le rw/u-1$ and $w\le v$. Apply it with $(\theta,r)$ equal to $(d_c,z_0)$ for $2A$, $(d_c,y_0)$ for $2B_1$, and $(\gamma,y'_0)$ for $L_0$. It proves $A\le A_t$, $B_1\le B_t$ and the $J_0$ bound.
+
+Support $A+K$ jointly. For $Y=\min(y,x/d_c)$ and $b=\min(1,(x+Y)/(2\gamma))$ one has
+\[
+              2(A+K)=x\log(b/x)+Y\log(b/Y)+d_c x+Y-2\gamma b .
+\]
+If $Y=y$, expand the integrals up to $y$ and $b$. If $Y<y$ then $K=0$, $b=Y$, giving the same identity. Use
+\[
+              u\log(b/u)\le u\big(\log(b_0/u_0)-1\big)+bu_0/b_0
+\]
+at $(u,u_0)=(x,x_0),(Y,y_0)$. The coefficient of $Y$ after adding the linear terms is $W_0\ge0$ since $z_0\ge d_c$. The coefficient of $b$ is $2(h_0/b_0-\gamma)=2(h_0-\gamma)_+\ge0$. Use $Y\le y$ and $b\le1$. The result is $2(A_t+K_t)$. Now $J=m(A+B_1)+(1-m)(A+K)$, proving the assertion without a separate support inequality on $K$.
+\end{proof}
+
+\subsection{Bounding the additional term from selective returns}
+Write
+\begin{align*}
+ \kappa &=2(\gamma+n(1-\gamma))-m,\qquad
+ Y_* =1-2(1-\gamma)(1-n/m),\\
+ D_*&=2p+2c_1-1,\quad
+ \kappa_1=\kappa-nD_*,\quad \kappa_2=nD_*-mY_*,\quad
+ a_0=n-m/2 .
+\end{align*}
+Then $\kappa=mY_*+2(1-m)\gamma$, $\kappa_1,\kappa_2,a_0>0$, $s_0<Y_*<1$ and $D_*>2\gamma$ for both biases. The added amount vanishes outside $y\le v\le V_*=\min(1,y/s_0)$.
+
+If $x/v\le\gamma$ then $b=\gamma$. For the improvement over $F_1$ use $T_1(\zeta)\ge(1+\zeta)/2$ and the two bounds $H_1\ge\gamma$ and $H_1\ge(\xi+\zeta)/2$. With the common-gate deduction, the excess in $D$ units is at most
+\begin{equation}\label{eq:lines}
+ \frac12\Big[\min\big\{
+ \kappa v-(1-m)x-y,\ m(Y_*v-y)\big\}-n(D_*v-x-y)_+\Big]_+ .
+\end{equation}
+The first intersection is $(x+y)/D_*$, the second $(x+y)/(2\gamma)$. In particular \eqref{eq:lines} equals half the positive part of the minimum of the three lines
+\begin{align*}
+  &\kappa v-(1-m)x-y,\\
+  &\kappa_1v-(1-m-n)x-(1-n)y,\\
+  &-\kappa_2v+nx-(m-n)y .
+\end{align*}
+If $x/v>\gamma$ use $b=x/v$ and ignore the common-gate deduction. The analogous upper bound is
+\begin{equation}\label{eq:high}
+           [a_0(v-y)-(1/2-a_0)(y-x)]_+ .
+\end{equation}
+It is safe to add both nonnegative upper bounds throughout $[y,V_*]$, independently of which condition holds. These are bounds on the increase over the original cutoff prices. No monotonicity of an individual correction was used when clipping.
+
+For $z>0$, $0\le l\le h$ put
+\[
+ I_+(z,l,h)=\int_l^h(1-z/v)_+\,dv,\qquad
+ I_-(z,l,h)=\int_l^h(z/v-1)_+\,dv
+\]
+using $I_-$ only for $l>0$ and allowing any real $z$ in that case. With $l'=\max(l,z)$ the first is $h-l'-z\log(h/l')$ if $h>l'$ and zero otherwise. With $h'=\min(h,z)$ the second is $z\log(h'/l)-h'+l$ when $h'>l$ and zero otherwise.
+
+Choose any fractions $0<r\le s\le1$. Use the first, second and third lines on the respective intervals up to $rV_*$, from $rV_*$ to $sV_*$ and thereafter. Each chosen line bounds the minimum above. Extending lower limits to zero only adds nonnegative terms. Put
+\[
+ z_1=\frac{(1-m)x+y}{\kappa},\qquad
+ z_2=\frac{(1-m-n)x+(1-n)y}{\kappa_1},\qquad
+ z_3=\frac{nx-(m-n)y}{\kappa_2}.
+\]
+An upper bound on the extra logarithmic integral is
+\begin{align}
+ \mathcal Q(x,y;r,s)={}&
+ \tfrac{\kappa}2 I_+(z_1,0,rV_*)+
+ \tfrac{\kappa_1}2 I_+(z_2,rV_*,sV_*)\notag\\
+ &+\tfrac{\kappa_2}2 I_-(z_3,sV_*,V_*)+
+ a_0 I_+\left(y+\tfrac{1/2-a_0}{a_0}(y-x),0,V_*\right).
+ \label{eq:perspective}
+\end{align}
+For the stated parameters $z_1,z_2>0$ on the triangle.
+
+For fixed $r,s$ the expression \eqref{eq:perspective} is convex on each side of $y=s_0$. Indeed $V_*$ is affine on each such region. Substitution $v=V_* t$ makes the integrands the positive parts of $V_*-z/t$ or $z/t-V_*$ over fixed intervals. Thus for a polygon on one side of this line we can choose a single supporting plane from Lemma~\ref{lem:planes} and single fractions $r,s$. With $\chi=1$ if the polygon might meet the close class, the resulting upper bound on
+\[
+            \Phi(x,y)=\mathcal P(x,y)+\beta\mathcal Q(x,y;r,s)/\ell
+\]
+is convex. Testing its vertices gives an upper bound throughout, including after addition of any affine restart term. For small edges the continuous mean, using the original $x$, is simply $\beta Z q/(p\ell)-a_\beta x$.
+
+\subsection{Finite shift error}\label{sec:gridfee}
+Use the circular coordinate $\log(v/p)/\ell$ modulo one. The ideal 29-bit samples are a rotation of $j_*/M_*$. Start half-open arcs of length $1/M_*$ there. Each rounded sample has moved forward less than $1/M_*$, remaining in its own arc even across the wrap. For a function of circular variation $\mathcal V$, the mean error is at most $\mathcal V/M_*$. The error on each arc is bounded by its oscillation divided by $M_*$ and the oscillations sum to at most $\mathcal V$.
+
+Use the pointwise upper envelope including both positive-part corrections on $[y,V_*]$, before replacing them by any selected fractions. The ordinary price without cutoffs or corrections is nondecreasing in $v$. It can jump up at $x$. When $x<y$, at $y$ the enabled left limit is $\max(\gamma y,(x+y)/2)$ and the new price mixes it with $y$. The disabled price is then continuous at $y$. When $p<x=y$, both prices jump from $\gamma y$ to $y$ at this common threshold. Both ranges lie in $[\bar c,1]$.
+
+Each cutoff correction $U(v,w)$ rises to at most $(1-Z)/2$ and drops once. The mixed addition $v\mathcal M(x/v)$ is piecewise linear, unimodal and at most $g_1-g_0$. Expression~\eqref{eq:lines} is unimodal since its three slopes decrease from positive to negative. It is at most $m(Y_*-s_0)/2$ on its interval. Expression~\eqref{eq:high} rises to at most $a_0(1-s_0)$ and drops once. Therefore a bound for large-edge circular variation is
+\begin{equation}\label{eq:variation}
+ 2(1-\bar c)+(1+m)(1-Z)+2(g_1-g_0)+m(Y_*-s_0)+2a_0(1-s_0)<1 .
+\end{equation}
+The small-edge price has variation at most $2\beta Zq/p<1$. The terminal term has variation $2q/p$.
+
+\subsection{The count-free strategy}
+The coefficient per blocker for a larger edge, in actual ratio units, is at most
+\begin{equation}\label{eq:free}
+           2\big[\eta x+(1-\eta)\Phi(x,y)\big]+2(1-\eta)/M_* .
+\end{equation}
+For a small edge it is at most
+\[
+ 2(1-\eta)\beta Zq/(p\ell)+2[\eta-(1-\eta)a_\beta]x
+                       +2(1-\eta)/M_* .
+\]
+The coefficient of $x$ is negative, so take $x=0$. The additive term for arrival is at most
+\begin{equation}\label{eq:term}
+             \eta+(1-\eta)\left(\frac{q}{p\ell}+\frac{2q}{pM_*}\right).
+\end{equation}
+Section~\ref{sec:check} certifies the resulting upper bounds $1.634395$ and $1.147993$.
+
+\section{A public count and one observed distance}\label{sec:public}
+Truncate the given bound $k$ at the number of physical edges. If the truncated bound is at most one use plain restart, which suffices for the theorem with original bound at least two. For $k\ge2$ choose once among three kinds of strategy using 24 fair bits.
+\begin{enumerate}
+\item With probability $\lambda_0=1890998/N$ run pure restart.
+\item With probability $\rho_0=14341212/N$ use the phase strategy throughout, with the 29-bit shift and setting bias $\beta=13892500/N$. There is no further initial restart mixture.
+\item For each $i=0,\ldots,104$ let $a_i=.7393+.0015i$ and $\pi_i=w_i/N$ with the integer weights below. With probability $\pi_i$ use the observed-distance option with threshold $a_i$. Write $\theta=\sum_i\pi_i$.
+\end{enumerate}
+The following are $w_i$ in increasing order of $i$, row by row.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+9022 & 8944 & 8863 & 8783 & 8703 & 8624 & 8547 & 8469 & 8384 & 8298 & 8212\\
+8124 & 8040 & 7951 & 7869 & 7781 & 7700 & 7613 & 7530 & 7447 & 7362 & 7282\\
+7197 & 7118 & 7033 & 6954 & 6871 & 6792 & 6711 & 6630 & 6553 & 6471 & 6395\\
+6313 & 6238 & 6156 & 6083 & 6002 & 5928 & 5850 & 5773 & 5698 & 6735 & 7193\\
+7094 & 7021 & 6928 & 6846 & 6765 & 6674 & 6601 & 6505 & 6443 & 6334 & 6280\\
+6166 & 6102 & 5994 & 5927 & 5829 & 5732 & 5576 & 5416 & 5259 & 5091 & 4948\\
+4766 & 4638 & 4453 & 4326 & 4149 & 4019 & 3854 & 3714 & 3559 & 3415 & 3264\\
+3116 & 2978 & 2892 & 2857 & 2785 & 2691 & 2525 & 2392 & 2237 & 2096 & 1949\\
+1800 & 1663 & 1507 & 1379 & 1217 & 1098 & 936 & 814 & 653 & 530 & 373\\
+247 & 385 & 845 & 623 & 366 & 122\\
+\bottomrule
+\end{tabular}
+\end{center}
+On an observed-distance option draw a near-uniform $I_*\in\{1,\ldots,k-1\}$ as specified below. Use restart until success or $I_*$ failures. In the latter case let $uD$ be the observed length of the last failed approach. This length is known without knowing $D$. If it is zero continue pure restart. Otherwise start the schedule at cap $uD/a_i$, multiply by $1/p$ and skip unaffordable caps as usual. Use the disabled setting at every switched phase.
+
+\subsection{Bound after a switch}
+Make a list beginning with the physical closures of the deterministic complete restart run, in order. Append any remaining closures and dummy slots to length $k$. Keep their endpoint prices in units of $D$, truncating above at one. A dummy has both prices one. The cost of a restart failure is its smaller price in forward units. If the switch is after a failure at a slot of price $u$, put $h=u/a$ for its chosen threshold $a$. For any later slot with smaller price $w$ bound its forward charge by
+\begin{align}
+ \Psi_a(u,w)&=\min\{w/(p-q),\,P_a(u,w)\},\notag\\
+ P_a(u,w)&=\begin{cases}
+ 1 & h<p,\\
+ h & p\le h<1,\\
+ \max(c_0 h,w)&h\ge1,\ w\le ph,\\
+ c_0 h& h\ge1,\ w>ph .
+ \end{cases}\label{eq:tail}
+\end{align}
+This is an allowance summed over later slots in the conditional expectation, using the covering proof for the disabled setting alone.
+
+Indeed $h\le1/a<1/p$. On a positive switch the optimistic distance is at least $uD>phD$, since the previous failed path was itself a shortest optimistic path and deletion only increases distances. Hence every new phase has the strict start property. For $h\ge1$ the first cap covers, giving the last two cases from $C_0$ by the covering proof. It applies at any covering cap with the strict start property. The disabled small-edge price also fits this bound. For $p\le h<1$ the first cap costs at most $h$ per blocker, and at $h/p$ both $c_0 h/p$ and the cheap price are at most $h$. For $h<p$ use one per slot by the same argument after any smaller caps.
+
+For the first bound in the minimum, whenever a cap is above $wD/(p-q)$ the nearer endpoint is outside its initial support by the strict start condition. Such a blocker can be paid only at the exact shortest prefix price $w$ in the disabled setting. In particular no comparison or transfer uses its allowance. At smaller caps use the unit pathwise bound in those cap units. In the only cases where this refinement matters $w<1$ and no upper clipping occurred. It can be taken jointly with the preceding bounds because the cap-by-cap minimum is paid on the same physical edge. At zero observation pure restart also satisfies the estimate. The single terminal term is at most $1/p$ in actual ratio units.
+
+\subsection{Pairs of positions}
+Denote by $\Phi(u,y_i)$ the ordinary phase option's forward bound before the finite shift fee, with its own $\beta$. For $u\le X$ use the small-edge formula. For $u>X$ clip both inputs below at $p$ for \eqref{eq:regular} and \eqref{eq:perspective}. If exactly uniform positions were available, each pair of positions $i<j$, with prices $u=x_i$ and $w=x_j$, would contribute
+\begin{equation}\label{eq:pair}
+ \rho_0\big(\Phi(u,y_i)+\Phi(w,y_j)\big)
+       +\lambda_0(u+w)+\theta u+\sum_{l=0}^{104}\pi_l\Psi_{a_l}(u,w).
+\end{equation}
+Multiply the sum over pairs by $2/(k-1)$ for the actual ratio. In the static terms each slot occurs $k-1$ times. In an observed-distance option the prefix charge of slot $i$ occurs $k-i$ times, once for each choice of switch position at or after it. The tail term for $j$ occurs for each earlier switch $i$. If the restart prefix reached $t$ earlier this only reduces the required charge. Thus an upper bound on \eqref{eq:pair} is a leading coefficient for the public count.
+
+A first price $u\le X$ may be replaced by zero since $X<p\min_l a_l$, the threshold charges are constant there, and $\rho_0 a_\beta>\lambda_0+\theta$. A second price $w\le X$ may be replaced by zero by \eqref{eq:tail} and $\rho_0 a_\beta>\lambda_0+\theta/(p-q)$. Increase any $X<w<p$ to $p$. The static bound already uses the clipped price and no threshold price decreases on this interval. In particular for $h\ge1$ the downward jump is at or above $p$ with the higher value at equality. Thus it suffices to bound
+\[
+           u\in\{0\}\cup[X,1],\qquad w\in\{0\}\cup[p,1].
+\]
+At $u=X$ on the positive interval use the limiting larger-edge envelope from the right.
+
+Use $b_*=32+\lceil\log_2(k-1)\rceil$ bits to draw a uniform integer $J$ in $[0,2^{b_*})$. Take $I_*=1+\lfloor J(k-1)/2^{b_*}\rfloor$. The total variation error is at most $2^{-32}$ since each point has error at most $2^{-b_*}$. The prefix and tail together use at most $k$ forward units for each position in their upper estimate. The leading fee from this draw and the shift together is at most
+\[
+              2\theta/2^{32}+2\rho_0/M_* .
+\]
+An upper bound for the terminal term is
+\begin{equation}\label{eq:publicterm}
+           \rho_0\left(\frac{q}{p\ell}+\frac{2q}{pM_*}\right)
+              +\lambda_0+\theta/p .
+\end{equation}
+
+\section{Rational certificates and scope}\label{sec:check}
+The arithmetic can be reproduced by the included Python checks in \code{checks/selective}. We give the method in detail so the numerical part can be verified independently. There is no reliance on floating-point optimization or assumptions about the curvature of a numerically sampled function.
+
+\subsection{Within a phase}
+All fixed inequalities are tested by rational substitution, including both endpoints in \eqref{eq:compare}, the two endpoints in \eqref{eq:responseprotect}, the two setting biases in the price corrections and \eqref{eq:twoCredits}. For \eqref{eq:twoind} divide $[\lambda,H]$ into $4096$ equal rational cells. On $[l,h]$ take
+\[
+ \underline M=\frac{c-r'}{h-r'}-1/N,\qquad
+ \underline\rho=\min\{1,(A-q)/(1-l)\}-1/N,
+\]
+\[
+ \overline U=\max\{1-l,u-\underline\rho(c-q-1+l)\}.
+\]
+The bracket multiplying $\underline\rho$ is positive, and both it and the exact rounded $\rho$ are nondecreasing in $W$. Thus $\overline U$ is an upper bound. Bound $IU$ above by $j(1-\underline M)\overline U/(1-j)$. Use $l-2q$ below $W-2q$, $h-c$ above $u-V$. The minimum lower margins on the first and second inequalities are as follows, rounded down.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Setting & First & Second\\
+\midrule
+Enabled & .000100674115 & .052903157032\\
+Disabled & .000029622840 & .048770490923\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Static bounds}
+For $t\ge1$ put $z=(t-1)/(t+1)$. Truncate $2\sum_{j=0}^\infty z^{2j+1}/(2j+1)$ after $a$ terms for a lower bound on $\log t$. Add $2z^{2a+1}/((2a+1)(1-z^2))$ for an upper bound. Eight terms suffice for the variable logarithms. Use seventeen terms for the fixed denominators and $C_Z$. Use lower logarithms in a subtracted term, upper logarithms otherwise. The expanded affine numerator has nonnegative coefficients on each logarithm since $x,y\ge0$. Divide by the lower endpoint for $\ell$, valid for the entire nonnegative upper expression, and round resulting coefficients and upper correction values up to multiples of $10^{-15}$.
+
+For a rectangle $[l_x,h_x]\times[l_y,h_y]$ on one side of $s_0$ in its second coordinate, intersect with $x\le y$ and omit an empty intersection. Tighten the rectangle to the coordinate ranges of the polygon. Let $(x_c,y_c)$ be the center of the tightened rectangle. Use $\chi=1$ when $l_y-h_x\le\Delta$. Take
+\[
+ x_0=x_c,\quad y_0=\max\{x_0,d_c,\min(1,x_0/d_c,y_c)\},\quad
+ y'_0=\max\{y_0,\gamma\}.
+\]
+For \eqref{eq:perspective} put $r=\min(1,b/D_*)$, $s=\min(1,b/(2\gamma))$ with $b=(x_c+y_c)/\min(1,y_c/s_0)$. Any single admissible choice per polygon suffices. Test all corners in the triangle and the intersections with its diagonal. A convex bound at these vertices covers the polygon.
+
+For \eqref{eq:free} start with $[p,1]$ times each of $[p,s_0]$ and $[s_0,1]$. Bisect both sides of any inconclusive rectangle. At the stated target $1.634395$ the run tests 300 rectangles, accepts 225 terminal polygons and reaches depth eight.
+
+\subsection{Interpolation and pairs}
+For the public option use 320 equal intervals on $[p,1]$ and add the cut $s_0$. On each resulting strip $l\le x\le h$ bound $\rho_0\Phi(x,y)$ over $x\le y\le h$ and $h\le y\le1$. Split the latter rectangles at $s_0$ and refine in $y$ by bisection. Every vertex has $x=l$ or $x=h$. Keep the maximum upper value in each of the two columns. Linear interpolation of these two maxima bounds the whole strip by the polygon convexity proved above. A rectangle whose two bounds are already covered by the current column maxima can be discarded. Otherwise refine or accept its endpoint maxima. For definiteness stop refinement at depth nine or height below $.0002$. At a common column take the greater value and round up in units of $10^{-14}$. This gives a continuous piecewise affine bound on $[p,1]$, extended as a constant down to $X$ for the positive first-price interval.
+
+For $w>0$ drop the minimum against $w/(p-q)$ after the small-price reductions. At jumps take the larger one-sided bound. Use one for $u\le pa$, $u/a$ for $pa<u\le a$, and for $a<u$ use
+\[
+  \begin{cases}
+  \max(c_0u/a,w),&w\le pu/a,\\
+  c_0u/a,&w>pu/a.
+  \end{cases}
+\]
+At $w=0$ the threshold charge is zero. These formulas can be summed with prefix sums of $\pi_l$ and $\pi_l/a_l$ or directly.
+
+Take vertical cuts at $X$, the column positions, $pa_l$ and $a_l$. Take horizontal cuts at the column positions. Include the isolated zeros separately. In the positive cells cut at $w=pu/a_l$ for $u\ge a_l$. These oblique lines intersect only at the origin. On each polygon the interior formula is affine plus sums of maxima of affine functions, hence convex. Its limiting values at the vertices are covered by the higher-side conventions, including intersections of cuts. Therefore it suffices to test the grid crossings and intersections with oblique rays, together with the isolated-zero cases. The resulting run uses 322 columns, 13,152 tested static polygons and 223,077 evaluations of pairs at vertices, counting repetitions. The largest tested pair occurs at
+\[
+                     u=2227/2500,\qquad w=1645753/2013250 .
+\]
+
+\topic{Numerical conclusion}
+The final upper bounds, rounded upward with shift and position fees included, are
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Estimate & Leading & Terminal\\
+\midrule
+Count-free, larger edges & 1.634394887224 & 1.147992707114\\
+Count-free, small edges & 1.634394011339 & 1.147992707114\\
+Public count & 1.632942073132 & 1.154824908983\\
+\bottomrule
+\end{tabular}
+\end{center}
+Together with Propositions~\ref{prop:cov} and~\ref{prop:full}, \eqref{eq:free}, \eqref{eq:term}, \eqref{eq:pair} and \eqref{eq:publicterm}, these inequalities prove Theorem~\ref{thm:main}.
+
+\topic{Scope}
+The computational part verifies explicit inequalities. The graph, order and history arguments are mathematical proofs in this manuscript. Finite tests of the traveller and separate arithmetic checks do not constitute a formal verification of those arguments. The model assumes fixed closures, a remaining path, undirected travel and exact lengths. It gives an expectation over private bits, with no emergency safety or individual-trip performance prediction.
+
+\newpage
+\section*{References}
+\small
+\noindent\bibl{1} S. Westphal. \href{https://doi.org/10.1016/j.ipl.2007.10.004}{A note on the $k$-Canadian traveller problem}. \emph{Information Processing Letters} 106(3), 87-89, 2008.\par
+\smallskip
+\noindent\bibl{2} M. Bender and S. Westphal. \href{https://doi.org/10.1007/s10878-013-9634-8}{An optimal randomized online algorithm for the $k$-Canadian Traveller Problem on node-disjoint paths}. \emph{Journal of Combinatorial Optimization} 30(1), 87-96, 2015.\par
+\smallskip
+\noindent\bibl{3} E. D. Demaine, Y. Huang, C.-S. Liao and K. Sadakane. \href{https://doi.org/10.1007/s00453-020-00792-6}{Approximating the Canadian Traveller Problem with Online Randomization}. \emph{Algorithmica} 83, 1524-1543, 2021.\par
+\smallskip
+\noindent\bibl{4} P. Bergé and L. Salaün. \href{https://lig-membres.imag.fr/bergep/tcs_2023.pdf\#page=19}{The influence of maximum $(s,t)$-cuts on the competitiveness of deterministic strategies for the Canadian Traveller Problem}. \emph{Theoretical Computer Science} 941, 221-240, 2023. \href{https://doi.org/10.1016/j.tcs.2022.11.017}{Publisher record}.\par
+
+\smallskip
+\noindent\bibl{5} D. Shiri and F. S. Salman. \href{https://doi.org/10.1007/s10878-019-00378-1}{On the randomized online strategies for the $k$-Canadian traveler problem}. \emph{Journal of Combinatorial Optimization} 38(1), 254-267, 2019.\par
+
+\smallskip
+\noindent\bibl{6} \emph{The cost of unequal routes in tree search}. Companion preprint, included as \code{trees.pdf}.\par
+\smallskip
+\noindent\bibl{7} P. Bergé, J. Hemery, A. Rimmel and J. Tomasik. \href{https://doi.org/10.1007/978-3-030-00840-6_11}{The Competitiveness of Randomized Strategies for Canadians via Systems of Linear Inequalities}. \emph{ISCIS 2018}, CCIS 935, 96-103. \href{https://lig-membres.imag.fr/bergep/article_iscis.pdf\#page=8}{Section~5}.\par
+
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) identified the published question, developed the proposed strategy and proof, and produced the implementations, tests and mathematical checks. Separate AI review passes led to corrections in the proof and examples. This preprint awaits independent human review. It makes no claim of priority.
+\end{document}

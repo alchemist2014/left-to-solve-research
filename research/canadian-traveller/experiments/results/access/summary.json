@@ -1,0 +1,128 @@
+{
+  "compact": "8e5ec63cd34a9a69bf4b29e3a3bc4a045669605f80fcf41c60be6cda7d18cada",
+  "costs": {
+    "100m": {
+      "first_matching": 3,
+      "fixed": {
+        "central1": 102,
+        "central2": 569,
+        "origin1": 97,
+        "origin2": 563
+      },
+      "rounds": [
+        569,
+        252,
+        237,
+        237
+      ],
+      "unrestricted": 237
+    },
+    "250m": {
+      "first_matching": 3,
+      "fixed": {
+        "central1": 74,
+        "central2": 360,
+        "origin1": 69,
+        "origin2": 354
+      },
+      "rounds": [
+        360,
+        182,
+        175,
+        175
+      ],
+      "unrestricted": 175
+    },
+    "500m": {
+      "first_matching": 3,
+      "fixed": {
+        "central1": 69,
+        "central2": 298,
+        "origin1": 65,
+        "origin2": 293
+      },
+      "rounds": [
+        298,
+        162,
+        160,
+        160
+      ],
+      "unrestricted": 160
+    },
+    "full": {
+      "first_matching": 3,
+      "fixed": {
+        "central1": 69,
+        "central2": 275,
+        "origin1": 65,
+        "origin2": 270
+      },
+      "rounds": [
+        275,
+        156,
+        155,
+        155
+      ],
+      "unrestricted": 155
+    },
+    "individual": {
+      "first_matching": 4,
+      "fixed": {
+        "central1": 220,
+        "central2": 1150,
+        "origin1": 212,
+        "origin2": 1141
+      },
+      "rounds": [
+        1150,
+        511,
+        478,
+        475
+      ],
+      "unrestricted": 475
+    }
+  },
+  "cuts": {
+    "all_double_survivors": 12,
+    "all_single_survivors": 422,
+    "chain_pairs": 164,
+    "double_incidences": 16932,
+    "double_positions": 651273,
+    "single_incidences": 7633,
+    "single_positions": 24627,
+    "singleton_chains": 69,
+    "trips": 3660,
+    "without_double_but_with_single": 34,
+    "without_single_but_with_double": 410
+  },
+  "exported": "608c73da237f60bab08482f8e69c07e4f71d3d26f9422b0060abfc6968806c20",
+  "index": "1fc808e284b741ae62dfc202b0e0cf71ff253d568758be806d3d4716bf4be8f9",
+  "outputs": {
+    "games.json": "480d4362a71e623eb9c8775274a880d596261cee7e4c9006a2f57cf04beb1edd",
+    "losses.txt": "ac1e83ae9aa8f4321fea40e237a811cde316c8213ba74eb4b26239a1a2eeb6bd",
+    "questions.json": "62459c185cbf0034a39e77b96f51f0bb4fe9d99df4016fbe4c641b657c5ca02e",
+    "reports.csv": "99f7b8f5fb5ecd47682b1ad5d435025a84c74eec467c1b82724b73452c12728b",
+    "trips.csv": "c51b5d4fec8f3c36a2576fef5a21ecdd97e71824670f6ff0681a2de7901be20c"
+  },
+  "sources": {
+    "experiments/ACCESS.md": "2497e3d8c5907e25499bf3da3bb39bebfb25ef1d5c5b8d01cfa535dfafd355c1",
+    "experiments/ROUNDS.md": "1e86df347b8fc9109c3a2e119d65a06ab801c6de20ac9468c45860a66f7802e8",
+    "experiments/access/adaptive.py": "abc6900aee2aa6c31595579dc79306fbeae0c1a325148be12dd714eed64f8549",
+    "experiments/access/batches.py": "218326104d6543f2f7d2f120d6ab48bdbe45a9c39058bfaef61da2f7f461faa9",
+    "experiments/access/cuts.cpp": "404eba62bc817be7660614bb9b8645f8abb62b10a0e22676b5c579bb9afecc16",
+    "experiments/access/cuts_io.hpp": "a92693b9bc639f58da074e688be5a5af0167134aea1a7b8a8dd5971f7ff63945",
+    "experiments/access/model.py": "2ff040473a7abb9d44008dba91e74b2fb0bf2bc29a079e1c8d750eb8a9ff6d4e",
+    "experiments/access/panel.py": "0fd618b18a1eb992785713774f1a7bdf48f3839dcb42bf7aee1c27e7f7e5dc41",
+    "experiments/access/report.py": "43b9830d9d98560324a9bcb54169fb18c39ee38d3bc7e000a7f362aa72961905",
+    "experiments/access_audit/cuts.cpp": "7a5c30d2ca098cb4dc741542bf997546252c264eaea651915c891b21a5e7f97c",
+    "experiments/access_audit/games.py": "b3cf8b8790d03855faa27a0f177b679bfb0ee03e3de673191a070e7b45a1ca20",
+    "experiments/access_audit/limits.py": "cf61dedb011f68a33ca16f9512a2cd4374782a1322d4752aede8500df49f7efe",
+    "experiments/access_audit/rounds.py": "488b33263d003f2748a71df9022796c43c0cf48954a62b62eded979611a6ffe3",
+    "experiments/advance_fast/network.hpp": "3fa9b4a23527565a1d2d3e9687e1ac5288f3c347b460493fefed3c7934dbd385",
+    "experiments/shared/model.py": "c12a6c996850fbe0c54af8c5372ae912a378f30e30364f35317c56c797e3e886",
+    "experiments/shared_audit/bounds.py": "aa488c2fc94730a50717a651bccddb68b242af2ac9a72a326718b2f5d443edc4",
+    "experiments/shared_audit/recount.py": "1f34e3e83426cd4300a926bd48c1b9df3fa2730677693cfbb55d28e47cdf57f1",
+    "experiments/shared_audit/reference.py": "c58055218fde1da9bf152b7f7158d0fe5022452401bf46a351720de46aa1b7a5",
+    "experiments/shared_audit/verify.py": "a3ae3a7483ea1dd3e1b87655522f06dcddf2c1222bf00dc4fef238c6c70996d7"
+  }
+}

@@ -1,0 +1,404 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{ONLINE ROUTING\quad / \quad PARALLEL ROUTES}
+\usepackage{research}
+\hypersetup{pdftitle={The exact price of checking parallel routes}}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\front{The exact price of checking\\parallel routes}{A traveller can pay to check individual links before choosing among routes. At least one route survives. We determine the minimum worst-case price for any hard detour bound on routes of equal total length. The routes can differ in segment lengths and return permissions. For unequal totals we give a finite game using one depth per unresolved route. With zero detour we obtain the exact minimum worst expected price for arbitrary lengths and prices, even against policies interleaving individual checks. Two prices per route suffice. The resulting search over permutations has a polynomial algorithm for a fixed failure cap or a fixed number of price types.}
+
+\section{The model}
+There are $r\ge1$ internally disjoint chains between $s$ and $t$, and no other links. Each chain has length $D>0$. On chain $i$, all $m_i$ positive-length links permit forward travel. Some also permit reverse travel. Link $h$ has check price $q_{ih}\ge0$. Optional remote checks return true statuses instantaneously. All links incident to a visited vertex are disclosed for free. Status is shared between directions.
+
+Let $k$ be a nonnegative integer. A fixed set of at most $k$ links is closed and at least one entire chain survives. To model no cap on closures we can use the total number of links for $k$. The informed optimum is always $D$. Require arrival within $\gamma D$ for every world, with $\gamma\ge1$. First minimize worst-case expenditure by a deterministic policy. For complexity statements use binary rational data except where integer inputs are specified.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,
+ pt/.style={circle,draw=Night,fill=white,minimum size=6mm,inner sep=0pt}]
+\node[pt] (s) at (0,0) {$s$};
+\node[pt] (t) at (10,0) {$t$};
+\foreach \yy in {-1.12,0,1.12}{
+   \coordinate (a) at (2,\yy);
+   \coordinate (b) at (4,\yy);
+   \coordinate (c) at (6,\yy);
+   \coordinate (d) at (8,\yy);
+   \draw[Ocean] (s)--(a)--(b);
+   \draw[Slate] (b)--(c);
+   \draw[Clay,dashed] (c)--(d)--(t);
+   \foreach \p in {a,b,c,d}{\fill[Night] (\p) circle (1.65pt);}
+}
+\node[above,font=\sffamily\small,text=Ocean] at (2,1.23) {Explore two links};
+\node[above,font=\sffamily\small,text=Clay] at (8,1.23) {Check two links};
+\end{tikzpicture}
+\end{center}
+\noindent With three reversible five-link unit routes, one can explore two steps on each of two routes and check the last two links on each trial route if still necessary. The third link is disclosed for free at depth two. The two round trips plus a successful crossing cost at most $13$. If both trials fail, the remaining route must be open.
+
+\newpage
+\section{A tight distance and price tradeoff}
+
+Let $K=\min(k,r-1)$. Let $p_i(h)$ denote the length of the first $h$ links of route $i$. Write $b_i$ for the number of consecutive reversible links at its start, capped at $m_i-1$. Define the price beyond the local disclosures at depth $h$ by
+\[
+                     P_i(h)=\sum_{j=h+2}^{m_i}q_{ij}.
+\]
+An empty sum is zero and $p_i(0)=0$.
+
+\begin{theorem}\label{thm:exact}
+The minimum worst-case expenditure is
+\[
+   \min_{\substack{|I|=K,\ h_i\in\{0,\ldots,b_i\}\\
+               2\sum_{i\in I}p_i(h_i)\le(\gamma-1)D}}\ \sum_{i\in I}P_i(h_i).
+\]
+\end{theorem}
+
+\begin{proof}
+For the upper bound, try the chains of $I$ in any fixed order. Explore at most the first $h_i$ links using local disclosures. If there is no known closure on this route at that depth, check its remaining unknown links until detecting a failure or confirming the whole route. At depth zero the first link has already been disclosed at $s$. On success proceed to $t$. On failure return on the reversible prefix and try the next chain. If all $K$ fail, every remaining chain survives when $K=k$, and the only remaining chain survives when $K=r-1$. In either case travel costs at most $D$ plus the indicated round trips. If the policy succeeds before exhausting $I$, the price it pays is still bounded by the sum.
+
+For the lower bound, fix a deterministic policy. Disclose a link as open unless it is the last unseen link of its chain and fewer than $K$ chains have already been ruled out. In that case close it. Process simultaneous disclosures in a fixed order. Repeated observations agree. This rule is consistent with a single fixed assignment, since the policy is deterministic and all undisclosed links may be left open. Every partial record admits a feasible completion.
+
+Before arrival the rule must have ruled out $K$ chains. Indeed a completed crossing discloses all its links at their departure vertices or earlier, and no chain can be confirmed open before the $K$th failure. Write $I$ for the $K$ failed chains. Each has had all its statuses disclosed before reaching $t$.
+
+On a failed chain $i$ let $h_i$ be the greatest depth the traveller reached before arrival. Every excursion on this chain had to return to $s$. Thus $h_i\le b_i$ and at least $2p_i(h_i)$ was spent there. At most the first $h_i+1$ links could be seen locally. Every later link required a check. The successful journey costs at least $D$ in addition to all such excursions. The depths therefore satisfy the constraint, and the required checks cost at least the displayed minimum.
+\end{proof}
+
+\newpage
+\section{Consequences for planning}
+
+\topic{Unit check prices}
+For $r$ fully reversible chains of $n$ unit links, Theorem~\ref{thm:exact} simplifies to
+\[
+          Q_{\rm det}(\gamma)=
+          \max\!\left\{0,\ K(n-1)-\left\lfloor\frac{(\gamma-1)n}{2}\right\rfloor\right\}.
+\]
+Each extra explored step on a tested chain costs two units of possible wasted travel and saves one check. Every total depth from $0$ to $K(n-1)$ can be assigned among the tested chains. If the first links are all one-way instead, the price stays $K(n-1)$ for every finite factor.
+
+For general lengths put $M=\sum_i m_i$. Process one chain at a time. For each total price and number of chains selected, store the least total forward exploration length. Either skip the next chain or add an option $(P_i(h),p_i(h))$. Initialize only the empty selection with length zero. The first price supporting $K$ chains within the allowed length is the answer. We may count skips instead of selections. Unit prices give $O((1+\min(K,r-K))M^2)$ arithmetic operations and $O((1+\min(K,r-K))M)$ working space, since at most $M$ checks are needed and there are $O(M)$ options in total. For integer prices this is pseudopolynomial by replacing the price range with the sum of all prices.
+
+\begin{theorem}
+For every fixed rational $\gamma>1$, deciding feasibility at a given price budget with arbitrary positive integer prices is weakly NP-complete even on reversible two-link chains with a common total length and $K=r-1$.
+\end{theorem}
+
+\begin{proof}
+Membership and the pseudopolynomial bound follow from Theorem~\ref{thm:exact}. Start with a positive \href{https://www.cs.umd.edu/~gasarch/BLOGPAPERS/Karp.pdf}{subset sum} instance of total $A$ and target $0<T\le A$. Append a constant number $h>(\gamma-1)/2$ of items of size $A+1$ and raise the target to $T'=T+h(A+1)$. All appended items are necessary since omitting one leaves total at most $h(A+1)-1<T'$. Write $A'$ for the new sum and put $D=2T'/(\gamma-1)>A+1$.
+
+For each new or original item of size $a$, use a chain with first length $a$, second length $D-a$ and last-link price $a$. Add a reserve chain with first length strictly between $A+1$ and $D$ and final price $A'+1$. Give first links price one. Scale lengths together to integers. Use budget $A'-T'$.
+
+We can always skip the reserve chain. If selected it must be explored to depth one by its price. Swap its exploration for depth one on the skipped item chain, spending less distance and still no checks there. Among item chains the explored subset has sum at most $T'$ by distance, and at least $T'$ by price. Equality is also sufficient.
+\end{proof}
+
+\newpage
+\section{Unequal routes with room for a detour}\label{sec:unequal}
+
+Now allow different total lengths $D_i$. The distance limit in each world is $\gamma$ times the shortest surviving length. Write $D_*=\min_iD_i$ and $D_{-i}=\min_{j\ne i}D_j$. With one route or $k=0$ we need no checks. For $r\ge2$ and $k\ge1$ put
+\[
+           h_i=\max\{h:0\le h\le b_i,\ 2p_i(h)\le(\gamma-1)D_{-i}\}.
+\]
+
+\begin{proposition}\label{prop:clear}
+Even on the clear input, the expected price of any possibly randomized policy guaranteeing the distance limit almost surely in each world is at least
+\[
+                    \min_{i:D_i\le\gamma D_*} P_i(h_i).
+\]
+This is the optimal worst expected price, and also the optimal deterministic worst price, for one possible closure on any number of routes or for two routes with any number of possible closures.
+\end{proposition}
+\begin{proof}
+Fix a random tape meeting the guarantee in every world. Such tapes have full measure since there are finitely many worlds. In the clear world the final crossing uses an eligible route $i$. Take any link at position $j\ge h_i+2$ on that route. Without an earlier check the world closing only that link is indistinguishable until the first visit to depth $j-1$. The other endpoint cannot be reached first without reaching $t$. At discovery either return is impossible or the trip costs at least
+\[
+                   2p_i(j-1)+D_{-i}>\gamma D_{-i}.
+\]
+Thus the policy must check all those links on the clear execution. Average over tapes.
+
+For the two exact cases try a minimizing route to depth $h_i$ and check its remaining unseen links if needed. Failure on it guarantees an open alternative of length $D_{-i}$. Retrace the explored prefix and use that alternative. On success the route's own length fits even the clear limit.
+\end{proof}
+
+\topic{Why the order can depend on the answers}
+Take four two-link routes $A,B,C,L$ of lengths $10,12,12,13$. The first links are one-way of length one. The last links cost $2,1,1,1$ respectively to check. Let $k=3$ and $\gamma=6/5$. No route can be started before it is known to survive.
+
+Try $L$ first even though it is too long in the clear world. If it fails, try $B,C$ and then infer $A$ if necessary. If $L$ survives, try $A$, taking $A$ on success and $L$ on failure. Here a trial uses the free first-link status and checks the last link only if needed. Every trip fits, and the worst price is three. Even with private randomness, consider the fixed instance with all first links open and only $L$ surviving. The policy must spend two checking $A$ since restoring $A$ would invalidate $L$. Without a further check, closing $L$ and restoring $B$ would give identical disclosures before departure. A fixed order of last-link checks costing at most three would have to leave $A$ last. When $B,C$ fail and $L$ survives it must still check $A$, since $13>12$. Thus no fixed order with optional stopping attains three.
+
+\newpage
+\section{An exact finite game for arbitrary detours}\label{sec:records}
+
+A deterministic policy can be optimized without keeping a subset of untested links on every route. The following game uses a single depth on each unresolved route. It keeps track of which route the traveller is on even when checking other routes.
+
+\topic{States}
+Each route is failed, verified open, or unresolved at a greatest explored depth $d_i$ in $[0,b_i]$, initially zero. Keep the traveller's last record position $x$, initially $s$, later a position $(i,h)$ even if that route is subsequently resolved. Let $F$ count failed routes and $L$ be the shortest length outside them. A transition to depth $a$ of route $j$ requires distance
+\[
+ \delta(x,j,a)=
+ \begin{cases}
+   p_j(a) & x=s,\\
+   p_i(h)+p_j(a) & x=(i,h),\ i\ne j,\\
+   p_j(a)-p_j(h) & x=(j,h).
+ \end{cases}
+\]
+All same-route transitions below go forward.
+\begin{enumerate}
+\item Stop on a verified open route $j$, or any remaining route if $F=K$, paying distance $\delta(x,j,m_j)$. Require the resulting total distance to be at most $\gamma L$.
+\item If $F<K$, resolve an unresolved route $i$ at price $P_i(d_i)$. The adversary chooses failed or open. Keep $x$ fixed. At depth $d_i=m_i-1$ this action is compulsory and free, including initially for one-link routes. Give such actions priority in a fixed order while $F<K$.
+\item If $F<K$, advance an unresolved route $i$ to a new record $d_i<h\le b_i$, paying distance $\delta(x,i,h)$. Set $d_i=h$ and $x=(i,h)$.
+\end{enumerate}
+
+\begin{theorem}\label{thm:records}
+A deterministic policy meeting the distance and price budgets exists if and only if the traveller can win this game within those budgets.
+\end{theorem}
+\begin{proof}
+To implement a game strategy, defer early observations of failure until the prescribed resolution. For each planned visit to a depth beyond a physical closure, stop at the vertex just before the first such closure. This truncation never increases a transition distance. On the same row both the starting and ending depths are truncated at the same obstacle. Earlier positions and all record depths are on reversible prefixes.
+
+On resolution, a known closure gives failure for free. Otherwise the first $d_i+1$ links have been disclosed open and checking the rest costs at most $P_i(d_i)$. Only genuine failures are counted. When $F=K$, every remaining route survives. If the strategy stops on a verified row, travel from its last position costs at most the stated transition distance. In either case the actual shortest surviving length is at least $L$.
+
+Conversely, against a deterministic policy report a route's links open up to its last unseen link. At that disclosure let the game adversary choose the outcome, while $F<K$. Every partial transcript has a completion with all unseen links open. Another failed route is feasible when $F<K$, since at least one other route can survive. Before a route resolves the traveller cannot pass the first irreversible step on it. Otherwise failing an unseen link ahead could strand the traveller. This includes a step that would reveal the last unseen status at its destination.
+
+Record only increases of the greatest visited depth on unresolved routes and final disclosures resolving them. On reaching depth $m_i-1$ on such a route the last status is necessarily disclosed, if still unseen. Count a new depth before processing its new local observation. Each resolution costs at least the stated suffix price, including any earlier scattered checks. Between consecutive record positions actual travel costs at least the indicated transition distance. In particular an intervening remote resolution does not change the last record position.
+
+At the first $K$ failures, complete all unseen links open and consider the actual final crossing. Its length and the travel from the last record position dominate the stop transition. If fewer failures occur, use the crossing before any disclosures at $t$. All its links are known open and all remaining unseen links can be set open. In either case the resulting optimum is $L$. Fixing the adversary's answers along a deterministic transcript gives a single admissible physical input. Keeping the physical transcript as private strategy memory implements these choices in the game, which proves necessity.
+\end{proof}
+
+\topic{Computing the budget test}
+For an integer budget $B$ after scaling prices, store the latest elapsed distance at which the state is still feasible. Maximize over the permitted actions. A stop contributes $\gamma L-\delta(x,j,m_j)$. A resolution contributes the smaller of the two successor values after paying the price, when affordable. An advance contributes the successor value minus its distance. Use $-\infty$ for an empty choice. Compulsory resolutions take precedence. The initial value has to be nonnegative.
+
+This is an acyclic recursion, since every transition resolves a route or increases a depth. There are at most
+\[
+                  (1+\textstyle\sum_i b_i)\prod_i(b_i+3)
+\]
+states before the budget coordinate. Thus the formulation has exponential dependence on the number of routes. The simple knapsack formula of Theorem~\ref{thm:exact} is preferable for equal lengths.
+
+\newpage
+\section{Zero detour with arbitrary prices}\label{sec:row}
+
+Now allow private randomness on routes of arbitrary lengths. The world is fixed before the random choices. Require the travel bound in every world with probability one. Minimize the largest, over worlds, of the \emph{expected} check prices. Here $\gamma=1$. Every positive step before arrival must be part of one forward crossing of a shortest surviving route. The information problem therefore ends at the first movement.
+
+Think of a route as a row of hidden cells, its links after the first. A row fails if at least one of its links is closed, including the freely disclosed first link. Put
+\[
+    Q_i=\sum_{j=2}^{m_i}q_{ij},\qquad
+    H_i=\begin{cases}
+     \displaystyle\frac{Q_i^2+\sum_{j=2}^{m_i}q_{ij}^2}{2Q_i} & Q_i>0,\\
+     0 & Q_i=0.
+    \end{cases}
+\]
+We have $Q_i/2\le H_i\le Q_i$. The full price is $Q_i$. The price $H_i$ is the value of finding one hidden closure when there is one on this row, a classical unequal-cost search game.\footnote{See \href{https://arxiv.org/pdf/2502.10551\#page=7}{Lidbetter, \emph{A Review of Minimum Cost Box Searching Games}}, Sections 4 and 6, including the attribution to Condon, Deshpande, Hellerstein and Wu.} The issue is whether these two numbers suffice when a search can be interrupted to work on other rows.
+
+\begin{theorem}[Row reduction]\label{thm:row}
+The optimal worst expected price equals the value of the following simpler problem. The adversary fails any set of at most $K$ rows. A query of row $i$ reports its status, costing $H_i$ if it fails and $Q_i$ if it survives. The traveller must identify a shortest survivor. Repeated queries can be answered from memory for free.
+\end{theorem}
+
+\begin{proof}
+First implement any row policy. Answer a requested row with failed first link for free. Otherwise check its hidden cells up to the first failure, or to the end of the row. Use fresh randomness for each row. On a row of positive price $Q$, omitting its subscript, take the first hidden cell $j$ with probability $q_j/Q$ and uniformly permute the rest. For $\ell\ne j$ the probability that $\ell$ precedes $j$ is $(Q+q_\ell-q_j)/(2Q)$. Consequently the expected price through any specified hidden cell $j$ is
+\[
+       q_j+\sum_{\ell\ne j}q_\ell\frac{Q+q_\ell-q_j}{2Q}
+       =\frac{Q^2+\sum_\ell q_\ell^2}{2Q}=H .
+\]
+Stopping at the first of several failures can only reduce this price. A surviving row costs $Q$. A row with $Q=0$ is free. Feed just the row answer to the policy. Its travel decision is valid and the expected physical price in each fixed world is at most its expected row price.
+
+\topic{Why it suffices to query whole rows}
+Conversely, simulate any physical policy using row queries. For each positive-price row independently sample a \emph{mark} with probabilities $q_j/Q$, including on the surviving rows. Query that row only when the policy first asks about its mark. Give the row answer there and answer open everywhere else on the row. For each free row query its status immediately, representing a failure by closing its first link. For fixed row statuses and marks this represents a permitted physical world with one closure on each failed row. Its correct answer also solves the row problem.
+
+Fix the row statuses, a tape of the physical policy correct in all worlds and all marks except that on a particular positive-price row. Use the trace with that row open. List its distinct hidden checks there before departure, in order, and write $A$ for this list and $x=\sum_{j\in A}q_j$. The chance of querying this row is $x/Q$ whether it fails or survives, since the traces agree up to inspection of its mark. For a survivor the expected row price is $x$. For a failed row the checks up to and including the first hit, or through the list when there is no hit, cost in expectation at least
+\begin{equation}\label{eq:partial}
+ \sum_{j\in A}q_j\left(1-\frac{\sum_{\ell\text{ earlier in }A} q_\ell}{Q}\right)
+ =x-\frac{x^2-\sum_{j\in A}q_j^2}{2Q}
+ \ \ge\ H\frac{x}{Q}.
+\end{equation}
+Indeed $x-\sum_{j\in A}q_j^2/x$, defined as zero at $x=0$, is nondecreasing when the list grows. For $x>0$ appending price $y$ increases it by $y(x^2+\sum_{j\in A}q_j^2)/(x(x+y))$. Use its value on the full list. Repeated checks and any extra checks after the hit only increase physical costs.
+
+The right side of \eqref{eq:partial} is the expected charge for that row in the simulation. We did not condition on reaching the row. Sum over rows and average over marks and private tapes. For every fixed failed-row set the expected simulation price is at most the average physical price over those fixed placements, hence at most the worst expected physical price. This proves both directions.
+\end{proof}
+
+\topic{Scope of the reduction}
+The argument also applies to a downward-closed family of allowed failed-row sets and any required answer determined solely by the row statuses. Every allowed physical input must project to this family, every single-mark realization used in the simulation must be admissible, and the decision must precede travel. Downward closure allows the comparison with a trace in which one failed row is restored. The reduction concerns expectations. It need not match costs on each random tape.
+
+\newpage
+\section{The permutation game}\label{sec:order}
+Partition the routes into groups $g$ by increasing total length, with $n_g$ routes tied in group $g$. Write $a_g$ for the number of strictly shorter routes. For $a_g\le K$ put $h=K-a_g$, $n=n_g$. The following game concerns only the rows in this group.
+\begin{enumerate}
+\item The traveller chooses a distribution over permutations. The adversary chooses a set $B$ of at most $\min(h,n-1)$ failed rows, without seeing the permutation drawn.
+\item In permutation order query rows until the first survivor or $h$ failures, whichever occurs first. Each failed row costs $H_i$, each survivor $Q_i$. At $h=0$ stop without querying.
+\end{enumerate}
+Let $V_g$ be the minimum over distributions of the maximum over $B$ of the expected price. All sets of pure strategies are finite.
+
+\begin{theorem}\label{thm:perm}
+For arbitrary positive route lengths and nonnegative check prices, the optimal worst expected price at $\gamma=1$ is
+\[
+          \boxed{\displaystyle
+             \max_{g:a_g\le K}\left(\sum_{i\text{ strictly shorter than }g}H_i+V_g\right).}
+\]
+An optimal policy tries groups in order and uses an optimal permutation distribution within each.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:row} work with rows. Use fresh orders within groups. Before the first group with a survivor the earlier groups are exhausted, since even if all their rows fail the total is at most $K$. On learning $K$ distinct failures take a shortest remaining route. This is justified by the closure cap when $K=k$, and by the survival promise when $K=r-1$. Within the first surviving group this is precisely the specified stopping rule. This gives the upper bound.
+
+Fix any such $g$. Fail every strictly shorter row and the chosen subset $B$ in $g$, and leave all longer rows open. A correct row policy must query every shorter row. Restoring any unqueried shorter row would leave the transcript unchanged and invalidate the route selected. These queries therefore contribute the entire first sum.
+
+Fix a good tape. With the same shorter and longer statuses simulate the policy, recording its first queries to distinct rows in $g$. Answer failed on those rows until $\min(h,n-1)$ of them have been queried. Append all remaining rows in arbitrary order. Each simulated prefix has a completion with all unseen rows in $g$ open. Before this count is reached that completion forces any departure to choose an unseen row of $g$. Failing just that row also remains feasible, since there is another unseen row and at least one unused failure. Correctness therefore forces another new query in $g$.
+
+After $n-1$ failures in $g$, if $h\ge n$ the last row too must be queried. Failing it still respects the cap and there is a longer survivor since $a_g+n\le K\le r-1$. If $h=n-1$ its survival can instead be inferred. This includes the single-row case.
+
+For every $B$ the actual policy agrees with the constructed order through the first survivor in $g$ or the $h$th failure there, paying at least the game's price. Crucially the same distribution of orders works for every $B$. Maximizing over $B$ and then $g$ proves the matching bound.
+\end{proof}
+
+\section{Consequences of the permutation formula}
+\topic{Deterministic price}
+Sort the rows by increasing length and within each tie by increasing $Q_i$. Sum $Q_i$ over the first $K$. This is the exact deterministic price at $\gamma=1$. Testing in that order proves sufficiency. For necessity simulate the policy by answering open until the final unseen link of a row is disclosed. Only then query the row and give its answer on that last link. Include one-link rows at the initial disclosures, breaking simultaneous ties in a fixed order. Each such query has already cost at least $Q_i$ before departure, since every hidden link has been checked. The order argument of Theorem~\ref{thm:perm} applies with $H_i=Q_i$ and a fixed order. In the group with $a_g\le K<a_g+n_g$ fail the first $K-a_g$ distinct rows queried there and every shorter row. These disclosures cost at least the stated sum.
+
+\topic{Common prices within ties}
+Suppose $Q_i=Q$ and $H_i=H$ within a group. Uniform permutation is optimal by averaging over all relabellings, since the allowed failure sets are invariant under them. At a given number $f\le\min(h,n-1)$ of failed rows the expected price is
+\begin{equation}\label{eq:random}
+ C_f=Q\left(1-\frac{\mathbf 1_{\{f=h\}}}{\binom nf}\right)
+                +\frac{fH}{n-f+1}.
+\end{equation}
+Each failed row precedes the first survivor with probability $1/(n-f+1)$. Verification of the survivor is avoided precisely when all $h$ failures come before the survivors. This event requires $f=h$ and then has probability $1/\binom nf$. Thus $V_g=\max_f C_f$. For pairwise distinct lengths, in increasing order, the overall optimum is
+\[
+        \max_{0\le a\le K}\left(\sum_{i=1}^a H_i+\mathbf 1_{\{a<K\}}Q_{a+1}\right).
+\]
+
+\begin{corollary}\label{thm:random}
+Suppose all $r\ge2$ chains have equal total length and $m+1$ links each, with $m\ge1$. At $\gamma=1$ the optimal worst expected number of unit-price checks is
+\[
+ Q_{\rm rand}(1)=
+ \begin{cases}
+  0 & K=0,\\
+  m & K=1,\\
+  \displaystyle m\left(1-\frac{1}{\binom rK}\right)
+          +\frac{K(m+1)}{2(r-K+1)} & 2\le K\le r-1 .
+ \end{cases}
+\]
+For $m=0$ the answer is zero.
+\end{corollary}
+
+\begin{proof}
+Use $Q=m,H=(m+1)/2$. For $K>0$, the expression increases up to $f=K-1$. Its last increment is
+\[
+ C_K-C_{K-1}=\frac{(m+1)(r+1)}{2(r-K+1)(r-K+2)}-\frac{m}{\binom rK}.
+\]
+It is nonpositive at $K=1$. It is positive for $K\ge2$, by $\binom rK\ge\binom r2$ when $2\le K\le r-2$ and $r(r+1)\ge12$ when $K=r-1\ge2$.
+\end{proof}
+
+\topic{Example}
+For ten ten-link unit routes with nine possible closures and no detour allowed, the optimal deterministic worst price is $81$ checks. The optimal worst expected price is $30.6$ checks. Both strategies guarantee distance ten.
+
+\section{Computing a distribution over orders}\label{sec:lp}
+\topic{Preprocessing}
+Rows of $Q_i=0$ may go first. With $z$ such rows the value is zero if $z\ge h$ or $z=n$. Otherwise delete them and subtract $z$ from $h$. To see the lower bound, let these rows fail, then delete them from any proposed order. The reduced game stops no later in terms of paid queries. If $h=1$ the group price is $\min_i Q_i$, by the all-open input and $H_i\le Q_i$.
+
+For $h>0$ it suffices to consider failure sets of sizes $h-1,h$ when $h<n$, and size $n-1$ when $h\ge n$. Indeed, while the size is below $\min(h-1,n-1)$ add a surviving row of least $Q_i$ to the failures. There is no inference at either size. For any order whose first survivor changes, the next survivor costs at least as much as the old one and the new failed prefix only adds costs.
+
+\topic{Subset flow}
+Put one unit of flow from the empty set through subsets of $[n]$ up to size $b=\min(h,n)$ by adding one row at each step. Distribute the flow among all outgoing arcs, conserving it up to level $b$. Write $x(S,i)$ for the amount on the arc adding $i$ to $S$, with zero on absent arcs. These flows are exactly mixtures of truncated permutations, by decomposition into paths. Any remaining rows can be appended arbitrarily. For a given failed set $B$ the expected cost is
+\[
+         \sum_{S\subseteq B}\ \sum_{i\notin S}
+                x(S,i)\big(\mathbf 1_{i\in B} H_i+\mathbf 1_{i\notin B}Q_i\big).
+\]
+A prefix has to consist entirely of failures for its next query to be made. Minimize a common upper bound on these expressions over feasible $B$.
+
+For a sparse linear program initialize
+\[
+ d(T)=\sum_{i\notin T} Q_i x(T,i)
+      +\sum_{i\in T}(H_i-Q_i)x(T\setminus\{i\},i).
+\]
+The cost is $\sum_{T\subseteq B}d(T)$. Process the coordinates $i=1,\ldots,n$. At each stage for every $T$ containing $i$ add the previous-stage entry for $T\setminus\{i\}$ to the entry for $T$. Retain other entries. This gives the required sums with
+$O(n\sum_{a=0}^b\binom na)$ variables, constraints and nonzero coefficients, by using linear equalities for the intermediate values. In particular the problem is polynomial for fixed $k$ on rational inputs. No enumeration of all permutations is needed.
+
+\topic{Few price types}
+With $d$ distinct pairs $(Q_i,H_i)$ inside the group, average over relabellings within each type. The resulting distribution chooses a word of types and then independent uniform permutations of the labels in each type. Write $n_t$ for the number of rows of type $t$. Put the flow on vectors of counts $0\le s_t\le n_t$, $\sum_t s_t\le b$, each arc incrementing a coordinate. For a failure-count vector $f$ with $0\le f_t\le n_t$ and $\sum_t f_t\le\min(h,n-1)$ the probability of a fully failed prefix of counts $s$ is
+\[
+                    \prod_t \frac{\binom{f_t}{s_t}}{\binom{n_t}{s_t}}.
+\]
+Use zero for an impossible prefix. Otherwise, on the next arc of type $t$, multiply the flow by this probability and by the mean charge
+\[
+               \frac{f_t-s_t}{n_t-s_t}H_t+
+               \frac{n_t-f_t}{n_t-s_t}Q_t .
+\]
+Sum over arcs for each adversary and minimize the common upper bound. There are at most $(n+1)^d$ vectors for each side, so this is polynomial for fixed $d$, even if $k$ varies. Different lists of hidden prices can have the same two row parameters.
+
+\topic{Sampling}
+Rational linear programs admit rational optimal basic solutions here. A positive flow can be decomposed by repeatedly removing a path with mass equal to its smallest arc flow. At least one arc disappears each time. To draw from a rational distribution one can use uniform integers with rejection. The check values concern exact sampling with finite expected bit cost. A bounded worst-case number of fair bits is not asserted.
+
+\section{An explicit policy when every row may fail}\label{sec:prefix}
+Here $h\ge n$, so even the last row in this group must be checked if reached. This occurs for groups short enough that the adversary can remove the entire group. The game defining $V_g$ still has a survivor in the group. The case where the whole group fails is charged separately by Theorem~\ref{thm:perm}. Remove free rows first, and take the value to be zero for an empty group. Keep the notation $n$ for the number left.
+
+\begin{theorem}\label{thm:prefix}
+For $h\ge n\ge 1$ and all $H_i>0$, set
+\[
+ W(S)=\sum_{i\in S}H_i,\quad
+ A(S)=\sum_{\substack{i,j\in S\\i<j}}H_iH_j,\quad
+ R(S)=\frac{\sum_{i\in S} H_iQ_i+A(S)}{W(S)}\quad(S\ne\varnothing).
+\]
+Then $V_g=\max_{S\ne\varnothing}R(S)$. It suffices to test prefixes sorted by \emph{decreasing} $Q_i$. An optimal policy supported on at most $n$ orders can be constructed in polynomial time. The sorting order used to compute the value need not itself be optimal for searching.
+\end{theorem}
+
+\begin{proof}
+By preprocessing it suffices to consider a single survivor. Choosing the survivor in $S$ with probability proportional to $H_i$ forces at least $R(S)$ against any order. Each pair of rows in $S$ contributes the same product whichever one comes first, and queries outside $S$ can only add cost.
+
+Write $V$ for the displayed maximum and choose a maximizing set $S$. Comparing after deleting $i\in S$, or using the singleton formula, gives $Q_i\ge V-W(S)+H_i$. Comparing after adding $j\notin S$ gives $Q_j\le V-W(S)$. Thus $S$ is a prefix in decreasing $Q$ order. The maximum is computable by sorting and a single scan.
+
+Put $S$ first. Within $S$ our desired expected sums of preceding $H$ prices are $z_i=V-Q_i$. By definition of $V$,
+\begin{equation}\label{eq:slack}
+     L(T,z)=\sum_{i\in T} H_i z_i-A(T)\ge0\quad(T\subseteq S),
+      \qquad L(S,z)=0 .
+\end{equation}
+We give a constructive decomposition of this vector below. With such a distribution every sole survivor in $S$ costs $V$ in expectation. For any nonempty $T$ outside $S$, the inequality $R(S\cup T)\le V$ implies $R(T)\le V-W(S)$. Thus we may recurse on the complement. A sole survivor there first pays $W(S)$ for failing the entire first group of rows. This proves the upper bound given the decomposition.
+
+\topic{Constructing the orders}
+The inequalities~\eqref{eq:slack} describe the classical single-machine scheduling polytope in start-time coordinates with processing times $H_i$. For the general background see \href{https://web.mit.edu/schulz/www/epapers/queyranne-schulz.pdf\#page=11}{Queyranne and Schulz}, Section 2. We include an explicit construction to avoid an exponential subset test.
+
+For arbitrary real $z$, every minimizer $T$ of $L(\cdot,z)$ is a prefix in increasing $z_i$ order. Indeed deleting $i\in T$ gives $z_i\le W(T)-H_i$, and adding $j\notin T$ gives $z_j\ge W(T)$. In particular every tight set of a feasible $z$ is such a prefix.
+
+Order by increasing $z_i$, breaking ties arbitrarily. Let $v_i$ be the sum of $H$ prices before row $i$ in that order. Then $v$ satisfies~\eqref{eq:slack} by counting pairs, and retains every tight set. If $z=v$ return this order. Otherwise let
+\[
+            \theta=\min_{T:L(T,v)>0}\frac{L(T,z)}{L(T,v)} .
+\]
+Since $z\ne v$ and the weighted totals agree, some $z_i<v_i$. The singleton test gives $\theta<1$, and preservation of tight sets gives $\theta>0$. Use the order with conditional probability $\theta$, then decompose the residual vector $z'=(z-\theta v)/(1-\theta)$ on the remaining mass. It satisfies~\eqref{eq:slack}, retains all tight sets and has a new nonempty proper tight set. These sets form a chain. At most $|S|$ orders are needed.
+
+To find $\theta$ in polynomial time, sort the numbers $z_i-t v_i$ for a representative $t$ from each subinterval of $[0,1]$ formed by all pairwise crossings, and at the crossings and endpoints. Test the ratios on those prefixes with positive denominator. At least one newly tight set for $z'$ occurs among them, since the order at $t=\theta$ is an order for $z'$. Thus the minimum found is exact.
+
+Scale the $H_i,Q_i$ to integers. With current common denominator $D'$ of the $z_i$, the chosen ratio has the form $a/(D'b)$, with $a=D'L(T,z)$ and $0<b=L(T,v)\le W(S)^2$. Then $D'b-a$ is a common denominator for the next vector. Each coordinate stays in $[0,W(S)]$ by the singleton and complement inequalities. Thus bit lengths, including those of the masses, stay polynomial. Finally sample the distributions on the successive disjoint sets using the same uniform number in $[0,1)$. Splitting at the union of their cumulative probability boundaries keeps the support size at most $n$ and preserves all required marginals.
+\end{proof}
+
+\newpage
+\section{Examples and independent checks}
+\topic{A binding cap}
+Use three tied routes with one hidden link each. The prices are $1,2,2$, respectively, and $K=2$. Denote the rows by $A,B,C$. The value is $13/5$. Put $A$ first with probability $1/5$ and second otherwise, and shuffle $B,C$ fairly. For the adversary put masses $2/5,2/5,1/5$ on failed pairs $AB,AC,BC$. Direct evaluation of the six orders gives a matching lower bound.
+
+Smaller failure sets can be critical even if the adversary has the same cap. Replace the hidden price on each of $B,C$ by two hidden prices $3,3$ and keep all route lengths equal. Testing $B$ and then $A$ costs at most $6$ in expectation since $H_B=9/2$. Failing just $A$ in the row game forces a surviving test on $B$ or $C$, so the value is $6$. If one were to test only adversaries with two failed rows, one could mix $BA$ and $CA$ equally for a claimed upper bound of $23/4$. This fails when only $A$ is blocked.
+
+\topic{A group that can be exhausted}
+Take two tied shortest routes with hidden prices $(3,3)$ and $(1,1)$, followed by a longer direct route, with $K=2$. Put the first route before the second with probability $11/12$. If only one of the two shortest routes survives, the two possible costs in expectation are
+\[
+                   6+\tfrac{3}{2}\tfrac1{12}
+                    = 2+\tfrac{9}{2}\tfrac{11}{12}=\tfrac{49}{8}.
+\]
+The maximizing prior puts probabilities $3/4,1/4$ on these two possibilities. When both fail the price is $6$ in expectation. Thus the overall value is $49/8$.
+
+\topic{Implementation}
+The reference code in \code{ctp/parallel.py} includes the record game, the equal-length program and physical replay. The file \code{ctp/parallel_prefix.py} implements the constructive decomposition. For other heterogeneous groups \code{ctp/parallel_game.py} solves exact rational games on successively enlarged sets of orders. Given the current dual distribution over failures, a shortest path on the type-count graph gives the cheapest order. If strictly better, insert that order. Otherwise the dual lower bound meets the guaranteed price of the current mixture. Strict improvements add a new order, so this finite algorithm terminates. No polynomial bound for its number of iterations is claimed. The program checks both players' pure responses in every finite matrix game it solves.
+
+\newpage
+\section{Tests against physical decisions}
+A link has a forward direction. In the first family take all multisets of two or three routes drawn from a direct link of length one and 24 two-link choices. Both lengths range independently over $1,2$. The first link may or may not allow return. The hidden price is $0,1$ or $3$, and the last link is one-way. In the second family take all multisets of two or three routes from eight three-link choices. Every length is one, the first link has either return permission, the others permit return, and each hidden price is $1$ or $3$. Add 120 seeded layouts with up to four routes and eight links in total. The seed is 10531. Source links have price nine if requested, though local disclosure is always free.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Family & Layouts & Deterministic & Randomized & Fixed worlds & Random leaves\\
+\midrule
+Up to two links & 3,250 & 50,700 & 12,675 & 192,886 & 313,302\\
+Three links & 156 & 2,352 & 588 & 27,948 & 3,537,264\\
+Mixed & 120 & 1,892 & 473 & 12,314 & 15,975\\
+\midrule
+Total & 3,526 & 54,944 & 13,736 & 233,148 & 3,866,541\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $r$ routes we used every cap from $0$ to $r-1$ and the total number of links. The deterministic cases take $\gamma$ in $\{1,6/5,3/2,2\}$. The randomized games take $\gamma=1$. The last two columns count worlds and terminal branches over the randomized games, so that a world used at several caps counts once per cap.
+
+\topic{How the check differs from the policy}
+The independent search in \code{checks/parallel.py} uses physical vertices, distance spent and all still consistent worlds, including failures on first links and multiple closures on one route. It considers every informative check and every permitted next step. A cycle without new information can be dropped. The deterministic search takes the worse branch. Its optimum agreed with both the record game and the implementation using special cases.
+
+For the randomized lower bound, expand the proposed adversary into a prior on physical worlds by sampling marks on failed rows. Minimize the prior mean over physical actions, keeping even zero-mass worlds for correctness. For the upper bound, replay every private integer choice and shuffle on every world, calculating each world's expected price before taking the maximum. Both bounds agreed exactly in the stated ranges. These finite results are separate from the general proofs.
+
+\section{Relation to previous work}
+\href{https://ijcai.org/proceedings/2009/0080.pdf}{Bnaya, Felner and Shimony, IJCAI 2009}, studied remote sensing in stochastic travel, optimizing an expected total cost including travel. Here the distance constraint is required on each feasible input. A verified row is a true conjunction. For connections to randomized evaluation of AND-OR trees see \href{https://www.sciencedirect.com/science/article/abs/pii/S0020019024000425}{Ito (2024)}. Here one must name a shortest surviving route under a failure cap. The adversary can couple row statuses.
+
+{\footnotesize
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) derived the statements and proofs. This preprint awaits independent human review and makes no priority claim.\par}
+\end{document}

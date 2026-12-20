@@ -1,0 +1,64 @@
+{
+  "archive": "9517de656e745c1e1bf5d61ac90aa0c48893dbaacd1325f0cf4cca79b67bb6c5",
+  "cases": {
+    "2017-09-21": {
+      "optima": 3660,
+      "stranded": 163
+    },
+    "2017-09-22": {
+      "optima": 3660
+    },
+    "2017-09-23": {
+      "optima": 3660
+    },
+    "2017-09-24": {
+      "optima": 3660
+    },
+    "2017-09-25": {
+      "optima": 3660
+    },
+    "alternate50": {
+      "optima": 3660,
+      "stranded": 167
+    },
+    "clear": {
+      "optima": 3660
+    },
+    "pool100": {
+      "optima": 3660,
+      "stranded": 163
+    },
+    "pool25": {
+      "optima": 3660,
+      "stranded": 163
+    },
+    "pool50": {
+      "optima": 3660,
+      "stranded": 163
+    },
+    "strict50": {
+      "optima": 3660,
+      "stranded": 163
+    }
+  },
+  "graph": "1e662844c85f1a592d7b4c20fb31bfa671217f1cc1de7399623a1f310cd34f78",
+  "mapping": "c270df901f81aae772e54479aa95b29988be76adb099adefcc1bf29004a7c1e9",
+  "numpy": "2.5.5",
+  "reference": "452334058870dea5fa2f1ba1e3e5d81f0edcbabd6658421bcb4544b219da1913",
+  "reference_manifest": "0c677350c8510d08cd7c09f3d27a0d8efa9260d26bbef2ee0351840097c6944c",
+  "replay_manifest": "21d9725ed4dd0f358b80408adb6e31d963a0d3f02b678d0cf82a50f96c0776db",
+  "scenarios": {
+    "2017-09-21": "79184f2318c49c2220d23bb0a684a633cabebf5a8408a3352b4d0db718688872",
+    "2017-09-22": "51a790e45dea3c3342c7b2a8d237a32cc5e94b786e7a0e2883564da5590711bf",
+    "2017-09-23": "49cc3aba9f8f2e4fd8faab98c4ad1c6daef45c83c734a209f88c1a3798d88491",
+    "2017-09-24": "6660a57e93b31a23503bfce4348dfbe57c4e8b458040912915156ffa94cd1dc8",
+    "2017-09-25": "7463da5ac92adf86b716a26281ffb525b0aa69c43317fad7089fa89a0b11cffd",
+    "alternate50": "0535b90177f02f6db682f7c4bf4c10ff011cf9560d6c90fea085b77202e7167c",
+    "clear": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "pool100": "863258e3564b84075f0da49789a92d5224b995eb1f0df10cb886bb0cf939694e",
+    "pool25": "0a3a441553bcea88e585e30168f3444671ee1640913b3d0f10ef27f4af9a362d",
+    "pool50": "064a397fbeb4c7621c750ac95f23b3b53bd95159396abca99704ebfe470b894c",
+    "strict50": "593bd155bca689252608846c8bd2d460a915510784a454b9752d189df5be445d"
+  },
+  "scipy": "1.18.1"
+}

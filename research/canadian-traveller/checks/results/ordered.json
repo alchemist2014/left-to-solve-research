@@ -1,0 +1,199 @@
+{
+  "counts": {
+    "assignments": 192673,
+    "blocked_chain-1": 456,
+    "blocked_direct": 2884,
+    "blocked_force-1": 456,
+    "blocked_local": 420,
+    "blocked_prefix": 15511858,
+    "blocked_prefix-2": 968,
+    "blocked_primary": 287272,
+    "branch_nodes": 62776,
+    "cases": 1844640,
+    "chain_1": 5344,
+    "classes": 12834908,
+    "early_successes": 15864,
+    "exhaustions": 43408664,
+    "gap": 8016,
+    "gate": 12528,
+    "grid_indices": 1865798385664,
+    "last_slot_plans": 602856,
+    "only": 939660,
+    "pairs": 1729128,
+    "phases": 56231068,
+    "primary-bridge": 244416,
+    "restart_walks": 1854996,
+    "retry": 4332,
+    "split": 114864,
+    "unreachable": 1053212,
+    "varying_nodes": 2672,
+    "walks": 56293844,
+    "with_history": 43396160,
+    "zero_count": 65276
+  },
+  "grid_bits": 20,
+  "policy": "ordered",
+  "sets": [
+    {
+      "counts": {
+        "assignments": 7,
+        "cases": 18,
+        "classes": 40,
+        "grid_indices": 12582912,
+        "last_slot_plans": 6,
+        "pairs": 6,
+        "phases": 40,
+        "restart_walks": 18,
+        "unreachable": 8,
+        "walks": 40,
+        "zero_count": 6
+      },
+      "n": 2,
+      "slack": [
+        0,
+        1,
+        null
+      ],
+      "weights": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "counts": {
+        "assignments": 343,
+        "blocked_prefix": 7614,
+        "cases": 3294,
+        "classes": 14760,
+        "exhaustions": 37080,
+        "grid_indices": 3095396352,
+        "last_slot_plans": 1146,
+        "only": 372,
+        "pairs": 1098,
+        "phases": 51840,
+        "restart_walks": 3294,
+        "unreachable": 960,
+        "walks": 51840,
+        "with_history": 37080,
+        "zero_count": 342
+      },
+      "n": 3,
+      "slack": [
+        0,
+        1,
+        null
+      ],
+      "weights": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "counts": {
+        "assignments": 15625,
+        "blocked_direct": 792,
+        "blocked_local": 240,
+        "blocked_prefix": 2321296,
+        "blocked_prefix-2": 216,
+        "blocked_primary": 78896,
+        "branch_nodes": 14472,
+        "cases": 226608,
+        "classes": 2196144,
+        "early_successes": 3408,
+        "exhaustions": 8728056,
+        "gate": 7248,
+        "grid_indices": 237615710208,
+        "last_slot_plans": 22464,
+        "only": 306192,
+        "pairs": 113304,
+        "phases": 10920936,
+        "primary-bridge": 70128,
+        "restart_walks": 226860,
+        "retry": 2232,
+        "split": 28944,
+        "unreachable": 74196,
+        "walks": 10935408,
+        "with_history": 8724792
+      },
+      "n": 4,
+      "slack": [
+        1,
+        null
+      ],
+      "weights": [
+        1,
+        8
+      ]
+    },
+    {
+      "counts": {
+        "assignments": 117649,
+        "blocked_chain-1": 456,
+        "blocked_direct": 2092,
+        "blocked_force-1": 456,
+        "blocked_local": 180,
+        "blocked_prefix": 9771848,
+        "blocked_prefix-2": 752,
+        "blocked_primary": 208376,
+        "branch_nodes": 48304,
+        "cases": 915660,
+        "chain_1": 5344,
+        "classes": 7658664,
+        "early_successes": 12456,
+        "exhaustions": 29923008,
+        "gap": 8016,
+        "gate": 5280,
+        "grid_indices": 910386266112,
+        "last_slot_plans": 403440,
+        "only": 633096,
+        "pairs": 915660,
+        "phases": 37572432,
+        "primary-bridge": 174288,
+        "restart_walks": 925764,
+        "retry": 2100,
+        "split": 85920,
+        "unreachable": 496128,
+        "varying_nodes": 2672,
+        "walks": 37620736,
+        "with_history": 29913768,
+        "zero_count": 47448
+      },
+      "n": 4,
+      "slack": [
+        0
+      ],
+      "weights": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "counts": {
+        "assignments": 59049,
+        "blocked_prefix": 3411100,
+        "cases": 699060,
+        "classes": 2965300,
+        "exhaustions": 4720520,
+        "grid_indices": 714688430080,
+        "last_slot_plans": 175800,
+        "pairs": 699060,
+        "phases": 7685820,
+        "restart_walks": 699060,
+        "unreachable": 481920,
+        "walks": 7685820,
+        "with_history": 4720520,
+        "zero_count": 17480
+      },
+      "n": 5,
+      "slack": [
+        0
+      ],
+      "weights": [
+        1
+      ]
+    }
+  ]
+}

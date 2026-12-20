@@ -1,0 +1,30 @@
+{
+  "complete_tapes_by_phases": {
+    "1": 1032,
+    "2": 752,
+    "3": 960
+  },
+  "distinct": {
+    "assignments": 293968,
+    "covered": 5049720,
+    "early_successes": 19872,
+    "exhaustions": 5941296,
+    "feasible_pairs": 2527152,
+    "phases": 7036776,
+    "unreachable_pairs": 1470728,
+    "walks": 21110328,
+    "with_history": 1982472
+  },
+  "multigraphs": 160,
+  "overlap": {
+    "assignments": 729,
+    "covered": 8664,
+    "early_successes": 0,
+    "exhaustions": 5112,
+    "feasible_pairs": 4332,
+    "phases": 10368,
+    "unreachable_pairs": 4416,
+    "walks": 31104,
+    "with_history": 1704
+  }
+}

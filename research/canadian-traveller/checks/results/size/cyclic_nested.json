@@ -1,0 +1,12 @@
+{
+  "closures": 8192,
+  "expected_ratio_lower": "5504995322328327881605/612938150066520064",
+  "false_extension": "71795069/8193",
+  "groups": 4096,
+  "routes": 12289,
+  "shifts": 274877906944,
+  "small_physical_tapes": 28,
+  "untouched_lower": "678251776/348415",
+  "x_w": 274877235855,
+  "x_z_w": 84346389659
+}

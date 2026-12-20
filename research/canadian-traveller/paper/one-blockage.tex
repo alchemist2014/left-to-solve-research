@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\newcommand{\shorttitle}{ONLINE ROUTING\quad / \quad ONE BLOCKAGE}
+\usepackage{research}
+\hypersetup{pdftitle={The exact randomized ratio for one blocked road}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ds}{\delta}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\hit}{\operatorname{hit}}
+\begin{document}
+
+\front{The exact randomized ratio\\for one blocked road}{Suppose at most one edge of an undirected network is blocked. The traveller learns a blockage upon reaching either endpoint. We give an online strategy whose expected travel distance is at most twice the shortest open distance. This matches the known lower bound. The algorithm uses a shortest path and a family of its replacement paths. These may overlap arbitrarily. A scalar fixed point balances the length spent on clear roads against the risk of discovering a blockage late. Positive rational lengths and a bounded number of fair bits suffice for worst-case polynomial time.}
+
+\section{The problem}
+A traveller knows a road map and the length of each road. Before the traveller draws private random bits, an adversary closes at most one road, leaving a path from $s$ to $t$. Parallel roads are distinct. Each open road allows travel in either direction. A visit to a vertex reveals the status of each incident road. There are no remote queries.
+
+\begin{theorem}\label{thm:two}
+For every finite undirected multigraph with positive binary-encoded rational lengths, there is a randomized online strategy with
+\[
+   \E[\text{distance travelled}]\ \le\ 2\operatorname{dist}_{G-F}(s,t)
+\]
+for each fixed feasible blockage set $F$ of size at most one. The running time and number of fair bits are polynomial in the input length in the worst case. The constant two is optimal.
+\end{theorem}
+
+Westphal \href{https://doi.org/10.1016/j.ipl.2007.10.004}{(2008)} gives the randomized lower bound $k+1$ for $k$ possible blockages. This bound is sharp on internally disjoint paths by Bender and Westphal (2015) with the implementation correction of Shiri and Salman (2019). Here we treat $k=1$ on general networks. The advance promise that there is at most one blockage is important. A single discovered failure resolves all remaining uncertainty. \href{https://doi.org/10.1007/978-3-030-00840-6_11}{Bergé, Hemery, Rimmel and Tomasik (2018)} rule out a simultaneous guarantee of the actual count plus one on a three-route apex tree using both one and two closures.
+
+\topic{Tight example}
+Take a graph consisting of two internally disjoint two-edge paths of length one each, with final edge lengths $\ep>0$ and $0<\ep<1$. Close a uniformly chosen final edge. The traveller pays at least $1-\ep$ before reaching either penultimate vertex. With probability one half the chosen branch is blocked, costing at least $3-2\ep$ in total. The other case costs at least one. One fixed choice of blockage therefore gives expected cost at least $2-\ep$. Let $\ep$ tend to zero.
+
+\topic{Strategy}
+Draw one planned path. Follow it until arrival or an attempted blocked step. In the latter case take a shortest path from the current endpoint in the map with that edge removed. We may defer acting on any observation until that step. Any retreat used in the proof merely bounds the cost of a shortest continuation. It remains to choose the distribution of the planned path.
+
+\newpage
+\section{Which roads need a bypass?}\label{sec:replacement}
+If $s=t$, stop. Otherwise scale so a shortest path $P$ in $G$ has length one. Identify its vertices by their distances from $s$ along $P$. We need consider only edges whose removal preserves feasibility. For such an edge $e$ of $P$ write $a_e$ for the coordinate of its first endpoint $u_e$ and put
+\[
+  1+\ds_e=\operatorname{dist}_{G-e}(s,t),\qquad
+  1+h_e=a_e+\operatorname{dist}_{G-e}(u_e,t).
+\]
+Here $\ds_e$ is the extra distance with advance knowledge of the blockage, and $h_e$ is the extra distance when discovering it on $P$.
+
+A shortest path avoiding $e$ can follow $P$ up to coordinate $b_e\le a_e$, take a detour with interior disjoint from $P$, then follow $P$ from a vertex after $e$. Indeed, in a shortest replacement take the first vertex of $P$ after $e$ that is visited, and the last vertex of $P$ visited before that. Replace the outside portions by the corresponding shortest sections of $P$. A retreat from $u_e$ to $b_e$ on failure gives
+\begin{equation}\label{eq:detour}
+                0\le\ds_e\le h_e\le\ds_e+2(a_e-b_e).
+\end{equation}
+The same inequality applies to any replacement of this form attaining $1+\ds_e$.
+
+Call $e$ \emph{active} when $v_e=h_e-1-\ds_e>0$. Thus $0<v_e<1$. Every active edge lies past the midpoint and its detour begins before the midpoint. More precisely,
+\begin{equation}\label{eq:midpoint}
+          a_e\ge(1+v_e)/2,\qquad b_e\le(1-v_e)/2 .
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}[scale=.97,>=Stealth,
+ every node/.style={font=\small},
+ first/.style={draw=Clay,line width=1.0pt},
+ second/.style={draw=Ocean,line width=1.0pt},
+ pt/.style={circle,fill=Night,inner sep=1.65pt}]
+ \draw[draw=Slate,dashed] (5.6,-.96)--(5.6,.96);
+ \node[above,text=Slate] at (5.6,.96) {midpoint};
+ \draw[draw=Night,line width=1.1pt] (0,0)--(11.2,0);
+ \draw[first] (1.8,0) to[out=55,in=150] (8.7,0);
+ \draw[second] (1.05,0) to[out=-55,in=-145] (10.45,0);
+ \foreach \x in {0,1.05,1.8,7.8,8.7,9.55,10.45,11.2} \node[pt] at (\x,0) {};
+ \node[left] at (0,0) {$s$}; \node[right] at (11.2,0) {$t$};
+ \node[below] at (8.25,0) {$e_i$}; \node[above] at (10,0) {$e_j$};
+ \node[above,text=Clay] at (3.5,1.19) {detour of $Q_i$};
+ \node[below,text=Ocean] at (4.6,-1.88) {detour of $Q_j$};
+\end{tikzpicture}
+\end{center}
+
+\noindent Consequently a canonical replacement for a later active edge avoids every earlier active edge. In particular, along the active edges the values $\ds_e$ are nondecreasing.
+
+Group these edges by their distinct excesses $\ds_1<\cdots<\ds_m$ in this order. In group $i$ let $v_i$ be the largest $v_e$, with witness $e_i$. Take $Q_i$ to be a shortest replacement of the above form for the \emph{last} active edge of the group. It avoids all active edges of groups through $i$, hence is also shortest for $e_i$. Its departure coordinate is at most $(1-v_i)/2$. Conversely $Q_k$ for $1\le k<i$ uses $e_i$ on its rejoined suffix since it costs less than $1+\ds_i$. Set $Q_0=P$ and $\ds_0=0$. The first active group may also have zero excess.
+
+\newpage
+\section{Balancing the probabilities}
+At a parameter $X\in[0,1/2]$, define
+\begin{align*}
+ t_i(X)&=\frac{(X+v_i-\ds_i)_+}{1+\ds_i+v_i},
+ &T_i(X)&=\max_{j\ge i} t_j(X), &T_{m+1}(X)&=0,\\
+ p_i(X)&=T_i(X)-T_{i+1}(X)\quad(1\le i\le m),
+ &p_0(X)&=1-T_1(X).
+\end{align*}
+We use $p_i$ as the probability of $Q_i$. With no active group $p_0=1$. For $i\ge1$ with positive mass, $T_i=t_i$. Because $t_i$ is nondecreasing in $v_i$ we have $T_1\le(1+X)/2$. The expected excess in the planned route is
+\[
+       M(X)=\sum_{i=1}^m p_i(X)\ds_i
+            =\sum_{i=1}^m T_i(X)(\ds_i-\ds_{i-1}).
+\]
+This is a continuous piecewise affine function.
+
+For the analysis put $Q_i$ on $(T_{i+1},T_i]$ and $P$ on $(T_1,1]$. Let $g(q)$ denote the selected excess at $q\in(0,1]$. On each positive detour interval, $q\le t_i$ gives
+\begin{equation}\label{eq:height}
+  (1+q)g(q)\le X+v_i-(1+v_i)q\le 1+X-2q .
+\end{equation}
+Everywhere $g(q)\le(1+X-2q)_+$. We will bound the mean of $g$ by areas of decreasing functions. Equivalently each path supplies a rectangle whose height is bounded at its right endpoint.
+
+At $X=1/2$, all detour intervals lie in $(0,3/4]$. On $[0,3/4]$ we have $(1+q)^{-1}\le 1-4q/7$, by multiplication. Consequently
+\[
+      M(1/2)\le\int_0^{3/4}(3/2-2q)(1-4q/7)\,dq
+          =27/56<1/2.
+\]
+Since $M(0)\ge0$, fix $x=M(x)$ with $0\le x<1/2$. Until the finite-bit step use $X=x$. The mean planned length is $1+x$.
+
+\topic{Active edges}
+If a planned route hits an edge $e$ of $P$, it does so on its original prefix or after rejoining $P$. A blockage there costs $1+h_e$ in the first case, and $1+\ds_i+h_e$ on the rejoined suffix of $Q_i$. A route avoiding $e$ just costs its planned length. The expectation is at most
+\begin{equation}\label{eq:expected}
+                 1+x+h_e\Pr[\text{planned path uses }e].
+\end{equation}
+For $e$ in active group $i$, the avoidance probability is at least $T_i\ge(X+v_e-\ds_e)_+/(1+\ds_e+v_e)$. Substitution in \eqref{eq:expected} gives at most $2+2\ds_e$. More generally, with the distribution at any $X$ the same calculation gives at most $2+2\ds_e+M(X)-X$. This will supply strict slack for rounding.
+
+\newpage
+\section{Roads shared by detours}\label{sec:off}
+First we bound individual probabilities. Write $A=(1+x)/2$ and $B(z)=z(1+x-z)$. The upper envelope for $g$ is the triangle of height $2(A-q)_+$. For any $i\ge1$ with $p_i>0$, set $T=T_{i+1}$ and $d=\ds_i/2$. On $(T,1]$ we also have $g\le 2d$, by the ordering of the excesses. Since $T<T_i$ and $2d\le 2(A-T_i)$, we have $T+d<A$. Summing the areas to $T$, from $T$ to $A-d$ and from $A-d$ to $A$ gives
+\[
+      x\le B(T)+2d(A-d-T)+d^2=B(T+d).
+\]
+Since $B(z)-x=(z-x)(1-z)$ we get $\ds_i\ge 2(x-T)$. Now
+\[
+ T_i=t_i\le \frac{1+x-\ds_i}{2+\ds_i},
+ \qquad x-T+v_i(1-T)>\ds_i(1+T)\ge 2(x-T).
+\]
+Subtract $T$ in the first bound and use the second to obtain
+\begin{equation}\label{eq:two}
+       p_i\le\frac{1-x}{2+\ds_i},
+       \qquad v_i(1-T)>x-T .
+\end{equation}
+
+\topic{A failed edge $f$ outside $P$}
+The informed distance is one. If only $Q_i$ of positive mass uses $f$, retreating to $s$ and taking $P$ costs at most $1+2b$ after a failure at distance $b<1+\ds_i$ from $s$. The increase over the plan is strictly below $2+\ds_i$, so \eqref{eq:two} gives expected cost strictly below two. An unused edge is immediate.
+
+Otherwise let $i<j$ be the first and last positive-mass indices using $f$. They and all other such detours reach the same tail of $f$ at the same distance $b$. In fact their prefixes to either endpoint of $f$ all avoid every active edge, since they depart before the midpoint and have not followed any rejoined edge. Unequal prefix lengths would let the shorter replace the longer, producing a shorter walk for the latter's chosen blockage. Equality at both endpoints and positivity force the same orientation.
+
+For the hypothetical failure of $e_j$, retreat from its tail on $Q_i$ to the common tail of $f$ and take the rest of $Q_j$. This is possible because $Q_i$ uses $e_j$ after rejoining. Subtracting the remaining length of $P$ twice gives
+\[
+  1+\ds_j+v_j=h_{e_j}
+       \le 2+\ds_i+\ds_j-2b-2(1-a_{e_j}),
+       \qquad 2b\le1+\ds_i-v_j.
+\]
+This geometric comparison works for any two detours $i<j$ using $f$, regardless of mass. Both incur increases over plan of at most $1-v_j$ on failure of $f$.
+
+For our extreme positive indices the excess on each affected positive-mass route $Q_k$ is at most $2b-\ds_k\le1-v_j$. Their total mass is at most $T_1-T_{j+1}\le(1-x)/2+v_j$ by \eqref{eq:two}. The expected increase is at most $(1-v_j)((1-x)/2+v_j)\le(1-x)/2+1/4<1-x$.
+
+\newpage
+\section{The other roads on the original path}
+For an inactive edge $e$ of $P$ put $\ds=\ds_e$ and $h=h_e$. We claim there is a number $w\in[0,1]$ such that
+\begin{equation}\label{eq:bound}
+    h\le1+\ds-w,\qquad
+    g(q)\le\max\{\ds,x+w-(1+w)q\}\ \text{on paths using }e.
+\end{equation}
+Indeed, for a detour using the edge with $\ds_i>\ds$, it suffices to ensure $v_i\le w$ by \eqref{eq:height}. The original path has excess zero.
+
+If $a_e\le1/2$, take $w=1-2a_e$. Every detour path using $e$ does so before departing from $P$. Its departure inequality \eqref{eq:midpoint} gives $v_i\le w$. Returning to $s$ bounds $h$.
+
+If $a_e>1/2$, detour paths using $e$ have already rejoined $P$. Take $w$ to be the largest $v_i$ among all detours using $e$ with $\ds_i>\ds$, or zero when there are none. For any such $i$, the witness $e_i$ precedes $e$. A shortest canonical replacement for $e$ must use $e_i$ on its initial portion of $P$, since $1+\ds_i>1+\ds$. Hence its departure coordinate is at least $a_{e_i}\ge(1+v_i)/2$. So $h\le\ds+2(a_e-a_{e_i})\le1+\ds-v_i$. In the empty case use inactivity.
+
+Let $I(q)$ indicate avoidance of $e$ and $T$ be its mean. Set $y=x-\ds$. From \eqref{eq:expected} and \eqref{eq:bound} the desired inequality follows if
+\[
+                 y\le T+w(1-T),
+\]
+since $1+x+(1+\ds-w)(1-T)\le2+2\ds$ then. This is immediate for $x=0$. For $x>0$, suppose $y\ge T+w(1-T)$. On all path intervals,
+\begin{equation}\label{eq:hinge}
+    g(q)-\ds\le (y+w-(1+w)q)_+ +(1-w)(1-q)I(q).
+\end{equation}
+On a hit this is \eqref{eq:bound}. On an avoidance use \eqref{eq:height} and $1+y-2q=y+w-(1+w)q+(1-w)(1-q)$.
+
+The first term on the right has triangular area $(y+w)^2/(2(1+w))$. Among sets of length $T$ the integral of $1-q$ is largest on $(0,T]$. In taking means in \eqref{eq:hinge} we gain strict slack. If $\ds>0$, the original path gives a negative left side on an interval of positive length. If $\ds=0$, then $y>0$, and the right side is strictly decreasing near zero on a path interval, whereas the left side is constant. Thus
+\[
+     y<\frac{(y+w)^2}{2(1+w)}+(1-w)(T-T^2/2).
+\]
+Rearrangement gives $(y-T)(2-y-T)<w^2(1-T)^2$. But $y-T\ge w(1-T)\ge0$ and $2-y-T>y-T$ since $y<1$. This contradiction proves strict slack whenever $x>0$.
+
+\newpage
+\section{An implementation with finitely many bits}
+After clearing denominators all shortest-path calculations and the normalized quantities have polynomial bit length. There are at most $|V|-1$ replacement groups. Enumerate intersections of the affine lines defining $t_i$ with one another and with zero in $[0,1/2]$. Include both endpoints. Between consecutive breakpoints $M$ is affine. The fixed-point equation there yields an exact rational solution of polynomial bit size, taking an endpoint if equality holds throughout.
+
+\topic{Zero fixed point}
+If $x=0$, only paths of length one have positive mass. If no detour receives positive mass, use $P$. Otherwise give half the mass to $P$ and half to the sole selected detour. Avoidance of the zero-excess active group can only increase. Later groups have $t_i(0)=0$. Inactive edges satisfy $h_e\le1+\ds_e$. Each edge outside $P$ is used with probability at most one half and adds strictly less than two on a hit. Thus one fair bit suffices.
+
+\topic{Positive fixed point}
+All constraints other than those on active edges are strict at $x$, including the empty blockage set. At $X=1/2$ every active constraint is strict. Mix the distribution at $x$ with a small positive weight on the distribution at $1/2$. Evaluate the two costs for each feasible single failure and no failure by shortest paths. Choose half the minimum of one and all ratios of current slack to cost increase on constraints with increasing cost. Those ratios are positive. All constraints now have strict slack.
+
+Let $S$ be the least slack and $C$ the largest cost on any candidate path and feasible scenario. Choose $B$ with $m2^{-B}C<S$. Round each detour probability down to a multiple of $2^{-B}$ and give the remaining mass to $P$. The increase in any expectation is smaller than its slack. All operations through the mixture use sums and products of polynomially many rational lengths and coefficients of polynomial bit size, so the slacks have polynomial bit size and $B$ can be taken polynomial. Draw a uniform integer with $B$ bits. This finishes the proof of Theorem~\ref{thm:two}.
+
+\section{A worked example}
+Take $P=s,u,w,v,t$ with lengths $90,1,8,1$. Add $sa,aw,at$ with lengths $5,86,115$. The two replacements $s,a,w,v,t$ and $s,a,t$ share $sa$. The active edges form two groups with $(\ds_i,v_i)=(0,.8),(.2,.88)$. The fixed point is $17/235$. As a simple three-bit alternative to the general rounding rule, give the three paths in the order $P,Q_1,Q_2$ probabilities $4/8,1/8,3/8$. If $uw$ is closed the mean cost is $197.5$ against $100$. If $vt$ is closed it is $237.5$ against $120$. The other single failures also satisfy the bound.
+
+\newpage
+\section{When one fair bit is insufficient}
+The dependence of the random-bit bound on the length encoding cannot be eliminated, even on the four-vertex graph used for the lower bound.
+
+\begin{proposition}\label{prop:bits}
+For every integer $k\ge3$ there is a simple graph on four vertices for which the least worst-case number of independent fair bits used by a two-competitive strategy is exactly $k$.
+\end{proposition}
+\begin{proof}
+Set $L=2^k$. Take two otherwise disjoint paths $P,Q$ from $s$ to $t$, with edge lengths $(L-1,1)$ and $(L+1,1)$, respectively. Restrict attention first to the two scenarios in which a final edge fails. All information before the first visit to a penultimate vertex is identical. Let $z$ be the probability that the first such vertex visited is on $Q$.
+
+With the last edge of $P$ blocked the cost is at least $L+2$ plus the round trip $2(L-1)$ if the first visit is on $P$. With the last edge of $Q$ blocked the analogous extra cost is $2(L+1)$ on top of $L$ when $Q$ is chosen first. Therefore
+\[
+ (L+2)+2(L-1)(1-z)\le 2(L+2),\qquad L+2(L+1)z\le 2L,
+\]
+or
+\[
+     \frac12-\frac{3}{2(L-1)}\le z\le
+     \frac12-\frac{1}{2(L+1)} .
+\]
+Both endpoints are strictly between $1/2-2/L$ and $1/2$. Any strategy using at most $k-1$ bits can be padded to $k-1$ bits. Its value of $z$ must then be a multiple of $2/L$, which is impossible.
+
+Conversely $z=1/2-1/L$ lies in the required interval. Use $k$ bits to choose a path with this probability for $Q$, returning to take the other on discovering a blocked final edge. A first-edge failure is visible at $s$. On a clear map both lengths are at most $2L$. This proves sufficiency.
+\end{proof}
+
+\section{Verification}
+On four labelled vertices every unordered pair was absent or had length in $\{1,2,3,5,9\}$. On five vertices the lengths were $\{1,7,10\}$. We tested all $1{,}095{,}232$ graphs with every feasible ordered pair of distinct terminals and every allowed empty or singleton closure. The checker used Floyd-Warshall for the informed and recovery distances, checked each positive-mass draw interval and summed costs with its full integer multiplicity. All $178{,}248{,}900$ scenarios passed, including 720 where the failed road lay outside $P$ and on several positive-mass detours. Separate multigraph tests used up to 32 overlapping detours or $k=4096$ in Proposition~\ref{prop:bits}.
+
+The theorem \code{Single.simultaneous} in \code{formal/Single.lean} proves that the cost inequalities for a finite family of failures admit a common distribution with a finite number of fair bits. It assumes the geometric conditions on those costs derived in Sections 2 to 5. The graph reduction, polynomial complexity and implementation are outside this formal result.
+
+{\footnotesize
+\topic{Sources}
+S. Westphal, \emph{Information Processing Letters} 106 (2008), 87-89. M. Bender and S. Westphal, \emph{Journal of Combinatorial Optimization} 30 (2015), \href{https://doi.org/10.1007/s10878-013-9634-8}{87-96}. D. Shiri and F. S. Salman, \emph{ibid.} 38 (2019), \href{https://doi.org/10.1007/s10878-019-00378-1}{254-267}.\par
+\topic{AI disclosure}
+OpenAI Codex (GPT-6) developed the proposed method and proof with additional AI checks. This is a preprint awaiting independent human review. No priority is claimed.\par}
+\end{document}

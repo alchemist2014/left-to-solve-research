@@ -1,0 +1,353 @@
+{
+  "dependencies": {
+    "Oriented.H_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.Rounded.error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.Rounded.logs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.T_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.amount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.avg_add": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.avg_const": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.avg_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.avg_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.avg_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.band_average": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.band_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.budgetPlane_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.budget_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.budget_mixture": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.budgeted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.cap_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.competitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.cor_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.cor_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.cor_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.cut_corr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.ell_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.expected_allowance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.freePlane_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.free_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.free_mixture": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.gamma_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.grid_pos": [],
+    "Oriented.joint_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.joint_plane": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.large_avg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.lastPlane_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.last_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.logZ_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.log_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.log_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.log_plane": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.log_precision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.major": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.mean_rs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.mean_v": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.number": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.one_wedge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.ordinary_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.planes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.price_avg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.ramp_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.ramp_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.ratio_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.rotate_phase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.rotate_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.rotation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.schedule": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.shift_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.short_log": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.slot_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.slot_free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.slot_last": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.success_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.telescope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.tick_end": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.tick_estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.tick_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.tick_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.tick_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.tick_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.tick_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.trunc_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Oriented.wedge_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "sha256": "89caf35ba5941792f9c53d9f1e6c54267afea6551963c3cb3fe5f99fc9005a53",
+  "source": "Oriented.lean",
+  "toolchain": "leanprover/lean4:v4.33.1"
+}

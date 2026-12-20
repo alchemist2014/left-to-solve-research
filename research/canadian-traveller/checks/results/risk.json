@@ -1,0 +1,20 @@
+{
+  "mixed4": {
+    "exposed_plans": 136,
+    "failure_worlds": 425088,
+    "graphs": 4096,
+    "objectives": 110592,
+    "pairs": 36864,
+    "query_plans": 344,
+    "states": 624468
+  },
+  "parallel3": {
+    "exposed_plans": 0,
+    "failure_worlds": 49824,
+    "graphs": 1024,
+    "objectives": 15168,
+    "pairs": 5056,
+    "query_plans": 0,
+    "states": 53442
+  }
+}

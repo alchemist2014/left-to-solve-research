@@ -1,0 +1,16 @@
+quota strict boundary rated 2 not rated 3 failed 5
+nonhigh stop travel 3901 unit probability 1 / 16
+forced overflow draws 101 p 42949673/67108864 probability 1.536570548771585e-45
+fractional premium event weight 1147/1024
+deterministic cuts only fractional premium weight 245/2048
+retirement, positive reset, cut, inherited sibling comparisons passed
+nested depth 50 layout 0 calls 101 inner 50 in-pass 49
+nested depth 50 layout 1 calls 101 inner 50 in-pass 50
+laminar height 7 arity 2 D 128 sum b 448 sum gaps 0 selected 127 actual cheap local charges 126
+laminar height 4 arity 4 D 256 sum b 768 sum gaps 0 selected 255 actual cheap local charges 255
+laminar height 6 arity 2 D 64000 sum b 63 sum gaps 31999 selected 63 actual cheap local charges 32
+rank overlap 160 depth 0 a 144 separated 0
+rank overlap 160 depth 5 a 144 separated 0
+rank overlap 160 depth 0 a 2 separated 302
+rank overlap 160 depth 5 a 2 separated 302
+totals {'activated': 952, 'activation before chosen': 173, 'actual_distance': 2476678, 'after': 1, 'below_coverage': 1, 'busy child exhausted': 1, 'changed marked child from input': 0, 'charged_failures': 1731, 'cheap witness': 537, 'critical_searches': 787, 'delayed activation': 1, 'far representative checks': 50880, 'fractional gap draws': 209, 'high pass': 132, 'ignored below quota price': 21, 'in-pass activation': 385, 'included': 1057, 'inherited comparison': 3, 'inner': 111, 'inner exhaustion': 1, 'inner success': 110, 'macro': 679, 'marks': 5, 'max actual nesting': 51, 'max critical link family': 255, 'max simultaneous potential weight rounded up': 160, 'max sum b / D percent': 350, 'nonhigh stops': 1, 'nonsaturated premium probabilities': 4, 'overflows': 1, 'paid_cheap': 537, 'pass returns': 3, 'passes': 276, 'portions': 661, 'positive reset': 1, 'potential premiums': 645, 'premium inside inner': 320, 'retirements': 1, 'stop_bits': 976, 'sweeps': 18, 'weighted separated comparisons': 604, 'witness': 4}

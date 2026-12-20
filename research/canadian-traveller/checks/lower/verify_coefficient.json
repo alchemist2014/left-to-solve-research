@@ -1,0 +1,13 @@
+{
+  "composition_checks": 99,
+  "mesh_checks": 60,
+  "fixed": {
+    "B": "101/100",
+    "Y": "1/2421",
+    "rho": "1/101",
+    "m": 1000,
+    "b": 1000000,
+    "bound": "100233566029/9784870215120"
+  },
+  "limiting_coefficient": "1/96"
+}

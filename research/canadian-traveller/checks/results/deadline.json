@@ -1,0 +1,12 @@
+{
+  "approximations": 167680,
+  "executions": 3002304,
+  "networks": 5120,
+  "no_finite_ratio": 192,
+  "nonminimal": 0,
+  "pairs": 41920,
+  "plans": 628608,
+  "price_comparisons": 335360,
+  "ratio_comparisons": 125760,
+  "unreachable": 13376
+}

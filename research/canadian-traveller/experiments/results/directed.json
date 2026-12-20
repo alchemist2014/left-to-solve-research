@@ -1,0 +1,332 @@
+{
+  "2017-09-21": {
+    "attempted": {
+      "disconnected": 0,
+      "exact": 3211,
+      "finished": 3237,
+      "max": 1.0087541437037295,
+      "mean": 1.0000544868167738,
+      "mean_excess_km": 0.00465255483472351,
+      "observed": 457,
+      "observed_finished": 34,
+      "observed_mean": 1.005187465467549,
+      "p95": 1.0,
+      "pairs": 3660,
+      "stranded": 423
+    },
+    "incident": {
+      "disconnected": 0,
+      "exact": 3211,
+      "finished": 3237,
+      "max": 1.0087541437037295,
+      "mean": 1.0000544868167738,
+      "mean_excess_km": 0.00465255483472351,
+      "observed": 496,
+      "observed_finished": 73,
+      "observed_mean": 1.0024160798068038,
+      "p95": 1.0,
+      "pairs": 3660,
+      "stranded": 423
+    }
+  },
+  "2017-09-22": {
+    "attempted": {
+      "disconnected": 0,
+      "exact": 3318,
+      "finished": 3660,
+      "max": 1.3147130380437035,
+      "mean": 1.0018766286712042,
+      "mean_excess_km": 0.10172512295081967,
+      "observed": 342,
+      "observed_finished": 342,
+      "observed_mean": 1.0200832191128868,
+      "p95": 1.007083527603654,
+      "pairs": 3660,
+      "stranded": 0
+    },
+    "incident": {
+      "disconnected": 0,
+      "exact": 3318,
+      "finished": 3660,
+      "max": 1.3147130380437035,
+      "mean": 1.0018766286712042,
+      "mean_excess_km": 0.10172512295081967,
+      "observed": 346,
+      "observed_finished": 346,
+      "observed_mean": 1.0198510431693852,
+      "p95": 1.007083527603654,
+      "pairs": 3660,
+      "stranded": 0
+    }
+  },
+  "2017-09-23": {
+    "attempted": {
+      "disconnected": 0,
+      "exact": 2842,
+      "finished": 3375,
+      "max": 1.4146523881232749,
+      "mean": 1.005396462505717,
+      "mean_excess_km": 0.2589055674074074,
+      "observed": 821,
+      "observed_finished": 536,
+      "observed_mean": 1.0339795913373047,
+      "p95": 1.0254250492211956,
+      "pairs": 3660,
+      "stranded": 285
+    },
+    "incident": {
+      "disconnected": 0,
+      "exact": 2842,
+      "finished": 3375,
+      "max": 1.4146523881232749,
+      "mean": 1.005396462505717,
+      "mean_excess_km": 0.2589055674074074,
+      "observed": 848,
+      "observed_finished": 563,
+      "observed_mean": 1.032350019461448,
+      "p95": 1.0254250492211956,
+      "pairs": 3660,
+      "stranded": 285
+    }
+  },
+  "2017-09-24": {
+    "attempted": {
+      "disconnected": 0,
+      "exact": 3492,
+      "finished": 3660,
+      "max": 1.4517840125412644,
+      "mean": 1.01056970644315,
+      "mean_excess_km": 0.7127144781420766,
+      "observed": 168,
+      "observed_finished": 168,
+      "observed_mean": 1.2302686046543407,
+      "p95": 1.0,
+      "pairs": 3660,
+      "stranded": 0
+    },
+    "incident": {
+      "disconnected": 0,
+      "exact": 3492,
+      "finished": 3660,
+      "max": 1.4517840125412644,
+      "mean": 1.01056970644315,
+      "mean_excess_km": 0.7127144781420766,
+      "observed": 196,
+      "observed_finished": 196,
+      "observed_mean": 1.1973730897037207,
+      "p95": 1.0,
+      "pairs": 3660,
+      "stranded": 0
+    }
+  },
+  "2017-09-25": {
+    "attempted": {
+      "disconnected": 0,
+      "exact": 3660,
+      "finished": 3660,
+      "max": 1.0,
+      "mean": 1.0,
+      "mean_excess_km": 0.0,
+      "observed": 0,
+      "observed_finished": 0,
+      "observed_mean": null,
+      "p95": 1.0,
+      "pairs": 3660,
+      "stranded": 0
+    },
+    "incident": {
+      "disconnected": 0,
+      "exact": 3660,
+      "finished": 3660,
+      "max": 1.0,
+      "mean": 1.0,
+      "mean_excess_km": 0.0,
+      "observed": 0,
+      "observed_finished": 0,
+      "observed_mean": null,
+      "p95": 1.0,
+      "pairs": 3660,
+      "stranded": 0
+    }
+  },
+  "alternate50": {
+    "attempted": {
+      "disconnected": 0,
+      "exact": 2331,
+      "finished": 3031,
+      "max": 1.4146523881232749,
+      "mean": 1.013630001770836,
+      "mean_excess_km": 0.7599361794787198,
+      "observed": 1340,
+      "observed_finished": 711,
+      "observed_mean": 1.058104831740371,
+      "p95": 1.0485595211078365,
+      "pairs": 3660,
+      "stranded": 629
+    },
+    "incident": {
+      "disconnected": 0,
+      "exact": 2331,
+      "finished": 3031,
+      "max": 1.4146523881232749,
+      "mean": 1.013630001770836,
+      "mean_excess_km": 0.7599361794787198,
+      "observed": 1476,
+      "observed_finished": 847,
+      "observed_mean": 1.0487751303039006,
+      "p95": 1.0485595211078365,
+      "pairs": 3660,
+      "stranded": 629
+    }
+  },
+  "clear": {
+    "attempted": {
+      "disconnected": 0,
+      "exact": 3660,
+      "finished": 3660,
+      "max": 1.0,
+      "mean": 1.0,
+      "mean_excess_km": 0.0,
+      "observed": 0,
+      "observed_finished": 0,
+      "observed_mean": null,
+      "p95": 1.0,
+      "pairs": 3660,
+      "stranded": 0
+    },
+    "incident": {
+      "disconnected": 0,
+      "exact": 3660,
+      "finished": 3660,
+      "max": 1.0,
+      "mean": 1.0,
+      "mean_excess_km": 0.0,
+      "observed": 0,
+      "observed_finished": 0,
+      "observed_mean": null,
+      "p95": 1.0,
+      "pairs": 3660,
+      "stranded": 0
+    }
+  },
+  "pool100": {
+    "attempted": {
+      "disconnected": 0,
+      "exact": 2166,
+      "finished": 2927,
+      "max": 1.4517840125412644,
+      "mean": 1.014274948096564,
+      "mean_excess_km": 0.7958727741715066,
+      "observed": 1505,
+      "observed_finished": 772,
+      "observed_mean": 1.0541227630552372,
+      "p95": 1.0565436660147283,
+      "pairs": 3660,
+      "stranded": 733
+    },
+    "incident": {
+      "disconnected": 0,
+      "exact": 2166,
+      "finished": 2927,
+      "max": 1.4517840125412644,
+      "mean": 1.014274948096564,
+      "mean_excess_km": 0.7958727741715066,
+      "observed": 1575,
+      "observed_finished": 842,
+      "observed_mean": 1.0496232459366308,
+      "p95": 1.0565436660147283,
+      "pairs": 3660,
+      "stranded": 733
+    }
+  },
+  "pool25": {
+    "attempted": {
+      "disconnected": 0,
+      "exact": 2166,
+      "finished": 2927,
+      "max": 1.4517840125412644,
+      "mean": 1.014274948096564,
+      "mean_excess_km": 0.7958727741715066,
+      "observed": 1505,
+      "observed_finished": 772,
+      "observed_mean": 1.0541227630552372,
+      "p95": 1.0565436660147283,
+      "pairs": 3660,
+      "stranded": 733
+    },
+    "incident": {
+      "disconnected": 0,
+      "exact": 2166,
+      "finished": 2927,
+      "max": 1.4517840125412644,
+      "mean": 1.014274948096564,
+      "mean_excess_km": 0.7958727741715066,
+      "observed": 1575,
+      "observed_finished": 842,
+      "observed_mean": 1.0496232459366308,
+      "p95": 1.0565436660147283,
+      "pairs": 3660,
+      "stranded": 733
+    }
+  },
+  "pool50": {
+    "attempted": {
+      "disconnected": 0,
+      "exact": 2166,
+      "finished": 2927,
+      "max": 1.4517840125412644,
+      "mean": 1.014274948096564,
+      "mean_excess_km": 0.7958727741715066,
+      "observed": 1505,
+      "observed_finished": 772,
+      "observed_mean": 1.0541227630552372,
+      "p95": 1.0565436660147283,
+      "pairs": 3660,
+      "stranded": 733
+    },
+    "incident": {
+      "disconnected": 0,
+      "exact": 2166,
+      "finished": 2927,
+      "max": 1.4517840125412644,
+      "mean": 1.014274948096564,
+      "mean_excess_km": 0.7958727741715066,
+      "observed": 1575,
+      "observed_finished": 842,
+      "observed_mean": 1.0496232459366308,
+      "p95": 1.0565436660147283,
+      "pairs": 3660,
+      "stranded": 733
+    }
+  },
+  "strict50": {
+    "attempted": {
+      "disconnected": 0,
+      "exact": 2345,
+      "finished": 3051,
+      "max": 1.4517840125412644,
+      "mean": 1.0136582392760258,
+      "mean_excess_km": 0.7599254211733858,
+      "observed": 1326,
+      "observed_finished": 717,
+      "observed_mean": 1.0581189512289468,
+      "p95": 1.0484273155367434,
+      "pairs": 3660,
+      "stranded": 609
+    },
+    "incident": {
+      "disconnected": 0,
+      "exact": 2345,
+      "finished": 3051,
+      "max": 1.4517840125412644,
+      "mean": 1.0136582392760258,
+      "mean_excess_km": 0.7599254211733858,
+      "observed": 1456,
+      "observed_finished": 847,
+      "observed_mean": 1.0491986871678334,
+      "p95": 1.0484273155367434,
+      "pairs": 3660,
+      "stranded": 609
+    }
+  }
+}

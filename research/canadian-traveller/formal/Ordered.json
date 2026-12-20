@@ -1,0 +1,177 @@
+{
+  "dependencies": {
+    "Ordered.Rounded.error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.Rounded.logs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.balanced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.bill_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.bill_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.budgeted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.coin_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.competitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.constants": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.ell_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.ideal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.log_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.log_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.log_precision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.mixture": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.overhead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.per_blocker": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.positive_residual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.primitive_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.ratio_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.repeated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.rotate_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.rotation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.rounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.rounded_decision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.schedule": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.shift_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.shifted_mixture": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.tick_end": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.tick_gap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.tick_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.tick_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ordered.tick_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "sha256": "6368e4af4742f9a554cad16805cee97842b0e306194861db6d3b6d5c7dd7008f",
+  "source": "Ordered.lean",
+  "toolchain": "leanprover/lean4:v4.33.1"
+}

@@ -1,0 +1,1793 @@
+{
+  "base_caps": [
+    "995",
+    "999999/1000",
+    "1000",
+    "1000001/1000",
+    "1050"
+  ],
+  "counts": {
+    "assignments": 39298,
+    "attachment": 288,
+    "blocked_attachment": 144,
+    "blocked_chain-1": 332956,
+    "blocked_chain-2": 47840,
+    "blocked_chain-3": 16160,
+    "blocked_chain-4": 6400,
+    "blocked_chain-5": 3840,
+    "blocked_chain-6": 1280,
+    "blocked_direct": 136780,
+    "blocked_force-1": 142460,
+    "blocked_force-2": 8552,
+    "blocked_local": 38904,
+    "blocked_port": 72,
+    "blocked_prefix": 582488,
+    "blocked_prefix-2": 35468,
+    "blocked_primary": 1016252,
+    "blocked_reverse": 186,
+    "blocked_search": 84,
+    "blocked_validation": 16,
+    "branch_nodes": 772370,
+    "chain_1": 538392,
+    "chain_2": 74800,
+    "chain_3": 23120,
+    "chain_4": 8960,
+    "chain_5": 6400,
+    "chain_6": 3840,
+    "earlier": 5718,
+    "early_successes": 57444,
+    "endpoint_replays": 73124,
+    "exhaustions": 30456,
+    "followed": 4738,
+    "gap": 704836,
+    "gate": 574504,
+    "no-mark": 228,
+    "only": 658194,
+    "order_inner": 231648,
+    "order_neutral": 242700,
+    "order_outer": 181164,
+    "outside_range": 9,
+    "paired": 7658,
+    "phases": 287022,
+    "port": 144,
+    "primary-bridge": 101536,
+    "retrace": 48,
+    "retry": 84246,
+    "search_1": 186,
+    "search_2": 16,
+    "shortcut": 294,
+    "split": 497860,
+    "starts": 282284,
+    "terminal": 268908,
+    "unreachable": 14643,
+    "validate": 48,
+    "varying_nodes": 0,
+    "walks": 1233156,
+    "with_history": 40488
+  },
+  "networks": {
+    "damaged": {
+      "counts": {
+        "assignments": 64,
+        "blocked_chain-1": 1336,
+        "blocked_direct": 112,
+        "blocked_force-1": 668,
+        "blocked_local": 252,
+        "blocked_prefix": 1080,
+        "blocked_prefix-2": 84,
+        "blocked_primary": 4660,
+        "branch_nodes": 2716,
+        "chain_1": 2304,
+        "early_successes": 856,
+        "endpoint_replays": 4536,
+        "exhaustions": 104,
+        "followed": 28,
+        "gap": 3072,
+        "gate": 10120,
+        "only": 5664,
+        "order_inner": 768,
+        "order_neutral": 768,
+        "order_outer": 768,
+        "paired": 136,
+        "phases": 1052,
+        "primary-bridge": 144,
+        "retry": 1880,
+        "split": 256,
+        "starts": 1024,
+        "terminal": 888,
+        "varying_nodes": 0,
+        "walks": 4536,
+        "with_history": 412
+      },
+      "max_ratio": "149/156",
+      "multiplier": 10,
+      "network": [
+        "sw8335 wt1 wx1610 sx8890 so8000 gr850 go10 ov10 ou10 uv1600 vx10 rh10 ht10 ht1200 su7480",
+        "st",
+        [
+          1,
+          2,
+          7,
+          8,
+          9,
+          12
+        ]
+      ],
+      "witness": [
+        [
+          1,
+          8
+        ],
+        [
+          1
+        ],
+        "10000",
+        false
+      ]
+    },
+    "deep": {
+      "counts": {
+        "assignments": 128,
+        "blocked_chain-1": 14080,
+        "blocked_chain-2": 11520,
+        "blocked_chain-3": 8960,
+        "blocked_chain-4": 6400,
+        "blocked_chain-5": 3840,
+        "blocked_chain-6": 1280,
+        "blocked_force-1": 640,
+        "blocked_force-2": 320,
+        "blocked_primary": 17920,
+        "branch_nodes": 10240,
+        "chain_1": 16640,
+        "chain_2": 14080,
+        "chain_3": 11520,
+        "chain_4": 8960,
+        "chain_5": 6400,
+        "chain_6": 3840,
+        "early_successes": 0,
+        "gap": 17920,
+        "gate": 2560,
+        "only": 9280,
+        "order_inner": 26880,
+        "order_neutral": 26880,
+        "order_outer": 7680,
+        "phases": 1280,
+        "starts": 1280,
+        "terminal": 1280,
+        "varying_nodes": 0,
+        "walks": 19200,
+        "with_history": 0
+      },
+      "max_ratio": "986/995",
+      "multiplier": 1,
+      "network": [
+        "sa985 at1 ab239 bc240 bc240 ct1 cd239 de240 de240 et1 ef239 fg240 fg240 gt1 gh239 hi240 hi240 it1 ij239 jk240 jk240 kt1 kl239 lm240 mt1 sz990 zt5",
+        "st",
+        [
+          1,
+          5,
+          9,
+          13,
+          17,
+          21,
+          24
+        ]
+      ],
+      "witness": [
+        [],
+        [],
+        "995",
+        false
+      ]
+    },
+    "endpoint": {
+      "counts": {
+        "assignments": 8,
+        "blocked_chain-1": 184,
+        "blocked_direct": 12,
+        "blocked_force-1": 48,
+        "blocked_prefix": 36,
+        "blocked_primary": 432,
+        "branch_nodes": 256,
+        "chain_1": 304,
+        "chain_2": 96,
+        "early_successes": 0,
+        "gap": 376,
+        "gate": 664,
+        "only": 44,
+        "order_inner": 160,
+        "order_neutral": 136,
+        "order_outer": 104,
+        "phases": 80,
+        "starts": 80,
+        "terminal": 80,
+        "varying_nodes": 0,
+        "walks": 440,
+        "with_history": 0
+      },
+      "max_ratio": "904658944/1035468975",
+      "multiplier": 1,
+      "network": [
+        "sa844 at1 aw239 wc40 cx1 xg19 gh85 ht100 gb60 bd245 dt1 sc790 sg750 sh750 sz990 zt5",
+        "st",
+        [
+          1,
+          3,
+          7
+        ]
+      ],
+      "witness": [
+        [
+          1,
+          7
+        ],
+        [],
+        "1050",
+        false
+      ]
+    },
+    "forced": {
+      "counts": {
+        "assignments": 8192,
+        "blocked_chain-1": 28040,
+        "blocked_chain-2": 6480,
+        "blocked_chain-3": 1120,
+        "blocked_force-1": 9500,
+        "blocked_force-2": 1180,
+        "blocked_prefix": 24320,
+        "blocked_primary": 69440,
+        "branch_nodes": 71790,
+        "chain_1": 52900,
+        "chain_2": 12680,
+        "chain_3": 2640,
+        "earlier": 2190,
+        "early_successes": 14400,
+        "exhaustions": 5760,
+        "gap": 67520,
+        "gate": 36720,
+        "only": 68800,
+        "order_inner": 24540,
+        "order_neutral": 24540,
+        "order_outer": 19140,
+        "phases": 38030,
+        "primary-bridge": 1920,
+        "starts": 38030,
+        "terminal": 35840,
+        "unreachable": 4389,
+        "varying_nodes": 0,
+        "walks": 128960,
+        "with_history": 0
+      },
+      "max_ratio": "986/995",
+      "multiplier": 1,
+      "network": [
+        "sa985 at1 ab239 bc240 ct1 cd239 de240 et1 eu239 uv240 vt1 sz990 zt5",
+        "st",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      ],
+      "witness": [
+        [],
+        [],
+        "995",
+        false
+      ]
+    },
+    "fourth": {
+      "counts": {
+        "assignments": 1024,
+        "blocked_chain-1": 26112,
+        "blocked_direct": 21312,
+        "blocked_force-1": 13056,
+        "blocked_prefix": 3328,
+        "blocked_primary": 98304,
+        "branch_nodes": 56832,
+        "chain_1": 52224,
+        "early_successes": 0,
+        "gap": 69632,
+        "gate": 39168,
+        "only": 27200,
+        "order_inner": 17408,
+        "order_neutral": 17408,
+        "order_outer": 17408,
+        "phases": 20480,
+        "primary-bridge": 768,
+        "split": 3072,
+        "starts": 20480,
+        "terminal": 20480,
+        "varying_nodes": 0,
+        "walks": 94720,
+        "with_history": 10240
+      },
+      "max_ratio": "5419453544523909/5680811474944000",
+      "multiplier": 1,
+      "network": [
+        "sa893 at1 aw239 wc200 cx1 xt40 sy750 yr1 rt149 rx208 yb95 bv240 vt1 vd239 de240 et1 eu239 uj240 jt1 sz990 zt5",
+        "syt",
+        [
+          1,
+          3,
+          4,
+          7,
+          10,
+          12,
+          13,
+          15,
+          16,
+          18
+        ]
+      ],
+      "witness": [
+        [
+          1,
+          4,
+          7,
+          10
+        ],
+        [
+          10
+        ],
+        "1000",
+        false
+      ]
+    },
+    "goal": {
+      "counts": {
+        "assignments": 64,
+        "blocked_chain-1": 1056,
+        "blocked_direct": 96,
+        "blocked_force-1": 528,
+        "blocked_prefix": 1712,
+        "blocked_primary": 3120,
+        "blocked_reverse": 40,
+        "blocked_search": 20,
+        "branch_nodes": 2432,
+        "chain_1": 2112,
+        "early_successes": 0,
+        "endpoint_replays": 4160,
+        "gap": 2816,
+        "gate": 704,
+        "only": 4,
+        "order_inner": 704,
+        "order_neutral": 704,
+        "order_outer": 704,
+        "phases": 1024,
+        "primary-bridge": 176,
+        "retry": 2,
+        "search_1": 40,
+        "shortcut": 80,
+        "starts": 1024,
+        "terminal": 1024,
+        "varying_nodes": 0,
+        "walks": 4160,
+        "with_history": 384
+      },
+      "max_ratio": "17/20",
+      "multiplier": 10,
+      "network": [
+        "sw8335 wt1 wx1610 sx8800 xv100 vt1000 sa7200 av400 ab50 bv1300 bu1460 ux50 bt1250 bt1350",
+        "st",
+        [
+          1,
+          2,
+          4,
+          8,
+          9,
+          12
+        ]
+      ],
+      "witness": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        "10000",
+        false
+      ]
+    },
+    "intact": {
+      "counts": {
+        "assignments": 512,
+        "attachment": 288,
+        "blocked_attachment": 144,
+        "blocked_chain-1": 18304,
+        "blocked_chain-2": 4320,
+        "blocked_direct": 12216,
+        "blocked_force-1": 6848,
+        "blocked_force-2": 1080,
+        "blocked_local": 11672,
+        "blocked_port": 72,
+        "blocked_prefix": 2976,
+        "blocked_prefix-2": 2184,
+        "blocked_primary": 56920,
+        "branch_nodes": 28416,
+        "chain_1": 26112,
+        "chain_2": 6912,
+        "early_successes": 2848,
+        "endpoint_replays": 47616,
+        "gap": 33280,
+        "gate": 73584,
+        "only": 23008,
+        "order_inner": 11776,
+        "order_neutral": 11776,
+        "order_outer": 9472,
+        "paired": 352,
+        "phases": 9728,
+        "port": 144,
+        "primary-bridge": 1728,
+        "retry": 33568,
+        "split": 4096,
+        "starts": 9728,
+        "terminal": 9376,
+        "varying_nodes": 0,
+        "walks": 47616,
+        "with_history": 4608
+      },
+      "max_ratio": "4168/4975",
+      "multiplier": 10,
+      "network": [
+        "sw8335 wt1 wx1610 sx8890 sd7480 dg10 dr840 dr2000 so8000 gr1050 go10 ov10 ou1610 uv1600 vx10 rh10 ht10 ht20 ht1100 vo2700",
+        "st",
+        [
+          1,
+          2,
+          5,
+          6,
+          11,
+          12,
+          16,
+          17,
+          19
+        ]
+      ],
+      "witness": [
+        [],
+        [],
+        "9950",
+        false
+      ]
+    },
+    "late": {
+      "counts": {
+        "assignments": 128,
+        "blocked_chain-1": 280,
+        "blocked_force-1": 140,
+        "blocked_prefix": 560,
+        "blocked_primary": 1064,
+        "branch_nodes": 1708,
+        "chain_1": 708,
+        "earlier": 44,
+        "early_successes": 228,
+        "exhaustions": 88,
+        "gap": 944,
+        "gate": 348,
+        "only": 1724,
+        "order_inner": 236,
+        "order_neutral": 236,
+        "order_outer": 236,
+        "phases": 900,
+        "primary-bridge": 120,
+        "split": 672,
+        "starts": 900,
+        "terminal": 856,
+        "unreachable": 69,
+        "varying_nodes": 0,
+        "walks": 2844,
+        "with_history": 310
+      },
+      "max_ratio": "199/200",
+      "multiplier": 1,
+      "network": [
+        "sa985 at1 ab235 bc242 ct1 sz990 zt5",
+        "st",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "witness": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        "1000",
+        false
+      ]
+    },
+    "latest": {
+      "counts": {
+        "assignments": 64,
+        "blocked_chain-1": 896,
+        "blocked_direct": 480,
+        "blocked_force-1": 448,
+        "blocked_prefix": 144,
+        "blocked_prefix-2": 64,
+        "blocked_primary": 4688,
+        "blocked_search": 20,
+        "branch_nodes": 2816,
+        "chain_1": 2688,
+        "early_successes": 0,
+        "endpoint_replays": 4736,
+        "gap": 3584,
+        "gate": 4032,
+        "order_inner": 896,
+        "order_neutral": 896,
+        "order_outer": 896,
+        "phases": 1024,
+        "retry": 560,
+        "search_1": 64,
+        "starts": 1024,
+        "terminal": 1024,
+        "varying_nodes": 0,
+        "walks": 4736,
+        "with_history": 384
+      },
+      "max_ratio": "3427417824469325/3732907409014784",
+      "multiplier": 1,
+      "network": [
+        "sa893 at1 aw239 wc200 cx1 xt40 sy747 yr1 rt149 rx211 yb95 bv75 vt1 vd100 de149 et1 eu145 uj144 jt1 sz990 zt5 yt200",
+        "syt",
+        [
+          1,
+          4,
+          7,
+          12,
+          15,
+          18
+        ]
+      ],
+      "witness": [
+        [
+          1,
+          4
+        ],
+        [],
+        "999999/1000",
+        false
+      ]
+    },
+    "local_after_clip": {
+      "counts": {
+        "assignments": 64,
+        "blocked_chain-1": 960,
+        "blocked_direct": 528,
+        "blocked_force-1": 480,
+        "blocked_prefix": 96,
+        "blocked_prefix-2": 72,
+        "blocked_primary": 3984,
+        "branch_nodes": 3200,
+        "chain_1": 1920,
+        "early_successes": 0,
+        "gap": 2560,
+        "gate": 6544,
+        "no-mark": 48,
+        "only": 1680,
+        "order_inner": 640,
+        "order_neutral": 640,
+        "order_outer": 640,
+        "phases": 640,
+        "retry": 1400,
+        "split": 4480,
+        "starts": 640,
+        "terminal": 640,
+        "varying_nodes": 0,
+        "walks": 4480,
+        "with_history": 0
+      },
+      "max_ratio": "492006853/521666560",
+      "multiplier": 1,
+      "network": [
+        "sa893 al1 aw239 wc200 cx1 xl40 sy747 yr1 rl149 rx209 yb95 bv240 vl1 vd199 de200 el1 eu145 uj144 jl1 lh1 ht1 hf1 ft2 sz990 zt5",
+        "syt",
+        [
+          1,
+          4,
+          7,
+          12,
+          15,
+          20
+        ]
+      ],
+      "witness": [
+        [],
+        [],
+        "995",
+        false
+      ]
+    },
+    "long_validation": {
+      "counts": {
+        "assignments": 8,
+        "blocked_prefix": 24,
+        "blocked_primary": 120,
+        "blocked_reverse": 48,
+        "blocked_validation": 8,
+        "branch_nodes": 304,
+        "early_successes": 0,
+        "endpoint_replays": 424,
+        "exhaustions": 22,
+        "followed": 16,
+        "gate": 370,
+        "only": 704,
+        "paired": 8,
+        "phases": 120,
+        "primary-bridge": 120,
+        "retrace": 24,
+        "shortcut": 56,
+        "split": 338,
+        "starts": 104,
+        "terminal": 96,
+        "validate": 24,
+        "varying_nodes": 0,
+        "walks": 424,
+        "with_history": 40
+      },
+      "max_ratio": "997/1000",
+      "multiplier": 1,
+      "network": [
+        "gt5 xg5 zg2 xu175 uw505 wn140 ns138 sx980 sz990",
+        "st",
+        [
+          1,
+          5,
+          6
+        ]
+      ],
+      "witness": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        "1000",
+        false
+      ]
+    },
+    "moving": {
+      "counts": {
+        "assignments": 2,
+        "blocked_primary": 20,
+        "branch_nodes": 20,
+        "early_successes": 20,
+        "endpoint_replays": 40,
+        "outside_range": 1,
+        "paired": 10,
+        "phases": 20,
+        "starts": 20,
+        "terminal": 10,
+        "varying_nodes": 0,
+        "walks": 40,
+        "with_history": 0
+      },
+      "max_ratio": "180/199",
+      "multiplier": 1,
+      "network": [
+        "sx800 xt100 xy100 yt200",
+        "st",
+        [
+          1
+        ]
+      ],
+      "witness": [
+        [],
+        [],
+        "995",
+        false
+      ]
+    },
+    "new_decision": {
+      "counts": {
+        "assignments": 4,
+        "blocked_chain-1": 72,
+        "blocked_force-1": 20,
+        "blocked_primary": 192,
+        "branch_nodes": 148,
+        "chain_1": 152,
+        "chain_2": 48,
+        "early_successes": 24,
+        "exhaustions": 40,
+        "followed": 12,
+        "gap": 192,
+        "gate": 240,
+        "order_inner": 72,
+        "order_neutral": 72,
+        "order_outer": 56,
+        "paired": 8,
+        "phases": 52,
+        "retry": 12,
+        "starts": 40,
+        "terminal": 32,
+        "varying_nodes": 0,
+        "walks": 256,
+        "with_history": 12
+      },
+      "max_ratio": "986/995",
+      "multiplier": 1,
+      "network": [
+        "sy985 st1000 yt1 ya246 ab1 bc246 ct1 be1 ed247 dt3",
+        "st",
+        [
+          2,
+          6
+        ]
+      ],
+      "witness": [
+        [],
+        [],
+        "995",
+        false
+      ]
+    },
+    "new_gate": {
+      "counts": {
+        "assignments": 1024,
+        "blocked_chain-1": 2520,
+        "blocked_force-1": 1260,
+        "blocked_local": 180,
+        "blocked_prefix": 2760,
+        "blocked_primary": 6432,
+        "branch_nodes": 7820,
+        "chain_1": 4740,
+        "earlier": 120,
+        "early_successes": 900,
+        "exhaustions": 300,
+        "followed": 30,
+        "gap": 6320,
+        "gate": 3360,
+        "only": 7800,
+        "order_inner": 1580,
+        "order_neutral": 1580,
+        "order_outer": 1580,
+        "paired": 30,
+        "phases": 4660,
+        "primary-bridge": 100,
+        "retry": 432,
+        "starts": 4630,
+        "terminal": 4480,
+        "unreachable": 561,
+        "varying_nodes": 0,
+        "walks": 14060,
+        "with_history": 30
+      },
+      "max_ratio": "3767298027417459/4011386313113600",
+      "multiplier": 1,
+      "network": [
+        "sa893 at1 aw239 wc200 cg1 gt1 gb20 bt5 sz990 zt5",
+        "st",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ],
+      "witness": [
+        [
+          1,
+          4
+        ],
+        [],
+        "995",
+        false
+      ]
+    },
+    "new_price": {
+      "counts": {
+        "assignments": 16,
+        "blocked_chain-1": 536,
+        "blocked_chain-2": 192,
+        "blocked_force-1": 140,
+        "blocked_force-2": 48,
+        "blocked_local": 16,
+        "blocked_primary": 1524,
+        "branch_nodes": 838,
+        "chain_1": 1168,
+        "chain_2": 384,
+        "early_successes": 0,
+        "endpoint_replays": 1436,
+        "exhaustions": 88,
+        "followed": 6,
+        "gap": 1408,
+        "gate": 1128,
+        "only": 136,
+        "order_inner": 496,
+        "order_neutral": 496,
+        "order_outer": 560,
+        "paired": 4,
+        "phases": 230,
+        "primary-bridge": 84,
+        "retry": 32,
+        "starts": 224,
+        "terminal": 220,
+        "varying_nodes": 0,
+        "walks": 1436,
+        "with_history": 70
+      },
+      "max_ratio": "249/250",
+      "multiplier": 1,
+      "network": [
+        "sx985 su870 sv870 sw993 st996 xt1 xu130 uy124 yt1 yv130 vw124 wt1",
+        "st",
+        [
+          5,
+          8,
+          9,
+          11
+        ]
+      ],
+      "witness": [
+        [
+          8
+        ],
+        [
+          8
+        ],
+        "1000",
+        false
+      ]
+    },
+    "outer": {
+      "counts": {
+        "assignments": 8,
+        "blocked_chain-1": 112,
+        "blocked_direct": 8,
+        "blocked_force-1": 56,
+        "blocked_primary": 612,
+        "branch_nodes": 366,
+        "chain_1": 432,
+        "early_successes": 0,
+        "endpoint_replays": 620,
+        "exhaustions": 228,
+        "followed": 38,
+        "gap": 544,
+        "gate": 576,
+        "only": 224,
+        "order_inner": 112,
+        "order_neutral": 112,
+        "order_outer": 208,
+        "paired": 30,
+        "phases": 142,
+        "primary-bridge": 52,
+        "shortcut": 6,
+        "starts": 104,
+        "terminal": 74,
+        "varying_nodes": 0,
+        "walks": 620,
+        "with_history": 62
+      },
+      "max_ratio": "112/125",
+      "multiplier": 1,
+      "network": [
+        "sa844 at1 aw239 wx50 xy150 ym30 mt5 sx750 sm950 st1100 sb860 by1 bf200 fm100",
+        "st",
+        [
+          1,
+          6,
+          11
+        ]
+      ],
+      "witness": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        "1000",
+        false
+      ]
+    },
+    "parallel": {
+      "counts": {
+        "assignments": 2048,
+        "blocked_chain-1": 4856,
+        "blocked_force-1": 2428,
+        "blocked_local": 13944,
+        "blocked_prefix": 37224,
+        "blocked_primary": 35716,
+        "branch_nodes": 40282,
+        "chain_1": 10740,
+        "earlier": 778,
+        "early_successes": 4596,
+        "exhaustions": 2164,
+        "followed": 202,
+        "gap": 14320,
+        "gate": 6536,
+        "only": 22324,
+        "order_inner": 3580,
+        "order_neutral": 3580,
+        "order_outer": 3580,
+        "paired": 202,
+        "phases": 28998,
+        "primary-bridge": 1756,
+        "retry": 31056,
+        "split": 8248,
+        "starts": 28796,
+        "terminal": 27816,
+        "unreachable": 600,
+        "varying_nodes": 0,
+        "walks": 72860,
+        "with_history": 14518
+      },
+      "max_ratio": "463/500",
+      "multiplier": 1,
+      "network": [
+        "sa893 at1 at2 at3 aw239 wc200 ct1 cc9 sc925 sz990 zt5",
+        "st",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      ],
+      "witness": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        "1000",
+        false
+      ]
+    },
+    "potential": {
+      "counts": {
+        "assignments": 16384,
+        "blocked_chain-1": 128748,
+        "blocked_chain-2": 4352,
+        "blocked_direct": 14016,
+        "blocked_force-1": 63196,
+        "blocked_force-2": 1256,
+        "blocked_prefix": 326312,
+        "blocked_prefix-2": 31380,
+        "blocked_primary": 307496,
+        "branch_nodes": 248584,
+        "chain_1": 199432,
+        "chain_2": 8112,
+        "earlier": 2064,
+        "early_successes": 20076,
+        "exhaustions": 19764,
+        "followed": 4158,
+        "gap": 267444,
+        "gate": 141896,
+        "only": 174036,
+        "order_inner": 70656,
+        "order_neutral": 76284,
+        "order_outer": 60604,
+        "paired": 5682,
+        "phases": 111808,
+        "primary-bridge": 20084,
+        "split": 48384,
+        "starts": 107650,
+        "terminal": 99904,
+        "unreachable": 5619,
+        "varying_nodes": 0,
+        "walks": 420420,
+        "with_history": 4158
+      },
+      "max_ratio": "3704142111734889/4031544033280000",
+      "multiplier": 1,
+      "network": [
+        "sa893 at1 aw239 wc200 cx1 xg35 gt5 sx960 gb239 bv95 vt150 sv750 sz990 zt5",
+        "st",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      ],
+      "witness": [
+        [
+          1,
+          4
+        ],
+        [],
+        "1000",
+        false
+      ]
+    },
+    "prefix_payment": {
+      "counts": {
+        "assignments": 2048,
+        "blocked_chain-1": 79624,
+        "blocked_chain-2": 20416,
+        "blocked_chain-3": 6080,
+        "blocked_direct": 71832,
+        "blocked_force-1": 29572,
+        "blocked_force-2": 4528,
+        "blocked_local": 12480,
+        "blocked_prefix": 11520,
+        "blocked_primary": 234860,
+        "branch_nodes": 90880,
+        "chain_1": 117424,
+        "chain_2": 30976,
+        "chain_3": 8960,
+        "early_successes": 0,
+        "gap": 149680,
+        "gate": 111224,
+        "only": 90672,
+        "order_inner": 55936,
+        "order_neutral": 58752,
+        "order_outer": 42672,
+        "phases": 20480,
+        "primary-bridge": 6028,
+        "retry": 13728,
+        "split": 15936,
+        "starts": 20480,
+        "terminal": 20480,
+        "varying_nodes": 0,
+        "walks": 147696,
+        "with_history": 0
+      },
+      "max_ratio": "3662844422778739/4011386313113600",
+      "multiplier": 1,
+      "network": [
+        "sa893 at1 aw239 wc200 cx1 xg35 gt5 sy750 yr1 rt149 rx208 sx960 yb40 bg120 sz990 zt5",
+        "syt",
+        [
+          1,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      ],
+      "witness": [
+        [
+          1,
+          4
+        ],
+        [],
+        "995",
+        false
+      ]
+    },
+    "retry": {
+      "counts": {
+        "assignments": 32,
+        "blocked_chain-1": 552,
+        "blocked_direct": 56,
+        "blocked_force-1": 276,
+        "blocked_prefix": 570,
+        "blocked_prefix-2": 260,
+        "blocked_primary": 1840,
+        "blocked_reverse": 18,
+        "blocked_search": 8,
+        "branch_nodes": 1248,
+        "chain_1": 960,
+        "early_successes": 0,
+        "endpoint_replays": 2048,
+        "gap": 1280,
+        "gate": 1912,
+        "only": 1200,
+        "order_inner": 320,
+        "order_neutral": 320,
+        "order_outer": 320,
+        "phases": 480,
+        "primary-bridge": 144,
+        "retry": 716,
+        "search_1": 18,
+        "shortcut": 36,
+        "split": 256,
+        "starts": 480,
+        "terminal": 480,
+        "varying_nodes": 0,
+        "walks": 2048,
+        "with_history": 160
+      },
+      "max_ratio": "843/1000",
+      "multiplier": 10,
+      "network": [
+        "sw8335 wt1 wx1610 sx8800 xv100 vo1000 sa7200 av400 ab50 bv1300 bu1460 ux50 bo1150 oh10 ht20 ht30",
+        "st",
+        [
+          1,
+          2,
+          4,
+          8,
+          14
+        ]
+      ],
+      "witness": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        "10000",
+        false
+      ]
+    },
+    "second": {
+      "counts": {
+        "assignments": 4,
+        "blocked_chain-1": 32,
+        "blocked_direct": 4,
+        "blocked_force-1": 16,
+        "blocked_primary": 160,
+        "branch_nodes": 126,
+        "chain_1": 96,
+        "early_successes": 0,
+        "endpoint_replays": 220,
+        "exhaustions": 76,
+        "followed": 14,
+        "gap": 128,
+        "gate": 288,
+        "only": 48,
+        "order_inner": 32,
+        "order_neutral": 32,
+        "order_outer": 32,
+        "paired": 14,
+        "phases": 62,
+        "primary-bridge": 24,
+        "shortcut": 10,
+        "starts": 48,
+        "terminal": 34,
+        "varying_nodes": 0,
+        "walks": 220,
+        "with_history": 22
+      },
+      "max_ratio": "191/200",
+      "multiplier": 1,
+      "network": [
+        "sa844 at1 aw239 wc100 cx1 xg35 gt5 sx900 sg950 st1100 sy940 yg3",
+        "st",
+        [
+          1,
+          6
+        ]
+      ],
+      "witness": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        "1000",
+        false
+      ]
+    },
+    "skip": {
+      "counts": {
+        "assignments": 8,
+        "blocked_chain-1": 256,
+        "blocked_direct": 12,
+        "blocked_force-1": 96,
+        "blocked_primary": 984,
+        "branch_nodes": 480,
+        "chain_1": 744,
+        "chain_2": 96,
+        "early_successes": 0,
+        "gap": 952,
+        "gate": 928,
+        "only": 160,
+        "order_inner": 272,
+        "order_neutral": 272,
+        "order_outer": 296,
+        "phases": 104,
+        "primary-bridge": 12,
+        "split": 48,
+        "starts": 104,
+        "terminal": 104,
+        "varying_nodes": 0,
+        "walks": 776,
+        "with_history": 24
+      },
+      "max_ratio": "22675456/24029875",
+      "multiplier": 1,
+      "network": [
+        "sa844 at1 aw239 wc100 cx1 xg35 gh100 ht1 gb125 bd245 dt1 sc850 sg750 sz990 zt5",
+        "st",
+        [
+          1,
+          3,
+          7
+        ]
+      ],
+      "witness": [
+        [
+          1,
+          7
+        ],
+        [],
+        "1050",
+        false
+      ]
+    },
+    "strict": {
+      "counts": {
+        "assignments": 64,
+        "blocked_chain-1": 896,
+        "blocked_direct": 512,
+        "blocked_force-1": 448,
+        "blocked_prefix": 208,
+        "blocked_prefix-2": 64,
+        "blocked_primary": 4592,
+        "branch_nodes": 2848,
+        "chain_1": 2688,
+        "early_successes": 0,
+        "gap": 3584,
+        "gate": 4032,
+        "no-mark": 64,
+        "only": 800,
+        "order_inner": 896,
+        "order_neutral": 896,
+        "order_outer": 896,
+        "phases": 1024,
+        "primary-bridge": 16,
+        "split": 64,
+        "starts": 1024,
+        "terminal": 1024,
+        "varying_nodes": 0,
+        "walks": 4768,
+        "with_history": 384
+      },
+      "max_ratio": "5412856474757253/5674214405177344",
+      "multiplier": 1,
+      "network": [
+        "sa893 at1 aw239 wc200 cx1 xt40 sy747 yr1 rt149 rx211 yb95 bv240 vt1 vd199 de200 et1 eu145 uj144 jt1 sz990 zt5",
+        "syt",
+        [
+          1,
+          4,
+          7,
+          12,
+          15,
+          18
+        ]
+      ],
+      "witness": [
+        [
+          1,
+          4,
+          7,
+          12
+        ],
+        [
+          12
+        ],
+        "1000",
+        false
+      ]
+    },
+    "threshold": {
+      "counts": {
+        "assignments": 8,
+        "blocked_chain-1": 112,
+        "blocked_direct": 8,
+        "blocked_force-1": 56,
+        "blocked_primary": 612,
+        "branch_nodes": 366,
+        "chain_1": 432,
+        "early_successes": 0,
+        "endpoint_replays": 620,
+        "exhaustions": 228,
+        "followed": 38,
+        "gap": 544,
+        "gate": 576,
+        "only": 224,
+        "order_inner": 112,
+        "order_neutral": 112,
+        "order_outer": 208,
+        "paired": 30,
+        "phases": 142,
+        "primary-bridge": 52,
+        "shortcut": 2,
+        "starts": 104,
+        "terminal": 74,
+        "varying_nodes": 0,
+        "walks": 620,
+        "with_history": 62
+      },
+      "max_ratio": "112/125",
+      "multiplier": 1,
+      "network": [
+        "sa844 at1 aw239 wx50 xy150 ym30 mt5 sx751 sm950 st1100 sb860 by1 bf200 fm100",
+        "st",
+        [
+          1,
+          6,
+          11
+        ]
+      ],
+      "witness": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        "1000",
+        false
+      ]
+    },
+    "tie": {
+      "counts": {
+        "assignments": 128,
+        "blocked_chain-1": 1280,
+        "blocked_direct": 704,
+        "blocked_force-1": 640,
+        "blocked_prefix": 192,
+        "blocked_prefix-2": 96,
+        "blocked_primary": 6528,
+        "branch_nodes": 3840,
+        "chain_1": 3840,
+        "early_successes": 0,
+        "gap": 5120,
+        "gate": 5760,
+        "no-mark": 96,
+        "only": 800,
+        "order_inner": 1280,
+        "order_neutral": 1280,
+        "order_outer": 1280,
+        "phases": 1280,
+        "starts": 1280,
+        "terminal": 1280,
+        "varying_nodes": 0,
+        "walks": 6400,
+        "with_history": 0
+      },
+      "max_ratio": "3427417824469325/3732907409014784",
+      "multiplier": 1,
+      "network": [
+        "sa893 at1 aw239 wc200 cx1 xt40 sy747 yr1 rt149 rx211 yb95 bv240 vt1 vd139 de200 et1 eu145 uj144 jt1 sz990 zt5 yk100 kf239 ft1",
+        "syt",
+        [
+          1,
+          4,
+          7,
+          12,
+          15,
+          18,
+          23
+        ]
+      ],
+      "witness": [
+        [
+          1,
+          4
+        ],
+        [],
+        "999999/1000",
+        false
+      ]
+    },
+    "turn": {
+      "counts": {
+        "assignments": 16,
+        "blocked_chain-1": 216,
+        "blocked_direct": 24,
+        "blocked_force-1": 108,
+        "blocked_primary": 676,
+        "blocked_reverse": 8,
+        "branch_nodes": 576,
+        "chain_1": 432,
+        "early_successes": 0,
+        "endpoint_replays": 944,
+        "gap": 576,
+        "gate": 144,
+        "only": 488,
+        "order_inner": 144,
+        "order_neutral": 144,
+        "order_outer": 144,
+        "phases": 224,
+        "primary-bridge": 68,
+        "retry": 8,
+        "search_1": 8,
+        "shortcut": 16,
+        "split": 128,
+        "starts": 224,
+        "terminal": 224,
+        "varying_nodes": 0,
+        "walks": 944,
+        "with_history": 64
+      },
+      "max_ratio": "43/50",
+      "multiplier": 10,
+      "network": [
+        "sw8335 wt1 wx1610 sx8800 xv100 vt1000 sa7200 av400 ab50 bv380 bu1460 ux50",
+        "st",
+        [
+          1,
+          2,
+          4,
+          8
+        ]
+      ],
+      "witness": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        "10000",
+        false
+      ]
+    },
+    "twice": {
+      "counts": {
+        "assignments": 1024,
+        "blocked_chain-1": 4008,
+        "blocked_chain-2": 560,
+        "blocked_force-1": 1532,
+        "blocked_force-2": 140,
+        "blocked_prefix": 5488,
+        "blocked_primary": 12016,
+        "branch_nodes": 16822,
+        "chain_1": 8420,
+        "chain_2": 1416,
+        "earlier": 474,
+        "early_successes": 2636,
+        "exhaustions": 1112,
+        "gap": 10912,
+        "gate": 5256,
+        "only": 16864,
+        "order_inner": 3436,
+        "order_neutral": 3436,
+        "order_outer": 2964,
+        "phases": 8666,
+        "primary-bridge": 1104,
+        "split": 5400,
+        "starts": 8666,
+        "terminal": 8192,
+        "unreachable": 549,
+        "varying_nodes": 0,
+        "walks": 28452,
+        "with_history": 3916
+      },
+      "max_ratio": "199/200",
+      "multiplier": 1,
+      "network": [
+        "sa985 at1 ab239 bc240 ct1 cd239 de240 et1 sz990 zt5",
+        "st",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      ],
+      "witness": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        "1000",
+        false
+      ]
+    },
+    "two_boundaries": {
+      "counts": {
+        "assignments": 2048,
+        "blocked_direct": 10220,
+        "blocked_prefix": 127440,
+        "blocked_primary": 89220,
+        "branch_nodes": 129520,
+        "early_successes": 9576,
+        "gate": 88840,
+        "only": 165880,
+        "paired": 774,
+        "phases": 10880,
+        "primary-bridge": 63940,
+        "split": 394240,
+        "starts": 10880,
+        "terminal": 10106,
+        "unreachable": 960,
+        "varying_nodes": 0,
+        "walks": 140400,
+        "with_history": 0
+      },
+      "max_ratio": "3228411222455914699/3584865303386914816",
+      "multiplier": 1,
+      "network": [
+        "sb800 sy800 sx800 sc800 bv10 xw10 yv10 vt120 ct10 wt20 wv220",
+        "st",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      ],
+      "witness": [
+        [],
+        [],
+        "995",
+        false
+      ]
+    },
+    "two_marks": {
+      "counts": {
+        "assignments": 64,
+        "blocked_chain-1": 896,
+        "blocked_direct": 512,
+        "blocked_force-1": 448,
+        "blocked_prefix": 208,
+        "blocked_prefix-2": 64,
+        "blocked_primary": 4592,
+        "blocked_search": 36,
+        "branch_nodes": 2848,
+        "chain_1": 2688,
+        "early_successes": 0,
+        "endpoint_replays": 4768,
+        "gap": 3584,
+        "gate": 4032,
+        "no-mark": 20,
+        "only": 764,
+        "order_inner": 896,
+        "order_neutral": 896,
+        "order_outer": 896,
+        "phases": 1024,
+        "primary-bridge": 16,
+        "search_1": 56,
+        "search_2": 16,
+        "split": 64,
+        "starts": 1024,
+        "terminal": 1024,
+        "varying_nodes": 0,
+        "walks": 4768,
+        "with_history": 384
+      },
+      "max_ratio": "5412856474757253/5674214405177344",
+      "multiplier": 1,
+      "network": [
+        "sa893 at1 aw239 wc200 cx1 xt40 sy747 yr1 rt149 rx211 yb95 bv240 vt1 vd100 de66 et1 eu130 uj119 jt1 sz990 zt5",
+        "syt",
+        [
+          1,
+          4,
+          7,
+          12,
+          15,
+          18
+        ]
+      ],
+      "witness": [
+        [
+          1,
+          4,
+          7,
+          12
+        ],
+        [
+          12
+        ],
+        "1000",
+        false
+      ]
+    },
+    "two_shortcuts": {
+      "counts": {
+        "assignments": 4096,
+        "blocked_chain-1": 16992,
+        "blocked_direct": 4116,
+        "blocked_force-1": 9812,
+        "blocked_local": 360,
+        "blocked_prefix": 36124,
+        "blocked_prefix-2": 1200,
+        "blocked_primary": 47292,
+        "branch_nodes": 43306,
+        "chain_1": 26092,
+        "earlier": 48,
+        "early_successes": 1284,
+        "exhaustions": 444,
+        "followed": 174,
+        "gap": 36544,
+        "gate": 22176,
+        "only": 36216,
+        "order_inner": 7820,
+        "order_neutral": 10452,
+        "order_outer": 7820,
+        "paired": 366,
+        "phases": 22174,
+        "primary-bridge": 2844,
+        "retry": 852,
+        "split": 10984,
+        "starts": 22000,
+        "terminal": 21586,
+        "unreachable": 1896,
+        "varying_nodes": 0,
+        "walks": 73300,
+        "with_history": 174
+      },
+      "max_ratio": "1955899069382913/2107397636096000",
+      "multiplier": 1,
+      "network": [
+        "sa893 at1 aw239 wc20 cx1 xg20 gt160 gb120 bt50 sx750 sz990 zt5",
+        "st",
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "witness": [
+        [
+          1,
+          5
+        ],
+        [],
+        "1000",
+        false
+      ]
+    },
+    "unrelated": {
+      "counts": {
+        "assignments": 8,
+        "blocked_prefix": 142,
+        "blocked_primary": 116,
+        "blocked_reverse": 24,
+        "branch_nodes": 438,
+        "early_successes": 0,
+        "endpoint_replays": 532,
+        "exhaustions": 16,
+        "followed": 6,
+        "gate": 416,
+        "only": 746,
+        "outside_range": 8,
+        "paired": 4,
+        "phases": 94,
+        "primary-bridge": 116,
+        "shortcut": 32,
+        "split": 856,
+        "starts": 88,
+        "terminal": 84,
+        "varying_nodes": 0,
+        "walks": 532,
+        "with_history": 30
+      },
+      "max_ratio": "104123597/104857600",
+      "multiplier": 1,
+      "network": [
+        "gt5 xg5 zg2 rt5 wr238 wb3 bu260 ux175 sx980 sz990 sw520",
+        "st",
+        [
+          1,
+          5,
+          10
+        ]
+      ],
+      "witness": [
+        [
+          10
+        ],
+        [
+          10
+        ],
+        "1000",
+        false
+      ]
+    },
+    "validation": {
+      "counts": {
+        "assignments": 8,
+        "blocked_prefix": 24,
+        "blocked_primary": 120,
+        "blocked_reverse": 48,
+        "blocked_validation": 8,
+        "branch_nodes": 304,
+        "early_successes": 0,
+        "endpoint_replays": 424,
+        "exhaustions": 22,
+        "followed": 16,
+        "gate": 370,
+        "only": 704,
+        "paired": 8,
+        "phases": 120,
+        "primary-bridge": 120,
+        "retrace": 24,
+        "shortcut": 56,
+        "split": 338,
+        "starts": 104,
+        "terminal": 96,
+        "validate": 24,
+        "varying_nodes": 0,
+        "walks": 424,
+        "with_history": 40
+      },
+      "max_ratio": "997/1000",
+      "multiplier": 1,
+      "network": [
+        "gt5 xg5 zg2 xu175 uw703 wn40 ns40 sx980 sz990",
+        "st",
+        [
+          1,
+          5,
+          6
+        ]
+      ],
+      "witness": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        "1000",
+        false
+      ]
+    }
+  }
+}

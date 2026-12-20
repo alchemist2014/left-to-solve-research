@@ -1,0 +1,19 @@
+{
+  "cut_balances": 1408,
+  "cut_denominators": [
+    100,
+    2
+  ],
+  "endpoint_groups": 97010,
+  "moments": 316,
+  "nontrivial_locations": 1093,
+  "order_sample_combinations": 522240,
+  "orders": 512,
+  "summed_population": 1385792,
+  "witness_denominators": [
+    2,
+    5,
+    8,
+    25
+  ]
+}

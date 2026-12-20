@@ -2,6 +2,14 @@
 
 This repository records written arguments, reproducible calculations, and the scope of each result. The project director requested the research and its publication. OpenAI Codex selected targets, developed the arguments listed here, and ran the checks. Prior contributions are credited in the individual notes.
 
+## Canadian Traveller Problem
+
+[Preprints, proofs, code and data](research/canadian-traveller/README.md) · [Release](https://github.com/alchemist2014/left-to-solve-research/releases/tag/canadian-traveller-v1)
+
+A randomized polynomial-time strategy has an expected distance bound of 1.632943 times the public closure budget plus 1.154825, in units of the shortest surviving distance, for budgets of at least two on undirected graphs. A separate [Lean graph theorem](research/canadian-traveller/formal/Short.lean) proves a simpler bound with leading coefficient 65/33. The [historical Puerto Rico study](research/canadian-traveller/DATA.md) evaluates a different model with advance reports. Independent human review and priority are unconfirmed.
+
+## Other research
+
 [Two preprints on Erdős 642 and 906](research/2026-12-12-erdos/README.md)
 
 - [Arbitrarily small chord ratios](https://doi.org/10.5281/zenodo.25123338). Phal and Gemini disproved the proposed linear bound in problem 642. The extension answers their question about a fixed positive proportion of chords. [Correction to our earlier status statement](research/2026-12-12-erdos/CORRECTION.md)

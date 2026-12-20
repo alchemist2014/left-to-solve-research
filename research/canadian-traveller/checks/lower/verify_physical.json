@@ -1,0 +1,16 @@
+{
+  "short-link-0": {
+    "decimal": 4.002102184443835,
+    "posterior_count": 117,
+    "ratio": "43787/10941",
+    "weighted_informed": 218820000,
+    "weighted_online": 875740000
+  },
+  "short-link-1": {
+    "decimal": 4.00208733654013,
+    "posterior_count": 117,
+    "ratio": "437871269/109410723",
+    "weighted_informed": 218821446,
+    "weighted_online": 875742538
+  }
+}
