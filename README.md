@@ -65,3 +65,6 @@ These notes have not been peer reviewed. The linked Left to Solve problem pages 
 [Dyadic rigidity and stable counts for distinct subset sums](additive/dyadic-defect/) gives an unconditional bounded-total theorem related to Erdős Problem 1 and exact counts for each fixed number of missing sums.
 
 [Almost-distinct modular subset sums](additive/almost-distinct-modular/) gives the sharp order at polynomial loss, an independent 2,048-coin certificate and an exact shift-three optimum.
+
+---
+Research directed by Jamar Johnson, independent researcher. ORCID: https://orcid.org/0009-0006-2122-6991 · Research website: https://alchemist2014.github.io/ · Google Scholar: https://scholar.google.com/citations?user=DAL8p6wAAAAJ
