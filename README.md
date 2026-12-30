@@ -66,5 +66,7 @@ These notes have not been peer reviewed. The linked Left to Solve problem pages 
 
 [Almost-distinct modular subset sums](additive/almost-distinct-modular/) gives the sharp order at polynomial loss, an independent 2,048-coin certificate and an exact shift-three optimum.
 
+Lemmas from this repository are also collected in the lemma library: https://github.com/alchemist2014/open-problem-lemmas
+
 ---
 Research directed by Jamar Johnson, independent researcher. ORCID: https://orcid.org/0009-0006-2122-6991 · Research website: https://alchemist2014.github.io/ · Google Scholar: https://scholar.google.com/citations?user=DAL8p6wAAAAJ
