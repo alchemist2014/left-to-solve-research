@@ -1,5 +1,7 @@
 # Work on Left to Solve problems
 
+Papers: https://alchemist2014.github.io/papers/ (each manuscript page links its own DOI)
+
 This repository records written arguments, reproducible calculations, and the scope of each result. The project director requested the research and its publication. OpenAI Codex selected targets, developed the arguments listed here, and ran the checks. Prior contributions are credited in the individual notes.
 
 ## Canadian Traveller Problem
