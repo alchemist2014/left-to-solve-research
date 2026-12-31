@@ -68,6 +68,8 @@ These notes have not been peer reviewed. The linked Left to Solve problem pages 
 
 [Almost-distinct modular subset sums](additive/almost-distinct-modular/) gives the sharp order at polynomial loss, an independent 2,048-coin certificate and an exact shift-three optimum.
 
+The combined article [Radius and enumeration of modular subset-sum sets near powers of two](additive/modular-subset-sums-consolidated/) is on [arXiv:2612.47194](https://arxiv.org/abs/2612.47194) [math.CO] (Zenodo 10.5281/zenodo.25733837). It consolidates the two earlier preprints below.
+
 Lemmas from this repository are also collected in the lemma library: https://github.com/alchemist2014/open-problem-lemmas
 
 ---
