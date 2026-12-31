@@ -2,6 +2,8 @@
 
 Each source directory contains the paper and its accompanying evidence. The Zenodo links identify the cited versions. The index uses the corrected multiplicity paper crediting earlier community work, the revised carry paper, and the corrected versions on the historical integer Erdős question. These are project preprints. Verification ranges, additional checks and prior contributions are documented in each paper.
 
+The combined article **Radius and enumeration of modular subset-sum sets near powers of two** is on [arXiv:2612.47194](https://arxiv.org/abs/2612.47194) [math.CO] (Zenodo 10.5281/zenodo.25733837). It consolidates the two earlier preprints marked as continued by arXiv:2612.47194 below.
+
 | Paper | Source and verification | Archived version |
 | --- | --- | --- |
 | The minimum growth of sets with few unique sums of any fixed order | [Proof and checks](unique-sums-and-sidon-sets/orders/) | [Version 1](https://github.com/alchemist2014/left-to-solve-research/releases/tag/unique-sums-and-sidon-sets-v1) |
@@ -65,12 +67,12 @@ Each source directory contains the paper and its accompanying evidence. The Zeno
 | Radius separation for exact modular subset sums and the exact radius at shift nine | [Files](odd-shift-radius-gap/) | [10.5281/zenodo.24755648](https://doi.org/10.5281/zenodo.24755648) |
 | An exact polynomial count for distinct modular subset sums at fixed odd shifts | [Files](odd-shift-exact-counts/) | [10.5281/zenodo.24755584](https://doi.org/10.5281/zenodo.24755584) |
 | Classification and enumeration of distinct subset sums at fixed odd modular shifts | [Files](odd-shift-classification/) | [10.5281/zenodo.24755355](https://doi.org/10.5281/zenodo.24755355) |
-| How small can the largest coin be when almost all modular subset sums are distinct? | [Files](almost-distinct-modular/) | [10.5281/zenodo.24755348](https://doi.org/10.5281/zenodo.24755348) · [Lean supplement](https://doi.org/10.5281/zenodo.25125560) |
+| How small can the largest coin be when almost all modular subset sums are distinct? | [Files](almost-distinct-modular/) | [10.5281/zenodo.24755348](https://doi.org/10.5281/zenodo.24755348) · [Lean supplement](https://doi.org/10.5281/zenodo.25125560) · [continued by arXiv:2612.47194](https://arxiv.org/abs/2612.47194) |
 | Exact largest coins for the binary perturbations at modular shifts five and seven | [Files](shift-five-seven-exact-radii/) | [10.5281/zenodo.24754362](https://doi.org/10.5281/zenodo.24754362) |
 | Exact binary subset sums modulo 2^n+7 | [Files](seven-hole-classification/) | [10.5281/zenodo.24754114](https://doi.org/10.5281/zenodo.24754114) |
 | Exact binary subset sums modulo 2^n+5 | [Files](five-hole-classification/) | [10.5281/zenodo.24753738](https://doi.org/10.5281/zenodo.24753738) |
 | Structure, radius and enumeration of exact modular subset sums with a dyadic chain | [Files](exact-modular-dyadic-chains/) | [10.5281/zenodo.24753660](https://doi.org/10.5281/zenodo.24753660) |
-| A negative answer to the modular subset-sum counting question of Cambie, Gao, Kim and Liu | [Files](modular-subset-counting/) | [10.5281/zenodo.24753024](https://doi.org/10.5281/zenodo.24753024) |
+| A negative answer to the modular subset-sum counting question of Cambie, Gao, Kim and Liu | [Files](modular-subset-counting/) | [10.5281/zenodo.24753024](https://doi.org/10.5281/zenodo.24753024) · [continued by arXiv:2612.47194](https://arxiv.org/abs/2612.47194) |
 | The first ambiguity in reconstructing distinct modular subset sums | [Files](subset-sum-reconstruction-threshold/) | [10.5281/zenodo.24752844](https://doi.org/10.5281/zenodo.24752844) |
 | Fourier uniformity and biased residue classes for almost distinct pair sums | [Files](sidon-residue-stability/) | [10.5281/zenodo.24752263](https://doi.org/10.5281/zenodo.24752263) |
 | Isolated elements of sumsets with a small collision energy | [Files](isolated-nearly-sidon/) | [10.5281/zenodo.24752158](https://doi.org/10.5281/zenodo.24752158) |
