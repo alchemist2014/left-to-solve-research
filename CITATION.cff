@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the article below."
+title: "Radius and enumeration of modular subset-sum sets near powers of two"
+type: preprint
+authors:
+  - family-names: Johnson
+    given-names: Jamar
+    orcid: "https://orcid.org/0009-0006-2122-6991"
+date-released: "2026-12-28"
+license: CC-BY-4.0
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25733837"
+  - type: other
+    value: "arXiv:2612.47194"
+url: "https://arxiv.org/abs/2612.47194"
+repository-code: "https://github.com/alchemist2014/left-to-solve-research"
+keywords:
+  - modular subset sums
+  - distinct subset sums
+  - additive combinatorics
