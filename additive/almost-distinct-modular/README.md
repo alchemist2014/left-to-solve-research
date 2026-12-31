@@ -1,5 +1,7 @@
 # How small can the largest coin be when almost all modular subset sums are distinct?
 
+**Combined article:** This preprint is continued by [Radius and enumeration of modular subset-sum sets near powers of two, arXiv:2612.47194](https://arxiv.org/abs/2612.47194) [math.CO] (Zenodo 10.5281/zenodo.25733837).
+
 **Correction to the background, December 2, 2026.** The earlier release described the classical integer distinct-subset-sums conjecture as open. The FrontierMath Erdős benchmark records a Lean disproof. This paper studies the modular question posed by Cambie, Gao, Kim and Liu. [External disproof and provenance](https://github.com/tadamcz/erdos1)
 
 [Manuscript](paper.pdf) · [TeX source](paper.tex) · [Source question, Section 7](https://arxiv.org/abs/2308.03748)
