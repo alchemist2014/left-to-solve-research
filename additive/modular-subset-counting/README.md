@@ -1,5 +1,7 @@
 # A negative answer to the modular subset-sum counting question of Cambie, Gao, Kim and Liu
 
+**Combined article:** This preprint is continued by [Radius and enumeration of modular subset-sum sets near powers of two, arXiv:2612.47194](https://arxiv.org/abs/2612.47194) [math.CO] (Zenodo 10.5281/zenodo.25733837).
+
 Let N=2ⁿ+t for a fixed positive shift t. Cambie, Gao, Kim and Liu asked whether the number of n-element residue subsets having distinct subset sums is at most a constant depending on t times N^(2+v₂(t)). The paper gives a negative answer for every shift with composite odd part. The smallest example is t=9. [Manuscript](paper.pdf) · [LaTeX source](paper.tex)
 
 For odd composite t the proof constructs at least a constant times n^(Ω(t)−1) distinct sign/dilation classes, each containing 2^(n−1) φ(N) actual residue subsets. Here Ω counts prime factors with multiplicity. Their Appendix B, Claim B.2, gives the four-initial-coin instance at shift nine. This work varies the split, then uses several consecutive divisor blocks, distinguishes the resulting classes by their doubling graphs and counts every signed unit image. Repeated lifting gives the claimed even shifts. The remaining open questions include optimal counts and the behavior at odd prime shifts beyond the earlier classifications. [Original paper](https://doi.org/10.4064/aa231107-13-9) · [Preprint with Section 7 and Appendix B](https://arxiv.org/abs/2308.03748)
